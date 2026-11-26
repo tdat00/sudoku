@@ -262,7 +262,7 @@ foundation self-checks, the validation campaign after T03, the qualification bef
   implementation can proceed once the plan is final; timed validation and heavy check-only commands also wait for their
   approved manifests (plan 8.3).
 
-**Answer (owner, <date>):**
+**Answer (owner, 2026-11-27 05:52 +07:00, Discord ai-ws-2):** "Q-ig5-1 a" — option (a).
 
 ### Q-IG5-2 — OD-S1: generator version 2 = B1 and S7-tail
 
@@ -302,7 +302,7 @@ foundation self-checks, the validation campaign after T03, the qualification bef
 - **What is blocked meanwhile:** T15 to T18, which exist only if version 2 is approved. Phases 0 and 1, the anytime
   result (if Q-IG5-3 is approved) and the Hell 1 diagnosis are not blocked.
 
-**Answer (owner, <date>):**
+**Answer (owner, 2026-11-27 05:54 +07:00, Discord ai-ws-2):** "Q-ig5-2 a" — option (a).
 
 ### Q-IG5-3 — OD-S2: the anytime (time-limited) result at the 120 s guard
 
@@ -338,7 +338,7 @@ foundation self-checks, the validation campaign after T03, the qualification bef
 - **SAs' recommendation:** (a).
 - **What is blocked meanwhile:** T19 and T20 only; they follow T18, or T14 if version 2 is not approved.
 
-**Answer (owner, <date>):**
+**Answer (owner, 2026-11-27 05:54 +07:00, Discord ai-ws-2):** "Q-ig5-3 a" — option (a).
 
 ### Q-IG5-4 — Requalification and publication
 
@@ -369,4 +369,4 @@ foundation self-checks, the validation campaign after T03, the qualification bef
 - **SAs' recommendation:** (a).
 - **What is blocked meanwhile:** T22 and T23 only.
 
-**Answer (owner, <date>):**
+**Answer (owner, 2026-11-27 05:55 +07:00, Discord ai-ws-2):** "Q-ig5-4 a" — option (a).
