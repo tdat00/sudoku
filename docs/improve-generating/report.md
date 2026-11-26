@@ -1,267 +1,319 @@
-# Improve generating (Sudoku): joint analysis report on the plan
+# Improve generating (Sudoku): joint report on plan version 5 (round 1)
 
-| Field | Value |
-|---|---|
-| Plan | `plan.md` at `8c5bc25`, by Fable |
-| Analysts | SA1 claude-opus-5.5 ("Opus", lead of this report) and SA2 gpt-6-astra ("Astra", reviewer of this report) |
-| Source | Analyses made against `f7be90f` (the difficulty-v3 recovery MS05: 8 / 4 / 2 attempts, allowance 256, requiredness). The worktree is now at `ef8a9cc`, which adds or changes only documents, task files, the MS05e evidence and six MS05e measurement scripts (`generator/tests/artifacts/difficulty-v3/MS05e/`); no runtime file changed (the MS05e candidate was restored byte for byte), so the source analysed is unchanged |
-| Detail | Opus: [1-analysis](claude-opus-5.5/1-analysis.md), `docs/improve-generating/claude-opus-5.5/1-speed-summary.md` at `2278b61`, [2-cross-review](claude-opus-5.5/2-cross-review.md). Astra: [1-analysis](gpt-6-astra/1-analysis.md), `docs/improve-generating/gpt-6-astra/1-speed-summary.md` at `2278b61`, [2-cross-review](gpt-6-astra/2-cross-review.md) |
-| Questions | [clarifications.md](clarifications.md): IG-S-Q01 to IG-S-Q16, blocking ones first |
-
-**Every number after "today" is an estimate. Nothing was run for this report or for the analyses behind it: no
-generation, test, benchmark, qualification or timing.** "Today" is Measured on the EPYC bench and committed (MS05r4,
-MS05r5m, MS05b3, MS05r6b); the rest is Derived arithmetic on that evidence or a Projection with stated assumptions.
-**One exception:** §7 also quotes the MS05e and CV6-05 evidence, committed in `ef8a9cc` after the analyses were made
-(paths in §7); Opus read it, Astra did not review it. Where this report and a phase-1 or phase-2 file disagree, this
-report holds (§8).
-
----
+- **Authors:** SA-Opus (claude-opus-5.5, drafter) and SA-Astra (gpt-6-astra, reviewer). **Date:** 2026-11-27.
+  **Status:** draft of round 1, revision 2: takes in SA-Astra's review of the first draft
+  ([round-1-draft-review.md](sa-astra/round-1-draft-review.md), section 8). The v4-era report stays in git at `7761da17`.
+- **Base:** branch `improve-generating` at `607edac9` (both round-1 analyses and cross-reviews). Production code is
+  identical to `main` at `1cfc810c` (PR #2, rating-v3, post-MS18e, frozen difficulty-v3 catalogue).
+- **Inputs:** [request-v5.md](request-v5.md); plan v4 (`plan.md` at `7761da17`, author claude-fable-5-2) with
+  [plan-v3-joint-report.md](plan-v3-joint-report.md) and [speed-main-v3-v4.md](speed-main-v3-v4.md); the audit
+  [plan-audit-neon.md](plan-audit-neon.md); the owner decisions in [clarifications.md](clarifications.md) (full text of
+  IG-S-Q01 to Q27 at `477cd53`); SA-Opus [round-1-analysis.md](sa-opus/round-1-analysis.md) and
+  [round-1-cross-review.md](sa-opus/round-1-cross-review.md); SA-Astra [round-1-analysis.md](sa-astra/round-1-analysis.md)
+  and [round-1-cross-review.md](sa-astra/round-1-cross-review.md); the frozen records `docs/difficulty-rating/qualification.md`,
+  `docs/difficulty-v3/limits-v3.md`, `performance-v3.md`, `release-v3.md`, `evidence/MS18e/e4a-summary.md` and
+  `evidence/MS18c/merge/qualification-v3.json`.
+- **Labels:** **V** verified (code at the base, a frozen record, or a measurement kept in an evidence folder);
+  **A** assumption, projection or recommendation. A factor `2.0x` is reference time divided by new time. Single
+  requests on one machine are observations, not cell percentiles or offers.
 
 ## 1. Summary
 
-- **The plan's direction is right; its headline numbers are too high.** Both analysts reject the plan's projection
-  that mega16 Nightmare's sample batch falls from 97 s to about 1.6 s (plan §4). A frontier sample (S1) still makes one
-  floor test per symmetry group, a uniqueness check per refused group and 8 to 16 full solves, and the plan also
-  replaces today's cheap proposal samples by frontier samples. Today a sample costs about 25 canonical-rating
-  equivalents on classic9, about 50 on mega12 and about 185 on mega16 (cost equivalents, not solve counts), against the
-  plan's 1,296 solves.
-- **Planning midpoints for a request at the default work** (the mean of the two analysts' final values, both shown in
-  §2; not a consensus forecast): mega16 Nightmare 104 s → 39 s after the first phases → 11 s after all phases (scenario
-  envelope 3 to 44 s); mega12 24 → 5.4 → 4.6 s; the four multigrids 23 to 33 → 7.6 to 10.6 → 4.8 to 5.7 s; classic9
-  4.9 → 1.2 → 1.2 s; Killer and Greater-Than about 4 times from S3, S4 and the pool alone.
-- **Most of the safe gain comes first.** The first phases (S3 with cap parity, S4, S5a) give about 4 times on the 8- and
-  4-attempt boards and about 2.6 times on the two-attempt boards (mega16, samurai, sohei, flower), where two attempts
-  cap the pool for the serial local search.
-- **S1 is a hit-rate lever on 81 to 144 cells, not a speed lever:** the time per sample stays about the same and can
-  regress; on mega16 it falls to about a third. S1's effect on exact hits (p) is unmeasured; SM2 decides it.
-- **Availability:** no cell becomes offerable on these estimates. Timing becomes plausible for mega12, mega16 and the
-  multigrids at Nightmare; their exact hits (0 of 7 and 0 of 2 today) depend on S1's unmeasured p.
-- **Correctness:** the equal-result phases need budget-check accounting (S3, S10); S9's Killer and Greater-Than
-  transformations break cages and signs; a capped uniqueness count must stay "unknown"; no generator-algorithm version
-  exists anywhere yet.
-- **Measure first:** SM1 profiles of today's paths plus restricted-floor probes, then a small S1 and S2 feasibility
-  prototype (SM2), before the large S3 rewrite.
+1. The audit is right on direction (V): after MS08 to MS18 the time of the upper levels sits in the new finders (finned
+   fish, Law of Leftovers, ALS-XZ, the grouped forcing chains) and in the dig's bounded solves. Several named high-time
+   requests, including the measured p50 examples on large boards, are exact on attempt one; S5a alone cannot accelerate
+   that first attempt. These samples do not establish the attempt distribution of every slow cell or its p95 tail.
+2. Several audit numbers are overstated or misattributed (V): nine cells, not "10+", are hidden for time with at least
+   90 % observed exact hits; the Leftovers 16.5x had elimination-only parity; the Nishio duplicate is 0.5 %, not 14.5 %;
+   Greater-Than model churn matters on Normal and Expert (43 to 51 % of the request), not on Nightmare; Luby restarts
+   from the first restart change about one Jigsaw generation grid in five to save about 1.3 ms per ordinary grid.
+3. Agreed plan v5 (A): a test-side differential harness first; phase 1 = equal-result kernels N1, N2, N3 and N6 (N4 in a
+   corrected form, if admitted) plus the provenance work (`generatorVersion`, wire v2, history v2, print and export
+   restore, Player provenance); phase 2 = generator version 2 (B1 and a tail-only S7) and, if the owner approves, the
+   anytime result (S6 with B3); phase 3 = the bounded Hell 1 diagnosis, one complete requalification and publication.
+   Everything else enters only through an admission profile.
+4. Measured (V, single requests): N1 to N3 and N6 keep every compared request identical and speed the measured upper
+   levels 1.3 to 2.9x; with B1, mega16 Nightmare reaches 3.96x. Projected (A): 6 of the 9 time-hidden cells inside their
+   budget, sohei Nightmare at the edge, Killer Hell 2 and Greater-Than Nightmare still over. These whole-stack scenarios
+   inherit an unproved N4 performance assumption (they used the known-incomplete N4/n4a replay). They must be recomputed
+   on the accepted bundle; "six old p95-rank requests inside budget" is not a six-cell qualification result.
+5. The cross-reviews found real defects in both analyses (sections 6 and 7); the most important is that SA-Opus's N4
+   replay breaks the guard-prefix contract. SA-Astra's review of the first draft raised ten findings, all taken in
+   (section 8). No SA disagreement remains, so there is no supervisor question. Four owner questions: Q-IG5-1 (scope and
+   order, amending IG-S-D2/D5, with validation priced by separate manifests), Q-IG5-2 (OD-S1, version 2), Q-IG5-3
+   (OD-S2, anytime result and its clock policy), Q-IG5-4 (requalification and publication).
 
-| Headline cell (attempts) | Today median / p95, s | After first phases (equal results) | After all phases (midpoint) | Speed-up | Opus; Astra (all phases, median) | Envelope after all | Confidence |
-|---|---|---|---|---|---|---|---|
-| mega16 Nightmare (2) | 104.1 / 117.0 | 39 / 50 | 11 / 14 | 9.5 x | 10.1; 11.8 | 3.3 - 44 | low |
-| mega12 Nightmare (4) | 23.7 / 25.2 | 5.4 / 7.2 | 4.6 / 5.9 | 5.2 x | 4.3; 4.85 | 1.0 - 15 | low |
-| samurai Nightmare (2) | 26.7 | 10.3 / 11.6 | 5.6 / 6.5 | 4.8 x | 4.8; 6.4 | 1.9 - 19 | low |
-| classic9 Nightmare (8) | 4.91 / 5.72 | 1.17 / 1.7 | 1.2 / 1.7 | 4.1 x | 1.09; 1.31 | 0.38 - 3.2 | low (Opus: medium for the first phases) |
-| Killer Nightmare (8) | 17.8 / 30.0 | 4.5 / 9.8 | 4.5 / 9.8 | 4.0 x | 4.4; 4.51 | 2.8 - 17.9 | low (Opus: medium) |
-| Greater-Than Nightmare (8) | 9.3 / 19.2 | 2.2 / 6.0 | 2.2 / 6.0 | 4.2 x | 2.1; 2.37 | 1.2 - 9.4 | low (Opus: medium) |
+## 2. Method
 
----
+Both SAs worked independently first (round-1 analyses), then cross-reviewed each other with new measurements. Each
+loaded the current engine in memory with scratch scripts, applied prototypes as in-memory source patches, compared
+complete outputs and timed requests through the machine's lock helper (`Invoke-Dv3Node`). No production file, test,
+fixture or hash was changed. SA-Opus's loader reproduces the 8 pinned regression pairs of its corpus exactly; SA-Astra's
+two-arm census rebuilt both models of every seed independently.
 
-## 2. Speed, before and after
+## 3. Verdicts on the audit
 
-Reading rules.
+### 3.1 Executive claims and the target table
 
-- *Today:* Measured request times at the default work, Node on the EPYC 7763 bench. The R5 and deep Nightmare cells are
-  mostly requests without an exact hit (10 of 12 and 7 of 7), so they show what a failing request pays; I5 and CV3
-  include the requests that hit. Sources: **R5** = MS05r4 R5 cell, n = 12 (`docs/difficulty-v3/evidence/MS05r4/selection.json`);
-  **I5** = MS05b3 per-request I5 (`docs/difficulty-v3/evidence/MS05b3/outcomes.json`); **deep** = MS05r5m, n = 7
-  (`docs/difficulty-v3/evidence/MS05r5m/records/`); **CV3** = MS05b3 CV3, the larger of two requests.
-- *First phases* = plan phases 1 and 2. Equal results are claimed only for S3 with cap parity (IG-S-Q03), S4's boolean
-  refusal (its log is a separate contract, IG-S-Q04) and S5a on requests that complete without censoring. S7's
-  triggered changes belong to the version (IG-S-Q07); S6 adds no speed and can return a puzzle only from a complete
-  verified checkpoint.
-- *All phases* = plus phase 3 (S1, S2, S5b), for a cold, fresh request. S8, S9 and S10 are not included.
-- *Midpoint* = the mean of Opus's values (repriced in this report; see the model below) and Astra's final values
-  ([her 2-cross-review §5](gpt-6-astra/2-cross-review.md)): an editorial planning midpoint, not a consensus forecast or
-  the median of a distribution. *Envelope* = the union of both analysts' high-benefit to low-benefit median scenarios;
-  not a confidence interval.
-- *Confidence* of every future number is low, very low for boards transferred from samurai. Astra holds that agreement
-  between two projections does not raise it; Opus would rate the first phases medium where both agree and the mechanism
-  is in the code, as marked.
+| Audit claim | Verdict | Evidence |
+|---|---|---|
+| Plan v4's targets (the MS07e checkpoint) and its S5a-first order are stale | **Holds** (V) | both analyses, section 3; the MS18c record replaces the checkpoint |
+| "10+ cells with 93 to 100 % hidden solely for time" | **Overstated** (V): nine cells with at least 90 % observed hits are hidden for time; four stopped early, so their rate at n = 40 is unknown; diagonalX Expert is 37/40 = 92.5 % | `qualification.md`; Opus analysis 3.2 |
+| "The new finders slowed Nightmare and Hell 5 to 42x" | Ratios **hold** (R); attribution **partly verified**: the time sits in the new finders and in the dig's bounded solves today (V), but MS13c's grouped activation, tier changes and attempts also moved times (A) | both profiles |
+| "S5a cannot rescue the hidden cells" | **Holds** for the measured p50 requests (attempt 1 on mega16, sohei, Greater-Than, Killer); **overstated** for tails: the p95-rank requests of Greater-Than Nightmare (4 attempts), Normal (6), Expert (7), diagonalX Expert (8) and sohei (2, a miss) use several attempts (V). These samples do not establish the attempt distribution of every slow cell | Opus `plain-p95-*.jsonl`, profiles |
+| N1 to N6 will rescue the named cells and N7 reaches the shown p95s | **Unsupported** (A): one profile is not a cell tail, optimisations overlap, and Greater-Than's sign dig does not run `digGuidedSteps`; only the requalification can establish an offer | both analyses |
 
-| Cell (attempts) | Today median / p95 (source); exact hits | After first phases | After all phases | Speed-up (all) | Envelope after all | Confidence | Opus; Astra after all, and why they differ |
-|---|---|---|---|---|---|---|---|
-| classic9 Nightmare (8) | 4.91 / 5.72 (R5); 21 / 100 (GD) | 1.17 / 1.7 | 1.2 / 1.7 | 4.1 x | 0.38 - 3.2 | low (Opus: medium for the first phases) | 1.09; 1.31: S1 divisor 1.0 against 0.9; on the local search Opus's S3-only 1.5 against Astra's 1.3 |
-| wordoku Nightmare (8) | 4.96 / 5.49 (I5); 4 / 20 | 1.18 / 1.6 | 1.2 / 1.6 | 4.1 x | 0.39 - 3.2 | low | 1.10; 1.32: as classic9, its shares transferred |
-| Killer Hard (8) | 4.75 / 6.47 (I5); 0 / 20 | 1.2 / 2.2 | 1.2 / 2.2 | 3.9 x | 0.8 - 4.8 | low (Opus: medium) | 1.2; 1.24: Opus S3 1.45 times pool 2.8 (p95 2.2); Astra a whole-request divisor 4 (tail 3) |
-| Killer Expert (8) | 10.81 / 14.74 (I5); 1 / 8 | 2.7 / 4.9 | 2.7 / 4.9 | 4.0 x | 1.7 - 10.8 | low (Opus: medium) | 2.7; 2.75: as Killer Hard |
-| Killer Master (8) | 12.45 / 23.36 (I5); 2 / 8 | 3.1 / 7.6 | 3.1 / 7.6 | 4.0 x | 2.0 - 12.5 | low (Opus: medium) | 3.1; 3.16: as Killer Hard |
-| Killer Nightmare (8) | 17.82 / 29.98 (I5); 1 / 8 | 4.5 / 9.8 | 4.5 / 9.8 | 4.0 x | 2.8 - 17.9 | low (Opus: medium) | 4.4; 4.51: as Killer Hard |
-| Jigsaw Expert (8) | 0.92 / 2.44, max 325 (I5) | 0.52 / 1.4 | 0.52 / 1.4 | 1.8 x | 0.17 - 0.92 | low; the 325 s tail unknown (S7, SM3) | 0.42; 0.61: Opus pools the attempts, Astra keeps one lane for early-hit cells |
-| Jigsaw Nightmare (8) | 0.95 / 2.33 (I5) | 0.53 / 1.3 | 0.53 / 1.3 | 1.8 x | 0.12 - 0.95 | low | 0.43; 0.64: as Jigsaw Expert |
-| Greater-Than Expert (8) | 2.40 / 14.20 (I5) | 0.61 / 4.4 | 0.61 / 4.4 | 3.9 x | 0.3 - 2.4 | low (Opus: medium) | 0.57; 0.65: Opus S3 x S4 1.65 times pool 2.8 (p95 2.2); Astra a whole-request divisor 4 (tail 3) |
-| Greater-Than Nightmare (8) | 9.30 / 19.19 (I5) | 2.2 / 6.0 | 2.2 / 6.0 | 4.2 x | 1.2 - 9.4 | low (Opus: medium) | 2.1; 2.37: as Greater-Than Expert |
-| mega12 Nightmare (4) | 23.72 / 25.24 (deep); 0 / 7 | 5.4 / 7.2 | 4.6 / 5.9 | 5.2 x | 1.0 - 15 | low | 4.3; 4.85: same S1 divisor (1.2); S3 credit |
-| mega16 Nightmare (2) | 104.11 / 116.95 (deep); 0 / 7 | 39 / 50 | 11 / 14 | 9.5 x | 3.3 - 44 | low | 10.1; 11.8: same S1 divisor (3); Astra's lower S3 credit (1.45 on samples, 1.3 on the local search) and wider low case |
-| samurai Nightmare (2) | 26.74 (CV3); 0 / 2 | 10.3 / 11.6 | 5.6 / 6.5 | 4.8 x | 1.9 - 19 | low | 4.8; 6.4: S1 divisor 2 against 1.5 (G13 proxy) |
-| sohei Nightmare (2) | 27.49 (CV3); 0 / 2 | 10.6 / 12.0 | 5.7 / 6.7 | 4.8 x | 2.0 - 19 | very low | 4.9; 6.58: as samurai, shares transferred from G13 |
-| flower Nightmare (2) | 23.07 (CV3); 0 / 2 | 8.9 / 10.1 | 4.8 / 5.6 | 4.8 x | 1.7 - 16 | very low | 4.1; 5.53: as sohei |
-| butterfly Nightmare (4) | 32.82 (CV3); 0 / 2 | 7.6 / 9.4 | 5.7 / 7.1 | 5.7 x | 1.7 - 20 | very low | 5.4; 6.04: as sohei, four attempts |
-| Hard to Master: classic9, Jigsaw, mega12, mega16, multigrids | 0.019 - 3.05 / 0.068 - 3.05 (CV3, I5, R5) | x 1.5 - 2.5 | unchanged: S1 stays off | x 1.5 - 2.5 | x 1 - 4 | low | Opus x 2 - 2.5 on the median (S3 on easier solves) and the pool on the p95; Astra x 1.5 on one lane (a pool cannot speed a request that ends in its first sample) |
-| Hell 1, every board | 0.04 - 5.2, vacuous tier (CV3) | not comparable | no estimate; the Nightmare row x 1 - 4 as a sensitivity once MS07b gives a tier | | | very low | agree: no defensible number |
+The nine time-hidden cells (V, MS18c record; n = requests, hits = exact; p95 and budget in seconds):
 
-**The model, in one paragraph.** Both analysts now use one structure (Astra's [2-cross-review §4](gpt-6-astra/2-cross-review.md),
-Opus's [2-cross-review §1](claude-opus-5.5/2-cross-review.md)): a request is sample work plus a serial local search, one
-per attempt (`generator/js/engine/digger.js:1936-1947`). The first phases divide the sample-side solves by S3 x S4 (S4
-acts only on bounded removal oracles), the local search by S3 alone (its canonical ratings must finish), and the
-attempts by min(4, attempts); all phases also divide the samples by S1 + S2's per-sample factor and by the four-worker
-pool (S5b). The local search never runs wider than the number of attempts: at most 2 on the two-attempt boards. Sample
-shares: 90 % of mega16's profiled request, 83 % of mega12's and 72 % of samurai G13's (Derived from the MS05r5p
-profiles); about 53 % of classic9's, a fitted component share from a regression over the R5 rows (a Projection, not a
-direct timing). The S1 + S2 divisor (reconciled; Astra had 5 to 8, Opus 0.8 to 2.5) is **about 1 on 81 cells, 1.2 on
-144, 1.5 to 2 on the multigrids and 3 on mega16** (range 0.6 to 8): a frontier sample costs about as much as today's
-sample on 81 to 144 cells and about a third of it on mega16 ([Opus's 2-cross-review §1.2](claude-opus-5.5/2-cross-review.md)).
-Killer and Greater-Than get no S1 credit. Opus's values here are repriced from his 2-cross-review with S3 alone (1.5)
-on the local search instead of S3 x S4 (1.65).
+| Cell | n | Hits | p95 | Budget | Stopped early |
+|---|---:|---:|---:|---:|---|
+| mega16 Nightmare | 25 | 25 | 60.8 | 30 | yes |
+| sohei Nightmare | 30 | 29 | 78.8 | 30 | yes |
+| jigsaw9 Nightmare | 27 | 27 | 18.1 | 10 | yes |
+| Greater-Than Nightmare | 13 | 13 | 46.1 | 10 | yes |
+| Killer Hell 2 | 40 | 40 | 21.2 | 10 | no |
+| samurai Hell 2 | 40 | 40 | 43.6 | 30 | no |
+| Greater-Than Normal | 40 | 40 | 10.2 | 10 | no |
+| Greater-Than Expert | 40 | 38 | 14.3 | 10 | no |
+| diagonalX Expert | 40 | 37 | 11.8 | 10 | no |
 
----
+Hell 1 is 0 of 117 in MS18c (91 approximate results and 26 timeouts, not 117 completed misses) and 0 of 14 in MS18e (V).
 
-## 3. Availability (exact hits), separate from speed
+### 3.2 Findings 1 to 7 and Experiments 1 to 4
 
-| Cell | Exact today (Measured) | After first phases | After all phases | What it depends on |
-|---|---|---|---|---|
-| classic9, wordoku Nightmare | 21 / 100 (GD), 4 / 20 (I5) | unchanged at 8 attempts | unchanged unless S1 raises p | about ten times more effective attempts for 90 % (both). With more attempts (OD-S4): Opus's sensitivity, about 72 attempts by median time inside 10 s and about 88 %; Astra's contrasting sensitivity, about 45 attempts by a projected p95 and about 73 %. Neither is established: both assume linear scaling and independent equal-yield attempts. The UI allows at most 20 attempts (`generator/js/ui/store.js:38`), and defaults, recipes and history must stay compatible. Both analysts support the measurement sweep only |
-| mega12, mega16 Nightmare | 0 / 7 each (deep) | unchanged | unknown | S1's p multiplier, which nobody has measured. Opus's conditional model: a per-attempt gain of about 4 to 5 (mega12) and 4 to 6.6 (mega16) reaches 90 % inside 30 s. Astra: conditional only; the per-attempt rates are assumed, and the one mega16 hit came from local search, which a per-sample gain need not multiply |
-| samurai, sohei, flower, butterfly Nightmare | 0 / 2 each (CV3) | unchanged | unknown | as mega16; Opus's conditional gain about 5 to 8 |
-| Killer Hard to Nightmare | 0 / 20, 1 / 8, 2 / 8, 1 / 8 (I5) | unchanged | unchanged with S1 opted out | equal-cost optimisation does not fix count-limited misses; whether search or calibration (MS07e) is the remedy remains an owner question |
-| Greater-Than, Jigsaw | 90 % or more (I5) | preserved | preserved | time only. Only S5's contribution depends on the pool protocol (IG-S-Q02): kernel work alone might bring Greater-Than Expert's p95 under 10 s in some scenarios; Nightmare's serial projections still miss it |
-| Hell 1, every board | vacuous today | unknown | unknown | MS07b's tier; no non-vacuous baseline exists |
+| Item | Verdict | Evidence |
+|---|---|---|
+| Finding 1: finned fish leads several cells; pruning inside `finnedOf` is equal-result | **Holds** (V) for pruning placed after the existing `spend` (`tech-fish.js:1104-1118`). The audit's projected cuts are high except sohei (mega16 39 % claimed against 27 % measured, Killer 40 against 31, Greater-Than 22 against 11, Jigsaw 19 against 5) | Opus `ab-n1-compare.txt` (13 of 13 requests identical, 1.0 to 2.06x); Astra `parity-fish.json` (2,600 cases with caps and checks; warm kernel 4.30 to 4.33x) |
+| Finding 2: Law of Leftovers takes 35 to 41 % of Jigsaw Nightmare; 16.5x with parity | Share **holds** (42.5 %, V). The 16.5x had **elimination-only** parity (the audit's own footnote leaves `spendLeftover` accounting open); with exact charge replay the request gain is about 2x (V) | Opus `ab-n123-compare.txt`; Astra `parity-leftovers.json` (204 cases) |
+| Finding 3: ALS-XZ takes 10 to 25 %; a pair phase is 2.3 to 3.4x | Share **holds** (V); the pair phase adds 1.14 to 1.26x on classic9, diagonalX, mega16 and Greater-Than requests (Opus, instrumented) and 1.44 to 1.52x on the whole call (Astra, warm). The audit's "31.1 ms total / 31.4 ms pair" cannot be one nested interval | Opus `ab-n123-compare.txt`; Astra `parity-als.json` (1,590 cases) |
+| Finding 4: same-state duplicates (forcingChainLong 3.6 to 18.2 %, sueDeCoq 2.5 to 4.4 %, nishioDeep 14.5 %) | **Partly wrong** (V): only the grouped graph construction and adjacency of forcingChainLong are reusable: Killer Hell 2 16.9 %, Greater-Than 7.5 to 7.6 %, mega16 4.0 to 4.2 %, 0.9 to 2.1 % elsewhere. The Nishio duplicate is 0.5 % (66 to 67 ms of 13,006 on classic9 Hell 1): nishioDeep's cost is depth 2. sueDeCoq reuse is unmeasured and has its own guard | both profiles (`profile-ref.json` `chain`, `nishioDup`; Astra `profile-*-direct.json`) |
+| Finding 5: Greater-Than creates up to 24,815 models, Killer 115 to 509 | Counts **hold** (V); impact **misattributed**: 0.9 % on Greater-Than Nightmare, but 51 % (57,667 creates) and 43 % (70,111) of the Normal and Expert p95-rank requests. N6 gives 2.05 to 2.91x there with full parity | Opus `profile-gt.json`, `ab-n6-compare.txt`; Astra `cross-n6-normal.json` |
+| Finding 6: S-AV11 (jigsaw9 Expert seed 1111) is trapped in the unlimited tail; Luby fixes it | **Holds for the localized pathology** (V): grid 4 reaches the unlimited continuation and is censored in the native probes; tail-only S7 solves it in 339 to 341 ms in the recorded experiments. Non-tail forks retain their complete solutions, and the final returned puzzle matches the archived MS18e digest (`ce02aeaf…`). Early Luby changes the observed native solutions of forks 1, 5 and 6; the native solution of fork 4 was not retained, so its output change is not established by comparing null with a completed grid. The "11,800x" calculation is not a controlled per-grid speed ratio | Opus `fullgrid-sav11.json`; Astra `cross-tail.json`, `cross-tail-archive.json` |
+| Finding 7: Hell 1 leaves 1,984 / 1,839 / 1,813 points for the rest | **Arithmetic holds** (V) as integer bounds at E = 55 / 180 / 250 (quarter-point maxima 1,984.75 / 1,839.50 / 1,813.25, from the strict unrounded inequality below 3,599.5). It proves a narrow window, **not** that no exact Hell 1 puzzle exists | Opus `hell1-window.txt`; Astra `record-and-bound.json` |
+| Experiment 1 (profile) | **Reproduced** (V): top shares within about 4 points on the named requests | both profiles |
+| Experiment 2 (kernels) | Request-level effects and full parity **verified** (V); the audit's micro-benchmarks have no linked source and are not re-used | as Findings 1 to 3 |
+| Experiment 3 (Luby on S-AV11) | **Reproduced** to the backtrack (V) | as Finding 6 |
+| Experiment 4 (Hell 1 bound) | **Reproduced** (V), with the precision of Finding 7 | as Finding 7 |
 
-Shared verdict: timing eligibility becomes plausible for the large Nightmare cells; exact availability stays
-unmeasured. SM2 must report sample-origin and local-origin hits apart. S9 (bank) is the plan's fallback for cells that
-stay below 90 % after phase 3.
+The audit also missed two levers (V): the stuck bounded solves of the guided pass (51 to 60 % of the classic9 requests,
+38 % of Jigsaw and mega16, 19 % of sohei), which B1 addresses, and the Greater-Than model churn on Normal and Expert.
 
----
+### 3.3 Items N1 to N8 and B1 to B3
 
-## 4. Per plan item
+| Item | Verdict | v5 disposition |
+|---|---|---|
+| N1 finned-fish pruning | Equal-result when placed inside `finnedOf` after `spend`, with necessary conditions only (`pool <= size`, per-box forced covers) and the original cover order (V) | **Phase 1**, task T04 |
+| N2 Leftovers geometry | Equal-result only with interleaved unit-charge replay and the unchanged assignment enumeration (V) | **Phase 1**, T05; scratch pooling only by admission |
+| N3 ALS-XZ | Pair phase with digit masks and a peer lookup is equal-result (V); the prototype's enumerable `mask` broke the public record shape (`core/tests/suites/tech-als.test.js:422-431`) | **Phase 1**, T08, masks kept private, peer matrix keyed by geometry |
+| N4 intra-solve reuse | (1) forcingChain to forcingChainLong graph and adjacency: removable 4 to 17 % on three cells; reuse needs completed-only artifacts **and** a journal replay of the guard prefix (V, counterexample in 6.2); (2) alsXz to sueDeCoq: unmeasured; (3) nishio to nishioDeep: 0.5 % | (1) **phase 1, conditional** (T13: admission, then the corrected replay); (2) parked; (3) rejected |
+| N5 grouped construction | The measured adjacency phase, which contains the repeated occurrence scan, is at most about 2.2 % of the named requests (V); scratch allocation and key representation are not separately priced; the exact cap prediction (N5a) gave about 1.00 to 1.05x (V) | **By admission only** (T14 profile) |
+| N6 shared model data | Equal-result for Greater-Than sign variants with an explicit immutable geometry identity; Killer excluded (cage units change incidence, `killer.js:407-419`) (V) | **Phase 1**, T06 and T07 |
+| N7 distributed guided pool | Result-identical only with one ordered evaluator that consumes every candidate, RNG draw, target, keeper update, event and check in order; Greater-Than's `digSigns` and Killer's cage search are outside it (V) | **By admission only** (T14), then its own costed plan and the pool gates |
+| N8 local-search abort | Abortable ratings cost at most 2.2 % (Jigsaw Nightmare 117.5 ms; none on classic9 Nightmare or Hell 1) (V); an early stop changes checks and budget outcomes, so it could only ship under a version | **Parked**; no test-only bypass |
+| B1 predictive bounded abort | Sound for the ordinary bounded oracles because the ladder is weight-ordered (`technique-weights.test.js:46-66`) and the score never falls when a step is added (V): 0 of 10,007 in-band bounded solves reached the stop point; puzzle, rating, exact, attempts and work equal on 13 of 13 requests; the dig log differs on 6 and check counts on 10. With an inherited node budget it can turn a failure into a completed result (V, Astra's classic9 Nightmare 3781267577 at limit 276,269) | **Phase 2, generator version 2** (IG-S-Q04), T15 and T16, activated in T18; not for Greater-Than's `solveWithin`, canonical ratings, local search or refinement |
+| B2 Luby restarts and Jigsaw threshold 200 | Fixes S-AV11, but the 200-based schedules change about one fifth of the measured Jigsaw generation grids (491 of 2,480 for constant 200, 488 for Luby 200). Six regression seeds have a changed first grid, putting twelve normal/master recipes at risk; the number of changed selected-puzzle hashes is not measured. The ordinary-grid saving is about 1.3 ms per grid in that experiment, not a whole-request speed factor (V) | **Replaced by S7-tail** (phase 2, T17): restarts 0 to 49 unchanged, then threshold x Luby, a total ceiling and an explicit unknown outcome: 0 of 21,978 grid pairs and 0 of 3,969 model pairs change (V) |
+| B3 complete S6 | Valid: checkpoints should include ordinary completed samples and keeper improvements, and a pool's best received checkpoint (V, `digger.js:1461-1511, 2148-2165`; `gen.worker.js:194-212` posts none today) | **Folded into S6**, phase 2, T19 and T20, if OD-S2 is approved |
 
-| Item | Expected gain (both analysts) | Same puzzles? | Main risks | Measure before / after |
-|---|---|---|---|---|
-| S1 frontier dig | time per sample divided by about 1 (81 cells), 1.2 (144), 1.5 - 2 (multigrids), 3 (mega16); range 0.6 - 8. Hit rate p unmeasured | no: new algorithm version (OD-S1) | §5 items 3 to 5; the ladder of floors re-tests refused groups; scope by level and Killer (IG-S-Q11) | before: SM1 profiles, restricted-floor probes and SM2 (p and time per sample against each current kind); after: qualification of every changed cell |
-| S2 early exit | inside S1's divisor; shortens accepted floor tests only, not refused fixpoints, DFS or verification | no | candidate restoration; `assumeUniqueness: false` | SM2, S1 alone against S1 + S2 |
-| S3 event-driven ladder | x 1.3 - 1.65 on solve work (1.0 - 2.75); the plan's 3 - 10 x is for the non-chain part only | only with cap parity (virtual budget checks) | §5 item 1; footprints of placements, Nishio, Rule of 45, inequality chains | before: SM4 with the check sequence; time per solve on 81, 144, 256 cells |
-| S4 monotone exit | x 1.0 - 1.1 on bounded removal oracles only | the boolean refusal yes; dig-log reasons change | §5 item 2 | SM4; IG-S-Q04 |
-| S5a attempts on workers | x 2.8 - 3.0 on 8- and 4-attempt boards; x 1.7 - 1.8 on two-attempt boards | yes, by ordered merge, on uncensored requests | §5 item 7; qualification is serial | SM5 at 1, 2, 4 workers; IG-S-Q02 |
-| S5b samples on workers | x 3 on the samples; nothing on the local search | no | quota ownership; model transfer with cage and inequality setup (`pipeline.js:269-365`) | SM5, samples and local search timed apart |
-| S6 anytime result | none on compute; a puzzle at the guard only from a complete verified checkpoint, otherwise still no result | behaviour change, device-dependent | §5 item 8 | time-guard tests; IG-S-Q13 |
-| S7 bounds | tails only; the stage behind the 325 s Jigsaw request is unknown | no where it triggers: version | §5 item 9 | SM3; IG-S-Q07 |
-| S8 stock | perceived time on a stock hit only | yes | `SG.cache` already pre-generates; stale `COSTS`; explicit seeds never served | hit ratio and latency; IG-S-Q14 |
-| S9 seed bank | one to a few ratings per request, about 0.05 - 0.25 s on the large boards (Astra) | content (OD-S3) | §5 item 6; finite diversity; bank version in the identity | bank acceptance; IG-S-Q15 |
-| S10 WebAssembly | x 1.2 - 2 on the remaining kernel share; likely below the plan's 1.5 x whole-request gate | only with DFS and chain check accounting | §5 item 1 (DFS guards) | SM1 after phase 3 |
+## 4. Verdicts on plan-v4 items
 
----
+| v4 item | Verdict | v5 disposition |
+|---|---|---|
+| Version field, history v2, wire v2 (IG-S-Q01) | Still required before any search change. Scope is larger than v4 said (V): batch print and export regenerate history entries (`export.js:775-812`); the Player rejects another `format` (`player/js/ui/importer.js:456-468`) and keeps only listed fields (`:644-663`) | **Phase 1**, T09 to T12; exchange format stays `sudoku-generator/v1`, provenance additive |
+| S5a selective attempt pool (IG-S-D1) | Cannot accelerate a request that is exact on attempt one, as several measured high-time requests are; may help multi-attempt tails (V) | **By admission only**; IG-S-D1 stays the policy if a pool is built |
+| S6 anytime result (OD-S2) | Valuable independent of any pool: a validated candidate can exist when the request ends at its guard (V) | **Phase 2** (T19, T20) if the owner approves Q-IG5-3 |
+| S7 full-grid ceiling (IG-S-Q07) | Needed; sized now by the census | **S7-tail** in version 2 (T17) |
+| S4 monotone-score exit | B1 stops before the expensive step, S4 after it | **Superseded by B1** |
+| K2 trail and undo | No profile share measured | **Parked** (admission) |
+| K4 true-floor diagnostic (IG-S-D3) | The window arithmetic narrows the hypothesis but proves nothing about supply | **Kept** as the bounded Hell 1 diagnosis (T21), no production filter |
+| S5b, S8, S9, S10, K1 | Unchanged | **Parked** as in v4 |
+| S1, S2, cheap S3, K3, K5 | Unchanged | **Dropped** as in v4 |
+| Harness repair (IG-S-D2) and frozen round F0 to F6 (IG-S-D5) | The old adapters serve S5a, S1 and S3 on a pre-freeze source; their proof obligations still apply | **Realised by plan v5's tasks** (plan 4.2 maps each step); an amendment the owner must confirm (Q-IG5-1) |
+| OD-S4 attempt sweep | No named 81-cell failure | Not reopened |
 
-## 5. Correctness risks, merged
+## 5. Agreements
 
-1. **Budget-check identity (S3, S10).** `OBJECTIVE_STEPS` (100,000; `digger.js:659, 711-728`) and Killer's
-   `ANALYSIS_NODES` slices for layout ratings (`generator/js/variants/killer.js:469, 483-490, 836-854`) count the
-   finders' `budget.check()` calls, which S3's skipped scopes change. `REPAIR_NODES` (`killer.js:471, 695-745`) and
-   `UNIQUE_NODES` (`digger.js:653`) count DFS work: S10 reaches them, S3 does not. Equal traces under an unlimited budget
-   do not prove equal capped generation: keep virtual charges and failure boundaries, or move the change under the
-   version.
-2. **S4 changes refusal reasons** (`techniques` becomes `tooHard`) in the dig log and Generation Steps, which the
-   regression hashes do not cover.
-3. **S1 soundness.** Floor tests run with `assumeUniqueness: false` (`digger.js:293-316`); a capped uniqueness count is
-   "unknown", never "not unique, final" (Killer already returns `unknown`, `killer.js:522`); frontier entries are
-   validated against an explicit reference parent; restored candidates need their support recomputed from all givens
-   (`core/js/engine/constraints.js:353-390`); an empty tier has no frontier (keep the vacuous treatment); exactness
-   still comes only from the canonical rating and `requiredOf`.
-4. **S1 reaches Killer's cell dig** through `digStage` (`killer.js:1010-1019`): Killer's puzzles change unless it is
-   excluded, while its structure work may dominate its time (the complete split is not measured).
-5. **Replay.** A new frontier pass would be labelled `random` (`generator/js/engine/replay.js:372-376`) and tell the
-   wrong generation story; the `random` first-pass check at `replay.js:180` belongs to Killer's rebuilt log only. Wires
-   G09-G13 and analyses G01-G14 change with the version.
-6. **S9 transformations.** Row and band permutations break Killer cage connectivity (`killer.js:212`, `isConnected`
-   `killer.js:528`) and Greater-Than sign adjacency (`generator/js/variants/greater-than.js:21`). Only geometric
-   symmetries keep both, or each derived puzzle must be validated.
-7. **S5 pool.** The ordered merge must reproduce "first strictly better", the keeper and its `unsound` warning;
-   per-attempt keepers count more candidates; `file://` keeps one lane; the 120 s guard counts active worker time today.
-8. **S6.** A device-dependent result breaks the cache's background regeneration (`generator/js/ui/cache.js:5-13`) and
-   history picks; an absent wire `exact` reads as false (`generator/js/engine/pipeline.js:336-351`); the keeper's state
-   is private to a worker, and terminating the worker cannot recover it.
-9. **S7.** A ceiling that never triggers on the corpus still changes other seeds; the full-grid search is unlimited from
-   its 50th restart (`generator/js/engine/full-grid.js:241-261`), so the total must be bounded.
-10. **Versions and storage.** No generator-algorithm version exists in history (configuration only), the cache key or
-    the wires (version 1); the 20-entry cache (`cache.js:49`) cannot back the 100-entry history (`history.js:20`).
+1. **Baseline:** the frozen MS18c record replaces plan v4's MS07e checkpoint; early-stopped cohorts are not passes.
+2. **Order:** serial equal-result kernels before any pool; provenance before any search change (IG-S-Q01).
+3. **Contract:** plan v4 3.1 (IG-S-Q19) stands and is made precise: an equal-result change keeps per finder call the
+   complete Findings and their order, work units, local caps, `capHit`, observer records, public return shapes, the
+   ordered finder-tagged `ctx.check()` sequence and the published prefix when the parent stops at any check ordinal;
+   per request the puzzle, the full rating, exact, attempts, work, warnings, target and the structured dig log.
+   A result ended by a cap or a budget is never reused, and a generator version cannot waive the intrinsic contract.
+4. **N1, N2, N3, N6** are phase-1 work with the designs of section 3.3; N6 uses an explicit immutable geometry identity
+   and keeps sign- and cage-dependent data per model.
+5. **N4** (graph and adjacency only) is conditional, late in phase 1, completed-only, with a guard-prefix journal.
+6. **N5, N5a, N7, N8, K2, S5a** enter only through the post-phase-1 admission profile, by the admission formula of
+   plan v4 5.4.
+7. **B1 and S7-tail** form generator version 2, staged on an unreleased path and activated once, after provenance.
+8. **S6 with B3** in phase 2 if the owner approves, independent of any pool.
+9. **Hell 1** stays unoffered with a small bounded diagnosis (IG-S-D3); the formula proves no impossibility.
+10. **Hashes:** the 520 regression hashes cover givens, solution and structure only (`perf-helper.js:187-198`); ratings,
+    dig logs and checks are compared separately by the harness; hash checks are explicitly authorized check-only runs;
+    hashes change only by an explicit artifact task.
+11. **Requalification:** one complete current-source run of the unchanged protocol; the merger requires the full 15 x 9
+    matrix, jobs four and the current source identity (`generator/tests/fixtures/qualification-records.js:427-432,
+    483-492, 535-544`), so a partial publication would be a protocol change.
+12. **Neon's method:** time shares are not machine invariants; projections stack overlapping savings.
 
----
+## 6. Disagreements resolved
 
-## 6. Measurement plan
+### 6.1 B2 against S7-tail
 
-In this order; nothing here has been run.
+SA-Astra first kept a total ceiling mandatory with Luby 200 as a named Jigsaw candidate and constant 200 as its
+control; SA-Opus proposed to bound only the tail after restart 50. Evidence (V): on all 2,480 Jigsaw generation grids
+of the MS18c seeds the 200-based schedules change 19.7 to 19.8 % of the grids for about 1.3 ms per grid, while the
+tail bound changes none (`sa-opus/logs/fullgrid-compare-jigsaw9.json`); SA-Astra's two-arm census confirms 21,978 of
+21,978 grid pairs and 3,969 of 3,969 model pairs equal, Jigsaw layouts included, and that the S-AV11 result is the
+archived puzzle. **Resolved:** S7-tail (SA-Astra changed its recommendation). A from-start restart experiment is not
+part of the plan.
 
-1. **Freeze** on the final difficulty-v3 catalogue (after MS18e) and record the identities: engine, catalogue, rating,
-   cache, attempts, allowance, target policy, offered cells.
-2. **SM1** profiles today's oracle, proposal, rating and local-search paths per sample kind and stage, with budget
-   checks per solve; for the local search, `firstShallowAt`, the cap reason, ratings and proposals (the 256 allowance
-   starts only after the first shallow state; a frontier may push the local search towards the 1,024-rating ceiling).
-   Restricted-floor and prefix probes then estimate the new test costs (accepted and refused floor tests per floor
-   level, DFS checks) without any production S1 integration.
-3. **SM2 early.** Opus: in phase 0; Astra: a small S1 and S2 feasibility prototype before the S3 rewrite. Both: p and
-   time per sample against each current kind and a proposal-only control; sample-origin and local-origin hits apart.
-   Gate: Opus, a per-cell break-even gain; Astra, absolute verified hits per CPU and wall second with seed-clustered
-   uncertainty and non-inferiority controls, as an early feasibility gate beside, not instead of, request-level
-   qualification. Not the plan's ratio over zero observed hits.
-4. **SM4**: S3 equality of steps and of the budget-check sequence, with guard-binding cases (the mega16 Hell 2 request
-   that `OBJECTIVE_STEPS` cut from 106 s to 8 s, Killer Expert layouts).
-5. **SM5**: 1, 2 and 4 workers; on mega16 (two attempts), samples and local search timed apart; cancellation, memory,
-   cold and warm.
-6. **SM3**: the stage of the 325 s Jigsaw Expert request.
-7. **More attempts (OD-S4)**: classic9 and wordoku Nightmare with 16, 32 and 64 attempts after phase 2, judged on p95
-   time and exact hits; decide the UI's 20-attempt ceiling and recipe compatibility first.
-8. **Greater-Than**: MS05e's miss predicate, whole-pass cost and local work, measured before any sign guidance (§7).
+### 6.2 N4: capped reuse, the replay contract and the phase
 
-The 88 % (Opus) and 73 % (Astra) OD-S4 figures are contrasting sensitivities, not predictions; both analysts support
-the sweep, and the two gate forms can be reported side by side.
+SA-Opus first replayed constructions ended by their own cap and replayed only the check count; SA-Astra required
+completed-only artifacts and a conditional placement. SA-Opus withdrew capped reuse in its cross-review: the measured
+`n4a`, which only changes cache eligibility and still uses the count-only replay, retained a similar nominal gain
+(Killer Hell 2 1.26 to 1.31x, Greater-Than Nightmare 1.11x after N1 to N3). SA-Astra then showed (V) that
+completed-only is not enough: on a blank classic4 board, after forcingChain built a complete graph (2,144 work units,
+10 checks), a parent stop at check 3 or 4 of forcingChainLong gives the reference record `construction 256` or `512`,
+graph `incomplete`, and the replay `construction 0`, graph `skipped`, because the replay calls `ctx.check()` outside
+`buildGraph`'s handler (`tech-chain.js:1272-1287, 1664-1680, 1706-1755`; `sa-astra/cross-contracts.json`,
+`cross-contracts-pinned.json`). Both return null, so no unsound elimination, but the work record differs.
+**Resolved:** N4 caches completed constructions only and replays a journal of each check's work position, returning
+exactly what `buildGraph` returns when the parent fails at that check; it is the last, conditional kernel of phase 1.
+No retained measurement establishes the journal design's factor; its admission is a new measurement on the source at
+T13 entry, journal overhead included, and no result of the old count-only N4/n4a replay satisfies it.
 
----
+### 6.3 N5 and N5a
 
-## 7. Interaction with difficulty-v3
+Resolved: N5 and N5a are admission-only. The measured adjacency phase, which contains the repeated occurrence scan, is
+at most about 2.2 % in the named requests; scratch allocation and key representation are not separately priced. N5a's
+current measured request factors are about 1.00 to 1.05x. These results justify neither a mandatory N5 rewrite nor a
+universal 2.2 % ceiling on all possible N5 work. T14 can admit a separately costed, proved candidate only from a
+material eligible share.
 
-- **The baseline moves.** MS06 adds the target policy and `tierUsed`; MS07 changes tiers and weights
-  (`forcingChainLong` 1,400 in the Nightmare tier, `nishioDeep` 2,600 for Hell 1; the Nightmare score window widens from
-  about 220 to about 590 points, which may move p more than S1 does); MS08 to MS16 add about 14 finders; MS17b moves
-  rating and cache to version 3. Every "today" above is the committed evidence as analysed at `f7be90f`; `ef8a9cc`
-  changes no runtime file. Factors transfer better than seconds; SM1 re-measures the baseline.
-- **No generator-version field.** History stores configurations only, the cache key has no algorithm, the wires are
-  version 1. OD-S1 needs a home for the version (IG-S-Q01) before phase 3, and before S6 or S7 ship. The rating version 3
-  stays separate from the generator, bank and stock versions.
-- **MS05e and CV6-05: committed in `ef8a9cc`, read by Opus only.** Fable's answer today (CV6-05, Q1(b), now in
-  `docs/difficulty-v3/clarifications-resolved.md`) set aside MS05e's guided sign pool for Greater-Than. The report
-  `docs/difficulty-v3/cv6-guided-sign-dig-2026-11-14.md`, its evidence `docs/difficulty-v3/evidence/MS05e/` (with the
-  set-aside candidate `candidate-pool-4.patch`) and the difficulty-v3 SA1 review
-  `docs/difficulty-v3/claude-opus-5.5/11-review-of-ms05e.md` are committed in `ef8a9cc`, after these analyses. Their
-  recorded "before" and restored source is `f7be90f` (`greater-than.js` `24dbbe37...`, engine `a073f9bd...`), the
-  source these analyses were made against; the set-aside candidate is `greater-than.js` `daecf790...`
-  (`SIGN_POOL = 4`). Astra has not reviewed this evidence and endorses no number from it. What it records, as far as it
-  bears on the plan:
-  - *Whole-pass cost.* Rating `SIGN_POOL` candidates per removal raised the sign ratings per removal from 1.15 to 4.0,
-    7.8 and 14.9 (pools 4, 8, 16) and the oracle calls per request on Normal 300-319 by 4.5, 5.8 and 9.4 times. Normal
-    CV6 p95 went from 5.2 to 17.0 s and Nightmare CV6 from 19.2 to 40.4 s, while the dug samples per exact request fell
-    on most cohorts (by up to about half at pool 16) and rose on some. The shared lesson: price complete passes,
-    escalations and rejected work against the exact outcome, as §2 does for S1.
-  - *End states of the misses (IR23).* On Greater-Than Normal 300-319, 83 of 376 misses (22.1 %) ended below the band at
-    the clue floor; 187 (49.7 %) were setups already two or more clues above the floor; 85 (22.6 %) followed a tune
-    reveal; 21 (5.6 %) were shallow. CV6-05 concludes that the sign-only repair "was aimed at a fifth of the problem".
-    Astra cautions that end-state shares are not intervention coverage: a sign change can affect other categories too.
-    What holds the setup clues is not measured.
-  - *Where the time went.* In that cohort the sample digs took 10.6 s of 39.7 s, and the requests that had a local search
-    running to the proposal cap (21 such searches at 32,768 proposals) took 95 % of the cohort's time: request-group
-    time, not local-stage time. This does not establish a finder, DFS or proposal split, nor rank S3, S5a or S7 above a
-    dig change that avoids entering the continuation.
-  - *The target.* Under CV6-05 the sign dig transports the target and does not consume it, so S1's `deepen` with MS06's
-    target policy does not reach Greater-Than's sign strategy.
-  - *IR29's lever* (count uniqueness only after a bounded solve gets stuck) was not authorised in difficulty-v3.
-    Greater-Than's `solveWithin` already solves with `assumeUniqueness: false`
-    (`generator/js/variants/greater-than.js:192-199`), so a sound-solve-first order can be tested; IG-S-Q16 asks
-    whether it belongs in this feature.
+### 6.4 N6 target
 
----
+SA-Astra priced model creation on Greater-Than Nightmare (0.9 % and 5.7 %); SA-Opus measured 43 to 51 % on Normal and
+Expert. **Resolved:** N6 is retargeted to Greater-Than Normal and Expert; SA-Astra's independent Normal pair
+(2999932227: 57,667 to 1 model creates, 1,248,403 checks in both arms, 9.48 to 3.26 s) confirms it.
 
-## 8. Corrections to the phase-1 and phase-2 files
+### 6.5 N7 and S5a
 
-- **Opus.** `replay.js:180` is Killer's rebuilt-log check, not a general rejection of new passes; `REPAIR_NODES` counts
-  DFS work, not finder checks; the minimum technique term of a one-Nishio puzzle is 2,125, not 2,135; S4 cannot act on
-  canonical local ratings (repriced here with S3 alone on the local search); the plan's S9 list is not
-  validity-preserving for Killer and Greater-Than; the 88 % for more attempts is a median-time sensitivity and needs
-  more than the UI's 20 attempts; SM1's counters alone do not measure the new floor-test costs (restricted-floor probes
-  and SM2 do); S1's "cost 1 to 3 times" was a divisor; "Killer's time is structure work" is not measured; MS05e's 22 % and
-  95 % are end-state and request-group shares, not intervention coverage or stage time.
-- **Astra.** The S1 + S2 divisors of 5 to 8 (now about 1 to 3), the pool on the serial local search of two-attempt
-  boards (now at most 2), and classic9's sample share (0.65 assumed; now 0.53, a fitted projection).
+Same in substance: conditional after the profile of the faster engine. **Resolved:** admission candidates (T14).
+
+### 6.6 N8
+
+SA-Astra first placed N8 in the versioned bundle; SA-Opus dropped it. **Resolved:** parked; reopened only by a new
+material residual profile, and then only under a version.
+
+### 6.7 B1: conditional or admitted, and its claim
+
+SA-Astra first left B1 conditional on a later profile; SA-Opus treated the evidence as sufficient. **Resolved:** B1 is in
+the version-2 bundle (both). Its claim is narrowed (SA-Opus accepted): on completed runs not bound by an inherited guard,
+B1 keeps the puzzle and changes only refusal reasons; inherited count, time or cancellation outcomes may differ.
+IG-S-Q04 already classifies it as a version change, so SA-Opus's supervisor question was withdrawn.
+
+### 6.8 S6 timing
+
+SA-Opus first deferred S6 to a conditional phase 4; SA-Astra kept it in the behaviour delivery. **Resolved:** phase 2 if
+the owner approves OD-S2, independent of any pool, for slow devices and exceptional seeds that a desktop requalification
+does not measure.
+
+### 6.9 Plan v4's harness repair and staged round (IG-S-D2, IG-S-D5)
+
+SA-Opus first proposed to replace them; SA-Astra required their proof obligations. **Resolved:** a lean current-source
+harness replaces the repair of unused adapters, and every F0 to F6 obligation keeps a place (plan 4.2), including the
+kernel gate's CPU statistic and cold-wall reporting (IG-S-Q27) and F2/F5b's held-out cohorts of 20 or more if a pool is
+ever built. The owner must confirm this reading (Q-IG5-1) because it amends two recorded decisions.
+
+### 6.10 Hell 1
+
+SA-Opus first proposed to hand Hell 1 to the rating feature without diagnosis; SA-Astra kept IG-S-D3. **Resolved:** the
+bounded diagnosis stays (T21); the later route is an owner gate after its report.
+
+### 6.11 Smaller points
+
+- **Version field phase:** phase 1, as IG-S-Q01 says (SA-Opus had phase 2a).
+- **E0 harness:** an ordered finder-tagged check transcript with boundary injections, not a check total (SA-Opus
+  accepted); the comparer must fail on missing, extra or duplicate keys and exit non-zero on any difference (SA-Opus's
+  `ab-compare.js:25-33` intersected the cohorts and always exited 0; its saved cohorts were checked complete by SA-Astra).
+- **Kernel thresholds:** plan v4's defaults (1.15 medium, 1.5 large, controls at least 0.95) with targets, controls and
+  any smaller declared threshold frozen in the plan before confirmation (plan 4.3).
+
+## 7. Corrections each SA accepted
+
+| SA | Statement | Correction |
+|---|---|---|
+| Opus | N4's check-count replay is equal-result; capped constructions may be replayed | Withdrawn: completed-only plus guard-prefix journal (6.2) |
+| Opus | N3 records carry `mask` | Masks stay private; the public record shape is unchanged |
+| Opus | "B1 keeps every puzzle"; only tail seeds can change outcomes | Narrowed to completed, non-guard-bound runs; an equal-result speed-up can also turn a timeout into a hit |
+| Opus | B2 changes "every Jigsaw puzzle"; "S-AV11 changes" | About one Jigsaw generation grid in five, with twelve normal/master regression recipes at risk (changed selected-puzzle hashes not measured); S-AV11 returns the archived puzzle, only its internal path changes |
+| Opus | "At least 93 %" | At least 90 % observed (diagonalX Expert 92.5 %); nine cells stands |
+| Opus | Hell 1 limits as universal integers | Integer bounds at the stated E; quarter-point maxima; strict unrounded inequality |
+| Opus | The reference-only census proves grid parity | It implied it from the source; SA-Astra's two-arm census is the direct proof for this corpus |
+| Opus | All caches are WeakMap-owned | The N4 prototype held a strong global entry; ownership and cleanup must be specified |
+| Opus | 3.96 s of incomplete constructions; Killer Hell 2 "needs N5a" | 3.96 s is all constructions; N5a gives 1.00 to 1.05x; Killer Hell 2 stays over budget (about 11.3 s at its p95 rank) |
+| Opus | Kernel gate without CPU and cold wall | IG-S-Q27's CPU statistic and cold-wall reporting kept |
+| Astra | B2 from the first restart pursued | Tail-only S7 adopted (6.1) |
+| Astra | N5 mandatory | Admission only (6.3) |
+| Astra | Greater-Than model churn priced on Nightmare only | Retargeted to Normal and Expert (6.4) |
+| Astra | B1 conditional; N8 a versioned task | B1 admitted; N8 parked (6.6, 6.7) |
+| Both | Localization versus historical timing | The later probes establish the pathological fork. They do not establish an exact per-grid fraction of the archived sum or a controlled 11,800x speedup |
+| Astra | IG5-A-Q02 asks to approve "the S7/B2 and B1/N8 bundle" without naming what changes | Q-IG5-2 states which outputs change |
+
+## 8. SA-Astra's review of the first draft
+
+SA-Astra reviewed the first draft of this report, the plan and the questions
+([round-1-draft-review.md](sa-astra/round-1-draft-review.md); file-only checks in
+`evidence/sa-astra/draft-review-checks.cjs` and `draft-review-evidence.json`). SA-Opus checked the decisive facts
+against the repository (the MS16 and MS18e costs, the manual suite inventory, the history key, the cache key, the
+worker's active-time budget, `withRequestedLevel`, `PERF_TARGETS` and the new-cell rule) and took in all ten findings.
+
+| # | Finding | Severity | Taken in |
+|---|---|---|---|
+| 1 | The 3 to 4 hour envelope was not a defensible authorization price (MS16's complete 520 run took 380.8 s, MS18e's quick pair 673.839 s; the kernel table alone means hundreds of fresh-process executions) | blocking | Plan 8.3 is a priced-manifest gate: foundation self-checks, the campaign after T03 and the qualification each priced and approved by the owner; Q-IG5-1 and Q-IG5-4 reworded; the D2/D5 rows |
+| 2 | "Held-out MS18c seeds excluding those used by either analysis" leaves none; ABBA reduction, extension, failure and hidden-level rules unspecified; N4 admission on the wrong source | blocking | Fresh derived confirmation seeds, slot ratio, extension, missing-result rules (plan 4.3); request protocol with `withRequestedLevel` (4.2); finite boundary manifest; N4 admission at T13 entry with the full journal; fresh Hell 1 diagnostic seeds |
+| 3 | `difficulty` and `jigsaw` named as quick gates are manual suites | blocking | T-9 and T-10 name quick suites only; selector classification rule in 8.4 |
+| 4 | History identity, persistence, restore and provenance contract incomplete | blocking | Plan 4.5: identity with result mode, JSON codec, restore through `app.showResult`, storage keys, legacy provenance omitted, timed-seed rule in both apps; cache key adds the rating version; T-8 cases; Q-IG5-1 discloses the compact replay |
+| 5 | S6 tie rule and clock policy not explicit | blocking | One tuple comparator, whole-tuple improvements, request start defined (plan 4.7); T-11 cases; Q-IG5-3 discloses the active-time to wall-time change |
+| 6 | Publication data incomplete | blocking | `PERF_TARGETS` alignment under the new-cell rule and separate measured and publication identities (plan 4.9, T23); Q-IG5-4 |
+| 7 | Overclaimed evidence: 99.8 % share, grid-4 output change, twelve hash changes, corrected N4 factor, first-attempt majority, option (c) | blocking | Finding 6, B2, 6.2, the summary, plan 3.1 and 3.4, Q-IG5-1 and Q-IG5-2 corrected as written by SA-Astra |
+| 8 | N5 attribution too broad | non-blocking | 3.3 and 6.3 reworded; admission recheck on the implementation source (plan 4.3, O-1) |
+| 9 | Task dependencies assumed every owner choice | non-blocking | Conditional dependencies (plan 8.2), B-3 reworded, T15 and T17 inputs, `fullGrid.limit` text |
+| 10 | Source terminology and gate choices | non-blocking | Worker wording (plan 3.3, 4.11), N3 `maskOf`, N4 failure shape, N3 targets (diagonalX Expert now a control), section 9 below |
+
+## 9. Remaining disagreements
+
+None. Both SAs accept the resolutions of sections 6 and 8. Review findings are first resolved by the SAs. Only a
+substantive disagreement that remains unresolved is escalated to the supervisor; owner scope, budget and behaviour
+choices remain with the owner.
+
+## 10. Questions and later gates
+
+Owner questions, in [clarifications.md](clarifications.md):
+
+- **Q-IG5-1:** scope and order of plan v5, amending IG-S-D2 and IG-S-D5; validation priced by separate manifests.
+- **Q-IG5-2:** OD-S1, generator version 2 = B1 + S7-tail.
+- **Q-IG5-3:** OD-S2, the anytime (time-limited) result at the 120 s guard, with the request-wall clock in every mode.
+- **Q-IG5-4:** one complete requalification after the approved changes, then publication.
+
+Later owner gates (not questions now): the priced manifests of plan 8.3 (foundation self-checks, the validation campaign
+after T03, the qualification before T22); pool enablement (IG-S-D1) only if S5a or N7 is admitted; the Hell 1 route
+(OD-S3) after the diagnosis T21. Withdrawn: SA-Opus Q-V5-02 (answered by IG-S-Q04), Q-V5-05 (superseded by IG-S-D3)
+and Q-V5-06 (merged into Q-IG5-3).
+
+## 11. Evidence index
+
+| Topic | SA-Opus (`evidence/sa-opus/`) | SA-Astra (`evidence/sa-astra/`) |
+|---|---|---|
+| Loader and prototypes | `lib/engine.js`, `lib/patches.js` | `engine-loader.cjs`, `kernel-transforms.cjs` |
+| Profiles | `logs/profile-ref.json`, `logs/profile-gt.json`, `logs/b1-profile.json` | `profile-*-direct.json`, `states-*-direct.json` |
+| N1 to N4 parity | `logs/ab-n1-*`, `logs/ab-n123-*`, `logs/ab-n1234-*`, `logs/ab-n123-4a-5a-*` | `parity-fish.json`, `parity-leftovers.json`, `parity-als.json`, `request-pair-*.json` |
+| N4 guard prefix, N3 shape, B1 budget | — | `cross-review-probes.cjs`, `cross-contracts.json`, `cross-contracts-pinned.json`, `cross-opus-patch-input.json` |
+| N6 | `logs/ab-n6-*`, `logs/plain-p50-*.jsonl` | `cross-n6-normal.json` |
+| B1 | `logs/ab-b1-*`, `logs/b1-profile.json` | `cross-contracts.json` |
+| Timing | `logs/plain-p50-*.jsonl`, `logs/plain-p95-*.jsonl`, `logs/xr-plain-*.jsonl` | `request-pairs.txt`, `kernel-and-restart-runs.txt` |
+| Full grid | `logs/fullgrid-sav11.json`, `logs/fullgrid-census-*.json`, `logs/fullgrid-compare-jigsaw9.json`, `logs/fullgrid-regression-seeds.json` | `restarts.json`, `cross-census.json`, `cross-fullgrid-census.cjs`, `cross-tail.json`, `cross-tail-archive.json` |
+| Hell 1 | `logs/hell1-window.txt` | `record-and-bound.json` |
+| Records and comparer | `ab-compare.js`, `check-regression.js` | `cross-records.json`, `cross-comparator-*.json`, `cross-review-verification.json` |
+| Review of the first draft | — | `draft-review-checks.cjs`, `draft-review-evidence.json`, `draft-review-verification.json` |

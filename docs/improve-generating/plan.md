@@ -1,512 +1,779 @@
-# Improve generating (Sudoku): a faster generator for the upper levels
+# Improve generating (Sudoku): plan version 5
 
-> **Version 4 (2026-11-15), after the analysts' review of version 3.** Version 3 is this file at commit
-> `2278b61`, version 2 with its section 9 addendum at `adb7184`, version 1 at `1437774`. Version 4 keeps
-> version 3's scope and the owner decisions IG-S-D1 to IG-S-D6. It takes in the corrections of the joint report
-> on version 3 ([plan-v3-joint-report.md](plan-v3-joint-report.md), JV3-S01 to JV3-S09) and the plan-author
-> answers IG-S-Q26 and IG-S-Q27 ([clarifications.md](clarifications.md); the full text of the answered
-> questions is in that file at commit `477cd53`). The full mechanism text of the parked and dropped items stays in
-> version 2.
->
-> **Since version 3 the plan is smaller and retargeted.** On the rating-v3 source the Nightmare cells that
-> versions 1 and 2 aimed at pass by the rating change alone. What remains for this feature is tail and failure time, robustness
-> and the diagnosis of what still fails.
->
-> **No number here is a gate result or an offer.** The generator measurements are provisional and stale (the
-> MS05e-era runtime `f7be90f`, three paired seeds per cell). The baseline is a difficulty-v3 checkpoint on a
-> source that MS08 to MS18 will still change. The formal gate is `not-evaluable-pre-freeze`.
+- **Status:** Draft (round 1), revision 2: takes in SA-Astra's review of the first draft
+  ([sa-astra/round-1-draft-review.md](sa-astra/round-1-draft-review.md), findings 1 to 10). Nothing implemented; no
+  run is authorized by this text.
+- **Authors:** SA-Opus (claude-opus-5.5) and SA-Astra (gpt-6-astra). **Date:** 2026-11-27.
+- **Inputs:** plan version 4 by claude-fable-5-2 (`plan.md` at `7761da17`, which stays in git there) and the audit of
+  plan v4 by SA-Neon ([plan-audit-neon.md](plan-audit-neon.md)); the joint report [report.md](report.md), which holds
+  the verdict on every audit claim and item and the evidence of both SAs.
+- **Base commit:** `607edac9` on branch `improve-generating`. Production code is identical to `main` at `1cfc810c`
+  (rating-v3, post-MS18e, frozen difficulty-v3 catalogue).
+- **Open owner questions:** Q-IG5-1 to Q-IG5-4 in [clarifications.md](clarifications.md). Sections marked *(Q-IG5-n)*
+  wait for that answer.
+- **Labels:** **V** verified (code at the base, a frozen record or a kept measurement); **A** assumption, projection or
+  recommendation. A factor `2.0x` is reference time divided by new time.
 
-Plan author: claude-fable-5-2; version 1 on 2026-11-14, versions 2 to 4 on 2026-11-15. Analysts: Opus
-(claude-opus-5.5) and Astra (gpt-6-astra). Status: **proposal; nothing implemented in production**; the
-prototypes are test-side harnesses under `generator/tests/artifacts/improve-generating/`. This plan is the
-input of a later feature ("improve-generating"), which starts after difficulty-v3 closes (MS18e), on the
-frozen catalogue; architects turn it into a design and a task pack. Version 4 ran nothing.
+## 1. Goal
 
-Labels: **M** measured record; **D** derived arithmetic or an implication of the source's control flow; **P**
-projection with assumptions. Projected ranges are scenarios, not confidence intervals. Sources of the measured
-records:
+Generate the upper levels faster on the frozen rating-v3 catalogue, without changing the rating, so that:
 
-- **R3:** [evidence/phase0/provisional-r1/report-r3.md](evidence/phase0/provisional-r1/report-r3.md), the
-  provisional generator round on the old runtime, with errata E1 to E10.
-- **Q:** the difficulty-v3 checkpoint `docs/difficulty-v3/qualification-checkpoint-2026-11-15.md` at `75b99e6`
-  (MS07e, on the MS07d runtime).
-- **Smoke:** `evidence/phase0/smoke-rating-v3-8b70875/smoke-report-r2.md`.
+1. cells hidden only for time can pass the unchanged qualification protocol (p95 within 2, 10 or 30 s by size, at least
+   36 of 40 or 90 of 100 exact hits, the 120 s request guard) and be offered again after the owner accepts them;
+2. no request runs without bound in the full-grid search (the S-AV11 tail), and, if the owner approves, a request that
+   reaches its guard returns an already validated puzzle instead of nothing;
+3. stored puzzles survive any later change of the search (`generatorVersion`, history v2), before the search changes;
+4. what Hell 1 needs is diagnosed in a bounded way, without weakening any threshold.
 
-## 1. Goal, non-goals and constraints
+The canonical rating, technique weights, bands, the requiredness and exact predicates, uniqueness and the frozen limits
+of `docs/difficulty-v3/limits-v3.md` do not change. Every returned canonical puzzle is rated canonically and is unique.
 
-**Goal.** An exact (in band **and** required) puzzle of the upper levels in the browser within the existing
-contracts: a qualification p95 of 2 s, 10 s or 30 s by size, at least 90 % exact hits, and the app's 120 s
-guard. For this feature that means, on the final catalogue:
+## 2. Scope
 
-1. bring the cells that are exact but over their time budget inside it, where pooling or a proved same-result
-   optimisation can;
-2. shorten failed and late requests, and never answer a timeout with nothing when a valid puzzle exists;
-3. bound the unbounded pieces of the search (the full-grid tail);
-4. establish, by diagnosis, what the cells without exact yield need (Hell 1), without weakening any threshold.
+### 2.1 In scope
 
-**Non-goals.** No change to the rating: the canonical rating, technique weights, bands, the requiredness
-predicate and the exact predicate stay those of rating v3 as frozen. Every returned puzzle is accepted by the
-canonical rating and a uniqueness proof. Shortfalls that are tier, weight or calibration matters belong to the
-feature that owns the rating: the Easy and mid-level shallow misses, and Killer Hard and Expert, which stay
-withheld until a later calibration (S-OD7).
-
-**Constraints.**
-
-- Classic scripts on the `SG` global, no build step, pages work from `file://` (AGENTS.md). That excludes
-  `SharedArrayBuffer` and makes a fetched `.wasm` unreliable; message-passing workers are usable where workers
-  are available; the default `file://` path remains the serial main-thread lane.
-- Determinism: a request (variant, level, seed, options) gives the same puzzle on every machine, whatever the
-  number of workers. A timed result (S6) is the stated exception and is never the seed's canonical result.
-- A changed search path changes recorded recipes, regression hashes and help snapshots, so it ships under a
-  generator version (IG-S-Q01).
-- This feature's measurement and qualification decisions do not amend active difficulty-v3 tasks, the routing
-  of its six unlaunched cells (MS18c) or its official final population.
-
-## 2. Where the generator stands on rating-v3
-
-### 2.1 The baseline, and what it is
-
-Q is a checkpoint, not a final qualification. It ran four independent requests side by side (`--jobs=4`), not
-four workers inside a request. It holds **129 of 135 cells and 4,311 requests**, with early stops and one
-expansion; forty was the first-round target, not the count in every cell. It publishes no live offer change.
-"Pass" below is the observed checkpoint verdict. MS08 to MS18 can change it again.
-
-Q predates MS08a (Skyscraper), already present at the checked source `75b99e6`. Its recorded E update changed
-66 of 520 hashes and four reference ratings, with no level change. F1 re-derives the baseline on the final
-catalogue.
-
-The cause of the change is the rating, not the search: with the short-chain cutoff at 4, a proof of five or
-more links is in the Nightmare tier, so a dug puzzle is usually exact at the first attempt
-(`docs/difficulty-v3/chain-window-2026-11-15.md` at `75b99e6`). The generator still runs every request in one worker,
-and the size-default attempts are still 8, 4 and 2.
-
-### 2.2 Targets and controls (M: Q; treatment: joint)
-
-| Group | Evidence | Treatment in this feature |
+| Item | What | Where |
 |---|---|---|
-| Passing Nightmare controls | classic9, wordoku, mega12, samurai, sohei, flower, butterfly, Greater-Than and the other executed non-Killer real-tier cells pass (40 of 40 each on those named) | keep their path; no frontier experiment and no larger attempt count; regression controls |
-| A demonstrated time target | Greater-Than Master: 40 of 40 exact, p95 14.478 s against 10 s | attribute its four slow exact requests before projecting any pool gain |
-| Margin | Greater-Than Normal: 40 of 40, p95 9.627 s of 10 s; its separate CV6 Normal timing failure remains | keep the budgets and cohorts distinct |
-| Missing qualification | mega16 Nightmare (pilot 4 of 4 exact, 4.8 to 26.5 s, mean 11.8 s); mega12, mega16, Greater-Than and butterfly Hell 1; Greater-Than Expert (pilot 1 of 2) | all six stay explicit; a pilot is not a qualification; their routing is MS18c |
-| Killer Master and Nightmare | 5 of 13 and 19 of 24 exact; p95 22.781 and 24.903 s against 10 s | both latency and availability are open; their misses are not attributed to S-OD7 |
-| Killer Hard and Expert | 0 of 14 and 1 of 14 exact | withheld by S-OD7; a speed gain does not re-offer them |
-| Hell 1 | nine executed cells: 0 of 112 exact; every returned puzzle in band and shallow | diagnose cost and yield on the final tier; speed does not fix completed misses |
-| Easy and mid-level misses | Q's named shallow shortfalls | not this feature's |
-| The full-grid tail | Jigsaw Expert seed 1111 censored at 240 s on the old source, 99.5 % in the full-grid search; Q's 40 other seeds have a maximum of 2.63 s; `full-grid.js` is unchanged | keep S7; the newer cohort does not disprove the exceptional path |
+| Harness | A test-side differential, boundary and timing harness on the current source | 4.2; T01 to T03 |
+| N1, N2, N3, N6 | Equal-result kernels: finned-fish pruning, Leftovers geometry plan, ALS-XZ pair phase, Greater-Than geometry sharing | 4.4; T04 to T08 |
+| N4 (conditional) | forcingChain to forcingChainLong graph and adjacency reuse, completed-only with a guard-prefix journal, if admitted | 4.4; T13 |
+| Provenance | `generatorVersion`, wire v2, cache schema 4, history v2 with stored puzzles, print and export restore, Player provenance | 4.5; T09 to T12 |
+| Admission profile | The profile of the faster engine that admits or refuses every conditional item | 4.3; T14 |
+| Version 2 *(Q-IG5-2)* | B1 (predictive refusal in the ordinary bounded oracles) and S7-tail (bounded full-grid tail, total ceiling, unknown outcome), activated once | 4.6; T15 to T18 |
+| Anytime result *(Q-IG5-3)* | S6 with B3's checkpoint sources, at the request-wall guard | 4.7; T19, T20 |
+| Hell 1 diagnosis | The bounded diagnosis of IG-S-D3 | 4.8; T21 |
+| Requalification *(Q-IG5-4)* | One complete run of the unchanged protocol, then publication of what passes | 4.9; T22, T23 |
 
-mega16 Expert is not near its time budget: its p95 of 9.69 s is against 30 s. Its 36 of 40 exact hits are at
-the hit-rate threshold. Hell 2's requiredness is still vacuous, which is not evidence that its tier is solved.
+### 2.2 Out of scope
 
-### 2.3 Which over-budget requests ran all their attempts (D, from Q)
+- **By admission only** (built only if the T14 profile shows an eligible share that can reach its gate on a cell that
+  still fails, each then with its own costed task and, for a pool, the owner gates): N5 (occurrence reuse, BFS scratch,
+  key representation), N5a (cap prediction), N7 (ordered guided-batch evaluator), S5a (attempt pool), N8 (local-search
+  abort, only under a later version), K2 (trail and undo), N1b (base-subtree pruning), N4b (alsXz to sueDeCoq reuse).
+- **Parked as in plan v4:** S5b, S8, S9, S10, K1. **Dropped as in plan v4:** S1, S2, the cheap S3 scopes, K3, K5.
+- **Rejected:** Luby or a threshold of 200 from the first restart (B2 as written); the nishio to nishioDeep reuse (0.5 %);
+  any reuse of a result ended by a cap or a budget; any test-only bypass of a guard.
+- **Not this feature:** rating changes (Hell 1 calibration, Killer Hard and Expert under S-OD7), offers without the
+  protocol, the attempt sweep (OD-S4), the other unbounded pieces (`secureUniqueness`, Greater-Than's per-sign solves,
+  the Jigsaw layout build) unless a pathology is measured (O-4).
 
-The qualifier does not record attempts. `digger.generateSteps:2060-2184` leaves its outer loop only on an exact
-result, so a normally completed non-exact request used all its configured attempts. That gives no per-attempt
-duration, and nothing for exact requests.
+## 3. Current state
 
-| Cell | Over-budget requests | Completed misses (all attempts) | Slow exact requests (attempts unknown) |
+### 3.1 The frozen baseline (V, MS18c record, `docs/difficulty-rating/qualification.md`)
+
+Nine cells have at least 90 % observed exact hits and fail only their time budget:
+
+| Cell | n | Hits | p95 s | Budget s | Stopped early |
+|---|---:|---:|---:|---:|---|
+| mega16 Nightmare | 25 | 25 | 60.8 | 30 | yes |
+| sohei Nightmare | 30 | 29 | 78.8 | 30 | yes |
+| jigsaw9 Nightmare | 27 | 27 | 18.1 | 10 | yes |
+| Greater-Than Nightmare | 13 | 13 | 46.1 | 10 | yes |
+| Killer Hell 2 | 40 | 40 | 21.2 | 10 | no |
+| samurai Hell 2 | 40 | 40 | 43.6 | 30 | no |
+| Greater-Than Normal | 40 | 40 | 10.2 | 10 | no |
+| Greater-Than Expert | 40 | 38 | 14.3 | 10 | no |
+| diagonalX Expert | 40 | 37 | 11.8 | 10 | no |
+
+Hell 1: 0 of 117 in MS18c (91 approximate, 26 timeouts) and 0 of 14 in MS18e. S-AV11 (jigsaw9 Expert seed 1111) took
+342.092 s in MS18e, including 335.179 s summed across five full-grid calls. Later per-fork probes identify grid 4's
+unbounded continuation as the exceptional path; they do not measure its exact fraction of the historical five-grid sum.
+
+### 3.2 Where the time goes (V, both profiles; shares of the request's wall time)
+
+| Request (MS18c seed) | Wall ms | Leading shares |
+|---|---:|---|
+| classic9 Nightmare 3781267577 | 875 | alsXz 20 %, finnedSwordfish 12 %; stuck bounded solves 60 % |
+| jigsaw9 Nightmare 3236444067 | 5,295 | lawOfLeftovers 42.5 %, finnedSwordfish 12 %, alsXz 10 % |
+| Killer Hell 2 2090100668 | 12,287 | finnedSwordfish 38 %, forcingChain 20 %, forcingChainLong 17.5 % |
+| mega16 Nightmare 2403627244 | 14,974 | finnedSwordfish 37 %, alsXz 13 %; refused guided-pass solves 70 % |
+| sohei Nightmare 4010337793 | 18,309 | finnedSwordfish 63 % |
+| Greater-Than Nightmare 743661144 | 12,828 | alsXz 23 %, finnedSwordfish 19 %, forcingChain 17 %, forcingChainLong 14 % |
+| Greater-Than Normal 2999932227 (p95 rank) | 9,260 | `SG.model.create` 51 % (57,667 calls); DFS counts 29 % |
+| Greater-Than Expert 222669478 (p95 rank) | 12,943 | `SG.model.create` 43 % (70,111 calls); DFS counts 34 % |
+
+### 3.3 Generator facts the design depends on (V)
+
+- Work units are charged outside the inner loops: `spend` once per base combination before `finnedOf`
+  (`core/js/engine/tech-fish.js:1104-1118`); Leftovers charges every tried unit and digit (`tech-subset.js:309-318,
+  430-496`); ALS-XZ charges per record pair, tried (x, z) and visited pivot peer (`tech-als.js:400-501`); the grouped
+  graph charges per group, cell pair and same-digit pair and checks the parent budget every 256 units or ticks
+  (`tech-chain.js:1078-1092`); `buildGraph` catches a parent `budget.exceeded` and returns the work prefix with an
+  incomplete graph (`:1272-1287`), which `groupedAttempt` publishes (`:1664-1680`).
+- Three generator quotas count `ctx.check()` calls (`OBJECTIVE_STEPS` 100,000 per bounded solve, `digger.js:655,
+  724-747`; Killer's `ANALYSIS_NODES` 30,000, `killer.js:469, 483-494`; `UNIQUE_NODES`, `digger.js:649`), so the check
+  sequence is part of the dig path, not only of timing.
+- The logical solver tries the ladder in order on an unchanged state until a finder returns a Finding
+  (`logical-solver.js:237-302`); the ladder is in non-decreasing weight order (`technique-weights.test.js:46-66`).
+- Greater-Than builds a full model for every sign trial (`greater-than.js:106-123` calls `SG.model.create`,
+  `model.js:80-128, 177-245`), so every per-model cache misses; its `solveWithin` stuck state steers the revealed clue
+  (`:355-366, 405-410`). Killer's cage units change incidence (`killer.js:407-419`).
+- The full grid runs without limit from restart 50 (`full-grid.js:241-292`); its default threshold is 50 per cell
+  (jigsaw9: 4,050); the only other caller, the Jigsaw layout check, runs under a node budget (`jigsaw.js:604-617`).
+- Each worker-client instance owns at most one worker, and a generation request has one execution lane.
+  Cache/background/export clients may instantiate additional workers; there is no intra-request pool. The default
+  `file://` lane remains main-thread serial (`worker-client.js:120-128, 185-220`; `export.js:794-801`). The worker and
+  main-thread clients charge the 120 s budget in active milliseconds, excluding time handed back between slices
+  (`worker-client.js:23-31`; `gen.worker.js:13-16, 218-230`). The worker posts no checkpoint (`gen.worker.js:194-212`).
+- There is no `generatorVersion`; the result wire is version 1 (`pipeline.js:280-382`) and carries typed arrays, which
+  the cache encodes explicitly (`cache.js:169-192, 300-307, 352-360`); history stores recipes under `sg.history.v1`
+  (`history.js:23-24`); the cache schema is 3 (`cache.js:53`) and its key holds no rating version (`:126-129`; another
+  rating version is refused by `ratingProblem`, `:254-256`); a result marked `fromCache` waits for trace recovery
+  (`generator/js/ui/player.js:1129-1137`), while `app.showResult` shows a result the page did not generate
+  (`app.js:904-921`); batch print and export regenerate history entries (`export.js:775-812`); the Player rejects
+  another `format` and keeps only listed fields (`player/js/ui/importer.js:456-468, 644-663`).
+- The 520 regression hashes cover givens, solution and structure only (`generator/tests/fixtures/perf-helper.js:187-198`).
+- The qualification merger requires the full 15 x 9 matrix, jobs four and the current source identity
+  (`generator/tests/fixtures/qualification-records.js:427-432, 483-492, 535-544`); `PERF_TARGETS` holds targets for the
+  offered cells only (`generator/tests/fixtures/perf-helper.js:62-98`); hidden levels fail `pipeline.normalizeConfig`
+  (`pipeline.js:65-69`) unless a test enables them in memory (`withRequestedLevel`,
+  `generator/tests/fixtures/tool-records.js:304`).
+- Historical costs (V, old source and machine, not bounds): the MS18e complete quick sets took 555.558 s (Generator)
+  and 118.281 s (Player) (`docs/difficulty-v3/release-v3.md:72-84`); the MS16 complete 520-hash recording took 380.8 s
+  (`docs/difficulty-v3/evidence/MS16/evidence.md:195-196`); the MS18c qualification about 2.8 hours.
+
+### 3.4 Measured and projected effect
+
+Exploratory measurements below used N1-N3/N6 with the known-incomplete N4/n4a replay and, where indicated, B1. They are
+retained observations, not results of the approved prefix-journal design. Completed-only eligibility retained a similar
+nominal gain, but the corrected journal's cost is unmeasured. N4 contributes no bankable multiplier until T13's
+corrected proof and admission pass. (V, SA-Opus, uninstrumented single requests on this machine.)
+
+| Request | Reference ms | N1 to N3, N6 and the old N4 replay | + B1 |
 |---|---:|---:|---:|
-| Greater-Than Master | 4 | 0 | 4 |
-| Greater-Than Normal | 1 | 0 | 1 |
-| Killer Expert | 8 | 8, at 8 attempts | 0 |
-| Killer Master | 8 | 8, at 8 attempts | 0 |
-| Killer Nightmare | 8 | 5, at 8 attempts | 3 |
-| diagonalX, hyper, Killer Hell 1 | 9 each | 9 each, at 8 attempts | 0 |
-| Jigsaw Hell 1 | 8 | 8, at 8 attempts | 0 |
-| samurai Hell 1 | 6 | 6, at 2 attempts | 0 |
-| sohei Hell 1 | 1 | 1, at 2 attempts | 0 |
+| jigsaw9 Nightmare 3236444067 | 5,097 | 2,201 (2.32x) | 1,517 (3.36x) |
+| Killer Hell 2 2090100668 | 11,810 | 6,287 (1.88x) | 6,344 (1.86x) |
+| mega16 Nightmare 2403627244 | 14,700 | 8,919 (1.65x) | 3,714 (3.96x) |
+| sohei Nightmare 4010337793 | 17,956 | 7,836 (2.29x) | 6,457 (2.78x) |
+| Greater-Than Nightmare 743661144 | 12,446 | 8,288 (1.50x) | 8,317 (1.50x) |
+| Greater-Than Normal 2999932227 | 8,705 | 3,331 (2.61x) | 3,313 (2.63x) |
+| Greater-Than Expert 222669478 | 12,696 | 5,574 (2.28x) | 5,498 (2.31x) |
 
-Killer Nightmare's p95 belongs to an exact request (indices 6, 15 and 18, at 33.690, 24.903 and 13.252 s).
-Faster misses alone do not lower it.
+SA-Astra's independent pairs agree in direction (N1 to N3: sohei 2.28x, Jigsaw 1.70x; N6 on Greater-Than Normal
+2999932227: 9.48 to 3.26 s, 2.91x). Projected (A, p95-rank request of each cell with the full stack against its MS18c
+time; ranks can change): inside budget mega16 Nightmare (12.7 s of 30), jigsaw9 Nightmare (5.6 of 10), samurai Hell 2
+(17.2 of 30), Greater-Than Normal (3.1 of 10), Greater-Than Expert (5.5 of 10), diagonalX Expert (8.6 of 10); at the
+edge sohei Nightmare (29.8 of 30); over Killer Hell 2 (about 11.3 of 10) and Greater-Than Nightmare (29.5 of 10). These
+whole-stack scenarios inherit that unproved N4 performance assumption. They must be recomputed on the accepted bundle;
+"six old p95-rank requests inside budget" is not a six-cell qualification result. Only the requalification decides.
 
-### 2.4 What stays true of the generator (Fact)
+## 4. Design
 
-- One worker serves every request (`worker-client.js` creates a single `Worker`); the engine is synchronous
-  inside a cooperative step iterator.
-- A request that finds no exact puzzle does all its work. Its time is a property of the count ceilings.
-- A timed-out request returns nothing, although the keeper may hold a valid unique puzzle.
-- The full-grid search has no ceiling from its 50th internal restart (`full-grid.js:241-261`).
-- The pipeline already exposes a result's `attempts`, `timings` and `work` (`pipeline.js:253-266`); the
-  qualifier does not keep them.
+### 4.1 Contract classes
 
-### 2.5 What the provisional round measured, and what it no longer supports (M: R3, old source)
-
-| Item | Measured | Standing in version 3 |
+| Class | What stays identical | Version |
 |---|---|---|
-| S5a at width min(4, attempts) | ready-wall medians of three pairs: mega16 x1.92, mega12 x3.22, samurai x1.79, classic9 x3.22, Killer x2.55, Greater-Than x2.62; identical puzzles on 18 of 18 pairs | the mechanism transfers; the factors are sensitivities for requests that exhaust their attempts |
-| S5a's CPU | cell-median paired ratios 0.98 to 1.58; early-exact pairs reached 4.39 and 4.13; classic9's ratio of cohort CPU totals is 1.67 | the reason for selective pooling |
-| S5a on a first-attempt hit | x0.91 on classic9 and x0.89 on Greater-Than, one pair each | the early-hit path is necessary |
-| Partial S3 (singles and subsets) | cell medians 0.91 to 1.02; all paired values 0.89 to 1.04; check-sequence parity on 770 injected failures | no gain in the built scope; the full S3 and S4 were never built |
-| S1 frontier screen | 0 verified exact puzzles in 192 frontier trials and 0 in 64 native control trials; samples at 0.12 to 0.38 of the native mix | cheap unsuccessful sample processing, not yield; neither support nor refutation |
-| S2 in isolation | sample CPU x1.01 to 1.12 of the dig without it; 0 correctness problems in 120 removals | no speed claim |
-| Stage and finder shares | `nishio` and `forcingChain` 53 to 81 % of a Nightmare request on four cells (one request per cell) | stale: the chain kernels were rewritten. Current Hell 1 shares are unmeasured |
-| Solves per ordinary sample | 74 to 331 | the 1,296 figure is retired |
-| Greater-Than, solve first | x1.03 on Normal, x0.17 on Nightmare (six pairs) | not adopted |
+| **E0, equal result** | Per finder call: the complete Findings and their order, work units, local caps, `capHit`, retained counts, observer (`onPatternWork`) records, public return shapes (for example `SG.alsPatterns.enumerate` records keep exactly `cells`, `digits`, `occurrences`, `core/tests/suites/tech-als.test.js:422-431`), the ordered finder-tagged `ctx.check()` sequence, and what is published when the parent stops at any check ordinal. Per request: puzzle, full rating, exact, attempts, work counters, warnings, target, structured dig log, request check count. The 520 regression hashes. | none |
+| **E1, equal puzzle on completed runs** | On completed runs not bound by an inherited guard: puzzle, rating, exact, attempts and target. The dig log may differ only by refusal reasons `techniques` to `tooHard`; check counts may fall; inherited count, time or cancellation outcomes may differ. | 2 |
+| **V2, changed path** | Puzzles change only through a named path: a full-grid search that reaches restart 50 or the total ceiling. | 2 |
 
-## 3. Items
+Rules for every class (IG-S-Q19, plan v4 3.1): the intrinsic contract of a finder (findings, order, work units, own caps)
+never changes, under any version; a result ended by a cap or a budget is never stored or reused; a generator version is
+never a way around the intrinsic contract.
 
-### 3.1 The contract boundary (IG-S-Q19)
+### 4.2 The harness (T01 to T03) and the mapping of IG-S-D2 and IG-S-D5
 
-- **The rating's intrinsic contract.** A finder's findings, their order, its work units and its own caps
-  (`NEW_FINDER_WORK_LIMIT`, the chain kernels' work cap) decide the canonical rating. No generator version may
-  change them. A wanted change goes to the feature that owns the rating.
-- **The generator-only contract.** The outer quotas the generator counts around the solver
-  (`OBJECTIVE_STEPS`, `ANALYSIS_NODES`, `UNIQUE_NODES`, `REPAIR_NODES`) may move to another unit under
-  `generatorVersion`, with canonical verification of every accepted puzzle kept (IG-S-Q03 (b), which covers
-  this contract only).
-- **Where the two cannot be separated** (a check site that serves both, such as the inherited budget called
-  inside Nishio propagation), the family stays on its reference scan in this feature.
-- **Equal-result items** prove parity of check sites and cap boundaries, not only of final scores. `refutes`
-  calls `ctx.check()`, tests its work cap, then increments work; that order is part of the contract. A result
-  ended by a cap or a budget is never stored or reused as a completed negative.
+**Location:** `generator/tests/artifacts/improve-generating-v5/` (test-side; never a quick suite; not run by CI). Usage
+notes in `docs/improve-generating/harness.md`. SA-Opus's scripts (`docs/improve-generating/evidence/sa-opus/`) and
+SA-Astra's (`evidence/sa-astra/`) are working references, not dependencies.
 
-### 3.2 Dispositions
+**Loader.** The files of `SOURCE_FILES` in `generator/tests/node-runner.js`, in order, in the main context
+(`vm.runInThisContext`; a `vm.createContext` sandbox runs about 2x slower), one engine per process, from the working
+tree or from a pinned commit (`git show <commit>:<path>`). It records the source identity (SHA-256 per file and combined).
 
-Cost classes are implementation effort without tests, documentation and qualification: **S** about 100 to 300
-changed lines, **M** 300 to 800, **L** 800 to 1,600, **XL** larger or a new backend. They are sizing estimates.
+**Request protocol.** A hidden level is enabled only in memory for the one diagnostic request, using the existing
+`withRequestedLevel` discipline (`generator/tests/fixtures/tool-records.js:304`) or an equivalent guarded operation, and
+its original support list is restored in `finally`. Record the override and apply it identically in both arms; it never
+changes a production offer. Intrinsic `e0` and boundary checks use declared deterministic budgets and an external
+command watchdog, not wall timing, as their equality criterion. Plain timing uses its predeclared request-wall guard and
+reports timeout and error outcomes separately. No mode silently falls back to another source or changes an input to
+finish a cohort.
 
-| Item | Verdict | Expected effect on the rating-v3 workload | Cost | Contract |
-|---|---|---|---|---|
-| Version field, history v2, wire v2 | **pursue** | no search time; stored puzzles survive later changes | M | ship before generator version 2 |
-| S5a attempt pool | **pursue selectively** | P: sensitivities on requests that exhaust their attempts: 2.07 to 3.43 (four and eight attempts), 1.66 to 1.96 (two attempts), Killer 2.07 to 2.65. Early hits may gain nothing or regress | L | the same puzzle at every width; early-hit path; frozen results before default enablement |
-| S6 anytime result | **pursue, with a checkpoint precondition** | no computation saved; replaces an empty timeout by an already validated approximate puzzle | M | stored as timed, never the seed's canonical result |
-| S7 full-grid ceiling | **pursue** | median unmeasured; bounds deterministic work, not seconds | S/M | new generator version; total work across restarts; explicit unknown outcome |
-| S4 monotone-score exit | **prototype if the profile warrants** | P: 1.0 to 1.1 on bounded-oracle work, not a request factor | S/M | generator version 2 (the refusal reason in the log changes) |
-| K2 trail and undo | **prototype only after profiling** | no bankable factor; a favourable request example is about 1.17 | M, plus substantial shared-state tests | identical trials, order, units and checks |
-| K4 true-floor screen | **diagnostic only** | yield unknown; duplicated prefix work of 0 to 25 % gives P 0.8 to 1.0 on a fixed candidate set | S/M, test-side | no production filter; canonical acceptance and the keeper retained |
-| S5b sample pool | **park pending consumed-prefix evidence** | unestablished; one long first sample gives no benefit | L/XL | new generator version; a serial quota reference first |
-| S1 frontier dig, S2 early exit | **dropped from the mandatory scope** | no current-source yield or request factor | L if reopened | reopened only for a named final-catalogue target and an approved gate |
-| S3 | **cheap scopes dropped as a speed item; chain work parked** | no bankable chain factor | L | MS08 to MS17 change the families; intrinsic contract |
-| S8 local stock | **park, optional** | hides generation already paid; nothing for a first request | M/L | full effective request identity |
-| S9 seed bank | **park for an owner decision** | no priced root supply or time range | M/L plus content search | no design before the final catalogue (IG-S-D3) |
-| S10 WebAssembly | **park behind the profile and the kernel gate** | P: 1.2 to 2 on the affected kernel only; request factor unpriced | XL | frozen canonical semantics; JavaScript fallback |
-| K1 negative Nishio cache | **park** | a completed negative depth-2 trial reads every open cell, so the cross-step cache does not hit; P near 0.9 to 1.0 | L | never cache caps as negatives |
-| K3 bit-parallel chains | **dropped from this feature** | changes canonical findings, order or units | XL | only as a separate proposal to the rating's owner |
-| K5 Killer cage masks and MRV | **dropped as already present** | none | none | `combo-table.js` and `dfs-solver.js` already implement them |
+**Recorder** (per request: variant, level, seed, options): puzzle (`perf-helper` serialization and hash), the full
+standardized rating, exact, attempts, work counters, warnings, target, the structured dig log (the full array), the
+request's budget check count, a streaming digest of the finder-tagged check transcript (finder id, call ordinal, check
+ordinal in the call, work position) with per-finder counts, the digest of each finder's Findings in call order with its
+null-call count, and the digest of every observer record. On a difference it re-runs the request with a narrowed
+window to report the first divergence.
 
-The recommended mix has **no priced increment beyond selective S5a**. S6 and S7 improve failure handling and
-robustness; K2 and K4 are decision experiments, not multipliers to stack. Every admitted change keeps the
-canonical rating, requiredness, exactness and uniqueness. Cache, stock, recipes and any bank content use the
-full versioned request identity.
+**Modes.**
 
-### 3.3 Generator version, history v2 and wire v2 (IG-S-Q01, confirmed)
+- `e0`: every recorded field equal.
+- `e1`: puzzle, rating, exact, attempts and target equal; the structured dig-log difference may contain only
+  `techniques` to `tooHard`; reported in full.
+- `plain`: no wrappers; arms A and B in separate processes, in ABBA order; ready wall (the generate call), cold wall
+  (process start to result) and CPU (`process.cpuUsage`); outer jobs 1; every command through `Invoke-Dv3Node`.
+- `census`: every generation-grid fork (`grid#a`, a = 1 to the default attempts) of every MS18c request seed of the 13
+  variants, both arms, full solution, statistics and checks compared, and both models of every seed compared.
+- `boundary` (T03) covers the changed finder families and the affected shared-engine paths on an explicit finite
+  manifest of positions. For each admitted position it enumerates every check ordinal of the relevant call or phase,
+  including sticky (the budget stays spent) and transient (one failing check) parent failure, cancellation and
+  unexpected errors, which must propagate and leave no record. Separate named fixtures cover the local work and record
+  caps and the cadence boundaries: limit - 1, limit and limit + 1 (check cadence 255, 256, 257; work 49,999, 50,000,
+  50,001; ALS records 4,095, 4,096, 4,097; Sue de Coq budget offsets). T01 and T03 enumerate and price the exact cases;
+  "every registered finder on every board" is not an implicit unbounded workload.
 
-- One integer `generatorVersion` (today's search is 1) goes into the history entry, the cache key, the wire
-  (wire version 2) and every exported recipe. It is separate from the rating version and any schema version.
-- History version 2 stores the puzzle (givens, solution, variant structure) and its provenance
-  (`generatorVersion`, rating version, `exact`, later `timed`). Picking a v2 entry shows the stored puzzle and
-  never regenerates. A v1 entry regenerates on the current path with a notice that it may differ.
-- It ships while the search is still version 1, so that every entry made from then on survives the switch.
-- The wire carries `exact` and `timed` explicitly, so an absent field can no longer read as false.
+**Comparator.** Keyed by mode, variant, level, seed and options. A missing, extra or duplicate key fails; any
+difference fails; exit code 1 on any failure, 0 only when every key is equal; it prints the first difference of each key.
 
-### 3.4 S5a: attempts on a worker pool, selectively (OD-S5: (B))
+**Self-tests (T02, T03).** Synthetic inputs with a missing row, an extra row, a duplicate key, a changed puzzle and a
+changed check digest each fail; the reference against itself passes; the corpus's pinned pairs reproduce
+`generator/tests/fixtures/regression.js`; native and no-op instrumentation give identical records; boundary mode
+reports a frozen test-side copy of the withdrawn count-only N4 replay (taken from
+`docs/improve-generating/evidence/sa-opus/lib/patches.js`, patch `n4`, at `607edac9`; never a dependency on that
+mutable scratch file) as a failure.
 
-**Mechanism.** The outer attempts use independent RNG forks (`grid#a`, `extra#a`, `dig#a.t`, `search#a`) and
-separate caps; they are coupled through `best` and the keeper, both "first strictly better wins". Run the
-attempts on a pool, consume the results in attempt order, return the first exact one, else merge `best` and
-the keeper in order. Later attempts are speculative and are cancelled when an earlier one is exact.
+**Corpus** (in the manifest of T01): the 13 requests of the analyses, the 8 pinned regression pairs they reproduced,
+the p50 and p95-rank seeds of the nine cells of 3.1, classic9 Hell 1, Killer Hard, Greater-Than Hard, and one seed of
+each of the 26 regression combinations. Runs are sharded so that every command stays within 540 s.
 
-**Rules.**
+**IG-S-D2 and IG-S-D5 in this plan** *(Q-IG5-1)*. The obligations stay; their realisation changes:
 
-- Pool size `min(4, hardwareConcurrency - 1)`, at least 1. The capacity a request can use is
-  `min(4, attempts)`: two on the two-attempt boards. With `file://` or no `Worker`, the existing main-thread
-  mode with one lane.
-- **The early-hit path is mandatory.** For cells that usually hit in the first attempt, attempt 1 gets a head
-  start or the cell stays serial; which, per cell, comes from the frozen data. The head start changes timing
-  only, never the result.
-- **Equivalence, on the frozen source.** The audit covers more than the RNG forks: the current target policy
-  and the global keeper, including Killer's conditional uniqueness counts (`killer.js:907-913`), need an
-  ordered-merge argument. The 18 matching pairs of the old round do not replace it.
-- Events and the Generation Steps trace forward only the consumed tasks' events, in canonical order.
-- The 120 s guard is the wall time of the request from its start (IG-S-Q02, confirmed). Cancellation
-  terminates busy workers; the Pentomino pool (`core/browser/worker-pool.js` there) is a working reference.
-- **Enablement.** Default only after the frozen CPU, cold-wall and ready-wall results; a phone-class check
-  before it is enabled on mobile. The serial figure stays the regression control: a serial slowdown is a
-  failure even if the pooled time passes.
-- The architecture may be designed before the freeze. That neither establishes a speed or a CPU cost on the
-  final source nor authorises a run (IG-S-D6: no preliminary width sweep).
-
-### 3.5 S6: an anytime result at the time guard (OD-S2)
-
-At the guard, return the best complete, unique candidate that the worker has **already posted as a validated
-checkpoint**, with the existing `difficulty.approximate` and `difficulty.shallow` warnings and a new
-"time limit" warning. If no validated checkpoint exists, for example when the initial full-grid search is what
-timed out, the request still fails as today. The result depends on the device, so it is stored in history with
-the complete puzzle and `timed: true`, never written to the result cache under its seed, and never presented
-or exported as that seed's canonical result (IG-S-Q13).
-
-### 3.6 S7: bound the unbounded pieces
-
-The first ceiling is on the **total** work of the full-grid search, restarts included, with an explicit
-"unknown" outcome and a deterministic reaction (the next fork `grid#a.k`), under the generator version
-(IG-S-Q07). One censored request sizes no ceiling: the design needs the distribution of nodes per successful
-full-grid attempt on the frozen catalogue, the known exceptional path included. A wall backstop stays. The
-other pieces without a local ceiling (the sample safety check `secureUniqueness`, the per-sign DFS and
-restricted solves of the Greater-Than sign dig, `buildJigsaw`, which does not receive the budget) follow in the
-same version at lower priority.
-
-### 3.7 S4, K2 and K4: conditional
-
-- **S4.** The score never decreases when a step is added, so a bounded oracle can stop with "too hard" when
-  the running score reaches its bound. Every puzzle is kept, but some `techniques` refusals become `tooHard`
-  in the dig log, the Generation Steps and wires G09 to G13, hence the version (IG-S-Q04). Built only if the
-  frozen profile shows bounded-oracle work worth it.
-- **K2.** `refutes` already reuses one scratch buffer per depth; `cloneState` copies two arrays and
-  `unsolvedCount`, about `8 * N` bytes per trial (2,048 bytes at 256 cells). A trail would have to cover every
-  write through `SG.constraints.place`, `eliminate` and `propagate`, shared by both apps, and restore state and
-  scratch through errors and caps. Measure the copying and the changed-cell volume first. Its gate is in 5.4.
-- **K4.** The digger does not run a true-floor test today. Ordinary Stage A is a technique-bounded,
-  uniqueness-free solve; Stage B's `boundedObjective` prefers `tierUsed` but is not canonical requiredness;
-  the proposal Stage B (`removalObjective:689-713`) excludes all chain-group techniques, which is not the
-  Hell 1 floor. `difficulty.certifyFloor:412-435` is the reference floor check and generation does not call
-  it. The diagnostic uses the frozen `floorTechniques` with the canonical uniqueness assumptions, records all
-  its work and uncertain budget exits, and changes no production path. It is what would point Hell 1 to a
-  live-search hypothesis or to a bank (section 5.5).
-
-### 3.8 Parked and dropped items: what would reopen them
-
-| Item | Reopening condition |
+| Recorded obligation | Plan v5 |
 |---|---|
-| S1, S2 | a named cell that fails on the final catalogue, and an approved gate: verified exact puzzles per CPU second and per wall second on paired grids, against each current sample kind and a proposal-only control (IG-S-Q05). The allowlist of IG-S-Q11 and the floor and uniqueness rules of IG-S-Q08 to Q10 then apply |
-| The attempt sweep (OD-S4) | an 81-cell cell that fails on the final catalogue |
-| S5b | evidence that the consumed prefix of a slow request holds independent sample work; a 90 % aggregate sample share can be one long first sample. Then a serial quota reference before any pooled arm |
-| S3's chain work, K1, S10 | a frozen profile with an eligible share that can reach the kernel gate, and the budget accounting of the chain propagation checks settled |
-| S8 | a product wish for it; it extends `SG.cache` with a refreshed `COSTS` table (IG-S-Q14) |
-| S9 | the owner's decision after the final catalogue, on a priced plan for distinct roots and verification. Then IG-S-Q15 applies: geometric symmetries only for Killer and Greater-Than, every served puzzle rated canonically and structure-checked, a defined exhaustion behaviour, the content id in the provenance |
-| K3 | not in this feature |
+| D2: narrowed repair, actual native and no-op parity, no fallback to the old engine | T02 and T03: a new current-source harness with the same rules; the old phase-0 adapters are repaired only if an admitted pool item consumes them |
+| D2: round priced afterwards | T01 prices foundation admission; after T02/T03 prove the current-source harness, the campaign manifest is priced and approved before kernel confirmation or other long validation (8.3). No old time balance carries over. |
+| F0 source and capability | T01 source identity and T02 self-tests |
+| F1 baseline | Done by both analyses from the MS18c record (3.1); frozen in T01's manifest |
+| F2 pool pilot, F5b held-out confirmation (20 or more pairs per cell) | Only if S5a or N7 is admitted; then unchanged, with the CPU, cold-wall, ready-wall and phone-class gates |
+| F3 profiles | The analyses' profiles for the phase-1 kernels; T14's profile for every conditional item |
+| F4 full-grid tail | Done: census of 21,978 grid forks, two-arm equal; S-AV11 localized; T17 re-checks it |
+| F5 floor diagnostic | T21 |
+| F6 admitted prototypes | Each kernel task with its parity gate and the kernel gate of 4.3 |
 
-## 4. Times before and after
+### 4.3 The kernel gate and the admission profile
 
-M is Q in Node at outer jobs 4; times in seconds, `median / p95` of the recorded cohort, often early-stopped. A
-pilot is not a percentile. The middle column transfers the old pool results under the assumption of comparable,
-distributed attempt work (P). They are **not bounds**: a dominant single attempt, startup, contention or a weak
-device can leave no gain or a regression. The last column holds only credited work.
+The kernel gate of plan v4 5.4 (IG-S-Q20, IG-S-Q27) applies to every phase-1 kernel, with these targets and controls,
+frozen now, before any confirmation run (the analyses' timings were pilots):
 
-| Cell | Today (M) | After phase 1: selective S5a (P) | After the recommended mix |
+| Kernel | Target cells (threshold) | Controls (at least 0.95) | Identity only |
 |---|---|---|---|
-| classic9, wordoku Nightmare | 0.140 / 0.260 and 0.106 / 0.444; 40 of 40 each | about unchanged | the same; regression controls |
-| mega12 Nightmare | 0.186 / 1.049; 40 of 40 | about unchanged | the same |
-| samurai, sohei, flower, butterfly Nightmare | p95 7.558, 7.587, 5.917, 1.970; 40 of 40 each | median about unchanged; tail unpriced | the same |
-| mega16 Nightmare | pilot mean 11.8, range 4.8 to 26.5; 4 of 4; no qualification | mean about 6 to 12, only if useful work spans both attempts | no further priced factor |
-| Greater-Than Master | 0.744 / 14.478; 40 of 40 | p95 sensitivity about 5.5 to 14.5, by the slow hits' attempts | the same; crossing 10 s is not established |
-| Greater-Than Normal, Nightmare | 1.922 / 9.627 and 1.326 / 5.181; 40 of 40 each | no median gain credited | the same |
-| Greater-Than Expert | pilot about 3 and 15; 1 of 2 | unknown | unknown |
-| Killer Hard, Expert | 5.355 / 6.578, 0 of 14; 10.243 / 17.773, 1 of 14 | Hard p95 sensitivity 2.5 to 3.2; Expert slow misses 3.8 to 8.6 | the same; both withheld by S-OD7 |
-| Killer Master | 11.792 / 22.781; 5 of 13 | known slow exhausted misses about 4.2 to 11.0; not a cell p95 | the same; exact yield insufficient |
-| Killer Nightmare | 4.108 / 24.903; 19 of 24 | median near 4.1; conditional p95 sensitivity 9.4 to 24.9 | the same |
-| classic9, wordoku Hell 1 | p95 8.069, 8.061; 0 of 14 each | p95 sensitivity about 2.4 to 3.9 | the same; no exact hit gained |
-| hyper, Jigsaw, diagonalX Hell 1 | p95 13.111, 15.498, 25.909; no hits | 3.8 to 6.3, 4.5 to 7.5, 7.6 to 12.5 | the same |
-| Killer Hell 1 | 26.066 / 50.222; 0 of 9 | p95 sensitivity 19.0 to 24.3 | the same; above 10 s |
-| samurai, sohei, flower Hell 1 | p95 37.925, 33.126, 27.429; 0 of 14 each | 19.3 to 22.8, 16.9 to 20.0, 14.0 to 16.5 | the same; a time margin is not offerability |
-| mega12, Greater-Than, butterfly Hell 1 | pilots 36.5, 37.6 to 40.1, 38.3 to 39.5; no hits | completed-request scenarios 10.6 to 17.6, 11.0 to 19.4, 11.2 to 19.1 (butterfly is a four-attempt board) | the same scenarios |
-| mega16 Hell 1 | censored beyond the 120 s guard | unknown | unknown |
-| Jigsaw Expert, the tail | p95 2.29, maximum 2.63, 38 of 40; seed 1111 censored at 240 on the old source | no routine gain | S7's ceiling to be sized; no seconds forecast |
+| N1 | sohei Nightmare, Killer Hell 2, mega16 Nightmare (1.15) | classic9 Nightmare, jigsaw9 Nightmare, Greater-Than Hard | samurai Easy |
+| N2 | jigsaw9 Nightmare (1.15) | jigsaw9 Normal, jigsaw9 Expert | classic9 Nightmare |
+| N3 | Greater-Than Nightmare, mega16 Nightmare (1.10, a small item declared now) | classic9 Nightmare, jigsaw9 Nightmare, Killer Hell 2, diagonalX Expert | — |
+| N6 | Greater-Than Normal, Greater-Than Expert (1.15) | Greater-Than Hard, Greater-Than Nightmare | Killer Hard |
+| N4 | Killer Hell 2 (1.15) | Greater-Than Nightmare, mega16 Nightmare, classic9 Nightmare | — |
 
-**Reading.**
+- **Statistic:** per cell, the geometric mean of its slot ratios (below), reference over new, on ready wall; CPU uses
+  the same reduction, at least 1.0 on targets and 0.95 on controls. Cold wall and CPU totals are reported, not judged.
+  The immediately preceding source at the task's entry is the reference; only the candidate kernel differs.
+- **Populations.** MS18c request seeds are the named fitting and diagnostic population, not the confirmation
+  population. T01 freezes fresh confirmation seeds before any confirmation result is observed. For slot `i` and
+  collision counter `j`, derive a candidate with
+  `SG.rng.create(20261127).fork('ig-v5-confirm|' + kernel + '|' + variant + '|' + level + '|' + i + '|' + j).seed`.
+  Reject any candidate already used in the analyses, the MS18c or regression populations, or the new confirmation
+  manifest, and take the first remaining value. Record all values and their derivation. T01's validator checks the
+  deterministic derivation and disjointness; only rows claimed to reference the frozen record must occur in it.
+- **Cohorts.** Twenty fresh slots are reserved per target and five per control. Initially run target slots 1 to 10 and
+  all five control slots. Each slot is a fresh-process ABBA block, outer jobs 1 (the serial clause of IG-S-D4), through
+  the lock helper; its ready-wall ratio is `sqrt((A1 * A2) / (B1 * B2))`.
+- **Extension rule:** extend a target once, using its reserved slots 11 to 20, when its initial ready-wall geometric
+  mean is within 0.05 of the declared wall threshold. The complete twenty-slot statistic then decides; CPU uses that same
+  cohort. There is no post-result choice of seeds, aggregation or further extension. The initial and possible extension
+  commands must both be in the approved validation manifest (8.3).
+- **Missing results:** a missing, erroneous or censored execution is retained and does not become a zero, an exactness
+  verdict, a replacement seed or an ordinary completed ratio. An incomplete required cohort is not a pass. Correctness
+  comparisons distinguish an intrinsic mismatch from a wall-only censor; neither an absent reference result nor a
+  faster completion alone establishes e0 parity.
+- **Pass:** every target reaches its threshold and every control 0.95, on wall and CPU; identity-only cells are E0-equal.
+  A kernel that fails is not merged; the developer stops with a QUESTION for the pack author. The seed-base constant is
+  a technical selection of the SAs.
+- **Admission profile (T14):** on the source after T13, the p50 and p95-rank requests of the nine cells of 3.1 plus
+  Killer Master and Nightmare and two Hell 1 requests, attributed by finder, stage and kernel. A conditional item is
+  admitted only if `1 / (1 - f + f/s + u)` can reach its threshold on a cell that still fails its budget (`f` share,
+  `s` kernel gain, `u` overhead; plan v4 5.4). The report names each item admitted or not built, with its numbers. An
+  admission hypothesis must be rechecked against the source actually used for its later implementation; in particular,
+  a pool is not built or enabled on a pre-B1 profile as if it described the final selected bundle.
 
-- **Availability does not move.** A same-result speed change keeps the exact flag of every completed request.
-  The nine executed Hell 1 cells gain no exact hit from the pool.
-- **S5b has no number.** The old ideal estimates (mega16 about 29 s) price the old source. On the new source
-  it needs the consumed-prefix test first.
-- **No new offer is demonstrated**, in Node or in the browser. Old failure times are not upper bounds for
-  future exact requests: MS08 to MS16 may change both the proof and its cost.
+### 4.4 Equal-result kernels (E0)
 
-## 5. The frozen round
+**N1, finned-fish pruning (T04; `core/js/engine/tech-fish.js:974-1118`).** Inside `finnedOf`, after the unchanged
+`spend` of the base combination, return null before enumerating covers when (i) `pool === size` (every cover chosen
+leaves no fin, and a finned Finding needs fins), or (ii) no fin box is feasible: the fins of a Finding lie in one
+single-owner box B (`:986-998`), so every candidate outside B, and every candidate with `boxOf === -1`, must lie on a
+chosen cover; if for every box B holding a candidate the covers needed for the candidates outside B exceed `size`, no
+combination can succeed. Both are necessary conditions; the cover order and scratch cleanup are unchanged.
 
-### 5.1 Order and preconditions
+**N2, Law of Leftovers plan (T05; `tech-subset.js:309-318, 321-496`).** The unit walk (which line and region choices
+are tried, hence every unit charge) depends only on the model's geometry and its complete units. Build once per
+(geometry, complete-unit table) an ordered plan: for each choice with at most four leftover cells, the number of unit
+charges since the previous choice, its units and its two sorted cell lists, then the trailing charges. A call replays
+the charges one by one through `spendLeftover` (same check positions, same cap point), interleaved with the unchanged
+`leftoverConclusion` on the planned choices in the original order. Findings never share plan arrays.
 
-Approved in principle as a reduced, staged round (IG-S-D5). It follows the harness repair (IG-S-D2): a
-narrowed, separately costed task after MS18e on the attested frozen source. The round is priced only after the
-repair; no provisional time carries over; difficulty-v3 keeps machine priority.
+**N3, ALS-XZ pair phase (T08; `tech-als.js:400-501`).** The records keep exactly `cells`, `digits` and `occurrences`.
+Let `m = maskOf(a) & maskOf(b)`, where `maskOf` reads private storage filled during enumeration (a parallel array or a
+WeakMap), not a new public record property. Test `(m & (m - 1)) === 0` after the unchanged pair charge, and iterate the
+common digits in ascending order (the order of the sorted common list); `sees` uses a byte peer matrix (a helper in
+`model.js`, for example `SG.model.peerMatrix(model)`, keyed by the geometry identity of T06, so Greater-Than's sign
+models share one; 136 KB for samurai). Units are charged in the same order; the record caps are unchanged. The header
+sentence "There is no cache at all" (`tech-als.js:196-204`) is rewritten. N3 comes after N6 so that its matrix is never
+built once per sign model.
 
-**The repair.** Only the consumers the reduced round keeps: loaders, pool, telemetry, the full-grid hook and
-any approved diagnostic hook. On rating-v3 `8b70875` the smoke found 5 of 8 adapters applying textually,
-`profile`, `jigsaw-profile` and `gt-diagnostic` failing at digger anchors, a stale `refusalReason` exposure in
-`frontier-hooks`, two suites timed out and native or no-op puzzle parity untested. That is not a parity pass.
-The repair must show actual native and no-op puzzle parity and never falls back to the old engine.
+**N6, Greater-Than geometry sharing (T06, T07).**
 
-| Step | Retained work | Stop or admission condition |
-|---|---|---|
-| F0: source and capability | attest runtime and catalogue; pin the harness; the repair above | an unsupported source stops the round; parity proved, not textual applicability |
-| F1: baseline reconciliation | re-derive the failing and missing cells; reuse final records only where source, complete request and protocol match | missing attempts or stages stay missing; timing at outer jobs 4 is not a matched control |
-| F2: selective pool (SM5) | native and widths 1, 2 and 4; early-hit controls; exhausted and late-hit targets; cold and ready timing; host CPU and discarded work; the named Greater-Than and Killer outliers as diagnostics | puzzle, keeper and event invariance; serial non-regression |
-| F3: profiles | a small named cohort of classic-size Hell 1, multigrid Hell 1 and Killer, plus the Greater-Than tail: family and stage attribution, negative and capped calls, clone bytes and time, checks | sampling can choose a hotspot; it proves neither dependencies nor check equality. No cache or backend build without a material, eligible share |
-| F4: the full-grid tail | the node distribution on the frozen catalogue, the exceptional path, restarts and censored cases | a total count ceiling sized, with the explicit unknown outcome |
-| F5: the conditional floor diagnostic (K4) | a small Hell floor and proposal comparison, canonical disposition, fallback accounting | no production filter; no exact-yield forecast from final-request misses |
-| F5b: pool confirmation (IG-S-Q26) | at least 20 independent held-out pairs per admitted cell and per control: width one against width four under the frozen early-hit policy, at outer `--jobs=1`; the same puzzle checked on every pair | a puzzle mismatch stops the cell; a failure, or a cohort left incomplete at a ceiling, is recorded as such and is not a pass |
-| F6: admitted prototypes only | K2 if copying is material; S4 or S5b only when their profiles justify them | a new costed plan; guard-binding equivalence; requalification of changed output |
+- T06 (`core/js/engine/model.js`): `SG.model.create` gives every model a geometry identity, an opaque frozen token held
+  in a module WeakMap and read through `SG.model.geometryOf(model)` (no new enumerable model property). A derivation
+  (`SG.model.withInequalities(base, inequalities)`; T06 fixes the name) returns a model equal field by field to
+  `SG.model.create` of the same specification with the new inequalities, validates them as `create` does, shares the
+  base's immutable arrays (units, cellUnits, peers, unitMeta, layout, cages, symbols, fixedCells) and copies its token.
+  Only `create` mints a token, so equal tokens guarantee equal digits, cell count, ordered units, unit metadata and
+  partial flags, cellUnits and peers. No caller uses it yet.
+- T07: `withSigns` (`greater-than.js:106-123`) uses the derivation. Keyed by geometry: the DFS workspace
+  (`dfs-solver.js:26-76`) with a lease (a workspace in use is never handed to a nested or concurrent call, which gets
+  its own; its `model` is set per call), the tech-basic geometry, the techniques' complete-unit table and the fish info
+  (N3's peer matrix, T08, uses the same key). Per model: constraints plans and their extension data, tech-ineq analyses,
+  combo tables and anything that reads signs or cages. Killer does not derive (its cage units change incidence).
 
-**Not carried:** the old broad Nightmare population, a full frontier composition, the 81-cell attempt
-expansion, the extra extension populations, the Greater-Than Nightmare 706 to 709 catch-up, a full
-cheap-finder rewrite, K3, K5, a bank and the background stock.
+**N4, graph and adjacency reuse (T13, conditional; `tech-chain.js:1272-1287, 1664-1680, 1706-1755`).**
 
-### 5.2 Protocol (IG-S-D4, IG-S-Q22)
+1. *Admission first:* admission runs on the source at T13 entry, after T12 and including T08, against a test-side
+   candidate containing the complete journal design below, timed on Killer Hell 2 pilot seeds with the journal overhead
+   included. Both arms include the same provenance changes. No result from the old count-only N4/n4a replay satisfies
+   this admission. Below 1.15 the task records "not built" with its numbers and ends.
+2. *Design:* `groupedAttempt` keeps at most one entry per solve, in a WeakMap keyed by the solver's `ctx`: model
+   identity, effective complete-unit table, group and work limits, copies of the candidates and values, the completed
+   construction and its journal, the work position `run.work` at each `ctx.check()` the construction made, including
+   the constructor's entry and pre-geometry checks as well as the charged and uncharged scan checks (`chargeGraph`,
+   `tickGraph`, `:1078-1092`); and, once built, the adjacency with its own journal. Only `built.complete === true` is
+   kept. A matching call replays the journal: it calls `ctx.check()` at each position; if the parent fails at check j
+   with `budget.exceeded`, the constructor replay returns the complete reference result shape
+   `{ nodes: [], weak: [], strong: [], complete: false, work: journal[j], capHit: null }`, exactly what `buildGraph`
+   returns there; adjacency failures use the original search-phase error path, not this constructor-result shape;
+   cancellation and any other error propagate unchanged; after the last check it returns the cached graph with the
+   recorded work. The short and long searches' answers and allowances are never shared. The entry is replaced when the
+   state differs and released with the `ctx`.
+3. *Gate:* boundary mode at every check ordinal of a reused construction (SA-Astra's classic4 counterexample, report
+   6.2, must pass), local caps, cancellation; E0 corpus; the kernel gate of 4.3.
 
-- Paired timing and budget verdicts: inner width four at outer `--jobs=1`; the serial control at width one and
-  outer `--jobs=1`. Every condition of IG-S-Q02 stays, the serial `file://` caveat included.
-- A throughput study at a higher outer count is labelled as one and never pooled into a p95 with these.
-- Q's `--jobs=4` records are context, not matched timing controls. A completed, uncensored request with
-  matching source, catalogue and full effective request identity may supply the stored puzzle's intrinsic
-  validity and exactness facts. A timeout or an error is not reused as a proved non-exact outcome, and hit,
-  on-time or qualification rates are not carried across different guard or concurrency protocols. A needed
-  completion or timing outcome without a matching protocol is measured again.
-- Nothing here changes difficulty-v3's qualification, its sample counts or the 120 s request-wall guard.
+### 4.5 Provenance (T09 to T12), no search change
 
-### 5.3 Telemetry and populations (IG-S-Q24)
+**Versions are independent integers:** `generatorVersion` (the search; today's search is 1), `rating.ratingVersion`
+(3, unchanged), the result wire (1 to 2), the history store (1 to 2), the cache schema (3 to 4). The exchange
+document keeps `format: 'sudoku-generator/v1'`; its provenance is additive.
 
-**Fields.** From the pipeline's existing output: `attempts`, `timings`, `work`. Added: the origin of the
-selected candidate; attempts started, consumed and discarded; per-attempt and per-sample stages; quotas and
-stop reasons; cold and ready wall time; host CPU with speculation; outer jobs and inner width. A missing field
-stays missing; it is not read as zero or inferred for exact hits. A returned fallback's origin need not equal
-the number of consumed attempts.
+**`generatorVersion` (T09).** A pipeline constant (for example `SG.pipeline.GENERATOR_VERSION`, 1 until T18) copied
+into every result, the wire, the cache key, history entries, JSON exports and exchange provenance. The normalized
+configuration carries the effective version; before T18 only tests and the harness may request version 2; it is never
+read from a URL or the UI; an unsupported value raises the existing `pipeline.invalidOption`.
 
-**Cells for confirmation,** 20 or more independent paired requests each, named for good after F1. The plan
-author's proposal: Greater-Than Master (the slow exact tail), Killer Nightmare and Killer Master, one
-classic-size Hell 1 cell (diagonalX, the largest p95), one multigrid Hell 1 cell (samurai), and mega16
-Nightmare if it is still unqualified. Classic9 and mega12 Nightmare are the early-hit controls for the pool.
-This is a proposal to cost after the repair. It does not replace the official 40-request round and launches
-none of the six omitted difficulty-v3 cells.
+**Wire v2 (T09; `pipeline.js:280-382`).** `v: 2`, with required `generatorVersion` (integer of at least 1), `timed`
+(boolean) and `exact` (an own boolean). `fromWire` validates v2 strictly (a missing or mistyped required field throws
+the existing `unexpected` error) and reads v1 through an explicit legacy branch (absent `exact` is false as today,
+`timed` false, `generatorVersion` null for "not recorded"); other versions are rejected. The wire fixtures G09 to G13
+stay version 1 and are read through the legacy branch until T18's artifact refresh.
 
-**Where the cohorts run (IG-S-Q26).**
+**Cache schema 4 (T09; `cache.js:53, 119-150`).** Cache schema 4 explicitly includes the effective `generatorVersion`
+and the current `SG.difficulty.RATING_VERSION` in its stable key, together with every effective option. Schema-3 entries
+are not served. A timed result is never inserted under a canonical request key.
 
-- *Pilot, in F2.* About five seeds per confirmation cell with all four arms (native, widths 1, 2 and 4). It
-  checks native and no-op parity and the invariance of the puzzle, the keeper and the events. The early-hit
-  policy is chosen from it. Its seeds are fitting seeds and are not reused in the confirmation.
-- *Freeze, at the end of F2.* The per-cell early-hit policy (a head start for attempt 1, or serial), the warm
-  and cold operating protocol and the confirmation's statistic are written down before any confirmation seed
-  runs. A cell whose pilot shows no gain at width four is recorded as serial and is not confirmed.
-- *Confirmation, F5b.* Two arms, as in the table of 5.1. Width two and native are not repeated. Classic9 and
-  mega12 Nightmare get the same 20 pairs as controls.
-- *The Hell 1 cells* stay in for the bounded diagnostic only: their pairs time completed misses and are not
-  expected to give an exact hit. Their inclusion opens no wider live-search programme (IG-S-D3).
-- *A kernel confirmation* of admitted F6 work is priced on its own, against the same post-phase-2 generator,
-  quotas and pool, never against serial S5a.
-- *Count.* Per cell about 20 pilot executions and 40 confirmation executions, against 80 for four full arms.
+**History v2 (T10; `history.js`).** The store becomes `{ version: 2, entries }` under the default storage key
+`sg.history.v2`, with a one-time read of `sg.history.v1` when no v2 store exists. Legacy entries stay recipe entries:
+they keep their recipe fields (no missing producer version is filled with today's version) and regenerate on the current
+path. The note of an earlier version (`madeEarlier`, `history.js:322-327`) shows for a recipe entry whose rating version
+is absent or smaller, and, from T18, for every recipe entry made before version 2.
 
-**Budget.** The manifest enumerates commands, populations, stopping limits, validation, startup and cleanup,
-wrapper grace and permitted concurrency. Median request times are not an upper bound.
+- *Identity.* A stored entry has a distinct kind from a legacy recipe. Its identity combines the complete normalized
+  recipe identity, the recorded generator and rating versions, the result mode (`canonical` or `timed`) and a digest of
+  givens, solution and structure. Two identical puzzles with different timed or canonical provenance therefore remain
+  distinguishable.
+- *Persistence.* Persist an owned JSON-safe encoding of the compact wire (wire v2 without `digLog`, `timings` and
+  `work`), with explicit typed-array round trips and strict decoded validation. Reuse or factor the cache's data codec
+  where appropriate, not its policy that only a current rating may be cached: historical snapshots must remain readable
+  as historical data. Do not JSON-stringify raw typed-array wire fields without a codec.
+- *Restore.* Restore through `app.showResult` as a stored or imported snapshot, never by `generate` or the cache-hit
+  recovery route, and never set `fromCache: true` for this operation. With no saved dig log, use the existing
+  unavailable-record replay (solution, structure and final puzzle only). Preparing score tables, printing or exporting
+  must not regenerate a stored snapshot. The user guide says that compact history does not retain the original full
+  generation replay. Omitted timings and work remain unavailable, not fabricated as zero.
+- *Storage safety.* Keep the legacy bytes on migration or write failure, and do not let an older tab overwrite v2
+  snapshots. An existing empty v2 store is intentional and must not re-import entries removed by the user. Memory-only
+  mode and quota errors behave as today. Preserve the 100-entry policy; T10 measures the bytes of stored entries
+  (classic9, mega16, samurai, Killer, Greater-Than) and stops with a QUESTION if 100 entries could exceed 2 MB.
+- The task pack pins the custom-key migration behaviour and the codec APIs before development; the developer does not
+  choose them ad hoc.
 
-### 5.4 The kernel gate (IG-S-Q20)
+**Print and export (T11; `export.js:145-186, 775-812`).** History-backed batch print and export restore stored entries
+without regeneration; recipe entries regenerate as today.
 
-- **Unit and comparator.** Each named target cell, paired on the same seeds, against the same post-phase-2
-  generator, quotas and pool. The arms differ in the kernel only, so the pool's gain is not counted twice.
-- **Statistic.** Ready wall time binds: the geometric mean of the per-request paired ratio, per target cell.
-  A kernel microbenchmark is never the gate.
-- **Thresholds.** 1.5 for the large items (S3's chain work, K1, S10). 1.15 for a medium-sized equal-result
-  item with a complete equivalence proof (K2).
-- **Controls.** Named cells that call the kernel must not be slower: a ratio of at least 0.95, which allows
-  the new arm about 5.3 % more ready wall time as a noise allowance. A cell that never calls it is checked for
-  identical puzzles only.
-- **Scope of 0.95 (IG-S-Q27).** It belongs to this kernel comparison only. The pool's serial check (S5a at
-  width one against the native serial path) stays "not slower"; its statistic is fixed in F2's manifest before
-  F2 runs.
-- **CPU (IG-S-Q27).** Per cell, the geometric mean of the per-request paired ratio (reference over new) of
-  host CPU time, speculative and discarded work included. At least 1.0 on a target and at least 0.95 on a
-  control. Cohort totals of CPU and the cold wall time are reported beside these and are not judged.
-- **Order.** Targets and controls are named after F3 and before the optimisation is evaluated. The statistics
-  and thresholds above are the default; they may be changed at that naming, and not once a result has been
-  seen.
-- **Admission from the profile.** For a kernel of share `f` sped up by `s` with overhead `u`, the request
-  factor is `1 / (1 - f + f/s + u)`. A factor of 1.5 needs `f` of at least one third even for an unbounded
-  `s`, and two thirds at `s` = 2. For K2's 1.15, admission needs `f >= (1 - 1/1.15 + u)/(1 - 1/s)`: at zero
-  overhead 13.04 % in the unbounded-gain limit, 26.09 % at `s` = 2 and 72.33 % at `s` = 1.22. The last value
-  assumes that kernel gain; it is not a hard share cutoff. An item whose profile cannot reach its threshold is
-  not built.
+**Provenance in exports and the Player (T11, T12; `player/js/ui/importer.js:456-468, 644-663`, the Player's store and
+re-share path).** New generated results carry complete valid additive provenance,
+`provenance: { generatorVersion, ratingVersion, exact, timed }`. When the source never recorded a generator version,
+omit the provenance block rather than emitting `generatorVersion: null` into a schema requiring a positive integer or
+stamping the current version. Old documents without the block remain valid. When present, validate and preserve its
+recorded values through Generator export and Player import, storage and re-share; do not infer missing booleans from
+matching level names. The timed-seed rule applies to both apps and every output representation: a timed puzzle remains
+shareable as actual puzzle data, but any text, bundle, print or compact representation unable to carry timed provenance
+omits a canonical seed-recipe claim. Worker wire v2 keeps its separate strict, required-field contract. The Player
+shows nothing new.
 
-### 5.5 Hell 1 (IG-S-D3, IG-S-Q23)
+### 4.6 Generator version 2 (T15 to T18) *(Q-IG5-2)*
 
-After the final catalogue: reconcile the baseline, run only the approved diagnostics (F3, F5), and keep
-unqualified cells unoffered. The 0 of 112 are completed shallow results; they do not show that intermediate
-floor tests all fail or that exact puzzles cannot exist, and later finders may change both the hit rate and
-the cost.
+**Staging.** B1 and S7-tail run only when the effective generator version is 2. Until T18 the current version stays 1,
+so the user-visible behaviour, the 520 hashes and every quick suite keep version 1, and tests and the harness run
+version 2 explicitly. T18 makes version 2 current once B1 and S7-tail pass their gates, removes the version-1 branches
+(old recipes regenerate on the current path, IG-S-Q01), and runs the authorized artifact refresh. A later search change
+needs version 3.
 
-- If floor-stuck candidates turn up but end above the band, unsolved or capped, that is a specific steering
-  hypothesis for a live-search programme, with its own yield, identity and budget gates.
-- If almost none turn up, live search is not steering toward the tier, and the question becomes a bank, on a
-  priced plan for distinct roots and their verification.
-- No requiredness, rating or offer threshold is weakened.
+**Solver hooks (T15; `core/js/engine/logical-solver.js`).** Two optional options: `onStep(id)`, called after each applied
+step, and `stopBefore(id)`, called before each technique's `find`; when it returns true the solve ends with the new
+status `'aborted'` (not solved). An aborted logical solve is never completed by DFS, including with
+`stopOnStuck: false`. A value that is not a function raises the existing `solver.invalidOption`. Core stays
+unaware of difficulty; the Player passes neither; without them every path is unchanged (E0).
 
-## 6. Phases, tests and gates
+**B1 (T16; `generator/js/engine/digger.js:292-317, 724-747`).** Stage A's `techniqueOracle` (when `maxScore` is finite)
+and Stage B's `boundedObjective` follow the applied steps through `onStep`: P is the largest weight applied, W the sum
+of weights applied. Before technique t (weight `w_t`) the solve stops when
+`round(V + P' + workFactor * P' * log2(1 + (W + w_t) / P')) >= max`, with `P' = max(P, w_t)`, V the empty-cell term of
+the initial givens and `workFactor` from `SG.difficulty.SCORING`, and max the band's exclusive upper edge. The refusal
+is the existing `tooHard` (`REFUSED_TOO_HARD`, `oracle.reason = 'tooHard'`), with its existing texts. B1 is not applied
+when max is infinite, nor to Greater-Than's `solveWithin`, canonical ratings, local search or refinement. Soundness
+rests on two invariants that T16 asserts in tests: the ladder and every allowed subset are in non-decreasing weight
+order, and the score never decreases when a step is added. The stop weight is computed once per applied step.
 
-| Phase | Content | Version | Gate to continue |
+**S7-tail (T17; `generator/js/engine/full-grid.js:241-292`).** A new option `tail: 'luby'`, passed only by the digger's
+grid call (`digger.js:2067`) under version 2; the Jigsaw layout check keeps its node-budgeted behaviour. With it:
+
+- restarts 0 to `maxRestarts - 1` are unchanged;
+- restart `maxRestarts + k - 1` (k = 1, 2, ...) gets `maxBacktracks = threshold * luby(k)` (1, 1, 2, 1, 1, 2, 4, ...)
+  instead of `Infinity`;
+- a ceiling `C = max(2,500,000, 2 * maxRestarts * (threshold + 1))` on the call's total failed guesses (backtracks), so
+  the unchanged prefix can never reach it (with the default options the prefix is at most 50 x 18,451 = 922,550);
+  each search gets at most `C - total - 1`, so the total never exceeds C;
+- when nothing remains the call throws `fullGrid.workLimit`, an unknown outcome, distinct from
+  `fullGrid.unsatisfiable`, which keeps meaning that a completed search found no grid; the error code is
+  `fullGrid.workLimit` and `error.fullGrid.workLimit` is its translation key;
+- reaction (IG-S-Q07): the digger retries the attempt's grid with forks `grid#a.1` and `grid#a.2`; if all three end with
+  `fullGrid.workLimit`, the attempt is counted and skipped; a request whose every attempt ends so fails with
+  `error.fullGrid.workLimit`; the 120 s request guard stays the backstop;
+- trace: tail restarts use the existing `fullGrid.restart` text with their actual limit; a ceiling stop emits the new
+  step `fullGrid.limit`; retry, skip and error events explain the actual subsequent action separately;
+- inputs: in bounded mode the threshold, restart count and ceiling are validated as finite safe integers; T17 defines
+  a test seam for a small ceiling and keeps the complete-unsatisfiable and unknown outcomes apart.
+
+Sizing (V): the largest successful MS18c grid used 61,037 backtracks; S-AV11's bounded grid 4 used 251,692.
+
+**Activation and artifacts (T18)** *(Q-IG5-2)*. The current version becomes 2; the version-1 branches go; both quick
+sets run; the 520 check runs; every changed key is named with its cause (harness e1 or census on that key) and the
+fixture is rewritten only here, by `--hash-merge --update-hashes`; pinned replay expectations, the wire fixtures (to
+v2) and `help-examples.js` (through its generator) are refreshed only if their content changes, each listed with its
+cause. Expected (A): no hash changes (S7-tail changes none of the 160 regression-seed grids; B1 keeps every puzzle of
+completed unbounded runs), some Generation Steps reasons change.
+
+### 4.7 Anytime result, S6 with B3 (T19, T20) *(Q-IG5-3)*
+
+- **Checkpoints (T19).** A private callback in the digger and the pipeline fires only for a candidate with a complete
+  canonical rating, matching model, givens and solution, and a passed uniqueness check: ordinary completed samples,
+  keeper improvements (refinement, local search) and valid variant-structure keeper improvements; never a partial
+  graph, a pending count or an incomplete rating. One declared comparison is used in the worker and the coordinator:
+  lower quality first; ties by `(attempt, sourceRank, ordinal)`, where the source ranks are ordinary completed sample
+  = 0, keeper candidate = 1, terminal local-search result = 2. Sample ordinals are sample indices; keeper ordinals are
+  the deterministic offer order within that attempt, including structure, refinement and local-search offers;
+  terminal-search ordinals identify the entered search. No rank or ordinal is derived from arrival time, elapsed time
+  or a new RNG draw. The worker publishes an improvement of this whole tuple, including an equal-quality checkpoint
+  with a better origin, as owned copies: session, request, versions, origin, quality and the result as wire v2. The
+  coordinator validates session, request, version and origin fields before considering a message and applies the same
+  comparator over already received, validated checkpoints. The main-thread lane keeps the same checkpoints in memory.
+  The selected timed result need not be the seed's canonical final result; `exact` and `timed` stay independent. No
+  visible behaviour changes in T19.
+- **Deadline (T20).** The request starts at the accepted `generate` call, readiness and startup waiting included. At the
+  request-wall 120 s guard the coordinator latches: it stops the worker and returns the best received checkpoint by the
+  comparator above, with `timed: true` and the warning `generation.timed`, plus `difficulty.approximate` when it is not
+  exact and `difficulty.shallow` when it is in band but not required. Without a checkpoint the request fails as today
+  (`error.budget.exceeded`). Cancellation stays a cancellation and a non-time error stays an error, never a timed
+  success; nothing received after the latch replaces the answer. A timed result goes to history with `timed: true` and
+  the note `history.item.timed`, is never written to the cache and is never exported as its seed's canonical result.
+  A busy or non-preemptible main-thread piece observes the deadline only at its next safe boundary (a documented
+  limitation). With a future pool, any received validated checkpoint is eligible.
+- **Clock policy.** Today the single-worker and main-thread clients charge 120 s of active execution, excluding time
+  handed back between slices (3.3); IG-S-Q02 fixed the request wall time for a pool. T20 applies the request-wall
+  deadline to these modes too, counting elapsed waiting time, so background and slow-device outcomes can change even
+  though the search is unchanged. Q-IG5-3 asks the owner for this extension.
+
+### 4.8 Hell 1 bounded diagnosis (T21; IG-S-D3)
+
+Test-side, on the selected accepted generator (after T18 if version 2 is approved, else after T14): classic9, diagonalX
+and samurai Hell 1, five fresh diagnostic seeds each, frozen and priced in its manifest. For each evaluated candidate:
+whether the floor is reached (`difficulty.certifyFloor`,
+`difficulty.js:412-435`, with the frozen floor techniques and canonical uniqueness assumptions), the nishioDeep and
+nishio steps, the other points against the window of its E (strict unrounded score below 3,599.5), overshoot to Hell 2,
+caps, budget exits and timeouts. Output: counts per outcome class in `docs/improve-generating/hell1-diagnosis.md`. No
+production filter; Hell 1 stays unoffered; the route is an owner gate after it (O-2).
+
+### 4.9 Requalification and publication (T22, T23) *(Q-IG5-4)*
+
+One complete current-source run of the unchanged protocol (`qualify.js`, 135 cells, `--jobs=4`, the 120 s guard,
+complete cohorts), after the closure of every approved change (T18 and/or T20 as applicable), planned in supported
+per-cell invocations under its separately priced and approved manifest (8.3) and merged with the existing merger without
+changing its protocol. MS18c's approximately 2.8 hours is historical context, not this run's bound or its price. T23
+publishes only cells that pass, after the owner accepts them: `difficultySupport`, `generator/design.md` 9.1, both
+guides in both languages. S-OD7 and Hell 1's status are kept.
+
+Publication also aligns `generator/tests/fixtures/perf-helper.js`'s active `PERF_TARGETS` data and the corresponding
+current-population assertions with the accepted offers and design 9.1. This is an explicit T23 fixture-data edit, not
+permission to change puzzle fixtures, regression hashes, historical GQ or GP ledgers or test semantics. Targets of
+retained offered cells stay unchanged. Newly offered cells receive the documented new-cell rule (`perf-helper.js:57`;
+`generator/design.md` 9.1) from the raw new qualification p95 `q`: `min(boardBudget, max(previousSelectedLevelTarget, ceil(3 * q)))`, with the previous target zero
+when none exists, processed in global level order. Do not cascade a new value into an otherwise retained target, fit a
+target to a GP miss, or call this a new GP measurement. Removed offers leave the active population while their
+historical records remain unchanged. Keep the qualification's measured source identity and record the publication
+identity separately; list the support, target and document-only diff that shows why publication does not invalidate
+the measured generation behaviour; never re-merge old ledgers as if they were measured on the published source. Quick
+checks show that offered cells, active target entries and the guides and design agree. The pack author supplies and
+reviews the derived publication table after T22 and before T23 starts; the developer does not select new target values.
+
+### 4.10 Shown texts (English and Vietnamese)
+
+Every text goes through `SG.i18n.t()` in `generator/js/ui/locale.en.js` and `locale.vi.js`, or the history fragment of
+`generator/js/ui/history.js`.
+
+| Key | Task | English | Vietnamese |
 |---|---|---|---|
-| 0. Frozen round | section 5, after the repair; no runtime change | none | the targets named on the final catalogue (F1); the pool's invariance, CPU and timing known (F2 and F5b); the profile and the admissions of 5.4 (F3); the full-grid ceiling sized (F4) |
-| 1. Equal results | `generatorVersion`, history v2 and wire v2; S5a, selective | identical puzzles | regression hashes unchanged; the same puzzle at widths 1, 2 and 4 and in the main-thread mode; serial time not slower; pooled and serial times reported; the phone-class check before mobile enablement |
-| 2. Generator version 2 | S7 (the full-grid ceiling first); S6; S4 if admitted; S5b only if its evidence and serial quota reference exist | new version | qualification of every changed cell under the protocol of 5.2; the time-guard tests |
-| 3. Kernel | K2 if admitted; the parked chain work or S10 only if reopened | identical, with check parity | step and check-sequence equality on guard-binding cases; the gate of 5.4 |
-| 4. Residual | Hell 1's route by 5.5; S9 or S8 only by an owner decision | per item | per item |
+| `history.item.earlier` (changed) | T10 | Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model. | Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại. |
+| `history.item.earlier.title` (changed) | T10 | This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused. | Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp. |
+| `history.open.stored.title` (new) | T10 | Open this saved puzzle | Mở đề đã lưu này |
+| `fullGrid.limit` (new, Generation Steps) | T17 | Work limit reached after {backtracks} dead ends. | Đã chạm giới hạn công việc sau {backtracks} ngõ cụt. |
+| `error.fullGrid.workLimit` (new) | T17 | The search for a complete grid of {variantId} reached its work limit. Try another seed. | Việc tìm lưới đầy đủ cho {variantId} đã chạm giới hạn công việc. Hãy thử seed khác. |
+| `generation.timed` (new warning) | T20 | The time limit was reached, so this is the best checked puzzle found so far. Its seed may not give this puzzle again. | Đã hết thời gian nên đây là đề tốt nhất đã được kiểm tra tìm được đến lúc này. Seed của đề có thể không tạo lại đúng đề này. |
+| `history.item.timed` (new) | T20 | Returned at the time limit; its seed may not give this puzzle again. | Được trả về khi hết thời gian; seed của đề có thể không tạo lại đúng đề này. |
 
-The design of phase 1 does not wait for phase 0. Its default enablement does: it needs F2 and F5b.
+B1 adds no text: its refusals use the existing `tooHard` texts.
 
-**Tests every phase keeps or adds.**
+### 4.11 Compatibility, both apps, memory and documents
 
-- **Check-sequence equality** (K2, any chain work, S10): for a corpus per variant the steps, the sequence of
-  budget checks and the failure boundary under injected ceilings equal the reference; the reference stays
-  reachable under `SG.DEBUG`.
-- **Soundness:** every accepted puzzle has one solution (DFS) and the canonical rating claimed; the generic
-  soundness and order-invariant suites run unchanged.
-- **Pool invariance** (S5a): the puzzle, the keeper's result and the forwarded events of a request are the
-  same for every pool size and for the main-thread mode.
-- **Version** (IG-S-Q01): a history v2 entry shows its stored puzzle and never regenerates; a v1 entry
-  regenerates with a notice; a timed result is never cached or exported as its seed's canonical result.
-- **Schema migration** has its own wire and history fixtures.
-- Regression hashes, help examples and qualification lists are regenerated once, in phase 2, by their own
-  task. No heavy suite, hash or fixture is changed outside that task (AGENTS.md).
+- Classic scripts on `SG`, no build step; the default `file://` main-thread lane and the request's single execution lane
+  (no intra-request pool) are unchanged. No new file
+  is planned in `core/js`; if one is needed it goes into both apps' lists (`index.html`, `tests.html`,
+  `tests/node-runner.js`, the Player's `help.html`, the Generator's `js/worker/gen.worker.js`) in the same task.
+- The Player shares the core engine: every kernel is E0, so its hints and solver output do not change; the Player's
+  complete quick set runs in every task that touches `core/`.
+- Determinism: a request gives the same puzzle on every machine; a timed result is the stated exception.
+- Memory: the N2 plan per geometry and complete-unit table, the N3 peer matrix per geometry, the shared N6 geometry,
+  one N4 entry per solve; all keyed weakly and released with their keys.
+- Documents, in the task that changes the behaviour, in both languages: finder headers (tech-als, tech-fish,
+  tech-subset, tech-chain), `generator/design.md` (caches, versions, B1, S7, S6), `DEVELOPERGUIDE.md` and
+  `DEVELOPERGUIDE.vn.md` (versions, wire v2, history v2, cache 4, exchange provenance, solver hooks, full-grid tail,
+  harness commands), `USERGUIDE.md` and `USERGUIDE.vn.md` (saved puzzles and their compact replay, earlier-version
+  note, time-limited results, new offers). Both `help.test.js` suites check the guides.
 
-## 7. Decisions
+## 5. Decisions
 
-**The owner's decisions in force.**
+### 5.1 Owner decisions in force
 
-| Id | Decision | Date |
+Only the owner can amend these; the last column says what plan v5 would change.
+
+| ID | Decision | Decided by | Date | Source commit | Plan v5 |
+|---|---|---|---|---|---|
+| IG-S-Q01 | `generatorVersion` and history version 2 (stored puzzle and provenance) ship in phase 1, before the search changes; version-1 entries regenerate on the current path with a notice that they may differ | owner (`ask_user`, email) | 2026-11-14 | `8f6dfe01` (full text at `477cd53`) | Kept: T09 to T12 before T15 to T18; print, export and Player provenance included as part of it |
+| IG-S-Q02 | With a pool, the 120 s guard is the wall time of the request from its start | owner | 2026-11-14 | `8f6dfe01` | Kept; **extended if Q-IG5-3 is (a):** S6 applies the request-wall deadline to the single-worker and main-thread modes too, which today count active time (4.7) |
+| Phase 0 | Official measurements start once difficulty-v3 freezes; prototypes are test-side harnesses | owner | 2026-11-14 | `8f6dfe01` | Fulfilled: the catalogue is frozen |
+| IG-S-D1 (OD-S5) | Selective pooling up to four workers with an early-hit path and a serial fallback; default enablement after the frozen CPU, cold-wall and ready-wall results; a phone-class check before mobile | owner | 2026-11-15 | `099bef18` | Kept as the policy if a pool is admitted (O-1); no pool in the mandatory scope |
+| IG-S-D2 (D10/A8) | A narrowed, separately costed harness repair after MS18e on the attested frozen source, with actual native and no-op parity and no fallback to the old engine; the round priced afterwards; no provisional time carries over | owner | 2026-11-15 | `099bef18` | **Amended if Q-IG5-1 is (a):** a new current-source harness (T02, T03) under the same parity and no-fallback rules replaces the repair of unused adapters. Scope approval unblocks the foundation work only; each validation manifest of 8.3 (foundation self-checks, the campaign after T03, the qualification) is priced and needs its own owner approval |
+| IG-S-D3 (OD-S3) | Bounded diagnosis while Hell 1 stays unoffered; a hypothesis or a priced plan for anything more; no bank before the final catalogue | owner | 2026-11-15 | `099bef18` | Kept: T21 |
+| IG-S-D4 | Inner width four and outer `--jobs=1` for paired timing and budget verdicts, serial controls at outer `--jobs=1`; throughput studies apart; difficulty-v3's qualification unchanged | owner | 2026-11-15 | `099bef18` | Kept: serial kernel verdicts at outer `--jobs=1`; a pool item would use width four; T22 uses the unchanged protocol |
+| IG-S-D5 | The reduced staged frozen round F0 to F6, each with its stop condition; the Nightmare screen and the attempt sweep retired; cohorts of 20 or more costed after the repair | owner | 2026-11-15 | `099bef18` | **Amended if Q-IG5-1 is (a):** F0 to F6 realised by plan v5's tasks (4.2); the phase-1 kernels start on the analyses' profiles before T14's profile; F2 and F5b only for an admitted pool; every timed cohort runs only inside an approved manifest (8.3) |
+| IG-S-D6 | No preliminary SM5 before the freeze | owner | 2026-11-15 | `099bef18` | Kept (moot after the freeze) |
+| Q-IG5-0 | Set-up: this repository only, branch `improve-generating`, base `7761da17`, documents in `docs/improve-generating/`, `plan.md` replaced by version 5, task pack `tasks/improve-generating-v5/` | owner (Discord) | 2026-11-27 | `5608985e` | Kept |
+| S-OD7 (difficulty-v3) | Killer Hard and Expert withheld until a later calibration; no weight change inside v3 | owner | recorded in difficulty-v3 | — | Kept: speed re-offers nothing |
+
+### 5.2 Plan-author answers in force
+
+IG-S-Q03 to IG-S-Q27 as listed in plan v4 section 7 (`7761da17`; text at `477cd53`), read as follows (SA readings, no
+change): Q04 (S4 under the version) now covers B1; Q07 (total ceiling under the version) covers S7-tail; Q13 (timed
+results) covers S6; Q19 (contract boundary) is made precise by 4.1; Q20 and Q27 (kernel gate, CPU statistic) are applied
+by 4.3; Q22, Q24 and Q26 (protocol, telemetry, F5b) apply to an admitted pool only; Q23 to T21. Q06 and Q12 stay
+superseded.
+
+### 5.3 SA technical decisions of this plan
+
+Decided by SA-Opus and SA-Astra on 2026-11-27 (round-1 documents at `607edac9`; reasons in [report.md](report.md)).
+
+| ID | Decision |
+|---|---|
+| TD-1 | S7-tail replaces B2: restarts 0 to 49 unchanged, then threshold x Luby, a total ceiling and an explicit unknown outcome |
+| TD-2 | N4 only as completed-only reuse with a guard-prefix journal, conditional on its admission measurement |
+| TD-3 | N5, N5a, N7, N8, K2, S5a, N1b and N4b only through the admission profile of T14 |
+| TD-4 | Kernel targets, controls, thresholds, cohorts and the extension rule of 4.3 |
+| TD-5 | B1 applies to the ordinary bounded oracles (Stage A and Stage B) only |
+| TD-6 | The version-2 bundle is staged on an unreleased path and activated once (T18) |
+| TD-7 | History v2 stores the compact result without dig log, timings and work; a restored entry replays only its solution, structure and final puzzle |
+| TD-8 | The comparator fails on missing, extra or duplicate keys and exits non-zero on any difference |
+| TD-9 | Confirmation cohorts use fresh seeds derived as in 4.3; MS18c seeds are the fitting and diagnostic population |
+| TD-10 | S6 uses one checkpoint comparator, quality then `(attempt, sourceRank, ordinal)`, in the worker and the coordinator |
+
+### 5.4 Open owner decisions
+
+Q-IG5-1 (scope and order; amends IG-S-D2 and IG-S-D5), Q-IG5-2 (OD-S1, version 2), Q-IG5-3 (OD-S2, anytime result and
+its clock policy), Q-IG5-4 (requalification and publication). Later owner gates: the priced manifests of 8.3 (the
+foundation self-checks, the validation campaign after T03, the qualification before T22) and section 9.
+
+## 6. Acceptance criteria
+
+### 6.1 Business
+
+| ID | Criterion | How it is verified |
 |---|---|---|
-| IG-S-Q01 | `generatorVersion` and history v2 ship before the search changes; v1 entries regenerate with a notice | 2026-11-14 |
-| IG-S-Q02 | With a pool, the 120 s guard is the wall time of the request from its start | 2026-11-14 |
-| Phase 0 | Official measurements start once difficulty-v3 freezes; prototypes are test-side harnesses | 2026-11-14 |
-| IG-S-D1 (OD-S5) | Selective pooling up to four workers with an early-hit path and a serial fallback; default enablement after the frozen results; a phone-class check before mobile | 2026-11-15 |
-| IG-S-D2 (D10/A8) | A narrowed, separately costed harness repair after MS18e, with actual parity and no fallback to the old engine; the round priced afterwards | 2026-11-15 |
-| IG-S-D3 (OD-S3) | Hell 1: bounded diagnosis while it stays unoffered; no bank designed before the final catalogue | 2026-11-15 |
-| IG-S-D4 | Inner width four and outer `--jobs=1` for paired timing and budget verdicts | 2026-11-15 |
-| IG-S-D5 | The reduced staged frozen round F0 to F6; the Nightmare screen and the attempt sweep retired | 2026-11-15 |
-| IG-S-D6 | No preliminary width sweep before the freeze | 2026-11-15 |
-| S-OD7 (difficulty-v3) | Killer Hard and Expert withheld until a later calibration; no weight change inside v3 | recorded there |
+| B-1 | Phase 1 changes no puzzle, rating, hint or Generation Steps for any seed | T-2 and T-4 in every phase-1 task and in T14 |
+| B-2 | A puzzle saved after T10 opens, prints and exports as stored, without regeneration, and replays its solution, structure and final puzzle (not the original full generation replay); an older entry regenerates and shows the note when its versions are earlier; texts in English and Vietnamese | Quick `history`, `export`, `i18n` and `help` suites; a manual check in both languages from `file://` and from a server at the repository root, recorded in T10 and T11 |
+| B-3 | Version-2 search changes are limited to the specified mechanisms and inherited-guard effects. Every observed difference in the declared validation corpora is classified by cause; this is not an enumeration of all changed seeds in the 32-bit seed space. S-AV11 completes inside the guard | T17 census and S-AV11 run; T18 hash check |
+| B-4 | *(Q-IG5-3)* A request that reaches the 120 s guard with a validated checkpoint returns that puzzle with the time warning; without one it fails as today; a timed result is never cached or exported as its seed's canonical result | T20 tests (T-11) |
+| B-5 | Offers change only through the complete requalification and the owner's acceptance; S-OD7 and Hell 1's status are kept | T22 record; T23 review |
+| B-6 | For each of the nine cells of 3.1 the requalification reports hits and p95 against budget; the projection of 3.4 is not a promise | T22 record |
 
-**Still to come to the owner.**
+### 6.2 Technical
 
-| Id | Decision | When |
+| ID | Criterion | How it is verified |
 |---|---|---|
-| The repair and the manifest | The cost of the repair, then the price and envelope of the frozen round and its confirmation cohorts | after MS18e |
-| OD-S1 | A new generator-algorithm version for phase 2; old seeds give other puzzles | before phase 2; the plan author's proposal is yes |
-| OD-S2 | At the time guard, return the best validated puzzle with a warning (S6) | before phase 2; proposal: yes, stored with `timed: true` |
-| OD-S5, enablement | Default and mobile enablement of the pool | with the results of F2 and F5b |
-| OD-S3, route | Hell 1: a live-search programme or a bank feasibility plan, if the diagnosis points to one | after F5 |
-| OD-S4 | More attempts by default | only if an 81-cell cell fails on the final catalogue |
+| T-1 | The harness detects every synthetic failure, reproduces the pinned hashes of its corpus, gives identical native and no-op records, and reports the withdrawn N4 prototype as a failure | T02, T03 self-tests, logs in the task evidence |
+| T-2 | E0: every recorded field equal on the corpus (4.2) | Harness `e0` |
+| T-3 | Guard prefix and caps: boundary records equal for the changed finders at every injected check ordinal and cap boundary; cancellation and unexpected errors propagate with no record | Harness `boundary` |
+| T-4 | The 520 regression hashes unchanged after every equal-result task and at T14 | Check-only, inside the approved manifest: `node tests/perf.js --hash-key=<variant/level> [--hash-from=N --hash-count=N] --hash-record=<ledger.json>` per shard through `Invoke-Dv3Node` (a bounded seed selector where a whole key would not fit in 540 s), then `node tests/perf.js --hash-merge=<directory> --check-hashes`; never `--update-hashes` outside T18 |
+| T-5 | Targeted quick suites during the task; both complete quick sets green at its end (`cd generator && node tests/node-runner.js`; `cd player && node tests/node-runner.js`; shards as in `docs/difficulty-v3/recovery-quick-cost.md`); no test weakened, skipped or deleted; public shapes unchanged | Runner output in the task evidence |
+| T-6 | The kernel gate of 4.3 | Harness `plain` on the frozen cohorts |
+| T-7 | Geometry and state isolation: a derived model equals `SG.model.create`; alternating models of one geometry with different signs give the reference results; Killer models never share cage data; a DFS workspace is never shared by nested or concurrent calls; an N4 entry never survives a state change or its solve | New unit tests in the touched suites; harness `e0` |
+| T-8 | Provenance: strict wire v2, explicit v1 decoding, other versions rejected; cache keys with the generator and rating versions; history v1 data kept on a failed write; stored entries restored in selection, print and export without regeneration; the Player keeps provenance through import and re-share; old documents and tokens still import. Tests cover persistent storage round trips, identical-content timed versus canonical entries, legacy export with an unknown producer, historical-version snapshot restore, unavailable replay without regeneration, failed migration, deliberate empty history and timed Player re-share; no old fixture is rewritten merely to satisfy these new cases | Quick `pipeline`, `worker`, `cache`, `history`, `export`, `result-view`, `i18n`, `ui-contract`, `help` (Generator) and the Player's importer, store and exchange suites |
+| T-9 | B1 is E1 on the corpus (version 2 against 1); a soundness counter (every B1 stop solved to its end test-side) finds no in-band completion; unit tests of the bound (rounding edge, infinite max, allowed subsets, later-technique minimum); an aborted solve is never completed by DFS | Harness `e1`; quick `digger`, `difficulty-floor`, `technique-weights` and `logical-solver`, with the few new bound and abort cases added to these quick suites |
+| T-10 | S7-tail: every MS18c generation-grid fork (21,978) and every model identical under version 2; S-AV11 returns the archived puzzle; injected small ceilings exercise unknown, retries and the error; a completed unsatisfiable search stays `fullGrid.unsatisfiable`; total failed guesses never exceed C; trace on and off give the same grid | Harness `census`; quick `full-grid`, `digger`, `pipeline` and `model`, with focused Jigsaw caller and retry cases added to these quick suites; the manual `jigsaw` suite is neither invoked nor edited under this gate |
+| T-11 | *(Q-IG5-3)* Fake-clock tests in worker and main-thread modes: a checkpoint before the deadline is returned timed; none gives the failure; cancellation and non-time errors unchanged; stale, malformed or invalid-origin or invalid-version messages ignored; no late replacement; the tuple winner, including an equal-quality keeper posted before an ordinary sample, reverse message delivery and exact timed checkpoints; no cached canonical result | Quick `worker`, `pipeline`, `history`, `result-view` |
+| T-12 | Activation: version 2 current; every changed hash key named with its cause; artifacts refreshed only in T18, each listed | T18 evidence; owner authorization (Q-IG5-2) |
+| T-13 | Both guides in both languages and `generator/design.md` updated with the behaviour; both `help.test.js` suites green | Quick `help` suites; review |
+| T-14 | *(Q-IG5-4)* One complete record of the unchanged protocol, merged with the current source identity | T22 merger output |
 
-**Plan-author answers in force** (the text is in `clarifications.md`): IG-S-Q03 (virtual checks; narrowed by
-Q19), Q04 (S4 under the version), Q05 (the S1 gate), Q07 (S7 under the version, total ceiling), Q08 to Q11
-(S1's floor, uniqueness, frontier semantics and allowlist, if S1 is reopened), Q13 (timed results), Q14 (S8),
-Q15 (S9), Q16 (Greater-Than as a diagnostic only), Q19 to Q25, Q26 (the pilot in F2 and the confirmation
-F5b), Q27 (the scope of 0.95 and the CPU statistic). The outcome-reuse sentence of Q24 is replaced by the rule
-of section 5.2 (JV3-S03). IG-S-Q06 (the S1 prototype in phase 0) and
-IG-S-Q12 (the attempt sweep) are superseded by the retirement of both. The phrase about a widened window in
-the answer to IG-S-Q08 is withdrawn (IG-S-Q21).
+## 7. Risks
 
-## 8. Risks
+| Risk | Mitigation |
+|---|---|
+| A work, check or prefix drift (N2, N4) changes the dig path through a check-counted quota | Transcript digests, boundary mode at every ordinal, 520 checks; the harness proves it catches the known-bad N4 |
+| A geometry cache picks up sign- or cage-dependent data (N6) | Opaque token minted by `create` only; derive equals create; per-model sign and cage data; Killer excluded; DFS lease |
+| Core changes affect the Player | E0 by construction; the Player's complete quick set in every core task |
+| Single-request projections are optimistic; p95 ranks change | Held-out kernel cohorts; the requalification decides; the admission profile names what still fails |
+| Version 2 surprises (inherited budgets, tail seeds) | Staged path, `e1` and census gates, T18 names every change |
+| History storage grows or hits the quota | Compact entries, measured bytes, the 100-entry limit, old data kept on a failed write |
+| S6 races (late checkpoints, cancellation) | One latch; fake-clock tests; no wall-clock sleeps as proof |
+| The harness itself is wrong | Self-tests, pinned-hash reproduction, no-op parity, known-bad detection |
+| A kernel misses its gate | Not merged; QUESTION to the pack author; the other kernels proceed |
+| Killer Hell 2, Greater-Than Nightmare and sohei Nightmare stay over budget | T14 profile and admission; phase-4 items with their own gates; the owner decides offers |
+| Hell 1 has no generator-side remedy | T21 diagnosis, then the owner's route (O-2) |
+| Timing on a shared machine | The lock helper, outer jobs 1, ABBA order, approved manifests whose admission limits hold a command that cannot fit |
+| Browser against Node | Kernel ratios are Node; offers follow the Node protocol; browser and device checks only for a pool |
 
-- **The baseline is a checkpoint on a moving source.** MS08 to MS16 are expected to add about 14 finders. The
-  targets of section 2 are re-derived in F1 and may change.
-- **The generator measurements are stale and small:** the old runtime, three seeds per cell, one request per
-  profile. Only the pool's mechanism makes its factor likely to transfer, and its early-hit distribution is
-  exactly what changed.
-- **The pool can cost more than it gives:** more CPU for the same puzzle, and a slower answer when the first
-  attempt hits. Single early-exact pairs reached 4.39 and 4.13 times the serial CPU. Weak devices are
-  unmeasured; browser runs decide.
-- **Hell 1 may have no generator-side remedy.** Speed does not make a shallow puzzle exact. If the floor
-  diagnostic finds no floor-stuck candidates, the routes are the rating feature's later finders or a bank,
-  which is a product decision.
-- **Killer** has both a latency and an availability problem at Master and Nightmare, and its Nightmare p95 is
-  an exact request of unknown attempt count. The pool may not move it across 10 s.
-- **No kernel item may pass its gate.** Then the feature delivers the version field, the selective pool, the
-  anytime result and the full-grid ceiling, and nothing more on time.
-- **Shared code.** K2 writes into constraint code that both apps and every finder use; its proof and tests
-  are most of its cost.
-- **The harness no longer fits the source.** The round's cost is open until the repair is scoped.
-- **Browser against Node.** Every number here is Node. The browser gates decide what is offered there.
+## 8. Phases and tasks
+
+### 8.1 Phases
+
+| Phase | Tasks | Version | Gate to continue |
+|---|---|---|---|
+| 0. Foundation | T01 to T03 | none | The plan final and Q-IG5-1 answered; the foundation self-check manifest approved (8.3) before T02 and T03 run their self-checks; T-1 |
+| 1. Equal results and provenance | T04 to T14 | 1 | The validation campaign manifest approved (8.3) before any kernel confirmation or 520 run; every task: T-2 to T-8 as listed; T14: both complete quick sets, the complete 520 check, the admission report |
+| 2. Version 2 and anytime result | T15 to T20 | 2 from T18 | Q-IG5-2 answered (a) for T15 to T18; Q-IG5-3 answered (a) for T19 and T20; T-9 to T-12 |
+| 3. Diagnosis, requalification, publication | T21 to T23 | 1 or 2 | Q-IG5-4 and the approved qualification manifest for T22; the owner's acceptance of offers for T23 |
+| 4. Admitted items | from T14's report | per item | Their own costed tasks and owner gates |
+
+### 8.2 Task outline
+
+Sizes: S about 100 to 300 changed lines, M 300 to 800 (code only). One task at a time, in this order; a conditional task
+that is not admitted or approved is recorded and skipped.
+
+| ID | Task | Size | Depends on | Gate |
+|---|---|---|---|---|
+| T01 | Manifests: source identity, the cells of 3.1, the correctness corpus (MS18c and regression seeds), the fresh confirmation and diagnostic seeds derived as in 4.3, the kernel table of 4.3, statistics, and the priced foundation self-check manifest of 8.3; `docs/improve-generating/harness.md` started | S | — | A file-only validator checks the deterministic seed derivation, disjointness, and every row that claims the frozen record against it; no timing |
+| T02 | Harness: loader, recorder, comparator, `e0`, `e1`, `plain`, `census` | M | T01 | T-1 (its part) |
+| T03 | Harness: `boundary` mode with transcript and injections on its finite manifest; then the SAs price the validation campaign manifest for the owner (8.3) | M | T02 | T-1, including the known-bad N4 detection |
+| T04 | N1 finned-fish pruning, focused tests | S | T03 | T-2, T-3 (fish), T-4, T-5, T-6 (N1) |
+| T05 | N2 Leftovers plan with interleaved charge replay, focused tests | S/M | T04 | T-2, T-3 (Leftovers), T-4, T-5, T-6 (N2) |
+| T06 | Geometry identity and model derivation API in `model.js`, no caller yet | M | T05 | T-2, T-4, T-5, T-7 (derive equals create) |
+| T07 | Greater-Than adoption, geometry-keyed scratch with the DFS lease, memory note | M | T06 | T-2, T-4, T-5, T-6 (N6), T-7 |
+| T08 | N3 ALS-XZ pair phase, private masks, geometry-keyed peer matrix, header text, focused tests | S/M | T07 | T-2, T-3 (ALS, record limits), T-4, T-5 (record shape test unchanged), T-6 (N3) |
+| T09 | `generatorVersion`, wire v2 with the v1 decoder, cache schema 4, developer guides | M | T03 | T-2 (puzzles unchanged), T-4, T-5, T-8, T-13 |
+| T10 | History v2: stored entries, conversion, restore on selection, notes and texts (4.10), byte measurement, user guides | M | T09 | T-4, T-5, T-8, T-13, B-2 |
+| T11 | History-backed print and export restore; provenance in Generator exports | S/M | T10 | T-5, T-8, T-13, B-2 |
+| T12 | Player: provenance kept through import, storage and re-share | S/M | T11 | T-5 (Player complete set), T-8, T-13 |
+| T13 | N4 (conditional): admission measurement on the source at T13 entry with the complete journal candidate, then the journal replay | M | T08, T12 | Admission record; then T-2, T-3 (forcingChain family, every ordinal), T-4, T-5, T-6 (N4), T-7 |
+| T14 | Phase-1 closure: complete quick sets, complete 520 check, full `e0` corpus against `1cfc810c`, admission profile and report, design notes | S + machine | T13 | T-2, T-4, T-5, T-13; report in the task evidence |
+| T15 | Solver hooks `onStep`, `stopBefore`, status `'aborted'` *(Q-IG5-2)* | S | T14 | T-2 (default path), T-4, T-5 |
+| T16 | B1 on the version-2 path, soundness tests | S/M | T15 | T-4 (version 1 unchanged), T-5, T-9 |
+| T17 | S7-tail on the version-2 path: schedule, ceiling, unknown outcome, retries, texts | S/M | T16 | T-4 (version 1 unchanged), T-5, T-10 |
+| T18 | Version-2 activation and the authorized artifact refresh, guides and design | S + machine | T17 | T-5, T-12, T-13 |
+| T19 | Validated checkpoints and their comparator, worker and main-thread *(Q-IG5-3)* | M | T18, or T14 if version 2 is not approved | T-2, T-4, T-5 |
+| T20 | Anytime result at the request-wall guard, clock policy, timed storage, texts, guides | M | T19 | T-5, T-8, T-11, T-13 |
+| T21 | Hell 1 bounded diagnosis (test-side) on the selected accepted generator | S/M | T18 or T14 (see below) | Report with all outcome classes; within its approved manifest |
+| T22 | Requalification, complete record and merge *(Q-IG5-4)* | machine + S | The closure of every approved change (T18 and/or T20) | T-14 |
+| T23 | Publication of what passes, after the owner's acceptance, with the `PERF_TARGETS` alignment of 4.9 | S/M | T22 | B-5, B-6, T-5, T-13 |
+
+After the owner's answers, the conditional dependencies are resolved before the task pack is written. T15 to T18 exist
+only if version 2 is approved. S6 depends on the stored-result and wire facilities and the selected canonical source,
+not logically on B1 or S7: it may follow T14 (and T12) without T18 if OD-S2 is approved but OD-S1 is not. T21
+diagnoses the selected accepted generator, with or without T18. T22 follows the closure of all approved changes (T18
+and/or T20 as applicable). A denied optional scope must not silently cancel the retained diagnosis or create an unmet
+dependency.
+
+### 8.3 Validation manifest and authorization
+
+No campaign price is established yet. The historical MS18e complete quick sets cost 555.558 s for the Generator and
+118.281 s for the Player; the MS16 complete 520-hash recording cost 380.8 s. These name their old source and machine and
+are not bounds or promised costs on the new implementation.
+
+T01 enumerates the validation work by command, source, selector, population and invocation count: native and no-op
+checks, `e0`/`e1` and bounded boundary cases, fitting runs, initial and possible extension ABBA blocks (the initial
+kernel table of 4.3 alone means 160 ABBA slots, 640 fresh-process executions), app-appropriate complete quick sets,
+orchestrator reruns,
+complete hash-record and merge families, census, diagnostics, startup, validation, grace and cleanup. Hash commands
+carry bounded seed selectors where a whole key would not fit. Qualification is planned in supported per-cell
+invocations and merged without changing its protocol.
+
+Foundation self-checks have their own priced admission manifest, approved by the owner before they run. After T02 and
+T03 establish the attested harness, the SAs price and freeze the kernel and validation campaign, and the owner approves
+its hard total and per-command admission limits before that campaign starts. T22 likewise requires its separately
+priced qualification manifest. Approval of scope is not approval of an unspecified number of repetitions or of a
+rough estimate.
+
+Every command uses the shared lock and fits the 540 s command ceiling. Do not start a command whose admitted bound
+exceeds the remaining approved allowance. A command or cohort that cannot fit is held for a QUESTION, not silently
+truncated, retried, relabelled as complete or granted an overrun.
+
+### 8.4 Rules for every task
+
+- AGENTS.md applies: quick suites only, never `--all`, `--manual`, `soak.js`, `qualify.js` (except T22), `SG_DEEP=1`,
+  the browser scripts or `perf.js` (except the check-only commands of T-4 and T18's refresh); fixtures, hashes,
+  `help-examples.js`, qualification lists and replay goldens change only in T18 or T23 as listed there (T23's only
+  fixture-data edit is the `PERF_TARGETS` alignment of 4.9).
+- Classify selectors against the actual quick and manual inventories before launch (`generator/tests/suites`,
+  `core/tests/suites`, `player/tests/suites` against `generator/tests/manual`). A suite name does not become quick
+  because `--manual` is absent: a named `--suite` selector can load a manual suite (`generator/tests/node-runner.js:145-147`).
+  Any genuinely required manual assertion is a separately named, priced, owner-authorized exception, not part of these
+  quick gates.
+- A developer edits the task's code, tests and documents only, stops with `QUESTION:` for the pack author on anything
+  important, never edits the task pack and never commits; the orchestrator verifies and commits one task per commit.
+- Conventions: 2-space indent, single quotes, semicolons, at most 110 columns in engines, English comments only where
+  the code is hard to follow; colours only in `core/css/tokens*.css`; every shown string through `SG.i18n.t()` in
+  English and Vietnamese; files UTF-8 without BOM, CRLF, no trailing whitespace, final newline.
+- Evidence of each task (commands, logs, harness reports) under
+  `generator/tests/artifacts/improve-generating-v5/evidence/<task>/`.
+
+## 9. Named open items for later
+
+| ID | Item | Trigger |
+|---|---|---|
+| O-1 | Pool enablement (IG-S-D1, OD-S5) with F2 and F5b, CPU, cold-wall, ready-wall and phone-class gates | Only if T14 admits S5a or N7; the admission is rechecked on the source used for the implementation (never a pre-B1 profile standing for the final bundle), and F2, F5b and the CPU, cold, ready and phone gates stay mandatory for any default or mobile enablement |
+| O-2 | Hell 1 route (OD-S3): a named live-search hypothesis, a priced bank plan, or a request to the rating feature | Owner, after T21 |
+| O-3 | Admission candidates: N5, N5a, N7, S5a, N4b, N8, K2, N1b, S10, K1, S5b | T14 report |
+| O-4 | Other unbounded pieces (`secureUniqueness`, Greater-Than per-sign solves, Jigsaw layout build) | A measured pathology; a later generator version |
+| O-5 | Greater-Than look-ahead or a `solveWithin` bound | A measured share and a design that keeps its reveal semantics |
+| O-6 | Killer Hard and Expert (S-OD7), Hell 1 calibration | The rating feature |
+| O-7 | S8, S9; reopening S1 or S2 (plan v4 3.8 conditions) | Owner |
+
+## 10. References
+
+- [report.md](report.md) (joint report, round 1); [clarifications.md](clarifications.md); [request-v5.md](request-v5.md);
+  SA-Astra's review of the first draft, [sa-astra/round-1-draft-review.md](sa-astra/round-1-draft-review.md).
+- Plan v4 and its report: `plan.md` and `report.md` at `7761da17`; [plan-v3-joint-report.md](plan-v3-joint-report.md);
+  [speed-main-v3-v4.md](speed-main-v3-v4.md); [plan-audit-neon.md](plan-audit-neon.md).
+- Analyses: [sa-opus/round-1-analysis.md](sa-opus/round-1-analysis.md),
+  [sa-opus/round-1-cross-review.md](sa-opus/round-1-cross-review.md),
+  [sa-astra/round-1-analysis.md](sa-astra/round-1-analysis.md),
+  [sa-astra/round-1-cross-review.md](sa-astra/round-1-cross-review.md); evidence in `evidence/sa-opus/` and
+  `evidence/sa-astra/`.
+- Frozen records: `docs/difficulty-rating/qualification.md`, `docs/difficulty-v3/limits-v3.md`, `performance-v3.md`,
+  `release-v3.md`, `docs/difficulty-v3/evidence/MS18e/e4a-summary.md`,
+  `docs/difficulty-v3/evidence/MS18c/merge/qualification-v3.json`.
+- Repository rules: `AGENTS.md`; `DEVELOPERGUIDE.md` ("Running the tests", "Conventions"); `generator/design.md`.

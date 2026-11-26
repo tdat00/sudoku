@@ -1,0 +1,82 @@
+{
+  "fileOnly": true,
+  "base": "607edac9",
+  "inputs": [
+    {
+      "file": "docs\\improve-generating\\report.md",
+      "sha256": "d839e1480264b66cb935c6d103c1464baa78946be10d8fbcd0a58db3ff878fc6",
+      "bytes": 33458
+    },
+    {
+      "file": "docs\\improve-generating\\plan.md",
+      "sha256": "4b6908798074ca1a97ad5f4f5496d3488d911d7722a3e52082c71771409c4a1d",
+      "bytes": 75384
+    },
+    {
+      "file": "docs\\improve-generating\\clarifications.md",
+      "sha256": "32f227ff8510b067e547c02a3383f5f4c52d1c8a959bdfa8573d8c850ed7eb92",
+      "bytes": 29141
+    }
+  ],
+  "kernels": [
+    {
+      "kernel": "N1",
+      "targets": 3,
+      "controls": 3,
+      "slots": 45
+    },
+    {
+      "kernel": "N2",
+      "targets": 1,
+      "controls": 2,
+      "slots": 20
+    },
+    {
+      "kernel": "N3",
+      "targets": 2,
+      "controls": 4,
+      "slots": 40
+    },
+    {
+      "kernel": "N6",
+      "targets": 2,
+      "controls": 2,
+      "slots": 30
+    },
+    {
+      "kernel": "N4",
+      "targets": 1,
+      "controls": 3,
+      "slots": 25
+    }
+  ],
+  "initialSlots": 160,
+  "initialExecutions": 640,
+  "questions": [
+    {
+      "id": "Q-IG5-1",
+      "complete": true,
+      "emptyAnswer": true
+    },
+    {
+      "id": "Q-IG5-2",
+      "complete": true,
+      "emptyAnswer": true
+    },
+    {
+      "id": "Q-IG5-3",
+      "complete": true,
+      "emptyAnswer": true
+    },
+    {
+      "id": "Q-IG5-4",
+      "complete": true,
+      "emptyAnswer": true
+    }
+  ],
+  "originalReview": {
+    "file": "docs\\improve-generating\\sa-astra\\round-1-draft-review.md",
+    "bytes": 35525,
+    "sha256": "cf533be7c3dd3cd141132bd2815c9a1b8b644b02271fa2d92ccf27d7eaeef0dd"
+  }
+}

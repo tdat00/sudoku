@@ -1,0 +1,253 @@
+{
+  "head": "607edac9de9f4f950960bc36528e457a63d903ab",
+  "fileOnly": true,
+  "inputs": [
+    {
+      "path": "docs\\improve-generating\\report.md",
+      "sha256": "dded50287fc70f50356c9375540ae13437eeb90e80d4e24f898b2b5d2f9e7222",
+      "lines": 286,
+      "bom": false,
+      "bareLf": false,
+      "finalNewline": true
+    },
+    {
+      "path": "docs\\improve-generating\\plan.md",
+      "sha256": "0dbdf3fd08d29cb552d1db20efbdd9d4c7694c60312eec1b065e9cba1d530400",
+      "lines": 645,
+      "bom": false,
+      "bareLf": false,
+      "finalNewline": true
+    },
+    {
+      "path": "docs\\improve-generating\\clarifications.md",
+      "sha256": "2b5830f4c58f0c93d6cbba46122afeb3c2ee21f1b60d31d843f5db99087504e4",
+      "lines": 336,
+      "bom": false,
+      "bareLf": false,
+      "finalNewline": true
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q-IG5-1",
+      "addressee": true,
+      "decision": true,
+      "context": true,
+      "evidence": true,
+      "options": true,
+      "consequences": true,
+      "recommendation": true,
+      "blocked": true,
+      "emptyAnswer": true
+    },
+    {
+      "id": "Q-IG5-2",
+      "addressee": true,
+      "decision": true,
+      "context": true,
+      "evidence": true,
+      "options": true,
+      "consequences": true,
+      "recommendation": true,
+      "blocked": true,
+      "emptyAnswer": true
+    },
+    {
+      "id": "Q-IG5-3",
+      "addressee": true,
+      "decision": true,
+      "context": true,
+      "evidence": true,
+      "options": true,
+      "consequences": true,
+      "recommendation": true,
+      "blocked": true,
+      "emptyAnswer": true
+    },
+    {
+      "id": "Q-IG5-4",
+      "addressee": true,
+      "decision": true,
+      "context": true,
+      "evidence": true,
+      "options": true,
+      "consequences": true,
+      "recommendation": true,
+      "blocked": true,
+      "emptyAnswer": true
+    }
+  ],
+  "targetSeeds": [
+    {
+      "cell": "mega16/nightmare",
+      "ms18cSeeds": 25,
+      "allVisitedByAnalysisCensus": true,
+      "literalHeldOutAfterExcludingAllAnalysisSeeds": 0
+    },
+    {
+      "cell": "diagonalX/expert",
+      "ms18cSeeds": 40,
+      "allVisitedByAnalysisCensus": true,
+      "literalHeldOutAfterExcludingAllAnalysisSeeds": 0
+    },
+    {
+      "cell": "jigsaw9/nightmare",
+      "ms18cSeeds": 27,
+      "allVisitedByAnalysisCensus": true,
+      "literalHeldOutAfterExcludingAllAnalysisSeeds": 0
+    },
+    {
+      "cell": "killer/hell2",
+      "ms18cSeeds": 40,
+      "allVisitedByAnalysisCensus": true,
+      "literalHeldOutAfterExcludingAllAnalysisSeeds": 0
+    },
+    {
+      "cell": "greaterThan/normal",
+      "ms18cSeeds": 40,
+      "allVisitedByAnalysisCensus": true,
+      "literalHeldOutAfterExcludingAllAnalysisSeeds": 0
+    },
+    {
+      "cell": "greaterThan/expert",
+      "ms18cSeeds": 40,
+      "allVisitedByAnalysisCensus": true,
+      "literalHeldOutAfterExcludingAllAnalysisSeeds": 0
+    },
+    {
+      "cell": "greaterThan/nightmare",
+      "ms18cSeeds": 13,
+      "allVisitedByAnalysisCensus": true,
+      "literalHeldOutAfterExcludingAllAnalysisSeeds": 0
+    },
+    {
+      "cell": "samurai/hell2",
+      "ms18cSeeds": 40,
+      "allVisitedByAnalysisCensus": true,
+      "literalHeldOutAfterExcludingAllAnalysisSeeds": 0
+    },
+    {
+      "cell": "sohei/nightmare",
+      "ms18cSeeds": 30,
+      "allVisitedByAnalysisCensus": true,
+      "literalHeldOutAfterExcludingAllAnalysisSeeds": 0
+    }
+  ],
+  "kernelCohorts": [
+    {
+      "kernel": "N1",
+      "targets": 3,
+      "controls": 3,
+      "seedBlocks": 45,
+      "abbaExecutions": 180
+    },
+    {
+      "kernel": "N2",
+      "targets": 1,
+      "controls": 2,
+      "seedBlocks": 20,
+      "abbaExecutions": 80
+    },
+    {
+      "kernel": "N3",
+      "targets": 3,
+      "controls": 3,
+      "seedBlocks": 45,
+      "abbaExecutions": 180
+    },
+    {
+      "kernel": "N6",
+      "targets": 2,
+      "controls": 2,
+      "seedBlocks": 30,
+      "abbaExecutions": 120
+    },
+    {
+      "kernel": "N4",
+      "targets": 1,
+      "controls": 3,
+      "seedBlocks": 25,
+      "abbaExecutions": 100
+    }
+  ],
+  "initialConfirmationExecutions": 660,
+  "quickCostHistorical": {
+    "source": "docs\\difficulty-v3\\release-v3.md:72-83",
+    "generatorSeconds": 555.558,
+    "playerSeconds": 118.281,
+    "bothSeconds": 673.839,
+    "note": "MS18e observation, not a promise or a current-optimized cost."
+  },
+  "hashCostHistorical": {
+    "source": "docs\\difficulty-v3\\evidence\\MS16\\evidence.md:195-196",
+    "full520Seconds": 380.8,
+    "shardSumSeconds": 380.6,
+    "wrongWholeCorpusNumbersInDraft": [
+      45.9,
+      147.3
+    ],
+    "note": "45.9 / 147.3 occur as earlier cause/mechanism-comparison estimates, not the whole 520 run."
+  },
+  "suites": [
+    {
+      "name": "difficulty",
+      "generatorQuick": false,
+      "sharedQuick": false,
+      "manual": true
+    },
+    {
+      "name": "jigsaw",
+      "generatorQuick": false,
+      "sharedQuick": false,
+      "manual": true
+    },
+    {
+      "name": "digger",
+      "generatorQuick": true,
+      "sharedQuick": false,
+      "manual": false
+    },
+    {
+      "name": "difficulty-floor",
+      "generatorQuick": true,
+      "sharedQuick": false,
+      "manual": false
+    },
+    {
+      "name": "full-grid",
+      "generatorQuick": true,
+      "sharedQuick": false,
+      "manual": false
+    },
+    {
+      "name": "pipeline",
+      "generatorQuick": true,
+      "sharedQuick": false,
+      "manual": false
+    },
+    {
+      "name": "technique-weights",
+      "generatorQuick": true,
+      "sharedQuick": false,
+      "manual": false
+    },
+    {
+      "name": "logical-solver",
+      "generatorQuick": false,
+      "sharedQuick": true,
+      "manual": false
+    },
+    {
+      "name": "model",
+      "generatorQuick": false,
+      "sharedQuick": true,
+      "manual": false
+    }
+  ],
+  "notes": [
+    "No generator, quick/heavy test, benchmark, qualification or hash command is executed.",
+    "The literal exclusion covers all MS18c target seeds because both analyses used full-grid censuses.",
+    "Even a narrower full-request-only exclusion needs an explicit rule and an extension population.",
+    "ABBA execution count is the initial 10-target/5-control cohort only, with no extensions or diagnostics."
+  ]
+}
