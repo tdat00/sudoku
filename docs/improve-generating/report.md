@@ -1,8 +1,9 @@
 # Improve generating (Sudoku): joint report on plan version 5 (round 1)
 
 - **Authors:** SA-Opus (claude-opus-5.5, drafter) and SA-Astra (gpt-6-astra, reviewer). **Date:** 2026-11-27.
-  **Status:** draft of round 1, revision 2: takes in SA-Astra's review of the first draft
-  ([round-1-draft-review.md](sa-astra/round-1-draft-review.md), section 8). The v4-era report stays in git at `7761da17`.
+  **Status:** Final (2026-11-27), basis of plan v5 Final. Round 1, revision 2: takes in SA-Astra's review of the first
+  draft ([round-1-draft-review.md](sa-astra/round-1-draft-review.md), section 8). The v4-era report stays in git at
+  `7761da17`.
 - **Base:** branch `improve-generating` at `607edac9` (both round-1 analyses and cross-reviews). Production code is
   identical to `main` at `1cfc810c` (PR #2, rating-v3, post-MS18e, frozen difficulty-v3 catalogue).
 - **Inputs:** [request-v5.md](request-v5.md); plan v4 (`plan.md` at `7761da17`, author claude-fable-5-2) with
@@ -29,8 +30,9 @@
    from the first restart change about one Jigsaw generation grid in five to save about 1.3 ms per ordinary grid.
 3. Agreed plan v5 (A): a test-side differential harness first; phase 1 = equal-result kernels N1, N2, N3 and N6 (N4 in a
    corrected form, if admitted) plus the provenance work (`generatorVersion`, wire v2, history v2, print and export
-   restore, Player provenance); phase 2 = generator version 2 (B1 and a tail-only S7) and, if the owner approves, the
-   anytime result (S6 with B3); phase 3 = the bounded Hell 1 diagnosis, one complete requalification and publication.
+   restore, Player provenance); phase 2 = generator version 2 (B1 and a tail-only S7) and the anytime result (S6 with
+   B3), both decided by the owner (Q-IG5-2 (a), Q-IG5-3 (a)); phase 3 = the bounded Hell 1 diagnosis, one complete
+   requalification and publication.
    Everything else enters only through an admission profile.
 4. Measured (V, single requests): N1 to N3 and N6 keep every compared request identical and speed the measured upper
    levels 1.3 to 2.9x; with B1, mega16 Nightmare reaches 3.96x. Projected (A): 6 of the 9 time-hidden cells inside their
@@ -39,9 +41,10 @@
    on the accepted bundle; "six old p95-rank requests inside budget" is not a six-cell qualification result.
 5. The cross-reviews found real defects in both analyses (sections 6 and 7); the most important is that SA-Opus's N4
    replay breaks the guard-prefix contract. SA-Astra's review of the first draft raised ten findings, all taken in
-   (section 8). No SA disagreement remains, so there is no supervisor question. Four owner questions: Q-IG5-1 (scope and
-   order, amending IG-S-D2/D5, with validation priced by separate manifests), Q-IG5-2 (OD-S1, version 2), Q-IG5-3
-   (OD-S2, anytime result and its clock policy), Q-IG5-4 (requalification and publication).
+   (section 8). No SA disagreement remains, so there is no supervisor question. The four owner questions are decided,
+   option (a) each on 2026-11-27 (see the Decisions of plan 5.1): Q-IG5-1 (scope and order, amending IG-S-D2/D5, with
+   validation priced by separate manifests), Q-IG5-2 (OD-S1, version 2), Q-IG5-3 (OD-S2, anytime result and its clock
+   policy), Q-IG5-4 (requalification and publication).
 
 ## 2. Method
 
@@ -112,7 +115,7 @@ The audit also missed two levers (V): the stuck bounded solves of the guided pas
 | N8 local-search abort | Abortable ratings cost at most 2.2 % (Jigsaw Nightmare 117.5 ms; none on classic9 Nightmare or Hell 1) (V); an early stop changes checks and budget outcomes, so it could only ship under a version | **Parked**; no test-only bypass |
 | B1 predictive bounded abort | Sound for the ordinary bounded oracles because the ladder is weight-ordered (`technique-weights.test.js:46-66`) and the score never falls when a step is added (V): 0 of 10,007 in-band bounded solves reached the stop point; puzzle, rating, exact, attempts and work equal on 13 of 13 requests; the dig log differs on 6 and check counts on 10. With an inherited node budget it can turn a failure into a completed result (V, Astra's classic9 Nightmare 3781267577 at limit 276,269) | **Phase 2, generator version 2** (IG-S-Q04), T15 and T16, activated in T18; not for Greater-Than's `solveWithin`, canonical ratings, local search or refinement |
 | B2 Luby restarts and Jigsaw threshold 200 | Fixes S-AV11, but the 200-based schedules change about one fifth of the measured Jigsaw generation grids (491 of 2,480 for constant 200, 488 for Luby 200). Six regression seeds have a changed first grid, putting twelve normal/master recipes at risk; the number of changed selected-puzzle hashes is not measured. The ordinary-grid saving is about 1.3 ms per grid in that experiment, not a whole-request speed factor (V) | **Replaced by S7-tail** (phase 2, T17): restarts 0 to 49 unchanged, then threshold x Luby, a total ceiling and an explicit unknown outcome: 0 of 21,978 grid pairs and 0 of 3,969 model pairs change (V) |
-| B3 complete S6 | Valid: checkpoints should include ordinary completed samples and keeper improvements, and a pool's best received checkpoint (V, `digger.js:1461-1511, 2148-2165`; `gen.worker.js:194-212` posts none today) | **Folded into S6**, phase 2, T19 and T20, if OD-S2 is approved |
+| B3 complete S6 | Valid: checkpoints should include ordinary completed samples and keeper improvements, and a pool's best received checkpoint (V, `digger.js:1461-1511, 2148-2165`; `gen.worker.js:194-212` posts none today) | **Folded into S6**, phase 2, T19 and T20 (OD-S2 decided by Q-IG5-3 (a)) |
 
 ## 4. Verdicts on plan-v4 items
 
@@ -120,14 +123,14 @@ The audit also missed two levers (V): the stuck bounded solves of the guided pas
 |---|---|---|
 | Version field, history v2, wire v2 (IG-S-Q01) | Still required before any search change. Scope is larger than v4 said (V): batch print and export regenerate history entries (`export.js:775-812`); the Player rejects another `format` (`player/js/ui/importer.js:456-468`) and keeps only listed fields (`:644-663`) | **Phase 1**, T09 to T12; exchange format stays `sudoku-generator/v1`, provenance additive |
 | S5a selective attempt pool (IG-S-D1) | Cannot accelerate a request that is exact on attempt one, as several measured high-time requests are; may help multi-attempt tails (V) | **By admission only**; IG-S-D1 stays the policy if a pool is built |
-| S6 anytime result (OD-S2) | Valuable independent of any pool: a validated candidate can exist when the request ends at its guard (V) | **Phase 2** (T19, T20) if the owner approves Q-IG5-3 |
+| S6 anytime result (OD-S2) | Valuable independent of any pool: a validated candidate can exist when the request ends at its guard (V) | **Phase 2** (T19, T20), decided by Q-IG5-3 (a) |
 | S7 full-grid ceiling (IG-S-Q07) | Needed; sized now by the census | **S7-tail** in version 2 (T17) |
 | S4 monotone-score exit | B1 stops before the expensive step, S4 after it | **Superseded by B1** |
 | K2 trail and undo | No profile share measured | **Parked** (admission) |
 | K4 true-floor diagnostic (IG-S-D3) | The window arithmetic narrows the hypothesis but proves nothing about supply | **Kept** as the bounded Hell 1 diagnosis (T21), no production filter |
 | S5b, S8, S9, S10, K1 | Unchanged | **Parked** as in v4 |
 | S1, S2, cheap S3, K3, K5 | Unchanged | **Dropped** as in v4 |
-| Harness repair (IG-S-D2) and frozen round F0 to F6 (IG-S-D5) | The old adapters serve S5a, S1 and S3 on a pre-freeze source; their proof obligations still apply | **Realised by plan v5's tasks** (plan 4.2 maps each step); an amendment the owner must confirm (Q-IG5-1) |
+| Harness repair (IG-S-D2) and frozen round F0 to F6 (IG-S-D5) | The old adapters serve S5a, S1 and S3 on a pre-freeze source; their proof obligations still apply | **Realised by plan v5's tasks** (plan 4.2 maps each step); an amendment the owner confirmed (Q-IG5-1 (a)) |
 | OD-S4 attempt sweep | No named 81-cell failure | Not reopened |
 
 ## 5. Agreements
@@ -145,7 +148,7 @@ The audit also missed two levers (V): the stuck bounded solves of the guided pas
 6. **N5, N5a, N7, N8, K2, S5a** enter only through the post-phase-1 admission profile, by the admission formula of
    plan v4 5.4.
 7. **B1 and S7-tail** form generator version 2, staged on an unreleased path and activated once, after provenance.
-8. **S6 with B3** in phase 2 if the owner approves, independent of any pool.
+8. **S6 with B3** in phase 2 (decided by Q-IG5-3 (a)), independent of any pool.
 9. **Hell 1** stays unoffered with a small bounded diagnosis (IG-S-D3); the formula proves no impossibility.
 10. **Hashes:** the 520 regression hashes cover givens, solution and structure only (`perf-helper.js:187-198`); ratings,
     dig logs and checks are compared separately by the harness; hash checks are explicitly authorized check-only runs;
@@ -215,16 +218,16 @@ IG-S-Q04 already classifies it as a version change, so SA-Opus's supervisor ques
 
 ### 6.8 S6 timing
 
-SA-Opus first deferred S6 to a conditional phase 4; SA-Astra kept it in the behaviour delivery. **Resolved:** phase 2 if
-the owner approves OD-S2, independent of any pool, for slow devices and exceptional seeds that a desktop requalification
-does not measure.
+SA-Opus first deferred S6 to a conditional phase 4; SA-Astra kept it in the behaviour delivery. **Resolved:** phase 2,
+independent of any pool (OD-S2 decided by Q-IG5-3 (a)), for slow devices and exceptional seeds that a desktop
+requalification does not measure.
 
 ### 6.9 Plan v4's harness repair and staged round (IG-S-D2, IG-S-D5)
 
 SA-Opus first proposed to replace them; SA-Astra required their proof obligations. **Resolved:** a lean current-source
 harness replaces the repair of unused adapters, and every F0 to F6 obligation keeps a place (plan 4.2), including the
 kernel gate's CPU statistic and cold-wall reporting (IG-S-Q27) and F2/F5b's held-out cohorts of 20 or more if a pool is
-ever built. The owner must confirm this reading (Q-IG5-1) because it amends two recorded decisions.
+ever built. The owner confirmed this reading (Q-IG5-1 (a)), which amends two recorded decisions.
 
 ### 6.10 Hell 1
 
@@ -288,9 +291,10 @@ None. Both SAs accept the resolutions of sections 6 and 8. Review findings are f
 substantive disagreement that remains unresolved is escalated to the supervisor; owner scope, budget and behaviour
 choices remain with the owner.
 
-## 10. Questions and later gates
+## 10. Owner decisions and later gates
 
-Owner questions, in [clarifications.md](clarifications.md):
+Owner decisions, decided on 2026-11-27, option (a) each (see the Decisions of plan 5.1; the question and answer text
+is in [clarifications.md](clarifications.md) at `a9a013da`):
 
 - **Q-IG5-1:** scope and order of plan v5, amending IG-S-D2 and IG-S-D5; validation priced by separate manifests.
 - **Q-IG5-2:** OD-S1, generator version 2 = B1 + S7-tail.

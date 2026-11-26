@@ -1,16 +1,17 @@
 # Improve generating (Sudoku): plan version 5
 
-- **Status:** Draft (round 1), revision 2: takes in SA-Astra's review of the first draft
-  ([sa-astra/round-1-draft-review.md](sa-astra/round-1-draft-review.md), findings 1 to 10). Nothing implemented; no
-  run is authorized by this text.
+- **Status:** Final (2026-11-27, base a9a013da). Sign-offs: SA-Opus: accept (2026-11-27); SA-Astra: accept
+  (2026-11-27). It takes in SA-Astra's review of the first draft
+  ([sa-astra/round-1-draft-review.md](sa-astra/round-1-draft-review.md), findings 1 to 10) and the owner's answers to
+  Q-IG5-1 to Q-IG5-4 (all (a)). Nothing implemented yet; timed validation runs only inside its approved manifests (8.3).
 - **Authors:** SA-Opus (claude-opus-5.5) and SA-Astra (gpt-6-astra). **Date:** 2026-11-27.
 - **Inputs:** plan version 4 by claude-fable-5-2 (`plan.md` at `7761da17`, which stays in git there) and the audit of
   plan v4 by SA-Neon ([plan-audit-neon.md](plan-audit-neon.md)); the joint report [report.md](report.md), which holds
   the verdict on every audit claim and item and the evidence of both SAs.
-- **Base commit:** `607edac9` on branch `improve-generating`. Production code is identical to `main` at `1cfc810c`
-  (rating-v3, post-MS18e, frozen difficulty-v3 catalogue).
-- **Open owner questions:** Q-IG5-1 to Q-IG5-4 in [clarifications.md](clarifications.md). Sections marked *(Q-IG5-n)*
-  wait for that answer.
+- **Base commit:** `a9a013da` on branch `improve-generating` (the analyses are at `607edac9`). Production code is
+  identical to `main` at `1cfc810c` (rating-v3, post-MS18e, frozen difficulty-v3 catalogue).
+- **Owner decisions:** Q-IG5-1 to Q-IG5-4 are decided, see Decisions (5.1). The later owner gates are named open items
+  (section 9).
 - **Labels:** **V** verified (code at the base, a frozen record or a kept measurement); **A** assumption, projection or
   recommendation. A factor `2.0x` is reference time divided by new time.
 
@@ -20,8 +21,8 @@ Generate the upper levels faster on the frozen rating-v3 catalogue, without chan
 
 1. cells hidden only for time can pass the unchanged qualification protocol (p95 within 2, 10 or 30 s by size, at least
    36 of 40 or 90 of 100 exact hits, the 120 s request guard) and be offered again after the owner accepts them;
-2. no request runs without bound in the full-grid search (the S-AV11 tail), and, if the owner approves, a request that
-   reaches its guard returns an already validated puzzle instead of nothing;
+2. no request runs without bound in the full-grid search (the S-AV11 tail), and a request that reaches its guard
+   returns an already validated puzzle instead of nothing (Q-IG5-3 (a));
 3. stored puzzles survive any later change of the search (`generatorVersion`, history v2), before the search changes;
 4. what Hell 1 needs is diagnosed in a bounded way, without weakening any threshold.
 
@@ -39,10 +40,10 @@ of `docs/difficulty-v3/limits-v3.md` do not change. Every returned canonical puz
 | N4 (conditional) | forcingChain to forcingChainLong graph and adjacency reuse, completed-only with a guard-prefix journal, if admitted | 4.4; T13 |
 | Provenance | `generatorVersion`, wire v2, cache schema 4, history v2 with stored puzzles, print and export restore, Player provenance | 4.5; T09 to T12 |
 | Admission profile | The profile of the faster engine that admits or refuses every conditional item | 4.3; T14 |
-| Version 2 *(Q-IG5-2)* | B1 (predictive refusal in the ordinary bounded oracles) and S7-tail (bounded full-grid tail, total ceiling, unknown outcome), activated once | 4.6; T15 to T18 |
-| Anytime result *(Q-IG5-3)* | S6 with B3's checkpoint sources, at the request-wall guard | 4.7; T19, T20 |
+| Version 2 (Q-IG5-2 (a)) | B1 (predictive refusal in the ordinary bounded oracles) and S7-tail (bounded full-grid tail, total ceiling, unknown outcome), activated once | 4.6; T15 to T18 |
+| Anytime result (Q-IG5-3 (a)) | S6 with B3's checkpoint sources, at the request-wall guard | 4.7; T19, T20 |
 | Hell 1 diagnosis | The bounded diagnosis of IG-S-D3 | 4.8; T21 |
-| Requalification *(Q-IG5-4)* | One complete run of the unchanged protocol, then publication of what passes | 4.9; T22, T23 |
+| Requalification (Q-IG5-4 (a)) | One complete run of the unchanged protocol, then publication of what passes | 4.9; T22, T23 |
 
 ### 2.2 Out of scope
 
@@ -227,7 +228,8 @@ mutable scratch file) as a failure.
 the p50 and p95-rank seeds of the nine cells of 3.1, classic9 Hell 1, Killer Hard, Greater-Than Hard, and one seed of
 each of the 26 regression combinations. Runs are sharded so that every command stays within 540 s.
 
-**IG-S-D2 and IG-S-D5 in this plan** *(Q-IG5-1)*. The obligations stay; their realisation changes:
+**IG-S-D2 and IG-S-D5 in this plan** (amended by Q-IG5-1 (a), see 5.1). The obligations stay; their realisation
+changes:
 
 | Recorded obligation | Plan v5 |
 |---|---|
@@ -407,7 +409,7 @@ shareable as actual puzzle data, but any text, bundle, print or compact represen
 omits a canonical seed-recipe claim. Worker wire v2 keeps its separate strict, required-field contract. The Player
 shows nothing new.
 
-### 4.6 Generator version 2 (T15 to T18) *(Q-IG5-2)*
+### 4.6 Generator version 2 (T15 to T18; decided by Q-IG5-2 (a))
 
 **Staging.** B1 and S7-tail run only when the effective generator version is 2. Until T18 the current version stays 1,
 so the user-visible behaviour, the 520 hashes and every quick suite keep version 1, and tests and the harness run
@@ -453,14 +455,14 @@ grid call (`digger.js:2067`) under version 2; the Jigsaw layout check keeps its 
 
 Sizing (V): the largest successful MS18c grid used 61,037 backtracks; S-AV11's bounded grid 4 used 251,692.
 
-**Activation and artifacts (T18)** *(Q-IG5-2)*. The current version becomes 2; the version-1 branches go; both quick
-sets run; the 520 check runs; every changed key is named with its cause (harness e1 or census on that key) and the
-fixture is rewritten only here, by `--hash-merge --update-hashes`; pinned replay expectations, the wire fixtures (to
-v2) and `help-examples.js` (through its generator) are refreshed only if their content changes, each listed with its
-cause. Expected (A): no hash changes (S7-tail changes none of the 160 regression-seed grids; B1 keeps every puzzle of
-completed unbounded runs), some Generation Steps reasons change.
+**Activation and artifacts (T18; authorized by Q-IG5-2 (a)).** The current version becomes 2; the version-1 branches
+go; both quick sets run; the 520 check runs; every changed key is named with its cause (harness e1 or census on that
+key) and the fixture is rewritten only here, by `--hash-merge --update-hashes`; pinned replay expectations, the wire
+fixtures (to v2) and `help-examples.js` (through its generator) are refreshed only if their content changes, each
+listed with its cause. Expected (A): no hash changes (S7-tail changes none of the 160 regression-seed grids; B1 keeps
+every puzzle of completed unbounded runs), some Generation Steps reasons change.
 
-### 4.7 Anytime result, S6 with B3 (T19, T20) *(Q-IG5-3)*
+### 4.7 Anytime result, S6 with B3 (T19, T20; decided by Q-IG5-3 (a))
 
 - **Checkpoints (T19).** A private callback in the digger and the pipeline fires only for a candidate with a complete
   canonical rating, matching model, givens and solution, and a passed uniqueness check: ordinary completed samples,
@@ -488,11 +490,11 @@ completed unbounded runs), some Generation Steps reasons change.
 - **Clock policy.** Today the single-worker and main-thread clients charge 120 s of active execution, excluding time
   handed back between slices (3.3); IG-S-Q02 fixed the request wall time for a pool. T20 applies the request-wall
   deadline to these modes too, counting elapsed waiting time, so background and slow-device outcomes can change even
-  though the search is unchanged. Q-IG5-3 asks the owner for this extension.
+  though the search is unchanged. The owner approved this extension (Q-IG5-3 (a)).
 
 ### 4.8 Hell 1 bounded diagnosis (T21; IG-S-D3)
 
-Test-side, on the selected accepted generator (after T18 if version 2 is approved, else after T14): classic9, diagonalX
+Test-side, on the version-2 generator (after T18): classic9, diagonalX
 and samurai Hell 1, five fresh diagnostic seeds each, frozen and priced in its manifest. For each evaluated candidate:
 whether the floor is reached (`difficulty.certifyFloor`,
 `difficulty.js:412-435`, with the frozen floor techniques and canonical uniqueness assumptions), the nishioDeep and
@@ -500,10 +502,10 @@ nishio steps, the other points against the window of its E (strict unrounded sco
 caps, budget exits and timeouts. Output: counts per outcome class in `docs/improve-generating/hell1-diagnosis.md`. No
 production filter; Hell 1 stays unoffered; the route is an owner gate after it (O-2).
 
-### 4.9 Requalification and publication (T22, T23) *(Q-IG5-4)*
+### 4.9 Requalification and publication (T22, T23; decided by Q-IG5-4 (a))
 
 One complete current-source run of the unchanged protocol (`qualify.js`, 135 cells, `--jobs=4`, the 120 s guard,
-complete cohorts), after the closure of every approved change (T18 and/or T20 as applicable), planned in supported
+complete cohorts), after the closure of every approved change (T18 and T20), planned in supported
 per-cell invocations under its separately priced and approved manifest (8.3) and merged with the existing merger without
 changing its protocol. MS18c's approximately 2.8 hours is historical context, not this run's bound or its price. T23
 publishes only cells that pass, after the owner accepts them: `difficultySupport`, `generator/design.md` 9.1, both
@@ -513,7 +515,8 @@ Publication also aligns `generator/tests/fixtures/perf-helper.js`'s active `PERF
 current-population assertions with the accepted offers and design 9.1. This is an explicit T23 fixture-data edit, not
 permission to change puzzle fixtures, regression hashes, historical GQ or GP ledgers or test semantics. Targets of
 retained offered cells stay unchanged. Newly offered cells receive the documented new-cell rule (`perf-helper.js:57`;
-`generator/design.md` 9.1) from the raw new qualification p95 `q`: `min(boardBudget, max(previousSelectedLevelTarget, ceil(3 * q)))`, with the previous target zero
+`generator/design.md` 9.1) from the raw new qualification p95 `q`:
+`min(boardBudget, max(previousSelectedLevelTarget, ceil(3 * q)))`, with the previous target zero
 when none exists, processed in global level order. Do not cascade a new value into an otherwise retained target, fit a
 target to a GP miss, or call this a new GP measurement. Removed offers leave the active population while their
 historical records remain unchanged. Keep the qualification's measured source identity and record the publication
@@ -560,20 +563,26 @@ B1 adds no text: its refusals use the existing `tooHard` texts.
 
 ### 5.1 Owner decisions in force
 
-Only the owner can amend these; the last column says what plan v5 would change.
+Only the owner can amend these; the last column says how plan v5 applies them.
 
 | ID | Decision | Decided by | Date | Source commit | Plan v5 |
 |---|---|---|---|---|---|
 | IG-S-Q01 | `generatorVersion` and history version 2 (stored puzzle and provenance) ship in phase 1, before the search changes; version-1 entries regenerate on the current path with a notice that they may differ | owner (`ask_user`, email) | 2026-11-14 | `8f6dfe01` (full text at `477cd53`) | Kept: T09 to T12 before T15 to T18; print, export and Player provenance included as part of it |
-| IG-S-Q02 | With a pool, the 120 s guard is the wall time of the request from its start | owner | 2026-11-14 | `8f6dfe01` | Kept; **extended if Q-IG5-3 is (a):** S6 applies the request-wall deadline to the single-worker and main-thread modes too, which today count active time (4.7) |
+| IG-S-Q02 | With a pool, the 120 s guard is the wall time of the request from its start | owner | 2026-11-14 | `8f6dfe01` | **Extended by Q-IG5-3 (a):** S6 applies the request-wall deadline to the single-worker and main-thread modes too, which today count active time (4.7) |
 | Phase 0 | Official measurements start once difficulty-v3 freezes; prototypes are test-side harnesses | owner | 2026-11-14 | `8f6dfe01` | Fulfilled: the catalogue is frozen |
 | IG-S-D1 (OD-S5) | Selective pooling up to four workers with an early-hit path and a serial fallback; default enablement after the frozen CPU, cold-wall and ready-wall results; a phone-class check before mobile | owner | 2026-11-15 | `099bef18` | Kept as the policy if a pool is admitted (O-1); no pool in the mandatory scope |
-| IG-S-D2 (D10/A8) | A narrowed, separately costed harness repair after MS18e on the attested frozen source, with actual native and no-op parity and no fallback to the old engine; the round priced afterwards; no provisional time carries over | owner | 2026-11-15 | `099bef18` | **Amended if Q-IG5-1 is (a):** a new current-source harness (T02, T03) under the same parity and no-fallback rules replaces the repair of unused adapters. Scope approval unblocks the foundation work only; each validation manifest of 8.3 (foundation self-checks, the campaign after T03, the qualification) is priced and needs its own owner approval |
+| IG-S-D2 (D10/A8) | A narrowed, separately costed harness repair after MS18e on the attested frozen source, with actual native and no-op parity and no fallback to the old engine; the round priced afterwards; no provisional time carries over | owner | 2026-11-15 | `099bef18` | **Amended by Q-IG5-1 (a):** a new current-source harness (T02, T03) under the same parity and no-fallback rules replaces the repair of unused adapters. Scope approval unblocks the foundation work only; each validation manifest of 8.3 (foundation self-checks, the campaign after T03, the qualification) is priced and needs its own owner approval |
 | IG-S-D3 (OD-S3) | Bounded diagnosis while Hell 1 stays unoffered; a hypothesis or a priced plan for anything more; no bank before the final catalogue | owner | 2026-11-15 | `099bef18` | Kept: T21 |
 | IG-S-D4 | Inner width four and outer `--jobs=1` for paired timing and budget verdicts, serial controls at outer `--jobs=1`; throughput studies apart; difficulty-v3's qualification unchanged | owner | 2026-11-15 | `099bef18` | Kept: serial kernel verdicts at outer `--jobs=1`; a pool item would use width four; T22 uses the unchanged protocol |
-| IG-S-D5 | The reduced staged frozen round F0 to F6, each with its stop condition; the Nightmare screen and the attempt sweep retired; cohorts of 20 or more costed after the repair | owner | 2026-11-15 | `099bef18` | **Amended if Q-IG5-1 is (a):** F0 to F6 realised by plan v5's tasks (4.2); the phase-1 kernels start on the analyses' profiles before T14's profile; F2 and F5b only for an admitted pool; every timed cohort runs only inside an approved manifest (8.3) |
+| IG-S-D5 | The reduced staged frozen round F0 to F6, each with its stop condition; the Nightmare screen and the attempt sweep retired; cohorts of 20 or more costed after the repair | owner | 2026-11-15 | `099bef18` | **Amended by Q-IG5-1 (a):** F0 to F6 realised by plan v5's tasks (4.2); the phase-1 kernels start on the analyses' profiles before T14's profile; F2 and F5b only for an admitted pool; every timed cohort runs only inside an approved manifest (8.3) |
 | IG-S-D6 | No preliminary SM5 before the freeze | owner | 2026-11-15 | `099bef18` | Kept (moot after the freeze) |
 | Q-IG5-0 | Set-up: this repository only, branch `improve-generating`, base `7761da17`, documents in `docs/improve-generating/`, `plan.md` replaced by version 5, task pack `tasks/improve-generating-v5/` | owner (Discord) | 2026-11-27 | `5608985e` | Kept |
+| Q-IG5-1 | (a): the serial-first scope and order of plan v5 and the new realization of IG-S-D2 and IG-S-D5 are approved, with separate owner approval of the priced validation manifests of 8.3 | owner (Discord ai-ws-2) | 2026-11-27 | `a9a013da` (full question and answer text in `clarifications.md` there) | In force; amends IG-S-D2 and IG-S-D5 |
+| Q-IG5-2 | (a): generator version 2 = B1 and S7-tail, activated once after the provenance work, with the artifact refresh its activation task lists | owner (Discord ai-ws-2) | 2026-11-27 | `a9a013da` (as above) | In force: T15 to T18; decides OD-S1 |
+| Q-IG5-3 | (a): the anytime (time-limited) result at the 120 s guard, in phase 2, independent of any pool, with the request-wall deadline in the single-worker and main-thread modes as well | owner (Discord ai-ws-2) | 2026-11-27 | `a9a013da` (as above) | In force: T19, T20; decides OD-S2; extends IG-S-Q02 |
+| Q-IG5-4 | (a): one complete requalification under the unchanged protocol after the closure of every approved change, under its separately priced and approved manifest, then publication of the passing cells after the owner's acceptance, with the `PERF_TARGETS` alignment under the new-cell rule | owner (Discord ai-ws-2) | 2026-11-27 | `a9a013da` (as above) | In force: T22, T23 |
+| OD-S1 (plan v4) | A new generator-algorithm version for the changed search | owner | 2026-11-27 | `a9a013da` | **Decided by Q-IG5-2 (a)** |
+| OD-S2 (plan v4) | At the time guard, return the best validated puzzle with a warning (S6) | owner | 2026-11-27 | `a9a013da` | **Decided by Q-IG5-3 (a)** |
 | S-OD7 (difficulty-v3) | Killer Hard and Expert withheld until a later calibration; no weight change inside v3 | owner | recorded in difficulty-v3 | — | Kept: speed re-offers nothing |
 
 ### 5.2 Plan-author answers in force
@@ -601,11 +610,11 @@ Decided by SA-Opus and SA-Astra on 2026-11-27 (round-1 documents at `607edac9`; 
 | TD-9 | Confirmation cohorts use fresh seeds derived as in 4.3; MS18c seeds are the fitting and diagnostic population |
 | TD-10 | S6 uses one checkpoint comparator, quality then `(attempt, sourceRank, ordinal)`, in the worker and the coordinator |
 
-### 5.4 Open owner decisions
+### 5.4 Later owner gates
 
-Q-IG5-1 (scope and order; amends IG-S-D2 and IG-S-D5), Q-IG5-2 (OD-S1, version 2), Q-IG5-3 (OD-S2, anytime result and
-its clock policy), Q-IG5-4 (requalification and publication). Later owner gates: the priced manifests of 8.3 (the
-foundation self-checks, the validation campaign after T03, the qualification before T22) and section 9.
+No owner question is open: Q-IG5-1 to Q-IG5-4 are decided (5.1). The later owner gates are named open items (section
+9): the priced manifests of 8.3 (the foundation self-checks, the validation campaign after T03, the qualification before
+T22; O-8), the pool's enablement only if T14 admits a pool item (O-1), and the Hell 1 route after T21 (O-2).
 
 ## 6. Acceptance criteria
 
@@ -616,7 +625,7 @@ foundation self-checks, the validation campaign after T03, the qualification bef
 | B-1 | Phase 1 changes no puzzle, rating, hint or Generation Steps for any seed | T-2 and T-4 in every phase-1 task and in T14 |
 | B-2 | A puzzle saved after T10 opens, prints and exports as stored, without regeneration, and replays its solution, structure and final puzzle (not the original full generation replay); an older entry regenerates and shows the note when its versions are earlier; texts in English and Vietnamese | Quick `history`, `export`, `i18n` and `help` suites; a manual check in both languages from `file://` and from a server at the repository root, recorded in T10 and T11 |
 | B-3 | Version-2 search changes are limited to the specified mechanisms and inherited-guard effects. Every observed difference in the declared validation corpora is classified by cause; this is not an enumeration of all changed seeds in the 32-bit seed space. S-AV11 completes inside the guard | T17 census and S-AV11 run; T18 hash check |
-| B-4 | *(Q-IG5-3)* A request that reaches the 120 s guard with a validated checkpoint returns that puzzle with the time warning; without one it fails as today; a timed result is never cached or exported as its seed's canonical result | T20 tests (T-11) |
+| B-4 | A request that reaches the 120 s guard with a validated checkpoint returns that puzzle with the time warning; without one it fails as today; a timed result is never cached or exported as its seed's canonical result | T20 tests (T-11) |
 | B-5 | Offers change only through the complete requalification and the owner's acceptance; S-OD7 and Hell 1's status are kept | T22 record; T23 review |
 | B-6 | For each of the nine cells of 3.1 the requalification reports hits and p95 against budget; the projection of 3.4 is not a promise | T22 record |
 
@@ -634,10 +643,10 @@ foundation self-checks, the validation campaign after T03, the qualification bef
 | T-8 | Provenance: strict wire v2, explicit v1 decoding, other versions rejected; cache keys with the generator and rating versions; history v1 data kept on a failed write; stored entries restored in selection, print and export without regeneration; the Player keeps provenance through import and re-share; old documents and tokens still import. Tests cover persistent storage round trips, identical-content timed versus canonical entries, legacy export with an unknown producer, historical-version snapshot restore, unavailable replay without regeneration, failed migration, deliberate empty history and timed Player re-share; no old fixture is rewritten merely to satisfy these new cases | Quick `pipeline`, `worker`, `cache`, `history`, `export`, `result-view`, `i18n`, `ui-contract`, `help` (Generator) and the Player's importer, store and exchange suites |
 | T-9 | B1 is E1 on the corpus (version 2 against 1); a soundness counter (every B1 stop solved to its end test-side) finds no in-band completion; unit tests of the bound (rounding edge, infinite max, allowed subsets, later-technique minimum); an aborted solve is never completed by DFS | Harness `e1`; quick `digger`, `difficulty-floor`, `technique-weights` and `logical-solver`, with the few new bound and abort cases added to these quick suites |
 | T-10 | S7-tail: every MS18c generation-grid fork (21,978) and every model identical under version 2; S-AV11 returns the archived puzzle; injected small ceilings exercise unknown, retries and the error; a completed unsatisfiable search stays `fullGrid.unsatisfiable`; total failed guesses never exceed C; trace on and off give the same grid | Harness `census`; quick `full-grid`, `digger`, `pipeline` and `model`, with focused Jigsaw caller and retry cases added to these quick suites; the manual `jigsaw` suite is neither invoked nor edited under this gate |
-| T-11 | *(Q-IG5-3)* Fake-clock tests in worker and main-thread modes: a checkpoint before the deadline is returned timed; none gives the failure; cancellation and non-time errors unchanged; stale, malformed or invalid-origin or invalid-version messages ignored; no late replacement; the tuple winner, including an equal-quality keeper posted before an ordinary sample, reverse message delivery and exact timed checkpoints; no cached canonical result | Quick `worker`, `pipeline`, `history`, `result-view` |
-| T-12 | Activation: version 2 current; every changed hash key named with its cause; artifacts refreshed only in T18, each listed | T18 evidence; owner authorization (Q-IG5-2) |
+| T-11 | Fake-clock tests in worker and main-thread modes: a checkpoint before the deadline is returned timed; none gives the failure; cancellation and non-time errors unchanged; stale, malformed or invalid-origin or invalid-version messages ignored; no late replacement; the tuple winner, including an equal-quality keeper posted before an ordinary sample, reverse message delivery and exact timed checkpoints; no cached canonical result | Quick `worker`, `pipeline`, `history`, `result-view` |
+| T-12 | Activation: version 2 current; every changed hash key named with its cause; artifacts refreshed only in T18, each listed | T18 evidence; authorized by Q-IG5-2 (a) |
 | T-13 | Both guides in both languages and `generator/design.md` updated with the behaviour; both `help.test.js` suites green | Quick `help` suites; review |
-| T-14 | *(Q-IG5-4)* One complete record of the unchanged protocol, merged with the current source identity | T22 merger output |
+| T-14 | One complete record of the unchanged protocol, merged with the current source identity | T22 merger output |
 
 ## 7. Risks
 
@@ -663,16 +672,16 @@ foundation self-checks, the validation campaign after T03, the qualification bef
 
 | Phase | Tasks | Version | Gate to continue |
 |---|---|---|---|
-| 0. Foundation | T01 to T03 | none | The plan final and Q-IG5-1 answered; the foundation self-check manifest approved (8.3) before T02 and T03 run their self-checks; T-1 |
+| 0. Foundation | T01 to T03 | none | The plan final (Q-IG5-1 (a)); the foundation self-check manifest approved (8.3) before T02 and T03 run their self-checks; T-1 |
 | 1. Equal results and provenance | T04 to T14 | 1 | The validation campaign manifest approved (8.3) before any kernel confirmation or 520 run; every task: T-2 to T-8 as listed; T14: both complete quick sets, the complete 520 check, the admission report |
-| 2. Version 2 and anytime result | T15 to T20 | 2 from T18 | Q-IG5-2 answered (a) for T15 to T18; Q-IG5-3 answered (a) for T19 and T20; T-9 to T-12 |
-| 3. Diagnosis, requalification, publication | T21 to T23 | 1 or 2 | Q-IG5-4 and the approved qualification manifest for T22; the owner's acceptance of offers for T23 |
+| 2. Version 2 and anytime result | T15 to T20 | 2 from T18 | Decided (Q-IG5-2 (a) for T15 to T18, Q-IG5-3 (a) for T19 and T20); T-9 to T-12 |
+| 3. Diagnosis, requalification, publication | T21 to T23 | 2 | Q-IG5-4 (a); the approved qualification manifest for T22; the owner's acceptance of offers for T23 |
 | 4. Admitted items | from T14's report | per item | Their own costed tasks and owner gates |
 
 ### 8.2 Task outline
 
-Sizes: S about 100 to 300 changed lines, M 300 to 800 (code only). One task at a time, in this order; a conditional task
-that is not admitted or approved is recorded and skipped.
+Sizes: S about 100 to 300 changed lines, M 300 to 800 (code only). One task at a time, in this order; the only
+conditional task, T13, is recorded and skipped if its admission fails.
 
 | ID | Task | Size | Depends on | Gate |
 |---|---|---|---|---|
@@ -690,22 +699,20 @@ that is not admitted or approved is recorded and skipped.
 | T12 | Player: provenance kept through import, storage and re-share | S/M | T11 | T-5 (Player complete set), T-8, T-13 |
 | T13 | N4 (conditional): admission measurement on the source at T13 entry with the complete journal candidate, then the journal replay | M | T08, T12 | Admission record; then T-2, T-3 (forcingChain family, every ordinal), T-4, T-5, T-6 (N4), T-7 |
 | T14 | Phase-1 closure: complete quick sets, complete 520 check, full `e0` corpus against `1cfc810c`, admission profile and report, design notes | S + machine | T13 | T-2, T-4, T-5, T-13; report in the task evidence |
-| T15 | Solver hooks `onStep`, `stopBefore`, status `'aborted'` *(Q-IG5-2)* | S | T14 | T-2 (default path), T-4, T-5 |
+| T15 | Solver hooks `onStep`, `stopBefore`, status `'aborted'` | S | T14 | T-2 (default path), T-4, T-5 |
 | T16 | B1 on the version-2 path, soundness tests | S/M | T15 | T-4 (version 1 unchanged), T-5, T-9 |
 | T17 | S7-tail on the version-2 path: schedule, ceiling, unknown outcome, retries, texts | S/M | T16 | T-4 (version 1 unchanged), T-5, T-10 |
 | T18 | Version-2 activation and the authorized artifact refresh, guides and design | S + machine | T17 | T-5, T-12, T-13 |
-| T19 | Validated checkpoints and their comparator, worker and main-thread *(Q-IG5-3)* | M | T18, or T14 if version 2 is not approved | T-2, T-4, T-5 |
+| T19 | Validated checkpoints and their comparator, worker and main-thread | M | T18 | T-2, T-4, T-5 |
 | T20 | Anytime result at the request-wall guard, clock policy, timed storage, texts, guides | M | T19 | T-5, T-8, T-11, T-13 |
-| T21 | Hell 1 bounded diagnosis (test-side) on the selected accepted generator | S/M | T18 or T14 (see below) | Report with all outcome classes; within its approved manifest |
-| T22 | Requalification, complete record and merge *(Q-IG5-4)* | machine + S | The closure of every approved change (T18 and/or T20) | T-14 |
+| T21 | Hell 1 bounded diagnosis (test-side) on the version-2 generator | S/M | T18 | Report with all outcome classes; within its approved manifest |
+| T22 | Requalification, complete record and merge | machine + S | T18 and T20 (the closure of every approved change) | T-14 |
 | T23 | Publication of what passes, after the owner's acceptance, with the `PERF_TARGETS` alignment of 4.9 | S/M | T22 | B-5, B-6, T-5, T-13 |
 
-After the owner's answers, the conditional dependencies are resolved before the task pack is written. T15 to T18 exist
-only if version 2 is approved. S6 depends on the stored-result and wire facilities and the selected canonical source,
-not logically on B1 or S7: it may follow T14 (and T12) without T18 if OD-S2 is approved but OD-S1 is not. T21
-diagnoses the selected accepted generator, with or without T18. T22 follows the closure of all approved changes (T18
-and/or T20 as applicable). A denied optional scope must not silently cancel the retained diagnosis or create an unmet
-dependency.
+With the owner's answers (5.1) the dependencies are resolved: T15 to T18 exist; T19 and T20 follow T18; T21 diagnoses
+the version-2 generator after T18; T22 follows the closure of every approved change (T18 and T20) and its approved
+qualification manifest; T23 follows T22 and the owner's acceptance of the offers. Only T13 stays conditional, on its
+admission measurement.
 
 ### 8.3 Validation manifest and authorization
 
@@ -761,10 +768,12 @@ truncated, retried, relabelled as complete or granted an overrun.
 | O-5 | Greater-Than look-ahead or a `solveWithin` bound | A measured share and a design that keeps its reveal semantics |
 | O-6 | Killer Hard and Expert (S-OD7), Hell 1 calibration | The rating feature |
 | O-7 | S8, S9; reopening S1 or S2 (plan v4 3.8 conditions) | Owner |
+| O-8 | The priced validation manifests of 8.3: the foundation self-checks, the validation campaign and the qualification | Owner approval before T02 and T03 run their self-checks, after T03 (before any kernel confirmation or 520 run), and before T22 |
 
 ## 10. References
 
-- [report.md](report.md) (joint report, round 1); [clarifications.md](clarifications.md); [request-v5.md](request-v5.md);
+- [report.md](report.md) (joint report, round 1); [clarifications.md](clarifications.md) (the questions Q-IG5-1 to
+  Q-IG5-4 and the owner's answers are in that file at `a9a013da`); [request-v5.md](request-v5.md);
   SA-Astra's review of the first draft, [sa-astra/round-1-draft-review.md](sa-astra/round-1-draft-review.md).
 - Plan v4 and its report: `plan.md` and `report.md` at `7761da17`; [plan-v3-joint-report.md](plan-v3-joint-report.md);
   [speed-main-v3-v4.md](speed-main-v3-v4.md); [plan-audit-neon.md](plan-audit-neon.md).
