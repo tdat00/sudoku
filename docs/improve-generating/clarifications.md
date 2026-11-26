@@ -209,3 +209,7 @@ the planning basis. No follow-up question; no owner decision is needed.**
 ## Open questions
 
 None for the Sudoku plan (2026-11-15).
+
+## Plan version 5 round (2026-11-27)
+
+No open questions. The request and set-up are in [request-v5.md](request-v5.md).
