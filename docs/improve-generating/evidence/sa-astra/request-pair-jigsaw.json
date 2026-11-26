@@ -1,0 +1,3969 @@
+{
+  "identity": {
+    "head": "5608985e4e07cb5592518756f086dd2007522cfa",
+    "node": "v26.13.0",
+    "platform": "win32",
+    "cpus": 16,
+    "cpu": "AMD EPYC 7763 64-Core Processor                ",
+    "sourceFiles": [
+      {
+        "file": "core\\js\\engine\\ns.js",
+        "sha256": "f8b0fd1f2689428bd497cbdcfd0b9ee3547083208910676d162458dc21c2bd59"
+      },
+      {
+        "file": "core\\js\\engine\\errors.js",
+        "sha256": "6c0b4524e18f5a19bda541201c27e506060d6e41d687be8e5a34f1e4eefd692b"
+      },
+      {
+        "file": "core\\js\\engine\\bits.js",
+        "sha256": "68189ed81616b4e441963206b91977c660d0473feb9e761201a0b81308b2adff"
+      },
+      {
+        "file": "core\\js\\engine\\budget.js",
+        "sha256": "001d758dddcd50dd7f856f70e0c95bcf0750cdde86946bb70bf2c10e75c46fce"
+      },
+      {
+        "file": "generator\\js\\engine\\rng.js",
+        "sha256": "7dd703f01eb5cb749c9da9126dc92337fe743519c12ca646cfe3cc638a13fff1"
+      },
+      {
+        "file": "core\\js\\engine\\model.js",
+        "sha256": "61830928f27d27c325cc957744391a883e3a0de5619d13e88a1df096ccf0fa7a"
+      },
+      {
+        "file": "core\\js\\engine\\constraints.js",
+        "sha256": "0ee620864b6f7574eaf631434ad656bc6eaf18325ff7e167bf1f1c19062e0aff"
+      },
+      {
+        "file": "core\\js\\engine\\combo-table.js",
+        "sha256": "77f0555b6086fbed3a9fdaf6c424d955313627522d4329b17d0a45838b4f7510"
+      },
+      {
+        "file": "core\\js\\engine\\dfs-solver.js",
+        "sha256": "e88ba794722fa1d4919ce9c92006d64551387cd6417426c5c2803ec6f1c7d2ff"
+      },
+      {
+        "file": "core\\js\\engine\\techniques.js",
+        "sha256": "10b9e5a8ca06e2dd4fc1b401a8c8f20b682606fc5499ee1f9d7c587e7d40b9c0"
+      },
+      {
+        "file": "core\\js\\engine\\logical-solver.js",
+        "sha256": "655bec72cfde8842f977a48101bee35e0146c5382b7f6f64ff6c603b5253e66c"
+      },
+      {
+        "file": "core\\js\\engine\\tech-basic.js",
+        "sha256": "d8ddd33b5cfb007bc6035435bb6056d62da99944f01a10cc4bf9b08a2db66c71"
+      },
+      {
+        "file": "core\\js\\engine\\tech-subset.js",
+        "sha256": "b29fb10f27e98a4c0293c91192fa47b7988238795510e0591721192d5322dfca"
+      },
+      {
+        "file": "core\\js\\engine\\tech-fish.js",
+        "sha256": "80ad325cc501b452ffd9e5ed365539e9dc6fc9bc6b9e23de7960074dc22fea4a"
+      },
+      {
+        "file": "core\\js\\engine\\tech-wing.js",
+        "sha256": "a2c1f72375a373735d84afd2f859b1d0e71355c630400a2d8a15f51de386d507"
+      },
+      {
+        "file": "core\\js\\engine\\tech-chain.js",
+        "sha256": "1a9b23c44944e912ecd291de1feb6c202f9798f05e139e9774c23f5a0d7b393b"
+      },
+      {
+        "file": "core\\js\\engine\\tech-als.js",
+        "sha256": "46ae2a6ef8ee38e0e36d3f49cddb8ce3bbcf381b50a79fbcc633244471451891"
+      },
+      {
+        "file": "core\\js\\engine\\tech-cage.js",
+        "sha256": "8db3d6962ab8f53a8edb90a2cbfb8a8e922679dd43251759f75d7178d876b939"
+      },
+      {
+        "file": "core\\js\\engine\\tech-ineq.js",
+        "sha256": "3a5879bb6ac98a9708510f18c0e44febe8e3c1a0481a980d123650793763bc53"
+      },
+      {
+        "file": "core\\js\\engine\\classic-model.js",
+        "sha256": "cf7417d686bbaf011783e2c8fa8b2dd49612dc035ba7a2a53e22a4aa34588238"
+      },
+      {
+        "file": "core\\js\\engine\\model-aids.js",
+        "sha256": "92a9497025f4d4a88d3455b5156deb8aabd6270ff6fa3fc49547795273254d2e"
+      },
+      {
+        "file": "generator\\js\\engine\\difficulty.js",
+        "sha256": "b208310e8cc8a36a471db454a7402ac00818219b2a384e52ca72c82a151f11a4"
+      },
+      {
+        "file": "generator\\js\\engine\\full-grid.js",
+        "sha256": "7d47fdc53912d7c66ecd52f970ea60931afa0b041c7ee3f693c956aae088ce12"
+      },
+      {
+        "file": "generator\\js\\engine\\symmetry.js",
+        "sha256": "29930ffe0b6a6f8ee547b9470a98d5f3798426a0896b41d27e992c9b48ab821b"
+      },
+      {
+        "file": "generator\\js\\engine\\digger.js",
+        "sha256": "5aea38ecd342a5b4c485b33f9164544467f7e37032c763401d687ed94fcdfc2c"
+      },
+      {
+        "file": "generator\\js\\engine\\events.js",
+        "sha256": "a660df708552e6e30f3f7ef9b61e122c407c84564704b9afe9f7ac9db5a9dbb2"
+      },
+      {
+        "file": "generator\\js\\engine\\explain-data.js",
+        "sha256": "97b97d37fcb7debdf02dc7baebd322392b4df3a3667e125ee5ad5c4d4a1dda3a"
+      },
+      {
+        "file": "generator\\js\\engine\\pipeline.js",
+        "sha256": "bb1363cf5c2cd2ca8fa89bdf46a6282ad2d799f5bcb1ff2b228fba639670ac5a"
+      },
+      {
+        "file": "generator\\js\\engine\\replay.js",
+        "sha256": "0f7f5874ae80f86f6179bc28ccb14e74b21e84900f0f36b9e2f57d40a5e6ab7f"
+      },
+      {
+        "file": "generator\\js\\variants\\registry.js",
+        "sha256": "4b9da2ff73d0f22b194d8525192cd2cdd395c1df7b72bb41263f3c32e610ba85"
+      },
+      {
+        "file": "generator\\js\\variants\\classic.js",
+        "sha256": "23893d16b24708d443bbb2aceec2dd3591861633e95609dcd4f6e032a4b32603"
+      },
+      {
+        "file": "generator\\js\\variants\\mega.js",
+        "sha256": "daca6b8d8fa40db2c30bb8b637668b35bb4c538602c3f52dc98c9c0fb7981371"
+      },
+      {
+        "file": "generator\\js\\variants\\extra-regions.js",
+        "sha256": "5240549f7146e1bad9ec76f865ec439a285457d29fa68637b6416a7c614d397d"
+      },
+      {
+        "file": "generator\\js\\variants\\jigsaw.js",
+        "sha256": "16ed29574e4ef05b2bc1a8decacfe17f8ef6da641fa0900669030d0360dbb873"
+      },
+      {
+        "file": "generator\\js\\variants\\killer.js",
+        "sha256": "a31f24c88c85833fe1e38b61d70e950e882540cda609ccf8e4289fc905ee02ef"
+      },
+      {
+        "file": "generator\\js\\variants\\greater-than.js",
+        "sha256": "4c2915709d41437393b7067b16c20b2f9f82eee90cff662984bbc0d7cd2ae0ac"
+      },
+      {
+        "file": "generator\\js\\variants\\multigrid.js",
+        "sha256": "a4e05d367c5d84bf4e9c1f36ed561c62243d4a8b88cd24c82d17f8627ed05edc"
+      },
+      {
+        "file": "generator\\js\\variants\\wordoku.js",
+        "sha256": "d957c5c50601da51aa89a57655af8509851385efde7dfd6a468562347e05ecce"
+      },
+      {
+        "file": "generator\\assets\\wordlists\\isograms.en.js",
+        "sha256": "6fc0d60474d20dc83494a53a790e82bea19916a3bb05a3e03eeb05a4c16767e6"
+      },
+      {
+        "file": "generator\\assets\\wordlists\\isograms.vi.js",
+        "sha256": "44c5e35fc594547ab0c79f0ac8de0ad6805fb4b42fa7f5c607e1ed337eb68938"
+      }
+    ]
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "Q:\\git\\sudoku\\docs\\improve-generating\\evidence\\sa-astra\\request-pairs.cjs",
+    "jigsaw"
+  ],
+  "config": {
+    "variantId": "jigsaw9",
+    "difficulty": "nightmare",
+    "seed": 3236444067,
+    "trace": "off"
+  },
+  "parity": true,
+  "baseline": {
+    "ms": 5253.0365,
+    "cpuMs": 6328,
+    "checks": 1166462,
+    "checkHash": "5017b1d0",
+    "digest": "804c26303abba03776c872b468d5f7cadd582b08f66eba0067c72e482f8a8279",
+    "exact": true,
+    "attempts": 2,
+    "timings": {
+      "configure": 0.6940000000000026,
+      "buildModel": 11.885900000000007,
+      "fullGrid": 0.6233999999999327,
+      "extraStructure": 0.14469999999982974,
+      "dig": 5104.8321,
+      "rate": 131.11690000000004,
+      "tune": 0.21469999999919764
+    },
+    "work": [
+      {
+        "ratings": 270,
+        "proposals": 1284,
+        "maxRatings": 1024,
+        "maxProposals": 32768,
+        "localSearches": [
+          {
+            "ratings": 256,
+            "proposals": 1284,
+            "firstShallowAt": 0,
+            "shallowRatings": 256,
+            "shallowLimit": 256,
+            "capHit": "shallow"
+          }
+        ]
+      },
+      {
+        "ratings": 36,
+        "proposals": 0,
+        "maxRatings": 1024,
+        "maxProposals": 32768,
+        "localSearches": []
+      }
+    ],
+    "wire": {
+      "v": 1,
+      "model": {
+        "variantId": "jigsaw9",
+        "cellCount": 81,
+        "digits": 9,
+        "units": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          [
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          [
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53
+          ],
+          [
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ],
+          [
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71
+          ],
+          [
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          [
+            0,
+            9,
+            18,
+            27,
+            36,
+            45,
+            54,
+            63,
+            72
+          ],
+          [
+            1,
+            10,
+            19,
+            28,
+            37,
+            46,
+            55,
+            64,
+            73
+          ],
+          [
+            2,
+            11,
+            20,
+            29,
+            38,
+            47,
+            56,
+            65,
+            74
+          ],
+          [
+            3,
+            12,
+            21,
+            30,
+            39,
+            48,
+            57,
+            66,
+            75
+          ],
+          [
+            4,
+            13,
+            22,
+            31,
+            40,
+            49,
+            58,
+            67,
+            76
+          ],
+          [
+            5,
+            14,
+            23,
+            32,
+            41,
+            50,
+            59,
+            68,
+            77
+          ],
+          [
+            6,
+            15,
+            24,
+            33,
+            42,
+            51,
+            60,
+            69,
+            78
+          ],
+          [
+            7,
+            16,
+            25,
+            34,
+            43,
+            52,
+            61,
+            70,
+            79
+          ],
+          [
+            8,
+            17,
+            26,
+            35,
+            44,
+            53,
+            62,
+            71,
+            80
+          ],
+          [
+            0,
+            1,
+            9,
+            18,
+            27,
+            36,
+            37,
+            45,
+            46
+          ],
+          [
+            2,
+            10,
+            11,
+            19,
+            20,
+            28,
+            29,
+            38,
+            39
+          ],
+          [
+            3,
+            4,
+            5,
+            6,
+            12,
+            13,
+            21,
+            22,
+            30
+          ],
+          [
+            7,
+            8,
+            15,
+            16,
+            17,
+            25,
+            26,
+            34,
+            35
+          ],
+          [
+            14,
+            23,
+            24,
+            31,
+            32,
+            33,
+            40,
+            41,
+            42
+          ],
+          [
+            43,
+            44,
+            53,
+            61,
+            62,
+            70,
+            71,
+            79,
+            80
+          ],
+          [
+            47,
+            54,
+            55,
+            56,
+            63,
+            64,
+            65,
+            72,
+            73
+          ],
+          [
+            48,
+            57,
+            66,
+            67,
+            74,
+            75,
+            76,
+            77,
+            78
+          ],
+          [
+            49,
+            50,
+            51,
+            52,
+            58,
+            59,
+            60,
+            68,
+            69
+          ]
+        ],
+        "unitMeta": [
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R1"
+          },
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R2"
+          },
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R3"
+          },
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R4"
+          },
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R5"
+          },
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R6"
+          },
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R7"
+          },
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R8"
+          },
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R9"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C1"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C2"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C3"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C4"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C5"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C6"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C7"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C8"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C9"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J1"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J2"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J3"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J4"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J5"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J6"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J7"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J8"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J9"
+          }
+        ],
+        "cages": [],
+        "inequalities": [],
+        "layout": {
+          "rows": 9,
+          "cols": 9,
+          "cellRow": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "cellCol": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "cellRegion": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            0,
+            1,
+            1,
+            2,
+            2,
+            4,
+            3,
+            3,
+            3,
+            0,
+            1,
+            1,
+            2,
+            2,
+            4,
+            4,
+            3,
+            3,
+            0,
+            1,
+            1,
+            2,
+            4,
+            4,
+            4,
+            3,
+            3,
+            0,
+            0,
+            1,
+            1,
+            4,
+            4,
+            4,
+            5,
+            5,
+            0,
+            0,
+            6,
+            7,
+            8,
+            8,
+            8,
+            8,
+            5,
+            6,
+            6,
+            6,
+            7,
+            8,
+            8,
+            8,
+            5,
+            5,
+            6,
+            6,
+            6,
+            7,
+            7,
+            8,
+            8,
+            5,
+            5,
+            6,
+            6,
+            7,
+            7,
+            7,
+            7,
+            7,
+            5,
+            5
+          ],
+          "overlays": [],
+          "subGrids": [
+            {
+              "gridIndex": 0,
+              "originRow": 0,
+              "originCol": 0
+            }
+          ]
+        },
+        "symbols": {
+          "mode": "digits",
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        "fixedCells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "givens": [
+        0,
+        0,
+        2,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        9,
+        0,
+        0,
+        8,
+        4,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        7,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        9,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        4,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        8,
+        9,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        6,
+        0,
+        0
+      ],
+      "solution": [
+        1,
+        3,
+        2,
+        7,
+        9,
+        4,
+        8,
+        5,
+        6,
+        4,
+        7,
+        9,
+        6,
+        5,
+        1,
+        2,
+        3,
+        8,
+        2,
+        5,
+        6,
+        3,
+        1,
+        8,
+        7,
+        9,
+        4,
+        5,
+        8,
+        4,
+        2,
+        3,
+        6,
+        9,
+        7,
+        1,
+        7,
+        6,
+        3,
+        1,
+        4,
+        2,
+        5,
+        8,
+        9,
+        8,
+        9,
+        5,
+        4,
+        6,
+        7,
+        1,
+        2,
+        3,
+        6,
+        4,
+        7,
+        5,
+        8,
+        9,
+        3,
+        1,
+        2,
+        3,
+        1,
+        8,
+        9,
+        2,
+        5,
+        4,
+        6,
+        7,
+        9,
+        2,
+        1,
+        8,
+        7,
+        3,
+        6,
+        4,
+        5
+      ],
+      "rating": {
+        "level": "nightmare",
+        "score": 2214,
+        "rawScore": 2214,
+        "confidence": 0.41333333333333333,
+        "hardestTechnique": "alsXz",
+        "hardestGroup": "chain",
+        "solved": true,
+        "empties": 55,
+        "techniqueCounts": {
+          "nakedSingle": 43,
+          "hiddenSingleBox": 6,
+          "hiddenSingleLine": 6,
+          "pointing": 7,
+          "boxLine": 4,
+          "nakedPair": 1,
+          "hiddenPair": 3,
+          "hiddenTriple": 1,
+          "twoStringKite": 1,
+          "simpleColouring": 1,
+          "xyWing": 1,
+          "xyzWing": 1,
+          "wxyzWing": 1,
+          "wWing": 1,
+          "uniqueRectangle": 1,
+          "forcingChain": 1,
+          "alsXz": 1
+        },
+        "ratingVersion": 3
+      },
+      "exact": true,
+      "seed": 3236444067,
+      "config": {
+        "variantId": "jigsaw9",
+        "difficulty": "nightmare",
+        "seed": 3236444067,
+        "symbolMode": "digits",
+        "symmetry": "rotational180",
+        "digOrder": "random",
+        "maxAttempts": 8,
+        "trace": "off",
+        "variantOptions": {}
+      },
+      "attempts": 2,
+      "warnings": [],
+      "digLog": [
+        {
+          "op": "pass",
+          "pass": "random",
+          "clues": 81
+        },
+        {
+          "op": "accept",
+          "cells": [
+            24,
+            56
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            38,
+            42
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            32,
+            48
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            37,
+            43
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            31,
+            49
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            1,
+            79
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            18,
+            62
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            27,
+            53
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            23,
+            57
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            5,
+            75
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            17,
+            63
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            6,
+            74
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            26,
+            54
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            0,
+            80
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            33,
+            47
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            11,
+            69
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            21,
+            59
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            9,
+            71
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            7,
+            73
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            30,
+            50
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            12,
+            68
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            40
+          ]
+        },
+        {
+          "op": "pass",
+          "pass": "guided",
+          "clues": 38
+        },
+        {
+          "op": "keep",
+          "cells": [
+            4,
+            76
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            2,
+            78
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            39,
+            41
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            8,
+            72
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            15,
+            65
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            25,
+            55
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            34,
+            46
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            22,
+            58
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            3,
+            77
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            36,
+            44
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            35,
+            45
+          ],
+          "score": 45
+        },
+        {
+          "op": "reject",
+          "cells": [
+            29,
+            51
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            13,
+            67
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            28,
+            52
+          ],
+          "score": 45
+        },
+        {
+          "op": "reject",
+          "cells": [
+            14,
+            66
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            19,
+            61
+          ],
+          "score": 45
+        },
+        {
+          "op": "reject",
+          "cells": [
+            16,
+            64
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            20,
+            60
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            10,
+            70
+          ],
+          "score": 45
+        },
+        {
+          "op": "accept",
+          "cells": [
+            4,
+            76
+          ]
+        },
+        {
+          "op": "keep",
+          "cells": [
+            20,
+            60
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            19,
+            61
+          ],
+          "score": 100
+        },
+        {
+          "op": "keep",
+          "cells": [
+            36,
+            44
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            25,
+            55
+          ],
+          "score": 46
+        },
+        {
+          "op": "reject",
+          "cells": [
+            3,
+            77
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            39,
+            41
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            34,
+            46
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            28,
+            52
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            15,
+            65
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            10,
+            70
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            2,
+            78
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            35,
+            45
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            13,
+            67
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            8,
+            72
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            22,
+            58
+          ],
+          "score": 46
+        },
+        {
+          "op": "accept",
+          "cells": [
+            19,
+            61
+          ]
+        },
+        {
+          "op": "keep",
+          "cells": [
+            28,
+            52
+          ],
+          "score": 101
+        },
+        {
+          "op": "reject",
+          "cells": [
+            22,
+            58
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            20,
+            60
+          ],
+          "score": 1026
+        },
+        {
+          "op": "keep",
+          "cells": [
+            8,
+            72
+          ],
+          "score": 101
+        },
+        {
+          "op": "keep",
+          "cells": [
+            36,
+            44
+          ],
+          "score": 101
+        },
+        {
+          "op": "keep",
+          "cells": [
+            35,
+            45
+          ],
+          "score": 101
+        },
+        {
+          "op": "keep",
+          "cells": [
+            34,
+            46
+          ],
+          "score": 101
+        },
+        {
+          "op": "keep",
+          "cells": [
+            25,
+            55
+          ],
+          "score": 108
+        },
+        {
+          "op": "keep",
+          "cells": [
+            39,
+            41
+          ],
+          "score": 101
+        },
+        {
+          "op": "keep",
+          "cells": [
+            15,
+            65
+          ],
+          "score": 101
+        },
+        {
+          "op": "keep",
+          "cells": [
+            10,
+            70
+          ],
+          "score": 101
+        },
+        {
+          "op": "keep",
+          "cells": [
+            13,
+            67
+          ],
+          "score": 101
+        },
+        {
+          "op": "keep",
+          "cells": [
+            2,
+            78
+          ],
+          "score": 108
+        },
+        {
+          "op": "accept",
+          "cells": [
+            20,
+            60
+          ]
+        },
+        {
+          "op": "keep",
+          "cells": [
+            25,
+            55
+          ],
+          "score": 1037
+        },
+        {
+          "op": "keep",
+          "cells": [
+            8,
+            72
+          ],
+          "score": 1027
+        },
+        {
+          "op": "keep",
+          "cells": [
+            13,
+            67
+          ],
+          "score": 1043
+        },
+        {
+          "op": "reject",
+          "cells": [
+            2,
+            78
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            34,
+            46
+          ],
+          "score": 1030
+        },
+        {
+          "op": "reject",
+          "cells": [
+            28,
+            52
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "reject",
+          "cells": [
+            36,
+            44
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            10,
+            70
+          ],
+          "score": 1027
+        },
+        {
+          "op": "reject",
+          "cells": [
+            39,
+            41
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            15,
+            65
+          ],
+          "score": 1027
+        },
+        {
+          "op": "keep",
+          "cells": [
+            35,
+            45
+          ],
+          "score": 1074
+        },
+        {
+          "op": "accept",
+          "cells": [
+            35,
+            45
+          ]
+        },
+        {
+          "op": "keep",
+          "cells": [
+            34,
+            46
+          ],
+          "score": 1077
+        },
+        {
+          "op": "keep",
+          "cells": [
+            8,
+            72
+          ],
+          "score": 1130
+        },
+        {
+          "op": "keep",
+          "cells": [
+            15,
+            65
+          ],
+          "score": 1077
+        },
+        {
+          "op": "reject",
+          "cells": [
+            25,
+            55
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            10,
+            70
+          ],
+          "score": 1534
+        },
+        {
+          "op": "keep",
+          "cells": [
+            13,
+            67
+          ],
+          "score": null
+        },
+        {
+          "op": "accept",
+          "cells": [
+            13,
+            67
+          ]
+        },
+        {
+          "op": "keep",
+          "cells": [
+            10,
+            70
+          ],
+          "score": null
+        },
+        {
+          "op": "keep",
+          "cells": [
+            15,
+            65
+          ],
+          "score": null
+        },
+        {
+          "op": "keep",
+          "cells": [
+            34,
+            46
+          ],
+          "score": null
+        },
+        {
+          "op": "keep",
+          "cells": [
+            8,
+            72
+          ],
+          "score": null
+        },
+        {
+          "op": "accept",
+          "cells": [
+            8,
+            72
+          ]
+        },
+        {
+          "op": "keep",
+          "cells": [
+            34,
+            46
+          ],
+          "score": null
+        },
+        {
+          "op": "keep",
+          "cells": [
+            10,
+            70
+          ],
+          "score": null
+        },
+        {
+          "op": "keep",
+          "cells": [
+            15,
+            65
+          ],
+          "score": null
+        },
+        {
+          "op": "accept",
+          "cells": [
+            10,
+            70
+          ]
+        },
+        {
+          "op": "reject",
+          "cells": [
+            34,
+            46
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "reject",
+          "cells": [
+            15,
+            65
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "reveal",
+          "cells": [
+            10,
+            70
+          ]
+        }
+      ],
+      "target": 2229.7690071864054,
+      "work": [
+        {
+          "ratings": 270,
+          "proposals": 1284,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 256,
+              "proposals": 1284,
+              "firstShallowAt": 0,
+              "shallowRatings": 256,
+              "shallowLimit": 256,
+              "capHit": "shallow"
+            }
+          ]
+        },
+        {
+          "ratings": 36,
+          "proposals": 0,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": []
+        }
+      ]
+    }
+  },
+  "candidate": {
+    "ms": 3096.6152999999995,
+    "cpuMs": 3797,
+    "checks": 1166462,
+    "checkHash": "5017b1d0",
+    "digest": "804c26303abba03776c872b468d5f7cadd582b08f66eba0067c72e482f8a8279",
+    "exact": true,
+    "attempts": 2,
+    "timings": {
+      "configure": 0.2173000000002503,
+      "buildModel": 8.243400000000292,
+      "fullGrid": 0.530800000000454,
+      "extraStructure": 0.02570000000014261,
+      "dig": 3010.8494999999994,
+      "rate": 74.82629999999881,
+      "tune": 0.10599999999885767
+    },
+    "work": [
+      {
+        "ratings": 270,
+        "proposals": 1284,
+        "maxRatings": 1024,
+        "maxProposals": 32768,
+        "localSearches": [
+          {
+            "ratings": 256,
+            "proposals": 1284,
+            "firstShallowAt": 0,
+            "shallowRatings": 256,
+            "shallowLimit": 256,
+            "capHit": "shallow"
+          }
+        ]
+      },
+      {
+        "ratings": 36,
+        "proposals": 0,
+        "maxRatings": 1024,
+        "maxProposals": 32768,
+        "localSearches": []
+      }
+    ],
+    "wire": {
+      "v": 1,
+      "model": {
+        "variantId": "jigsaw9",
+        "cellCount": 81,
+        "digits": 9,
+        "units": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          [
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ],
+          [
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53
+          ],
+          [
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ],
+          [
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71
+          ],
+          [
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          [
+            0,
+            9,
+            18,
+            27,
+            36,
+            45,
+            54,
+            63,
+            72
+          ],
+          [
+            1,
+            10,
+            19,
+            28,
+            37,
+            46,
+            55,
+            64,
+            73
+          ],
+          [
+            2,
+            11,
+            20,
+            29,
+            38,
+            47,
+            56,
+            65,
+            74
+          ],
+          [
+            3,
+            12,
+            21,
+            30,
+            39,
+            48,
+            57,
+            66,
+            75
+          ],
+          [
+            4,
+            13,
+            22,
+            31,
+            40,
+            49,
+            58,
+            67,
+            76
+          ],
+          [
+            5,
+            14,
+            23,
+            32,
+            41,
+            50,
+            59,
+            68,
+            77
+          ],
+          [
+            6,
+            15,
+            24,
+            33,
+            42,
+            51,
+            60,
+            69,
+            78
+          ],
+          [
+            7,
+            16,
+            25,
+            34,
+            43,
+            52,
+            61,
+            70,
+            79
+          ],
+          [
+            8,
+            17,
+            26,
+            35,
+            44,
+            53,
+            62,
+            71,
+            80
+          ],
+          [
+            0,
+            1,
+            9,
+            18,
+            27,
+            36,
+            37,
+            45,
+            46
+          ],
+          [
+            2,
+            10,
+            11,
+            19,
+            20,
+            28,
+            29,
+            38,
+            39
+          ],
+          [
+            3,
+            4,
+            5,
+            6,
+            12,
+            13,
+            21,
+            22,
+            30
+          ],
+          [
+            7,
+            8,
+            15,
+            16,
+            17,
+            25,
+            26,
+            34,
+            35
+          ],
+          [
+            14,
+            23,
+            24,
+            31,
+            32,
+            33,
+            40,
+            41,
+            42
+          ],
+          [
+            43,
+            44,
+            53,
+            61,
+            62,
+            70,
+            71,
+            79,
+            80
+          ],
+          [
+            47,
+            54,
+            55,
+            56,
+            63,
+            64,
+            65,
+            72,
+            73
+          ],
+          [
+            48,
+            57,
+            66,
+            67,
+            74,
+            75,
+            76,
+            77,
+            78
+          ],
+          [
+            49,
+            50,
+            51,
+            52,
+            58,
+            59,
+            60,
+            68,
+            69
+          ]
+        ],
+        "unitMeta": [
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R1"
+          },
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R2"
+          },
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R3"
+          },
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R4"
+          },
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R5"
+          },
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R6"
+          },
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R7"
+          },
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R8"
+          },
+          {
+            "kind": "row",
+            "gridIndex": 0,
+            "label": "R9"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C1"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C2"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C3"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C4"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C5"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C6"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C7"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C8"
+          },
+          {
+            "kind": "col",
+            "gridIndex": 0,
+            "label": "C9"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J1"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J2"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J3"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J4"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J5"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J6"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J7"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J8"
+          },
+          {
+            "kind": "region",
+            "gridIndex": 0,
+            "label": "J9"
+          }
+        ],
+        "cages": [],
+        "inequalities": [],
+        "layout": {
+          "rows": 9,
+          "cols": 9,
+          "cellRow": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "cellCol": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "cellRegion": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            0,
+            1,
+            1,
+            2,
+            2,
+            4,
+            3,
+            3,
+            3,
+            0,
+            1,
+            1,
+            2,
+            2,
+            4,
+            4,
+            3,
+            3,
+            0,
+            1,
+            1,
+            2,
+            4,
+            4,
+            4,
+            3,
+            3,
+            0,
+            0,
+            1,
+            1,
+            4,
+            4,
+            4,
+            5,
+            5,
+            0,
+            0,
+            6,
+            7,
+            8,
+            8,
+            8,
+            8,
+            5,
+            6,
+            6,
+            6,
+            7,
+            8,
+            8,
+            8,
+            5,
+            5,
+            6,
+            6,
+            6,
+            7,
+            7,
+            8,
+            8,
+            5,
+            5,
+            6,
+            6,
+            7,
+            7,
+            7,
+            7,
+            7,
+            5,
+            5
+          ],
+          "overlays": [],
+          "subGrids": [
+            {
+              "gridIndex": 0,
+              "originRow": 0,
+              "originCol": 0
+            }
+          ]
+        },
+        "symbols": {
+          "mode": "digits",
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        },
+        "fixedCells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "givens": [
+        0,
+        0,
+        2,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        9,
+        0,
+        0,
+        8,
+        4,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        7,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        9,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        4,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        8,
+        9,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        6,
+        0,
+        0
+      ],
+      "solution": [
+        1,
+        3,
+        2,
+        7,
+        9,
+        4,
+        8,
+        5,
+        6,
+        4,
+        7,
+        9,
+        6,
+        5,
+        1,
+        2,
+        3,
+        8,
+        2,
+        5,
+        6,
+        3,
+        1,
+        8,
+        7,
+        9,
+        4,
+        5,
+        8,
+        4,
+        2,
+        3,
+        6,
+        9,
+        7,
+        1,
+        7,
+        6,
+        3,
+        1,
+        4,
+        2,
+        5,
+        8,
+        9,
+        8,
+        9,
+        5,
+        4,
+        6,
+        7,
+        1,
+        2,
+        3,
+        6,
+        4,
+        7,
+        5,
+        8,
+        9,
+        3,
+        1,
+        2,
+        3,
+        1,
+        8,
+        9,
+        2,
+        5,
+        4,
+        6,
+        7,
+        9,
+        2,
+        1,
+        8,
+        7,
+        3,
+        6,
+        4,
+        5
+      ],
+      "rating": {
+        "level": "nightmare",
+        "score": 2214,
+        "rawScore": 2214,
+        "confidence": 0.41333333333333333,
+        "hardestTechnique": "alsXz",
+        "hardestGroup": "chain",
+        "solved": true,
+        "empties": 55,
+        "techniqueCounts": {
+          "nakedSingle": 43,
+          "hiddenSingleBox": 6,
+          "hiddenSingleLine": 6,
+          "pointing": 7,
+          "boxLine": 4,
+          "nakedPair": 1,
+          "hiddenPair": 3,
+          "hiddenTriple": 1,
+          "twoStringKite": 1,
+          "simpleColouring": 1,
+          "xyWing": 1,
+          "xyzWing": 1,
+          "wxyzWing": 1,
+          "wWing": 1,
+          "uniqueRectangle": 1,
+          "forcingChain": 1,
+          "alsXz": 1
+        },
+        "ratingVersion": 3
+      },
+      "exact": true,
+      "seed": 3236444067,
+      "config": {
+        "variantId": "jigsaw9",
+        "difficulty": "nightmare",
+        "seed": 3236444067,
+        "symbolMode": "digits",
+        "symmetry": "rotational180",
+        "digOrder": "random",
+        "maxAttempts": 8,
+        "trace": "off",
+        "variantOptions": {}
+      },
+      "attempts": 2,
+      "warnings": [],
+      "digLog": [
+        {
+          "op": "pass",
+          "pass": "random",
+          "clues": 81
+        },
+        {
+          "op": "accept",
+          "cells": [
+            24,
+            56
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            38,
+            42
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            32,
+            48
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            37,
+            43
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            31,
+            49
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            1,
+            79
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            18,
+            62
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            27,
+            53
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            23,
+            57
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            5,
+            75
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            17,
+            63
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            6,
+            74
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            26,
+            54
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            0,
+            80
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            33,
+            47
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            11,
+            69
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            21,
+            59
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            9,
+            71
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            7,
+            73
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            30,
+            50
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            12,
+            68
+          ]
+        },
+        {
+          "op": "accept",
+          "cells": [
+            40
+          ]
+        },
+        {
+          "op": "pass",
+          "pass": "guided",
+          "clues": 38
+        },
+        {
+          "op": "keep",
+          "cells": [
+            4,
+            76
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            2,
+            78
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            39,
+            41
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            8,
+            72
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            15,
+            65
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            25,
+            55
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            34,
+            46
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            22,
+            58
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            3,
+            77
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            36,
+            44
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            35,
+            45
+          ],
+          "score": 45
+        },
+        {
+          "op": "reject",
+          "cells": [
+            29,
+            51
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            13,
+            67
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            28,
+            52
+          ],
+          "score": 45
+        },
+        {
+          "op": "reject",
+          "cells": [
+            14,
+            66
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            19,
+            61
+          ],
+          "score": 45
+        },
+        {
+          "op": "reject",
+          "cells": [
+            16,
+            64
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            20,
+            60
+          ],
+          "score": 45
+        },
+        {
+          "op": "keep",
+          "cells": [
+            10,
+            70
+          ],
+          "score": 45
+        },
+        {
+          "op": "accept",
+          "cells": [
+            4,
+            76
+          ]
+        },
+        {
+          "op": "keep",
+          "cells": [
+            20,
+            60
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            19,
+            61
+          ],
+          "score": 100
+        },
+        {
+          "op": "keep",
+          "cells": [
+            36,
+            44
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            25,
+            55
+          ],
+          "score": 46
+        },
+        {
+          "op": "reject",
+          "cells": [
+            3,
+            77
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            39,
+            41
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            34,
+            46
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            28,
+            52
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            15,
+            65
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            10,
+            70
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            2,
+            78
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            35,
+            45
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            13,
+            67
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            8,
+            72
+          ],
+          "score": 46
+        },
+        {
+          "op": "keep",
+          "cells": [
+            22,
+            58
+          ],
+          "score": 46
+        },
+        {
+          "op": "accept",
+          "cells": [
+            19,
+            61
+          ]
+        },
+        {
+          "op": "keep",
+          "cells": [
+            28,
+            52
+          ],
+          "score": 101
+        },
+        {
+          "op": "reject",
+          "cells": [
+            22,
+            58
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            20,
+            60
+          ],
+          "score": 1026
+        },
+        {
+          "op": "keep",
+          "cells": [
+            8,
+            72
+          ],
+          "score": 101
+        },
+        {
+          "op": "keep",
+          "cells": [
+            36,
+            44
+          ],
+          "score": 101
+        },
+        {
+          "op": "keep",
+          "cells": [
+            35,
+            45
+          ],
+          "score": 101
+        },
+        {
+          "op": "keep",
+          "cells": [
+            34,
+            46
+          ],
+          "score": 101
+        },
+        {
+          "op": "keep",
+          "cells": [
+            25,
+            55
+          ],
+          "score": 108
+        },
+        {
+          "op": "keep",
+          "cells": [
+            39,
+            41
+          ],
+          "score": 101
+        },
+        {
+          "op": "keep",
+          "cells": [
+            15,
+            65
+          ],
+          "score": 101
+        },
+        {
+          "op": "keep",
+          "cells": [
+            10,
+            70
+          ],
+          "score": 101
+        },
+        {
+          "op": "keep",
+          "cells": [
+            13,
+            67
+          ],
+          "score": 101
+        },
+        {
+          "op": "keep",
+          "cells": [
+            2,
+            78
+          ],
+          "score": 108
+        },
+        {
+          "op": "accept",
+          "cells": [
+            20,
+            60
+          ]
+        },
+        {
+          "op": "keep",
+          "cells": [
+            25,
+            55
+          ],
+          "score": 1037
+        },
+        {
+          "op": "keep",
+          "cells": [
+            8,
+            72
+          ],
+          "score": 1027
+        },
+        {
+          "op": "keep",
+          "cells": [
+            13,
+            67
+          ],
+          "score": 1043
+        },
+        {
+          "op": "reject",
+          "cells": [
+            2,
+            78
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            34,
+            46
+          ],
+          "score": 1030
+        },
+        {
+          "op": "reject",
+          "cells": [
+            28,
+            52
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "reject",
+          "cells": [
+            36,
+            44
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            10,
+            70
+          ],
+          "score": 1027
+        },
+        {
+          "op": "reject",
+          "cells": [
+            39,
+            41
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            15,
+            65
+          ],
+          "score": 1027
+        },
+        {
+          "op": "keep",
+          "cells": [
+            35,
+            45
+          ],
+          "score": 1074
+        },
+        {
+          "op": "accept",
+          "cells": [
+            35,
+            45
+          ]
+        },
+        {
+          "op": "keep",
+          "cells": [
+            34,
+            46
+          ],
+          "score": 1077
+        },
+        {
+          "op": "keep",
+          "cells": [
+            8,
+            72
+          ],
+          "score": 1130
+        },
+        {
+          "op": "keep",
+          "cells": [
+            15,
+            65
+          ],
+          "score": 1077
+        },
+        {
+          "op": "reject",
+          "cells": [
+            25,
+            55
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "keep",
+          "cells": [
+            10,
+            70
+          ],
+          "score": 1534
+        },
+        {
+          "op": "keep",
+          "cells": [
+            13,
+            67
+          ],
+          "score": null
+        },
+        {
+          "op": "accept",
+          "cells": [
+            13,
+            67
+          ]
+        },
+        {
+          "op": "keep",
+          "cells": [
+            10,
+            70
+          ],
+          "score": null
+        },
+        {
+          "op": "keep",
+          "cells": [
+            15,
+            65
+          ],
+          "score": null
+        },
+        {
+          "op": "keep",
+          "cells": [
+            34,
+            46
+          ],
+          "score": null
+        },
+        {
+          "op": "keep",
+          "cells": [
+            8,
+            72
+          ],
+          "score": null
+        },
+        {
+          "op": "accept",
+          "cells": [
+            8,
+            72
+          ]
+        },
+        {
+          "op": "keep",
+          "cells": [
+            34,
+            46
+          ],
+          "score": null
+        },
+        {
+          "op": "keep",
+          "cells": [
+            10,
+            70
+          ],
+          "score": null
+        },
+        {
+          "op": "keep",
+          "cells": [
+            15,
+            65
+          ],
+          "score": null
+        },
+        {
+          "op": "accept",
+          "cells": [
+            10,
+            70
+          ]
+        },
+        {
+          "op": "reject",
+          "cells": [
+            34,
+            46
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "reject",
+          "cells": [
+            15,
+            65
+          ],
+          "reason": "ambiguous"
+        },
+        {
+          "op": "reveal",
+          "cells": [
+            10,
+            70
+          ]
+        }
+      ],
+      "target": 2229.7690071864054,
+      "work": [
+        {
+          "ratings": 270,
+          "proposals": 1284,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 256,
+              "proposals": 1284,
+              "firstShallowAt": 0,
+              "shallowRatings": 256,
+              "shallowLimit": 256,
+              "capHit": "shallow"
+            }
+          ]
+        },
+        {
+          "ratings": 36,
+          "proposals": 0,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": []
+        }
+      ]
+    }
+  },
+  "wallRatio": 1.6963800766598296,
+  "cpuRatio": 1.6665788780616275,
+  "notes": [
+    "N1 + charge-replaying N2 geometry + conservative N3 peer/mask independent prototypes, in memory only.",
+    "Canonical wire excludes timings; includes model, rating, work, dig log, config and target.",
+    "Parent check transcript is a finder-tag rolling hash, not a proof of every nested check site.",
+    "One cold pair, reference first; not a confidence interval, kernel gate or qualification result."
+  ]
+}

@@ -1,0 +1,4 @@
+hell1 band {"min":2400,"max":3600} tier(hell1, classic9 model) ["nishioDeep"]
+classic9 E=55 V=46.3 1xND=3296 maxWother=1984 2xND=3677 ND+nishio+300=3601 ND+fcL=3520 ND+fc=3476
+mega16 E=180 V=65.5 1xND=3315 maxWother=1839 2xND=3696 ND+nishio+300=3621 ND+fcL=3539 ND+fc=3495
+samurai E=250 V=69.0 1xND=3319 maxWother=1813 2xND=3699 ND+nishio+300=3624 ND+fcL=3543 ND+fc=3499

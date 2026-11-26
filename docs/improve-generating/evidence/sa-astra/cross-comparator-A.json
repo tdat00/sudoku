@@ -1,0 +1,20 @@
+[
+  {
+    "key": "synthetic-a",
+    "seed": 1,
+    "wallMs": 1,
+    "same": {
+      "checks": 1,
+      "puzzle": "a"
+    }
+  },
+  {
+    "key": "synthetic-b",
+    "seed": 2,
+    "wallMs": 1,
+    "same": {
+      "checks": 1,
+      "puzzle": "b"
+    }
+  }
+]

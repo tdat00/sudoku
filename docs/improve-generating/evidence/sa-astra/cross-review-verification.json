@@ -1,0 +1,162 @@
+{
+  "fileOnly": true,
+  "originalAnalysisUnchanged": true,
+  "originalAnalysisSha256": "289068f204e97ee07d96cd595df7af66a0de970f12745f2baf98adb220bb5f49",
+  "counterexamplesConfirmed": true,
+  "fullGridPairsEqual": 21978,
+  "modelsEqual": 3969,
+  "sav11ArchivedPuzzleEqual": true,
+  "n6NormalParity": true,
+  "unchangedEarlyLubyForks": [
+    2,
+    3,
+    7,
+    8
+  ],
+  "receipts": [
+    {
+      "task": "SA-Astra-cross-census",
+      "exit": 0,
+      "seconds": 24.423,
+      "file": "cross-census-run.txt"
+    },
+    {
+      "task": "SA-Astra-cross-contracts-pinned",
+      "exit": 0,
+      "seconds": 1.842,
+      "file": "cross-pinned-contracts-run.txt"
+    },
+    {
+      "task": "SA-Astra-cross-contracts",
+      "exit": 0,
+      "seconds": 1.78,
+      "file": "cross-review-runs.txt"
+    },
+    {
+      "task": "SA-Astra-cross-tail",
+      "exit": 0,
+      "seconds": 8.502,
+      "file": "cross-review-runs.txt"
+    },
+    {
+      "task": "SA-Astra-cross-n6",
+      "exit": 0,
+      "seconds": 13.048,
+      "file": "cross-review-runs.txt"
+    },
+    {
+      "task": "SA-Astra-cross-tail-archive",
+      "exit": 0,
+      "seconds": 6.649,
+      "file": "cross-tail-archive-run.txt"
+    }
+  ],
+  "lockedSeconds": 56.244,
+  "manifest": [
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-census-run.txt",
+      "bytes": 2048,
+      "sha256": "7b241488b0c51d06f5f51fa30a18aedac5d9741fb2fcacb582de6972e701a7de"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-census.json",
+      "bytes": 13918,
+      "sha256": "18977596ebaacad67fcf17d73155042f73e7c15e9c12a4cd2710f5a0fdb70dab"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-comparator-A.json",
+      "bytes": 275,
+      "sha256": "09d513785fde1e3d659d5b7c276de4910d322be89fdaee7fa275d4699cfe2d3f"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-comparator-different.json",
+      "bytes": 283,
+      "sha256": "e549429d204fe0c13594f51b34bc120b8cee9fd7ac09bce98cccdba3f78afbfd"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-comparator-missing.json",
+      "bytes": 140,
+      "sha256": "49d908c47acdff8a1bc9dc4cf126a91d78c7a0b42507bfb9e7887b8b6e677737"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-contracts-pinned.json",
+      "bytes": 28644,
+      "sha256": "8c36e243e309517e1e78133856fa929c9fd3f0b4551fa6fff15adfa02713a1ca"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-contracts.json",
+      "bytes": 28634,
+      "sha256": "e09467c7f16e67068ad66abdbff6172882d74449b5c85a1f320807d6a8ff1317"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-fullgrid-census.cjs",
+      "bytes": 5655,
+      "sha256": "d0c37fc9365e3d24f25206b7c1220835109fa70ba0fc163c18e2248ff92004b6"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-n6-normal.json",
+      "bytes": 95038,
+      "sha256": "1613b2d02a8a1152a8c1690c10e17ca6129c58e98910bd00a456ee1d38b6d56e"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-opus-patch-input.json",
+      "bytes": 11520,
+      "sha256": "0c46c89b97f6e042d818ee2875fe8ff2f647055f1244a2f2a491f51b489466c6"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-pinned-contracts-run.txt",
+      "bytes": 2086,
+      "sha256": "19b7e6d8b834ed2b83808e0e1bd9fd8656f53f5bd604bd578eec444ae61f97c5"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-records.json",
+      "bytes": 8213,
+      "sha256": "4f006207894e8aca0dca272b02aa5487448dd3c17bee65e3eaf6a4c96699e3d9"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-review-probes.cjs",
+      "bytes": 12164,
+      "sha256": "6dbfe970355c46e6f2e0705a2f8d99e7b0f0cfe30f93059fb5257fd4fdb5affc"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-review-records.cjs",
+      "bytes": 5722,
+      "sha256": "0294ca6a26dc62d2db572b9a136dea3afd674359f64e390e40b1eeda6f2c8f9d"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-review-runs.txt",
+      "bytes": 2185,
+      "sha256": "061c254c999faf231974a02fcaf0f616620f6120281279d2446044b2062d87cc"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-review-verify.cjs",
+      "bytes": 5023,
+      "sha256": "a51ddb1bdf13f9357dd4d2fd3691d02fba13d16f5c4861a9f57e4aee92c4dca5"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-tail-archive-run.txt",
+      "bytes": 2059,
+      "sha256": "05b7d81874f090b846554990b46a441ed88f2e6ce70a77202aa2494c0ed3e340"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-tail-archive.cjs",
+      "bytes": 2244,
+      "sha256": "84d27075d52e0be68a6aa02e470396c9c93520d13f16523bc8c86cf647122e3e"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-tail-archive.json",
+      "bytes": 34145,
+      "sha256": "d1ab5a5e23cabce1fc096eefde19be9cbbb7cc5e7334bdb53c964cbf8f917f01"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\cross-tail.json",
+      "bytes": 16212,
+      "sha256": "e12a2227f1a5b9e4ca893f0c3a73af258b90684c22271ee31f2e6785db2fcedb"
+    },
+    {
+      "file": "docs\\improve-generating\\sa-astra\\round-1-cross-review.md",
+      "bytes": 39294,
+      "sha256": "63b6a8d48b8b82e9dca3948f1ce1345b60f7d3b308ad391d1854948281b9f080"
+    }
+  ]
+}

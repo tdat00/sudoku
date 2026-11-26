@@ -1,0 +1,61 @@
+Console transcripts of SA-Opus locked runs whose standard output was not captured to a file
+(Invoke-Dv3Node starts node with inherited console handles, so `| Tee-Object` received nothing).
+Copied verbatim from the console of each run, 2026-11-27, machine of this repository, Node v26.13.0.
+The machine-written logs of the same measurements, re-run later with --out, are
+logs/plain-p50-*.jsonl and logs/plain-p95-n1_n2_n3_n4_n6_b1.jsonl.
+
+== SA-Opus-plain-c9 (first form of plain-time.js: vm.createContext sandbox, each request twice: cold, warm)
+{"key":"classic9/nightmare","seed":3781267577,"coldMs":1534.3,"warmMs":1397.2,"attempts":1,"exact":true,"timings":{"configure":0,"buildModel":1,"fullGrid":0,"extraStructure":0,"dig":1381,"rate":14,"tune":0},"puzzle":"03ccc8f7544b149f"}
+{"key":"classic9/nightmare","seed":462826589,"coldMs":3777.4,"warmMs":3730.2,"attempts":3,"exact":true,"timings":{"configure":0,"buildModel":1,"fullGrid":0,"extraStructure":0,"dig":3708,"rate":19,"tune":0},"puzzle":"93c0bfc832511ff0"}
+SA-Opus-plain-c9 exit=0 seconds=10.567
+
+== SA-Opus-plain-c9-global (same, main context via vm.runInThisContext)
+{"key":"classic9/nightmare","seed":3781267577,"coldMs":854.2,"warmMs":685.5,"attempts":1,"exact":true,"timings":{"configure":0,"buildModel":0,"fullGrid":0,"extraStructure":0,"dig":678,"rate":5,"tune":0},"puzzle":"03ccc8f7544b149f"}
+{"key":"classic9/nightmare","seed":462826589,"coldMs":1927.4,"warmMs":1881.1,"attempts":3,"exact":true,"timings":{"configure":0,"buildModel":0,"fullGrid":0,"extraStructure":0,"dig":1869,"rate":10,"tune":0},"puzzle":"93c0bfc832511ff0"}
+SA-Opus-plain-c9-global exit=0 seconds=5.466
+
+== SA-Opus-plain-none / plain-n1+n2+n3+n4 / plain-n1+n2+n3+n4+b1 (first plain timing round, one cold run each)
+{"key":"classic9/nightmare","seed":3781267577,"patch":"none","ms":[812.3],"attempts":1,"exact":true}
+{"key":"jigsaw9/nightmare","seed":3236444067,"patch":"none","ms":[5005.7],"attempts":2,"exact":true}
+{"key":"jigsaw9/nightmare","seed":955232336,"patch":"none","ms":[15257.6],"attempts":4,"exact":true}
+{"key":"killer/hell2","seed":2090100668,"patch":"none","ms":[11725.8],"attempts":1,"exact":true}
+{"key":"mega16/nightmare","seed":2403627244,"patch":"none","ms":[14442.6],"attempts":1,"exact":true}
+{"key":"sohei/nightmare","seed":4010337793,"patch":"none","ms":[18079.3],"attempts":1,"exact":true}
+{"key":"greaterThan/nightmare","seed":743661144,"patch":"none","ms":[12522.3],"attempts":1,"exact":true}
+{"key":"diagonalX/expert","seed":4153451113,"patch":"none","ms":[8530.5],"attempts":8,"exact":true}
+{"key":"greaterThan/normal","seed":2999932227,"patch":"none","ms":[8810.8],"attempts":6,"exact":true}
+SA-Opus-plain-none exit=0 seconds=95.36
+{"key":"classic9/nightmare","seed":3781267577,"patch":"n1+n2+n3+n4","ms":[684.5],"attempts":1,"exact":true}
+{"key":"jigsaw9/nightmare","seed":3236444067,"patch":"n1+n2+n3+n4","ms":[2183.8],"attempts":2,"exact":true}
+{"key":"jigsaw9/nightmare","seed":955232336,"patch":"n1+n2+n3+n4","ms":[6909.8],"attempts":4,"exact":true}
+{"key":"killer/hell2","seed":2090100668,"patch":"n1+n2+n3+n4","ms":[6253.7],"attempts":1,"exact":true}
+{"key":"mega16/nightmare","seed":2403627244,"patch":"n1+n2+n3+n4","ms":[8808.3],"attempts":1,"exact":true}
+{"key":"sohei/nightmare","seed":4010337793,"patch":"n1+n2+n3+n4","ms":[7794.5],"attempts":1,"exact":true}
+{"key":"greaterThan/nightmare","seed":743661144,"patch":"n1+n2+n3+n4","ms":[8484.1],"attempts":1,"exact":true}
+{"key":"diagonalX/expert","seed":4153451113,"patch":"n1+n2+n3+n4","ms":[6499],"attempts":8,"exact":true}
+{"key":"greaterThan/normal","seed":2999932227,"patch":"n1+n2+n3+n4","ms":[8932.2],"attempts":6,"exact":true}
+SA-Opus-plain-n1+n2+n3+n4 exit=0 seconds=56.754
+{"key":"classic9/nightmare","seed":3781267577,"patch":"n1+n2+n3+n4+b1","ms":[595.1],"attempts":1,"exact":true}
+{"key":"jigsaw9/nightmare","seed":3236444067,"patch":"n1+n2+n3+n4+b1","ms":[1480.2],"attempts":2,"exact":true}
+{"key":"jigsaw9/nightmare","seed":955232336,"patch":"n1+n2+n3+n4+b1","ms":[4870.3],"attempts":4,"exact":true}
+{"key":"killer/hell2","seed":2090100668,"patch":"n1+n2+n3+n4+b1","ms":[6278.7],"attempts":1,"exact":true}
+{"key":"mega16/nightmare","seed":2403627244,"patch":"n1+n2+n3+n4+b1","ms":[3682],"attempts":1,"exact":true}
+{"key":"sohei/nightmare","seed":4010337793,"patch":"n1+n2+n3+n4+b1","ms":[6418.3],"attempts":1,"exact":true}
+{"key":"greaterThan/nightmare","seed":743661144,"patch":"n1+n2+n3+n4+b1","ms":[8387.1],"attempts":1,"exact":true}
+{"key":"diagonalX/expert","seed":4153451113,"patch":"n1+n2+n3+n4+b1","ms":[6451.2],"attempts":8,"exact":true}
+{"key":"greaterThan/normal","seed":2999932227,"patch":"n1+n2+n3+n4+b1","ms":[8509.9],"attempts":6,"exact":true}
+SA-Opus-plain-n1+n2+n3+n4+b1 exit=0 seconds=46.842
+(Puzzle hashes and pipeline timings of these lines are as in the console; they equal the reference puzzles:
+03ccc8f7544b149f, 7b3c947d0d8b442a, 5a318956d8ce51bd, 9cab5781ad84642c, b7e1f2e5d85df4a1, f0890102addaf3c7,
+b8a9b60aa3f7e1a4, decfb06441116d22, 3567ce116756ecb4 in all three configurations.)
+
+== SA-Opus-plain-p95-patched (n1+n2+n3+n4+b1, MS18c p95-rank seeds, one cold run each)
+{"key":"mega16/nightmare","seed":2386849625,"patch":"n1+n2+n3+n4+b1","ms":[12381.2],"attempts":1,"exact":true,"puzzle":"be1049ce508c2263"}
+{"key":"sohei/nightmare","seed":3775304032,"patch":"n1+n2+n3+n4+b1","ms":[28433.5],"attempts":2,"exact":false,"puzzle":"b9e25f98e55fcb21"}
+{"key":"killer/hell2","seed":2039473621,"patch":"n1+n2+n3+n4+b1","ms":[11407.1],"attempts":1,"exact":true,"puzzle":"8ce441df3b6a6258"}
+{"key":"greaterThan/nightmare","seed":2873727455,"patch":"n1+n2+n3+n4+b1","ms":[32669.6],"attempts":4,"exact":true,"puzzle":"56d60d70359b2d96"}
+{"key":"diagonalX/expert","seed":179454741,"patch":"n1+n2+n3+n4+b1","ms":[8549],"attempts":8,"exact":false,"puzzle":"f42a74f57c282efa"}
+{"key":"jigsaw9/nightmare","seed":3420997876,"patch":"n1+n2+n3+n4+b1","ms":[5549.7],"attempts":3,"exact":true,"puzzle":"997321b6d2436cc7"}
+{"key":"samurai/hell2","seed":231936877,"patch":"n1+n2+n3+n4+b1","ms":[17248.4],"attempts":1,"exact":true,"puzzle":"7a2346297988656b"}
+{"key":"greaterThan/expert","seed":222669478,"patch":"n1+n2+n3+n4+b1","ms":[12604.3],"attempts":7,"exact":true,"puzzle":"4a1afd1d00278095"}
+SA-Opus-plain-p95-patched exit=0 seconds=129.056

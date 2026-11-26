@@ -1,0 +1,7072 @@
+{
+  "identity": {
+    "head": "5608985e4e07cb5592518756f086dd2007522cfa",
+    "node": "v26.13.0",
+    "platform": "win32",
+    "cpus": 16,
+    "cpu": "AMD EPYC 7763 64-Core Processor                ",
+    "sourceFiles": [
+      {
+        "file": "core\\js\\engine\\ns.js",
+        "sha256": "f8b0fd1f2689428bd497cbdcfd0b9ee3547083208910676d162458dc21c2bd59"
+      },
+      {
+        "file": "core\\js\\engine\\errors.js",
+        "sha256": "6c0b4524e18f5a19bda541201c27e506060d6e41d687be8e5a34f1e4eefd692b"
+      },
+      {
+        "file": "core\\js\\engine\\bits.js",
+        "sha256": "68189ed81616b4e441963206b91977c660d0473feb9e761201a0b81308b2adff"
+      },
+      {
+        "file": "core\\js\\engine\\budget.js",
+        "sha256": "001d758dddcd50dd7f856f70e0c95bcf0750cdde86946bb70bf2c10e75c46fce"
+      },
+      {
+        "file": "generator\\js\\engine\\rng.js",
+        "sha256": "7dd703f01eb5cb749c9da9126dc92337fe743519c12ca646cfe3cc638a13fff1"
+      },
+      {
+        "file": "core\\js\\engine\\model.js",
+        "sha256": "61830928f27d27c325cc957744391a883e3a0de5619d13e88a1df096ccf0fa7a"
+      },
+      {
+        "file": "core\\js\\engine\\constraints.js",
+        "sha256": "0ee620864b6f7574eaf631434ad656bc6eaf18325ff7e167bf1f1c19062e0aff"
+      },
+      {
+        "file": "core\\js\\engine\\combo-table.js",
+        "sha256": "77f0555b6086fbed3a9fdaf6c424d955313627522d4329b17d0a45838b4f7510"
+      },
+      {
+        "file": "core\\js\\engine\\dfs-solver.js",
+        "sha256": "e88ba794722fa1d4919ce9c92006d64551387cd6417426c5c2803ec6f1c7d2ff"
+      },
+      {
+        "file": "core\\js\\engine\\techniques.js",
+        "sha256": "10b9e5a8ca06e2dd4fc1b401a8c8f20b682606fc5499ee1f9d7c587e7d40b9c0"
+      },
+      {
+        "file": "core\\js\\engine\\logical-solver.js",
+        "sha256": "655bec72cfde8842f977a48101bee35e0146c5382b7f6f64ff6c603b5253e66c"
+      },
+      {
+        "file": "core\\js\\engine\\tech-basic.js",
+        "sha256": "d8ddd33b5cfb007bc6035435bb6056d62da99944f01a10cc4bf9b08a2db66c71"
+      },
+      {
+        "file": "core\\js\\engine\\tech-subset.js",
+        "sha256": "b29fb10f27e98a4c0293c91192fa47b7988238795510e0591721192d5322dfca"
+      },
+      {
+        "file": "core\\js\\engine\\tech-fish.js",
+        "sha256": "80ad325cc501b452ffd9e5ed365539e9dc6fc9bc6b9e23de7960074dc22fea4a"
+      },
+      {
+        "file": "core\\js\\engine\\tech-wing.js",
+        "sha256": "a2c1f72375a373735d84afd2f859b1d0e71355c630400a2d8a15f51de386d507"
+      },
+      {
+        "file": "core\\js\\engine\\tech-chain.js",
+        "sha256": "1a9b23c44944e912ecd291de1feb6c202f9798f05e139e9774c23f5a0d7b393b"
+      },
+      {
+        "file": "core\\js\\engine\\tech-als.js",
+        "sha256": "46ae2a6ef8ee38e0e36d3f49cddb8ce3bbcf381b50a79fbcc633244471451891"
+      },
+      {
+        "file": "core\\js\\engine\\tech-cage.js",
+        "sha256": "8db3d6962ab8f53a8edb90a2cbfb8a8e922679dd43251759f75d7178d876b939"
+      },
+      {
+        "file": "core\\js\\engine\\tech-ineq.js",
+        "sha256": "3a5879bb6ac98a9708510f18c0e44febe8e3c1a0481a980d123650793763bc53"
+      },
+      {
+        "file": "core\\js\\engine\\classic-model.js",
+        "sha256": "cf7417d686bbaf011783e2c8fa8b2dd49612dc035ba7a2a53e22a4aa34588238"
+      },
+      {
+        "file": "core\\js\\engine\\model-aids.js",
+        "sha256": "92a9497025f4d4a88d3455b5156deb8aabd6270ff6fa3fc49547795273254d2e"
+      },
+      {
+        "file": "generator\\js\\engine\\difficulty.js",
+        "sha256": "b208310e8cc8a36a471db454a7402ac00818219b2a384e52ca72c82a151f11a4"
+      },
+      {
+        "file": "generator\\js\\engine\\full-grid.js",
+        "sha256": "7d47fdc53912d7c66ecd52f970ea60931afa0b041c7ee3f693c956aae088ce12"
+      },
+      {
+        "file": "generator\\js\\engine\\symmetry.js",
+        "sha256": "29930ffe0b6a6f8ee547b9470a98d5f3798426a0896b41d27e992c9b48ab821b"
+      },
+      {
+        "file": "generator\\js\\engine\\digger.js",
+        "sha256": "5aea38ecd342a5b4c485b33f9164544467f7e37032c763401d687ed94fcdfc2c"
+      },
+      {
+        "file": "generator\\js\\engine\\events.js",
+        "sha256": "a660df708552e6e30f3f7ef9b61e122c407c84564704b9afe9f7ac9db5a9dbb2"
+      },
+      {
+        "file": "generator\\js\\engine\\explain-data.js",
+        "sha256": "97b97d37fcb7debdf02dc7baebd322392b4df3a3667e125ee5ad5c4d4a1dda3a"
+      },
+      {
+        "file": "generator\\js\\engine\\pipeline.js",
+        "sha256": "bb1363cf5c2cd2ca8fa89bdf46a6282ad2d799f5bcb1ff2b228fba639670ac5a"
+      },
+      {
+        "file": "generator\\js\\engine\\replay.js",
+        "sha256": "0f7f5874ae80f86f6179bc28ccb14e74b21e84900f0f36b9e2f57d40a5e6ab7f"
+      },
+      {
+        "file": "generator\\js\\variants\\registry.js",
+        "sha256": "4b9da2ff73d0f22b194d8525192cd2cdd395c1df7b72bb41263f3c32e610ba85"
+      },
+      {
+        "file": "generator\\js\\variants\\classic.js",
+        "sha256": "23893d16b24708d443bbb2aceec2dd3591861633e95609dcd4f6e032a4b32603"
+      },
+      {
+        "file": "generator\\js\\variants\\mega.js",
+        "sha256": "daca6b8d8fa40db2c30bb8b637668b35bb4c538602c3f52dc98c9c0fb7981371"
+      },
+      {
+        "file": "generator\\js\\variants\\extra-regions.js",
+        "sha256": "5240549f7146e1bad9ec76f865ec439a285457d29fa68637b6416a7c614d397d"
+      },
+      {
+        "file": "generator\\js\\variants\\jigsaw.js",
+        "sha256": "16ed29574e4ef05b2bc1a8decacfe17f8ef6da641fa0900669030d0360dbb873"
+      },
+      {
+        "file": "generator\\js\\variants\\killer.js",
+        "sha256": "a31f24c88c85833fe1e38b61d70e950e882540cda609ccf8e4289fc905ee02ef"
+      },
+      {
+        "file": "generator\\js\\variants\\greater-than.js",
+        "sha256": "4c2915709d41437393b7067b16c20b2f9f82eee90cff662984bbc0d7cd2ae0ac"
+      },
+      {
+        "file": "generator\\js\\variants\\multigrid.js",
+        "sha256": "a4e05d367c5d84bf4e9c1f36ed561c62243d4a8b88cd24c82d17f8627ed05edc"
+      },
+      {
+        "file": "generator\\js\\variants\\wordoku.js",
+        "sha256": "d957c5c50601da51aa89a57655af8509851385efde7dfd6a468562347e05ecce"
+      },
+      {
+        "file": "generator\\assets\\wordlists\\isograms.en.js",
+        "sha256": "6fc0d60474d20dc83494a53a790e82bea19916a3bb05a3e03eeb05a4c16767e6"
+      },
+      {
+        "file": "generator\\assets\\wordlists\\isograms.vi.js",
+        "sha256": "44c5e35fc594547ab0c79f0ac8de0ad6805fb4b42fa7f5c607e1ed337eb68938"
+      }
+    ]
+  },
+  "config": {
+    "variantId": "classic9",
+    "difficulty": "nightmare",
+    "seed": 3781267577,
+    "trace": "off"
+  },
+  "loader": "runInThisContext",
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "Q:\\git\\sudoku\\docs\\improve-generating\\evidence\\sa-astra\\profile.cjs",
+    "classic",
+    "direct"
+  ],
+  "nativeMs": 830.5512000000001,
+  "profileMs": 830.2339000000001,
+  "parity": true,
+  "nativeDigest": "ac48c8872137bdd679dadaa638fcf6239904da7ce0a7d5e7832bcd8d67d17235",
+  "instrumentedDigest": "ac48c8872137bdd679dadaa638fcf6239904da7ce0a7d5e7832bcd8d67d17235",
+  "attempts": 1,
+  "exact": true,
+  "score": 2109,
+  "work": [
+    {
+      "ratings": 129,
+      "proposals": 2363,
+      "maxRatings": 1024,
+      "maxProposals": 32768,
+      "localSearches": [
+        {
+          "ratings": 117,
+          "proposals": 2363,
+          "firstShallowAt": 0,
+          "shallowRatings": 117,
+          "shallowLimit": 256,
+          "capHit": null
+        }
+      ]
+    }
+  ],
+  "timings": {
+    "configure": 0.1873000000000502,
+    "buildModel": 0.6657999999999902,
+    "fullGrid": 0.8093000000000075,
+    "extraStructure": 0.011700000000018917,
+    "dig": 821.0251999999999,
+    "rate": 6.176399999999603,
+    "tune": 0.05189999999970496
+  },
+  "modelCount": 1,
+  "modelMs": 0.40390000000002146,
+  "finders": {
+    "nakedSingle": {
+      "calls": 30577,
+      "ms": 11.713899999997693,
+      "found": 25920,
+      "cap": 0,
+      "sharePercent": 1.4109156467831165
+    },
+    "hiddenSingleBox": {
+      "calls": 4657,
+      "ms": 2.9926000000004933,
+      "found": 3029,
+      "cap": 0,
+      "sharePercent": 0.36045263870825955
+    },
+    "hiddenSingleLine": {
+      "calls": 1628,
+      "ms": 1.6497000000010758,
+      "found": 337,
+      "cap": 0,
+      "sharePercent": 0.1987030401915744
+    },
+    "pointing": {
+      "calls": 1291,
+      "ms": 3.267700000003515,
+      "found": 344,
+      "cap": 0,
+      "sharePercent": 0.39358787927155403
+    },
+    "boxLine": {
+      "calls": 947,
+      "ms": 2.0631000000008726,
+      "found": 41,
+      "cap": 0,
+      "sharePercent": 0.24849623702439427
+    },
+    "nakedPair": {
+      "calls": 906,
+      "ms": 5.298600000000988,
+      "found": 118,
+      "cap": 0,
+      "sharePercent": 0.6382056911914809
+    },
+    "hiddenPair": {
+      "calls": 788,
+      "ms": 5.881500000002575,
+      "found": 50,
+      "cap": 0,
+      "sharePercent": 0.70841482141389
+    },
+    "nakedTriple": {
+      "calls": 738,
+      "ms": 4.1090999999998985,
+      "found": 39,
+      "cap": 0,
+      "sharePercent": 0.494932813511939
+    },
+    "hiddenTriple": {
+      "calls": 699,
+      "ms": 5.270999999995297,
+      "found": 1,
+      "cap": 0,
+      "sharePercent": 0.6348813268158885
+    },
+    "nakedQuad": {
+      "calls": 698,
+      "ms": 3.825000000001978,
+      "found": 0,
+      "cap": 0,
+      "sharePercent": 0.4607135410878763
+    },
+    "hiddenQuad": {
+      "calls": 698,
+      "ms": 4.670900000000302,
+      "found": 0,
+      "cap": 0,
+      "sharePercent": 0.5626004912591863
+    },
+    "xWing": {
+      "calls": 698,
+      "ms": 11.965500000002976,
+      "found": 20,
+      "cap": 0,
+      "sharePercent": 1.4412203597086284
+    },
+    "skyscraper": {
+      "calls": 678,
+      "ms": 15.056699999998614,
+      "found": 68,
+      "cap": 0,
+      "sharePercent": 1.8135491696976735
+    },
+    "twoStringKite": {
+      "calls": 610,
+      "ms": 11.01750000000311,
+      "found": 111,
+      "cap": 0,
+      "sharePercent": 1.3270356703096693
+    },
+    "remotePairs": {
+      "calls": 499,
+      "ms": 3.6266000000024405,
+      "found": 1,
+      "cap": 0,
+      "sharePercent": 0.4368166609436739
+    },
+    "simpleColouring": {
+      "calls": 498,
+      "ms": 19.41189999999972,
+      "found": 52,
+      "cap": 0,
+      "sharePercent": 2.3381242322193443
+    },
+    "emptyRectangle": {
+      "calls": 446,
+      "ms": 20.77739999999642,
+      "found": 8,
+      "cap": 0,
+      "sharePercent": 2.5025959551876187
+    },
+    "finnedXWing": {
+      "calls": 438,
+      "ms": 45.62240000000122,
+      "found": 18,
+      "cap": 0,
+      "sharePercent": 5.4951261325273775
+    },
+    "swordfish": {
+      "calls": 420,
+      "ms": 7.959100000000603,
+      "found": 1,
+      "cap": 0,
+      "sharePercent": 0.9586575542146138
+    },
+    "finnedSwordfish": {
+      "calls": 419,
+      "ms": 103.45829999999728,
+      "found": 14,
+      "cap": 0,
+      "sharePercent": 12.461343724942727
+    },
+    "jellyfish": {
+      "calls": 405,
+      "ms": 7.888700000000767,
+      "found": 0,
+      "cap": 0,
+      "sharePercent": 0.950178016098929
+    },
+    "xyWing": {
+      "calls": 405,
+      "ms": 3.4472999999992453,
+      "found": 56,
+      "cap": 0,
+      "sharePercent": 0.4152203373048541
+    },
+    "xyzWing": {
+      "calls": 349,
+      "ms": 1.916899999999032,
+      "found": 15,
+      "cap": 0,
+      "sharePercent": 0.23088674167593395
+    },
+    "wxyzWing": {
+      "calls": 334,
+      "ms": 66.11879999999826,
+      "found": 39,
+      "cap": 0,
+      "sharePercent": 7.963876204043013
+    },
+    "wWing": {
+      "calls": 295,
+      "ms": 3.6657999999994217,
+      "found": 46,
+      "cap": 0,
+      "sharePercent": 0.4415382219395548
+    },
+    "xyChain": {
+      "calls": 245,
+      "ms": 26.323299999998767,
+      "found": 50,
+      "cap": 0,
+      "sharePercent": 3.170588432970367
+    },
+    "forcingChain": {
+      "calls": 195,
+      "ms": 65.9846999999985,
+      "found": 65,
+      "cap": 0,
+      "sharePercent": 7.9477241293084395
+    },
+    "alsXz": {
+      "calls": 130,
+      "ms": 154.740799999999,
+      "found": 14,
+      "cap": 7,
+      "sharePercent": 18.638217495093734
+    },
+    "sueDeCoq": {
+      "calls": 116,
+      "ms": 23.442199999999616,
+      "found": 0,
+      "cap": 0,
+      "sharePercent": 2.8235657445449545
+    },
+    "forcingChainLong": {
+      "calls": 116,
+      "ms": 41.97259999999869,
+      "found": 23,
+      "cap": 0,
+      "sharePercent": 5.055515078341018
+    },
+    "nishio": {
+      "calls": 93,
+      "ms": 15.968999999999824,
+      "found": 8,
+      "cap": 0,
+      "sharePercent": 1.9234338660466432
+    },
+    "uniqueRectangle": {
+      "calls": 49,
+      "ms": 7.742399999999861,
+      "found": 3,
+      "cap": 0,
+      "sharePercent": 0.9325564759521215
+    },
+    "bugPlusOne": {
+      "calls": 46,
+      "ms": 0.1489000000001397,
+      "found": 0,
+      "cap": 0,
+      "sharePercent": 0.017934704906670238
+    }
+  },
+  "internals": {
+    "forcingChain/constructGraph": {
+      "calls": 195,
+      "ms": 27.184600000000614
+    },
+    "forcingChain/searchAdjacency": {
+      "calls": 195,
+      "ms": 8.174199999999018
+    },
+    "forcingChain/scanGrouped": {
+      "calls": 195,
+      "ms": 35.603099999999245
+    },
+    "alsXz/enumerate": {
+      "calls": 130,
+      "ms": 12.950400000001537
+    },
+    "alsXz/xzSearch": {
+      "calls": 130,
+      "ms": 140.40359999999862
+    },
+    "sueDeCoq/sdcGeometry": {
+      "calls": 116,
+      "ms": 2.284999999999627
+    },
+    "sueDeCoq/enumerate": {
+      "calls": 116,
+      "ms": 8.424899999999752
+    },
+    "sueDeCoq/sdcSearch": {
+      "calls": 116,
+      "ms": 8.538099999999531
+    },
+    "forcingChainLong/constructGraph": {
+      "calls": 116,
+      "ms": 11.75249999999869
+    },
+    "forcingChainLong/searchAdjacency": {
+      "calls": 116,
+      "ms": 3.6894999999992706
+    },
+    "forcingChainLong/scanGrouped": {
+      "calls": 116,
+      "ms": 28.257300000000782
+    },
+    "nishio/refutes": {
+      "calls": 4096,
+      "ms": 12.828600000000506
+    }
+  },
+  "sameState": {
+    "sueDeCoq": {
+      "calls": 116,
+      "unchanged": 116,
+      "unchangedMs": 23.442199999999616
+    },
+    "forcingChainLong": {
+      "calls": 116,
+      "unchanged": 116,
+      "unchangedMs": 41.97259999999869
+    }
+  },
+  "groupedCalls": [
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 422,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 422,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 422,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 422,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 7635,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 729,
+          "search": 6906,
+          "additional": 24,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 14891,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 729,
+          "search": 14162,
+          "additional": 24,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 7427,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 859,
+          "search": 6568,
+          "additional": 33,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 12571,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 859,
+          "search": 11712,
+          "additional": 33,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 7544,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 735,
+          "search": 6809,
+          "additional": 22,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 10739,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 735,
+          "search": 10004,
+          "additional": 22,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 7874,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 716,
+          "search": 7158,
+          "additional": 22,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 15801,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 716,
+          "search": 15085,
+          "additional": 22,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 7029,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 652,
+          "search": 6377,
+          "additional": 23,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 12918,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 652,
+          "search": 12266,
+          "additional": 23,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 4114,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 283,
+          "search": 3831,
+          "additional": 15,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 8205,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 283,
+          "search": 7922,
+          "additional": 15,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 3154,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 162,
+          "search": 2992,
+          "additional": 8,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 4738,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 162,
+          "search": 4576,
+          "additional": 8,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 2225,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 121,
+          "search": 2104,
+          "additional": 6,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 2841,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 121,
+          "search": 2720,
+          "additional": 6,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 3137,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 296,
+          "search": 2841,
+          "additional": 15,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 3945,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 296,
+          "search": 3649,
+          "additional": 15,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 1638,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 121,
+          "search": 1517,
+          "additional": 10,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 1971,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 121,
+          "search": 1850,
+          "additional": 10,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 5337,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 337,
+          "search": 5000,
+          "additional": 19,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 10089,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 337,
+          "search": 9752,
+          "additional": 19,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 8641,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 699,
+          "search": 7942,
+          "additional": 27,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 7937,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 412,
+          "search": 7525,
+          "additional": 18,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 8566,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 412,
+          "search": 8154,
+          "additional": 18,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 7905,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 369,
+          "search": 7536,
+          "additional": 16,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 18673,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 369,
+          "search": 18304,
+          "additional": 16,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 9181,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 506,
+          "search": 8675,
+          "additional": 23,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 9941,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 506,
+          "search": 9435,
+          "additional": 23,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 9123,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 442,
+          "search": 8681,
+          "additional": 21,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 22231,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 442,
+          "search": 21789,
+          "additional": 21,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 14152,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2962,
+          "search": 11190,
+          "additional": 75,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 15416,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2844,
+          "search": 12572,
+          "additional": 71,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 17335,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2735,
+          "search": 14600,
+          "additional": 69,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 17141,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2621,
+          "search": 14520,
+          "additional": 66,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 15164,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1993,
+          "search": 13171,
+          "additional": 59,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 15347,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1993,
+          "search": 13354,
+          "additional": 59,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 12031,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1914,
+          "search": 10117,
+          "additional": 57,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13073,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1805,
+          "search": 11268,
+          "additional": 55,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 15726,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1758,
+          "search": 13968,
+          "additional": 53,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 15666,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1626,
+          "search": 14040,
+          "additional": 51,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 10952,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 514,
+          "search": 10438,
+          "additional": 22,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 31522,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 514,
+          "search": 31008,
+          "additional": 22,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 422,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 422,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 3815,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 355,
+          "search": 3460,
+          "additional": 22,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 5829,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 355,
+          "search": 5474,
+          "additional": 22,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 1194,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 102,
+          "search": 1092,
+          "additional": 8,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 1276,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 102,
+          "search": 1174,
+          "additional": 8,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 1839,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 140,
+          "search": 1699,
+          "additional": 8,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 2118,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 140,
+          "search": 1978,
+          "additional": 8,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 422,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 422,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 2765,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 457,
+          "search": 2308,
+          "additional": 23,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 3487,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 457,
+          "search": 3030,
+          "additional": 23,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 2877,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 417,
+          "search": 2460,
+          "additional": 21,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 3976,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 417,
+          "search": 3559,
+          "additional": 21,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 2176,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 148,
+          "search": 2028,
+          "additional": 13,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 3214,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 148,
+          "search": 3066,
+          "additional": 13,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 3026,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 166,
+          "search": 2860,
+          "additional": 11,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 5206,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 166,
+          "search": 5040,
+          "additional": 11,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 1778,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 122,
+          "search": 1656,
+          "additional": 10,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 2522,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 122,
+          "search": 2400,
+          "additional": 10,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 3508,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 279,
+          "search": 3229,
+          "additional": 17,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 4806,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 279,
+          "search": 4527,
+          "additional": 17,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6502,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 452,
+          "search": 6050,
+          "additional": 14,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 13476,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 452,
+          "search": 13024,
+          "additional": 14,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6261,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 530,
+          "search": 5731,
+          "additional": 27,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 10928,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 530,
+          "search": 10398,
+          "additional": 27,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 5411,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 755,
+          "search": 4656,
+          "additional": 28,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6566,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 670,
+          "search": 5896,
+          "additional": 26,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 7389,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 571,
+          "search": 6818,
+          "additional": 24,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 18373,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 571,
+          "search": 17802,
+          "additional": 24,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 10622,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2681,
+          "search": 7941,
+          "additional": 61,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 10570,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2668,
+          "search": 7902,
+          "additional": 61,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 12598,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2300,
+          "search": 10298,
+          "additional": 54,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 12120,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2151,
+          "search": 9969,
+          "additional": 52,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 9509,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1721,
+          "search": 7788,
+          "additional": 44,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 9807,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1617,
+          "search": 8190,
+          "additional": 43,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 12314,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1305,
+          "search": 11009,
+          "additional": 36,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 12779,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1279,
+          "search": 11500,
+          "additional": 36,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13770,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1232,
+          "search": 12538,
+          "additional": 35,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 8693,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 644,
+          "search": 8049,
+          "additional": 24,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 19773,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 644,
+          "search": 19129,
+          "additional": 24,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 11526,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 845,
+          "search": 10681,
+          "additional": 29,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13716,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 748,
+          "search": 12968,
+          "additional": 26,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 39353,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 748,
+          "search": 38605,
+          "additional": 26,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 9860,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1846,
+          "search": 8014,
+          "additional": 48,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 2737,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 267,
+          "search": 2470,
+          "additional": 14,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 3571,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 267,
+          "search": 3304,
+          "additional": 14,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 3532,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 307,
+          "search": 3225,
+          "additional": 18,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 5463,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 307,
+          "search": 5156,
+          "additional": 18,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 1324,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 76,
+          "search": 1248,
+          "additional": 8,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 1612,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 76,
+          "search": 1536,
+          "additional": 8,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 422,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 422,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 422,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 422,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 3558,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 370,
+          "search": 3188,
+          "additional": 17,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 4733,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 333,
+          "search": 4400,
+          "additional": 15,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 7890,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 333,
+          "search": 7557,
+          "additional": 15,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 4581,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 278,
+          "search": 4303,
+          "additional": 13,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 7472,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 278,
+          "search": 7194,
+          "additional": 13,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 2418,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 159,
+          "search": 2259,
+          "additional": 14,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 3937,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 159,
+          "search": 3778,
+          "additional": 14,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 4585,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 388,
+          "search": 4197,
+          "additional": 21,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 8507,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 388,
+          "search": 8119,
+          "additional": 21,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 5477,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 799,
+          "search": 4678,
+          "additional": 30,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 9695,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 799,
+          "search": 8896,
+          "additional": 30,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 1525,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 85,
+          "search": 1440,
+          "additional": 6,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 1749,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 85,
+          "search": 1664,
+          "additional": 6,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 8097,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 975,
+          "search": 7122,
+          "additional": 41,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 10313,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 975,
+          "search": 9338,
+          "additional": 41,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 8060,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 920,
+          "search": 7140,
+          "additional": 39,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 15693,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 920,
+          "search": 14773,
+          "additional": 39,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6406,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 731,
+          "search": 5675,
+          "additional": 34,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6898,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 655,
+          "search": 6243,
+          "additional": 32,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 14051,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 655,
+          "search": 13396,
+          "additional": 32,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6844,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 624,
+          "search": 6220,
+          "additional": 30,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 13819,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 624,
+          "search": 13195,
+          "additional": 30,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 1477,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 85,
+          "search": 1392,
+          "additional": 6,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 1749,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 85,
+          "search": 1664,
+          "additional": 6,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 7539,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 838,
+          "search": 6701,
+          "additional": 27,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 7584,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 795,
+          "search": 6789,
+          "additional": 25,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 12970,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 795,
+          "search": 12175,
+          "additional": 25,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 7841,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 739,
+          "search": 7102,
+          "additional": 24,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 15152,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 739,
+          "search": 14413,
+          "additional": 24,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 5579,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 401,
+          "search": 5178,
+          "additional": 19,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 11229,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 401,
+          "search": 10828,
+          "additional": 19,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 422,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 422,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 422,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 422,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 3361,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 527,
+          "search": 2834,
+          "additional": 23,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 4695,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 527,
+          "search": 4168,
+          "additional": 23,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 1781,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 129,
+          "search": 1652,
+          "additional": 11,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 2403,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 129,
+          "search": 2274,
+          "additional": 11,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 2015,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 143,
+          "search": 1872,
+          "additional": 8,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 2703,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 143,
+          "search": 2560,
+          "additional": 8,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 5225,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 373,
+          "search": 4852,
+          "additional": 22,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 10904,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 373,
+          "search": 10531,
+          "additional": 22,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 4566,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 380,
+          "search": 4186,
+          "additional": 20,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 8285,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 380,
+          "search": 7905,
+          "additional": 20,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 3412,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 297,
+          "search": 3115,
+          "additional": 10,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 4603,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 297,
+          "search": 4306,
+          "additional": 10,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 7627,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 607,
+          "search": 7020,
+          "additional": 27,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 14831,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 607,
+          "search": 14224,
+          "additional": 27,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 3500,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 328,
+          "search": 3172,
+          "additional": 8,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 5704,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 328,
+          "search": 5376,
+          "additional": 8,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 9010,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 490,
+          "search": 8520,
+          "additional": 19,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 26530,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 490,
+          "search": 26040,
+          "additional": 19,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 1324,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 76,
+          "search": 1248,
+          "additional": 8,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 1612,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 76,
+          "search": 1536,
+          "additional": 8,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13045,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2547,
+          "search": 10498,
+          "additional": 53,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13762,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2303,
+          "search": 11459,
+          "additional": 49,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13751,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2262,
+          "search": 11489,
+          "additional": 49,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 17533,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2262,
+          "search": 15271,
+          "additional": 49,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 10004,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1943,
+          "search": 8061,
+          "additional": 45,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13591,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1884,
+          "search": 11707,
+          "additional": 44,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 15245,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1884,
+          "search": 13361,
+          "additional": 44,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 12038,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1829,
+          "search": 10209,
+          "additional": 43,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 12891,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1522,
+          "search": 11369,
+          "additional": 38,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 8609,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 734,
+          "search": 7875,
+          "additional": 22,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 16354,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 734,
+          "search": 15620,
+          "additional": 22,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 8658,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 676,
+          "search": 7982,
+          "additional": 20,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 19466,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 676,
+          "search": 18790,
+          "additional": 20,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6115,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 363,
+          "search": 5752,
+          "additional": 12,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 12459,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 363,
+          "search": 12096,
+          "additional": 12,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 2160,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 148,
+          "search": 2012,
+          "additional": 13,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 3406,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 148,
+          "search": 3258,
+          "additional": 13,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 9479,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1548,
+          "search": 7931,
+          "additional": 50,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 12022,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1548,
+          "search": 10474,
+          "additional": 50,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 9445,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1524,
+          "search": 7921,
+          "additional": 50,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 9311,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1458,
+          "search": 7853,
+          "additional": 49,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 16182,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1458,
+          "search": 14724,
+          "additional": 49,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 9056,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1390,
+          "search": 7666,
+          "additional": 47,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 16008,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1390,
+          "search": 14618,
+          "additional": 47,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 8969,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1357,
+          "search": 7612,
+          "additional": 47,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 16033,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1357,
+          "search": 14676,
+          "additional": 47,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 2861,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 505,
+          "search": 2356,
+          "additional": 23,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 3551,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 505,
+          "search": 3046,
+          "additional": 23,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 4239,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 199,
+          "search": 4040,
+          "additional": 8,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 6439,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 199,
+          "search": 6240,
+          "additional": 8,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 5884,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 669,
+          "search": 5215,
+          "additional": 30,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 10542,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 669,
+          "search": 9873,
+          "additional": 30,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 3590,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 547,
+          "search": 3043,
+          "additional": 28,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 4873,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 535,
+          "search": 4338,
+          "additional": 28,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 7865,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 535,
+          "search": 7330,
+          "additional": 28,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 3134,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 224,
+          "search": 2910,
+          "additional": 14,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 4666,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 224,
+          "search": 4442,
+          "additional": 14,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 8438,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2127,
+          "search": 6311,
+          "additional": 62,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 10618,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2127,
+          "search": 8491,
+          "additional": 62,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 2809,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 204,
+          "search": 2605,
+          "additional": 12,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 4174,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 204,
+          "search": 3970,
+          "additional": 12,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 3932,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 252,
+          "search": 3680,
+          "additional": 10,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 7164,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 252,
+          "search": 6912,
+          "additional": 10,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 7223,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 400,
+          "search": 6823,
+          "additional": 17,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 14940,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 400,
+          "search": 14540,
+          "additional": 17,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 12412,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 3975,
+          "search": 8437,
+          "additional": 81,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 12565,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 3513,
+          "search": 9052,
+          "additional": 78,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13722,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 3370,
+          "search": 10352,
+          "additional": 76,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13702,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 3330,
+          "search": 10372,
+          "additional": 76,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 18755,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 3330,
+          "search": 15425,
+          "additional": 76,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13555,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 3254,
+          "search": 10301,
+          "additional": 75,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 21994,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 3254,
+          "search": 18740,
+          "additional": 75,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 9444,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1246,
+          "search": 8198,
+          "additional": 38,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 14170,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1149,
+          "search": 13021,
+          "additional": 36,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 14017,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1090,
+          "search": 12927,
+          "additional": 34,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13977,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1017,
+          "search": 12960,
+          "additional": 32,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 44584,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1017,
+          "search": 43567,
+          "additional": 32,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 901,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 91,
+          "search": 810,
+          "additional": 7,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 973,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 91,
+          "search": 882,
+          "additional": 7,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 422,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 422,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 38,
+          "search": 384,
+          "additional": 4,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 3099,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 257,
+          "search": 2842,
+          "additional": 15,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 4847,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 257,
+          "search": 4590,
+          "additional": 15,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 4565,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 325,
+          "search": 4240,
+          "additional": 19,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 7891,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 325,
+          "search": 7566,
+          "additional": 19,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 5316,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 324,
+          "search": 4992,
+          "additional": 17,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 9514,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 324,
+          "search": 9190,
+          "additional": 17,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 4697,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 321,
+          "search": 4376,
+          "additional": 22,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 9381,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 321,
+          "search": 9060,
+          "additional": 22,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 4611,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 573,
+          "search": 4038,
+          "additional": 25,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 8502,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 573,
+          "search": 7929,
+          "additional": 25,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6065,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 492,
+          "search": 5573,
+          "additional": 13,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 10178,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 492,
+          "search": 9686,
+          "additional": 13,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 4231,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 347,
+          "search": 3884,
+          "additional": 10,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 7259,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 347,
+          "search": 6912,
+          "additional": 10,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 4288,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 456,
+          "search": 3832,
+          "additional": 27,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 4426,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 321,
+          "search": 4105,
+          "additional": 23,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 8602,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 321,
+          "search": 8281,
+          "additional": 23,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 4724,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 332,
+          "search": 4392,
+          "additional": 14,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 9756,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 332,
+          "search": 9424,
+          "additional": 14,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 14089,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2967,
+          "search": 11122,
+          "additional": 71,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 15080,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2852,
+          "search": 12228,
+          "additional": 69,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 16604,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2852,
+          "search": 13752,
+          "additional": 69,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 14602,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2492,
+          "search": 12110,
+          "additional": 63,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 16661,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2492,
+          "search": 14169,
+          "additional": 63,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 14368,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2422,
+          "search": 11946,
+          "additional": 61,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 17135,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2422,
+          "search": 14713,
+          "additional": 61,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13571,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2281,
+          "search": 11290,
+          "additional": 60,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 12796,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2016,
+          "search": 10780,
+          "additional": 55,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13046,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1935,
+          "search": 11111,
+          "additional": 53,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 15159,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1903,
+          "search": 13256,
+          "additional": 53,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 20730,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1903,
+          "search": 18827,
+          "additional": 53,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 15520,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1882,
+          "search": 13638,
+          "additional": 53,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 22238,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1882,
+          "search": 20356,
+          "additional": 53,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 15046,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1769,
+          "search": 13277,
+          "additional": 51,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 42989,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1769,
+          "search": 41220,
+          "additional": 51,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 10238,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2427,
+          "search": 7811,
+          "additional": 71,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 11847,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2394,
+          "search": 9453,
+          "additional": 70,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 17526,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2394,
+          "search": 15132,
+          "additional": 70,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 11747,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2336,
+          "search": 9411,
+          "additional": 69,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 18494,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2336,
+          "search": 16158,
+          "additional": 69,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 10203,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2281,
+          "search": 7922,
+          "additional": 68,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 11987,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2254,
+          "search": 9733,
+          "additional": 68,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 18895,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2254,
+          "search": 16641,
+          "additional": 68,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 11988,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2210,
+          "search": 9778,
+          "additional": 67,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 19563,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2210,
+          "search": 17353,
+          "additional": 67,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 11775,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2160,
+          "search": 9615,
+          "additional": 66,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 19170,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2160,
+          "search": 17010,
+          "additional": 66,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 12218,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2584,
+          "search": 9634,
+          "additional": 68,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13277,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2440,
+          "search": 10837,
+          "additional": 66,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13903,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2379,
+          "search": 11524,
+          "additional": 65,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 25985,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2379,
+          "search": 23606,
+          "additional": 65,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 14212,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2356,
+          "search": 11856,
+          "additional": 65,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 27022,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2356,
+          "search": 24666,
+          "additional": 65,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 14511,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2300,
+          "search": 12211,
+          "additional": 64,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 28967,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2300,
+          "search": 26667,
+          "additional": 64,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 10450,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2199,
+          "search": 8251,
+          "additional": 62,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 11773,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2031,
+          "search": 9742,
+          "additional": 61,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 11986,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1937,
+          "search": 10049,
+          "additional": 59,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13842,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1914,
+          "search": 11928,
+          "additional": 59,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 26061,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1914,
+          "search": 24147,
+          "additional": 59,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13620,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1850,
+          "search": 11770,
+          "additional": 57,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 33655,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1850,
+          "search": 31805,
+          "additional": 57,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 13362,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1790,
+          "search": 11572,
+          "additional": 55,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChainLong",
+      "unchanged": true,
+      "work": {
+        "id": "forcingChainLong",
+        "work": 34584,
+        "limit": 50000,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1790,
+          "search": 32794,
+          "additional": 55,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 5916,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 907,
+          "search": 5009,
+          "additional": 31,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6017,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 843,
+          "search": 5174,
+          "additional": 30,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 5916,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 907,
+          "search": 5009,
+          "additional": 31,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6017,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 843,
+          "search": 5174,
+          "additional": 30,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 7068,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1256,
+          "search": 5812,
+          "additional": 38,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 7166,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1192,
+          "search": 5974,
+          "additional": 37,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 10093,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2950,
+          "search": 7143,
+          "additional": 63,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 10636,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2677,
+          "search": 7959,
+          "additional": 60,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 5916,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 907,
+          "search": 5009,
+          "additional": 31,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6017,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 843,
+          "search": 5174,
+          "additional": 30,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 5916,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 907,
+          "search": 5009,
+          "additional": 31,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6017,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 843,
+          "search": 5174,
+          "additional": 30,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 5916,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 907,
+          "search": 5009,
+          "additional": 31,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6017,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 843,
+          "search": 5174,
+          "additional": 30,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 5916,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 907,
+          "search": 5009,
+          "additional": 31,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6017,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 843,
+          "search": 5174,
+          "additional": 30,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 5916,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 907,
+          "search": 5009,
+          "additional": 31,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6017,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 843,
+          "search": 5174,
+          "additional": 30,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 5916,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 907,
+          "search": 5009,
+          "additional": 31,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6017,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 843,
+          "search": 5174,
+          "additional": 30,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 5916,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 907,
+          "search": 5009,
+          "additional": 31,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6017,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 843,
+          "search": 5174,
+          "additional": 30,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 5916,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 907,
+          "search": 5009,
+          "additional": 31,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 6017,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 843,
+          "search": 5174,
+          "additional": 30,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 8722,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1964,
+          "search": 6758,
+          "additional": 50,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 10546,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 2370,
+          "search": 8176,
+          "additional": 55,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 7808,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1563,
+          "search": 6245,
+          "additional": 41,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 12643,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1660,
+          "search": 10983,
+          "additional": 49,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    },
+    {
+      "id": "forcingChain",
+      "unchanged": false,
+      "work": {
+        "id": "forcingChain",
+        "work": 14638,
+        "limit": null,
+        "capHit": null,
+        "retained": null,
+        "domain": "grouped",
+        "grouped": {
+          "construction": 1642,
+          "search": 12996,
+          "additional": 49,
+          "graph": "complete",
+          "minimum": "complete",
+          "stop": null
+        },
+        "fallback": null
+      }
+    }
+  ],
+  "capture": {
+    "models": 1,
+    "states": 36,
+    "counts": {
+      "finnedXWing": {
+        "none": 8,
+        "found": 4
+      },
+      "finnedSwordfish": {
+        "none": 8,
+        "found": 4
+      },
+      "alsXz": {
+        "none": 8,
+        "found": 4
+      }
+    }
+  },
+  "notes": [
+    "Profile clocks include instrumentation; timings and shares are observations, not deterministic invariants.",
+    "Private times are inclusive and nested. Do not sum overlapping functions.",
+    "The native/instrumented digest includes model, rating, work, dig log, config and target; excludes timings."
+  ]
+}

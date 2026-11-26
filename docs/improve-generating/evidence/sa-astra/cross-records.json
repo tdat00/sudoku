@@ -1,0 +1,282 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "Q:\\git\\sudoku\\docs\\improve-generating\\evidence\\sa-astra\\cross-review-records.cjs"
+  ],
+  "fileOnly": true,
+  "originalAnalysisSha256": "289068f204e97ee07d96cd595df7af66a0de970f12745f2baf98adb220bb5f49",
+  "comparisons": [
+    {
+      "aName": "ab-n1-A.json",
+      "bName": "ab-n1-B.json",
+      "aRows": 13,
+      "bRows": 13,
+      "equalKeys": true,
+      "duplicateA": false,
+      "duplicateB": false,
+      "differences": [],
+      "fields": "all recorded same fields"
+    },
+    {
+      "aName": "ab-n1-A.json",
+      "bName": "ab-n123-B.json",
+      "aRows": 13,
+      "bRows": 13,
+      "equalKeys": true,
+      "duplicateA": false,
+      "duplicateB": false,
+      "differences": [],
+      "fields": "all recorded same fields"
+    },
+    {
+      "aName": "ab-n1-A.json",
+      "bName": "ab-n1234-B.json",
+      "aRows": 13,
+      "bRows": 13,
+      "equalKeys": true,
+      "duplicateA": false,
+      "duplicateB": false,
+      "differences": [],
+      "fields": "all recorded same fields"
+    },
+    {
+      "aName": "ab-n6-A.json",
+      "bName": "ab-n6-B.json",
+      "aRows": 9,
+      "bRows": 9,
+      "equalKeys": true,
+      "duplicateA": false,
+      "duplicateB": false,
+      "differences": [],
+      "fields": "all recorded same fields"
+    },
+    {
+      "aName": "ab-n1-A.json",
+      "bName": "ab-b1-B.json",
+      "aRows": 13,
+      "bRows": 13,
+      "equalKeys": true,
+      "duplicateA": false,
+      "duplicateB": false,
+      "differences": [],
+      "fields": [
+        "puzzle",
+        "rating",
+        "exact",
+        "attempts",
+        "work",
+        "warnings",
+        "target"
+      ]
+    }
+  ],
+  "b1": {
+    "requests": 7,
+    "inBandSolves": 10007,
+    "wouldCutInBand": 0
+  },
+  "census": [
+    {
+      "variant": "jigsaw9",
+      "sourceRequests": 310,
+      "expected": 2480,
+      "recordedGrids": 2480,
+      "tailCount": 0,
+      "backtracksMax": 61037,
+      "restartsMax": 15
+    },
+    {
+      "variant": "classic9",
+      "sourceRequests": 306,
+      "expected": 2448,
+      "recordedGrids": 2448,
+      "tailCount": 0,
+      "backtracksMax": 7,
+      "restartsMax": 0
+    },
+    {
+      "variant": "mega12",
+      "sourceRequests": 329,
+      "expected": 1316,
+      "recordedGrids": 1316,
+      "tailCount": 0,
+      "backtracksMax": 31,
+      "restartsMax": 0
+    },
+    {
+      "variant": "mega16",
+      "sourceRequests": 314,
+      "expected": 628,
+      "recordedGrids": 628,
+      "tailCount": 0,
+      "backtracksMax": 402,
+      "restartsMax": 1
+    },
+    {
+      "variant": "diagonalX",
+      "sourceRequests": 329,
+      "expected": 2632,
+      "recordedGrids": 2632,
+      "tailCount": 0,
+      "backtracksMax": 273,
+      "restartsMax": 0
+    },
+    {
+      "variant": "hyper",
+      "sourceRequests": 342,
+      "expected": 2736,
+      "recordedGrids": 2736,
+      "tailCount": 0,
+      "backtracksMax": 2032,
+      "restartsMax": 0
+    },
+    {
+      "variant": "killer",
+      "sourceRequests": 231,
+      "expected": 1848,
+      "recordedGrids": 1848,
+      "tailCount": 0,
+      "backtracksMax": 15,
+      "restartsMax": 0
+    },
+    {
+      "variant": "greaterThan",
+      "sourceRequests": 302,
+      "expected": 2416,
+      "recordedGrids": 2416,
+      "tailCount": 0,
+      "backtracksMax": 3,
+      "restartsMax": 0
+    },
+    {
+      "variant": "samurai",
+      "sourceRequests": 288,
+      "expected": 576,
+      "recordedGrids": 576,
+      "tailCount": 0,
+      "backtracksMax": 8,
+      "restartsMax": 0
+    },
+    {
+      "variant": "sohei",
+      "sourceRequests": 297,
+      "expected": 594,
+      "recordedGrids": 594,
+      "tailCount": 0,
+      "backtracksMax": 7,
+      "restartsMax": 0
+    },
+    {
+      "variant": "butterfly",
+      "sourceRequests": 304,
+      "expected": 1216,
+      "recordedGrids": 1216,
+      "tailCount": 0,
+      "backtracksMax": 344,
+      "restartsMax": 0
+    },
+    {
+      "variant": "flower",
+      "sourceRequests": 308,
+      "expected": 616,
+      "recordedGrids": 616,
+      "tailCount": 0,
+      "backtracksMax": 682,
+      "restartsMax": 0
+    },
+    {
+      "variant": "wordoku",
+      "sourceRequests": 309,
+      "expected": 2472,
+      "recordedGrids": 2472,
+      "tailCount": 0,
+      "backtracksMax": 11,
+      "restartsMax": 0
+    }
+  ],
+  "potentialGridForks": 21978,
+  "sourceRequests": 3969,
+  "highRateCells": [
+    {
+      "key": "mega16/nightmare",
+      "hits": 25,
+      "n": 25,
+      "percent": 100
+    },
+    {
+      "key": "diagonalX/expert",
+      "hits": 37,
+      "n": 40,
+      "percent": 92.5
+    },
+    {
+      "key": "jigsaw9/nightmare",
+      "hits": 27,
+      "n": 27,
+      "percent": 100
+    },
+    {
+      "key": "killer/hell2",
+      "hits": 40,
+      "n": 40,
+      "percent": 100
+    },
+    {
+      "key": "greaterThan/normal",
+      "hits": 40,
+      "n": 40,
+      "percent": 100
+    },
+    {
+      "key": "greaterThan/expert",
+      "hits": 38,
+      "n": 40,
+      "percent": 95
+    },
+    {
+      "key": "greaterThan/nightmare",
+      "hits": 13,
+      "n": 13,
+      "percent": 100
+    },
+    {
+      "key": "samurai/hell2",
+      "hits": 40,
+      "n": 40,
+      "percent": 100
+    },
+    {
+      "key": "sohei/nightmare",
+      "hits": 29,
+      "n": 30,
+      "percent": 96.66666666666667
+    }
+  ],
+  "comparator": [
+    {
+      "test": "missing",
+      "exit": 0,
+      "stdout": "EQUAL  synthetic-a:1 A 1 ms, B 1 ms, A/B 1.00 checks 1\nequal 1 of 1; total A 1 ms, B 1 ms, ratio of totals 1.00, geometric mean of ratios 1.00\n",
+      "stderr": ""
+    },
+    {
+      "test": "different",
+      "exit": 0,
+      "stdout": "DIFFER synthetic-a:1 A 1 ms, B 1 ms, A/B 1.00 checks 1\n  same.puzzle: \"a\" vs \"different\"\nEQUAL  synthetic-b:2 A 1 ms, B 1 ms, A/B 1.00 checks 1\nequal 1 of 2; total A 2 ms, B 2 ms, ratio of totals 1.00, geometric mean of ratios 1.00\n",
+      "stderr": ""
+    }
+  ],
+  "q04": {
+    "commit": "477cd53",
+    "path": "docs\\improve-generating\\clarifications.md",
+    "firstLine": 118,
+    "lastLine": 141,
+    "text": "## IG-S-Q04: S4's change of refusal reasons in phase 1\n\n*Blocks: phase 1's gate. From: IG-S-OPUS-Q5, Astra's S4 review.*\n\n**Question.** S4 keeps every puzzle but turns some `techniques` refusals into `tooHard` in the dig log and the\nGeneration Steps. Is that log-only change acceptable in phase 1, or does S4 wait for the version?\n\n**Why it matters.** The regression hashes cover givens, solution and structure, not the log; wires G09-G13 contain\n`techniques` rejects, and the replay and step view read the log.\n\n**Options.** (a) Accept a log-only change in phase 1, documented. (b) Move S4 to phase 3 under the version. (c) Keep the\nold reason by finishing the classification after the bound (keeps part of S4's saving).\n\n**Recommendation.** Opus: (a) if log-only changes are acceptable, else (b). Astra: decide the log's identity separately\nfrom the puzzle hashes, then version or accept it explicitly. Shared: an explicit decision, not an implicit one.\n\nPlan-author answer: **(b): S4 moves to phase 3 under the version.**\n\nThe joint estimate of S4 is 1.0 to 1.1 times on bounded removal oracles only. That does not pay for a change of the\ndig log, the Generation Steps and wires G09-G13 in a phase whose whole claim is \"nothing changes\". Under the version\nthe changed refusal reason is simply part of the new log. Option (c) gives up most of a saving that is already small.\n\n---\n"
+  },
+  "notes": [
+    "No generator, quick/heavy test, qualification or timing benchmark runs in this file-only reconciliation.",
+    "Synthetic comparator inputs are self-test data, not measurements or production puzzle evidence.",
+    "Recorded A/B cohorts are complete and equal for their selected fields; the comparator shortcomings",
+    "do not retroactively imply a missing item in these specific recorded cohorts."
+  ]
+}

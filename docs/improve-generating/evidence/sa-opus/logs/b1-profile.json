@@ -1,0 +1,320 @@
+[
+ {
+  "key": "classic9/nightmare",
+  "seed": 3781267577,
+  "wallMs": 813.9,
+  "exact": true,
+  "attempts": 1,
+  "classes": {
+   "ok": {
+    "n": 200,
+    "ms": 38.5,
+    "abortable": 0,
+    "savedMs": 0
+   },
+   "tooHard": {
+    "n": 0,
+    "ms": 0,
+    "abortable": 0,
+    "savedMs": 0
+   },
+   "stuck": {
+    "n": 75,
+    "ms": 481.5,
+    "abortable": 26,
+    "savedMs": 128.4
+   },
+   "guard": {
+    "n": 0,
+    "ms": 0,
+    "abortable": 0,
+    "savedMs": 0
+   }
+  },
+  "unsound": 0,
+  "savedMs": 128.4,
+  "savedShare": 15.8,
+  "abortAtTechnique": {
+   "nishio": 18,
+   "forcingChainLong": 1,
+   "alsXz": 2,
+   "sueDeCoq": 1,
+   "xyWing": 1,
+   "xyzWing": 1,
+   "emptyRectangle": 1,
+   "hiddenTriple": 1
+  }
+ },
+ {
+  "key": "classic9/nightmare",
+  "seed": 462826589,
+  "wallMs": 1918.2,
+  "exact": true,
+  "attempts": 3,
+  "classes": {
+   "ok": {
+    "n": 593,
+    "ms": 67.2,
+    "abortable": 0,
+    "savedMs": 0
+   },
+   "tooHard": {
+    "n": 2,
+    "ms": 32.7,
+    "abortable": 2,
+    "savedMs": 3
+   },
+   "stuck": {
+    "n": 227,
+    "ms": 1238.7,
+    "abortable": 66,
+    "savedMs": 567.5
+   },
+   "guard": {
+    "n": 0,
+    "ms": 0,
+    "abortable": 0,
+    "savedMs": 0
+   }
+  },
+  "unsound": 0,
+  "savedMs": 570.5,
+  "savedShare": 29.7,
+  "abortAtTechnique": {
+   "nishio": 44,
+   "forcingChainLong": 10,
+   "sueDeCoq": 2,
+   "hiddenQuad": 1,
+   "xyzWing": 3,
+   "emptyRectangle": 1,
+   "wxyzWing": 1,
+   "forcingChain": 1,
+   "pointing": 1,
+   "xyWing": 1,
+   "nakedPair": 1,
+   "nakedQuad": 1,
+   "wWing": 1
+  }
+ },
+ {
+  "key": "jigsaw9/nightmare",
+  "seed": 3236444067,
+  "wallMs": 4941,
+  "exact": true,
+  "attempts": 2,
+  "classes": {
+   "ok": {
+    "n": 632,
+    "ms": 352.9,
+    "abortable": 0,
+    "savedMs": 0
+   },
+   "tooHard": {
+    "n": 2,
+    "ms": 135.9,
+    "abortable": 2,
+    "savedMs": 95.1
+   },
+   "stuck": {
+    "n": 89,
+    "ms": 1902.2,
+    "abortable": 35,
+    "savedMs": 1211.8
+   },
+   "guard": {
+    "n": 0,
+    "ms": 0,
+    "abortable": 0,
+    "savedMs": 0
+   }
+  },
+  "unsound": 0,
+  "savedMs": 1307,
+  "savedShare": 26.5,
+  "abortAtTechnique": {
+   "nishio": 19,
+   "wxyzWing": 1,
+   "xyChain": 1,
+   "forcingChainLong": 6,
+   "sueDeCoq": 3,
+   "alsXz": 3,
+   "xyzWing": 1,
+   "boxLine": 1,
+   "hiddenPair": 2
+  }
+ },
+ {
+  "key": "mega16/nightmare",
+  "seed": 2403627244,
+  "wallMs": 14499.4,
+  "exact": true,
+  "attempts": 1,
+  "classes": {
+   "ok": {
+    "n": 37,
+    "ms": 905.3,
+    "abortable": 0,
+    "savedMs": 0
+   },
+   "tooHard": {
+    "n": 12,
+    "ms": 1699.6,
+    "abortable": 12,
+    "savedMs": 1134.1
+   },
+   "stuck": {
+    "n": 29,
+    "ms": 5462.6,
+    "abortable": 26,
+    "savedMs": 4280.2
+   },
+   "guard": {
+    "n": 5,
+    "ms": 2955.3,
+    "abortable": 5,
+    "savedMs": 2753.1
+   }
+  },
+  "unsound": 0,
+  "savedMs": 8167.5,
+  "savedShare": 56.3,
+  "abortAtTechnique": {
+   "nishio": 18,
+   "xyChain": 1,
+   "forcingChainLong": 16,
+   "sueDeCoq": 6,
+   "nakedQuad": 1,
+   "nakedPair": 1
+  }
+ },
+ {
+  "key": "sohei/nightmare",
+  "seed": 4010337793,
+  "wallMs": 18056,
+  "exact": true,
+  "attempts": 1,
+  "classes": {
+   "ok": {
+    "n": 611,
+    "ms": 1189.7,
+    "abortable": 0,
+    "savedMs": 0
+   },
+   "tooHard": {
+    "n": 2,
+    "ms": 156,
+    "abortable": 2,
+    "savedMs": 54.5
+   },
+   "stuck": {
+    "n": 104,
+    "ms": 3432.1,
+    "abortable": 49,
+    "savedMs": 2212.9
+   },
+   "guard": {
+    "n": 0,
+    "ms": 0,
+    "abortable": 0,
+    "savedMs": 0
+   }
+  },
+  "unsound": 0,
+  "savedMs": 2267.4,
+  "savedShare": 12.6,
+  "abortAtTechnique": {
+   "nishio": 33,
+   "forcingChainLong": 10,
+   "alsXz": 5,
+   "nakedQuad": 1,
+   "sueDeCoq": 1,
+   "xyzWing": 1
+  }
+ },
+ {
+  "key": "diagonalX/expert",
+  "seed": 4153451113,
+  "wallMs": 8666.4,
+  "exact": true,
+  "attempts": 8,
+  "classes": {
+   "ok": {
+    "n": 6217,
+    "ms": 421.3,
+    "abortable": 0,
+    "savedMs": 0
+   },
+   "tooHard": {
+    "n": 28,
+    "ms": 42.8,
+    "abortable": 28,
+    "savedMs": 5.3
+   },
+   "stuck": {
+    "n": 679,
+    "ms": 695.1,
+    "abortable": 450,
+    "savedMs": 79.1
+   },
+   "guard": {
+    "n": 0,
+    "ms": 0,
+    "abortable": 0,
+    "savedMs": 0
+   }
+  },
+  "unsound": 0,
+  "savedMs": 84.4,
+  "savedShare": 1,
+  "abortAtTechnique": {
+   "xyzWing": 130,
+   "xyWing": 320,
+   "hiddenSingleLine": 1,
+   "nakedPair": 1,
+   "jellyfish": 24,
+   "nakedQuad": 1,
+   "hiddenQuad": 1
+  }
+ },
+ {
+  "key": "classic9/hell1",
+  "seed": 3777041142,
+  "wallMs": 12526.6,
+  "exact": false,
+  "attempts": 8,
+  "classes": {
+   "ok": {
+    "n": 1717,
+    "ms": 380.2,
+    "abortable": 0,
+    "savedMs": 0
+   },
+   "tooHard": {
+    "n": 0,
+    "ms": 0,
+    "abortable": 0,
+    "savedMs": 0
+   },
+   "stuck": {
+    "n": 621,
+    "ms": 6355.1,
+    "abortable": 169,
+    "savedMs": 1784.9
+   },
+   "guard": {
+    "n": 0,
+    "ms": 0,
+    "abortable": 0,
+    "savedMs": 0
+   }
+  },
+  "unsound": 0,
+  "savedMs": 1784.9,
+  "savedShare": 14.2,
+  "abortAtTechnique": {
+   "nishioDeep": 167,
+   "pointing": 1,
+   "hiddenPair": 1
+  }
+ }
+]

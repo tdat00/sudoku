@@ -1,0 +1,7 @@
+greaterThan/normal 2999932227 fixture undefined B d6c736d1547e196d NOT-PINNED (seed outside the 20 regression seeds)
+greaterThan/hard 13 fixture 472a41ba1d224cde B 472a41ba1d224cde MATCH
+greaterThan/normal 1 fixture 451f70324dc8cfde B 451f70324dc8cfde MATCH
+greaterThan/normal 2 fixture 6178ebe3355d8de7 B 6178ebe3355d8de7 MATCH
+killer/hard 3 fixture c48225dfed2eccdb B c48225dfed2eccdb MATCH
+classic9/nightmare 1 fixture af8cc1903dae114c B af8cc1903dae114c MATCH
+jigsaw9/master 21 fixture 693948643a17b428 B 693948643a17b428 MATCH

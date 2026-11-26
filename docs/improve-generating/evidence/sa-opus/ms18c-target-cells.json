@@ -1,0 +1,5674 @@
+{
+ "classic9/nightmare": {
+  "attempts": 8,
+  "summary": {
+   "n": 40,
+   "hits": 40,
+   "rate": 1,
+   "p50": 941.8817,
+   "p95": 2792.0346,
+   "max": 3228.1024,
+   "verdict": "offered",
+   "stopped": null,
+   "errors": 0,
+   "approximate": 0,
+   "invalid": 0
+  },
+  "sorted": [
+   {
+    "i": 38,
+    "seed": 294756209,
+    "ms": 143.4129,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2333,
+    "approximate": false
+   },
+   {
+    "i": 39,
+    "seed": 277978590,
+    "ms": 250.0306,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 1982,
+    "approximate": false
+   },
+   {
+    "i": 34,
+    "seed": 227645733,
+    "ms": 254.7788,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2378,
+    "approximate": false
+   },
+   {
+    "i": 13,
+    "seed": 378938494,
+    "ms": 271.1865,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2396,
+    "approximate": false
+   },
+   {
+    "i": 0,
+    "seed": 3764489958,
+    "ms": 279.1806,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2331,
+    "approximate": false
+   },
+   {
+    "i": 18,
+    "seed": 227939923,
+    "ms": 294.3873,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2331,
+    "approximate": false
+   },
+   {
+    "i": 28,
+    "seed": 193943400,
+    "ms": 336.1616,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2261,
+    "approximate": false
+   },
+   {
+    "i": 20,
+    "seed": 59722448,
+    "ms": 436.6025,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2373,
+    "approximate": false
+   },
+   {
+    "i": 31,
+    "seed": 143757638,
+    "ms": 476.1261,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2120,
+    "approximate": false
+   },
+   {
+    "i": 6,
+    "seed": 3798045196,
+    "ms": 483.1474,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2206,
+    "approximate": false
+   },
+   {
+    "i": 7,
+    "seed": 3814822815,
+    "ms": 512.6082,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2320,
+    "approximate": false
+   },
+   {
+    "i": 21,
+    "seed": 76500067,
+    "ms": 576.9386,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2200,
+    "approximate": false
+   },
+   {
+    "i": 37,
+    "seed": 177312876,
+    "ms": 581.773,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2154,
+    "approximate": false
+   },
+   {
+    "i": 30,
+    "seed": 160535257,
+    "ms": 597.0478,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2117,
+    "approximate": false
+   },
+   {
+    "i": 2,
+    "seed": 3730934720,
+    "ms": 654.8749,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2149,
+    "approximate": false
+   },
+   {
+    "i": 35,
+    "seed": 210868114,
+    "ms": 695.7899,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2280,
+    "approximate": false
+   },
+   {
+    "i": 3,
+    "seed": 3747712339,
+    "ms": 721.2783,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2110,
+    "approximate": false
+   },
+   {
+    "i": 9,
+    "seed": 3915488529,
+    "ms": 742.8273,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2191,
+    "approximate": false
+   },
+   {
+    "i": 4,
+    "seed": 3831600434,
+    "ms": 921.6302,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2313,
+    "approximate": false
+   },
+   {
+    "i": 14,
+    "seed": 429271351,
+    "ms": 941.8817,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2270,
+    "approximate": false
+   },
+   {
+    "i": 1,
+    "seed": 3781267577,
+    "ms": 1028.1605,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2109,
+    "approximate": false
+   },
+   {
+    "i": 32,
+    "seed": 126980019,
+    "ms": 1036.5457,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2374,
+    "approximate": false
+   },
+   {
+    "i": 25,
+    "seed": 143610543,
+    "ms": 1089.5247,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2275,
+    "approximate": false
+   },
+   {
+    "i": 11,
+    "seed": 345383256,
+    "ms": 1156.8815,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2240,
+    "approximate": false
+   },
+   {
+    "i": 26,
+    "seed": 160388162,
+    "ms": 1173.6085,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 1931,
+    "approximate": false
+   },
+   {
+    "i": 36,
+    "seed": 194090495,
+    "ms": 1238.2989,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2331,
+    "approximate": false
+   },
+   {
+    "i": 33,
+    "seed": 110202400,
+    "ms": 1332.3706,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2070,
+    "approximate": false
+   },
+   {
+    "i": 10,
+    "seed": 362160875,
+    "ms": 1353.2393,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2363,
+    "approximate": false
+   },
+   {
+    "i": 27,
+    "seed": 177165781,
+    "ms": 1372.7476,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2068,
+    "approximate": false
+   },
+   {
+    "i": 22,
+    "seed": 93277686,
+    "ms": 1376.725,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2264,
+    "approximate": false
+   },
+   {
+    "i": 15,
+    "seed": 412493732,
+    "ms": 1466.526,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2023,
+    "approximate": false
+   },
+   {
+    "i": 23,
+    "seed": 110055305,
+    "ms": 1579.9538,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2246,
+    "approximate": false
+   },
+   {
+    "i": 19,
+    "seed": 211162304,
+    "ms": 1602.901,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2133,
+    "approximate": false
+   },
+   {
+    "i": 8,
+    "seed": 3898710910,
+    "ms": 1795.3357,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2245,
+    "approximate": false
+   },
+   {
+    "i": 16,
+    "seed": 462826589,
+    "ms": 1963.9345,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 1847,
+    "approximate": false
+   },
+   {
+    "i": 29,
+    "seed": 210721019,
+    "ms": 1992.9051,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2207,
+    "approximate": false
+   },
+   {
+    "i": 5,
+    "seed": 3848378053,
+    "ms": 2010.5188,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2300,
+    "approximate": false
+   },
+   {
+    "i": 24,
+    "seed": 126832924,
+    "ms": 2792.0346,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2134,
+    "approximate": false
+   },
+   {
+    "i": 12,
+    "seed": 395716113,
+    "ms": 2793.8179,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2325,
+    "approximate": false
+   },
+   {
+    "i": 17,
+    "seed": 446048970,
+    "ms": 3228.1024,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2174,
+    "approximate": false
+   }
+  ]
+ },
+ "classic9/hell1": {
+  "attempts": 8,
+  "summary": {
+   "n": 9,
+   "hits": 0,
+   "rate": 0,
+   "p50": 12629.989,
+   "p95": 15955.5532,
+   "max": 15955.5532,
+   "verdict": "hidden",
+   "stopped": "time",
+   "errors": 0,
+   "approximate": 9,
+   "invalid": 0
+  },
+  "sorted": [
+   {
+    "i": 8,
+    "seed": 3995150189,
+    "ms": 11410.1569,
+    "hit": false,
+    "exact": false,
+    "achieved": "hell1",
+    "score": 2684,
+    "approximate": true
+   },
+   {
+    "i": 7,
+    "seed": 3743485904,
+    "ms": 11524.9089,
+    "hit": false,
+    "exact": false,
+    "achieved": "hell1",
+    "score": 2572,
+    "approximate": true
+   },
+   {
+    "i": 0,
+    "seed": 3860929237,
+    "ms": 12229.8952,
+    "hit": false,
+    "exact": false,
+    "achieved": "hell1",
+    "score": 2664,
+    "approximate": true
+   },
+   {
+    "i": 6,
+    "seed": 3760263523,
+    "ms": 12520.95,
+    "hit": false,
+    "exact": false,
+    "achieved": "hell1",
+    "score": 2864,
+    "approximate": true
+   },
+   {
+    "i": 5,
+    "seed": 3777041142,
+    "ms": 12629.989,
+    "hit": false,
+    "exact": false,
+    "achieved": "hell1",
+    "score": 2453,
+    "approximate": true
+   },
+   {
+    "i": 2,
+    "seed": 3827373999,
+    "ms": 12889.5369,
+    "hit": false,
+    "exact": false,
+    "achieved": "hell1",
+    "score": 2598,
+    "approximate": true
+   },
+   {
+    "i": 4,
+    "seed": 3793818761,
+    "ms": 13634.9664,
+    "hit": false,
+    "exact": false,
+    "achieved": "hell1",
+    "score": 2446,
+    "approximate": true
+   },
+   {
+    "i": 3,
+    "seed": 3810596380,
+    "ms": 14752.6963,
+    "hit": false,
+    "exact": false,
+    "achieved": "hell1",
+    "score": 3079,
+    "approximate": true
+   },
+   {
+    "i": 1,
+    "seed": 3844151618,
+    "ms": 15955.5532,
+    "hit": false,
+    "exact": false,
+    "achieved": "hell1",
+    "score": 2578,
+    "approximate": true
+   }
+  ]
+ },
+ "mega16/expert": {
+  "attempts": 2,
+  "summary": {
+   "n": 40,
+   "hits": 35,
+   "rate": 0.875,
+   "p50": 2419.6783,
+   "p95": 40097.4702,
+   "max": 56288.7778,
+   "verdict": "hidden",
+   "stopped": "time",
+   "errors": 0,
+   "approximate": 5,
+   "invalid": 0
+  },
+  "sorted": [
+   {
+    "i": 19,
+    "seed": 4068100265,
+    "ms": 17.344,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 899,
+    "approximate": false
+   },
+   {
+    "i": 39,
+    "seed": 4134916551,
+    "ms": 90.7154,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 940,
+    "approximate": false
+   },
+   {
+    "i": 23,
+    "seed": 4034397932,
+    "ms": 427.6706,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 913,
+    "approximate": false
+   },
+   {
+    "i": 3,
+    "seed": 2371018564,
+    "ms": 446.3298,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 902,
+    "approximate": false
+   },
+   {
+    "i": 7,
+    "seed": 2303908088,
+    "ms": 545.2879,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 973,
+    "approximate": false
+   },
+   {
+    "i": 17,
+    "seed": 4235876455,
+    "ms": 682.6473,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 950,
+    "approximate": false
+   },
+   {
+    "i": 16,
+    "seed": 4219098836,
+    "ms": 927.322,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 956,
+    "approximate": false
+   },
+   {
+    "i": 8,
+    "seed": 2287130469,
+    "ms": 942.4414,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 907,
+    "approximate": false
+   },
+   {
+    "i": 27,
+    "seed": 3967287456,
+    "ms": 1338.9777,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 986,
+    "approximate": false
+   },
+   {
+    "i": 20,
+    "seed": 4084730789,
+    "ms": 1365.5364,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 932,
+    "approximate": false
+   },
+   {
+    "i": 35,
+    "seed": 3933585123,
+    "ms": 1610.5476,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 972,
+    "approximate": false
+   },
+   {
+    "i": 25,
+    "seed": 4000842694,
+    "ms": 1683.6116,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 972,
+    "approximate": false
+   },
+   {
+    "i": 24,
+    "seed": 4017620313,
+    "ms": 1939.9443,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 913,
+    "approximate": false
+   },
+   {
+    "i": 12,
+    "seed": 4151988360,
+    "ms": 2003.6172,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 997,
+    "approximate": false
+   },
+   {
+    "i": 11,
+    "seed": 4202321217,
+    "ms": 2084.4554,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 987,
+    "approximate": false
+   },
+   {
+    "i": 10,
+    "seed": 4185543598,
+    "ms": 2098.1264,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 947,
+    "approximate": false
+   },
+   {
+    "i": 34,
+    "seed": 3916807504,
+    "ms": 2192.462,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 974,
+    "approximate": false
+   },
+   {
+    "i": 13,
+    "seed": 4168765979,
+    "ms": 2278.7478,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 990,
+    "approximate": false
+   },
+   {
+    "i": 29,
+    "seed": 4202174122,
+    "ms": 2285.2625,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 971,
+    "approximate": false
+   },
+   {
+    "i": 28,
+    "seed": 4218951741,
+    "ms": 2419.6783,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 915,
+    "approximate": false
+   },
+   {
+    "i": 6,
+    "seed": 2320685707,
+    "ms": 2642.9942,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 979,
+    "approximate": false
+   },
+   {
+    "i": 15,
+    "seed": 4269431693,
+    "ms": 2922.4088,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 902,
+    "approximate": false
+   },
+   {
+    "i": 0,
+    "seed": 2421351421,
+    "ms": 3019.1032,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 986,
+    "approximate": false
+   },
+   {
+    "i": 1,
+    "seed": 2404573802,
+    "ms": 3404.6733,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 951,
+    "approximate": false
+   },
+   {
+    "i": 30,
+    "seed": 3983917980,
+    "ms": 3645.2472,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 919,
+    "approximate": false
+   },
+   {
+    "i": 33,
+    "seed": 4034250837,
+    "ms": 3905.3104,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 955,
+    "approximate": false
+   },
+   {
+    "i": 4,
+    "seed": 2354240945,
+    "ms": 4585.7672,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 978,
+    "approximate": false
+   },
+   {
+    "i": 26,
+    "seed": 3984065075,
+    "ms": 16129.8373,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 998,
+    "approximate": false
+   },
+   {
+    "i": 32,
+    "seed": 4017473218,
+    "ms": 19914.687,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 899,
+    "approximate": false
+   },
+   {
+    "i": 37,
+    "seed": 3967140361,
+    "ms": 27192.3651,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 977,
+    "approximate": false
+   },
+   {
+    "i": 9,
+    "seed": 2270352850,
+    "ms": 27414.1927,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 942,
+    "approximate": false
+   },
+   {
+    "i": 38,
+    "seed": 4118138932,
+    "ms": 28331.167,
+    "hit": false,
+    "exact": false,
+    "achieved": "expert",
+    "score": 712,
+    "approximate": true
+   },
+   {
+    "i": 14,
+    "seed": 4252654074,
+    "ms": 28900.5418,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 939,
+    "approximate": false
+   },
+   {
+    "i": 21,
+    "seed": 4067953170,
+    "ms": 29100.7098,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 984,
+    "approximate": false
+   },
+   {
+    "i": 36,
+    "seed": 3950362742,
+    "ms": 32194.7036,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 937,
+    "approximate": false
+   },
+   {
+    "i": 2,
+    "seed": 2387796183,
+    "ms": 36229.369,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 963,
+    "approximate": false
+   },
+   {
+    "i": 22,
+    "seed": 4051175551,
+    "ms": 38760.9715,
+    "hit": false,
+    "exact": false,
+    "achieved": "expert",
+    "score": 964,
+    "approximate": true
+   },
+   {
+    "i": 31,
+    "seed": 4000695599,
+    "ms": 40097.4702,
+    "hit": false,
+    "exact": false,
+    "achieved": "expert",
+    "score": 742,
+    "approximate": true
+   },
+   {
+    "i": 5,
+    "seed": 2337463326,
+    "ms": 46984.009,
+    "hit": false,
+    "exact": false,
+    "achieved": "expert",
+    "score": 898,
+    "approximate": true
+   },
+   {
+    "i": 18,
+    "seed": 4051322646,
+    "ms": 56288.7778,
+    "hit": false,
+    "exact": false,
+    "achieved": "expert",
+    "score": 817,
+    "approximate": true
+   }
+  ]
+ },
+ "mega16/nightmare": {
+  "attempts": 2,
+  "summary": {
+   "n": 25,
+   "hits": 25,
+   "rate": 1,
+   "p50": 15095.6048,
+   "p95": 60754.8719,
+   "max": 65876.8116,
+   "verdict": "hidden",
+   "stopped": "time",
+   "errors": 0,
+   "approximate": 0,
+   "invalid": 0
+  },
+  "sorted": [
+   {
+    "i": 2,
+    "seed": 2370072006,
+    "ms": 1694.0166,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2244,
+    "approximate": false
+   },
+   {
+    "i": 20,
+    "seed": 1488525890,
+    "ms": 1721.62,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2333,
+    "approximate": false
+   },
+   {
+    "i": 10,
+    "seed": 3535145145,
+    "ms": 2466.5541,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2330,
+    "approximate": false
+   },
+   {
+    "i": 23,
+    "seed": 1471748271,
+    "ms": 2635.2712,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2357,
+    "approximate": false
+   },
+   {
+    "i": 22,
+    "seed": 1454970652,
+    "ms": 3241.8642,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2365,
+    "approximate": false
+   },
+   {
+    "i": 19,
+    "seed": 3652588478,
+    "ms": 3522.661,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2170,
+    "approximate": false
+   },
+   {
+    "i": 15,
+    "seed": 3585478002,
+    "ms": 4126.3748,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2205,
+    "approximate": false
+   },
+   {
+    "i": 9,
+    "seed": 2487515339,
+    "ms": 4237.4101,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2118,
+    "approximate": false
+   },
+   {
+    "i": 17,
+    "seed": 3551922764,
+    "ms": 6431.28,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2116,
+    "approximate": false
+   },
+   {
+    "i": 14,
+    "seed": 3602255621,
+    "ms": 8208.4784,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2361,
+    "approximate": false
+   },
+   {
+    "i": 5,
+    "seed": 2420404863,
+    "ms": 13135.4899,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2332,
+    "approximate": false
+   },
+   {
+    "i": 16,
+    "seed": 3568700383,
+    "ms": 13585.3301,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2336,
+    "approximate": false
+   },
+   {
+    "i": 4,
+    "seed": 2403627244,
+    "ms": 15095.6048,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2083,
+    "approximate": false
+   },
+   {
+    "i": 6,
+    "seed": 2437182482,
+    "ms": 17514.5539,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2186,
+    "approximate": false
+   },
+   {
+    "i": 0,
+    "seed": 2336516768,
+    "ms": 24687.0028,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2226,
+    "approximate": false
+   },
+   {
+    "i": 1,
+    "seed": 2353294387,
+    "ms": 24778.8063,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2344,
+    "approximate": false
+   },
+   {
+    "i": 7,
+    "seed": 2453960101,
+    "ms": 31735.0312,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2265,
+    "approximate": false
+   },
+   {
+    "i": 24,
+    "seed": 1421415414,
+    "ms": 33996.1755,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2138,
+    "approximate": false
+   },
+   {
+    "i": 18,
+    "seed": 3669366097,
+    "ms": 36159.8082,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2337,
+    "approximate": false
+   },
+   {
+    "i": 11,
+    "seed": 3518367526,
+    "ms": 37162.099,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2280,
+    "approximate": false
+   },
+   {
+    "i": 12,
+    "seed": 3501589907,
+    "ms": 45441.437,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2347,
+    "approximate": false
+   },
+   {
+    "i": 13,
+    "seed": 3484812288,
+    "ms": 54053.5965,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2299,
+    "approximate": false
+   },
+   {
+    "i": 8,
+    "seed": 2470737720,
+    "ms": 54204.1057,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2178,
+    "approximate": false
+   },
+   {
+    "i": 3,
+    "seed": 2386849625,
+    "ms": 60754.8719,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2147,
+    "approximate": false
+   },
+   {
+    "i": 21,
+    "seed": 1505303509,
+    "ms": 65876.8116,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2397,
+    "approximate": false
+   }
+  ]
+ },
+ "diagonalX/expert": {
+  "attempts": 8,
+  "summary": {
+   "n": 40,
+   "hits": 37,
+   "rate": 0.925,
+   "p50": 2224.4697,
+   "p95": 11795.9214,
+   "max": 16196.7923,
+   "verdict": "hidden",
+   "stopped": null,
+   "errors": 0,
+   "approximate": 3,
+   "invalid": 0
+  },
+  "sorted": [
+   {
+    "i": 13,
+    "seed": 4237486303,
+    "ms": 29.2694,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 977,
+    "approximate": false
+   },
+   {
+    "i": 23,
+    "seed": 4103118256,
+    "ms": 44.3795,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 877,
+    "approximate": false
+   },
+   {
+    "i": 15,
+    "seed": 4203931065,
+    "ms": 58.967,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 938,
+    "approximate": false
+   },
+   {
+    "i": 37,
+    "seed": 4170081637,
+    "ms": 102.6338,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 900,
+    "approximate": false
+   },
+   {
+    "i": 39,
+    "seed": 4203636875,
+    "ms": 115.9126,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 868,
+    "approximate": false
+   },
+   {
+    "i": 38,
+    "seed": 4186859256,
+    "ms": 125.8751,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 979,
+    "approximate": false
+   },
+   {
+    "i": 9,
+    "seed": 229787598,
+    "ms": 179.0695,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 988,
+    "approximate": false
+   },
+   {
+    "i": 22,
+    "seed": 4119895875,
+    "ms": 443.0814,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 973,
+    "approximate": false
+   },
+   {
+    "i": 11,
+    "seed": 4271041541,
+    "ms": 655.4306,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 957,
+    "approximate": false
+   },
+   {
+    "i": 6,
+    "seed": 145899503,
+    "ms": 804.0101,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 867,
+    "approximate": false
+   },
+   {
+    "i": 31,
+    "seed": 4069415923,
+    "ms": 1059.028,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 963,
+    "approximate": false
+   },
+   {
+    "i": 3,
+    "seed": 62011408,
+    "ms": 1336.5427,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 972,
+    "approximate": false
+   },
+   {
+    "i": 5,
+    "seed": 162677122,
+    "ms": 1590.942,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 959,
+    "approximate": false
+   },
+   {
+    "i": 27,
+    "seed": 4170228732,
+    "ms": 1597.4899,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 876,
+    "approximate": false
+   },
+   {
+    "i": 24,
+    "seed": 4220561589,
+    "ms": 1679.7691,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 894,
+    "approximate": false
+   },
+   {
+    "i": 18,
+    "seed": 93517578,
+    "ms": 1799.0174,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 981,
+    "approximate": false
+   },
+   {
+    "i": 25,
+    "seed": 4203783970,
+    "ms": 1805.8659,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 999,
+    "approximate": false
+   },
+   {
+    "i": 26,
+    "seed": 4187006351,
+    "ms": 2100.9618,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 864,
+    "approximate": false
+   },
+   {
+    "i": 35,
+    "seed": 4136526399,
+    "ms": 2141.7533,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 988,
+    "approximate": false
+   },
+   {
+    "i": 1,
+    "seed": 95566646,
+    "ms": 2224.4697,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 999,
+    "approximate": false
+   },
+   {
+    "i": 36,
+    "seed": 4153304018,
+    "ms": 2668.7591,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 988,
+    "approximate": false
+   },
+   {
+    "i": 14,
+    "seed": 4187153446,
+    "ms": 4521.3609,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 974,
+    "approximate": false
+   },
+   {
+    "i": 16,
+    "seed": 4153598208,
+    "ms": 4560.5187,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 941,
+    "approximate": false
+   },
+   {
+    "i": 2,
+    "seed": 78789027,
+    "ms": 4583.1424,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 985,
+    "approximate": false
+   },
+   {
+    "i": 30,
+    "seed": 4052638304,
+    "ms": 4763.7973,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 992,
+    "approximate": false
+   },
+   {
+    "i": 7,
+    "seed": 129121884,
+    "ms": 5032.5602,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 996,
+    "approximate": false
+   },
+   {
+    "i": 17,
+    "seed": 4170375827,
+    "ms": 5097.7783,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 896,
+    "approximate": false
+   },
+   {
+    "i": 19,
+    "seed": 110295197,
+    "ms": 5241.9427,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 896,
+    "approximate": false
+   },
+   {
+    "i": 33,
+    "seed": 4102971161,
+    "ms": 5584.6705,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 951,
+    "approximate": false
+   },
+   {
+    "i": 28,
+    "seed": 4287672065,
+    "ms": 5803.7353,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 943,
+    "approximate": false
+   },
+   {
+    "i": 34,
+    "seed": 4119748780,
+    "ms": 7734.7335,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 984,
+    "approximate": false
+   },
+   {
+    "i": 8,
+    "seed": 246565217,
+    "ms": 7847.7756,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 979,
+    "approximate": false
+   },
+   {
+    "i": 21,
+    "seed": 4136673494,
+    "ms": 7854.4645,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 998,
+    "approximate": false
+   },
+   {
+    "i": 20,
+    "seed": 4153451113,
+    "ms": 8527.6846,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 960,
+    "approximate": false
+   },
+   {
+    "i": 32,
+    "seed": 4086193542,
+    "ms": 9070.3239,
+    "hit": false,
+    "exact": false,
+    "achieved": "expert",
+    "score": 731,
+    "approximate": true
+   },
+   {
+    "i": 29,
+    "seed": 4270894446,
+    "ms": 9591.1236,
+    "hit": false,
+    "exact": false,
+    "achieved": "expert",
+    "score": 714,
+    "approximate": true
+   },
+   {
+    "i": 12,
+    "seed": 4220708684,
+    "ms": 10528.8252,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 955,
+    "approximate": false
+   },
+   {
+    "i": 4,
+    "seed": 179454741,
+    "ms": 11795.9214,
+    "hit": false,
+    "exact": false,
+    "achieved": "expert",
+    "score": 746,
+    "approximate": true
+   },
+   {
+    "i": 0,
+    "seed": 112344265,
+    "ms": 12771.8795,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 964,
+    "approximate": false
+   },
+   {
+    "i": 10,
+    "seed": 4254263922,
+    "ms": 16196.7923,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 918,
+    "approximate": false
+   }
+  ]
+ },
+ "hyper/nightmare": {
+  "attempts": 8,
+  "summary": {
+   "n": 40,
+   "hits": 40,
+   "rate": 1,
+   "p50": 1830.6205,
+   "p95": 8503.0273,
+   "max": 11272.8636,
+   "verdict": "offered",
+   "stopped": null,
+   "errors": 0,
+   "approximate": 0,
+   "invalid": 0
+  },
+  "sorted": [
+   {
+    "i": 3,
+    "seed": 3301820014,
+    "ms": 151.2059,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2305,
+    "approximate": false
+   },
+   {
+    "i": 25,
+    "seed": 2532452828,
+    "ms": 159.1101,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2091,
+    "approximate": false
+   },
+   {
+    "i": 39,
+    "seed": 653212405,
+    "ms": 207.4571,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2234,
+    "approximate": false
+   },
+   {
+    "i": 11,
+    "seed": 585807739,
+    "ms": 277.9297,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2389,
+    "approximate": false
+   },
+   {
+    "i": 35,
+    "seed": 720322881,
+    "ms": 429.4635,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2286,
+    "approximate": false
+   },
+   {
+    "i": 0,
+    "seed": 3285042395,
+    "ms": 489.6075,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2315,
+    "approximate": false
+   },
+   {
+    "i": 32,
+    "seed": 737100500,
+    "ms": 532.1048,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2397,
+    "approximate": false
+   },
+   {
+    "i": 23,
+    "seed": 2498897590,
+    "ms": 544.4013,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2340,
+    "approximate": false
+   },
+   {
+    "i": 33,
+    "seed": 753878119,
+    "ms": 909.195,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2166,
+    "approximate": false
+   },
+   {
+    "i": 7,
+    "seed": 3368930490,
+    "ms": 942.1666,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2243,
+    "approximate": false
+   },
+   {
+    "i": 18,
+    "seed": 434809168,
+    "ms": 1034.31,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2161,
+    "approximate": false
+   },
+   {
+    "i": 4,
+    "seed": 3352152871,
+    "ms": 1126.7806,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2326,
+    "approximate": false
+   },
+   {
+    "i": 6,
+    "seed": 3385708109,
+    "ms": 1139.4977,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2264,
+    "approximate": false
+   },
+   {
+    "i": 27,
+    "seed": 2566008066,
+    "ms": 1266.768,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2153,
+    "approximate": false
+   },
+   {
+    "i": 37,
+    "seed": 686767643,
+    "ms": 1353.52,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2185,
+    "approximate": false
+   },
+   {
+    "i": 10,
+    "seed": 569030120,
+    "ms": 1408.914,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2247,
+    "approximate": false
+   },
+   {
+    "i": 16,
+    "seed": 669695834,
+    "ms": 1472.9738,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2367,
+    "approximate": false
+   },
+   {
+    "i": 26,
+    "seed": 2582785685,
+    "ms": 1554.6653,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2347,
+    "approximate": false
+   },
+   {
+    "i": 28,
+    "seed": 2616340923,
+    "ms": 1626.0384,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2306,
+    "approximate": false
+   },
+   {
+    "i": 29,
+    "seed": 2599563304,
+    "ms": 1830.6205,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2368,
+    "approximate": false
+   },
+   {
+    "i": 24,
+    "seed": 2549230447,
+    "ms": 1844.2041,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2382,
+    "approximate": false
+   },
+   {
+    "i": 36,
+    "seed": 669990024,
+    "ms": 1990.5595,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2269,
+    "approximate": false
+   },
+   {
+    "i": 14,
+    "seed": 636140596,
+    "ms": 2134.1531,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2308,
+    "approximate": false
+   },
+   {
+    "i": 31,
+    "seed": 787433357,
+    "ms": 2253.5535,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2366,
+    "approximate": false
+   },
+   {
+    "i": 20,
+    "seed": 2482119971,
+    "ms": 2647.8141,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 1964,
+    "approximate": false
+   },
+   {
+    "i": 17,
+    "seed": 686473453,
+    "ms": 2754.8545,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2175,
+    "approximate": false
+   },
+   {
+    "i": 15,
+    "seed": 652918215,
+    "ms": 2856.2965,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2360,
+    "approximate": false
+   },
+   {
+    "i": 34,
+    "seed": 703545262,
+    "ms": 3266.5284,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2369,
+    "approximate": false
+   },
+   {
+    "i": 5,
+    "seed": 3335375252,
+    "ms": 3294.7406,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2385,
+    "approximate": false
+   },
+   {
+    "i": 22,
+    "seed": 2515675209,
+    "ms": 3442.8185,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2399,
+    "approximate": false
+   },
+   {
+    "i": 21,
+    "seed": 2465342352,
+    "ms": 3513.8816,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2302,
+    "approximate": false
+   },
+   {
+    "i": 2,
+    "seed": 3318597633,
+    "ms": 3645.4865,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2306,
+    "approximate": false
+   },
+   {
+    "i": 12,
+    "seed": 602585358,
+    "ms": 3973.2626,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2218,
+    "approximate": false
+   },
+   {
+    "i": 30,
+    "seed": 770655738,
+    "ms": 4104.3001,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 1818,
+    "approximate": false
+   },
+   {
+    "i": 9,
+    "seed": 3134043824,
+    "ms": 4934.5804,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2342,
+    "approximate": false
+   },
+   {
+    "i": 1,
+    "seed": 3268264776,
+    "ms": 6827.6362,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2140,
+    "approximate": false
+   },
+   {
+    "i": 19,
+    "seed": 451586787,
+    "ms": 7083.145,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2345,
+    "approximate": false
+   },
+   {
+    "i": 13,
+    "seed": 619362977,
+    "ms": 8503.0273,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2379,
+    "approximate": false
+   },
+   {
+    "i": 8,
+    "seed": 3150821443,
+    "ms": 8852.7308,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2364,
+    "approximate": false
+   },
+   {
+    "i": 38,
+    "seed": 636434786,
+    "ms": 11272.8636,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2106,
+    "approximate": false
+   }
+  ]
+ },
+ "jigsaw9/expert": {
+  "attempts": 8,
+  "summary": {
+   "n": 34,
+   "hits": 30,
+   "rate": 0.8823529411764706,
+   "p50": 4632.2145,
+   "p95": 13692.5219,
+   "max": 14711.7215,
+   "verdict": "hidden",
+   "stopped": "time",
+   "errors": 0,
+   "approximate": 4,
+   "invalid": 0
+  },
+  "sorted": [
+   {
+    "i": 14,
+    "seed": 1563855065,
+    "ms": 73.9386,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 919,
+    "approximate": false
+   },
+   {
+    "i": 17,
+    "seed": 1513522208,
+    "ms": 103.5597,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 921,
+    "approximate": false
+   },
+   {
+    "i": 7,
+    "seed": 999980081,
+    "ms": 208.4952,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 921,
+    "approximate": false
+   },
+   {
+    "i": 19,
+    "seed": 1748408874,
+    "ms": 262.0686,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 963,
+    "approximate": false
+   },
+   {
+    "i": 22,
+    "seed": 1698223112,
+    "ms": 351.3451,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 950,
+    "approximate": false
+   },
+   {
+    "i": 32,
+    "seed": 1866146397,
+    "ms": 575.5788,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 975,
+    "approximate": false
+   },
+   {
+    "i": 3,
+    "seed": 1067090557,
+    "ms": 647.8901,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 897,
+    "approximate": false
+   },
+   {
+    "i": 21,
+    "seed": 1748555969,
+    "ms": 691.8297,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 950,
+    "approximate": false
+   },
+   {
+    "i": 0,
+    "seed": 1016757700,
+    "ms": 797.7395,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 974,
+    "approximate": false
+   },
+   {
+    "i": 16,
+    "seed": 1530299827,
+    "ms": 923.4948,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 995,
+    "approximate": false
+   },
+   {
+    "i": 23,
+    "seed": 1715000731,
+    "ms": 1997.3325,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 943,
+    "approximate": false
+   },
+   {
+    "i": 26,
+    "seed": 1765333588,
+    "ms": 2115.053,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 970,
+    "approximate": false
+   },
+   {
+    "i": 27,
+    "seed": 1782111207,
+    "ms": 2319.323,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 981,
+    "approximate": false
+   },
+   {
+    "i": 24,
+    "seed": 1798888826,
+    "ms": 2611.1668,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 906,
+    "approximate": false
+   },
+   {
+    "i": 10,
+    "seed": 1630965541,
+    "ms": 3195.1248,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 959,
+    "approximate": false
+   },
+   {
+    "i": 30,
+    "seed": 1832591159,
+    "ms": 3473.2185,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 957,
+    "approximate": false
+   },
+   {
+    "i": 11,
+    "seed": 1614187922,
+    "ms": 4632.2145,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 937,
+    "approximate": false
+   },
+   {
+    "i": 1,
+    "seed": 1033535319,
+    "ms": 4741.4248,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 968,
+    "approximate": false
+   },
+   {
+    "i": 12,
+    "seed": 1597410303,
+    "ms": 4908.4505,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 960,
+    "approximate": false
+   },
+   {
+    "i": 33,
+    "seed": 1849368778,
+    "ms": 4977.1991,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 942,
+    "approximate": false
+   },
+   {
+    "i": 29,
+    "seed": 1614335017,
+    "ms": 5502.304,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 991,
+    "approximate": false
+   },
+   {
+    "i": 8,
+    "seed": 882536748,
+    "ms": 5579.1236,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 948,
+    "approximate": false
+   },
+   {
+    "i": 20,
+    "seed": 1731778350,
+    "ms": 5579.2617,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 902,
+    "approximate": false
+   },
+   {
+    "i": 31,
+    "seed": 1815813540,
+    "ms": 6829.3194,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 877,
+    "approximate": false
+   },
+   {
+    "i": 4,
+    "seed": 949647224,
+    "ms": 6921.2578,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 950,
+    "approximate": false
+   },
+   {
+    "i": 5,
+    "seed": 966424843,
+    "ms": 8777.3257,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 977,
+    "approximate": false
+   },
+   {
+    "i": 6,
+    "seed": 983202462,
+    "ms": 9879.8536,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 889,
+    "approximate": false
+   },
+   {
+    "i": 9,
+    "seed": 899314367,
+    "ms": 10541.9069,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 898,
+    "approximate": false
+   },
+   {
+    "i": 2,
+    "seed": 1050312938,
+    "ms": 11028.631,
+    "hit": false,
+    "exact": false,
+    "achieved": "expert",
+    "score": 722,
+    "approximate": true
+   },
+   {
+    "i": 13,
+    "seed": 1580632684,
+    "ms": 11167.8969,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 947,
+    "approximate": false
+   },
+   {
+    "i": 18,
+    "seed": 1765186493,
+    "ms": 12157.274,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 867,
+    "approximate": false
+   },
+   {
+    "i": 28,
+    "seed": 1597557398,
+    "ms": 13591.9661,
+    "hit": false,
+    "exact": false,
+    "achieved": "expert",
+    "score": 759,
+    "approximate": true
+   },
+   {
+    "i": 25,
+    "seed": 1815666445,
+    "ms": 13692.5219,
+    "hit": false,
+    "exact": false,
+    "achieved": "expert",
+    "score": 842,
+    "approximate": true
+   },
+   {
+    "i": 15,
+    "seed": 1547077446,
+    "ms": 14711.7215,
+    "hit": false,
+    "exact": false,
+    "achieved": "expert",
+    "score": 800,
+    "approximate": true
+   }
+  ]
+ },
+ "jigsaw9/nightmare": {
+  "attempts": 8,
+  "summary": {
+   "n": 27,
+   "hits": 27,
+   "rate": 1,
+   "p50": 4862.2124,
+   "p95": 18067.4613,
+   "max": 20371.7295,
+   "verdict": "hidden",
+   "stopped": "time",
+   "errors": 0,
+   "approximate": 0,
+   "invalid": 0
+  },
+  "sorted": [
+   {
+    "i": 12,
+    "seed": 3387442638,
+    "ms": 107.2458,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2388,
+    "approximate": false
+   },
+   {
+    "i": 5,
+    "seed": 632619476,
+    "ms": 497.6843,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2305,
+    "approximate": false
+   },
+   {
+    "i": 9,
+    "seed": 431288048,
+    "ms": 585.7334,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2352,
+    "approximate": false
+   },
+   {
+    "i": 16,
+    "seed": 3454553114,
+    "ms": 1089.9417,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2323,
+    "approximate": false
+   },
+   {
+    "i": 8,
+    "seed": 448065667,
+    "ms": 1595.6164,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2316,
+    "approximate": false
+   },
+   {
+    "i": 2,
+    "seed": 615841857,
+    "ms": 2005.854,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2024,
+    "approximate": false
+   },
+   {
+    "i": 6,
+    "seed": 682952333,
+    "ms": 2932.1557,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2036,
+    "approximate": false
+   },
+   {
+    "i": 4,
+    "seed": 649397095,
+    "ms": 3130.8864,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2386,
+    "approximate": false
+   },
+   {
+    "i": 7,
+    "seed": 666174714,
+    "ms": 3637.2238,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2394,
+    "approximate": false
+   },
+   {
+    "i": 20,
+    "seed": 972009955,
+    "ms": 4307.9216,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2381,
+    "approximate": false
+   },
+   {
+    "i": 23,
+    "seed": 988787574,
+    "ms": 4347.6923,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2298,
+    "approximate": false
+   },
+   {
+    "i": 17,
+    "seed": 3471330733,
+    "ms": 4458.7917,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2315,
+    "approximate": false
+   },
+   {
+    "i": 1,
+    "seed": 565509000,
+    "ms": 4819.8727,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2344,
+    "approximate": false
+   },
+   {
+    "i": 19,
+    "seed": 3236444067,
+    "ms": 4862.2124,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2214,
+    "approximate": false
+   },
+   {
+    "i": 18,
+    "seed": 3219666448,
+    "ms": 4988.6204,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2203,
+    "approximate": false
+   },
+   {
+    "i": 11,
+    "seed": 3370665019,
+    "ms": 5910.8567,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2221,
+    "approximate": false
+   },
+   {
+    "i": 3,
+    "seed": 599064238,
+    "ms": 8506.4313,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2360,
+    "approximate": false
+   },
+   {
+    "i": 24,
+    "seed": 1039120431,
+    "ms": 8697.4688,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2217,
+    "approximate": false
+   },
+   {
+    "i": 26,
+    "seed": 1072675669,
+    "ms": 9819.1143,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2237,
+    "approximate": false
+   },
+   {
+    "i": 13,
+    "seed": 3404220257,
+    "ms": 11179.9232,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2249,
+    "approximate": false
+   },
+   {
+    "i": 15,
+    "seed": 3437775495,
+    "ms": 11389.1032,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2366,
+    "approximate": false
+   },
+   {
+    "i": 10,
+    "seed": 3353887400,
+    "ms": 15116.8414,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2333,
+    "approximate": false
+   },
+   {
+    "i": 21,
+    "seed": 955232336,
+    "ms": 15299.714,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2262,
+    "approximate": false
+   },
+   {
+    "i": 0,
+    "seed": 582286619,
+    "ms": 15326.6582,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2381,
+    "approximate": false
+   },
+   {
+    "i": 22,
+    "seed": 1005565193,
+    "ms": 16598.3255,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2286,
+    "approximate": false
+   },
+   {
+    "i": 14,
+    "seed": 3420997876,
+    "ms": 18067.4613,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2255,
+    "approximate": false
+   },
+   {
+    "i": 25,
+    "seed": 1022342812,
+    "ms": 20371.7295,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2160,
+    "approximate": false
+   }
+  ]
+ },
+ "killer/nightmare": {
+  "attempts": 8,
+  "summary": {
+   "n": 22,
+   "hits": 18,
+   "rate": 0.8181818181818182,
+   "p50": 5735.0451,
+   "p95": 32738.6213,
+   "max": 64771.7605,
+   "verdict": "hidden",
+   "stopped": "time",
+   "errors": 0,
+   "approximate": 4,
+   "invalid": 0
+  },
+  "sorted": [
+   {
+    "i": 5,
+    "seed": 3641020353,
+    "ms": 514.9273,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2210,
+    "approximate": false
+   },
+   {
+    "i": 12,
+    "seed": 785089837,
+    "ms": 999.5272,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2269,
+    "approximate": false
+   },
+   {
+    "i": 21,
+    "seed": 2613305855,
+    "ms": 1862.5469,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2157,
+    "approximate": false
+   },
+   {
+    "i": 1,
+    "seed": 3708130829,
+    "ms": 1991.2957,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2194,
+    "approximate": false
+   },
+   {
+    "i": 2,
+    "seed": 3657797972,
+    "ms": 2330.503,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2061,
+    "approximate": false
+   },
+   {
+    "i": 8,
+    "seed": 3557132258,
+    "ms": 2675.8325,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2286,
+    "approximate": false
+   },
+   {
+    "i": 0,
+    "seed": 3691353210,
+    "ms": 3580.2535,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2342,
+    "approximate": false
+   },
+   {
+    "i": 17,
+    "seed": 701201742,
+    "ms": 3664.6496,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2304,
+    "approximate": false
+   },
+   {
+    "i": 7,
+    "seed": 3607465115,
+    "ms": 3695.6476,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2252,
+    "approximate": false
+   },
+   {
+    "i": 3,
+    "seed": 3674575591,
+    "ms": 5270.5501,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2370,
+    "approximate": false
+   },
+   {
+    "i": 20,
+    "seed": 2596528236,
+    "ms": 5735.0451,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2231,
+    "approximate": false
+   },
+   {
+    "i": 18,
+    "seed": 617313647,
+    "ms": 6072.3322,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2109,
+    "approximate": false
+   },
+   {
+    "i": 9,
+    "seed": 3573909877,
+    "ms": 7781.4247,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2271,
+    "approximate": false
+   },
+   {
+    "i": 16,
+    "seed": 717979361,
+    "ms": 7990.0193,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2369,
+    "approximate": false
+   },
+   {
+    "i": 6,
+    "seed": 3590687496,
+    "ms": 10766.6105,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2299,
+    "approximate": false
+   },
+   {
+    "i": 19,
+    "seed": 600536028,
+    "ms": 12925.3596,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2303,
+    "approximate": false
+   },
+   {
+    "i": 10,
+    "seed": 751534599,
+    "ms": 19601.0614,
+    "hit": false,
+    "exact": false,
+    "achieved": "nightmare",
+    "score": 1579,
+    "approximate": true
+   },
+   {
+    "i": 11,
+    "seed": 734756980,
+    "ms": 22723.5055,
+    "hit": false,
+    "exact": false,
+    "achieved": "nightmare",
+    "score": 2034,
+    "approximate": true
+   },
+   {
+    "i": 14,
+    "seed": 684424123,
+    "ms": 22796.5295,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2092,
+    "approximate": false
+   },
+   {
+    "i": 4,
+    "seed": 3624242734,
+    "ms": 24262.8548,
+    "hit": false,
+    "exact": false,
+    "achieved": "nightmare",
+    "score": 1540,
+    "approximate": true
+   },
+   {
+    "i": 15,
+    "seed": 667646504,
+    "ms": 32738.6213,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2319,
+    "approximate": false
+   },
+   {
+    "i": 13,
+    "seed": 768312218,
+    "ms": 64771.7605,
+    "hit": false,
+    "exact": false,
+    "achieved": "nightmare",
+    "score": 1896,
+    "approximate": true
+   }
+  ]
+ },
+ "killer/hell2": {
+  "attempts": 8,
+  "summary": {
+   "n": 40,
+   "hits": 40,
+   "rate": 1,
+   "p50": 2951.2471,
+   "p95": 21188.5029,
+   "max": 40496.0819,
+   "verdict": "hidden",
+   "stopped": "time",
+   "errors": 0,
+   "approximate": 0,
+   "invalid": 0
+  },
+  "sorted": [
+   {
+    "i": 24,
+    "seed": 2207396906,
+    "ms": 1189.1459,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3647,
+    "approximate": false
+   },
+   {
+    "i": 28,
+    "seed": 2006065478,
+    "ms": 1219.0268,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3901,
+    "approximate": false
+   },
+   {
+    "i": 29,
+    "seed": 2022843097,
+    "ms": 1287.977,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3798,
+    "approximate": false
+   },
+   {
+    "i": 8,
+    "seed": 4042829212,
+    "ms": 1329.5944,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3667,
+    "approximate": false
+   },
+   {
+    "i": 19,
+    "seed": 2156916954,
+    "ms": 1333.9416,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3614,
+    "approximate": false
+   },
+   {
+    "i": 9,
+    "seed": 4059606831,
+    "ms": 1620.5002,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3810,
+    "approximate": false
+   },
+   {
+    "i": 23,
+    "seed": 2123508811,
+    "ms": 1740.7127,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3943,
+    "approximate": false
+   },
+   {
+    "i": 12,
+    "seed": 2005918383,
+    "ms": 1804.0529,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3616,
+    "approximate": false
+   },
+   {
+    "i": 17,
+    "seed": 1922030288,
+    "ms": 1856.3344,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3939,
+    "approximate": false
+   },
+   {
+    "i": 38,
+    "seed": 2106878287,
+    "ms": 1865.1873,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3608,
+    "approximate": false
+   },
+   {
+    "i": 3,
+    "seed": 4227383021,
+    "ms": 1892.8931,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 6107,
+    "approximate": false
+   },
+   {
+    "i": 22,
+    "seed": 2106731192,
+    "ms": 1915.2014,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3928,
+    "approximate": false
+   },
+   {
+    "i": 36,
+    "seed": 2207544001,
+    "ms": 1916.4489,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 6039,
+    "approximate": false
+   },
+   {
+    "i": 6,
+    "seed": 4143494926,
+    "ms": 2081.5469,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3785,
+    "approximate": false
+   },
+   {
+    "i": 21,
+    "seed": 2157064049,
+    "ms": 2309.1636,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3623,
+    "approximate": false
+   },
+   {
+    "i": 4,
+    "seed": 4109939688,
+    "ms": 2680.4822,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3649,
+    "approximate": false
+   },
+   {
+    "i": 16,
+    "seed": 1938807907,
+    "ms": 2825.1507,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3635,
+    "approximate": false
+   },
+   {
+    "i": 11,
+    "seed": 2022696002,
+    "ms": 2839.1774,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3842,
+    "approximate": false
+   },
+   {
+    "i": 0,
+    "seed": 4177050164,
+    "ms": 2866.4883,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 5642,
+    "approximate": false
+   },
+   {
+    "i": 14,
+    "seed": 1972363145,
+    "ms": 2951.2471,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3906,
+    "approximate": false
+   },
+   {
+    "i": 25,
+    "seed": 2224174525,
+    "ms": 3043.1353,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 6278,
+    "approximate": false
+   },
+   {
+    "i": 1,
+    "seed": 4193827783,
+    "ms": 3085.5075,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 4143,
+    "approximate": false
+   },
+   {
+    "i": 32,
+    "seed": 2274654477,
+    "ms": 3540.1001,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3616,
+    "approximate": false
+   },
+   {
+    "i": 15,
+    "seed": 1955585526,
+    "ms": 3544.9699,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3680,
+    "approximate": false
+   },
+   {
+    "i": 27,
+    "seed": 2190619287,
+    "ms": 3557.0766,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3619,
+    "approximate": false
+   },
+   {
+    "i": 35,
+    "seed": 2157211144,
+    "ms": 4096.3674,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3838,
+    "approximate": false
+   },
+   {
+    "i": 18,
+    "seed": 2173694573,
+    "ms": 4555.9559,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3622,
+    "approximate": false
+   },
+   {
+    "i": 13,
+    "seed": 1989140764,
+    "ms": 5679.4143,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3640,
+    "approximate": false
+   },
+   {
+    "i": 20,
+    "seed": 2140286430,
+    "ms": 6252.5069,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3748,
+    "approximate": false
+   },
+   {
+    "i": 33,
+    "seed": 2257876858,
+    "ms": 6912.3571,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3698,
+    "approximate": false
+   },
+   {
+    "i": 7,
+    "seed": 4160272545,
+    "ms": 8461.9398,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3638,
+    "approximate": false
+   },
+   {
+    "i": 26,
+    "seed": 2173841668,
+    "ms": 10536.2247,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3667,
+    "approximate": false
+   },
+   {
+    "i": 31,
+    "seed": 2224321620,
+    "ms": 10627.8296,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3678,
+    "approximate": false
+   },
+   {
+    "i": 37,
+    "seed": 2190766382,
+    "ms": 11475.5007,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3862,
+    "approximate": false
+   },
+   {
+    "i": 39,
+    "seed": 2090100668,
+    "ms": 11642.8399,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3610,
+    "approximate": false
+   },
+   {
+    "i": 5,
+    "seed": 4126717307,
+    "ms": 12069.1621,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3964,
+    "approximate": false
+   },
+   {
+    "i": 34,
+    "seed": 2173988763,
+    "ms": 18778.4524,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3634,
+    "approximate": false
+   },
+   {
+    "i": 10,
+    "seed": 2039473621,
+    "ms": 21188.5029,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3621,
+    "approximate": false
+   },
+   {
+    "i": 30,
+    "seed": 2241099239,
+    "ms": 22095.0767,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3796,
+    "approximate": false
+   },
+   {
+    "i": 2,
+    "seed": 4210605402,
+    "ms": 40496.0819,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3835,
+    "approximate": false
+   }
+  ]
+ },
+ "greaterThan/normal": {
+  "attempts": 8,
+  "summary": {
+   "n": 40,
+   "hits": 40,
+   "rate": 1,
+   "p50": 1999.4735,
+   "p95": 10192.4051,
+   "max": 10639.4935,
+   "verdict": "hidden",
+   "stopped": null,
+   "errors": 0,
+   "approximate": 0,
+   "invalid": 0
+  },
+  "sorted": [
+   {
+    "i": 29,
+    "seed": 835178091,
+    "ms": 26.557,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 352,
+    "approximate": false
+   },
+   {
+    "i": 32,
+    "seed": 2898972323,
+    "ms": 28.4429,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 298,
+    "approximate": false
+   },
+   {
+    "i": 17,
+    "seed": 3218041274,
+    "ms": 36.7678,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 337,
+    "approximate": false
+   },
+   {
+    "i": 37,
+    "seed": 2949305180,
+    "ms": 38.4147,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 291,
+    "approximate": false
+   },
+   {
+    "i": 9,
+    "seed": 839022657,
+    "ms": 65.6952,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 289,
+    "approximate": false
+   },
+   {
+    "i": 20,
+    "seed": 684179520,
+    "ms": 70.8583,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 306,
+    "approximate": false
+   },
+   {
+    "i": 16,
+    "seed": 3234818893,
+    "ms": 88.8453,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 305,
+    "approximate": false
+   },
+   {
+    "i": 2,
+    "seed": 654468848,
+    "ms": 93.0296,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 285,
+    "approximate": false
+   },
+   {
+    "i": 23,
+    "seed": 734512377,
+    "ms": 149.6438,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 279,
+    "approximate": false
+   },
+   {
+    "i": 3,
+    "seed": 671246467,
+    "ms": 199.4535,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 343,
+    "approximate": false
+   },
+   {
+    "i": 15,
+    "seed": 3184486036,
+    "ms": 209.9408,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 338,
+    "approximate": false
+   },
+   {
+    "i": 34,
+    "seed": 2999638037,
+    "ms": 252.6627,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 292,
+    "approximate": false
+   },
+   {
+    "i": 1,
+    "seed": 704801705,
+    "ms": 296.9558,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 288,
+    "approximate": false
+   },
+   {
+    "i": 19,
+    "seed": 2983154608,
+    "ms": 327.0038,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 320,
+    "approximate": false
+   },
+   {
+    "i": 28,
+    "seed": 818400472,
+    "ms": 329.2237,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 295,
+    "approximate": false
+   },
+   {
+    "i": 31,
+    "seed": 2915749942,
+    "ms": 361.5671,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 341,
+    "approximate": false
+   },
+   {
+    "i": 24,
+    "seed": 751289996,
+    "ms": 396.8795,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 341,
+    "approximate": false
+   },
+   {
+    "i": 36,
+    "seed": 2966082799,
+    "ms": 397.3947,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 350,
+    "approximate": false
+   },
+   {
+    "i": 25,
+    "seed": 768067615,
+    "ms": 1923.2556,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 347,
+    "approximate": false
+   },
+   {
+    "i": 21,
+    "seed": 700957139,
+    "ms": 1999.4735,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 334,
+    "approximate": false
+   },
+   {
+    "i": 33,
+    "seed": 2882194704,
+    "ms": 2141.205,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 292,
+    "approximate": false
+   },
+   {
+    "i": 10,
+    "seed": 3134153179,
+    "ms": 2152.7921,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 311,
+    "approximate": false
+   },
+   {
+    "i": 22,
+    "seed": 717734758,
+    "ms": 2220.7471,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 278,
+    "approximate": false
+   },
+   {
+    "i": 6,
+    "seed": 721579324,
+    "ms": 2312.3179,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 324,
+    "approximate": false
+   },
+   {
+    "i": 35,
+    "seed": 2982860418,
+    "ms": 2361.2895,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 305,
+    "approximate": false
+   },
+   {
+    "i": 12,
+    "seed": 3167708417,
+    "ms": 2372.546,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 277,
+    "approximate": false
+   },
+   {
+    "i": 26,
+    "seed": 784845234,
+    "ms": 2432.8084,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 300,
+    "approximate": false
+   },
+   {
+    "i": 39,
+    "seed": 3049970894,
+    "ms": 2531.4088,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 291,
+    "approximate": false
+   },
+   {
+    "i": 5,
+    "seed": 771912181,
+    "ms": 2548.0215,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 310,
+    "approximate": false
+   },
+   {
+    "i": 4,
+    "seed": 755134562,
+    "ms": 2568.1256,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 345,
+    "approximate": false
+   },
+   {
+    "i": 38,
+    "seed": 3066748513,
+    "ms": 4584.3033,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 320,
+    "approximate": false
+   },
+   {
+    "i": 13,
+    "seed": 3150930798,
+    "ms": 4756.5696,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 304,
+    "approximate": false
+   },
+   {
+    "i": 30,
+    "seed": 2932527561,
+    "ms": 6372.3387,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 299,
+    "approximate": false
+   },
+   {
+    "i": 27,
+    "seed": 801622853,
+    "ms": 7700.8542,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 284,
+    "approximate": false
+   },
+   {
+    "i": 0,
+    "seed": 688024086,
+    "ms": 8415.437,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 290,
+    "approximate": false
+   },
+   {
+    "i": 8,
+    "seed": 822245038,
+    "ms": 8536.9078,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 359,
+    "approximate": false
+   },
+   {
+    "i": 7,
+    "seed": 738356943,
+    "ms": 8619.2959,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 310,
+    "approximate": false
+   },
+   {
+    "i": 18,
+    "seed": 2999932227,
+    "ms": 10192.4051,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 286,
+    "approximate": false
+   },
+   {
+    "i": 11,
+    "seed": 3117375560,
+    "ms": 10424.5099,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 344,
+    "approximate": false
+   },
+   {
+    "i": 14,
+    "seed": 3201263655,
+    "ms": 10639.4935,
+    "hit": true,
+    "exact": true,
+    "achieved": "normal",
+    "score": 287,
+    "approximate": false
+   }
+  ]
+ },
+ "greaterThan/expert": {
+  "attempts": 8,
+  "summary": {
+   "n": 40,
+   "hits": 38,
+   "rate": 0.95,
+   "p50": 4351.2143,
+   "p95": 14280.3533,
+   "max": 19919.1883,
+   "verdict": "hidden",
+   "stopped": "time",
+   "errors": 0,
+   "approximate": 2,
+   "invalid": 0
+  },
+  "sorted": [
+   {
+    "i": 16,
+    "seed": 2387129424,
+    "ms": 103.1103,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 933,
+    "approximate": false
+   },
+   {
+    "i": 25,
+    "seed": 289779954,
+    "ms": 120.3817,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 972,
+    "approximate": false
+   },
+   {
+    "i": 26,
+    "seed": 273002335,
+    "ms": 203.0224,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 957,
+    "approximate": false
+   },
+   {
+    "i": 17,
+    "seed": 2403907043,
+    "ms": 204.3484,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 977,
+    "approximate": false
+   },
+   {
+    "i": 30,
+    "seed": 138634288,
+    "ms": 208.1769,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 995,
+    "approximate": false
+   },
+   {
+    "i": 35,
+    "seed": 222522383,
+    "ms": 219.7225,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 977,
+    "approximate": false
+   },
+   {
+    "i": 4,
+    "seed": 3953816613,
+    "ms": 299.3209,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 919,
+    "approximate": false
+   },
+   {
+    "i": 18,
+    "seed": 2622016090,
+    "ms": 445.9436,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 936,
+    "approximate": false
+   },
+   {
+    "i": 14,
+    "seed": 2420684662,
+    "ms": 460.553,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 964,
+    "approximate": false
+   },
+   {
+    "i": 22,
+    "seed": 205891859,
+    "ms": 499.1925,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 975,
+    "approximate": false
+   },
+   {
+    "i": 36,
+    "seed": 239300002,
+    "ms": 2091.2316,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 980,
+    "approximate": false
+   },
+   {
+    "i": 23,
+    "seed": 189114240,
+    "ms": 2418.5431,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 933,
+    "approximate": false
+   },
+   {
+    "i": 34,
+    "seed": 205744764,
+    "ms": 2453.9606,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 962,
+    "approximate": false
+   },
+   {
+    "i": 11,
+    "seed": 2504572757,
+    "ms": 2715.0178,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 935,
+    "approximate": false
+   },
+   {
+    "i": 32,
+    "seed": 172189526,
+    "ms": 2766.795,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 941,
+    "approximate": false
+   },
+   {
+    "i": 15,
+    "seed": 2437462281,
+    "ms": 2805.4307,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 988,
+    "approximate": false
+   },
+   {
+    "i": 7,
+    "seed": 3903483756,
+    "ms": 2816.902,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 988,
+    "approximate": false
+   },
+   {
+    "i": 3,
+    "seed": 3836373280,
+    "ms": 3056.2753,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 931,
+    "approximate": false
+   },
+   {
+    "i": 0,
+    "seed": 3886706137,
+    "ms": 3102.7097,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 947,
+    "approximate": false
+   },
+   {
+    "i": 38,
+    "seed": 272855240,
+    "ms": 4351.2143,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 996,
+    "approximate": false
+   },
+   {
+    "i": 6,
+    "seed": 3920261375,
+    "ms": 4472.5316,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 914,
+    "approximate": false
+   },
+   {
+    "i": 5,
+    "seed": 3937038994,
+    "ms": 4630.0466,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 995,
+    "approximate": false
+   },
+   {
+    "i": 12,
+    "seed": 2454239900,
+    "ms": 4630.0891,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 961,
+    "approximate": false
+   },
+   {
+    "i": 2,
+    "seed": 3853150899,
+    "ms": 4789.8943,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 999,
+    "approximate": false
+   },
+   {
+    "i": 24,
+    "seed": 306557573,
+    "ms": 5055.0593,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 980,
+    "approximate": false
+   },
+   {
+    "i": 9,
+    "seed": 4004149470,
+    "ms": 5068.6308,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 946,
+    "approximate": false
+   },
+   {
+    "i": 8,
+    "seed": 4020927089,
+    "ms": 5344.7543,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 946,
+    "approximate": false
+   },
+   {
+    "i": 27,
+    "seed": 256224716,
+    "ms": 6502.6059,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 969,
+    "approximate": false
+   },
+   {
+    "i": 28,
+    "seed": 373668049,
+    "ms": 6938.2372,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 999,
+    "approximate": false
+   },
+   {
+    "i": 33,
+    "seed": 188967145,
+    "ms": 7517.5309,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 995,
+    "approximate": false
+   },
+   {
+    "i": 19,
+    "seed": 2638793709,
+    "ms": 7920.9584,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 996,
+    "approximate": false
+   },
+   {
+    "i": 39,
+    "seed": 289632859,
+    "ms": 8515.3123,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 965,
+    "approximate": false
+   },
+   {
+    "i": 29,
+    "seed": 356890430,
+    "ms": 8896.4732,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 970,
+    "approximate": false
+   },
+   {
+    "i": 13,
+    "seed": 2471017519,
+    "ms": 10061.2893,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 987,
+    "approximate": false
+   },
+   {
+    "i": 37,
+    "seed": 256077621,
+    "ms": 12435.7191,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 998,
+    "approximate": false
+   },
+   {
+    "i": 10,
+    "seed": 2487795138,
+    "ms": 13663.6196,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 983,
+    "approximate": false
+   },
+   {
+    "i": 20,
+    "seed": 239447097,
+    "ms": 13803.8156,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 941,
+    "approximate": false
+   },
+   {
+    "i": 21,
+    "seed": 222669478,
+    "ms": 14280.3533,
+    "hit": true,
+    "exact": true,
+    "achieved": "expert",
+    "score": 925,
+    "approximate": false
+   },
+   {
+    "i": 31,
+    "seed": 155411907,
+    "ms": 17412.788,
+    "hit": false,
+    "exact": false,
+    "achieved": "expert",
+    "score": 805,
+    "approximate": true
+   },
+   {
+    "i": 1,
+    "seed": 3869928518,
+    "ms": 19919.1883,
+    "hit": false,
+    "exact": false,
+    "achieved": "expert",
+    "score": 708,
+    "approximate": true
+   }
+  ]
+ },
+ "greaterThan/nightmare": {
+  "attempts": 8,
+  "summary": {
+   "n": 13,
+   "hits": 13,
+   "rate": 1,
+   "p50": 12895.1397,
+   "p95": 46079.9964,
+   "max": 46079.9964,
+   "verdict": "hidden",
+   "stopped": "time",
+   "errors": 0,
+   "approximate": 0,
+   "invalid": 0
+  },
+  "sorted": [
+   {
+    "i": 9,
+    "seed": 693328287,
+    "ms": 1992.5599,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2258,
+    "approximate": false
+   },
+   {
+    "i": 2,
+    "seed": 844326858,
+    "ms": 3116.3777,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2110,
+    "approximate": false
+   },
+   {
+    "i": 1,
+    "seed": 827549239,
+    "ms": 8455.7135,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2386,
+    "approximate": false
+   },
+   {
+    "i": 3,
+    "seed": 861104477,
+    "ms": 9043.8514,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2377,
+    "approximate": false
+   },
+   {
+    "i": 7,
+    "seed": 793994001,
+    "ms": 11802.1181,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2159,
+    "approximate": false
+   },
+   {
+    "i": 10,
+    "seed": 2907282693,
+    "ms": 12550.1289,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 1897,
+    "approximate": false
+   },
+   {
+    "i": 4,
+    "seed": 743661144,
+    "ms": 12895.1397,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2080,
+    "approximate": false
+   },
+   {
+    "i": 6,
+    "seed": 777216382,
+    "ms": 23588.8816,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 1882,
+    "approximate": false
+   },
+   {
+    "i": 11,
+    "seed": 2890505074,
+    "ms": 25073.3618,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2307,
+    "approximate": false
+   },
+   {
+    "i": 5,
+    "seed": 760438763,
+    "ms": 26081.0309,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2351,
+    "approximate": false
+   },
+   {
+    "i": 0,
+    "seed": 810771620,
+    "ms": 31800.3213,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2357,
+    "approximate": false
+   },
+   {
+    "i": 8,
+    "seed": 676550668,
+    "ms": 36628.8244,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 1966,
+    "approximate": false
+   },
+   {
+    "i": 12,
+    "seed": 2873727455,
+    "ms": 46079.9964,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2257,
+    "approximate": false
+   }
+  ]
+ },
+ "samurai/nightmare": {
+  "attempts": 2,
+  "summary": {
+   "n": 17,
+   "hits": 14,
+   "rate": 0.8235294117647058,
+   "p50": 32277.2602,
+   "p95": 120011.5779,
+   "max": 120011.5779,
+   "verdict": "hidden",
+   "stopped": "time",
+   "errors": 1,
+   "approximate": 2,
+   "invalid": 0
+  },
+  "sorted": [
+   {
+    "i": 8,
+    "seed": 1333400363,
+    "ms": 2006.3771,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2323,
+    "approximate": false
+   },
+   {
+    "i": 15,
+    "seed": 655766127,
+    "ms": 8199.4941,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2310,
+    "approximate": false
+   },
+   {
+    "i": 7,
+    "seed": 1283067506,
+    "ms": 9641.7876,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2383,
+    "approximate": false
+   },
+   {
+    "i": 4,
+    "seed": 1266289887,
+    "ms": 10115.5513,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2121,
+    "approximate": false
+   },
+   {
+    "i": 2,
+    "seed": 1232734649,
+    "ms": 17508.552,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2184,
+    "approximate": false
+   },
+   {
+    "i": 5,
+    "seed": 1249512268,
+    "ms": 17897.5223,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2327,
+    "approximate": false
+   },
+   {
+    "i": 6,
+    "seed": 1299845125,
+    "ms": 18534.0821,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2237,
+    "approximate": false
+   },
+   {
+    "i": 1,
+    "seed": 1182401792,
+    "ms": 28982.0682,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2256,
+    "approximate": false
+   },
+   {
+    "i": 12,
+    "seed": 605433270,
+    "ms": 32277.2602,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2384,
+    "approximate": false
+   },
+   {
+    "i": 16,
+    "seed": 672543746,
+    "ms": 45799.4377,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 1731,
+    "approximate": false
+   },
+   {
+    "i": 14,
+    "seed": 638988508,
+    "ms": 48247.5258,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2169,
+    "approximate": false
+   },
+   {
+    "i": 11,
+    "seed": 588655651,
+    "ms": 53353.3189,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2286,
+    "approximate": false
+   },
+   {
+    "i": 9,
+    "seed": 1316622744,
+    "ms": 56477.2133,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2391,
+    "approximate": false
+   },
+   {
+    "i": 0,
+    "seed": 1199179411,
+    "ms": 72273.0858,
+    "hit": false,
+    "exact": false,
+    "achieved": "nightmare",
+    "score": 2029,
+    "approximate": true
+   },
+   {
+    "i": 13,
+    "seed": 622210889,
+    "ms": 81519.8176,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2267,
+    "approximate": false
+   },
+   {
+    "i": 10,
+    "seed": 571878032,
+    "ms": 104569.6636,
+    "hit": false,
+    "exact": false,
+    "achieved": "nightmare",
+    "score": 1751,
+    "approximate": true
+   },
+   {
+    "i": 3,
+    "seed": 1215957030,
+    "ms": 120011.5779,
+    "hit": false
+   }
+  ]
+ },
+ "samurai/hell2": {
+  "attempts": 2,
+  "summary": {
+   "n": 40,
+   "hits": 40,
+   "rate": 1,
+   "p50": 16248.1443,
+   "p95": 43626.5168,
+   "max": 47840.0687,
+   "verdict": "hidden",
+   "stopped": "time",
+   "errors": 0,
+   "approximate": 0,
+   "invalid": 0
+  },
+  "sorted": [
+   {
+    "i": 9,
+    "seed": 80938306,
+    "ms": 993.6431,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3603,
+    "approximate": false
+   },
+   {
+    "i": 1,
+    "seed": 215159258,
+    "ms": 1076.9176,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3712,
+    "approximate": false
+   },
+   {
+    "i": 25,
+    "seed": 256041846,
+    "ms": 2665.4512,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3613,
+    "approximate": false
+   },
+   {
+    "i": 34,
+    "seed": 2319438720,
+    "ms": 3457.9837,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3735,
+    "approximate": false
+   },
+   {
+    "i": 13,
+    "seed": 423965131,
+    "ms": 4912.8287,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 4018,
+    "approximate": false
+   },
+   {
+    "i": 30,
+    "seed": 2386549196,
+    "ms": 5299.7972,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3673,
+    "approximate": false
+   },
+   {
+    "i": 4,
+    "seed": 164826401,
+    "ms": 5794.102,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3749,
+    "approximate": false
+   },
+   {
+    "i": 19,
+    "seed": 323299417,
+    "ms": 6720.9779,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3616,
+    "approximate": false
+   },
+   {
+    "i": 12,
+    "seed": 407187512,
+    "ms": 6778.3647,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3803,
+    "approximate": false
+   },
+   {
+    "i": 17,
+    "seed": 491075607,
+    "ms": 6952.3952,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3825,
+    "approximate": false
+   },
+   {
+    "i": 28,
+    "seed": 474150893,
+    "ms": 7408.9456,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3668,
+    "approximate": false
+   },
+   {
+    "i": 16,
+    "seed": 474297988,
+    "ms": 7692.717,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3775,
+    "approximate": false
+   },
+   {
+    "i": 33,
+    "seed": 2436882053,
+    "ms": 8214.2088,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3610,
+    "approximate": false
+   },
+   {
+    "i": 10,
+    "seed": 440742750,
+    "ms": 8410.505,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3662,
+    "approximate": false
+   },
+   {
+    "i": 29,
+    "seed": 457373274,
+    "ms": 10894.9773,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3730,
+    "approximate": false
+   },
+   {
+    "i": 37,
+    "seed": 2369771577,
+    "ms": 11015.9925,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3963,
+    "approximate": false
+   },
+   {
+    "i": 5,
+    "seed": 148048782,
+    "ms": 11526.5476,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 4168,
+    "approximate": false
+   },
+   {
+    "i": 6,
+    "seed": 131271163,
+    "ms": 14948.5148,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3815,
+    "approximate": false
+   },
+   {
+    "i": 15,
+    "seed": 524630845,
+    "ms": 15654.4145,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3840,
+    "approximate": false
+   },
+   {
+    "i": 26,
+    "seed": 239264227,
+    "ms": 16248.1443,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3755,
+    "approximate": false
+   },
+   {
+    "i": 35,
+    "seed": 2336216339,
+    "ms": 17149.8367,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3748,
+    "approximate": false
+   },
+   {
+    "i": 7,
+    "seed": 114493544,
+    "ms": 18067.173,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3892,
+    "approximate": false
+   },
+   {
+    "i": 11,
+    "seed": 457520369,
+    "ms": 18837.3061,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3842,
+    "approximate": false
+   },
+   {
+    "i": 27,
+    "seed": 222486608,
+    "ms": 19030.3305,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 4024,
+    "approximate": false
+   },
+   {
+    "i": 20,
+    "seed": 339929941,
+    "ms": 20110.0727,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3730,
+    "approximate": false
+   },
+   {
+    "i": 24,
+    "seed": 272819465,
+    "ms": 20775.879,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3701,
+    "approximate": false
+   },
+   {
+    "i": 2,
+    "seed": 198381639,
+    "ms": 21369.6101,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3897,
+    "approximate": false
+   },
+   {
+    "i": 18,
+    "seed": 306521798,
+    "ms": 22801.0995,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3928,
+    "approximate": false
+   },
+   {
+    "i": 39,
+    "seed": 2537547767,
+    "ms": 25041.009,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3616,
+    "approximate": false
+   },
+   {
+    "i": 3,
+    "seed": 181604020,
+    "ms": 26757.0417,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3763,
+    "approximate": false
+   },
+   {
+    "i": 22,
+    "seed": 306374703,
+    "ms": 27046.6225,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3710,
+    "approximate": false
+   },
+   {
+    "i": 36,
+    "seed": 2352993958,
+    "ms": 29031.1992,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3709,
+    "approximate": false
+   },
+   {
+    "i": 38,
+    "seed": 2520770148,
+    "ms": 30679.4779,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3676,
+    "approximate": false
+   },
+   {
+    "i": 21,
+    "seed": 323152322,
+    "ms": 33597.4561,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 4000,
+    "approximate": false
+   },
+   {
+    "i": 8,
+    "seed": 97715925,
+    "ms": 33869.6831,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3619,
+    "approximate": false
+   },
+   {
+    "i": 23,
+    "seed": 289597084,
+    "ms": 34337.0705,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3865,
+    "approximate": false
+   },
+   {
+    "i": 14,
+    "seed": 507853226,
+    "ms": 35820.1977,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3655,
+    "approximate": false
+   },
+   {
+    "i": 0,
+    "seed": 231936877,
+    "ms": 43626.5168,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3884,
+    "approximate": false
+   },
+   {
+    "i": 32,
+    "seed": 2420104434,
+    "ms": 46519.8144,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3842,
+    "approximate": false
+   },
+   {
+    "i": 31,
+    "seed": 2403326815,
+    "ms": 47840.0687,
+    "hit": true,
+    "exact": true,
+    "achieved": "hell2",
+    "score": 3821,
+    "approximate": false
+   }
+  ]
+ },
+ "sohei/nightmare": {
+  "attempts": 2,
+  "summary": {
+   "n": 30,
+   "hits": 29,
+   "rate": 0.9666666666666667,
+   "p50": 17202.6191,
+   "p95": 78814.875,
+   "max": 100181.106,
+   "verdict": "hidden",
+   "stopped": "time",
+   "errors": 0,
+   "approximate": 1,
+   "invalid": 0
+  },
+  "sorted": [
+   {
+    "i": 4,
+    "seed": 1914143217,
+    "ms": 926.1642,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2343,
+    "approximate": false
+   },
+   {
+    "i": 21,
+    "seed": 3875969746,
+    "ms": 1259.2848,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2246,
+    "approximate": false
+   },
+   {
+    "i": 1,
+    "seed": 1964476074,
+    "ms": 1575.6161,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2262,
+    "approximate": false
+   },
+   {
+    "i": 19,
+    "seed": 3876116841,
+    "ms": 1891.4403,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2246,
+    "approximate": false
+   },
+   {
+    "i": 15,
+    "seed": 4077448269,
+    "ms": 2556.4063,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2382,
+    "approximate": false
+   },
+   {
+    "i": 18,
+    "seed": 3859339222,
+    "ms": 2782.2624,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2110,
+    "approximate": false
+   },
+   {
+    "i": 3,
+    "seed": 1930920836,
+    "ms": 6653.2614,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2159,
+    "approximate": false
+   },
+   {
+    "i": 0,
+    "seed": 1981253693,
+    "ms": 7948.9191,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2134,
+    "approximate": false
+   },
+   {
+    "i": 12,
+    "seed": 3960004936,
+    "ms": 11167.9648,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2128,
+    "approximate": false
+   },
+   {
+    "i": 13,
+    "seed": 3976782555,
+    "ms": 12178.7425,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2262,
+    "approximate": false
+   },
+   {
+    "i": 28,
+    "seed": 4026968317,
+    "ms": 12697.7146,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2349,
+    "approximate": false
+   },
+   {
+    "i": 29,
+    "seed": 4010190698,
+    "ms": 12767.3185,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2374,
+    "approximate": false
+   },
+   {
+    "i": 14,
+    "seed": 4060670650,
+    "ms": 16920.8648,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2264,
+    "approximate": false
+   },
+   {
+    "i": 23,
+    "seed": 3842414508,
+    "ms": 17178.6116,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2108,
+    "approximate": false
+   },
+   {
+    "i": 17,
+    "seed": 4043893031,
+    "ms": 17202.6191,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2382,
+    "approximate": false
+   },
+   {
+    "i": 11,
+    "seed": 4010337793,
+    "ms": 18341.0526,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2276,
+    "approximate": false
+   },
+   {
+    "i": 5,
+    "seed": 1897365598,
+    "ms": 19320.6337,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2234,
+    "approximate": false
+   },
+   {
+    "i": 24,
+    "seed": 3825636889,
+    "ms": 20577.546,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2134,
+    "approximate": false
+   },
+   {
+    "i": 6,
+    "seed": 1880587979,
+    "ms": 21636.4767,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2329,
+    "approximate": false
+   },
+   {
+    "i": 8,
+    "seed": 1847032741,
+    "ms": 22703.7439,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2144,
+    "approximate": false
+   },
+   {
+    "i": 20,
+    "seed": 3892747365,
+    "ms": 25301.7041,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2357,
+    "approximate": false
+   },
+   {
+    "i": 25,
+    "seed": 3808859270,
+    "ms": 25551.6169,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2353,
+    "approximate": false
+   },
+   {
+    "i": 22,
+    "seed": 3859192127,
+    "ms": 34626.5508,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2307,
+    "approximate": false
+   },
+   {
+    "i": 2,
+    "seed": 1947698455,
+    "ms": 36534.9326,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2366,
+    "approximate": false
+   },
+   {
+    "i": 26,
+    "seed": 3792081651,
+    "ms": 40107.7729,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2195,
+    "approximate": false
+   },
+   {
+    "i": 10,
+    "seed": 3993560174,
+    "ms": 41712.1711,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2249,
+    "approximate": false
+   },
+   {
+    "i": 7,
+    "seed": 1863810360,
+    "ms": 49717.0933,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2283,
+    "approximate": false
+   },
+   {
+    "i": 9,
+    "seed": 1830255122,
+    "ms": 51763.7392,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2179,
+    "approximate": false
+   },
+   {
+    "i": 27,
+    "seed": 3775304032,
+    "ms": 78814.875,
+    "hit": false,
+    "exact": false,
+    "achieved": "nightmare",
+    "score": 2261,
+    "approximate": true
+   },
+   {
+    "i": 16,
+    "seed": 4027115412,
+    "ms": 100181.106,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2266,
+    "approximate": false
+   }
+  ]
+ },
+ "butterfly/nightmare": {
+  "attempts": 4,
+  "summary": {
+   "n": 40,
+   "hits": 40,
+   "rate": 1,
+   "p50": 3935.7604,
+   "p95": 16120.4641,
+   "max": 21241.2245,
+   "verdict": "offered",
+   "stopped": null,
+   "errors": 0,
+   "approximate": 0,
+   "invalid": 0
+  },
+  "sorted": [
+   {
+    "i": 27,
+    "seed": 1902073093,
+    "ms": 113.3877,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2301,
+    "approximate": false
+   },
+   {
+    "i": 12,
+    "seed": 4268158657,
+    "ms": 142.5675,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2391,
+    "approximate": false
+   },
+   {
+    "i": 9,
+    "seed": 3663323009,
+    "ms": 163.4434,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2258,
+    "approximate": false
+   },
+   {
+    "i": 25,
+    "seed": 1868517855,
+    "ms": 196.6968,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2254,
+    "approximate": false
+   },
+   {
+    "i": 13,
+    "seed": 4251381038,
+    "ms": 510.3799,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2236,
+    "approximate": false
+   },
+   {
+    "i": 39,
+    "seed": 4150421134,
+    "ms": 573.544,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2119,
+    "approximate": false
+   },
+   {
+    "i": 20,
+    "seed": 1784629760,
+    "ms": 833.5785,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2266,
+    "approximate": false
+   },
+   {
+    "i": 31,
+    "seed": 4016200182,
+    "ms": 985.4427,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2376,
+    "approximate": false
+   },
+   {
+    "i": 35,
+    "seed": 4083310658,
+    "ms": 1006.0404,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2367,
+    "approximate": false
+   },
+   {
+    "i": 16,
+    "seed": 40301837,
+    "ms": 1114.5853,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2081,
+    "approximate": false
+   },
+   {
+    "i": 6,
+    "seed": 3545879676,
+    "ms": 1822.3157,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2257,
+    "approximate": false
+   },
+   {
+    "i": 11,
+    "seed": 4217825800,
+    "ms": 1893.9377,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 1985,
+    "approximate": false
+   },
+   {
+    "i": 38,
+    "seed": 4167198753,
+    "ms": 2129.8064,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2323,
+    "approximate": false
+   },
+   {
+    "i": 19,
+    "seed": 4083604848,
+    "ms": 2235.2466,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2222,
+    "approximate": false
+   },
+   {
+    "i": 26,
+    "seed": 1885295474,
+    "ms": 2269.6251,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2054,
+    "approximate": false
+   },
+   {
+    "i": 10,
+    "seed": 4234603419,
+    "ms": 2670.0066,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2280,
+    "approximate": false
+   },
+   {
+    "i": 34,
+    "seed": 4100088277,
+    "ms": 2757.3934,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2364,
+    "approximate": false
+   },
+   {
+    "i": 36,
+    "seed": 4066533039,
+    "ms": 3105.4169,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2299,
+    "approximate": false
+   },
+   {
+    "i": 30,
+    "seed": 4032977801,
+    "ms": 3906.172,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2300,
+    "approximate": false
+   },
+   {
+    "i": 7,
+    "seed": 3562657295,
+    "ms": 3935.7604,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2391,
+    "approximate": false
+   },
+   {
+    "i": 32,
+    "seed": 3999422563,
+    "ms": 5842.1647,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2361,
+    "approximate": false
+   },
+   {
+    "i": 4,
+    "seed": 3579434914,
+    "ms": 6066.4182,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2159,
+    "approximate": false
+   },
+   {
+    "i": 1,
+    "seed": 3529102057,
+    "ms": 6230.3527,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2299,
+    "approximate": false
+   },
+   {
+    "i": 8,
+    "seed": 3646545390,
+    "ms": 6640.3924,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2368,
+    "approximate": false
+   },
+   {
+    "i": 14,
+    "seed": 6746599,
+    "ms": 6766.7629,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2184,
+    "approximate": false
+   },
+   {
+    "i": 5,
+    "seed": 3596212533,
+    "ms": 7168.0886,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2354,
+    "approximate": false
+   },
+   {
+    "i": 2,
+    "seed": 3478769200,
+    "ms": 7290.7849,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2396,
+    "approximate": false
+   },
+   {
+    "i": 37,
+    "seed": 4049755420,
+    "ms": 7849.8273,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2347,
+    "approximate": false
+   },
+   {
+    "i": 21,
+    "seed": 1801407379,
+    "ms": 7868.12,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2265,
+    "approximate": false
+   },
+   {
+    "i": 3,
+    "seed": 3495546819,
+    "ms": 8447.6204,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2164,
+    "approximate": false
+   },
+   {
+    "i": 33,
+    "seed": 3982644944,
+    "ms": 8696.54,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2313,
+    "approximate": false
+   },
+   {
+    "i": 24,
+    "seed": 1851740236,
+    "ms": 9854.5971,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2364,
+    "approximate": false
+   },
+   {
+    "i": 17,
+    "seed": 23524218,
+    "ms": 11319.4,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2316,
+    "approximate": false
+   },
+   {
+    "i": 28,
+    "seed": 1918850712,
+    "ms": 11929.3492,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2290,
+    "approximate": false
+   },
+   {
+    "i": 29,
+    "seed": 1935628331,
+    "ms": 12786.818,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2361,
+    "approximate": false
+   },
+   {
+    "i": 22,
+    "seed": 1818184998,
+    "ms": 13242.6296,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2396,
+    "approximate": false
+   },
+   {
+    "i": 15,
+    "seed": 4284936276,
+    "ms": 15044.0694,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2330,
+    "approximate": false
+   },
+   {
+    "i": 0,
+    "seed": 3512324438,
+    "ms": 16120.4641,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2335,
+    "approximate": false
+   },
+   {
+    "i": 18,
+    "seed": 4100382467,
+    "ms": 19966.3405,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2240,
+    "approximate": false
+   },
+   {
+    "i": 23,
+    "seed": 1834962617,
+    "ms": 21241.2245,
+    "hit": true,
+    "exact": true,
+    "achieved": "nightmare",
+    "score": 2152,
+    "approximate": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+**********************
+PowerShell transcript start
+Start time: 20261127003340
+Username: REDMOND\ledat
+RunAs User: REDMOND\ledat
+Configuration Name:
+Machine: CPC-ledat-4UIQ7 (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -NoProfile -NoLogo -NonInteractive -Command try { [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false) } catch {}; try { if (Microsoft.PowerShell.Utility\Get-Variable -Name PSStyle -ErrorAction Ignore) { $PSStyle.OutputRendering = 'PlainText' } } catch {}; function Clear-Host {}; $global:LASTEXITCODE = 0; $__copilotCommandFinished = $false; $__copilotSuccess = $false; try { $global:LASTEXITCODE = 0
+$files = Get-ChildItem -LiteralPath 'docs\improve-generating\evidence\sa-astra' -Filter '*.cjs'; foreach ($f in $files) { $s = [IO.File]::ReadAllText($f.FullName); [IO.File]::WriteAllText($f.FullName, ($s -replace "`r?`n", "`r`n"), [Text.UTF8Encoding]::new($false)) }; Start-Transcript -LiteralPath 'docs\improve-generating\evidence\sa-astra\kernel-and-restart-runs.txt' -NoClobber | Out-Null; . .\generator\tests\artifacts\difficulty-v3\MS18c\invoke-dv3node.ps1; foreach ($kind in @('fish','leftovers','als')) { Invoke-Dv3Node -Task "SA-Astra-parity-$kind" -NodeArgs @('docs\improve-generating\evidence\sa-astra\kernel-parity.cjs',$kind) }; Invoke-Dv3Node -Task 'SA-Astra-restarts' -NodeArgs @('docs\improve-generating\evidence\sa-astra\restarts.cjs'); Stop-Transcript | Out-Null
+$__copilotSuccess = $?
+$__copilotCommandFinished = $true
+ } finally { if ($__copilotCommandFinished) { if (-not $__copilotSuccess -and $LASTEXITCODE -is [int] -and $LASTEXITCODE -ne 0) { $host.SetShouldExit($LASTEXITCODE) } elseif (-not $__copilotSuccess) { $host.SetShouldExit(1) } else { $host.SetShouldExit(0) } } }
+Process ID: 4088
+PSVersion: 7.6.10
+PSEdition: Core
+GitCommitId: 7.6.10
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+SA-Astra-parity-fish exit=0 seconds=5.685
+SA-Astra-parity-leftovers exit=0 seconds=0.451
+SA-Astra-parity-als exit=0 seconds=2.524
+SA-Astra-restarts exit=0 seconds=4.106
+**********************
+PowerShell transcript end
+End time: 20261127003353
+**********************

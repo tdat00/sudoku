@@ -1,0 +1,41 @@
+10	nakedSingle	basic	1	1
+20	hiddenSingleBox	basic	2	1.25
+30	hiddenSingleLine	basic	3	1.5
+40	pointing	locked	7	40
+44	cageCombo	cage	10	40	killer
+46	ineqChain	ineq	12	40	greaterThan
+50	boxLine	locked	7	50
+60	nakedPair	subset	9	120
+70	hiddenPair	subset	11	145
+80	nakedTriple	subset	15	180
+85	minMaxForcing	ineq	22	180	greaterThan
+87	lawOfLeftovers	locked	20	200	jigsaw9
+90	hiddenTriple	subset	18	220
+95	ruleOf45	cage	28	260	killer
+100	nakedQuad	subset	24	260
+105	hiddenQuad	subset	24	300
+110	xWing	fish	32	320
+112	skyscraper	fish	33	330
+114	twoStringKite	fish	34	340
+116	remotePairs	wing	35	350
+120	simpleColouring	fish	36	360
+124	emptyRectangle	fish	38	380
+126	finnedXWing	fish	40	400
+130	swordfish	fish	42	420
+134	finnedSwordfish	fish	48	480
+135	cageSplit	cage	40	520	killer
+137	jellyfish	fish	56	520
+140	xyWing	wing	48	650
+150	xyzWing	wing	54	750
+155	wxyzWing	wing	57	800
+170	wWing	wing	60	850
+180	uniqueRectangle	wing	66	900
+182	bugPlusOne	wing	72	920
+186	xyChain	chain	82	1000
+190	forcingChain	chain	90	1100
+194	alsXz	chain	106	1250
+196	sueDeCoq	chain	112	1300
+198	forcingChainLong	chain	118	1400
+200	nishio	chain	140	1700
+202	nishioDeep	chain	210	2600
+exports difficulty: LEVELS,BASE_GROUPS,RATING_VERSION,SCORING,WEIGHTS,TABLE,spec,floorTechniques,tierTechniques,certifyFloor,requiredOf,isSupported,classify,rate,provesUniqueness,breakdown,scoreOf,scoreTable,apportion,weightOf,bandOf,levelOfScore,levelIndex

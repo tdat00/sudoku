@@ -1,0 +1,137 @@
+{
+  "note": "Immutable selected patch dictionaries for reproducible cross-review probes; original live-helper results retained.",
+  "observedOpusHelperSha256": "248375410c16503b96f5fc76e4b4daf439cce4b952e79bc4c7c0aa6ba9fba9d6",
+  "baselineChecks": 276270,
+  "patches": {
+    "n4": {
+      "../core/js/engine/tech-chain.js": [
+        [
+          "  function constructGraph(model, state, ctx, groupLimit, run) {\n    ctx.check();\n",
+          "  function __sameArray(a, b) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;\n    return true;\n  }\n\n  function constructGraph(model, state, ctx, groupLimit, run) {\n    ctx.check();\n    run.checks++;\n"
+        ],
+        [
+          "    const geometry = graphGeometryOf(model);\n    ctx.check();\n",
+          "    const geometry = graphGeometryOf(model);\n    ctx.check();\n    run.checks++;\n"
+        ],
+        [
+          "  function chargeGraph(run) {\n    if (run.work >= run.limit) throw WORK_CAP;\n    if (run.work + 1 - run.checkedAt > WORK_CHECK_UNITS) {\n      run.ctx.check();\n",
+          "  function chargeGraph(run) {\n    if (run.work >= run.limit) throw WORK_CAP;\n    if (run.work + 1 - run.checkedAt > WORK_CHECK_UNITS) {\n      run.ctx.check();\n      run.checks++;\n"
+        ],
+        [
+          "    if (++run.ticks % WORK_CHECK_UNITS === 0) run.ctx.check();\n",
+          "    if (++run.ticks % WORK_CHECK_UNITS === 0) {\n      run.ctx.check();\n      run.checks++;\n    }\n"
+        ],
+        [
+          "    const run = { ctx: ctx, limit: limits.work, work: 0, checkedAt: 0, ticks: 0 };\n",
+          "    const run = { ctx: ctx, limit: limits.work, work: 0, checkedAt: 0, ticks: 0, checks: 0 };\n"
+        ],
+        [
+          "      return { nodes: built.nodes, weak: built.weak, strong: built.strong, complete: true, work: run.work,\n        capHit: null };\n",
+          "      return { nodes: built.nodes, weak: built.weak, strong: built.strong, complete: true, work: run.work,\n        capHit: null, checks: run.checks };\n"
+        ],
+        [
+          "      return { nodes: [], weak: [], strong: [], complete: false, work: run.work, capHit: capHit };\n",
+          "      return { nodes: [], weak: [], strong: [], complete: false, work: run.work, capHit: capHit,\n        checks: run.checks };\n"
+        ],
+        [
+          "    const built = buildGraph(model, state, ctx, { groupLimit: spec.groupLimit, workLimit: spec.workLimit });\n",
+          "    const __N4 = SG.__n4 || (SG.__n4 = { entry: null, hits: 0, misses: 0 });\n    const __e = __N4.entry;\n    let built = null;\n    if (__e !== null && __e.model === model && __e.complete === ctx.completeUnits &&\n        __e.groupLimit === spec.groupLimit && __e.workLimit === spec.workLimit &&\n        __sameArray(__e.cand, state.candidates) && __sameArray(__e.val, state.value)) {\n      for (let k = 0; k < __e.built.checks; k++) ctx.check();\n      built = __e.built;\n      __N4.hits++;\n    } else {\n      built = buildGraph(model, state, ctx, { groupLimit: spec.groupLimit, workLimit: spec.workLimit });\n      __N4.misses++;\n      __N4.entry = built.complete || built.capHit !== null ? { model: model, complete: ctx.completeUnits,\n        groupLimit: spec.groupLimit, workLimit: spec.workLimit, cand: Int32Array.from(state.candidates),\n        val: Int32Array.from(state.value), built: built } : null;\n    }\n"
+        ],
+        [
+          "    return { singles: singles, wStart: wStart, wTo: wTo, sStart: sStart, sTo: sTo };\n",
+          "    return { singles: singles, wStart: wStart, wTo: wTo, sStart: sStart, sTo: sTo,\n      checks: Math.floor(ticks / WORK_CHECK_UNITS) };\n"
+        ],
+        [
+          "      const adjacency = searchAdjacency(model, state, ctx, graph);\n",
+          "      let adjacency = graph.__adj;\n      if (adjacency !== undefined) {\n        for (let k = 0; k < adjacency.checks; k++) ctx.check();\n      } else {\n        adjacency = searchAdjacency(model, state, ctx, graph);\n        graph.__adj = adjacency;\n      }\n"
+        ]
+      ]
+    },
+    "n3": {
+      "../core/js/engine/tech-als.js": [
+        [
+          "    return { cells: cells, digits: digits, occurrences: occurrences };\n",
+          "    return { cells: cells, digits: digits, occurrences: occurrences, mask: union };\n"
+        ],
+        [
+          "  function xzOfPair(model, state, ctx, work, a, b) {\n",
+          "  const peerMatrices = new WeakMap();\n  function peerMatrixOf(model) {\n    let at = peerMatrices.get(model);\n    if (at === undefined) {\n      const n = model.cellCount;\n      at = new Uint8Array(n * n);\n      for (let c = 0; c < n; c++) {\n        const ps = model.peers[c];\n        for (let k = 0; k < ps.length; k++) at[c * n + ps[k]] = 1;\n      }\n      peerMatrices.set(model, at);\n    }\n    return at;\n  }\n\n  function restrictedCommonAt(at, n, a, b, x) {\n    const inA = a.occurrences[x];\n    const inB = b.occurrences[x];\n    for (let i = 0; i < inA.length; i++) {\n      const row = inA[i] * n;\n      for (let j = 0; j < inB.length; j++) if (at[row + inB[j]] === 0) return false;\n    }\n    return true;\n  }\n\n  function xzTargetsAt(at, n, model, state, ctx, work, a, b, z) {\n    const zCells = a.occurrences[z].concat(b.occurrences[z]);\n    const bit = 1 << (z - 1);\n    const pivot = model.peers[a.occurrences[z][0]];\n    const targets = [];\n    for (let i = 0; i < pivot.length; i++) {\n      chargeUnit(work, ctx);\n      const c = pivot[i];\n      if (state.value[c] !== 0 || (state.candidates[c] & bit) === 0) continue;\n      const row = c * n;\n      let all = true;\n      for (let q = 0; q < zCells.length && all; q++) all = at[row + zCells[q]] === 1;\n      if (all) targets.push(c);\n    }\n    return targets;\n  }\n\n  function xzOfPair(model, state, ctx, work, a, b) {\n    if (sharesCell(a.cells, b.cells)) return null;\n    const m = a.mask & b.mask;\n    if ((m & (m - 1)) === 0) return null;\n    const at = peerMatrixOf(model);\n    const n = model.cellCount;\n    for (let rx = m; rx !== 0; rx &= rx - 1) {\n      const x = 32 - Math.clz32(rx & -rx);\n      if (!restrictedCommonAt(at, n, a, b, x)) continue;\n      for (let rz = m; rz !== 0; rz &= rz - 1) {\n        const z = 32 - Math.clz32(rz & -rz);\n        if (z === x) continue;\n        chargeUnit(work, ctx);\n        const targets = xzTargetsAt(at, n, model, state, ctx, work, a, b, z);\n        if (targets.length > 0) return xzFinding(model, a, b, x, z, targets);\n      }\n    }\n    return null;\n  }\n\n  function xzOfPairReference(model, state, ctx, work, a, b) {\n"
+        ]
+      ]
+    },
+    "b1": {
+      "../core/js/engine/logical-solver.js": [
+        [
+          "  const CONTRADICTION = 2;\n  const STATUS_NAMES = ['stuck', 'solved', 'contradiction'];\n",
+          "  const CONTRADICTION = 2;\n  const ABORTED = 3;\n  const STATUS_NAMES = ['stuck', 'solved', 'contradiction', 'aborted'];\n"
+        ],
+        [
+          "    const effect = { placements: null, eliminations: null };\n",
+          "    const effect = { placements: null, eliminations: null };\n    const stopBefore = typeof ctx.options.stopBefore === 'function' ? ctx.options.stopBefore : null;\n    const onStep = typeof ctx.options.onStep === 'function' ? ctx.options.onStep : null;\n"
+        ],
+        [
+          "        const tech = ladder[i];\n        const before = debug ? SG.model.cloneState(state) : null;\n",
+          "        const tech = ladder[i];\n        if (stopBefore !== null && stopBefore(tech.id)) return ABORTED;\n        const before = debug ? SG.model.cloneState(state) : null;\n"
+        ],
+        [
+          "      const first = counts[index]++ === 0;\n",
+          "      const first = counts[index]++ === 0;\n      if (onStep !== null) onStep(tech.id);\n"
+        ]
+      ],
+      "js/engine/digger.js": [
+        [
+          "      let report;\n      try {\n        report = SG.logicalSolver.solve(model, givens, options);\n",
+          "      let report;\n      let gateP = 0;\n      let gateW = 0;\n      let empties = 0;\n      for (let c = 0; c < givens.length; c++) if (givens[c] === 0) empties++;\n      const weights = SG.difficulty.WEIGHTS;\n      const sc = SG.difficulty.SCORING;\n      const gateV = sc.emptyCellMax * empties / (empties + sc.emptyCellHalf);\n      options.onStep = function (id) { const w = weights[id]; gateW += w; if (w > gateP) gateP = w; };\n      options.stopBefore = function (id) {\n        const w = weights[id];\n        const p = Math.max(gateP, w);\n        return Math.round(gateV + p + sc.workFactor * p * Math.log2(1 + (gateW + w) / p)) >= spec.max;\n      };\n      try {\n        report = SG.logicalSolver.solve(model, givens, options);\n"
+        ],
+        [
+          "      if (!report.solved) return REFUSED_TECHNIQUES;\n      const score = SG.difficulty.classify(report, model).score;\n",
+          "      if (report.status === 'aborted') return REFUSED_TOO_HARD;\n      if (!report.solved) return REFUSED_TECHNIQUES;\n      const score = SG.difficulty.classify(report, model).score;\n"
+        ]
+      ]
+    },
+    "n6": {
+      "js/variants/greater-than.js": [
+        [
+          "    SG.ineq.ensureExtension();\n    const next = SG.model.create({\n      variantId: model.variantId,\n",
+          "    SG.ineq.ensureExtension();\n    const inequalities = signs.map(function (q) { return Object.freeze({ a: q.a, b: q.b }); });\n    Object.freeze(inequalities);\n    const next = Object.freeze({ variantId: model.variantId, cellCount: model.cellCount, digits: model.digits,\n      units: model.units, cellUnits: model.cellUnits, peers: model.peers, unitMeta: model.unitMeta,\n      cages: model.cages, inequalities: inequalities, layout: model.layout, symbols: model.symbols,\n      fixedCells: model.fixedCells });\n    const unused = ({\n      variantId: model.variantId,\n"
+        ]
+      ],
+      "../core/js/engine/dfs-solver.js": [
+        [
+          "    let ws = workspaces.get(model);\n    if (ws === undefined) {\n",
+          "    let ws = workspaces.get(model.units);\n    if (ws !== undefined) ws.model = model;\n    if (ws === undefined) {\n"
+        ],
+        [
+          "      workspaces.set(model, ws);\n",
+          "      workspaces.set(model.units, ws);\n"
+        ]
+      ],
+      "../core/js/engine/tech-basic.js": [
+        [
+          "    let geometry = geometries.get(model);\n    if (geometry === undefined) {\n      geometry = buildGeometry(model);\n      geometries.set(model, geometry);\n",
+          "    let geometry = geometries.get(model.units);\n    if (geometry === undefined) {\n      geometry = buildGeometry(model);\n      geometries.set(model.units, geometry);\n"
+        ]
+      ],
+      "../core/js/engine/techniques.js": [
+        [
+          "    let info = modelInfo.get(model);\n",
+          "    let info = modelInfo.get(model.units);\n"
+        ],
+        [
+          "      modelInfo.set(model, info);\n",
+          "      modelInfo.set(model.units, info);\n"
+        ]
+      ],
+      "../core/js/engine/tech-fish.js": [
+        [
+          "    let info = infos.get(model);\n",
+          "    let info = infos.get(model.units);\n"
+        ],
+        [
+          "    infos.set(model, info);\n",
+          "    infos.set(model.units, info);\n"
+        ]
+      ]
+    }
+  }
+}

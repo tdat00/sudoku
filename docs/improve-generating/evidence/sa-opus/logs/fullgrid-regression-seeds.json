@@ -1,0 +1,32 @@
+{
+ "seeds": 20,
+ "grid1Changed": {
+  "tailLuby": 0,
+  "const200": 6,
+  "luby200": 6
+ },
+ "anyGridChanged": {
+  "tailLuby": 0,
+  "const200": 47,
+  "luby200": 47
+ },
+ "seedsWithChangedGrid1": {
+  "tailLuby": [],
+  "const200": [
+   5,
+   8,
+   13,
+   55,
+   4181,
+   6765
+  ],
+  "luby200": [
+   5,
+   8,
+   13,
+   55,
+   4181,
+   6765
+  ]
+ }
+}
