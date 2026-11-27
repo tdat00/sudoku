@@ -33,7 +33,7 @@ named dependency or approval is in place.
 - [x] T05 N2: Law of Leftovers geometry plan (depends on: T04): [`T05-n2-leftovers-plan.md`](T05-n2-leftovers-plan.md)
 - [x] T06 N6a: geometry identity and sign-model derivation (depends on: T05): [`T06-n6a-geometry-identity.md`](T06-n6a-geometry-identity.md)
 - [x] T07 N6b: Greater-Than adoption and geometry-keyed scratch (depends on: T06): [`T07-n6b-greater-than-geometry.md`](T07-n6b-greater-than-geometry.md)
-- [ ] T08 N3: ALS-XZ pair phase (depends on: T07): [`T08-n3-als-xz-pair-phase.md`](T08-n3-als-xz-pair-phase.md)
+- [x] T08 N3: ALS-XZ pair phase (depends on: T07): [`T08-n3-als-xz-pair-phase.md`](T08-n3-als-xz-pair-phase.md)
 - [ ] T09a `generatorVersion` and result wire v2 (depends on: T08): [`T09a-generator-version-wire-v2.md`](T09a-generator-version-wire-v2.md)
 - [ ] T09b Cache schema 4 and the shared data codec (depends on: T09a): [`T09b-cache-schema-4.md`](T09b-cache-schema-4.md)
 - [ ] T10a History v2: the version-2 store and its one-time migration (depends on: T09b): [`T10a-history-v2-store-migration.md`](T10a-history-v2-store-migration.md)
@@ -401,7 +401,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 | T05 | 2026-11-27 16:21 | 2026-11-27 17:20 | 59 min | 188.35 | see git log (improve-generating-v5 T05) |
 | T06 | 2026-11-27 17:21 | 2026-11-27 18:02 | 41 min | 76.34 | see git log (improve-generating-v5 T06) |
 | T07 | 2026-11-27 18:03 | 2026-11-27 18:58 | 55 min | 130.48 | see git log (improve-generating-v5 T07) |
-| T08 | | | | | |
+| T08 | 2026-11-27 18:59 | 2026-11-27 21:08 | 2 h 9 min | 268.04 | see git log (improve-generating-v5 T08; not merged) |
 | T09a | | | | | |
 | T09b | | | | | |
 | T10a | | | | | |

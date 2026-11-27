@@ -1,0 +1,9 @@
+Sudoku Player tests  (node v26.13.0)
+Sources: 40 loaded, 0 listed but not present (--verbose lists them)
+
+ok   model: 57 passed  (104 ms)
+ok   tech-als: 178 passed  (15.85 s)
+
+Suites: 2
+Tests:  235 total, 235 passed, 0 failed, 0 skipped
+Time:   15.95 s running tests, 16.02 s total

@@ -178,13 +178,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-27 18:59 to 21:08 +07:00, 2 h 9 min (developer's own: 18:57:25 to 20:28:05, then the restore to about 21:05) |
+| Waiting for rulings | 33 min (20:29 to 21:03: pack author's ruling and the owner's answer to Q-IG5-8) |
+| Agent id, model | `503f817d-2a21-471d-a32a-1ff5c7327668`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 102 calls; 13,054,854 input, 51,073 output, 12,694,736 cache-read |
+| AI credits | 268.04 |
+| Questions and rulings | `QUESTION:` 1, `KGATE N3` FAIL on mega16/nightmare (1.066 after 10 slots, EXTEND; 1.084 wall / 1.075 CPU after 20, against 1.10); greaterThan/nightmare 1.174 PASS; controls PASS. SA-Opus: not mergeable under plan 4.3 (Q-IG5-7 was one-time), raised owner question Q-IG5-8; the owner answered "Q-IG5-8 a" (21:03): N3 not merged. The five changed files were restored to HEAD and the change is kept as `evidence/T08/candidate.patch` (13,357 bytes, `git apply --check -R` passes). Deviation "Ownership." wording: moot. Plan and pack amended in `27607317` |
+| Fix rounds | 0 (the second turn saved the patch and restored the files) |
+| Gates re-run by the orchestrator | `VERIFY-T08-E0-T08-cmp` `E0 EQUAL 55 keys` (candidate records); `VERIFY-T08-KGATE-N3-stats` both invocations reproduce FAIL mega16/nightmare (exit 1; the extension ran); `VERIFY-T08-H520-T08-merge` refuses as expected after the restore ("sourceHash ... is not the current ... recorded from other sources", 26 ledgers): the ledgers were recorded on the candidate sources, which are no longer in the tree; the developer's `h520.txt` keeps the candidate result (all 520 unchanged). Code tree identical to `d81f6588` (`git diff --stat HEAD -- core generator/js generator/design.md player` empty), so no quick-set verification is needed; FMT ok |
+| Commit | the commit "improve-generating-v5 T08: N3 kernel gate FAIL on mega16 Nightmare, not merged (Q-IG5-8 a)" |
+| Issues and named items | N-8 (N3 candidate kept as a patch; "Ownership." wording for any future proposal). Allowance: KGATE-N3 1,925.9 s + KGATE-N3-ext 735.7 s; E0-T08 530.7; H520-T08 266.0 |

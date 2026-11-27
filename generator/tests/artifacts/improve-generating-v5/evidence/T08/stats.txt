@@ -1,0 +1,9 @@
+greaterThan/nightmare target slots=10 wall=1.174 cpu=1.152 PASS
+mega16/nightmare target slots=10 wall=1.066 cpu=1.058 EXTEND
+classic9/nightmare control slots=5 wall=1.218 cpu=1.092 PASS
+jigsaw9/nightmare control slots=5 wall=1.119 cpu=1.043 PASS
+killer/hell2 control slots=5 wall=1.024 cpu=1.017 PASS
+diagonalX/expert control slots=5 wall=1.075 cpu=1.056 PASS
+arm A cold-wall=1138.499 s cpu=926.132 s (reported, not judged)
+arm B cold-wall=776.289 s cpu=843.634 s (reported, not judged)
+EXTEND mega16/nightmare

@@ -1,0 +1,23 @@
+{
+  "schema": "ig5-boundary-result-1",
+  "reference": "372112c806d220918a3a9ab5853fca5a795e4536",
+  "candidate": { "source": "tree", "patch": null },
+  "families": ["als"],
+  "positionsSha256": "464d21252002f042a7c06788735dd1fe7d13b6acf71b2cac1ae2d62e42eb343d",
+  "casesSha256": "8598715749aaa71a3c69cb0dd31d9e265764366cc3f3636b2f087b6fd88d0c78",
+  "cases": 1072,
+  "differing": 0,
+  "equal": true,
+  "identities": {
+    "reference": {
+      "source": "372112c806d220918a3a9ab5853fca5a795e4536",
+      "commit": "372112c806d220918a3a9ab5853fca5a795e4536",
+      "combined": "7a59a82f399110a51fc654475802a20c90a29ff2c7750e416dda88da54d14595",
+      "patchSha": null,
+      "probeSha": "fa66e01b07bd181c769e1ed9ea39b859e303026b35782b198a18f1ff8c97e62c"
+    },
+    "candidate": { "source": "tree", "commit": "tree", "combined": "634eec1fb5d1730571d858b28e45f5888ac0bfa9e948a00a1d92a5f3f45e8c86", "patchSha": null, "probeSha": "fa66e01b07bd181c769e1ed9ea39b859e303026b35782b198a18f1ff8c97e62c" }
+  },
+  "digests": { "reference": "1b3cc41df5f2c28838d68594a8f91b0eca54b19fd0a10daa1c656be50909a5e1", "candidate": "1b3cc41df5f2c28838d68594a8f91b0eca54b19fd0a10daa1c656be50909a5e1" },
+  "differences": []
+}
