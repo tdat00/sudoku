@@ -75,7 +75,9 @@ generated again by the current generator.
 5. Existing assertions this task updates, and no others (by test name):
    - `pipeline.test.js`, `describe('pipeline: generator version and wire v2 (T09a)')`: in `the configuration
      carries the current generator version by default`, `a result carries its generator version and is not timed`
-     and `wire v2 carries the provenance and reads it back` the expected `generatorVersion` 1 becomes 2; in `an
+     and `wire v2 carries the provenance and reads it back` the expected `generatorVersion` 1 becomes 2 (in the first,
+     also `expect(P.GENERATOR_VERSION).toBe(1)` becomes `toBe(2)` and
+     `expect(P.SUPPORTED_GENERATOR_VERSIONS).toEqual([1, 2])` becomes `.toEqual([2])`); in `an
      unsupported version is refused` the list becomes `[0, 1, 3, '1', 1.5, null]`; `tests may ask for version 2`
      stays.
    - `cache.test.js`, `describe('schema 4 and the provenance in the key (T09b)')`: `the key holds the generator and
