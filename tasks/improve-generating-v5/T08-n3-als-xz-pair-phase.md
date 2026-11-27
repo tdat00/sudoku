@@ -46,15 +46,17 @@ shape; every result, work unit and check stays the same; Greater-Than and mega16
    `Invoke-Dv3Node -Task 'IG5-T08-pin' -NodeArgs @('generator/tests/artifacts/improve-generating-v5/evidence/T08/pin.cjs',
    '--source=HEAD', '--out=generator/tests/artifacts/improve-generating-v5/evidence/T08/pinned.json')`). It loads the
    engine with `loadEngine({ source })` of `H/lib/load.cjs` (no probes), reads
-   `H/manifests/boundary-positions.json`, and walks the positions with `kind: 'captured'`, `family: 'als'` and
-   `request` `{ variant: 'classic9', level: 'nightmare', seed: 1 }`, in file order. For each it asserts that the
-   canonical JSON of `modelOf(SG, position)` of `H/lib/positions.cjs`
-   (`require('../../lib/positions.cjs')`; the whole enumerable model, typed arrays as
-   arrays, keys sorted) equals that of `SG.classicModel.build(9)` (stop otherwise), rebuilds the state with
-   `stateOf(position)` of the same module (`value`, singular, as T03a writes it) and runs
+   `H/manifests/boundary-positions.json`, and takes, in this order, the positions `classic9.nightmare.1.als.1`
+   (captured; the only captured `als` position of a classic9 request) and `als.sdc-base` (fixed, a classic9 recipe).
+   For each it builds `{ model, state } = build(SG, position)` of `H/lib/positions.cjs`
+   (`require('../../lib/positions.cjs')`; a captured state carries `value`, singular, as T03a writes it), asserts
+   that the canonical JSON of `model` (the whole enumerable model, typed arrays as arrays, keys sorted) equals that
+   of `SG.classicModel.build(9)` (stop otherwise) and runs
    `SG.alsPatterns.findXz(model, state, ctx)` with `ctx = SG.techniques.createContext(model, { onPatternWork:
-   function (r) { seen.push(r); } })` and a fresh `seen`; W is the observer record's `work`. It keeps the first two
-   positions with W at least 1 (stop when fewer than two), runs each again with `{ workLimit: W - 1 }`, and writes
+   function (r) { seen.push(r); } })` and a fresh `seen`; W is the observer record's `work`. It keeps both when W is
+   at least 1 for each (stop otherwise; a read-only check at `93899534` gave W 14,704 and 1,052, each with a
+   Finding: `docs/improve-generating/evidence/sa-opus/pack-tools/check-t08-pin.cjs`), runs each again with
+   `{ workLimit: W - 1 }` (the fourth argument of `findXz`), and writes
    `{ source: <identity of loadEngine>, positions: [ { positionId, candidates, value, free: { finding, record },
    cut: { finding, record } } ] }` (`finding` = `JSON.stringify` of the Finding or `null`; `record` = the observer
    record).

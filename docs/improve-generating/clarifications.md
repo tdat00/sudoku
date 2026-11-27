@@ -216,4 +216,27 @@ The request and set-up are in [request-v5.md](request-v5.md). The owner answered
 on 2026-11-27 (Discord, 05:52 to 05:55 +07:00); both SAs accepted the answers. The full text of the questions and the
 answers is in this file at commit `a9a013da`; [plan.md](plan.md) records them in its Decisions table.
 
-No open questions.
+### Q-IG5-7 — Merge N1 although its Killer Hell 2 speed target failed?
+
+- **Addressee:** owner. **Raised by:** SA-Opus (pack author), from T04's kernel gate. **Date:** 2026-11-27.
+- **Decision needed:** merge N1 (finned-fish pruning) as a one-time exception, even though its Killer Hell 2 target
+  failed the kernel gate?
+- **Context and current state:** plan 4.3 and IG-S-Q20 fix the targets and the 1.15 threshold before the run,
+  require every target to pass, and drop a kernel that fails; only the owner can make an exception. T04's code is
+  done and uncommitted in the working tree; every correctness gate passed.
+- **Evidence** (`generator/tests/artifacts/improve-generating-v5/evidence/T04/stats.txt`, ready wall ratio, 10 slots
+  per target): sohei Nightmare 1.801 pass; mega16 Nightmare 1.266 pass; Killer Hell 2 1.079 (CPU 1.071) fail; controls
+  1.005 to 1.031 pass. E0 EQUAL on 55 keys, BOUNDARY EQUAL on 72 cases, all 520 regression hashes unchanged: no result
+  changes and no cell is slower. Killer Hell 2 was a target from one slow seed (finned fish about 45 % of its time);
+  on ten fresh seeds the gain implies about 11 % (inference, profiled in T14b).
+- **Options:**
+  - **(a) Keep the rule:** N1 is not merged; sohei and mega16 Nightmare lose their 1.80x and 1.27x gains; the patch
+    is kept as evidence for later.
+  - **(b) Exception:** merge N1 and record the Killer Hell 2 target as failed; later kernels keep the rule. No extra
+    cost if decided before T05 starts (every other gate ran on this entry commit); decided later, it needs a priced
+    re-run of QS, E0, BND and H520, about 4,300 s.
+- **SAs' recommendation:** (b). The passing targets were declared before the run and pass by wide margins, and N1
+  cannot change any result.
+- **What is blocked meanwhile:** T04's commit and T05 (held so that no re-run is needed).
+
+**Answer (owner, <date>):**
