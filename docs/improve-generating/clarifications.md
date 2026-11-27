@@ -268,4 +268,4 @@ Q-IG5-7 was answered (b) on 2026-11-27; its full text is in this file at commit 
 - **SAs' recommendation:** (a).
 - **What is blocked meanwhile:** T10c's acceptance and T11.
 
-**Answer (owner, <date>):**
+**Answer (owner, 2026-11-28 06:07 +07:00, Discord ai-ws-2):** "Q-ig5-9 a" — option (a).
