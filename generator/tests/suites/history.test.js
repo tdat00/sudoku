@@ -78,7 +78,8 @@
       ready();
       var r = realResult('classic9', 'easy', 3);
       var e = H.entryOf(r);
-      expect(e.id).toBe(H.keyOf(r.config, r.seed));
+      expect(e.id).toBe(['stored', H.keyOf(r.config, r.seed), 'g' + r.generatorVersion,
+        'r' + r.rating.ratingVersion, 'canonical', e.digest].join('|'));
       expect(e.variantId).toBe('classic9');
       expect(e.requested).toBe('easy');
       expect(e.level).toBe(r.rating.level);
@@ -159,19 +160,19 @@
       var e = H.entryOf(r);
       list.add(e);
       var stored = JSON.parse(storage.map.get(H.STORAGE_KEY)).entries[0];
-      expect(Object.keys(stored).sort()).toEqual(['clues', 'digOrder', 'level', 'maxAttempts',
-        'ratingVersion', 'requested', 'score', 'seed', 'symbolMode', 'symmetry', 'variantId',
-        'variantOptions']);
+      expect(Object.keys(stored).sort()).toEqual(['clues', 'data', 'digOrder', 'digest', 'generatorVersion',
+        'kind', 'level', 'maxAttempts', 'mode', 'ratingVersion', 'requested', 'score', 'seed', 'symbolMode',
+        'symmetry', 'variantId', 'variantOptions']);
       var back = H.createList({ storage: storage }).list()[0];
       expect(back).toEqual(JSON.parse(JSON.stringify(e)));
-      expect(back.id).toBe(H.keyOf(r.config, r.seed));
+      expect(back.id).toBe(e.id);
     });
 
     it('reads the entries an older version stored with id, at and cells, and drops those at the next write',
       function () {
         ready();
         var storage = fakeStorage();
-        var r = realResult('classic9', 'easy', 3);
+        var r = Object.assign({}, realResult('classic9', 'easy', 3), { generatorVersion: null });
         var e = H.entryOf(r);
         var old = Object.assign({}, JSON.parse(JSON.stringify(e)), { at: 1234, cells: 81 });
         var other = Object.assign(entry('9'), { id: 'an old id', at: 99, cells: 81 });
@@ -898,6 +899,213 @@
         list.list()[0].variantOptions.y = 2;
         expect(list.list()[0].variantOptions).toEqual({});
       });
+    });
+  });
+
+  describe('history: stored puzzles (T10b)', function () {
+    function copyOf(value) {
+      return JSON.parse(JSON.stringify(value));
+    }
+
+    function storedText(entries) {
+      return JSON.stringify({ version: 2, entries: entries.map(function (e) {
+        var c = JSON.parse(JSON.stringify(e));
+        delete c.id;
+        return c;
+      }) });
+    }
+
+    function listOf(entries) {
+      var storage = fakeStorage();
+      storage.map.set(H.STORAGE_KEY, storedText(entries));
+      return H.createList({ storage: storage }).list();
+    }
+
+    // Runs `fn` while every way of generating, digging or rating a puzzle throws.
+    function withoutEngine(fn) {
+      var saved = [SG.pipeline.run, SG.digger.generate, SG.difficulty.rate];
+      var boom = function () { throw new Error('the engine must not run'); };
+      SG.pipeline.run = boom;
+      SG.digger.generate = boom;
+      SG.difficulty.rate = boom;
+      try {
+        return fn();
+      } finally {
+        SG.pipeline.run = saved[0];
+        SG.digger.generate = saved[1];
+        SG.difficulty.rate = saved[2];
+      }
+    }
+
+    function givensOf(result) {
+      return Array.from(result.givens);
+    }
+
+    it('a generated result gives a stored entry with its provenance', function () {
+      ready();
+      var r = realResult('classic9', 'easy', 3);
+      var e = H.entryOf(r);
+      expect(e.kind).toBe('stored');
+      expect(e.generatorVersion).toBe(1);
+      expect(e.ratingVersion).toBe(3);
+      expect(e.mode).toBe('canonical');
+      expect(/^[0-9a-f]{16}$/.test(e.digest)).toBe(true);
+      expect(e.id).toBe(['stored', H.keyOf(r.config, r.seed), 'g1', 'r3', 'canonical', e.digest].join('|'));
+    });
+
+    it('a stored entry restores the puzzle without generating', function () {
+      ready();
+      var r = realResult('classic9', 'easy', 3);
+      var e = H.entryOf(r);
+      var back = withoutEngine(function () { return H.restore(e); });
+      expect(givensOf(back)).toEqual(givensOf(r));
+      expect(Array.from(back.solution)).toEqual(Array.from(r.solution));
+      expect(back.rating).toEqual(r.rating);
+      expect(back.exact).toBe(r.exact);
+      expect(back.seed).toBe(r.seed);
+      expect(back.generatorVersion).toBe(1);
+      expect(back.timed).toBe(false);
+      expect(back.digLog).toBeUndefined();
+      expect(back.timings).toBeUndefined();
+      expect(back.work).toBeUndefined();
+      expect(SG.pipeline.toWire(back).model).toEqual(SG.pipeline.toWire(r).model);
+    });
+
+    it('it survives a persistent storage', function () {
+      ready();
+      var r = realResult('classic9', 'easy', 3);
+      var storage = fakeStorage();
+      H.createList({ storage: storage }).add(H.entryOf(r));
+      expect(storage.map.get(H.STORAGE_KEY).indexOf('"$t":"Int32Array"')).not.toBe(-1);
+      var back = H.restore(H.createList({ storage: storage }).list()[0]);
+      expect(givensOf(back)).toEqual(givensOf(r));
+      expect(Array.from(back.solution)).toEqual(Array.from(r.solution));
+    });
+
+    it('a timed and a canonical copy of one puzzle are two entries', function () {
+      ready();
+      var r = realResult('classic9', 'easy', 3);
+      var list = H.createList({ storage: fakeStorage() });
+      list.add(H.entryOf(r));
+      list.add(H.entryOf(Object.assign({}, r, { timed: true })));
+      var entries = list.list();
+      expect(entries.length).toBe(2);
+      expect(entries.map(function (e) { return e.mode; })).toEqual(['timed', 'canonical']);
+      expect(entries[0].id).not.toBe(entries[1].id);
+    });
+
+    it('a result without provenance stays a recipe', function () {
+      ready();
+      var r = realResult('classic9', 'easy', 3);
+      var plain = resultWith(3);
+      var bare = H.entryOf(plain);
+      expect('kind' in bare).toBe(false);
+      expect(bare.id).toBe(H.keyOf(plain.config, plain.seed));
+      expect(H.restore(bare)).toBeNull();
+      var unmarked = H.entryOf(Object.assign({}, r, { generatorVersion: null }));
+      expect('kind' in unmarked).toBe(false);
+      expect(unmarked.id).toBe(H.keyOf(r.config, r.seed));
+      expect(H.restore(unmarked)).toBeNull();
+    });
+
+    it('damaged stored data is dropped when read', function () {
+      ready();
+      var e = H.entryOf(realResult('classic9', 'easy', 3));
+      expect(seeds(listOf([copyOf(e)]))).toEqual(['3']);
+      var changes = [
+        function (x) { x.data.givens.d[0] = 9 - x.data.givens.d[0]; },
+        function (x) { x.data.v = 1; },
+        function (x) { x.generatorVersion = e.generatorVersion + 1; },
+        function (x) { x.mode = 'x'; },
+        function (x) { x.data = 'junk'; },
+        function (x) { x.digest = 'zz'; }
+      ];
+      changes.forEach(function (change) {
+        var x = copyOf(e);
+        change(x);
+        expect(listOf([x])).toEqual([]);
+      });
+    });
+
+    it('a malformed entry is dropped alone', function () {
+      ready();
+      var e = H.entryOf(realResult('classic9', 'easy', 3));
+      var bad = copyOf(H.entryOf(realResult('classic9', 'easy', 4)));
+      bad.data.model.layout = null;
+      expect(seeds(listOf([e, bad]))).toEqual(['3']);
+    });
+
+    it('fields that disagree with the snapshot drop the entry', function () {
+      ready();
+      var e = H.entryOf(realResult('classic9', 'easy', 3));
+      expect(e.maxAttempts).not.toBe(3);
+      var changes = [
+        function (x) { x.seed = '99'; },
+        function (x) { x.score += 1; },
+        function (x) { x.data.config.maxAttempts = 3; },
+        function (x) { x.data.rating.score += 100; },
+        function (x) { x.data.seed = 99; }
+      ];
+      changes.forEach(function (change) {
+        var x = copyOf(e);
+        change(x);
+        expect(listOf([x])).toEqual([]);
+      });
+    });
+
+    it('a change of the structure alone is caught by the digest', function () {
+      ready();
+      var x = copyOf(H.entryOf(realResult('classic9', 'easy', 3)));
+      var d = x.data.model.layout.cellRegion.d;
+      var first = d[0];
+      d[0] = d[80];
+      d[80] = first;
+      expect(d[0]).not.toBe(d[80]);
+      expect(listOf([x])).toEqual([]);
+    });
+
+    it('restore refuses malformed data', function () {
+      ready();
+      var e = H.entryOf(realResult('classic9', 'easy', 3));
+      [Object.assign({}, e, { data: 'junk' }), Object.assign({}, e, { digest: '0000000000000000' })]
+        .forEach(function (bad) {
+          expect(function () { H.restore(bad); }).toThrow({ code: 'unexpected' });
+          expect(function () { H.restore(bad); }).toThrow(SG.errors.GenerationError);
+        });
+    });
+
+    it('the saved puzzle belongs to the list', function () {
+      ready();
+      var r = realResult('classic9', 'easy', 3);
+      [null, fakeStorage()].forEach(function (storage) {
+        var list = H.createList({ storage: storage });
+        var f = H.entryOf(r);
+        list.add(f);
+        f.data.givens.d[0] = 9;
+        list.list()[0].data.givens.d[0] = 9;
+        expect(givensOf(H.restore(list.list()[0]))).toEqual(givensOf(r));
+      });
+    });
+
+    it('a saved puzzle of an earlier generator and rating version restores as it was', function () {
+      ready();
+      var base = realResult('classic4', 'veryEasy', 3);
+      var old = Object.assign({}, base, {
+        generatorVersion: 1,
+        config: Object.assign({}, base.config, { generatorVersion: 1 }),
+        rating: Object.assign({}, base.rating, { ratingVersion: 2 })
+      });
+      var storage = fakeStorage();
+      H.createList({ storage: storage }).add(H.entryOf(old));
+      var saved = H.createList({ storage: storage }).list()[0];
+      var back = withoutEngine(function () { return H.restore(saved); });
+      expect(back.generatorVersion).toBe(1);
+      expect(back.rating).toEqual(old.rating);
+      expect(back.rating.ratingVersion).toBe(2);
+      expect(back.exact).toBe(old.exact);
+      expect(givensOf(back)).toEqual(givensOf(old));
+      expect(Array.from(back.solution)).toEqual(Array.from(old.solution));
+      expect(SG.pipeline.toWire(back).model).toEqual(SG.pipeline.toWire(old).model);
     });
   });
 })();

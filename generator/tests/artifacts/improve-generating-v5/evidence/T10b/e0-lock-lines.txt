@@ -1,0 +1,6 @@
+IG5-T10b-e0-1 exit=0 seconds=121.075
+IG5-T10b-e0-2 exit=0 seconds=108.653
+IG5-T10b-e0-3 exit=0 seconds=127.958
+IG5-T10b-e0-4 exit=0 seconds=95.444
+IG5-T10b-e0-5 exit=0 seconds=54.12
+IG5-T10b-e0-6 exit=0 seconds=53.057

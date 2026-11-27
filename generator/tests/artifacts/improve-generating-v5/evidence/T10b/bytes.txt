@@ -1,0 +1,8 @@
+G09 8459
+G10 8991
+G11 5267
+G12 5151
+G13 21222
+classic9/veryEasy 4880
+mega16/veryEasy 10997
+max 21222 x100 2122200

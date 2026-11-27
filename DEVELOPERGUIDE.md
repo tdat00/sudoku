@@ -464,6 +464,16 @@ store is version 2 (`SG.history.STORAGE_KEY`, `sg.history.v2`). The version-1 li
 so a failed write leaves it as it was; an empty version-2 list stays empty. Entries that enter or leave the list are
 copies.
 
+An entry is either a **recipe** (the fields above, without `kind`; every entry of the version-1 store becomes one) or
+a **stored puzzle** (`kind: 'stored'`, made from every result that records its generator version): the recipe fields
+plus `generatorVersion`, `mode` (`canonical`, or `timed` for a result returned at the time limit), `digest` (of the
+givens, the solution and the complete model) and `data`, the result wire version 2 without its dig log, timings and
+work, encoded with `SG.cache.encodeData`. The id of a stored puzzle joins its recipe key, its generator and rating
+versions, its mode and its digest, so the same seed made by another generator, or returned at the time limit, is
+another entry. `SG.history.restore(entry)` rebuilds the result of a stored entry without generating, rating or
+counting anything (null for a recipe). A stored entry whose data does not decode to exactly what its fields say is
+dropped when the list is read; the other entries stay.
+
 ### The address bar and settings
 
 `SG.store` (`js/ui/store.js`) turns the state of the page into the parameters of the address and back

@@ -223,13 +223,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-27 23:37 to 2026-11-28 00:26 +07:00, 49 min (developer's own: 23:36 to 00:13) |
+| Waiting for rulings | about 5 min (23:44 to 23:49) |
+| Agent id, model | `1b031865-9f2b-49e0-89fc-f628022ef8b7`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 77 calls; 10,522,926 input, 54,680 output, 10,323,533 cache-read |
+| AI credits | 207.76 |
+| Questions and rulings | `QUESTION:` 1, `BYTES-T10b` x100 = 2,122,200 over the 2,097,152 stop threshold (max entry 21,222, samurai): SA-Opus accepted it (plan §4.5 amended, N-10; no user-visible change, 100 entries kept) in `1dddf5fb`. Migration of a v1 entry carrying `kind`: dropped, accepted. One setup failure of `IG5-T10b-bytes` (path off by one folder) re-run once under 4.4 |
+| Fix rounds | 0 (the second turn completed the gates after the ruling) |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 50 paths`; `VERIFY-T10b-E0-T10b-cmp` `E0 EQUAL 55 keys`; `VERIFY-T10b-H520-T10b-merge` all 520 unchanged; `VERIFY-G-T10b` 8 shards 0 failed (2439, 59, 159, 108, 1794, 75, 160, 70), 480.0 s; `VERIFY-P-T10b` 3002 passed, 110.9 s; FMT ok |
+| Commit | the commit "improve-generating-v5 T10b: History v2: stored snapshots, validation and restore" |
+| Issues and named items | N-10 (byte measurement accepted). Developer note: every list read re-validates each stored entry; not measured (no listed timing run). Allowance: E0-T10b 560.3 s of 1,280; H520-T10b 275.7 of 750; BYTES-T10b 0.352 of 60 (2 runs) |

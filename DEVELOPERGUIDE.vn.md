@@ -449,6 +449,16 @@ có danh sách phiên bản 2, được ghi thành phiên bản 2 và không bao
 thất bại để nguyên nó; một danh sách phiên bản 2 rỗng vẫn rỗng. Các mục đi vào hay đi ra khỏi danh sách đều là bản
 sao.
 
+Một mục hoặc là một **công thức** (các trường ở trên, không có `kind`; mọi mục của kho phiên bản 1 đều trở thành công
+thức) hoặc là một **đề đã lưu** (`kind: 'stored'`, tạo từ mọi kết quả có ghi phiên bản trình sinh đề): các trường của
+công thức cùng với `generatorVersion`, `mode` (`canonical`, hoặc `timed` cho kết quả trả về khi hết thời gian),
+`digest` (của các ô cho sẵn, lời giải và toàn bộ mô hình) và `data`, tức wire kết quả phiên bản 2 bỏ đi nhật ký đào,
+thời gian và số liệu công việc, được mã hóa bằng `SG.cache.encodeData`. Mã của một đề đã lưu ghép khóa công thức,
+phiên bản trình sinh đề và phiên bản tính điểm, chế độ và digest của nó, nên cùng một seed do trình sinh đề khác tạo,
+hoặc được trả về khi hết thời gian, là một mục khác. `SG.history.restore(entry)` dựng lại kết quả của một mục đã lưu
+mà không tạo đề, không tính điểm và không đếm gì cả (null với một công thức). Một mục đã lưu có dữ liệu giải mã ra
+không đúng như các trường của nó nói sẽ bị bỏ khi đọc danh sách; các mục khác vẫn còn.
+
 ### Thanh địa chỉ và cài đặt
 
 `SG.store` (`js/ui/store.js`) chuyển trạng thái của trang thành các tham số của địa chỉ và ngược lại

@@ -1,0 +1,36 @@
+IG5-T10b-bytes exit=1 seconds=0.075
+Exception: IG5-T10b-bytes command failed: 1
+(setup failure: bytes.cjs resolved REPO one folder level short, "Cannot find module ...\generator\generator\tests\artifacts\improve-generating-v5\lib\load.cjs"; no request, no output file; fixed, rerun once per 4.4)
+IG5-T10b-bytes exit=0 seconds=0.277
+IG5-T10b-e0-1 exit=0 seconds=121.075
+IG5-T10b-e0-2 exit=0 seconds=108.653
+IG5-T10b-e0-3 exit=0 seconds=127.958
+IG5-T10b-e0-4 exit=0 seconds=95.444
+IG5-T10b-e0-5 exit=0 seconds=54.12
+IG5-T10b-e0-6 exit=0 seconds=53.057
+IG5-T10b-h520-classic4-veryEasy exit=0 seconds=0.629
+IG5-T10b-h520-classic6-veryEasy exit=0 seconds=0.625
+IG5-T10b-h520-classic6-hard exit=0 seconds=2.876
+IG5-T10b-h520-classic9-veryEasy exit=0 seconds=0.646
+IG5-T10b-h520-classic9-easy exit=0 seconds=8.165
+IG5-T10b-h520-classic9-normal exit=0 seconds=9.661
+IG5-T10b-h520-classic9-hard exit=0 seconds=1.179
+IG5-T10b-h520-classic9-expert exit=0 seconds=3.692
+IG5-T10b-h520-classic9-master exit=0 seconds=2.944
+IG5-T10b-h520-classic9-nightmare exit=0 seconds=14.05
+IG5-T10b-h520-mega12-normal exit=0 seconds=0.872
+IG5-T10b-h520-mega16-easy exit=0 seconds=0.901
+IG5-T10b-h520-diagonalX-easy exit=0 seconds=14.709
+IG5-T10b-h520-diagonalX-nightmare exit=0 seconds=31.645
+IG5-T10b-h520-hyper-hard exit=0 seconds=1.01
+IG5-T10b-h520-jigsaw9-normal exit=0 seconds=1.159
+IG5-T10b-h520-jigsaw9-master exit=0 seconds=6.145
+IG5-T10b-h520-killer-easy exit=0 seconds=0.829
+IG5-T10b-h520-killer-hard exit=0 seconds=112.243
+IG5-T10b-h520-greaterThan-normal exit=0 seconds=16.727
+IG5-T10b-h520-greaterThan-hard exit=0 seconds=16.129
+IG5-T10b-h520-samurai-easy exit=0 seconds=10.257
+IG5-T10b-h520-sohei-veryEasy exit=0 seconds=0.752
+IG5-T10b-h520-butterfly-normal exit=0 seconds=5.409
+IG5-T10b-h520-flower-normal exit=0 seconds=5.753
+IG5-T10b-h520-wordoku-normal exit=0 seconds=6.643

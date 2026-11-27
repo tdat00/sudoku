@@ -4,13 +4,25 @@
  * version kept under `sg.history.v1` is read once, when no version-2 list exists, written as version 2 and
  * never written back or removed; an empty version-2 list stays empty. Entries that enter or leave the list
  * are copies. An entry holds what the list and the export picker show (variant, level, seed, clues, score)
- * and the configuration that rebuilds the puzzle; its `id` (`keyOf`) is derived from those fields when the
- * list is read, not stored. An entry may also hold `ratingVersion`, the `rating.ratingVersion` of the result
- * it was made from (a positive integer, never the current version; it is display data, not part of the key
- * or of the recipe). The panel says "made by an earlier version" for an entry without it or with a smaller
- * one than the current `SG.difficulty.RATING_VERSION`, because no puzzle is stored, only its recipe.
- * Picking one regenerates it from its recipe with the current rating model (the result cache serves it at
- * once when it holds a compatible one); an entry made by an earlier version may give another puzzle.
+ * and the configuration that rebuilds the puzzle; its `id` is derived from its fields when the list is read,
+ * not stored. An entry may also hold `ratingVersion`, the `rating.ratingVersion` of the result it was made
+ * from (a positive integer, never the current version; it is display data, not part of the recipe). The panel
+ * says "made by an earlier version" for an entry without it or with a smaller one than the current
+ * `SG.difficulty.RATING_VERSION`. Picking one regenerates it from its recipe with the current rating model
+ * (the result cache serves it at once when it holds a compatible one); an entry made by an earlier version
+ * may give another puzzle.
+ * There are two kinds of entry. A recipe has no `kind` (every entry of the version-1 list becomes one): its
+ * `id` is `keyOf`. A stored puzzle (`kind: 'stored'`, made by `entryOf` from every result that records its
+ * generator version) adds `generatorVersion`, `mode` (`canonical`, or `timed` for a result returned at the
+ * time limit), `digest` and `data`, the compact result wire (version 2 without `digLog`, `timings` and
+ * `work`) encoded with `SG.cache.encodeData`; its `id` joins the recipe key, both versions, the mode and the
+ * digest, so the same seed made by another generator, or at the time limit, is another entry. The digest is
+ * a 64-bit FNV-1a hash of a canonical text of the givens, the solution and the complete model.
+ * `snapshotProblem` checks every claim of a stored entry against its decoded data without building a model
+ * or running a solver; an entry that fails, or is malformed in any way, is dropped alone when the list is
+ * read. Stored data is copied when it enters or leaves the list. `restore(entry)` rebuilds the result of a
+ * stored entry (validated, owned, no `digLog`, `timings` or `work`) and never generates, rates or counts
+ * solutions.
  * `entryOf`, `keyOf` and `createList` are pure data/storage (no DOM; storage access is guarded, memory-only
  * when blocked). `init(app)` fills the panel and follows the app's 'result' and 'locale' events; `destroy()`
  * undoes it. Loads in Node: the DOM and `localStorage` are touched only inside functions.
@@ -27,6 +39,9 @@
   const VERSION = 2;
   const LEGACY_VERSION = 1;
   const LIMIT = 100;
+  const STORED = 'stored';
+  const MODES = Object.freeze(['canonical', 'timed']);
+  const DIGEST = /^[0-9a-f]{16}$/;
   const STORED_FIELDS = Object.freeze(['variantId', 'requested', 'level', 'seed', 'clues', 'score',
     'symbolMode', 'symmetry', 'digOrder', 'maxAttempts', 'variantOptions', 'ratingVersion']);
 
@@ -70,10 +85,53 @@
       optionText.join('&')].join('|');
   }
 
+  // The text a digest is taken over: object keys sorted, typed arrays as arrays, a key whose value is
+  // undefined left out (as JSON does), a non-finite number as a string.
+  function canonicalText(value) {
+    if (value === undefined || value === null) return 'null';
+    if (typeof value === 'boolean' || typeof value === 'string' ||
+        (typeof value === 'number' && isFinite(value))) {
+      return JSON.stringify(value);
+    }
+    if (typeof value === 'number') return JSON.stringify(String(value));
+    if (Array.isArray(value) || ArrayBuffer.isView(value)) {
+      return '[' + Array.from(value, function (item) { return canonicalText(item); }).join(',') + ']';
+    }
+    const keys = Object.keys(value).filter(function (k) { return value[k] !== undefined; });
+    return '{' + keys.sort().map(function (k) {
+      return JSON.stringify(k) + ':' + canonicalText(value[k]);
+    }).join(',') + '}';
+  }
+
+  function fnv1a(text, offset) {
+    let h = offset;
+    for (let i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h.toString(16).padStart(8, '0');
+  }
+
+  // Sixteen hex digits over the givens, the solution and the complete plain model of the wire.
+  function digestOf(wire) {
+    const text = canonicalText({ givens: wire.givens, solution: wire.solution, model: wire.model });
+    return fnv1a(text, 0x811c9dc5) + fnv1a(text, 0x2f6b1d3a);
+  }
+
+  // The wire of a result without what a stored puzzle does not keep.
+  function compactWireOf(result) {
+    const wire = SG.pipeline.toWire(result);
+    delete wire.digLog;
+    delete wire.timings;
+    delete wire.work;
+    return wire;
+  }
+
   /**
-   * Null for a result that cannot be rebuilt (no seed or configuration). `id` is derived when read (`idOf`).
+   * Null for a result that cannot be rebuilt (no seed or configuration). Otherwise the recipe of a result:
+   * what the list shows and what rebuilds the puzzle, no `id`.
    */
-  function entryOf(result) {
+  function recipeOf(result) {
     if (result === null || typeof result !== 'object' || !result.config) return null;
     const config = result.config;
     if (result.seed === undefined || result.seed === null || typeof config.variantId !== 'string') {
@@ -97,12 +155,37 @@
     };
     // The producer as the result states it: a missing or malformed version stays missing, never today's.
     if (isVersion(rating.ratingVersion)) entry.ratingVersion = rating.ratingVersion;
-    return withId(entry);
+    return entry;
+  }
+
+  /**
+   * Null for a result that cannot be rebuilt. A result that records its generator and rating versions, its
+   * mode, a model and a solution gives a stored puzzle; any other gives a recipe (no `kind`). `id` is derived
+   * when read (`idOf`).
+   */
+  function entryOf(result) {
+    const recipe = recipeOf(result);
+    if (recipe === null) return null;
+    if (isVersion(result.generatorVersion) && isVersion(recipe.ratingVersion) &&
+        typeof result.timed === 'boolean' && result.model && result.solution) {
+      const wire = compactWireOf(result);
+      recipe.kind = STORED;
+      recipe.generatorVersion = result.generatorVersion;
+      recipe.mode = result.timed ? 'timed' : 'canonical';
+      recipe.digest = digestOf(wire);
+      recipe.data = SG.cache.encodeData(wire);
+    }
+    return withId(recipe);
+  }
+
+  function recipeId(e) {
+    return keyOf({ variantId: e.variantId, difficulty: e.requested, symmetry: e.symmetry,
+      digOrder: e.digOrder, maxAttempts: e.maxAttempts, variantOptions: e.variantOptions }, e.seed);
   }
 
   function idOf(e) {
-    return keyOf({ variantId: e.variantId, difficulty: e.requested, symmetry: e.symmetry,
-      digOrder: e.digOrder, maxAttempts: e.maxAttempts, variantOptions: e.variantOptions }, e.seed);
+    if (e.kind !== STORED) return recipeId(e);
+    return [STORED, recipeId(e), 'g' + e.generatorVersion, 'r' + e.ratingVersion, e.mode, e.digest].join('|');
   }
 
   function withId(e) {
@@ -110,7 +193,8 @@
   }
 
   // What is written: the entry without its `id` (derived when read); older `at` and `cells` fields go too,
-  // and a rating version that is not a positive integer (the recipe stays).
+  // and a rating version that is not a positive integer (the recipe stays). A stored puzzle writes its own
+  // copy of the snapshot.
   function storedEntry(e) {
     const out = {};
     STORED_FIELDS.forEach(function (name) {
@@ -118,12 +202,87 @@
       out[name] = name === 'variantOptions' && e[name] !== null && typeof e[name] === 'object' ?
         Object.assign({}, e[name]) : e[name];
     });
+    if (e.kind === STORED) {
+      out.kind = STORED;
+      out.generatorVersion = e.generatorVersion;
+      out.mode = e.mode;
+      out.digest = e.digest;
+      out.data = JSON.parse(JSON.stringify(e.data));
+    }
     return out;
   }
 
+  /**
+   * The name of the first claim of a stored entry that its decoded data does not bear out, or null. It reads
+   * the data only: no model is built and no solver runs. Malformed data of any kind is 'data'.
+   */
+  function snapshotProblem(e) {
+    try {
+      const wire = SG.cache.decodeData(e.data);
+      if (wire === null || typeof wire !== 'object') return 'data';
+      if (wire.v !== SG.pipeline.WIRE_VERSION) return 'v';
+      if (wire.generatorVersion !== e.generatorVersion) return 'generatorVersion';
+      if (wire.timed !== (e.mode === 'timed')) return 'timed';
+      if (typeof wire.exact !== 'boolean') return 'exact';
+      const model = wire.model;
+      if (model === null || typeof model !== 'object' || !Number.isInteger(model.cellCount) ||
+          model.cellCount < 1 || typeof model.variantId !== 'string' || model.layout === null ||
+          typeof model.layout !== 'object') {
+        return 'model';
+      }
+      const isCells = function (a) { return ArrayBuffer.isView(a) && a.length === model.cellCount; };
+      if (!isCells(wire.givens)) return 'givens';
+      if (!isCells(wire.solution)) return 'solution';
+      if (wire.rating === null || typeof wire.rating !== 'object' ||
+          wire.rating.ratingVersion !== e.ratingVersion) {
+        return 'rating';
+      }
+      const shown = recipeOf({ config: wire.config, seed: wire.seed, rating: wire.rating,
+        givens: wire.givens });
+      if (shown === null) return 'config';
+      if (model.variantId !== shown.variantId) return 'model.variantId';
+      for (let i = 0; i < STORED_FIELDS.length; i++) {
+        const name = STORED_FIELDS[i];
+        if (canonicalText(shown[name]) !== canonicalText(e[name])) return 'recipe.' + name;
+      }
+      if (digestOf(wire) !== e.digest) return 'digest';
+      return null;
+    } catch (err) {
+      return 'data';
+    }
+  }
+
   function validEntry(e) {
-    return e !== null && typeof e === 'object' && typeof e.variantId === 'string' &&
-      typeof e.requested === 'string' && typeof e.level === 'string' && typeof e.seed === 'string';
+    try {
+      if (e === null || typeof e !== 'object' || typeof e.variantId !== 'string' ||
+          typeof e.requested !== 'string' || typeof e.level !== 'string' || typeof e.seed !== 'string') {
+        return false;
+      }
+      if (e.kind === undefined) return true;
+      return e.kind === STORED && isVersion(e.generatorVersion) && isVersion(e.ratingVersion) &&
+        MODES.indexOf(e.mode) !== -1 && DIGEST.test(e.digest) && snapshotProblem(e) === null;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  /**
+   * The result of a stored entry, rebuilt from its snapshot: null for anything else; 'unexpected' for a
+   * snapshot that is damaged or does not hold together. It never generates, rates or counts solutions.
+   */
+  function restore(entry) {
+    if (entry === null || typeof entry !== 'object' || entry.kind !== STORED) return null;
+    const damaged = function () {
+      return new SG.errors.GenerationError('unexpected', { message: 'damaged saved puzzle' });
+    };
+    if (snapshotProblem(entry) !== null) throw damaged();
+    const result = SG.pipeline.fromWire(SG.cache.decodeData(entry.data));
+    if (!SG.model.validate(result.model, { solve: false }).ok) throw damaged();
+    if (!SG.model.isSolution(result.model, result.solution)) throw damaged();
+    for (let i = 0; i < result.givens.length; i++) {
+      if (result.givens[i] !== 0 && result.givens[i] !== result.solution[i]) throw damaged();
+    }
+    return result;
   }
 
   /** The store state that rebuilds the entry's puzzle (for `SG.app.generate`). */
@@ -166,15 +325,19 @@
       }
     }
 
-    // The valid entries of an envelope of `version`, as copies, each id once; null for any other envelope.
+    // The valid entries of an envelope of `version`, as copies, each id once; null for any other envelope. An
+    // entry of the version-1 list is a recipe whatever it holds.
     function entriesOf(text, version) {
       const value = JSON.parse(text);
       if (value === null || typeof value !== 'object' || value.version !== version ||
           !Array.isArray(value.entries)) {
         return null;
       }
+      const copy = version === LEGACY_VERSION ? function (e) {
+        return copyOf(Object.assign({}, e, { kind: undefined }));
+      } : copyOf;
       const seen = new Set();
-      return value.entries.filter(validEntry).map(copyOf).filter(function (e) {
+      return value.entries.filter(validEntry).map(copy).filter(function (e) {
         if (seen.has(e.id)) return false;
         seen.add(e.id);
         return true;
@@ -468,6 +631,7 @@
     LIMIT: LIMIT,
     keyOf: keyOf,
     entryOf: entryOf,
+    restore: restore,
     overridesOf: overridesOf,
     createList: createList,
     list: function list() { return sharedList().list(); },
