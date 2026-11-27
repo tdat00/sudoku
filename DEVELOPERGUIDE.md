@@ -775,6 +775,11 @@ how often each requested level is hit, the invariant violations and the time per
 can be helped by a `clueFloorScale`; otherwise it stays hidden. The manual suite `difficulty` (`node tests/node-runner.js
 --suite=difficulty`) checks that the lists in the definitions and in that file agree.
 
+A variant that needs the same board with other inequality signs derives it with
+`SG.model.withInequalities(base, inequalities)`: the result equals `SG.model.create` of the same specification with
+those signs, shares the base's arrays and its geometry (`SG.model.geometryOf`), and the engine's geometry tables are
+reused for it.
+
 ## Adding a technique
 
 A solving technique is one function that finds *one deduction* in the current candidates. It lives in its

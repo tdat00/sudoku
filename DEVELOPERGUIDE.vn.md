@@ -595,6 +595,11 @@ chúng. Không cần thêm mã giải nào, vì một nhóm chỉ là thêm mộ
    giúp bằng `clueFloorScale`; nếu không thì nó bị ẩn. Suite thủ công `difficulty` (`node tests/node-runner.js
    --suite=difficulty`) kiểm tra danh sách trong định nghĩa và trong tệp đó khớp nhau.
 
+Một biến thể cần cùng bàn cờ với các dấu bất đẳng thức khác sẽ dẫn xuất nó bằng
+`SG.model.withInequalities(base, inequalities)`: kết quả bằng đúng `SG.model.create` của cùng đặc tả với các dấu
+đó, dùng chung các mảng và hình học của mô hình gốc (`SG.model.geometryOf`), và các bảng hình học của bộ máy được
+dùng lại cho nó.
+
 ## Thêm một kỹ thuật
 
 Một kỹ thuật giải là một hàm tìm *một phép suy luận* trong các ứng viên hiện tại. Nó nằm trong một tệp

@@ -140,13 +140,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-27 17:21 to 18:02 +07:00, 41 min (developer's own: 17:19:31 to 17:47:47) |
+| Waiting for rulings | none |
+| Agent id, model | `d049d61d-a99b-488a-9cff-27d439d287f9`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 36 calls; 2,954,520 input, 19,769 output, 2,841,916 cache-read |
+| AI credits | 76.34 |
+| Questions and rulings | none |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `VERIFY-T06-E0-T06-cmp` `E0 EQUAL 55 keys` (difference file unchanged); `VERIFY-T06-H520-T06-merge` all 520 unchanged; `VERIFY-G-T06` 8 shards 0 failed (2434, 59, 159, 108, 1767, 75, 151, 70), 500.6 s; `VERIFY-P-T06` 2997 passed, 111.0 s; FMT ok |
+| Commit | the commit "improve-generating-v5 T06: N6a geometry identity and sign-model derivation" |
+| Issues and named items | None. Allowance: E0-T06 595.6 s of 1,280; H520-T06 312.7 of 750 |

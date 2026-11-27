@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "regression-hashes",
+  "sourceHash": "2fffc6297074274628394fb0582a0f87642d91d62f1a08fbde636d077495e5cf",
+  "manifestHash": "b022818aa3fb6736595d5280e80e9e3320e0fca83c1658e18ea8fcacef094304",
+  "node": "v26.13.0",
+  "commit": "19fda9c6e5357eefd68f120a0e7f6a0def1a52d0",
+  "dirty": true,
+  "generatedAt": "2026-11-27T10:46:49.972Z",
+  "argv": ["--hash-key=samurai/easy","--hash-record=tests/artifacts/improve-generating-v5/evidence/T06/h520/samurai-easy.json"],
+  "records": [
+    {"key":"samurai/easy#1","variant":"samurai","level":"easy","seed":1,"hash":"f96c08e07851e634","ms":941,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#2","variant":"samurai","level":"easy","seed":2,"hash":"29ea510982b8b605","ms":82,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#3","variant":"samurai","level":"easy","seed":3,"hash":"e24a3783fba0d16f","ms":446,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#5","variant":"samurai","level":"easy","seed":5,"hash":"a6601c579efce54b","ms":75,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#8","variant":"samurai","level":"easy","seed":8,"hash":"7d34145019b7ac24","ms":959,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#13","variant":"samurai","level":"easy","seed":13,"hash":"1c56198290a5dc1e","ms":34,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#21","variant":"samurai","level":"easy","seed":21,"hash":"6884c5e08ca17884","ms":882,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#34","variant":"samurai","level":"easy","seed":34,"hash":"3d4bf69d87e8da41","ms":532,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#55","variant":"samurai","level":"easy","seed":55,"hash":"523df76d67685d01","ms":860,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#89","variant":"samurai","level":"easy","seed":89,"hash":"b0c0d49b868f03c7","ms":870,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#144","variant":"samurai","level":"easy","seed":144,"hash":"ebf2becb52c91c17","ms":833,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#233","variant":"samurai","level":"easy","seed":233,"hash":"b13e2b24692b1260","ms":63,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#377","variant":"samurai","level":"easy","seed":377,"hash":"6474c0651399c159","ms":503,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#610","variant":"samurai","level":"easy","seed":610,"hash":"54dd5532a2eb258e","ms":468,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#987","variant":"samurai","level":"easy","seed":987,"hash":"36644920ccde7f24","ms":820,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#1597","variant":"samurai","level":"easy","seed":1597,"hash":"f476d1e95733e335","ms":114,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#2584","variant":"samurai","level":"easy","seed":2584,"hash":"957046eee4d64972","ms":889,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#4181","variant":"samurai","level":"easy","seed":4181,"hash":"3dbccc48460dd0ec","ms":17,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#6765","variant":"samurai","level":"easy","seed":6765,"hash":"f4a6bcf48c804820","ms":943,"overrides":["samurai:easy"]},
+    {"key":"samurai/easy#10946","variant":"samurai","level":"easy","seed":10946,"hash":"ec0517d97ac2dbb5","ms":32,"overrides":["samurai:easy"]}
+  ]
+}
