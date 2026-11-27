@@ -553,9 +553,12 @@ Every text goes through `SG.i18n.t()` in `generator/js/ui/locale.en.js` and `loc
 | `fullGrid.skipped` (new, Generation Steps) | T17 (pack T17b) | Attempt {attempt}: all three complete-grid searches reached their work limit; skipping this attempt. | Lần thử {attempt}: cả ba lần tìm lưới đầy đủ đều chạm giới hạn công việc; bỏ qua lần thử này. |
 | `generation.timed` (new warning) | T20 | The time limit was reached, so this is the best checked puzzle found so far. Its seed may not give this puzzle again. | Đã hết thời gian nên đây là đề tốt nhất đã được kiểm tra tìm được đến lúc này. Seed của đề có thể không tạo lại đúng đề này. |
 | `history.item.timed` (new) | T20 | Returned at the time limit; its seed may not give this puzzle again. | Được trả về khi hết thời gian; seed của đề có thể không tạo lại đúng đề này. |
+| `export.playOnline.intro` (changed; the export fragment of `export.js`) | T11 | The player gets every puzzle of the list, as it was saved; only an entry saved by an older version is generated again first, which can take a moment. | Trình chơi nhận mọi đề trong danh sách, đúng như khi lưu; chỉ mục do phiên bản cũ hơn lưu mới được tạo lại trước, việc này có thể mất một lúc. |
 
 `fullGrid.retry` and `fullGrid.skipped`: added during break-tasks (finding 14 of
 `tasks/improve-generating-v5/review-1.md`) as a technical detail within the SAs' authority; no owner decision.
+`export.playOnline.intro`: changed during T11 (ruling), because saved puzzles no longer generate again; the same
+authority, no owner decision.
 
 B1 adds no text: its refusals use the existing `tooHard` texts.
 

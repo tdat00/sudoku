@@ -47,7 +47,17 @@ claims, in a text, a bundle or a print, that its seed gives it back.
    `provenance: { generatorVersion: result.generatorVersion, ratingVersion: rating.ratingVersion, exact:
    result.exact === true, timed: result.timed === true }`; otherwise no `provenance` key. `stats`: when
    `result.timings` is a non-null object, as today; otherwise `stats` is `{ clues, attempts }` only (no `elapsedMs`,
-   no `timings`).
+   no `timings`). Key order (ruling on T11's question): with the block, `provenance` is the key right after `seed`;
+   without it, the keys keep today's order. So the existing assertion `export: JSON (design.md 14.1) > has every field
+   of the schema, with the types of the schema` (`export.test.js:171-173`, a fresh result, which records its version)
+   becomes `expect(Object.keys(d).slice(0, 16)).toEqual(['format', 'generatedAt', 'variantId', 'variantOptions',
+   'difficulty', 'seed', 'provenance', 'symmetry', 'symbolMode', 'digits', 'cellCount', 'layout', 'givens',
+   'solution', 'cages', 'inequalities']);`; it is the only existing assertion this task updates. In the export
+   fragment of `export.js` (`:1350` and `:1398`), `export.playOnline.intro` becomes EN "The player gets
+   every puzzle of the list, as it was saved; only an entry saved by an older version is generated again first,
+   which can take a moment." and VI "Trình chơi nhận mọi đề trong danh sách, đúng như khi lưu; chỉ mục do phiên bản
+   cũ hơn lưu mới được tạo lại trước, việc này có thể mất một lúc." (plan §4.10; ruling on T11: the old text says
+   every puzzle not at hand is generated again).
 3. `startFetch`'s `one(choice, k)`: after the `choice.result` and `resultCache` tests, when
    `choice.entry.kind === 'stored'`: `const restored = SG.history.restore(choice.entry);` and, when it is not null,
    `return Promise.resolve(restored);` (no `progress` call, nothing generated, nothing put in `resultCache`). A
@@ -95,7 +105,7 @@ claims, in a text, a bundle or a print, that its seed gives it back.
 | Test file | Case name | Input | Expected |
 |---|---|---|---|
 | `generator/tests/suites/export.test.js` | `a document of a generated puzzle states its provenance` | `E.toJson(r, ctx)` | `provenance` deep-equals `{ generatorVersion: 1, ratingVersion: 3, exact: r.exact === true, timed: false }` |
-| same | `a result without a recorded generator version has no block` | `E.toJson(Object.assign({}, r, { generatorVersion: null }), ctx)` | `'provenance' in doc` false; with `provenance` deleted from `E.toJson(r, ctx)`, the two documents are deep-equal |
+| same | `a result without a recorded generator version has no block` | `E.toJson(Object.assign({}, r, { generatorVersion: null }), ctx)` | `'provenance' in doc` false; `Object.keys(doc).slice(0, 15)` is the list of `export.test.js:171-173` before this task (`... 'difficulty', 'seed', 'symmetry', ...`); with `provenance` deleted from `E.toJson(r, ctx)`, the two documents are deep-equal |
 | same | `a time-limited puzzle keeps its puzzle but drops the seed claim` | `t = Object.assign({}, r, { timed: true })` | `E.toJson(t, ctx).provenance.timed` true and its `seed` 1; `E.summarize(t).seed` `''`; the header line of `E.buildExportText([{ result: t }])` ends with `','` (empty seed) |
 | same | `a timed saved puzzle prints and exports its own puzzle without a seed` | `back = SG.history.restore(SG.history.entryOf(t))` | `E.toJson(back, ctx).givens` equals `E.toJson(t, ctx).givens`; `E.toJson(back, ctx).provenance.timed` true; `E.summarize(back).seed` `''`; the `buildExportText` header ends with `','` |
 | same | `a canonical saved puzzle keeps its seed` | `back = SG.history.restore(SG.history.entryOf(r))` | `E.summarize(back).seed` `'1'`; `E.toJson(back, ctx).seed` 1; `provenance.timed` false |
