@@ -1,10 +1,11 @@
 'use strict';
 
 /*
- * Self-test of the improve-generating harness, part a (loader, probes, instrumentation, recorder schema).
- *   node selftest.cjs --part=a
- * It generates no puzzle. Prints one `ok: <case>` line per case and `selftest a ok` when every case has its
- * verdict; the first failing case stops it with exit 1.
+ * Self-test of the improve-generating harness.
+ *   node selftest.cjs --part=a   loader, probes, instrumentation, recorder schema (T02a)
+ *   node selftest.cjs --part=b   comparator, difference descriptor, windows, pinned check (T02b)
+ * It generates no puzzle and runs no request on the real engine. Prints one `ok: <case>` line per case and
+ * `selftest <part> ok` when every case has its verdict; the first failing case stops it with exit 1.
  */
 
 const vm = require('vm');
@@ -382,11 +383,481 @@ function caseEngine() {
   pass('engine: loads from the tree with probes (' + before.length + ' techniques), one engine per process');
 }
 
-function main(argv) {
-  const part = argv.map((a) => /^--part=(.*)$/.exec(a)).filter(Boolean).map((m) => m[1]);
-  if (part.length !== 1 || part[0] !== 'a' || argv.length !== 1) {
-    throw new Error('usage: node selftest.cjs --part=a');
+// ---- part b: comparator, descriptors, windows, pinned check ----
+
+const comparison = require('./lib/compare.cjs');
+const compareCli = require('./compare.cjs');
+const pinned = require('./tools/check-pinned.cjs');
+
+const MANIFEST = 'generator/tests/artifacts/improve-generating-v5/manifests/corpus.json';
+const KEYS = ['classic9/easy:1', 'classic9/normal:2', 'jigsaw9/hard:3'];
+
+function corpusOf(keys) {
+  const requests = keys.map((key) => {
+    const m = /^(.+)\/(.+):(\d+)$/.exec(key);
+    return { key, variant: m[1], level: m[2], seed: Number(m[3]), sources: ['x'], expectedMs: 1, shard: 1 };
+  });
+  return JSON.stringify({ schema: 'ig5-corpus-1', shards: 1, count: keys.length, requests }, null, 2) + '\n';
+}
+
+const CORPUS = corpusOf(KEYS);
+const CORPUS_SHA = comparison.sha256(comparison.normalizeText(CORPUS));
+
+function dg(label) {
+  return comparison.sha256(label);
+}
+
+function bOk(key, version, edit) {
+  const m = /^(.+)\/(.+):(\d+)$/.exec(key);
+  const request = {
+    key: { variant: m[1], level: m[2], seed: Number(m[3]), options: {} },
+    effective: { generatorVersion: version },
+    outcome: 'ok',
+    error: null,
+    overridden: false,
+    result: {
+      puzzleSha: dg('puzzle ' + key), regressionHash: '0123456789abcdef', exact: true, attempts: 2,
+      rating: { score: 3 }, work: { a: 1 }, warnings: [], target: null,
+      digLog: [{ op: 'remove', cells: [1] }, { op: 'reject', cells: [2, 3], reason: 'search' }], checks: 40,
+      transcript: { sha: dg('transcript ' + key), perId: { nakedPair: 3, xWing: 1 } },
+      findings: { nakedPair: dg('f1'), xWing: dg('f2') }, nulls: { nakedPair: 0, xWing: 1 },
+      observers: { obs: dg('o1') }, recordCount: { obs: 1 }, workSum: { obs: 2 },
+      chunks: { nakedPair: [dg('np0'), dg('np1'), dg('np2')], xWing: [dg('xw0')] }
+    },
+    diagnostics: { wallMs: 2.5 }
+  };
+  if (edit !== undefined) edit(request);
+  return request;
+}
+
+function bError(key, version, code, message) {
+  const request = bOk(key, version);
+  request.outcome = 'error';
+  request.error = { code, message };
+  request.result = null;
+  return request;
+}
+
+function nativeOf(request) {
+  const out = copy(request);
+  if (out.result !== null) {
+    for (const name of ['transcript', 'findings', 'nulls', 'observers', 'recordCount', 'workSum', 'chunks']) {
+      delete out.result[name];
+    }
   }
+  return out;
+}
+
+// One record file as { name, text }; `meta`: { mode, instrument, sha, name }.
+function bArm(requests, meta) {
+  const m = meta || {};
+  const instrument = m.instrument || 'full';
+  const file = {
+    schema: 'ig5-record-2',
+    comparisonMode: m.mode || 'e0',
+    instrument,
+    recorder: { generatorVersion: null, soundness: false, checkpoints: false },
+    identity: {
+      source: m.source || 'tree', commit: m.commit || 'tree',
+      files: [{ path: 'core/js/engine/ns.js', sha256: dg('ns'), blob: 'b'.repeat(40) }],
+      combined: dg('combined'), patchSha: null, probeSha: instrument === 'full' ? dg('probes') : null
+    },
+    population: { manifest: MANIFEST, sha256: m.sha || CORPUS_SHA, shard: '1/1' },
+    requests: instrument === 'native' ? requests.map(nativeOf) : requests
+  };
+  instrumentation.validateRecordFile(file);
+  return [{ name: m.name || 'arm-1.json', text: JSON.stringify(file, null, 2).replace(/\n/g, '\r\n') + '\r\n' }];
+}
+
+function base(version) {
+  return KEYS.map((key) => bOk(key, version === undefined ? 1 : version));
+}
+
+function run(mode, a, b, extra) {
+  return comparison.compare(Object.assign({
+    mode, a, b, corpusText: CORPUS, populationManifest: MANIFEST, versionA: 1, versionB: 2
+  }, extra || {}));
+}
+
+function runE0(a, b) {
+  return run('e0', bArm(a), bArm(b));
+}
+
+function runE1(a, b, extra) {
+  return run('e1', bArm(a), bArm(b, { mode: 'e1' }), extra);
+}
+
+function runNoop(a, b) {
+  return run('noop', bArm(a, { instrument: 'native' }), bArm(b));
+}
+
+function expectEqual(result, summary, label) {
+  assert(result.exitCode === 0 && result.summary === summary, label + ': ' + result.lines.join(' | '));
+}
+
+function expectDiffer(result, pattern, label) {
+  assert(result.exitCode === 1 && /DIFFER|INVALID/.test(result.summary), label + ': ' + result.lines.join(' | '));
+  if (pattern !== undefined) assert(pattern.test(result.lines.join('\n')), label + ': ' + result.lines.join(' | '));
+}
+
+function caseIdentical() {
+  expectEqual(runE0(base(), base()), 'E0 EQUAL 3 keys', 'e0');
+  expectEqual(runE1(base(), base(), { versionB: 1 }), 'E1 EQUAL 3 keys (0 refusal-reason changes)', 'e1');
+  expectEqual(runNoop(base(), base()), 'NOOP EQUAL 3 keys', 'noop');
+  pass('identical arms: e0, e1 and noop are equal');
+}
+
+function caseKeys() {
+  const two = base().slice(0, 2);
+  const missing = [runE0(two, two), runE1(two, two, { versionB: 1 }), runNoop(two, two)];
+  missing.forEach((r, i) => expectDiffer(r, /jigsaw9\/hard:3\|\{\}: missing in A; missing in B/, 'missing key, mode ' + i));
+  assert(missing.every((r) => /DIFFER 1 of 3 keys$/.test(r.summary)), 'a key that both arms miss still counts');
+  const extra = base().concat([bOk('classic9/hard:9', 1)]);
+  expectDiffer(runE0(base(), extra), /classic9\/hard:9\|\{\}: extra in B/, 'extra key');
+  const twice = base().concat([bOk(KEYS[0], 1)]);
+  expectDiffer(runE0(twice, base()), /classic9\/easy:1\|\{\}: duplicate in A \(2 records\)/, 'duplicate key');
+  expectDiffer(runNoop(base(), twice), /duplicate in B/, 'duplicate key, noop');
+  pass('keys: a key missing in both arms, an extra key and a duplicate key each fail');
+}
+
+function caseOptions() {
+  const b = base();
+  b[0].key.options = { generatorVersion: 2 };
+  expectDiffer(runE0(base(), b), /key\.options\.generatorVersion: A=undefined B=2/, 'options');
+  const v = base();
+  v[1].effective.generatorVersion = 2;
+  expectDiffer(runE0(base(), v), /effective\.generatorVersion: A=1 B=2/, 'generator version');
+  const all = base(2);
+  expectEqual(runE1(base(), all), 'E1 EQUAL 3 keys (0 refusal-reason changes)', 'e1 with the declared versions');
+  expectDiffer(runE1(base(), all, { versionB: 3 }), /expected 1 in A and 3 in B/, 'e1 with another declared version');
+  expectDiffer(runE1(base(), all, { versionA: 2, versionB: 1 }), /expected 2 in A and 1 in B/, 'e1 versions swapped');
+  pass('options and versions: different options and versions fail e0; e1 passes only with the declared versions');
+}
+
+function caseErrors() {
+  const a = base();
+  const b = base();
+  a[1] = bError(KEYS[1], 1, 'budget.exceeded', 'too long');
+  b[1] = bError(KEYS[1], 1, 'budget.exceeded', 'too long');
+  expectEqual(runE0(a, b), 'E0 EQUAL 3 keys', 'equal errors, e0');
+  expectEqual(runNoop(a, b), 'NOOP EQUAL 3 keys', 'equal errors, noop');
+  expectDiffer(runE1(a, b, { versionB: 1 }), /an error row fails e1/, 'equal errors, e1');
+  const c = base();
+  c[1] = bError(KEYS[1], 1, 'budget.exceeded', 'another text');
+  expectDiffer(runE0(a, c), /error\.message/, 'different messages, e0');
+  expectDiffer(runNoop(a, c), /error\.message/, 'different messages, noop');
+  const d = base();
+  d[1] = bError(KEYS[1], 1, 'budget.cancelled', 'too long');
+  expectDiffer(runE0(a, d), /error\.code: A="budget\.exceeded" B="budget\.cancelled"/, 'different codes');
+  expectDiffer(runE0(a, base()), /outcome: A="error budget\.exceeded: too long" B="ok"/, 'an error in one arm only');
+  pass('errors: equal error rows pass e0 and noop and fail e1; different errors fail');
+}
+
+function caseObserverAndMoved() {
+  const observer = base();
+  observer[0].result.observers = { obs: dg('o2') };
+  observer[0].result.chunks.nakedPair[1] = dg('np1 with another observer');
+  expectDiffer(runE0(base(), observer), /result\.chunks\.nakedPair\[1\]/, 'observer-only change');
+  expectEqual(runNoop(base(), observer), 'NOOP EQUAL 3 keys', 'noop does not compare the observer streams');
+  const moved = base();
+  moved[2].result.transcript.sha = dg('moved transcript');
+  moved[2].result.chunks.xWing = [dg('xw0 moved')];
+  const r = runE0(base(), moved);
+  expectDiffer(r, /result\.chunks\.xWing\[0\]/, 'moved check, e0');
+  assert(/first differing chunk: xWing chunk 0/.test(r.lines.join('\n')), 'the first differing chunk is named');
+  expectEqual(runE1(base(), moved, { versionB: 1 }), 'E1 EQUAL 3 keys (0 refusal-reason changes)', 'moved check, e1');
+  pass('observer-only change fails e0; a moved check with equal work and checks fails e0 and passes e1');
+}
+
+function caseRefusals() {
+  const log = (reason) => [{ op: 'remove', cells: [1] }, { op: 'reject', cells: [2, 3], reason }];
+  const a = base();
+  const b = base();
+  a[0].result.digLog = log('techniques');
+  b[0].result.digLog = log('tooHard');
+  expectDiffer(runE0(a, b), /result\.digLog\[1\]\.reason: A="techniques" B="tooHard"/, 'refusal reason, e0');
+  expectEqual(runE1(a, b, { versionB: 1 }), 'E1 EQUAL 3 keys (1 refusal-reason changes)', 'refusal reason, e1');
+  expectDiffer(runE1(b, a, { versionB: 1 }), /result\.digLog\[1\]\.reason: A="tooHard" B="techniques"/, 'reverse');
+  const other = base();
+  other[0].result.digLog = [{ op: 'remove', cells: [1] }, { op: 'reject', cells: [9], reason: 'tooHard' }];
+  expectDiffer(runE1(a, other, { versionB: 1 }), /result\.digLog\[1\]\.cells/, 'a refusal with other cells');
+  const checks = base();
+  checks[0].result.checks = 39;
+  expectEqual(runE1(base(), checks, { versionB: 1 }), 'E1 EQUAL 3 keys (0 refusal-reason changes)', 'fewer checks');
+  expectDiffer(runE1(checks, base(), { versionB: 1 }), /result\.checks: A=39 B=40/, 'more checks');
+  pass('refusal reasons: techniques to tooHard passes e1 only, the reverse fails; checks may fall');
+}
+
+function caseHeader() {
+  const other = bArm(base(), { sha: dg('another population') });
+  expectDiffer(run('e0', bArm(base()), other), /population\.sha256 differs/, 'population digest');
+  expectDiffer(run('e0', bArm(base()), bArm(base(), { instrument: 'native' })), /instrument is native, must be full/,
+    'native arm in e0');
+  expectDiffer(run('e1', bArm(base()), bArm(base()), { versionB: 1 }), /comparisonMode is e0, must be e1/, 'e1 arm');
+  expectDiffer(run('noop', bArm(base()), bArm(base())), /instrument is full, must be native/, 'full arm A in noop');
+  const stray = [{ name: 'x.json', text: '{"schema":"ig5-record-1"}\r\n' }];
+  expectDiffer(run('e0', bArm(base()), stray), /schema is "ig5-record-1"/, 'another schema');
+  pass('headers: another population digest, wrong metadata and another schema are each rejected');
+}
+
+function caseDescriptorWritten() {
+  const a = base();
+  const b = base();
+  b[0].result.puzzleSha = dg('another puzzle');
+  b[1].result.chunks.nakedPair[2] = dg('np2 changed');
+  b[1].result.chunks.xWing[0] = dg('xw0 changed');
+  b[2].result.chunks.nakedPair[0] = dg('np0 changed');
+  const r = run('e0', bArm(a, { name: 'a-1.json' }), bArm(b, { name: 'b-1.json' }), { difference: true });
+  assert(r.exitCode === 1 && r.descriptor !== null, 'a differing e0 writes a descriptor');
+  const d = r.descriptor;
+  assert(d.eligible === true && d.reason === null && d.mode === 'e0', 'eligible');
+  assert(JSON.stringify(d.request) === '{"variant":"classic9","level":"normal","seed":2}', 'the second key');
+  assert(d.finder === 'nakedPair' && d.chunk === 2 && d.first === 129 && d.count === 64, 'nakedPair, chunk 2, 129');
+  assert(d.arms.a.file === 'a-1.json' && d.arms.b.file === 'b-1.json' && d.arms.a.instrument === 'full' &&
+    /^[0-9a-f]{64}$/.test(d.arms.a.sha256) && d.arms.a.identity.combined === dg('combined') &&
+    JSON.stringify(d.arms.b.options) === '{}', 'the arms');
+  assert(d.arms.a.chunkDigest === dg('np2') && d.arms.b.chunkDigest === dg('np2 changed'),
+    'each arm names its digest of the chunk');
+  assert(d.population.sha256 === CORPUS_SHA && d.population.manifest === MANIFEST, 'the population');
+  const text = comparison.renderDifference(d);
+  assert(text.indexOf('\r\n') !== -1 && text.indexOf('\n') === text.indexOf('\r\n') + 1 && !/^\uFEFF/.test(text),
+    'CRLF without BOM');
+  assert(/^\{\r\n {2}"schema": "ig5-difference-1",/.test(text), 'two-space indentation');
+  const none = base();
+  none[0].result.puzzleSha = dg('only the puzzle');
+  const rn = run('e0', bArm(a), bArm(none), { difference: true });
+  assert(rn.descriptor.eligible === false && rn.descriptor.reason === 'no-chunk-difference' &&
+    rn.descriptor.request === null && rn.descriptor.chunk === null, 'no chunk difference');
+  const equal = run('e0', bArm(a), bArm(base()), { difference: true });
+  assert(equal.exitCode === 0 && equal.descriptor.eligible === false && equal.descriptor.reason === 'equal' &&
+    equal.descriptor.arms === null, 'an equal comparison writes eligible false, reason equal');
+  const changedE1 = base();
+  changedE1[1].result.puzzleSha = dg('another puzzle in e1');
+  changedE1[1].result.chunks.nakedPair[2] = dg('np2 changed');
+  const e1 = run('e1', bArm(a), bArm(changedE1, { mode: 'e1' }), { difference: true, versionB: 1 });
+  assert(e1.descriptor.mode === 'e1' && e1.descriptor.eligible === true && e1.descriptor.first === 129, 'e1 too');
+  pass('descriptor written: second key, nakedPair, chunk 2, first 129; equal and no-chunk-difference are ineligible');
+}
+
+function caseDifferenceRefused() {
+  expectThrows(() => compareCli.parseArgs(['--mode=noop', '--a=a', '--b=b', '--population=p', '--difference=d.json']),
+    /^--difference is not accepted with --mode=noop$/, 'cli');
+  expectThrows(() => run('noop', bArm(base(), { instrument: 'native' }), bArm(base()), { difference: true }),
+    /^--difference is not accepted with --mode=noop$/, 'library');
+  expectThrows(() => compareCli.parseArgs(['--mode=e1', '--a=a', '--b=b', '--population=p']),
+    /--version-a and --version-b are required/, 'e1 without versions');
+  const parsed = compareCli.parseArgs(['--mode=e1', '--a=a', '--b=b', '--population=p', '--version-a=1', '--version-b=2',
+    '--difference=d.json']);
+  assert(parsed.versionA === 1 && parsed.versionB === 2 && parsed.difference === 'd.json', 'e1 arguments');
+  pass('--difference with --mode=noop is refused');
+}
+
+function eligibleDescriptor() {
+  const b = base();
+  b[1].result.chunks.nakedPair[2] = dg('np2 changed');
+  return run('e0', bArm(base(), { name: 'a-1.json' }), bArm(b, { name: 'b-1.json' }), { difference: true }).descriptor;
+}
+
+function caseDescriptorSchema() {
+  const good = eligibleDescriptor();
+  assert(comparison.validateDifferenceFile(good) === true, 'a valid eligible descriptor');
+  const noFinder = copy(good);
+  noFinder.finder = null;
+  expectThrows(() => comparison.validateDifferenceFile(noFinder), /^finder: /, 'finder null');
+  const badFirst = copy(good);
+  badFirst.first = 128;
+  expectThrows(() => comparison.validateDifferenceFile(badFirst), /^first: must be chunk \* 64 \+ 1$/, 'first');
+  const noCombined = copy(good);
+  delete noCombined.arms.a.identity.combined;
+  expectThrows(() => comparison.validateDifferenceFile(noCombined), /^arms\.a\.identity\.combined: is missing$/,
+    'identity.combined');
+  const noDigest = copy(good);
+  delete noDigest.arms.b.chunkDigest;
+  expectThrows(() => comparison.validateDifferenceFile(noDigest), /^arms\.b\.chunkDigest: is missing$/, 'no chunkDigest');
+  const badDigest = copy(good);
+  badDigest.arms.a.chunkDigest = 'xyz';
+  expectThrows(() => comparison.validateDifferenceFile(badDigest), /^arms\.a\.chunkDigest: must be lowercase hex$/,
+    'chunkDigest not hex');
+  const oneArm = copy(good);
+  oneArm.arms.a.chunkDigest = null;
+  assert(comparison.validateDifferenceFile(oneArm) === true, 'chunkDigest null is accepted');
+  const extra = copy(good);
+  extra.surprise = 1;
+  expectThrows(() => comparison.validateDifferenceFile(extra), /^surprise: is not a field of the schema$/, 'extra');
+  const reason = copy(good);
+  reason.reason = 'equal';
+  expectThrows(() => comparison.validateDifferenceFile(reason), /^reason: /, 'reason on an eligible descriptor');
+  const ineligible = comparison.compare({ mode: 'e0', a: bArm(base()), b: bArm(base()), corpusText: CORPUS,
+    populationManifest: MANIFEST, difference: true }).descriptor;
+  const withChunk = copy(ineligible);
+  withChunk.chunk = 0;
+  expectThrows(() => comparison.validateDifferenceFile(withChunk), /^chunk: must be null/, 'ineligible with a chunk');
+  pass('descriptor schema: finder null, a wrong first and a missing identity.combined are each rejected');
+}
+
+function caseWindowPlan() {
+  const good = eligibleDescriptor();
+  const plan = comparison.windowPlan(good, CORPUS, 'b');
+  assert(plan.finder === 'nakedPair' && plan.first === 129 && plan.count === 64 && plan.identity.commit === 'tree' &&
+    plan.identity.files.length === 1 && plan.recorder.checkpoints === false &&
+    JSON.stringify(plan.request) === '{"variant":"classic9","level":"normal","seed":2}' &&
+    JSON.stringify(plan.options) === '{}', 'the plan of an eligible descriptor');
+  assert(comparison.windowPlan(good, CORPUS.replace(/\n/g, '\r\n'), 'a').first === 129, 'the digest is of the LF text');
+  const ineligible = comparison.compare({ mode: 'e0', a: bArm(base()), b: bArm(base()), corpusText: CORPUS,
+    populationManifest: MANIFEST, difference: true }).descriptor;
+  expectThrows(() => comparison.windowPlan(ineligible, CORPUS, 'a'), /not eligible \(equal\)/, 'an ineligible descriptor');
+  expectThrows(() => comparison.windowPlan(good, CORPUS + ' ', 'a'), /another population/, 'another population digest');
+  expectThrows(() => comparison.windowPlan(good, CORPUS, 'c'), /^arm must be a or b$/, 'another arm');
+  const elsewhere = copy(good);
+  elsewhere.request.seed = 99;
+  expectThrows(() => comparison.windowPlan(elsewhere, CORPUS, 'a'), /not a request of the population/,
+    'a request outside the corpus');
+  pass('windowPlan: an ineligible descriptor, another population digest and a foreign request are each refused');
+}
+
+function caseWindowSchema() {
+  const good = {
+    schema: 'ig5-window-1', descriptor: { file: 'difference-e0.json', sha256: dg('descriptor') }, arm: 'a',
+    request: { variant: 'classic9', level: 'normal', seed: 2 }, options: {}, finder: 'nakedPair', first: 129,
+    count: 64, reproduced: true, calls: [{ call: 129, checks: ['1@-'], result: null, observers: [] },
+      { call: 130, checks: [], result: { work: 3 }, observers: [{ id: 'obs' }] }]
+  };
+  assert(comparison.validateWindowFile(good) === true, 'a valid window file');
+  const badReproduced = copy(good);
+  badReproduced.reproduced = 'yes';
+  expectThrows(() => comparison.validateWindowFile(badReproduced), /^reproduced: /, 'reproduced not a boolean');
+  const noReproduced = copy(good);
+  delete noReproduced.reproduced;
+  expectThrows(() => comparison.validateWindowFile(noReproduced), /^reproduced: is missing$/, 'no reproduced');
+  const unknown = copy(good);
+  unknown.reproduced = null;
+  assert(comparison.validateWindowFile(unknown) === true, 'reproduced null is accepted');
+  const noCalls = copy(good);
+  delete noCalls.calls;
+  expectThrows(() => comparison.validateWindowFile(noCalls), /^calls: is missing$/, 'no calls');
+  const gap = copy(good);
+  gap.calls[1].call = 131;
+  expectThrows(() => comparison.validateWindowFile(gap), /^calls\[1\]\.call: must be 130$/, 'a gap in the ordinals');
+  const many = copy(good);
+  many.count = 1;
+  expectThrows(() => comparison.validateWindowFile(many), /^calls: holds more than count entries$/, 'too many calls');
+  pass('window schema: a file without calls, one with a gap and one with too many calls are each rejected');
+}
+
+function caseWindowSource() {
+  const files = [{ path: 'core/js/engine/ns.js', sha256: dg('ns'), blob: 'b'.repeat(40) },
+    { path: 'core/js/engine/bits.js', sha256: dg('bits'), blob: 'c'.repeat(40) }];
+  const identity = (commit) => ({ source: commit, commit, files, combined: dg('c'), patchSha: null, probeSha: dg('p') });
+  const same = new Map([[files[0].path, dg('ns')], [files[1].path, dg('bits')]]);
+  assert(comparison.windowSource(identity('tree'), same) === 'tree', 'the tree when every file matches');
+  const changed = new Map(same);
+  changed.set(files[1].path, dg('bits changed'));
+  const list = comparison.windowSource(identity('tree'), changed);
+  assert(list !== null && typeof list === 'object' && JSON.stringify(list.blobs) ===
+    JSON.stringify([{ path: files[0].path, blob: 'b'.repeat(40) }, { path: files[1].path, blob: 'c'.repeat(40) }]),
+  'the blob list when a file changed');
+  const gone = new Map([[files[0].path, dg('ns')]]);
+  assert(typeof comparison.windowSource(identity('tree'), gone) === 'object', 'the blob list when a file is gone');
+  assert(comparison.windowSource(identity('tree'), Object.fromEntries(same)) === 'tree', 'a plain object works too');
+  const commit = 'd'.repeat(40);
+  assert(comparison.windowSource(identity(commit), changed) === commit, 'a commit stays a commit');
+  assert(typeof comparison.windowSource(identity('blobs'), same) === 'object', 'blobs stay blobs');
+  pass('window source: the blob list for a tree arm whose file changed, the tree when all files match');
+}
+
+function caseWindowCapture() {
+  for (const finder of ['tsecond', 'tobs']) {
+    const world = buildWorld(finders('    run.work += 1;\n    ctx.check();\n    ctx.check();'), BUILTIN_TABLE);
+    world.SG.RETAINED = 1;
+    const capture = comparison.attachWindowCapture(world.SG, finder, 1, 64);
+    const measured = world.run();
+    assert(capture.calls.length === 1 && capture.calls[0].call === 1, finder + ': one call, ordinal 1');
+    const call = capture.calls[0];
+    if (finder === 'tsecond') {
+      assert(JSON.stringify(call.checks) === '["1@1","2@-"]', 'checks with the probed position: ' + call.checks);
+      assert(JSON.stringify(call.result) === '{"work":1}', 'the result is data: ' + JSON.stringify(call.result));
+    } else {
+      assert(call.checks.length === 0 && call.result === null && call.observers.length === 1 &&
+        call.observers[0].id === 'obs', 'the null call keeps its observer record');
+    }
+    const digest = comparison.sha256(instrumentation.canonicalJson({ checks: call.checks, result: call.result,
+      observers: call.observers }));
+    assert(comparison.sha256(digest) === measured.stats.chunks[finder][0], finder + ': the call digests to the chunk');
+  }
+  const beyond = buildWorld(finders('    run.work += 1;\n    ctx.check();'), BUILTIN_TABLE);
+  beyond.SG.RETAINED = 1;
+  const window = comparison.attachWindowCapture(beyond.SG, 'tfirst', 2, 64);
+  beyond.run();
+  assert(window.calls.length === 0, 'a request with fewer calls than the window start gives no call');
+  pass('window capture: the captured call has the data of the chunk digest (stub world)');
+}
+
+function caseWindowNotReproduced() {
+  const chunksOf = (body) => {
+    const world = buildWorld(finders(body), BUILTIN_TABLE);
+    world.SG.RETAINED = 1;
+    return world.run().stats.chunks;
+  };
+  const same = chunksOf('    run.work += 3;\n    ctx.check();\n    run.work += 4;');
+  const moved = chunksOf('    ctx.check();\n    run.work += 3;\n    run.work += 4;');
+  const done = (chunks) => ({ outcome: 'ok', result: { chunks } });
+  const plan = (digest) => ({ finder: 'tsecond', first: 1, count: 64, chunkDigest: digest });
+  assert(comparison.reproducedOf(plan(same.tsecond[0]), done(same)) === true, 'the same engine reproduces');
+  assert(comparison.reproducedOf(plan(same.tsecond[0]), done(moved)) === false, 'a differing chunk is false');
+  assert(comparison.reproducedOf(plan(null), done(moved)) === null, 'no recorded digest is null');
+  assert(comparison.reproducedOf({ finder: 'tsecond', first: 65, count: 64, chunkDigest: same.tsecond[0] },
+    done(same)) === false, 'a chunk the request does not make is false');
+  assert(comparison.reproducedOf(plan(same.tsecond[0]), { outcome: 'error', result: null }) === false,
+    'a failed request is false');
+  pass('window not reproduced: a differing chunk gives reproduced false (stub engine)');
+}
+
+function casePinned() {
+  const fixture = pinned.loadFixture();
+  assert(fixture.seeds.length === 20 && pinned.COMBOS.length === 26, 'the fixture and the 26 combinations');
+  const requests = pinned.COMBOS.map((combo) => {
+    const m = /^(.+)\/(.+)$/.exec(combo);
+    const request = bOk(m[1] + '/' + m[2] + ':1', 1);
+    request.result.regressionHash = fixture.hashes[combo][0];
+    return request;
+  });
+  const other = bOk('classic9/nightmare:3781267577', 1);
+  const good = pinned.checkRequests(requests.concat([other]), fixture);
+  assert(good.problems.length === 0 && good.matched === 26 && good.checked === 26, 'every pair matches');
+  const bad = requests.map(copy);
+  bad[3].result.regressionHash = 'f'.repeat(16);
+  const wrong = pinned.checkRequests(bad, fixture);
+  assert(wrong.problems.length === 1 && /^PINNED MISMATCH classic9\/veryEasy:1: record f+, fixture /.test(wrong.problems[0]),
+    'a wrong hash is reported');
+  const failed = requests.map(copy);
+  failed[5] = bError('classic9/normal:1', 1, 'x.y', 'm');
+  assert(pinned.checkRequests(failed, fixture).problems.length === 1, 'an error row on a pinned pair fails');
+  const few = pinned.checkRequests(requests.slice(0, 25), fixture);
+  assert(few.problems.length === 1 && /^PINNED INCOMPLETE/.test(few.problems[0]), 'fewer than 26 pairs');
+  pass('pinned check: 26 pairs match, a wrong hash, an error row and fewer than 26 pairs each fail');
+}
+
+function mainB() {
+  caseIdentical();
+  caseKeys();
+  caseOptions();
+  caseErrors();
+  caseObserverAndMoved();
+  caseRefusals();
+  caseHeader();
+  caseDescriptorWritten();
+  caseDifferenceRefused();
+  caseDescriptorSchema();
+  caseWindowPlan();
+  caseWindowSchema();
+  caseWindowSource();
+  caseWindowCapture();
+  caseWindowNotReproduced();
+  casePinned();
+  process.stdout.write('selftest b ok\n');
+}
+
+function mainA() {
   caseFileList();
   caseProbeTable();
   caseMovedCheck();
@@ -401,11 +872,22 @@ function main(argv) {
   process.stdout.write('selftest a ok\n');
 }
 
+function main(argv) {
+  const part = argv.map((a) => /^--part=(.*)$/.exec(a)).filter(Boolean).map((m) => m[1]);
+  if (part.length !== 1 || (part[0] !== 'a' && part[0] !== 'b') || argv.length !== 1) {
+    throw new Error('usage: node selftest.cjs --part=a|b');
+  }
+  if (part[0] === 'a') mainA();
+  else mainB();
+}
+
 if (require.main === module) {
   try {
     main(process.argv.slice(2));
   } catch (err) {
-    process.stderr.write('selftest a FAILED: ' + (err && err.message ? err.message : String(err)) + '\n');
+    const part = /^--part=([ab])$/.exec(process.argv[2] || '');
+    process.stderr.write('selftest ' + (part === null ? '' : part[1] + ' ') + 'FAILED: ' +
+      (err && err.message ? err.message : String(err)) + '\n');
     process.exitCode = 1;
   }
 }

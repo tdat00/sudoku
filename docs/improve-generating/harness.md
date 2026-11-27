@@ -23,12 +23,12 @@ The harness root is `generator/tests/artifacts/improve-generating-v5/` (`H` belo
 
 | Path | Content |
 |---|---|
-| `H/tools/` | file-only tools: `check-format.cjs`, `check-scope.cjs`, `normalize.cjs`, `derive-seeds.cjs`, `build-corpus.cjs`, `validate-manifests.cjs` |
+| `H/tools/` | file-only tools: `check-format.cjs`, `check-scope.cjs`, `normalize.cjs`, `derive-seeds.cjs`, `build-corpus.cjs`, `validate-manifests.cjs`, `check-pinned.cjs` |
 | `H/manifests/` | `kernels.json`, `confirm-seeds.json`, `diagnostic-seeds.json`, `corpus.json`, `foundation.json` (later `campaign.json`, `qualification.json`) |
-| `H/lib/` | `load.cjs` (loader), `probes.cjs` (the probe table), `instrument.cjs` (instrumentation, request records, record schema) |
-| `H/record.cjs`, `H/selftest.cjs` | the recorder and the self-test (part `a`; the later parts come with T02b to T03a) |
+| `H/lib/` | `load.cjs` (loader), `probes.cjs` (the probe table), `instrument.cjs` (instrumentation, request records, record schema), `compare.cjs` (comparison, descriptor and window schemas) |
+| `H/record.cjs`, `H/compare.cjs`, `H/selftest.cjs` | the recorder (with the window mode), the comparator and the self-test (parts `a` and `b`; the later parts come with T02c and T03a) |
 | `H/evidence/<task>/` | the gate outputs and `report.md` of each task |
-| `H/baseline/` | the frozen e0 baseline (T02b) |
+| `H/baseline/` | the frozen e0 baseline (T02b): `e0/e0-1.json` to `e0-6.json` |
 
 All harness files are Node CommonJS (`.cjs`), run from the repository root `Q:\git\sudoku`, and written as UTF-8
 without BOM, with CRLF line ends.
@@ -180,11 +180,128 @@ node H/record.cjs --mode=e0|e1 --source=tree|<commit> --shard=<k>/<n> --out=<fil
 
 `--shard` takes `n` equal to the `shards` of the corpus and runs the requests of shard `k` in corpus order;
 `--corpus` defaults to `H/manifests/corpus.json`; `--generator-version` is refused unless the loaded
-`SG.pipeline.SUPPORTED_GENERATOR_VERSIONS` contains it. `--window-from`, `--soundness` and `--checkpoints` are
-reserved (`reserved for T02b`, `reserved for T16`, `reserved for T19a`). The file is written with two-space
+`SG.pipeline.SUPPORTED_GENERATOR_VERSIONS` contains it. `--soundness` and `--checkpoints` are reserved (`reserved for
+T16`, `reserved for T19a`); `--window-from` is the window mode (see "Windows"). The file is written with two-space
 indentation, CRLF and no BOM, after validation; exit 0 when written.
 
 **Self-test** (`node H/selftest.cjs --part=a`; no generation, not locked): the file list, the probe table on
 `372112c8` and on the tree, a moved check, the patch errors, an observer-only change, the record schema (malformed
 requests, the rebased form, the `recorder` block), request records on a stub pipeline, and the agreement of the three
 sources. It prints `selftest a ok` only when every case has its verdict.
+
+## Comparator
+
+`H/compare.cjs` (file-only, never locked) and `H/lib/compare.cjs`. Run from `Q:\git\sudoku`:
+
+```
+node H/compare.cjs --mode=e0|e1|noop --a=<dir> --b=<dir> --population=<corpus.json>
+     [--version-a=<n> --version-b=<n>] [--difference=<file.json>]
+```
+
+- **Input.** Every `*.json` of each directory must be a record file (`ig5-record-2`) that `validateRecordFile`
+  accepts; a file of another schema, a malformed file or a header whose `population.sha256` differs from the SHA-256
+  of the `--population` file (its text with CRLF turned into LF and a BOM removed) fails. Metadata are checked, never
+  read from a directory name: `e0` needs `comparisonMode: 'e0'` and `instrument: 'full'` in both arms (a rebased
+  file is an `e0` file); `e1` needs `comparisonMode: 'e0'` in A, `'e1'` in B and `instrument: 'full'` in both, with
+  `--version-a` and `--version-b`; `noop` needs `instrument: 'native'` in A and `'full'` in B.
+- **Keys and population.** The key of a request is `variant/level:seed|` plus the canonical JSON of `options`
+  without `generatorVersion`. Each arm must hold exactly the requests of the population (`requests[].key` of
+  `corpus.json`, each once): a missing, extra or duplicate key in either arm fails, even when both arms miss it.
+  `<n>` in the output is the size of the population.
+- **Options.** `e0` and `noop`: equal `options` and equal `effective.generatorVersion` per key. `e1`:
+  `effective.generatorVersion` is `--version-a` in A and `--version-b` in B, and the options are otherwise equal.
+- **Outcomes.** `e0`: an `error` row in either arm is a difference unless both arms have `error` with equal `code`
+  and `message`. `e1`: any `error` row fails (a success needs both requests completed). `noop`: errors must be
+  identical.
+- **Fields of `result`.** `e0`: every field (deep equality of the canonical JSON). `noop`: `puzzleSha`,
+  `regressionHash`, `exact`, `attempts`, `rating`, `work`, `warnings`, `target`, `digLog`, `checks`. `e1`: `puzzleSha`,
+  `regressionHash`, `exact`, `attempts`, `rating`, `target`, `warnings`, and `digLog`, whose only allowed difference is
+  an entry with `op: 'reject'` that has `reason` `'techniques'` in A and `'tooHard'` in B (counted); the `checks` of B
+  are at most those of A. `diagnostics` and `overridden` are never compared.
+- **Output and exit code.** `E0 EQUAL <n> keys`, `E1 EQUAL <n> keys (<r> refusal-reason changes)` or
+  `NOOP EQUAL <n> keys`, exit 0. Otherwise one `DIFF <key>: <path>: A=<value> B=<value>` line per failing key (the
+  first differing path, values cut to 200 characters; `missing in A`, `extra in B` or `duplicate in A (<n> records)`
+  for a key problem), after it `first differing chunk: <finder> chunk <i>` when both requests are `ok` and a chunk
+  digest differs, then `<MODE> DIFFER <d> of <n> keys`, exit 1. A file problem prints `<MODE> INVALID: <file>:
+  <problem>` lines and exits 1; every refusal of an argument exits 1.
+- **`--difference=<file>`** (`e0` and `e1`; refused with `noop`) writes the difference descriptor below after
+  validating it, with two-space indentation, CRLF, no BOM and no time stamp. It is not written when an input file is
+  invalid.
+
+**Self-test** (`node H/selftest.cjs --part=b`; file-only, not locked): the comparator on built-in record files (equal
+arms in every mode; a key missing in both arms, an extra and a duplicate key; different options and versions; equal and
+different errors; an observer-only change; a moved check; refusal reasons both ways; another population digest and
+wrong metadata), the descriptor and window schemas, `windowPlan`, `windowSource`, the capture of a window on a stub
+engine, and the pinned check on built-in records. It prints `selftest b ok` only when every case has its verdict.
+
+**Pinned check.** `node H/tools/check-pinned.cjs --in=<dir>` loads `generator/tests/fixtures/regression.js` and, for
+every record of the directory whose key is `<combo>:<seed>` with `<combo>` one of the 26 combinations of the
+check-list (4.7) and `<seed>` one of the 20 fixture seeds, compares `regressionHash` with the fixture hash of that
+pair; an `error` row on such a pair is a mismatch. It prints `PINNED MATCH <m> of <m>` (m at least 26), exit 0;
+otherwise every `PINNED MISMATCH` line, `PINNED FAIL <p> problems (...)`, exit 1.
+
+## Windows
+
+When a comparison differs, the first differing finder chunk can be re-run on its own, so that the first divergence is
+reported without re-running the corpus.
+
+**Difference descriptor `ig5-difference-1`** (closed; `validateDifferenceFile` rejects the first bad path):
+`{ schema, mode: 'e0' | 'e1', eligible, reason, population: { manifest, sha256 }, request, arms, finder, chunk, first,
+count }`.
+
+- `eligible: true`: `reason` null; `request` `{ variant, level, seed }`; `arms` `{ a, b }`, an arm being `{ file,
+  sha256, instrument: 'full', recorder, options, identity, chunkDigest }` (the record file's name, the SHA-256 of its
+  bytes, its `recorder`, the request's `key.options`, the file's `identity` with its per-file blob ids, and that
+  arm's recorded digest of the named finder chunk, null when only the other arm has it; every file digest is taken of
+  the raw bytes, only manifest texts are LF-normalized); `finder` a
+  technique id; `chunk` an integer of at least 0 (64 consecutive calls of the finder per chunk); `first` equal to `chunk
+  * 64 + 1`; `count` 64. The request is the first failing key in population order whose records are `ok` in both arms
+  and whose chunks differ; the finder is the first, in ascending code-point order of the union of both arms' `chunks`
+  keys, with a chunk whose digest differs or exists in one arm only, and the chunk is the first such index.
+- `eligible: false`: `reason` `'equal'` (the comparison was equal) or `'no-chunk-difference'` (it differed but no key has
+  a chunk difference between two `ok` records); `request`, `arms`, `finder`, `chunk`, `first` and `count` are null.
+
+**Window file `ig5-window-1`** (`validateWindowFile`): `{ schema, descriptor: { file, sha256 }, arm: 'a' | 'b',
+request, options, finder, first, count, reproduced, calls: [{ call, checks, result, observers }] }`.
+`descriptor.sha256` is the SHA-256 of the descriptor's bytes; `reproduced` is true when the re-run request's
+`result.chunks[finder][chunk]` equals the arm's `chunkDigest` in the descriptor, false when it differs (or the request
+failed or made no such chunk), null when the descriptor has no `chunkDigest` for the arm; `calls` holds at most `count`
+entries with consecutive `call` ordinals from `first`.
+Per call, `checks` (the `<ordinal>@<position>` entries), `result` (the Finding or null; `{ "threw": true }` when the
+call threw) and `observers` are the data that the call digest of `instrument.cjs` is taken of.
+
+**`windowPlan(descriptor, corpusText, arm)`** (pure) returns `{ identity, recorder, request, options, finder, first,
+count }` for the arm and throws unless the descriptor passes `validateDifferenceFile`, is eligible, has a
+`population.sha256` equal to the digest of `corpusText`, and its request is a request of that corpus.
+**`windowSource(identity, treeSha256s)`** chooses the source: the recorded commit for an arm recorded from a commit;
+for an arm recorded from the tree, `'tree'` when every file of the working tree still has its recorded `sha256`
+(`treeSha256s` maps a repository path to the normalized SHA-256 of the file), else `{ blobs }` from the recorded blob
+ids (an earlier task's records, committed since).
+
+**Window mode.** `node H/record.cjs --window-from=<descriptor.json> --arm=a|b --out=<file>` reads the descriptor and the
+corpus named by `population.manifest`, plans the window, loads the arm's sources with probes from the chosen source,
+and refuses (exit 1, `window source changed`) unless the loaded `identity.combined` equals the recorded one and the
+recorded `patchSha` is null; `recorder.checkpoints: true` is refused (`reserved for T19a`), `soundness` is not
+reproduced. It instruments `'full'`, installs the capture (`attachWindowCapture`), runs that one request with the
+recorded options and writes the calls of `finder` with ordinals `first` to `first + count - 1` (fewer when the request
+makes fewer), with `reproduced` (exit 0 whether it is true, false or null; a false value says that the source no
+longer gives the recorded chunk). It never runs a second request. A task runs it only through its family `WINDOW-<task>`, after a `DIFFER`
+with an eligible descriptor.
+
+## Baseline
+
+The frozen e0 baseline is the correctness corpus recorded at `372112c8`, full instrumentation, in six shards
+(`H/baseline/e0/e0-1.json` to `e0-6.json`; family F2 of `foundation.json`, six locked invocations of
+`record.cjs --mode=e0 --source=372112c8 --shard=<k>/6`). Every equal-result task compares its own records with it
+(`compare.cjs --mode=e0`, or `--mode=e1` for version 2). Two file-only checks accept it:
+
+- `node H/tools/check-pinned.cjs --in=H/baseline/e0` prints `PINNED MATCH <m> of <m>`: the pairs of the corpus that
+  belong to the 520 regression hashes reproduce `generator/tests/fixtures/regression.js`;
+- the parity run (family F3): the same six shards recorded from the working tree with `--instrument=native` (no
+  probe, no wrapper), written to `H/evidence/T02b/native/`, then
+  `node H/compare.cjs --mode=noop --a=H/evidence/T02b/native --b=H/baseline/e0 --population=H/manifests/corpus.json`
+  prints `NOOP EQUAL <count> keys`: the probes and wrappers change no puzzle, rating, work, warning, target, dig log
+  or check count.
+
+The baseline is never regenerated by a later task; from T19a on, the rebased `baseline/e0-v2` of T18a replaces it
+for `E0` comparisons.

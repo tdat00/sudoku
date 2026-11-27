@@ -25,7 +25,7 @@ named dependency or approval is in place.
 
 - [x] T01 Harness manifests, seed derivation and tools (depends on: nothing): [`T01-harness-manifests.md`](T01-harness-manifests.md)
 - [x] T02a Harness loader, probes, instrumentation and recorder (depends on: T01; the owner's approval of `H/manifests/foundation.json`): [`T02a-harness-loader-recorder.md`](T02a-harness-loader-recorder.md)
-- [ ] T02b Harness comparator, pinned check and the frozen baseline (depends on: T02a): [`T02b-harness-comparator-baseline.md`](T02b-harness-comparator-baseline.md)
+- [x] T02b Harness comparator, pinned check and the frozen baseline (depends on: T02a): [`T02b-harness-comparator-baseline.md`](T02b-harness-comparator-baseline.md)
 - [ ] T02c Harness timing and census modes (depends on: T02b): [`T02c-harness-timing-census.md`](T02c-harness-timing-census.md)
 - [ ] T03a Harness boundary mode (depends on: T02c): [`T03a-harness-boundary.md`](T03a-harness-boundary.md)
 - [ ] T03b Campaign manifest draft (depends on: T03a; ends with a stop for the pack author's pricing and the owner's approval): [`T03b-campaign-manifest.md`](T03b-campaign-manifest.md)
@@ -359,7 +359,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 |---|---|---|---|---|---|
 | T01 | 2026-11-27 11:40 | 2026-11-27 11:51 | 11 min | 115.23 | see git log (improve-generating-v5 T01) |
 | T02a | 2026-11-27 11:53 | 2026-11-27 12:10 | 17 min | 225.51 | see git log (improve-generating-v5 T02a) |
-| T02b | | | | | |
+| T02b | 2026-11-27 12:11 | 2026-11-27 12:49 | 38 min | 276.08 | see git log (improve-generating-v5 T02b) |
 | T02c | | | | | |
 | T03a | | | | | |
 | T03b | | | | | |

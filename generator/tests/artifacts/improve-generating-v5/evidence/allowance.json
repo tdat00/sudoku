@@ -1,0 +1,86 @@
+{
+  "schema": "ig5-allowance-1",
+  "note": "Kept by the orchestrator (check-list 4.5). used = sum of lock-line seconds for locked families, of recorded seconds for file-only ones; runs.txt of each task is the raw record.",
+  "manifests": {
+    "foundation": {
+      "file": "manifests/foundation.json",
+      "approval": "Q-IG5-5 a (owner, 2026-11-27)",
+      "totalAdmitted": 10020,
+      "families": {
+        "F1a": {
+          "admitted": 120,
+          "used": 2.05,
+          "runs": 2,
+          "locked": false
+        },
+        "F1b": {
+          "admitted": 120,
+          "used": 0.28,
+          "runs": 2,
+          "locked": false
+        },
+        "F1c": {
+          "admitted": 120,
+          "used": 0.0,
+          "runs": 0,
+          "locked": false
+        },
+        "F2": {
+          "admitted": 2700,
+          "used": 725.968,
+          "runs": 6,
+          "locked": true
+        },
+        "F3": {
+          "admitted": 2700,
+          "used": 458.532,
+          "runs": 6,
+          "locked": true
+        },
+        "F3v": {
+          "admitted": 240,
+          "used": 0.66,
+          "runs": 2,
+          "locked": false
+        },
+        "F4": {
+          "admitted": 300,
+          "used": 0.0,
+          "runs": 0,
+          "locked": true
+        },
+        "F4v": {
+          "admitted": 60,
+          "used": 0.0,
+          "runs": 0,
+          "locked": false
+        },
+        "F5": {
+          "admitted": 1080,
+          "used": 0.0,
+          "runs": 0,
+          "locked": true
+        },
+        "F6": {
+          "admitted": 1620,
+          "used": 0.0,
+          "runs": 0,
+          "locked": true
+        },
+        "F7": {
+          "admitted": 120,
+          "used": 0.0,
+          "runs": 0,
+          "locked": false
+        },
+        "FV": {
+          "admitted": 840,
+          "used": 0.0,
+          "runs": 0,
+          "locked": false
+        }
+      }
+    }
+  },
+  "updated": "2026-11-27, T02b"
+}

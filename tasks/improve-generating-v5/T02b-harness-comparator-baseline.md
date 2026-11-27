@@ -213,13 +213,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-27 12:11 to 12:49 +07:00, 38 min (developer's own: 12:10:29 to 12:41, then the ruling fix to 12:47) |
+| Waiting for rulings | about 4 min (12:42 to 12:46) |
+| Agent id, model | `f489d2e0-8560-4acb-9c71-db11cc951b2d`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 65 calls; 11,502,758 input, 110,685 output, 11,292,863 cache-read |
+| AI credits | 276.08 |
+| Questions and rulings | No `QUESTION:`. SA-Opus: raw-byte file digests accepted (check-list 4.6 clarified in the commit before this one); base names, no descriptor on invalid input, PINNED failing on error rows and the two extra self-tests accepted; no `probeSha` equality check, instead each descriptor arm carries `chunkDigest` and the window file records `reproduced` (applied, self-test `window not reproduced`); stray `--part=c` and part-a runs are development checks (4.4); `allowance.json` is kept by the orchestrator |
+| Fix rounds | 1 (`chunkDigest` / `reproduced`; F1b re-run once, recorded as caused by the ruling; F2 and F3 not re-run) |
+| Gates re-run by the orchestrator | `selftest b ok` (16 cases); `NOOP EQUAL 55 keys`; `PINNED MATCH 32 of 32`; `format ok: 114 files`; `manifests ok`; guards on `core`, `generator/js`, suites, fixtures, `player`, `tasks`, manifests and T02a's lib files empty. Locked: F2 725.968 s of 2700 s (6 runs), F3 458.532 s of 2700 s (6 runs), no 540 s kill |
+| Commit | the commit "improve-generating-v5 T02b: harness comparator, pinned check and the frozen baseline" |
+| Issues and named items | `H/evidence/allowance.json` created by the orchestrator (running totals per family). Carried: window mode first runs on the real engine in a `WINDOW-<task>` family; `selftest.cjs` parts c and d come with T02c and T03a |
