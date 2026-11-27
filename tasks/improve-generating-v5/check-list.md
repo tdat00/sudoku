@@ -24,7 +24,7 @@ Execution order (one repository, strictly serial). A task starts only when the p
 named dependency or approval is in place.
 
 - [x] T01 Harness manifests, seed derivation and tools (depends on: nothing): [`T01-harness-manifests.md`](T01-harness-manifests.md)
-- [ ] T02a Harness loader, probes, instrumentation and recorder (depends on: T01; the owner's approval of `H/manifests/foundation.json`): [`T02a-harness-loader-recorder.md`](T02a-harness-loader-recorder.md)
+- [x] T02a Harness loader, probes, instrumentation and recorder (depends on: T01; the owner's approval of `H/manifests/foundation.json`): [`T02a-harness-loader-recorder.md`](T02a-harness-loader-recorder.md)
 - [ ] T02b Harness comparator, pinned check and the frozen baseline (depends on: T02a): [`T02b-harness-comparator-baseline.md`](T02b-harness-comparator-baseline.md)
 - [ ] T02c Harness timing and census modes (depends on: T02b): [`T02c-harness-timing-census.md`](T02c-harness-timing-census.md)
 - [ ] T03a Harness boundary mode (depends on: T02c): [`T03a-harness-boundary.md`](T03a-harness-boundary.md)
@@ -357,7 +357,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 | ID | Start | End | Duration | AI credits | Commit |
 |---|---|---|---|---|---|
 | T01 | 2026-11-27 11:40 | 2026-11-27 11:51 | 11 min | 115.23 | see git log (improve-generating-v5 T01) |
-| T02a | | | | | |
+| T02a | 2026-11-27 11:53 | 2026-11-27 12:10 | 17 min | 225.51 | see git log (improve-generating-v5 T02a) |
 | T02b | | | | | |
 | T02c | | | | | |
 | T03a | | | | | |

@@ -240,13 +240,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-27 11:53 to 12:10 +07:00, 17 min (developer's own: 11:53:24 to 12:03:01, then the ruling fix to about 12:08) |
+| Waiting for rulings | about 3 min (12:03 to 12:06) |
+| Agent id, model | `a8df6dae-c026-4767-8021-e4ef8d235365`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 63 calls; 8,807,341 input, 89,499 output, 8,607,561 cache-read |
+| AI credits | 225.51 |
+| Questions and rulings | No `QUESTION:`. SA-Opus ruled on six interpretations: 1, 3, 5, 6 accepted; 2 changed (an error request without a requested version reports `SG.pipeline.GENERATOR_VERSION` when defined, else 1); 4 accepted on condition that the one-engine flag is set before the first file runs (it was; a child-process self-test now proves a failed load blocks a second load). The scratch, non-generating development commands were confirmed as ordinary development; check-list 4.4 (development checks) and 4.6 (LF-only digests) amended in `37e82363` |
+| Fix rounds | 1 (the ruling's change 2 and the item-4 self-test; F1a re-run once, recorded in `runs.txt` as caused by the ruling) |
+| Gates re-run by the orchestrator | F1a `selftest a ok` (0.92 s before the fix; again after it, exit 0); `format ok: 90 files`; `scope ok: 12 paths` before the pack amendment; guard on `H/manifests`, `core`, `generator/js`, `player`, `tasks` empty; `manifests ok` |
+| Commit | the commit "improve-generating-v5 T02a: harness loader, probes, instrumentation and recorder" |
+| Issues and named items | None new. Reported gaps carried to T02b: the recorder and the 26 probe sites first run on the real pipeline in F2/F3, and F3v must pass; a defect found there in T02a's files goes to the pack author as a `QUESTION:` |

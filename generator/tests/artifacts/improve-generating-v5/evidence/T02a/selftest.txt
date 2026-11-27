@@ -1,0 +1,12 @@
+ok: file list: the 40 engine entries equal those of generator/tests/node-runner.js
+ok: probe table applies: 26 sites, each exactly once, to 372112c8 and to the tree
+ok: moved check: the position differs, the final work and the number of checks stay equal
+ok: patch exactly once / not applied / no fallback: the errors are thrown
+ok: observer-only change: two records that differ only in retained give different streams
+ok: record schema: three malformed requests are each rejected with their path
+ok: rebased form: the valid form is accepted, five malformed forms (and more) are rejected
+ok: recorder: a file without recorder and one with recorder.checkpoints "no" are each rejected
+ok: request records: ok, hidden level with a version, and error outcomes validate (stub pipeline)
+ok: sources agree: core/js/engine/ns.js from 372112c8, from blob 1dc48f0a and from the tree
+ok: engine: loads from the tree with probes (40 techniques), one engine per process
+selftest a ok
