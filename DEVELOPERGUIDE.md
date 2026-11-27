@@ -450,15 +450,17 @@ fraction, and a missing or malformed one is left out (the recipe is kept); a fut
 display data, not part of the key, of `SG.history.overridesOf` (the store state that generates the entry again), of
 the cache or of an exported puzzle, and the envelope is `{ version: 2, entries }`. The list is the
 left panel of the page (`#history-root`; under the result on narrower screens). A puzzle that is generated again
-moves to the top; picking an entry writes its configuration to the form and generates it again with the current
-rating model (the cache serves a compatible result at once) without moving it, and the new result's own marker
-replaces the old one, or leaves the entry without one when the result states none. Only the recipe is stored, no
-puzzle, so an entry made by an earlier version may give another puzzle, and its stored level and score are not
-re-rated. An entry without `ratingVersion`, or with a smaller one than the current `SG.difficulty.RATING_VERSION`,
-shows a second line "Made by an earlier version; selecting this entry regenerates the puzzle using the current
-rating model." and the explanation as the title of its button; an equal or a larger version (never called earlier),
-or a current version that is not a positive integer, shows neither, and an entry without a marker is not claimed to
-be of any version. Each entry can be removed, and **Remove all** empties the list. Since improve-generating-v5 the
+moves to the top; picking a stored puzzle shows it through `SG.app.showResult` as an imported puzzle (never
+generated, never served from or written to the cache) with the replay of `SG.app.markTraceUnavailable()` (solution,
+structure and finished puzzle); picking a recipe writes its configuration to the form and generates it again with
+the current generator and rating model (the cache serves a compatible result at once), and the new result replaces
+the recipe in place. A recipe stores no puzzle, so it may give another puzzle, and its stored level and score are
+not re-rated. An entry without `ratingVersion`, or with a smaller one than the current
+`SG.difficulty.RATING_VERSION`, shows a second line "Made by an earlier version; selecting this entry generates the
+puzzle again with the current generator and rating model." and the explanation as the title of its button; a stored
+puzzle shows no such line and its button says "Open this saved puzzle"; an equal or a larger version (never called
+earlier), or a current version that is not a positive integer, shows neither, and an entry without a marker is not
+claimed to be of any version. Each entry can be removed, and **Remove all** empties the list. Since improve-generating-v5 the
 store is version 2 (`SG.history.STORAGE_KEY`, `sg.history.v2`). The version-1 list (`SG.history.LEGACY_STORAGE_KEY`,
 `sg.history.v1`) is read once, when no version-2 list exists, written as version 2 and never written back or removed,
 so a failed write leaves it as it was; an empty version-2 list stays empty. Entries that enter or leave the list are
@@ -549,7 +551,7 @@ must be idempotent — on each of these optional modules that exists, in this or
 | `SG.theme` | Light, dark and high-contrast themes (and "auto"), the hints of the empty / busy / error states |
 | `SG.help` | The Help dialog (rules, technique ladder, shortcuts) |
 | `SG.cache` | The cache and pre-generation described above; it replaces the generation client with a wrapper |
-| `SG.history` | The list of generated puzzles (`localStorage` key `sg.history.v2`, newest first, 100 at most) shown in the left panel; picking one writes its configuration to the form and generates it again |
+| `SG.history` | The list of generated puzzles (`localStorage` key `sg.history.v2`, newest first, 100 at most) shown in the left panel; picking a stored puzzle opens it as saved, picking a recipe writes its configuration to the form and generates it again |
 
 Such a module listens with `SG.app.on('action', …)` (the Print and Play buttons of the main panel and the
 Settings and Help buttons of the header emit `action { id: 'export' | 'exportCode' | 'play' | 'settings' | 'help' }`), draws

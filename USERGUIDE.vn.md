@@ -102,9 +102,11 @@ sinh đề. Phiên bản này đổi ý nghĩa của một mức và cách tạo
 phiên bản cũ tạo ra có thể tạo lại thành một đề khác, các đề mà phiên bản cũ đã lưu trong bộ nhớ đệm bị bỏ một lần,
 và điểm đã lưu trong lịch sử không được tính lại (những gì
 thay đổi trong dữ liệu đã lưu nằm trong [hướng dẫn cho lập trình viên](DEVELOPERGUIDE.vn.md#bộ-nhớ-đệm-và-tạo-sẵn-đề)).
-Lịch sử chỉ giữ công thức (seed và tùy chọn), không giữ đề: mục không ghi phiên bản tính điểm nào đã tạo ra nó, hoặc do
-một phiên bản cũ hơn tạo, có ghi chú "Do phiên bản cũ hơn tạo", vì chọn nó sẽ tạo lại công thức bằng mô hình tính điểm
-hiện tại.
+Giờ đây lịch sử giữ chính các đề: một mục được lưu từ phiên bản này mở đúng đề nó đã lưu mà không tạo lại; phần phát
+lại của nó cho thấy lời giải, cấu trúc và đề hoàn chỉnh, nhưng không có bản ghi từng bước của lần tạo đề ban đầu. Một
+mục do phiên bản cũ hơn lưu chỉ giữ công thức (seed và tùy chọn): nếu nó không ghi phiên bản tính điểm nào đã tạo ra
+nó, hoặc do một phiên bản cũ hơn tạo, nó có ghi chú "Do phiên bản cũ hơn tạo", vì chọn nó sẽ tạo lại đề bằng trình
+sinh đề và mô hình tính điểm hiện tại.
 
 ## Tính năng của trình sinh đề
 
@@ -139,9 +141,10 @@ hiện tại.
   được phân bổ cho nó, rồi các ô trống, và dòng Tổng bằng đúng điểm của đề; thẻ Các bước tạo đề cho bảng tương tự
   ở mọi bước, nên ở bước cuối dòng Tổng của nó là điểm của thẻ Tóm tắt.
 - **Danh sách các đề đã tạo** — mỗi đề bạn tạo được lưu trong trình duyệt (tối đa 100, mới nhất ở trên) và hiện
-  ở bên trái dưới dạng "biến thể" và "mức: điểm, seed"; bấm vào một đề để mở lại (đề được tạo lại từ seed và tùy
-  chọn của nó bằng mô hình tính điểm hiện tại; mục do một phiên bản cũ hơn tạo, hoặc không ghi lại phiên bản đã tạo
-  ra nó, ghi "Do phiên bản cũ hơn tạo" và có thể cho ra một đề khác), xóa từng đề, hoặc xóa cả danh sách.
+  ở bên trái dưới dạng "biến thể" và "mức: điểm, seed";   bấm vào một đề để mở lại (đề do phiên bản này lưu được mở
+    đúng như khi lưu, không tạo lại; mục do phiên bản cũ hơn lưu được tạo lại từ seed và tùy chọn của nó bằng trình
+    sinh đề và mô hình tính điểm hiện tại, ghi "Do phiên bản cũ hơn tạo" và có thể cho ra một đề khác), xóa từng đề,
+    hoặc xóa cả danh sách.
 - **Giao diện song ngữ** (Anh / Việt), đổi ngay không cần tải lại trang; mọi chuỗi chữ, kể cả tên kỹ thuật giải
   và luật của từng biến thể, đều có cả hai ngôn ngữ.
 - **Kết quả được đảm bảo** — đúng một lời giải (do một bộ giải riêng kiểm tra), đúng mức độ yêu cầu (điểm nằm
@@ -228,8 +231,8 @@ Thanh địa chỉ luôn giữ trạng thái của trang, nên một liên kết
 
 `?v=classic9&d=master&seed=42&lang=vi&auto=1` luôn cho ra cùng một đề. Tùy chọn **Số lần thử tối đa** (Tùy chọn nâng
 cao) chính là số `attempts`. Khi bạn chưa nhập số, nó theo bàn cờ bạn chọn; số bạn nhập được giữ cho mọi bàn, trên
-thanh địa chỉ và sau khi tải lại, còn xóa trống ô thì nó lại theo bàn cờ. Một đề được mở lại từ danh sách lịch sử,
-dựng lại từ bản sao trong cache hoặc xuất lại sẽ được tạo với đúng số lần thử lúc nó được làm ra, nên một đề cũ của
+thanh địa chỉ và sau khi tải lại, còn xóa trống ô thì nó lại theo bàn cờ. Một đề được tạo lại từ một mục lịch sử cũ (để
+mở, in hay xuất) hoặc dựng lại từ bản sao trong cache sẽ được tạo với đúng số lần thử lúc nó được làm ra, nên một đề cũ của
 bàn lớn đã làm với 8 lần thử sẽ lại được làm với 8, và ô khi đó hiện số ấy như số do bạn chọn. Các thiết lập do phiên
 bản cũ lưu mà giữ số 8 được hiểu là dùng mặc định vì không thể phân biệt với số 8 do người dùng chủ động chọn; nhập
 lại 8 sẽ giữ số đó như một lựa chọn tường minh, cho mọi bàn. Các thiết lập còn được lưu trong

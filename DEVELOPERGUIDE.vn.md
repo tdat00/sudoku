@@ -435,12 +435,14 @@ thiếu hoặc sai dạng bị bỏ đi (công thức vẫn được giữ); s�
 Đó là dữ liệu để hiển thị, không thuộc khóa, không thuộc `SG.history.overridesOf` (trạng thái store để tạo lại mục
 đó), không thuộc bộ nhớ đệm hay đề xuất ra, và lớp bọc là `{ version: 2, entries }`. Danh sách là
 panel bên trái của trang (`#history-root`; nằm dưới phần kết quả trên màn hình hẹp). Đề được tạo lại sẽ lên đầu
-danh sách; bấm một mục sẽ ghi cấu hình của nó vào biểu mẫu rồi tạo lại đề bằng mô hình tính điểm hiện tại (bộ nhớ
-đệm trả về ngay một kết quả phù hợp nếu có) mà không đổi vị trí của mục, và dấu của kết quả mới thay dấu cũ, hoặc để
-mục không có dấu khi kết quả không nêu. Chỉ công thức được lưu, không lưu đề, nên một mục do phiên bản cũ hơn tạo có
-thể cho ra một đề khác, và mức cùng điểm đã lưu của nó không được tính lại. Mục không có `ratingVersion`, hoặc có số
-nhỏ hơn `SG.difficulty.RATING_VERSION` hiện tại, hiện thêm một dòng "Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại
-đề bằng mô hình tính điểm hiện tại." và phần giải thích làm tiêu đề (title) của nút; phiên bản bằng hoặc lớn hơn
+danh sách; chọn một đề đã lưu sẽ hiện nó qua `SG.app.showResult` như một đề được nhập (không bao giờ tạo lại, không
+bao giờ lấy từ hay ghi vào bộ nhớ đệm) với phần phát lại của `SG.app.markTraceUnavailable()` (lời giải, cấu trúc và
+đề hoàn chỉnh); chọn một công thức sẽ ghi cấu hình của nó vào biểu mẫu và tạo lại đề bằng trình sinh đề và mô hình
+tính điểm hiện tại (bộ nhớ đệm trả ngay một kết quả phù hợp nếu có), và kết quả mới thay công thức tại chỗ. Một công
+thức không lưu đề, nên có thể cho ra một đề khác, và mức cùng điểm đã lưu của nó không được tính lại. Mục không có
+`ratingVersion`, hoặc có số nhỏ hơn `SG.difficulty.RATING_VERSION` hiện tại, hiện thêm một dòng "Do phiên bản cũ hơn
+tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại." và phần giải thích làm tiêu đề
+(title) của nút; một đề đã lưu không có dòng đó và nút của nó ghi "Mở đề đã lưu này"; phiên bản bằng hoặc lớn hơn
 (không bao giờ gọi là cũ hơn), hay phiên bản hiện tại không phải số nguyên dương, thì không hiện gì, và mục không có
 dấu không bị khẳng định là của phiên bản nào. Mỗi mục có thể xóa, và
 nút **Xóa hết** làm trống danh sách. Từ improve-generating-v5, kho lưu là phiên bản 2 (`SG.history.STORAGE_KEY`,
@@ -519,7 +521,7 @@ một `try/catch` riêng:
 | `SG.theme` | Giao diện sáng, tối, tương phản cao (và "tự động"), gợi ý cho các trạng thái trống / bận / lỗi |
 | `SG.help` | Hộp thoại Trợ giúp (luật, bậc thang kỹ thuật, phím tắt) |
 | `SG.cache` | Bộ nhớ đệm và việc tạo sẵn đề mô tả ở trên; nó thay client sinh đề bằng một lớp bọc |
-| `SG.history` | Danh sách các đề đã tạo (`localStorage`, khóa `sg.history.v2`, mới nhất ở trên, tối đa 100) hiện ở panel bên trái; bấm một mục sẽ ghi cấu hình của nó vào biểu mẫu và tạo lại đề |
+| `SG.history` | Danh sách các đề đã tạo (`localStorage`, khóa `sg.history.v2`, mới nhất ở trên, tối đa 100) hiện ở panel bên trái; chọn một đề đã lưu sẽ mở nó như đã lưu, chọn một công thức sẽ ghi cấu hình của nó vào biểu mẫu và tạo lại đề |
 
 Module như vậy lắng nghe bằng `SG.app.on('action', …)` (các nút In đề và Chơi ở khung chính, Cài đặt và Trợ
 giúp ở đầu trang phát `action { id: 'export' | 'exportCode' | 'play' | 'settings' | 'help' }`), vẽ hộp thoại bằng

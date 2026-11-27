@@ -7,10 +7,12 @@
  * and the configuration that rebuilds the puzzle; its `id` is derived from its fields when the list is read,
  * not stored. An entry may also hold `ratingVersion`, the `rating.ratingVersion` of the result it was made
  * from (a positive integer, never the current version; it is display data, not part of the recipe). The panel
- * says "made by an earlier version" for an entry without it or with a smaller one than the current
- * `SG.difficulty.RATING_VERSION`. Picking one regenerates it from its recipe with the current rating model
- * (the result cache serves it at once when it holds a compatible one); an entry made by an earlier version
- * may give another puzzle.
+ * says "made by an earlier version" for a recipe without it or with a smaller one than the current
+ * `SG.difficulty.RATING_VERSION`, never for a stored puzzle. Picking a recipe regenerates it from its
+ * settings with the current generator and rating model (the result cache serves it at once when it holds a
+ * compatible one); it may give another puzzle, and a result that comes back as a stored puzzle replaces the
+ * recipe in place. Picking a stored puzzle shows `restore(entry)` through `app.showResult` (never generated,
+ * never cached) with `app.markTraceUnavailable()`; an entry that cannot be restored is removed.
  * There are two kinds of entry. A recipe has no `kind` (every entry of the version-1 list becomes one): its
  * `id` is `keyOf`. A stored puzzle (`kind: 'stored'`, made by `entryOf` from every result that records its
  * generator version) adds `generatorVersion`, `mode` (`canonical`, or `timed` for a result returned at the
@@ -181,6 +183,16 @@
   function recipeId(e) {
     return keyOf({ variantId: e.variantId, difficulty: e.requested, symmetry: e.symmetry,
       digOrder: e.digOrder, maxAttempts: e.maxAttempts, variantOptions: e.variantOptions }, e.seed);
+  }
+
+  // A field the opened recipe never recorded was filled by `app.generate` from the current settings, so it
+  // matches any value.
+  function sameRecipe(recipe, entry) {
+    const asked = {};
+    ['symmetry', 'digOrder', 'maxAttempts'].forEach(function (name) {
+      asked[name] = recipe[name] !== undefined && recipe[name] !== null ? recipe[name] : entry[name];
+    });
+    return recipeId(Object.assign({}, recipe, asked)) === recipeId(entry);
   }
 
   function idOf(e) {
@@ -393,12 +405,24 @@
 
       /**
        * An entry already in the list is replaced; `touch: false` keeps its place (opening one does not move
-       * it up).
+       * it up). `replaces` (an id found in the list) puts the new entry where that one was, and removes it
+       * and any other entry with the new entry's id.
        */
       add: function add(entry, opts) {
         if (!validEntry(entry)) return read();
         const item = withId(storedEntry(entry));
         const entries = read();
+        const replaces = opts && typeof opts.replaces === 'string' ? opts.replaces : null;
+        if (replaces !== null && entries.some(function (e) { return e.id === replaces; })) {
+          const swapped = [];
+          entries.forEach(function (e) {
+            if (e.id === replaces) swapped.push(item);
+            else if (e.id !== item.id) swapped.push(e);
+          });
+          const placed = swapped.slice(0, limit);
+          write(placed);
+          return placed;
+        }
         const at = entries.findIndex(function (e) { return e.id === item.id; });
         if (at !== -1 && opts && opts.touch === false) {
           entries[at] = item;
@@ -506,12 +530,32 @@
     // Only the recipe is stored: an entry without a version, or with one below the current model's, was made
     // by an earlier version. An equal or higher version, or one that cannot be compared, gets no note.
     function madeEarlier(entry) {
+      if (entry.kind === STORED) return false;
       if (entry.ratingVersion === undefined) return true;
       const current = SG.difficulty ? SG.difficulty.RATING_VERSION : undefined;
       return isVersion(current) && entry.ratingVersion < current;
     }
 
     function open(entry) {
+      if (entry.kind === STORED) {
+        let result = null;
+        try {
+          result = restore(entry);
+        } catch (err) {
+          result = null;
+        }
+        if (result === null) {
+          entries = list.remove(entry.id);
+          render();
+          return;
+        }
+        if (app.showResult(result)) {
+          if (typeof app.markTraceUnavailable === 'function') app.markTraceUnavailable();
+          currentId = entry.id;
+          render();
+        }
+        return;
+      }
       opening = entry.id;
       const run = app.generate(overridesOf(entry));
       if (run && typeof run.then === 'function') {
@@ -533,7 +577,8 @@
       const main = make(doc, 'button', {
         type: 'button', class: 'history-item__open', 'data-role': 'open',
         'aria-current': entry.id === currentId ? 'true' : null,
-        title: t(earlier ? 'history.item.earlier.title' : 'history.open.title')
+        title: t(entry.kind === STORED ? 'history.open.stored.title' :
+          (earlier ? 'history.item.earlier.title' : 'history.open.title'))
       }, lines);
       main.addEventListener('click', function () { open(entry); });
       const remove = make(doc, 'button', {
@@ -569,7 +614,13 @@
       const entry = entryOf(result);
       if (entry === null) return;
       currentId = entry.id;
-      entries = list.add(entry, { touch: opening !== entry.id });
+      const opened = opening === null ? null :
+        entries.find(function (e) { return e.id === opening; }) || null;
+      if (opened !== null && opened.id !== entry.id && sameRecipe(opened, entry)) {
+        entries = list.add(entry, { touch: false, replaces: opened.id });
+      } else {
+        entries = list.add(entry, { touch: opening !== entry.id });
+      }
       render();
     }
 
@@ -649,11 +700,12 @@
       'history.clear.title': 'Remove every puzzle from the list',
       'history.cleared': 'The list of puzzles was cleared.',
       'history.open.title': 'Generate this puzzle again',
-      'history.item.earlier': 'Made by an earlier version; selecting this entry regenerates the puzzle ' +
-        'using the current rating model.',
-      'history.item.earlier.title': 'History stores the seed and settings, not the puzzle. Regeneration ' +
-        'uses the current rating model, so the puzzle, difficulty level or score may change. A compatible ' +
-        'cached result may be reused.',
+      'history.open.stored.title': 'Open this saved puzzle',
+      'history.item.earlier': 'Made by an earlier version; selecting this entry generates the puzzle again ' +
+        'with the current generator and rating model.',
+      'history.item.earlier.title': 'This entry stores the seed and settings, not the puzzle. Generating ' +
+        'it again uses the current generator and rating model, so the puzzle, difficulty level or score ' +
+        'may change. A compatible cached result may be reused.',
       'history.item.title': '{variant} - {level}',
       'history.item.meta': ': score {score}, seed {seed}',
       'history.remove': 'Remove \u201c{name}\u201d from the list'
@@ -665,11 +717,12 @@
       'history.clear.title': 'Xóa mọi đề khỏi danh sách',
       'history.cleared': 'Đã xóa danh sách các đề.',
       'history.open.title': 'Tạo lại đề này',
-      'history.item.earlier': 'Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng mô hình tính điểm ' +
-        'hiện tại.',
-      'history.item.earlier.title': 'Lịch sử lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, đề, ' +
-        'mức độ khó hoặc điểm có thể thay đổi theo mô hình tính điểm hiện tại. Có thể dùng lại kết quả ' +
-        'trong bộ nhớ đệm nếu còn phù hợp.',
+      'history.open.stored.title': 'Mở đề đã lưu này',
+      'history.item.earlier': 'Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và ' +
+        'mô hình tính điểm hiện tại.',
+      'history.item.earlier.title': 'Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình ' +
+        'sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. ' +
+        'Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.',
       'history.item.title': '{variant} - {level}',
       'history.item.meta': ': điểm {score}, seed {seed}',
       'history.remove': 'Xóa \u201c{name}\u201d khỏi danh sách'

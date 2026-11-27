@@ -1,0 +1,251 @@
+=== en, file:///Q:/git/sudoku/generator/index.html ===
+  page language: en
+  generated A (easy), givens: 047000000005180743080040920072900008900000007500004290051020070824017300000000150
+  replay of freshly generated A: 8 steps; first/last: Start | Step description ... Step 7 of 7 | Step 7 – Finished puzzle
+  generated B (normal), givens: 005000270708003060100200980300020040000408000070090002097006008080500706051000300 (differs from A: true)
+  history before selecting: ["Classic Sudoku 9×9Normal: score 273, seed 583474","Classic Sudoku 9×9Easy: score 100, seed 515543"]
+  after selecting entry A: same givens right after the click (same task): true (7.3 ms), busy attribute then: false, counters after 2 s: {"starts":0,"progress":0,"busy":0,"cancelShown":0,"ends":0,"results":1}
+  screenshot: shots/file-en-item1-opened.png
+  screenshot: shots/file-en-item2-replay.png
+  replay of the opened entry: {"status":"The full generation record of this puzzle is not available; the replay shows only the solution, the structure and the finished puzzle.","statusHidden":false,"prepareButtonHidden":true,"max":"2","toggleDisabled":false,"toggleChecked":false,"steps":["Start | Step description","Step 1 of 2 | Step 1 – Full solution","Step 2 of 2 | Step 2 – Finished puzzle First rated puzzle"]}
+  screenshot: shots/file-en-item3-list.png
+  entry A after selecting: {"id":"stored|classic9|easy|3992515543|rotational180|random|8||g1|r3|canonical|2a6f684a2d6f9859","text":"Classic Sudoku 9×9Easy: score 100, seed 515543","title":"Open this saved puzzle","note":null,"current":"true"}
+  accessible name / description of its button: {"name":"Classic Sudoku 9×9 Easy: score 100, seed 515543","description":"Open this saved puzzle"}
+  page errors: []
+  console logs: []
+  [item 4] page language after reload: en
+  [item 4] list before: [{"id":"classic9|easy|7||||","text":"Classic Sudoku 9×9Easy: score 100, seed 7Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null}]
+  screenshot: shots/file-en-item4-before.png
+  [item 4] note exact: true, title exact: true
+  [item 4] counters: {"starts":1,"progress":597,"busy":6,"cancelShown":0,"ends":1,"results":1}
+  [item 4] list after: [{"id":"stored|classic9|easy|7|rotational180|random|8||g1|r3|canonical|43fd36ab4de8d704","text":"Classic Sudoku 9×9Easy: score 103, seed 7","title":"Open this saved puzzle","note":null,"current":"true"},{"id":"classic9|easy|7||||","text":"Classic Sudoku 9×9Easy: score 100, seed 7Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null}]
+  screenshot: shots/file-en-item4-after.png
+  [item 4] page errors: []
+  [item 4 supplement, two entries] page language after reload: en
+  [item 4 supplement, two entries] list before: [{"id":"classic9|normal|8||||","text":"Classic Sudoku 9×9Normal: score 300, seed 8Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null},{"id":"classic9|easy|7||||","text":"Classic Sudoku 9×9Easy: score 100, seed 7Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null}]
+  screenshot: shots/file-en-item4b-before.png
+  [item 4 supplement, two entries] note exact: true, title exact: true
+  [item 4 supplement, two entries] counters: {"starts":1,"progress":597,"busy":6,"cancelShown":0,"ends":1,"results":1}
+  [item 4 supplement, two entries] list after: [{"id":"stored|classic9|easy|7|rotational180|random|8||g1|r3|canonical|43fd36ab4de8d704","text":"Classic Sudoku 9×9Easy: score 103, seed 7","title":"Open this saved puzzle","note":null,"current":"true"},{"id":"classic9|normal|8||||","text":"Classic Sudoku 9×9Normal: score 300, seed 8Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null},{"id":"classic9|easy|7||||","text":"Classic Sudoku 9×9Easy: score 100, seed 7Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null}]
+  screenshot: shots/file-en-item4b-after.png
+  [item 4 supplement, two entries] page errors: []
+  RESULT item1 true | item2 true | item3 true | item4 false | item4 supplement false
+    item1Detail: same givens true, generate:start 0, progress events 0, busy shown 0, 7.3 ms
+    item2Detail: 3 positions: ["Start | Step description","Step 1 of 2 | Step 1 – Full solution","Step 2 of 2 | Step 2 – Finished puzzle First rated puzzle"]; status "The full generation record of this puzzle is not available; the replay shows only the solution, the structure and the finished puzzle."
+    item3Detail: title "Open this saved puzzle", note line absent, accessible name "Classic Sudoku 9×9 Easy: score 100, seed 515543", description "Open this saved puzzle"
+    item4Detail: note exact true, title exact true, generate:start 1, busy shown 6 (progress events 597), entries 1->2, entry at position 1 replaced in place: false, new entry note absent, new title "Open this saved puzzle"
+    item4bDetail: note exact true, title exact true, generate:start 1, busy shown 6 (progress events 597), entries 2->3, entry at position 2 replaced in place: false, new entry note PRESENT, new title "This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused."
+=== vi, file:///Q:/git/sudoku/generator/index.html ===
+  page language: vi
+  generated A (easy), givens: 000000096020006403906800027052194000090000070000267940230009604108400050470000000
+  replay of freshly generated A: 8 steps; first/last: Bắt đầu | Mô tả bước ... Bước 7/7 | Bước 7 – Đề hoàn chỉnh
+  generated B (normal), givens: 000428000008907001000001890037000002200709008600000150051200000800506200000194000 (differs from A: true)
+  history before selecting: ["Sudoku Cổ điển 9×9Trung bình: điểm 266, seed 385042","Sudoku Cổ điển 9×9Dễ: điểm 100, seed 193912"]
+  after selecting entry A: same givens right after the click (same task): true (7.2 ms), busy attribute then: false, counters after 2 s: {"starts":0,"progress":0,"busy":0,"cancelShown":0,"ends":0,"results":1}
+  screenshot: shots/file-vi-item1-opened.png
+  screenshot: shots/file-vi-item2-replay.png
+  replay of the opened entry: {"status":"Không có bản ghi đầy đủ quá trình tạo đề này; phần phát lại chỉ hiện lời giải, cấu trúc và đề hoàn chỉnh.","statusHidden":false,"prepareButtonHidden":true,"max":"2","toggleDisabled":false,"toggleChecked":false,"steps":["Bắt đầu | Mô tả bước","Bước 1/2 | Bước 1 – Lời giải đầy đủ","Bước 2/2 | Bước 2 – Đề hoàn chỉnh Đề đầu tiên được chấm điểm"]}
+  screenshot: shots/file-vi-item3-list.png
+  entry A after selecting: {"id":"stored|classic9|easy|1844193912|rotational180|random|8||g1|r3|canonical|498dc42013ae4ecf","text":"Sudoku Cổ điển 9×9Dễ: điểm 100, seed 193912","title":"Mở đề đã lưu này","note":null,"current":"true"}
+  accessible name / description of its button: {"name":"Sudoku Cổ điển 9×9 Dễ: điểm 100, seed 193912","description":"Mở đề đã lưu này"}
+  page errors: []
+  console logs: []
+  [item 4] page language after reload: vi
+  [item 4] list before: [{"id":"classic9|easy|7||||","text":"Sudoku Cổ điển 9×9Dễ: điểm 100, seed 7Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null}]
+  screenshot: shots/file-vi-item4-before.png
+  [item 4] note exact: true, title exact: true
+  [item 4] counters: {"starts":1,"progress":597,"busy":6,"cancelShown":0,"ends":1,"results":1}
+  [item 4] list after: [{"id":"stored|classic9|easy|7|rotational180|random|8||g1|r3|canonical|43fd36ab4de8d704","text":"Sudoku Cổ điển 9×9Dễ: điểm 103, seed 7","title":"Mở đề đã lưu này","note":null,"current":"true"},{"id":"classic9|easy|7||||","text":"Sudoku Cổ điển 9×9Dễ: điểm 100, seed 7Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null}]
+  screenshot: shots/file-vi-item4-after.png
+  [item 4] page errors: []
+  [item 4 supplement, two entries] page language after reload: vi
+  [item 4 supplement, two entries] list before: [{"id":"classic9|normal|8||||","text":"Sudoku Cổ điển 9×9Trung bình: điểm 300, seed 8Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null},{"id":"classic9|easy|7||||","text":"Sudoku Cổ điển 9×9Dễ: điểm 100, seed 7Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null}]
+  screenshot: shots/file-vi-item4b-before.png
+  [item 4 supplement, two entries] note exact: true, title exact: true
+  [item 4 supplement, two entries] counters: {"starts":1,"progress":597,"busy":6,"cancelShown":0,"ends":1,"results":1}
+  [item 4 supplement, two entries] list after: [{"id":"stored|classic9|easy|7|rotational180|random|8||g1|r3|canonical|43fd36ab4de8d704","text":"Sudoku Cổ điển 9×9Dễ: điểm 103, seed 7","title":"Mở đề đã lưu này","note":null,"current":"true"},{"id":"classic9|normal|8||||","text":"Sudoku Cổ điển 9×9Trung bình: điểm 300, seed 8Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null},{"id":"classic9|easy|7||||","text":"Sudoku Cổ điển 9×9Dễ: điểm 100, seed 7Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null}]
+  screenshot: shots/file-vi-item4b-after.png
+  [item 4 supplement, two entries] page errors: []
+  RESULT item1 true | item2 true | item3 true | item4 false | item4 supplement false
+    item1Detail: same givens true, generate:start 0, progress events 0, busy shown 0, 7.2 ms
+    item2Detail: 3 positions: ["Bắt đầu | Mô tả bước","Bước 1/2 | Bước 1 – Lời giải đầy đủ","Bước 2/2 | Bước 2 – Đề hoàn chỉnh Đề đầu tiên được chấm điểm"]; status "Không có bản ghi đầy đủ quá trình tạo đề này; phần phát lại chỉ hiện lời giải, cấu trúc và đề hoàn chỉnh."
+    item3Detail: title "Mở đề đã lưu này", note line absent, accessible name "Sudoku Cổ điển 9×9 Dễ: điểm 100, seed 193912", description "Mở đề đã lưu này"
+    item4Detail: note exact true, title exact true, generate:start 1, busy shown 6 (progress events 597), entries 1->2, entry at position 1 replaced in place: false, new entry note absent, new title "Mở đề đã lưu này"
+    item4bDetail: note exact true, title exact true, generate:start 1, busy shown 6 (progress events 597), entries 2->3, entry at position 2 replaced in place: false, new entry note PRESENT, new title "Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp."
+=== en, http://localhost:8080/generator/index.html ===
+  page language: en
+  generated A (easy), givens: 920037008107069500030010097000900005060000040700006000390080050006790803800350026
+  replay of freshly generated A: 8 steps; first/last: Start | Step description ... Step 7 of 7 | Step 7 – Finished puzzle
+  generated B (normal), givens: 000006090009075020610090580008050010000208000060040700073080061080920400050700000 (differs from A: true)
+  history before selecting: ["Classic Sudoku 9×9Normal: score 263, seed 206550","Classic Sudoku 9×9Easy: score 110, seed 033055"]
+  after selecting entry A: same givens right after the click (same task): true (6.8 ms), busy attribute then: false, counters after 2 s: {"starts":0,"progress":0,"busy":0,"cancelShown":0,"ends":0,"results":1}
+  screenshot: shots/http-en-item1-opened.png
+  screenshot: shots/http-en-item2-replay.png
+  replay of the opened entry: {"status":"The full generation record of this puzzle is not available; the replay shows only the solution, the structure and the finished puzzle.","statusHidden":false,"prepareButtonHidden":true,"max":"2","toggleDisabled":false,"toggleChecked":false,"steps":["Start | Step description","Step 1 of 2 | Step 1 – Full solution","Step 2 of 2 | Step 2 – Finished puzzle First rated puzzle"]}
+  screenshot: shots/http-en-item3-list.png
+  entry A after selecting: {"id":"stored|classic9|easy|535033055|rotational180|random|8||g1|r3|canonical|ca3830ca37b89df9","text":"Classic Sudoku 9×9Easy: score 110, seed 033055","title":"Open this saved puzzle","note":null,"current":"true"}
+  accessible name / description of its button: {"name":"Classic Sudoku 9×9 Easy: score 110, seed 033055","description":"Open this saved puzzle"}
+  page errors: []
+  console logs: []
+  [item 4] page language after reload: en
+  [item 4] list before: [{"id":"classic9|easy|7||||","text":"Classic Sudoku 9×9Easy: score 100, seed 7Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null}]
+  screenshot: shots/http-en-item4-before.png
+  [item 4] note exact: true, title exact: true
+  [item 4] counters: {"starts":1,"progress":597,"busy":6,"cancelShown":0,"ends":1,"results":1}
+  [item 4] list after: [{"id":"stored|classic9|easy|7|rotational180|random|8||g1|r3|canonical|43fd36ab4de8d704","text":"Classic Sudoku 9×9Easy: score 103, seed 7","title":"Open this saved puzzle","note":null,"current":"true"},{"id":"classic9|easy|7||||","text":"Classic Sudoku 9×9Easy: score 100, seed 7Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null}]
+  screenshot: shots/http-en-item4-after.png
+  [item 4] page errors: []
+  [item 4 supplement, two entries] page language after reload: en
+  [item 4 supplement, two entries] list before: [{"id":"classic9|normal|8||||","text":"Classic Sudoku 9×9Normal: score 300, seed 8Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null},{"id":"classic9|easy|7||||","text":"Classic Sudoku 9×9Easy: score 100, seed 7Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null}]
+  screenshot: shots/http-en-item4b-before.png
+  [item 4 supplement, two entries] note exact: true, title exact: true
+  [item 4 supplement, two entries] counters: {"starts":1,"progress":597,"busy":6,"cancelShown":0,"ends":1,"results":1}
+  [item 4 supplement, two entries] list after: [{"id":"stored|classic9|easy|7|rotational180|random|8||g1|r3|canonical|43fd36ab4de8d704","text":"Classic Sudoku 9×9Easy: score 103, seed 7","title":"Open this saved puzzle","note":null,"current":"true"},{"id":"classic9|normal|8||||","text":"Classic Sudoku 9×9Normal: score 300, seed 8Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null},{"id":"classic9|easy|7||||","text":"Classic Sudoku 9×9Easy: score 100, seed 7Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null}]
+  screenshot: shots/http-en-item4b-after.png
+  [item 4 supplement, two entries] page errors: []
+  RESULT item1 true | item2 true | item3 true | item4 false | item4 supplement false
+    item1Detail: same givens true, generate:start 0, progress events 0, busy shown 0, 6.8 ms
+    item2Detail: 3 positions: ["Start | Step description","Step 1 of 2 | Step 1 – Full solution","Step 2 of 2 | Step 2 – Finished puzzle First rated puzzle"]; status "The full generation record of this puzzle is not available; the replay shows only the solution, the structure and the finished puzzle."
+    item3Detail: title "Open this saved puzzle", note line absent, accessible name "Classic Sudoku 9×9 Easy: score 110, seed 033055", description "Open this saved puzzle"
+    item4Detail: note exact true, title exact true, generate:start 1, busy shown 6 (progress events 597), entries 1->2, entry at position 1 replaced in place: false, new entry note absent, new title "Open this saved puzzle"
+    item4bDetail: note exact true, title exact true, generate:start 1, busy shown 6 (progress events 597), entries 2->3, entry at position 2 replaced in place: false, new entry note PRESENT, new title "This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused."
+=== vi, http://localhost:8080/generator/index.html ===
+  page language: vi
+  generated A (easy), givens: 703080400005007000048200500016008000874105293000700610002001350000800900007030104
+  replay of freshly generated A: 8 steps; first/last: Bắt đầu | Mô tả bước ... Bước 7/7 | Bước 7 – Đề hoàn chỉnh
+  generated B (normal), givens: 000214500007300100000795030600000004028409350900000006010937000002008700006521000 (differs from A: true)
+  history before selecting: ["Sudoku Cổ điển 9×9Trung bình: điểm 300, seed 531534","Sudoku Cổ điển 9×9Dễ: điểm 100, seed 860216"]
+  after selecting entry A: same givens right after the click (same task): true (6.1 ms), busy attribute then: false, counters after 2 s: {"starts":0,"progress":0,"busy":0,"cancelShown":0,"ends":0,"results":1}
+  screenshot: shots/http-vi-item1-opened.png
+  screenshot: shots/http-vi-item2-replay.png
+  replay of the opened entry: {"status":"Không có bản ghi đầy đủ quá trình tạo đề này; phần phát lại chỉ hiện lời giải, cấu trúc và đề hoàn chỉnh.","statusHidden":false,"prepareButtonHidden":true,"max":"2","toggleDisabled":false,"toggleChecked":false,"steps":["Bắt đầu | Mô tả bước","Bước 1/2 | Bước 1 – Lời giải đầy đủ","Bước 2/2 | Bước 2 – Đề hoàn chỉnh Đề đầu tiên được chấm điểm"]}
+  screenshot: shots/http-vi-item3-list.png
+  entry A after selecting: {"id":"stored|classic9|easy|3495860216|rotational180|random|8||g1|r3|canonical|5b4d3368ed66840f","text":"Sudoku Cổ điển 9×9Dễ: điểm 100, seed 860216","title":"Mở đề đã lưu này","note":null,"current":"true"}
+  accessible name / description of its button: {"name":"Sudoku Cổ điển 9×9 Dễ: điểm 100, seed 860216","description":"Mở đề đã lưu này"}
+  page errors: []
+  console logs: []
+  [item 4] page language after reload: vi
+  [item 4] list before: [{"id":"classic9|easy|7||||","text":"Sudoku Cổ điển 9×9Dễ: điểm 100, seed 7Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null}]
+  screenshot: shots/http-vi-item4-before.png
+  [item 4] note exact: true, title exact: true
+  [item 4] counters: {"starts":1,"progress":597,"busy":6,"cancelShown":0,"ends":1,"results":1}
+  [item 4] list after: [{"id":"stored|classic9|easy|7|rotational180|random|8||g1|r3|canonical|43fd36ab4de8d704","text":"Sudoku Cổ điển 9×9Dễ: điểm 103, seed 7","title":"Mở đề đã lưu này","note":null,"current":"true"},{"id":"classic9|easy|7||||","text":"Sudoku Cổ điển 9×9Dễ: điểm 100, seed 7Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null}]
+  screenshot: shots/http-vi-item4-after.png
+  [item 4] page errors: []
+  [item 4 supplement, two entries] page language after reload: vi
+  [item 4 supplement, two entries] list before: [{"id":"classic9|normal|8||||","text":"Sudoku Cổ điển 9×9Trung bình: điểm 300, seed 8Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null},{"id":"classic9|easy|7||||","text":"Sudoku Cổ điển 9×9Dễ: điểm 100, seed 7Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null}]
+  screenshot: shots/http-vi-item4b-before.png
+  [item 4 supplement, two entries] note exact: true, title exact: true
+  [item 4 supplement, two entries] counters: {"starts":1,"progress":597,"busy":6,"cancelShown":0,"ends":1,"results":1}
+  [item 4 supplement, two entries] list after: [{"id":"stored|classic9|easy|7|rotational180|random|8||g1|r3|canonical|43fd36ab4de8d704","text":"Sudoku Cổ điển 9×9Dễ: điểm 103, seed 7","title":"Mở đề đã lưu này","note":null,"current":"true"},{"id":"classic9|normal|8||||","text":"Sudoku Cổ điển 9×9Trung bình: điểm 300, seed 8Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null},{"id":"classic9|easy|7||||","text":"Sudoku Cổ điển 9×9Dễ: điểm 100, seed 7Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null}]
+  screenshot: shots/http-vi-item4b-after.png
+  [item 4 supplement, two entries] page errors: []
+  RESULT item1 true | item2 true | item3 true | item4 false | item4 supplement false
+    item1Detail: same givens true, generate:start 0, progress events 0, busy shown 0, 6.1 ms
+    item2Detail: 3 positions: ["Bắt đầu | Mô tả bước","Bước 1/2 | Bước 1 – Lời giải đầy đủ","Bước 2/2 | Bước 2 – Đề hoàn chỉnh Đề đầu tiên được chấm điểm"]; status "Không có bản ghi đầy đủ quá trình tạo đề này; phần phát lại chỉ hiện lời giải, cấu trúc và đề hoàn chỉnh."
+    item3Detail: title "Mở đề đã lưu này", note line absent, accessible name "Sudoku Cổ điển 9×9 Dễ: điểm 100, seed 860216", description "Mở đề đã lưu này"
+    item4Detail: note exact true, title exact true, generate:start 1, busy shown 6 (progress events 597), entries 1->2, entry at position 1 replaced in place: false, new entry note absent, new title "Mở đề đã lưu này"
+    item4bDetail: note exact true, title exact true, generate:start 1, busy shown 6 (progress events 597), entries 2->3, entry at position 2 replaced in place: false, new entry note PRESENT, new title "Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp."
+##### Re-run of item 4 after fix round 1 (ONLY4=1), 2026-11-28 #####
+=== en, file:///Q:/git/sudoku/generator/index.html ===
+  [item 4] page language after reload: en
+  [item 4] list before: [{"id":"classic9|easy|7||||","text":"Classic Sudoku 9×9Easy: score 100, seed 7Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null}]
+  screenshot: shots/fix1-file-en-item4-before.png
+  [item 4] note exact: true, title exact: true
+  [item 4] counters: {"starts":1,"progress":597,"busy":6,"cancelShown":0,"ends":1,"results":1}
+  [item 4] list after: [{"id":"stored|classic9|easy|7|rotational180|random|8||g1|r3|canonical|43fd36ab4de8d704","text":"Classic Sudoku 9×9Easy: score 103, seed 7","title":"Open this saved puzzle","note":null,"current":"true"}]
+  screenshot: shots/fix1-file-en-item4-after.png
+  [item 4] page errors: []
+  [item 4 supplement, two entries] page language after reload: en
+  [item 4 supplement, two entries] list before: [{"id":"classic9|normal|8||||","text":"Classic Sudoku 9×9Normal: score 300, seed 8Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null},{"id":"classic9|easy|7||||","text":"Classic Sudoku 9×9Easy: score 100, seed 7Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null}]
+  screenshot: shots/fix1-file-en-item4b-before.png
+  [item 4 supplement, two entries] note exact: true, title exact: true
+  [item 4 supplement, two entries] counters: {"starts":1,"progress":597,"busy":6,"cancelShown":0,"ends":1,"results":1}
+  [item 4 supplement, two entries] list after: [{"id":"classic9|normal|8||||","text":"Classic Sudoku 9×9Normal: score 300, seed 8Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null},{"id":"stored|classic9|easy|7|rotational180|random|8||g1|r3|canonical|43fd36ab4de8d704","text":"Classic Sudoku 9×9Easy: score 103, seed 7","title":"Open this saved puzzle","note":null,"current":"true"}]
+  screenshot: shots/fix1-file-en-item4b-after.png
+  [item 4 supplement, two entries] page errors: []
+  screenshot: shots/fix1-file-en-other-during.png
+  [other request during] shown seed 99, counters {"starts":2,"progress":100,"busy":8,"cancelShown":0,"ends":1,"results":1}
+  [other request during] list: ["stored|classic9|easy|99|rotational180|random|8||g1|r3|canonical|4fc8e95e7aa08a6d | Classic Sudoku 9×9Easy: score 99, seed 99","classic9|easy|7|||| | Classic Sudoku 9×9Easy: score 100, seed 7Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model."]
+  [other request during] page errors: []
+    other request (during): PASS - rows 2, seed 7 row kept true, seed 99 row present true, shown seed 99
+  screenshot: shots/fix1-file-en-other-after.png
+  [other request after] shown seed 99, counters {"starts":2,"progress":697,"busy":12,"cancelShown":0,"ends":2,"results":1}
+  [other request after] list: ["stored|classic9|easy|99|rotational180|random|8||g1|r3|canonical|4fc8e95e7aa08a6d | Classic Sudoku 9×9Easy: score 99, seed 99","stored|classic9|easy|7|rotational180|random|8||g1|r3|canonical|43fd36ab4de8d704 | Classic Sudoku 9×9Easy: score 103, seed 7"]
+  [other request after] page errors: []
+    other request (after): PASS - rows 2, seed 7 row kept true, seed 99 row present true, shown seed 99
+  RESULT item1 undefined | item2 undefined | item3 undefined | item4 true | item4 supplement true
+    item1Detail: undefined
+    item2Detail: undefined
+    item3Detail: undefined
+    item4Detail: note exact true, title exact true, generate:start 1, busy shown 6 (progress events 597), entries 1->1, entry at position 1 replaced in place: true, new entry note absent, new title "Open this saved puzzle"
+    item4bDetail: note exact true, title exact true, generate:start 1, busy shown 6 (progress events 597), entries 2->2, entry at position 2 replaced in place: true, new entry note absent, new title "Open this saved puzzle"
+=== vi, file:///Q:/git/sudoku/generator/index.html ===
+  [item 4] page language after reload: vi
+  [item 4] list before: [{"id":"classic9|easy|7||||","text":"Sudoku Cổ điển 9×9Dễ: điểm 100, seed 7Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null}]
+  screenshot: shots/fix1-file-vi-item4-before.png
+  [item 4] note exact: true, title exact: true
+  [item 4] counters: {"starts":1,"progress":597,"busy":6,"cancelShown":0,"ends":1,"results":1}
+  [item 4] list after: [{"id":"stored|classic9|easy|7|rotational180|random|8||g1|r3|canonical|43fd36ab4de8d704","text":"Sudoku Cổ điển 9×9Dễ: điểm 103, seed 7","title":"Mở đề đã lưu này","note":null,"current":"true"}]
+  screenshot: shots/fix1-file-vi-item4-after.png
+  [item 4] page errors: []
+  [item 4 supplement, two entries] page language after reload: vi
+  [item 4 supplement, two entries] list before: [{"id":"classic9|normal|8||||","text":"Sudoku Cổ điển 9×9Trung bình: điểm 300, seed 8Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null},{"id":"classic9|easy|7||||","text":"Sudoku Cổ điển 9×9Dễ: điểm 100, seed 7Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null}]
+  screenshot: shots/fix1-file-vi-item4b-before.png
+  [item 4 supplement, two entries] note exact: true, title exact: true
+  [item 4 supplement, two entries] counters: {"starts":1,"progress":597,"busy":6,"cancelShown":0,"ends":1,"results":1}
+  [item 4 supplement, two entries] list after: [{"id":"classic9|normal|8||||","text":"Sudoku Cổ điển 9×9Trung bình: điểm 300, seed 8Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null},{"id":"stored|classic9|easy|7|rotational180|random|8||g1|r3|canonical|43fd36ab4de8d704","text":"Sudoku Cổ điển 9×9Dễ: điểm 103, seed 7","title":"Mở đề đã lưu này","note":null,"current":"true"}]
+  screenshot: shots/fix1-file-vi-item4b-after.png
+  [item 4 supplement, two entries] page errors: []
+  RESULT item1 undefined | item2 undefined | item3 undefined | item4 true | item4 supplement true
+    item1Detail: undefined
+    item2Detail: undefined
+    item3Detail: undefined
+    item4Detail: note exact true, title exact true, generate:start 1, busy shown 6 (progress events 597), entries 1->1, entry at position 1 replaced in place: true, new entry note absent, new title "Mở đề đã lưu này"
+    item4bDetail: note exact true, title exact true, generate:start 1, busy shown 6 (progress events 597), entries 2->2, entry at position 2 replaced in place: true, new entry note absent, new title "Mở đề đã lưu này"
+=== en, http://localhost:8080/generator/index.html ===
+  [item 4] page language after reload: en
+  [item 4] list before: [{"id":"classic9|easy|7||||","text":"Classic Sudoku 9×9Easy: score 100, seed 7Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null}]
+  screenshot: shots/fix1-http-en-item4-before.png
+  [item 4] note exact: true, title exact: true
+  [item 4] counters: {"starts":1,"progress":597,"busy":6,"cancelShown":0,"ends":1,"results":1}
+  [item 4] list after: [{"id":"stored|classic9|easy|7|rotational180|random|8||g1|r3|canonical|43fd36ab4de8d704","text":"Classic Sudoku 9×9Easy: score 103, seed 7","title":"Open this saved puzzle","note":null,"current":"true"}]
+  screenshot: shots/fix1-http-en-item4-after.png
+  [item 4] page errors: []
+  [item 4 supplement, two entries] page language after reload: en
+  [item 4 supplement, two entries] list before: [{"id":"classic9|normal|8||||","text":"Classic Sudoku 9×9Normal: score 300, seed 8Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null},{"id":"classic9|easy|7||||","text":"Classic Sudoku 9×9Easy: score 100, seed 7Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null}]
+  screenshot: shots/fix1-http-en-item4b-before.png
+  [item 4 supplement, two entries] note exact: true, title exact: true
+  [item 4 supplement, two entries] counters: {"starts":1,"progress":597,"busy":6,"cancelShown":0,"ends":1,"results":1}
+  [item 4 supplement, two entries] list after: [{"id":"classic9|normal|8||||","text":"Classic Sudoku 9×9Normal: score 300, seed 8Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","title":"This entry stores the seed and settings, not the puzzle. Generating it again uses the current generator and rating model, so the puzzle, difficulty level or score may change. A compatible cached result may be reused.","note":"Made by an earlier version; selecting this entry generates the puzzle again with the current generator and rating model.","current":null},{"id":"stored|classic9|easy|7|rotational180|random|8||g1|r3|canonical|43fd36ab4de8d704","text":"Classic Sudoku 9×9Easy: score 103, seed 7","title":"Open this saved puzzle","note":null,"current":"true"}]
+  screenshot: shots/fix1-http-en-item4b-after.png
+  [item 4 supplement, two entries] page errors: []
+  RESULT item1 undefined | item2 undefined | item3 undefined | item4 true | item4 supplement true
+    item1Detail: undefined
+    item2Detail: undefined
+    item3Detail: undefined
+    item4Detail: note exact true, title exact true, generate:start 1, busy shown 6 (progress events 597), entries 1->1, entry at position 1 replaced in place: true, new entry note absent, new title "Open this saved puzzle"
+    item4bDetail: note exact true, title exact true, generate:start 1, busy shown 6 (progress events 597), entries 2->2, entry at position 2 replaced in place: true, new entry note absent, new title "Open this saved puzzle"
+=== vi, http://localhost:8080/generator/index.html ===
+  [item 4] page language after reload: vi
+  [item 4] list before: [{"id":"classic9|easy|7||||","text":"Sudoku Cổ điển 9×9Dễ: điểm 100, seed 7Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null}]
+  screenshot: shots/fix1-http-vi-item4-before.png
+  [item 4] note exact: true, title exact: true
+  [item 4] counters: {"starts":1,"progress":597,"busy":6,"cancelShown":0,"ends":1,"results":1}
+  [item 4] list after: [{"id":"stored|classic9|easy|7|rotational180|random|8||g1|r3|canonical|43fd36ab4de8d704","text":"Sudoku Cổ điển 9×9Dễ: điểm 103, seed 7","title":"Mở đề đã lưu này","note":null,"current":"true"}]
+  screenshot: shots/fix1-http-vi-item4-after.png
+  [item 4] page errors: []
+  [item 4 supplement, two entries] page language after reload: vi
+  [item 4 supplement, two entries] list before: [{"id":"classic9|normal|8||||","text":"Sudoku Cổ điển 9×9Trung bình: điểm 300, seed 8Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null},{"id":"classic9|easy|7||||","text":"Sudoku Cổ điển 9×9Dễ: điểm 100, seed 7Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null}]
+  screenshot: shots/fix1-http-vi-item4b-before.png
+  [item 4 supplement, two entries] note exact: true, title exact: true
+  [item 4 supplement, two entries] counters: {"starts":1,"progress":597,"busy":6,"cancelShown":0,"ends":1,"results":1}
+  [item 4 supplement, two entries] list after: [{"id":"classic9|normal|8||||","text":"Sudoku Cổ điển 9×9Trung bình: điểm 300, seed 8Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","title":"Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.","note":"Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.","current":null},{"id":"stored|classic9|easy|7|rotational180|random|8||g1|r3|canonical|43fd36ab4de8d704","text":"Sudoku Cổ điển 9×9Dễ: điểm 103, seed 7","title":"Mở đề đã lưu này","note":null,"current":"true"}]
+  screenshot: shots/fix1-http-vi-item4b-after.png
+  [item 4 supplement, two entries] page errors: []
+  RESULT item1 undefined | item2 undefined | item3 undefined | item4 true | item4 supplement true
+    item1Detail: undefined
+    item2Detail: undefined
+    item3Detail: undefined
+    item4Detail: note exact true, title exact true, generate:start 1, busy shown 6 (progress events 597), entries 1->1, entry at position 1 replaced in place: true, new entry note absent, new title "Mở đề đã lưu này"
+    item4bDetail: note exact true, title exact true, generate:start 1, busy shown 6 (progress events 597), entries 2->2, entry at position 2 replaced in place: true, new entry note absent, new title "Mở đề đã lưu này"

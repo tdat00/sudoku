@@ -213,13 +213,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 00:27 to 06:20 +07:00, 5 h 53 min wall, of which about 4 h 40 min waiting for the owner overnight (developer's own: 00:27 to 00:57, fix round 01:23 to 01:34) |
+| Waiting for rulings | about 4 h 50 min (pack author's fix rule 01:17 to 01:22; owner's answer to Q-IG5-9 01:25 to 06:07) |
+| Agent id, model | `d5569498-6aad-461b-b460-2df399c0dc5c`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 63 calls; 7,683,518 input, 47,667 output, 7,335,455 cache-read (developer). Browser-check helper `69d20cec-3a94-41ad-b768-01f0bcae90cf`: 42 calls; 3,691,424 input, 44,286 output, 3,508,824 cache-read, 125.02 AI credits |
+| AI credits | 208.03 |
+| Questions and rulings | No developer `QUESTION:`. Deviations accepted by SA-Opus (old quoted texts in `design.md` and the `SG.history` row of both developer guides updated; N-9 extended). B-2 browser check (headless Edge by an orchestrator helper, accepted by SA-Opus with conditions): first run item 4 FAIL x4 (older entry added on top instead of replaced in place); SA-Opus gave the fix rule (`6535a8cf`), item 2 settled by TD-7. The fix needed a quick-set re-run: owner question Q-IG5-9, answered (a) (reserve of five, `ae8f7ff2`, `327736d2`) |
+| Fix rounds | 1 (in-place replacement via `sameRecipe`, two tests) |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 48 paths`; `VERIFY-T10c-E0-T10c-cmp` `E0 EQUAL 55 keys`; `VERIFY-T10c-H520-T10c-merge` all 520 unchanged; `VERIFY-G/P-T10c` before the fix 0 failed (kept as `verify-qs-prefix1-*`); quick-set reserve use 1 on the fixed tree: Generator 8 shards 0 failed (2439, 59, 159, 108, 1801, 75, 160, 70), 480.3 s; Player 3002 passed, 109.7 s; B-2 browser check 16 of 16 pass after the fix (`manual-check.md`, `browser-check.txt`, `shots/`), no page errors; FMT ok |
+| Commit | the commit "improve-generating-v5 T10c: History v2: restore without regeneration, notes and guides" |
+| Issues and named items | N-9 extended. Allowance: E0-T10c 555.2 s of 1,280; H520-T10c 276.1 of 750; quick-set reserve 590 of 5,500 (use 1 of 5) |

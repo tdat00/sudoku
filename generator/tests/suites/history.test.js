@@ -411,15 +411,16 @@
   // an app double and the real language packs. The copy gets its own SG object and fragment list, so the
   // host's `SG.history`, its locale fragments and its list stay as they were.
   describe('history: the panel says which entries were made by an earlier version (MS17a)', function () {
-    var EN_NOTE = 'Made by an earlier version; selecting this entry regenerates the puzzle using the ' +
-      'current rating model.';
-    var EN_TITLE = 'History stores the seed and settings, not the puzzle. Regeneration uses the current ' +
-      'rating model, so the puzzle, difficulty level or score may change. A compatible cached result may ' +
-      'be reused.';
-    var VI_NOTE = 'Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng mô hình tính điểm hiện tại.';
-    var VI_TITLE = 'Lịch sử lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, đề, mức độ khó hoặc ' +
-      'điểm có thể thay đổi theo mô hình tính điểm hiện tại. Có thể dùng lại kết quả trong bộ nhớ đệm ' +
-      'nếu còn phù hợp.';
+    var EN_NOTE = 'Made by an earlier version; selecting this entry generates the puzzle again with the ' +
+      'current generator and rating model.';
+    var EN_TITLE = 'This entry stores the seed and settings, not the puzzle. Generating it again uses the ' +
+      'current generator and rating model, so the puzzle, difficulty level or score may change. A ' +
+      'compatible cached result may be reused.';
+    var VI_NOTE = 'Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính ' +
+      'điểm hiện tại.';
+    var VI_TITLE = 'Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình ' +
+      'tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả ' +
+      'trong bộ nhớ đệm nếu còn phù hợp.';
 
     function fakeDom() {
       function text(value) {
@@ -473,7 +474,10 @@
       };
     }
 
-    /** The panel of a private copy of history.js: the `saved` entries and the `current` rating version. */
+    /**
+     * The panel of a private copy of history.js: the `saved` entries (a version-1 list) or the `stored` ones
+     * (made by `H.entryOf`, a version-2 list), never both, and the `current` rating version.
+     */
     function startPanel(options) {
       var node = SG.test.node;
       if (!node) SG.test.skip('needs the file system (Node only)');
@@ -481,6 +485,13 @@
       var initial = {};
       if (options.saved) {
         initial[H.LEGACY_STORAGE_KEY] = JSON.stringify({ version: 1, entries: options.saved });
+      }
+      if (options.stored) {
+        initial[H.STORAGE_KEY] = JSON.stringify({ version: 2, entries: options.stored.map(function (e) {
+          var c = JSON.parse(JSON.stringify(e));
+          delete c.id;
+          return c;
+        }) });
       }
       var storage = fakeStorage(initial);
       var sg = Object.assign({}, SG);
@@ -493,9 +504,13 @@
       expect(sg.localeFragments.length).toBe(1);
       var handlers = {};
       var generated = [];
+      var shown = [];
+      var unavailable = 0;
       var app = {
         on: function (name, fn) { handlers[name] = fn; return function () { delete handlers[name]; }; },
         generate: function (overrides) { generated.push(overrides); },
+        showResult: function (result) { shown.push(result); return true; },
+        markTraceUnavailable: function () { unavailable++; return true; },
         toast: function () {}
       };
       expect(sg.history.init(app)).toBe(true);
@@ -503,6 +518,8 @@
       return {
         handlers: handlers,
         generated: generated,
+        shown: shown,
+        unavailable: function () { return unavailable; },
         rows: function () { return list.children; },
         openOf: function (row) { return row.children[0]; },
         removeOf: function (row) { return row.children[1]; },
@@ -655,6 +672,111 @@
         panel.removeOf(panel.rows()[0]).click();
         expect(seeds(panel.stored())).toEqual(['2', '3']);
         expect(notes(panel)).toEqual([false, true]);
+      });
+    });
+
+    describe('history: a stored puzzle opens as it was saved (T10c)', function () {
+      it('selecting a stored puzzle shows it without generating', function () {
+        ready();
+        var r = realResult('classic9', 'easy', 3);
+        withPanel({ current: 3, stored: [H.entryOf(r)] }, function (panel) {
+          expect(panel.rows().length).toBe(1);
+          panel.openOf(panel.rows()[0]).click();
+          expect(panel.generated.length).toBe(0);
+          expect(panel.shown.length).toBe(1);
+          expect(Array.from(panel.shown[0].givens)).toEqual(Array.from(r.givens));
+          expect(panel.unavailable()).toBe(1);
+          expect(panel.openOf(panel.rows()[0]).attrs['aria-current']).toBe('true');
+        });
+      });
+
+      it('a stored puzzle has no earlier-version note and its own title', function () {
+        ready();
+        withPanel({ current: 3, stored: [H.entryOf(realResult('classic9', 'easy', 3))] }, function (panel) {
+          expect(panel.noteOf(panel.rows()[0])).toBeNull();
+          expect(panel.openOf(panel.rows()[0]).attrs.title).toBe('Open this saved puzzle');
+          SG.i18n.setLocale('vi');
+          panel.handlers.locale();
+          expect(panel.noteOf(panel.rows()[0])).toBeNull();
+          expect(panel.openOf(panel.rows()[0]).attrs.title).toBe('Mở đề đã lưu này');
+        });
+      });
+
+      it('a recipe is generated again and shows the new note', function () {
+        ready();
+        withPanel({ current: 3, saved: [legacy('1')] }, function (panel) {
+          expect(panel.noteOf(panel.rows()[0]).textContent).toBe(EN_NOTE);
+          panel.openOf(panel.rows()[0]).click();
+          expect(panel.generated.length).toBe(1);
+          expect(panel.shown.length).toBe(0);
+        });
+      });
+
+      it('an opened recipe that comes back stored is replaced in place', function () {
+        ready();
+        var r2 = SG.pipeline.run({ variantId: 'classic9', difficulty: 'hard', seed: 2,
+          symmetry: 'rotational180', digOrder: 'random', maxAttempts: 8, trace: 'off' }, null);
+        withPanel({ current: 3, saved: [legacy('1'), legacy('2')] }, function (panel) {
+          panel.openOf(panel.rows()[1]).click();
+          expect(panel.generated.length).toBe(1);
+          panel.handlers.result({ result: r2 });
+          var stored = panel.stored();
+          expect(stored.length).toBe(2);
+          expect(stored.map(function (e) { return e.kind; })).toEqual([undefined, 'stored']);
+          expect(seeds(stored)).toEqual(['1', '2']);
+          expect(panel.rows().length).toBe(2);
+        });
+      });
+
+      it('an opened recipe without its default fields is replaced in place', function () {
+        ready();
+        var bare = { variantId: 'classic9', requested: 'easy', level: 'easy', seed: '7', clues: 30,
+          score: 100, variantOptions: {} };
+        var r7 = SG.pipeline.run({ variantId: 'classic9', difficulty: 'easy', seed: 7, trace: 'off' }, null);
+        withPanel({ current: 3, saved: [bare] }, function (panel) {
+          panel.openOf(panel.rows()[0]).click();
+          panel.handlers.result({ result: r7 });
+          var stored = panel.stored();
+          expect(stored.length).toBe(1);
+          expect(stored[0].kind).toBe('stored');
+          expect(stored[0].seed).toBe('7');
+          expect(panel.rows().length).toBe(1);
+          expect(panel.noteOf(panel.rows()[0])).toBeNull();
+        });
+      });
+
+      it('a result of another request does not replace the opened recipe', function () {
+        ready();
+        var bare = { variantId: 'classic9', requested: 'easy', level: 'easy', seed: '7', clues: 30,
+          score: 100, variantOptions: {} };
+        var r8 = SG.pipeline.run({ variantId: 'classic9', difficulty: 'easy', seed: 8, trace: 'off' }, null);
+        withPanel({ current: 3, saved: [bare] }, function (panel) {
+          panel.openOf(panel.rows()[0]).click();
+          panel.handlers.result({ result: r8 });
+          var stored = panel.stored();
+          expect(seeds(stored)).toEqual(['8', '7']);
+          expect(stored[0].kind).toBe('stored');
+          expect(panel.rows().length).toBe(2);
+          expect(panel.noteOf(panel.rows()[0])).toBeNull();
+          expect(panel.noteOf(panel.rows()[1]).textContent).toBe(EN_NOTE);
+        });
+      });
+
+      it('a stored entry that cannot be restored is removed', function () {
+        ready();
+        var r = realResult('classic9', 'easy', 3);
+        var wrong = r.solution.slice();
+        wrong[0] = r.solution[1];
+        wrong[1] = r.solution[0];
+        var damaged = H.entryOf(Object.assign({}, r, { solution: wrong }));
+        withPanel({ current: 3, stored: [damaged] }, function (panel) {
+          expect(panel.rows().length).toBe(1);
+          panel.openOf(panel.rows()[0]).click();
+          expect(panel.rows().length).toBe(0);
+          expect(panel.stored()).toEqual([]);
+          expect(panel.generated.length).toBe(0);
+          expect(panel.shown.length).toBe(0);
+        });
       });
     });
   });

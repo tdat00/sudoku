@@ -103,9 +103,11 @@ This version changes what a level means and the generation (rating v3), so a lin
 version may regenerate a different puzzle, the puzzles an older version cached are dropped once, and the scores already
 stored in the history are not re-rated (what
 changed in the stored data is in the [developer guide](DEVELOPERGUIDE.md#cache-and-pre-generation)). The history
-keeps only the recipe (seed and settings), not the puzzle: an entry that does not say which rating version made
-it, or that was made by an earlier one, carries the note "Made by an earlier version", because selecting it
-generates the recipe again with the current rating model.
+now keeps the puzzles themselves: an entry saved since this version opens exactly the puzzle it saved, without
+generating it again; its replay shows the solution, the structure and the finished puzzle, but not the original
+step-by-step generation record. An entry saved by an older version keeps only its recipe (seed and settings): if it
+does not say which rating version made it, or was made by an earlier one, it carries the note "Made by an earlier
+version", because selecting it generates the puzzle again with the current generator and rating model.
 
 ## Generator features
 
@@ -140,10 +142,10 @@ generates the recipe again with the current rating model.
   points and its share of the score, then the empty cells, and a Total equal to the score; the Generation steps
   tab shows the same table for every step, so at the last step its Total is the score of the Summary.
 - **Generated puzzles list** — every puzzle you make is saved in the browser (up to 100, newest first) and shown
-  on the left as "variant" and "level: score, seed"; click one to open it again (the puzzle is generated again
-  from its seed and settings with the current rating model; an entry made by an earlier version, or one that does
-  not record its version, says "Made by an earlier version" and may give a different puzzle), remove one, or clear
-  the list.
+  on the left as "variant" and "level: score, seed";   click one to open it again (a puzzle saved by this version
+    opens as it was saved, without being generated again; an entry saved by an older version is generated again from
+    its seed and settings with the current generator and rating model, says "Made by an earlier version" and may
+    give a different puzzle), remove one, or clear the list.
 - **Bilingual interface** (English / Vietnamese), switched without a reload; every string, including the
   solving techniques and the variant rules, exists in both languages.
 - **Guaranteed result** — exactly one solution (checked by a separate solver), the requested level (a score in its
@@ -231,8 +233,8 @@ included.
 `?v=classic9&d=master&seed=42&lang=vi&auto=1` always gives the same puzzle. The **Maximum attempts** option
 (Advanced options) is the same number as `attempts`. Until you type one it follows the board you choose; a number
 you type is kept for every board, in the address bar and after a reload, and emptying the field makes it follow the
-board again. A puzzle that is opened again from the history list, rebuilt from a cached copy or exported again is
-generated with the number it was made with, so an older puzzle of a large board made with 8 attempts is made with 8
+board again. A puzzle that is generated again from an older history entry (to open, print or export it) or rebuilt from a
+cached copy is generated with the number it was made with, so an older puzzle of a large board made with 8 attempts is made with 8
 again, and the field then shows that number as your own. Settings saved by an older version that hold 8 are read as
 the default, because they cannot be told from a deliberately chosen 8; entering 8 again makes it an explicit choice,
 kept for every board. Settings are also kept in the
