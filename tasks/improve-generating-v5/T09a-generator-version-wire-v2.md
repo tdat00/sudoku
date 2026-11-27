@@ -78,8 +78,14 @@ changes; old version-1 wires (the saved replay fixtures) are still read.
 6. Export `GENERATOR_VERSION`, `SUPPORTED_GENERATOR_VERSIONS` and `WIRE_VERSION` in the `pipeline` object (after
    `FULL_TRACE_MAX_CELLS`).
 7. Tests: the Tests table, in `pipeline.test.js` `describe('pipeline: generator version and wire v2 (T09a)', ...)`.
-   Existing assertions this task updates, and no other: in `pipeline: the PuzzleResult (design.md 13.9) > has
-   exactly the fields of the contract` (`pipeline.test.js:866-869`) the expected list becomes `['attempts', 'config',
+   Existing assertions this task updates, and no other: in `pipeline: configuration > fills in the defaults and fixes
+   the seed` (`pipeline.test.js:786-791`) the expected literal gains `generatorVersion: P.GENERATOR_VERSION` as its
+   last key; in `keeps what the caller chose, and does not change the object it was given` (`:798-808`)
+   `expect(cfg).toEqual(before);` becomes
+   `expect(cfg).toEqual(Object.assign({}, before, { generatorVersion: P.GENERATOR_VERSION }));` and
+   `expect(given).toEqual(before);` stays (the constant, not 1, so that T18a needs no edit here); in `pipeline: the
+   PuzzleResult (design.md 13.9) > has exactly the fields of the contract` (`pipeline.test.js:866-869`) the expected
+   list becomes `['attempts', 'config',
    'digLog', 'exact', 'generatorVersion', 'givens', 'model', 'rating', 'seed', 'solution', 'target', 'timed',
    'timings', 'warnings', 'work']` (the two new keys in sorted order, every existing key kept);
    `pipeline.test.js:1208` `expect(wire.v).toBe(1);` becomes
@@ -129,7 +135,7 @@ changes; old version-1 wires (the saved replay fixtures) are still read.
 
 | Test file | Case name | Input | Expected |
 |---|---|---|---|
-| `generator/tests/suites/pipeline.test.js` | `the configuration carries the current generator version by default` | `P.normalizeConfig({ variantId: 'classic4', seed: 1 })` | `generatorVersion` 1 (`P.GENERATOR_VERSION`) |
+| `generator/tests/suites/pipeline.test.js` | `the configuration carries the current generator version by default` | `P.normalizeConfig({ variantId: 'classic4', difficulty: 'veryEasy', seed: 1 })` (classic4 offers only `veryEasy`, `classic.js:56`) | `generatorVersion` 1 (`P.GENERATOR_VERSION`) |
 | same | `tests may ask for version 2` | the same with `generatorVersion: 2` | `generatorVersion` 2 |
 | same | `an unsupported version is refused` | `generatorVersion` each of `0, 3, '1', 1.5, null` | throws code `pipeline.invalidOption` |
 | same | `a result carries its generator version and is not timed` | `P.run({ variantId: 'classic4', difficulty: 'veryEasy', seed: 1, trace: 'off' })` | `generatorVersion` 1, `timed` false |
