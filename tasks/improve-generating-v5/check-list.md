@@ -84,7 +84,7 @@ named dependency or approval is in place.
 | §4.1 Contract classes E0, E1, V2 | T02a (records), T02b (`e0`, `e1`, `noop`), T03a (`boundary`); gates of T04 to T20b |
 | §4.2 Harness, request protocol, IG-S-D2/D5 mapping | T01, T02a, T02b, T02c, T03a |
 | §4.3 Kernel gate, fresh seeds, cohorts, admission profile | T01 (seeds, kernel table), T02c (`plain`, `stats`), T03b (campaign), T04 to T08, T13a, T13b, T14b, T14c |
-| §4.4 N1 / N2 / N3 / N6 / N4 | T04 / T05 / T08 / T06, T07 / T13a, T13b |
+| §4.4 N1 / N2 / N3 / N6 / N4 | T04 / T05 / T08 (not merged, Q-IG5-8 (a)) / T06, T07 / T13a, T13b |
 | §4.5 Versions, wire v2, cache 4, history v2, print/export, Player | T09a, T09b, T10a, T10b, T10c, T11, T12 |
 | §4.6 Staging, solver hooks, B1, S7-tail, activation | T15, T16, T17a, T17b, T18a, T18b |
 | §4.7 Checkpoints, deadline, clock policy | T19a, T19b, T20a, T20b |
@@ -102,6 +102,7 @@ named dependency or approval is in place.
 | §5.1 Q-IG5-0 | this pack's location and branch |
 | §5.1 Q-IG5-1 / Q-IG5-2 / Q-IG5-3 / Q-IG5-4 | whole pack / T15 to T18b / T19a to T20b / T22a, T22b, T23 |
 | §5.1 Q-IG5-7 (the N1 exception to the gate of §4.3) | T04 (T04-B02) |
+| §5.1 Q-IG5-8 (N3 not merged under the gate of §4.3) | T08 (T08-B02; evidence and `candidate.patch` only) |
 | §5.1 S-OD7 | T23 keeps Killer Hard and Expert hidden |
 | §5.3 TD-1 / TD-2 / TD-3 / TD-4 / TD-5 | T17a, T17b / T03a (known-bad), T13a, T13b / T14b, T14c / T01, T04 to T08, T13b / T16 |
 | §5.3 TD-6 / TD-7 / TD-8 / TD-9 / TD-10 | T15 to T18a / T10b, T10c / T02b / T01 / T19a, T19b, T20a |
@@ -346,6 +347,7 @@ Copied from `docs/improve-generating/plan.md` §5 (sources there); plan §§5.2 
 | Q-IG5-3 (a) | Anytime result at the 120 s guard, independent of any pool, request-wall deadline in every mode (decides OD-S2) | owner | 2026-11-27 | `a9a013da` | T19a to T20b |
 | Q-IG5-4 (a) | One complete requalification after every approved change, under its priced manifest, then publication after acceptance with the `PERF_TARGETS` alignment | owner | 2026-11-27 | `a9a013da` | T22a to T23 |
 | Q-IG5-7 (b) | N1 merged as a one-time exception; its Killer Hell 2 target recorded as failed (wall 1.079); later kernels keep the rule of plan 4.3 | owner | 2026-11-27 | `806ef940` | T04 (T04-B02); N2, N3, N4 and N6 unchanged |
+| Q-IG5-8 (a) | N3 not merged (mega16 Nightmare 1.084 < 1.10 on its full 20-slot cohort); the code is kept as `evidence/T08/candidate.patch` | owner | 2026-11-27 | `fab92987` | T08 (T08-B02); later tasks run on a tree without N3 |
 | S-OD7 (difficulty-v3) | Killer Hard and Expert withheld until a later calibration | owner | recorded there | — | T23 |
 
 Plan-author answers in force (plan §5.2, copied): IG-S-Q03 to IG-S-Q27 as listed in plan v4 section 7 (`7761da17`;
@@ -381,6 +383,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 | N-5 | Pricing input for the `BND` families of the campaign: preparation projection 24.666 s, one comparison about 6.5 s (4,043 cases, sharded), F6 used 31.981 s | 24.666 s; 6.5 s | SA-Opus, pricing of `campaign.json` (T03b) |
 | N-6 | N1 kernel gate `FAIL` on Killer Hell 2 (T04 `stats.txt`): merged as a one-time owner exception, Q-IG5-7 (b) (`806ef940`), with Killer Hell 2 recorded as failed; the rule of plan 4.3 stays for every other kernel. Killer Hell 2's target rested on one slow analysis seed (2090100668: finned fish 45.4 % of solver time, N1 1.44); ten fresh slots imply about 11 % (an inference) | wall: sohei 1.801, Killer Hell 2 1.079, mega16 1.266; controls 1.005 to 1.031 | decided (owner); T14b profiles Killer Hell 2 on the source with N1 |
 | N-7 | T04's two pinned fish positions are one state (calls 58 and 60, the two finned finders on the same candidates), both `null`; non-null Findings are covered by `BND` (72 fish cases) and `E0`. T08 step 1 pins two distinct classic9 states instead | W 184 and 240 | accepted (T04 ruling) |
+| N-8 | N3 kernel gate `FAIL` on mega16 Nightmare (T08 `stats.txt`): not merged (Q-IG5-8 (a), `fab92987`); the code is kept as `H/evidence/T08/candidate.patch` (it lacks the second "Ownership." replacement of T08 step 6, to apply if N3 is ever proposed again, on fresh seeds); `SG.model.peerMatrix` does not exist on the tree | wall: Greater-Than Nightmare 1.174, mega16 Nightmare 1.066 (10 slots), 1.084 (20); controls 1.024 to 1.218 | decided (owner); a later plan only |
 | | | | |
 | | | | |
 

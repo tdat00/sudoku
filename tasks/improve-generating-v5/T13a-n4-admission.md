@@ -17,7 +17,8 @@ built (T13b); otherwise it is recorded as "not built" with its numbers, and nobo
 
 ## Authority and fixed points
 
-- Plan §4.4 N4 item 1: admission on the source at the entry of T13a (after T12, including T08), against a test-side
+- Plan §4.4 N4 item 1: admission on the source at the entry of T13a (after T12; T08's commit has no N3 code,
+  Q-IG5-8 (a)), against a test-side
   candidate containing the complete journal design of item 2, timed on Killer Hell 2 pilot seeds with the journal
   overhead included; both arms with the same provenance changes; no result of the old count-only N4/n4a replay
   counts; below 1.15 the task records "not built". Item 2 (the design, below). §4.3 (ABBA ratio).

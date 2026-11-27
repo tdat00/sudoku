@@ -144,8 +144,8 @@ outside the scope; a recorded decision would change. Never decide such a point y
 
 | ID | Criterion | How it is verified | Evidence |
 |---|---|---|---|
-| T08-B01 | No puzzle, rating, hint or step changes | `E0`, `H520`, quick sets | `H/evidence/T08/e0.txt`, `h520/` |
-| T08-B02 | The N3 targets get faster by the frozen rule | `KGATE T08 N3` `PASS` | `H/evidence/T08/stats.txt` |
+| T08-B01 | No puzzle, rating, hint or step changes (shown on the candidate; nothing of it is merged) | `E0`, `H520`, quick sets | `H/evidence/T08/e0.txt`, `h520/` |
+| T08-B02 | The N3 targets get faster by the frozen rule; not met: Greater-Than Nightmare `PASS`, mega16 Nightmare `FAIL` after its extension, so N3 is not merged (Q-IG5-8 (a), `fab92987`) and T08 closes with its evidence and `candidate.patch` only | `KGATE T08 N3` (`STATS`: `FAIL`, exit 1) | `H/evidence/T08/stats.txt`; the gate paragraph of `H/evidence/T08/report.md` |
 
 ### Technical
 

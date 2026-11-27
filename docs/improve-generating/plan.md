@@ -10,8 +10,9 @@
   the verdict on every audit claim and item and the evidence of both SAs.
 - **Base commit:** `a9a013da` on branch `improve-generating` (the analyses are at `607edac9`). Production code is
   identical to `main` at `1cfc810c` (rating-v3, post-MS18e, frozen difficulty-v3 catalogue).
-- **Owner decisions:** Q-IG5-1 to Q-IG5-4 are decided, and Q-IG5-7 (b) merges N1 as a one-time exception to the
-  kernel gate (4.3); see Decisions (5.1). The later owner gates are named open items (section 9).
+- **Owner decisions:** Q-IG5-1 to Q-IG5-4 are decided; Q-IG5-7 (b) merges N1 as a one-time exception to the kernel
+  gate (4.3) and Q-IG5-8 (a) keeps that gate for N3, which is not merged; see Decisions (5.1). The later owner gates
+  are named open items (section 9).
 - **Labels:** **V** verified (code at the base, a frozen record or a kept measurement); **A** assumption, projection or
   recommendation. A factor `2.0x` is reference time divided by new time.
 
@@ -36,7 +37,7 @@ of `docs/difficulty-v3/limits-v3.md` do not change. Every returned canonical puz
 | Item | What | Where |
 |---|---|---|
 | Harness | A test-side differential, boundary and timing harness on the current source | 4.2; T01 to T03 |
-| N1, N2, N3, N6 | Equal-result kernels: finned-fish pruning, Leftovers geometry plan, ALS-XZ pair phase, Greater-Than geometry sharing | 4.4; T04 to T08 |
+| N1, N2, N3, N6 | Equal-result kernels: finned-fish pruning, Leftovers geometry plan, ALS-XZ pair phase (not merged: Q-IG5-8 (a)), Greater-Than geometry sharing | 4.4; T04 to T08 |
 | N4 (conditional) | forcingChain to forcingChainLong graph and adjacency reuse, completed-only with a guard-prefix journal, if admitted | 4.4; T13 |
 | Provenance | `generatorVersion`, wire v2, cache schema 4, history v2 with stored puzzles, print and export restore, Player provenance | 4.5; T09 to T12 |
 | Admission profile | The profile of the faster engine that admits or refuses every conditional item | 4.3; T14 |
@@ -155,7 +156,8 @@ SA-Astra's independent pairs agree in direction (N1 to N3: sohei 2.28x, Jigsaw 1
 time; ranks can change): inside budget mega16 Nightmare (12.7 s of 30), jigsaw9 Nightmare (5.6 of 10), samurai Hell 2
 (17.2 of 30), Greater-Than Normal (3.1 of 10), Greater-Than Expert (5.5 of 10), diagonalX Expert (8.6 of 10); at the
 edge sohei Nightmare (29.8 of 30); over Killer Hell 2 (about 11.3 of 10) and Greater-Than Nightmare (29.5 of 10). These
-whole-stack scenarios inherit that unproved N4 performance assumption. They must be recomputed on the accepted bundle;
+whole-stack scenarios inherit that unproved N4 performance assumption, and they include N3, which is not merged
+(Q-IG5-8 (a)). They must be recomputed on the accepted bundle;
 "six old p95-rank requests inside budget" is not a six-cell qualification result. Only the requalification decides.
 
 ## 4. Design
@@ -280,7 +282,8 @@ frozen now, before any confirmation run (the analyses' timings were pilots):
 - **Pass:** every target reaches its threshold and every control 0.95, on wall and CPU; identity-only cells are E0-equal.
   A kernel that fails is not merged; the developer stops with a QUESTION for the pack author. One owner exception,
   Q-IG5-7 (b) (5.1): N1 is merged although its Killer Hell 2 target failed (wall 1.079, CPU 1.071, below 1.15 and
-  outside the extension band), recorded as failed; every other kernel keeps this rule. The seed-base constant is
+  outside the extension band), recorded as failed; every other kernel keeps this rule. Under it N3 is not merged
+  (Q-IG5-8 (a): mega16 Nightmare 1.084 on its full 20-slot cohort). The seed-base constant is
   a technical selection of the SAs.
 - **Admission profile (T14):** on the source after T13, the p50 and p95-rank requests of the nine cells of 3.1 plus
   Killer Master and Nightmare and two Hell 1 requests, attributed by finder, stage and kernel. A conditional item is
@@ -305,7 +308,9 @@ charges since the previous choice, its units and its two sorted cell lists, then
 the charges one by one through `spendLeftover` (same check positions, same cap point), interleaved with the unchanged
 `leftoverConclusion` on the planned choices in the original order. Findings never share plan arrays.
 
-**N3, ALS-XZ pair phase (T08; `tech-als.js:400-501`).** The records keep exactly `cells`, `digits` and `occurrences`.
+**N3, ALS-XZ pair phase (T08; `tech-als.js:400-501`).** Not merged: its kernel gate failed on mega16 Nightmare
+(Q-IG5-8 (a)); the code is kept as `generator/tests/artifacts/improve-generating-v5/evidence/T08/candidate.patch`.
+The design was: the records keep exactly `cells`, `digits` and `occurrences`.
 Let `m = maskOf(a) & maskOf(b)`, where `maskOf` reads private storage filled during enumeration (a parallel array or a
 WeakMap), not a new public record property. Test `(m & (m - 1)) === 0` after the unchanged pair charge, and iterate the
 common digits in ascending order (the order of the sorted common list); `sees` uses a byte peer matrix (a helper in
@@ -326,12 +331,14 @@ built once per sign model.
 - T07: `withSigns` (`greater-than.js:106-123`) uses the derivation. Keyed by geometry: the DFS workspace
   (`dfs-solver.js:26-76`) with a lease (a workspace in use is never handed to a nested or concurrent call, which gets
   its own; its `model` is set per call), the tech-basic geometry, the techniques' complete-unit table and the fish info
-  (N3's peer matrix, T08, uses the same key). Per model: constraints plans and their extension data, tech-ineq analyses,
-  combo tables and anything that reads signs or cages. Killer does not derive (its cage units change incidence).
+  (N3's peer matrix would have used the same key; N3 is not merged). Per model: constraints plans and their extension
+  data, tech-ineq analyses, combo tables and anything that reads signs or cages. Killer does not derive (its cage units
+  change incidence).
 
 **N4, graph and adjacency reuse (T13, conditional; `tech-chain.js:1272-1287, 1664-1680, 1706-1755`).**
 
-1. *Admission first:* admission runs on the source at T13 entry, after T12 and including T08, against a test-side
+1. *Admission first:* admission runs on the source at T13 entry, after T12 and including T08's commit (which has no
+   N3 code: Q-IG5-8 (a)), against a test-side
    candidate containing the complete journal design below, timed on Killer Hell 2 pilot seeds with the journal overhead
    included. Both arms include the same provenance changes. No result from the old count-only N4/n4a replay satisfies
    this admission. Below 1.15 the task records "not built" with its numbers and ends.
@@ -558,8 +565,8 @@ B1 adds no text: its refusals use the existing `tooHard` texts.
 - The Player shares the core engine: every kernel is E0, so its hints and solver output do not change; the Player's
   complete quick set runs in every task that touches `core/`.
 - Determinism: a request gives the same puzzle on every machine; a timed result is the stated exception.
-- Memory: the N2 plan per geometry and complete-unit table, the N3 peer matrix per geometry, the shared N6 geometry,
-  one N4 entry per solve; all keyed weakly and released with their keys.
+- Memory: the N2 plan per geometry and complete-unit table, the shared N6 geometry (no N3 peer matrix: N3 is not
+  merged), one N4 entry per solve; all keyed weakly and released with their keys.
 - Documents, in the task that changes the behaviour, in both languages: finder headers (tech-als, tech-fish,
   tech-subset, tech-chain), `generator/design.md` (caches, versions, B1, S7, S6), `DEVELOPERGUIDE.md` and
   `DEVELOPERGUIDE.vn.md` (versions, wire v2, history v2, cache 4, exchange provenance, solver hooks, full-grid tail,
@@ -589,6 +596,7 @@ Only the owner can amend these; the last column says how plan v5 applies them.
 | Q-IG5-3 | (a): the anytime (time-limited) result at the 120 s guard, in phase 2, independent of any pool, with the request-wall deadline in the single-worker and main-thread modes as well | owner (Discord ai-ws-2) | 2026-11-27 | `a9a013da` (as above) | In force: T19, T20; decides OD-S2; extends IG-S-Q02 |
 | Q-IG5-4 | (a): one complete requalification under the unchanged protocol after the closure of every approved change, under its separately priced and approved manifest, then publication of the passing cells after the owner's acceptance, with the `PERF_TARGETS` alignment under the new-cell rule | owner (Discord ai-ws-2) | 2026-11-27 | `a9a013da` (as above) | In force: T22, T23 |
 | Q-IG5-7 | (b): N1 merged as a one-time exception; its Killer Hell 2 target recorded as failed (wall 1.079); later kernels keep the rule | owner (Discord ai-ws-2) | 2026-11-27 | `806ef940` (full question and answer text in `clarifications.md` there) | In force: T04 (evidence `H/evidence/T04/stats.txt`); an exception to the pass rule of 4.3 (IG-S-Q20), which stays in force for N2, N3, N4 and N6 |
+| Q-IG5-8 | (a): N3 not merged (mega16 Nightmare 1.084 < 1.10 on its full 20-slot cohort); the code is kept as `evidence/T08/candidate.patch` | owner (Discord ai-ws-2) | 2026-11-27 | `fab92987` (full question and answer text in `clarifications.md` there) | In force: T08 closes with its evidence only (`H/evidence/T08/stats.txt`); the pass rule of 4.3 applies unchanged |
 | OD-S1 (plan v4) | A new generator-algorithm version for the changed search | owner | 2026-11-27 | `a9a013da` | **Decided by Q-IG5-2 (a)** |
 | OD-S2 (plan v4) | At the time guard, return the best validated puzzle with a warning (S6) | owner | 2026-11-27 | `a9a013da` | **Decided by Q-IG5-3 (a)** |
 | S-OD7 (difficulty-v3) | Killer Hard and Expert withheld until a later calibration; no weight change inside v3 | owner | recorded in difficulty-v3 | — | Kept: speed re-offers nothing |
@@ -620,8 +628,8 @@ Decided by SA-Opus and SA-Astra on 2026-11-27 (round-1 documents at `607edac9`; 
 
 ### 5.4 Later owner gates
 
-No owner question is open: Q-IG5-1 to Q-IG5-4 and Q-IG5-7 are decided (5.1). The later owner gates are named open
-items (section 9): the priced manifests of 8.3 (the foundation self-checks, the validation campaign after T03, the
+No owner question is open: Q-IG5-1 to Q-IG5-4, Q-IG5-7 and Q-IG5-8 are decided (5.1). The later owner gates are named
+open items (section 9): the priced manifests of 8.3 (the foundation self-checks, the validation campaign after T03, the
 qualification before T22; O-8), the pool's enablement only if T14 admits a pool item (O-1), and the Hell 1 route after
 T21 (O-2).
 
@@ -701,7 +709,7 @@ conditional task, T13, is recorded and skipped if its admission fails.
 | T05 | N2 Leftovers plan with interleaved charge replay, focused tests | S/M | T04 | T-2, T-3 (Leftovers), T-4, T-5, T-6 (N2) |
 | T06 | Geometry identity and model derivation API in `model.js`, no caller yet | M | T05 | T-2, T-4, T-5, T-7 (derive equals create) |
 | T07 | Greater-Than adoption, geometry-keyed scratch with the DFS lease, memory note | M | T06 | T-2, T-4, T-5, T-6 (N6), T-7 |
-| T08 | N3 ALS-XZ pair phase, private masks, geometry-keyed peer matrix, header text, focused tests | S/M | T07 | T-2, T-3 (ALS, record limits), T-4, T-5 (record shape test unchanged), T-6 (N3) |
+| T08 | N3 ALS-XZ pair phase, private masks, geometry-keyed peer matrix, header text, focused tests (gate failed; not merged, Q-IG5-8 (a)) | S/M | T07 | T-2, T-3 (ALS, record limits), T-4, T-5 (record shape test unchanged), T-6 (N3) |
 | T09 | `generatorVersion`, wire v2 with the v1 decoder, cache schema 4, developer guides | M | T03 | T-2 (puzzles unchanged), T-4, T-5, T-8, T-13 |
 | T10 | History v2: stored entries, conversion, restore on selection, notes and texts (4.10), byte measurement, user guides | M | T09 | T-4, T-5, T-8, T-13, B-2 |
 | T11 | History-backed print and export restore; provenance in Generator exports | S/M | T10 | T-5, T-8, T-13, B-2 |
