@@ -249,7 +249,13 @@ locked re-run without a priced amendment approved by the owner. When a task's co
 `QUICK-G-<ID>`/`QUICK-P-<ID>` run and the family's remainder cannot cover a complete new run, that run is reported as
 superseded (never relabelled as final), the developer runs the affected suites as development checks (4.4), and the
 orchestrator's `VERIFY-G-<ID>` and `VERIFY-P-<ID>` on the final code are the quick-set evidence; if one of them
-fails, a new complete run needs a priced amendment.
+fails, or the code changes after them (a fix round), the fixed tree takes one unit of the owner's **quick-set
+reserve** (Q-IG5-9 (a): five units, each one complete Generator set of eight shards and one Player set, 1,100 s):
+the orchestrator runs the literal `argv` of the task's `VERIFY-G-<ID>` and `VERIFY-P-<ID>` on the fixed tree,
+renames the earlier outputs `verify-qs-prefix<n>-*`, and logs the use in `H/evidence/allowance.json`
+(`manifests.quickSetReserve`: task, reason, seconds and outputs). The reserve covers quick sets only, never `E0`,
+`H520`, `KGATE` or any other locked or file-only family; once it is spent, a further quick set needs a new priced
+amendment.
 
 Before a locked run the task **stops and reports** when the manifest is not approved, when the command is not listed
 in it, or when its admitted bound exceeds the remaining approved allowance (`H/evidence/allowance.json`, kept by the
@@ -351,6 +357,7 @@ Copied from `docs/improve-generating/plan.md` §5 (sources there); plan §§5.2 
 | Q-IG5-4 (a) | One complete requalification after every approved change, under its priced manifest, then publication after acceptance with the `PERF_TARGETS` alignment | owner | 2026-11-27 | `a9a013da` | T22a to T23 |
 | Q-IG5-7 (b) | N1 merged as a one-time exception; its Killer Hell 2 target recorded as failed (wall 1.079); later kernels keep the rule of plan 4.3 | owner | 2026-11-27 | `806ef940` | T04 (T04-B02); N2, N3, N4 and N6 unchanged |
 | Q-IG5-8 (a) | N3 not merged (mega16 Nightmare 1.084 < 1.10 on its full 20-slot cohort); the code is kept as `evidence/T08/candidate.patch` | owner | 2026-11-27 | `fab92987` | T08 (T08-B02); later tasks run on a tree without N3 |
+| Q-IG5-9 (a) | A reserve of five quick sets for fix rounds (5 x 1,100 s = 5,500 s), each use logged in `allowance.json` with its task and reason | owner | 2026-11-28 | the commit that records the answer | 4.5 (the reserve rule); first use T10c |
 | S-OD7 (difficulty-v3) | Killer Hard and Expert withheld until a later calibration | owner | recorded there | — | T23 |
 
 Plan-author answers in force (plan §5.2, copied): IG-S-Q03 to IG-S-Q27 as listed in plan v4 section 7 (`7761da17`;

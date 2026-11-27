@@ -600,6 +600,7 @@ Only the owner can amend these; the last column says how plan v5 applies them.
 | Q-IG5-4 | (a): one complete requalification under the unchanged protocol after the closure of every approved change, under its separately priced and approved manifest, then publication of the passing cells after the owner's acceptance, with the `PERF_TARGETS` alignment under the new-cell rule | owner (Discord ai-ws-2) | 2026-11-27 | `a9a013da` (as above) | In force: T22, T23 |
 | Q-IG5-7 | (b): N1 merged as a one-time exception; its Killer Hell 2 target recorded as failed (wall 1.079); later kernels keep the rule | owner (Discord ai-ws-2) | 2026-11-27 | `806ef940` (full question and answer text in `clarifications.md` there) | In force: T04 (evidence `H/evidence/T04/stats.txt`); an exception to the pass rule of 4.3 (IG-S-Q20), which stays in force for N2, N3, N4 and N6 |
 | Q-IG5-8 | (a): N3 not merged (mega16 Nightmare 1.084 < 1.10 on its full 20-slot cohort); the code is kept as `evidence/T08/candidate.patch` | owner (Discord ai-ws-2) | 2026-11-27 | `fab92987` (full question and answer text in `clarifications.md` there) | In force: T08 closes with its evidence only (`H/evidence/T08/stats.txt`); the pass rule of 4.3 applies unchanged |
+| Q-IG5-9 | (a): a reserve of five quick sets for fix rounds, 5 x (Generator 910 s + Player 190 s) = 5,500 s, each use logged in `allowance.json` with its task and reason | owner (Discord ai-ws-2) | 2026-11-28 | `ae8f7ff2` | In force: a priced amendment of the campaign (8.3) for quick sets only; first use T10c; check-list 4.5 states the rule |
 | OD-S1 (plan v4) | A new generator-algorithm version for the changed search | owner | 2026-11-27 | `a9a013da` | **Decided by Q-IG5-2 (a)** |
 | OD-S2 (plan v4) | At the time guard, return the best validated puzzle with a warning (S6) | owner | 2026-11-27 | `a9a013da` | **Decided by Q-IG5-3 (a)** |
 | S-OD7 (difficulty-v3) | Killer Hard and Expert withheld until a later calibration; no weight change inside v3 | owner | recorded in difficulty-v3 | — | Kept: speed re-offers nothing |
@@ -631,7 +632,7 @@ Decided by SA-Opus and SA-Astra on 2026-11-27 (round-1 documents at `607edac9`; 
 
 ### 5.4 Later owner gates
 
-No owner question is open: Q-IG5-1 to Q-IG5-4, Q-IG5-7 and Q-IG5-8 are decided (5.1). The later owner gates are named
+No owner question is open: Q-IG5-1 to Q-IG5-4 and Q-IG5-7 to Q-IG5-9 are decided (5.1). The later owner gates are named
 open items (section 9): the priced manifests of 8.3 (the foundation self-checks, the validation campaign after T03, the
 qualification before T22; O-8), the pool's enablement only if T14 admits a pool item (O-1), and the Hell 1 route after
 T21 (O-2).
