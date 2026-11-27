@@ -207,7 +207,14 @@ command exits 2 for a command-level failure (invalid input, an exception), so `-
 existing script run with `-AllowExit1` whose crash would also exit 1 (the replay checks of T18a) counts as its
 documented outcome only when its output shows the documented difference lines. Record every
 such line in the task's evidence (`H/evidence/<ID>/runs.txt`). A command that reaches 540 s, or a run that would
-exceed its approved manifest allowance, is not retried, shortened or relabelled: stop and report.
+exceed its approved manifest allowance, is not retried, shortened or relabelled: stop and report. A locked invocation
+that exits non-zero during its setup (loading its source, applying patches or probes, reading its inputs), before
+its first request, position, fork or slot starts, and writes no output file, is a **setup failure**, not a run: its
+lock line and message go to `runs.txt`, its seconds count as used in `allowance.json`, and once its cause is fixed
+the same `argv` may run once more, in manifest order, when the family's remainder covers its bound, without an
+amendment; the final report names the failure, its cause and the fix. A second setup failure of that invocation, or
+any failure after work started (a request or slot begun, an output written, the 540 s kill), stops for a
+`QUESTION:`; such a command is never repeated without a priced amendment approved by the owner.
 
 ### 4.5 Owner-approved manifests (plan 8.3)
 
@@ -234,7 +241,11 @@ exists, for example T20a) and, where the task changes app files, `VERIFY-G-<ID>`
 Generator shards and the Player set, as `QS-G` and `QS-P`); T03b step 2 lists them. A verification copy whose
 `argv` writes a file of the task (the `--difference` descriptor of a `-cmp` copy) must leave it byte-identical: the
 orchestrator records the file's SHA-256 before the copy and compares it after; a change fails the verification. No
-locked re-run without a priced amendment approved by the owner.
+locked re-run without a priced amendment approved by the owner. When a task's code changes after its own
+`QUICK-G-<ID>`/`QUICK-P-<ID>` run and the family's remainder cannot cover a complete new run, that run is reported as
+superseded (never relabelled as final), the developer runs the affected suites as development checks (4.4), and the
+orchestrator's `VERIFY-G-<ID>` and `VERIFY-P-<ID>` on the final code are the quick-set evidence; if one of them
+fails, a new complete run needs a priced amendment.
 
 Before a locked run the task **stops and reports** when the manifest is not approved, when the command is not listed
 in it, or when its admitted bound exceeds the remaining approved allowance (`H/evidence/allowance.json`, kept by the
