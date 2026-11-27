@@ -66,7 +66,14 @@ that the history (T10b) stores snapshots with the same, tested encoding.
 4. `SG.cache` gains `encodeData: encode` and `decodeData: decode` (after `deserialize`); the API list of the header
    gains "encodeData(value) / decodeData(value) (the JSON-safe codec of `serialize`, shared with the history)".
 5. Existing assertions this task updates, and no other: `cache.test.js:659` `expect(C.VERSION).toBe(3);` becomes
-   `toBe(4)`, and `cache.test.js:670` `expect(stored(storage).version).toBe(3);` becomes `toBe(4)`.
+   `toBe(4)`, and `cache.test.js:670` `expect(stored(storage).version).toBe(3);` becomes `toBe(4)`. Two test inputs
+   change too, because the cache now refuses a configuration that does not normalize and samurai `easy` is hidden
+   (samurai offers `veryEasy`, `normal`, `hard`, `expert` and `master`, `multigrid.js:321`): in `cache:
+   serialisation`, the `CASES` entry `{ variantId: 'samurai', difficulty: 'easy', seed: 5, trace: 'full' }` (`:426`)
+   and the `config` of `re-applies the trace verbosity of the request (the downgrade rule included)` (`:492`) use
+   `difficulty: 'veryEasy'`; every assertion stays (samurai's 369 cells still exceed `FULL_TRACE_MAX_CELLS`, 300, so
+   the downgrade rule is still exercised). No product path is affected: `putResult` and `entryResult` already require
+   a configuration that normalizes (`cache.js:833-834` and `:845-846` at `d8202ca9`).
 6. Tests of the Tests table in `cache.test.js`: a nested `describe('schema 4 and the provenance in the key (T09b)',
    ...)` placed at the end of `describe('cache: version 3 and the complete classification (MS17b)', ...)`
    (`:624`), so that it uses that block's `beforeEach`, `EASY`, `runOnce` and `wireOf`, and the file's helpers
@@ -86,7 +93,10 @@ that the history (T10b) stores snapshots with the same, tested encoding.
    - `generator/design.md` §13.7 (`:1790`): "the cache schema is 3 too" becomes "the cache schema is 4"; §14.3, row
      `sg.cache.v1`: "`{ version: 3, entries:" becomes "`{ version: 4, entries:" and "(version 3 = rating v3, MS17b:"
      becomes "(version 4 = the generator and rating versions in the key, improve-generating-v5; version 3 = rating
-     v3, MS17b:".
+     v3, MS17b:". §15.2, the `cache.test.js` row: before the row's closing `|`, append "; since improve-generating-v5
+     (T09b) the schema 4: the generator and rating versions in the key, an older list purged, a time-limited or
+     unversioned result refused on write and on read, and the shared data codec". §18's MS17b row ("Rating and cache
+     version 3") stays as the dated record it is.
 
 ## Tests
 

@@ -131,6 +131,9 @@ named dependency or approval is in place.
 - JavaScript: 2-space indent, single quotes, semicolons; at most 110 characters per line in `core/js/**` and
   `generator/js/**`; English comments only where the code is hard to follow; classic scripts on `SG` (no `import`,
   `export` or `require` in `core/js` and `generator/js`); harness files under `H` are Node CommonJS (`.cjs`).
+  `FMT` checks a changed file in full: a line over 110 characters that already existed in a file the task changes is
+  re-wrapped in the same task, changing only spaces and line breaks (no token, value or text changes, even where the
+  task says the code must not change), and the final report lists each such line with its old line number.
 - Every shown string goes through `SG.i18n.t()` and exists in English and Vietnamese, with the exact texts of the task.
 - Colours only in `core/css/tokens*.css`. Links between pages are relative paths to the page.
 - A new file in `core/js/**` must be added in the same task to: `generator/index.html`, `generator/tests.html`,
