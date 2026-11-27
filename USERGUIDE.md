@@ -238,7 +238,8 @@ the default, because they cannot be told from a deliberately chosen 8; entering 
 kept for every board. Settings are also kept in the
 browser's `localStorage`, never sent anywhere: `sg.prefs.v1` (language, theme, text size, reduced motion, the
 colour-blind symbol), `sg.lastConfig.v1` (the last options), `sg.cache.v1` (up to 20 recently generated puzzles,
-so that the same puzzle opens at once), `sg.history.v1` (the list of generated puzzles on the left, up to 100). A
+so that the same puzzle opens at once), `sg.history.v2` (the list of generated puzzles on the left, up to 100; a
+list an older version kept under `sg.history.v1` is read once and left as it was). A
 link that names a puzzle parameter wins over the stored options. If storage is blocked, the page keeps everything
 in memory for the session.
 

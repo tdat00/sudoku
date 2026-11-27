@@ -36,7 +36,7 @@ named dependency or approval is in place.
 - [x] T08 N3: ALS-XZ pair phase (depends on: T07): [`T08-n3-als-xz-pair-phase.md`](T08-n3-als-xz-pair-phase.md)
 - [x] T09a `generatorVersion` and result wire v2 (depends on: T08): [`T09a-generator-version-wire-v2.md`](T09a-generator-version-wire-v2.md)
 - [x] T09b Cache schema 4 and the shared data codec (depends on: T09a): [`T09b-cache-schema-4.md`](T09b-cache-schema-4.md)
-- [ ] T10a History v2: the version-2 store and its one-time migration (depends on: T09b): [`T10a-history-v2-store-migration.md`](T10a-history-v2-store-migration.md)
+- [x] T10a History v2: the version-2 store and its one-time migration (depends on: T09b): [`T10a-history-v2-store-migration.md`](T10a-history-v2-store-migration.md)
 - [ ] T10b History v2: stored snapshots, validation and restore (depends on: T10a): [`T10b-history-v2-snapshots.md`](T10b-history-v2-snapshots.md)
 - [ ] T10c History v2: restore without regeneration, notes and guides (depends on: T10b): [`T10c-history-v2-restore.md`](T10c-history-v2-restore.md)
 - [ ] T11 History-backed print and export; export provenance (depends on: T10c): [`T11-print-export-provenance.md`](T11-print-export-provenance.md)
@@ -408,7 +408,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 | T08 | 2026-11-27 18:59 | 2026-11-27 21:08 | 2 h 9 min | 268.04 | see git log (improve-generating-v5 T08; not merged) |
 | T09a | 2026-11-27 21:10 | 2026-11-27 22:03 | 53 min | 148.97 | see git log (improve-generating-v5 T09a) |
 | T09b | 2026-11-27 22:04 | 2026-11-27 22:54 | 50 min | 169.49 | see git log (improve-generating-v5 T09b) |
-| T10a | | | | | |
+| T10a | 2026-11-27 22:55 | 2026-11-27 23:36 | 41 min | 130.99 | see git log (improve-generating-v5 T10a) |
 | T10b | | | | | |
 | T10c | | | | | |
 | T11 | | | | | |

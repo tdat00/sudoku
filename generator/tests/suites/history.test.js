@@ -175,7 +175,7 @@
         var e = H.entryOf(r);
         var old = Object.assign({}, JSON.parse(JSON.stringify(e)), { at: 1234, cells: 81 });
         var other = Object.assign(entry('9'), { id: 'an old id', at: 99, cells: 81 });
-        storage.map.set(H.STORAGE_KEY, JSON.stringify({ version: 1, entries: [old, other] }));
+        storage.map.set(H.LEGACY_STORAGE_KEY, JSON.stringify({ version: 1, entries: [old, other] }));
         var list = H.createList({ storage: storage });
         var read = list.list();
         expect(seeds(read)).toEqual(['3', '9']);
@@ -226,7 +226,7 @@
         JSON.stringify({ version: 1, entries: [{ id: 5 }, null, entry('ok'), entry('ok', 2)] })
       ].forEach(function (text, i) {
         var storage = fakeStorage();
-        storage.map.set(H.STORAGE_KEY, text);
+        storage.map.set(H.LEGACY_STORAGE_KEY, text);
         var list = H.createList({ storage: storage });
         expect(seeds(list.list())).toEqual(i === 3 ? ['ok'] : []);
       });
@@ -261,7 +261,7 @@
   });
 
   // The producer's marker (MS17a, R22): an optional `ratingVersion`, copied from the result that made the
-  // entry and never made up; the envelope stays version 1 and the marker is not part of the recipe.
+  // entry and never made up; the envelope is version 2 since T10a and the marker is not part of the recipe.
   describe('history: the rating version of an entry (MS17a)', function () {
     it('copies the version the result states: the real producer, an older one and a future one', function () {
       ready();
@@ -295,7 +295,7 @@
       list.add(marked(entry('b'), 1));
       list.add(marked(entry('c'), 99));
       var written = JSON.parse(storage.map.get(H.STORAGE_KEY));
-      expect([written.version, H.VERSION, H.STORAGE_KEY]).toEqual([1, 1, 'sg.history.v1']);
+      expect([written.version, H.VERSION, H.STORAGE_KEY]).toEqual([2, 2, 'sg.history.v2']);
       expect(versionsOf(written.entries)).toEqual([99, 1, 2]);
       expect(versionsOf(H.createList({ storage: storage }).list())).toEqual([99, 1, 2]);
       var real = H.entryOf(realResult('classic9', 'easy', 3));
@@ -310,7 +310,7 @@
       var storage = fakeStorage();
       var saved = { version: 1, entries: [legacy('5'), legacy('4')] };
       saved.entries.forEach(function (e) { expect('ratingVersion' in e).toBe(false); });
-      storage.map.set(H.STORAGE_KEY, JSON.stringify(saved));
+      storage.map.set(H.LEGACY_STORAGE_KEY, JSON.stringify(saved));
       var list = H.createList({ storage: storage });
       var read = list.list();
       expect(seeds(read)).toEqual(['5', '4']);
@@ -330,7 +330,7 @@
         var bad = ['2', 2.5, 0, -3, null, true, [2], { v: 2 }, ''];
         var entries = bad.map(function (value, i) { return marked(legacy('m' + i), value); });
         entries.push(marked(legacy('ok'), 3));
-        storage.map.set(H.STORAGE_KEY, JSON.stringify({ version: 1, entries: entries }));
+        storage.map.set(H.LEGACY_STORAGE_KEY, JSON.stringify({ version: 1, entries: entries }));
         var list = H.createList({ storage: storage });
         var read = list.list();
         expect(read.length).toBe(bad.length + 1);
@@ -393,7 +393,7 @@
       function () {
         ready();
         var entries = [marked(legacy('a'), 2)];
-        [0, 2, 99].forEach(function (version) {
+        [0, 1, 99].forEach(function (version) {
           var storage = fakeStorage();
           storage.map.set(H.STORAGE_KEY, JSON.stringify({ version: version, entries: entries }));
           expect(H.createList({ storage: storage }).list()).toEqual([]);
@@ -478,7 +478,9 @@
       if (!node) SG.test.skip('needs the file system (Node only)');
       var dom = fakeDom();
       var initial = {};
-      if (options.saved) initial[H.STORAGE_KEY] = JSON.stringify({ version: 1, entries: options.saved });
+      if (options.saved) {
+        initial[H.LEGACY_STORAGE_KEY] = JSON.stringify({ version: 1, entries: options.saved });
+      }
       var storage = fakeStorage(initial);
       var sg = Object.assign({}, SG);
       delete sg.history;
@@ -823,5 +825,79 @@
         expect(entry.maxAttempts).toBe(r.config.maxAttempts);
         expect(H.overridesOf(entry).maxAttempts).toBe(8);
       });
+  });
+
+  // T10a: the store is version 2 under `sg.history.v2`; a version-1 list is read once and never touched again.
+  describe('history: the version-2 store and the migration (T10a)', function () {
+    function legacyText() {
+      return JSON.stringify({ version: 1, entries: [legacy('5'), legacy('4')] });
+    }
+
+    it('the version-1 list is read once, written as version 2 and kept', function () {
+      ready();
+      var text = legacyText();
+      var storage = fakeStorage();
+      storage.map.set(H.LEGACY_STORAGE_KEY, text);
+      var list = H.createList({ storage: storage });
+      expect(seeds(list.list())).toEqual(['5', '4']);
+      var written = JSON.parse(storage.map.get(H.STORAGE_KEY));
+      expect([written.version, written.entries.length]).toEqual([2, 2]);
+      expect(list.persistent()).toBe(true);
+      expect(storage.map.get(H.LEGACY_STORAGE_KEY)).toBe(text);
+    });
+
+    it('an empty version-2 list is not filled from version 1', function () {
+      ready();
+      var storage = fakeStorage();
+      storage.map.set(H.LEGACY_STORAGE_KEY, legacyText());
+      storage.map.set(H.STORAGE_KEY, JSON.stringify({ version: 2, entries: [] }));
+      expect(H.createList({ storage: storage }).list()).toEqual([]);
+    });
+
+    it('a failed migration write keeps the version-1 data', function () {
+      ready();
+      var text = legacyText();
+      var storage = fakeStorage();
+      storage.map.set(H.LEGACY_STORAGE_KEY, text);
+      storage.failing = true;
+      var list = H.createList({ storage: storage });
+      expect(seeds(list.list())).toEqual(['5', '4']);
+      expect(list.persistent()).toBe(false);
+      expect(storage.map.get(H.LEGACY_STORAGE_KEY)).toBe(text);
+      expect(storage.map.has(H.STORAGE_KEY)).toBe(false);
+    });
+
+    it('a custom key reads a legacy store only when one is named', function () {
+      ready();
+      var storage = fakeStorage();
+      storage.map.set('sg.history.v1', legacyText());
+      storage.map.set('k1', JSON.stringify({ version: 1, entries: [legacy('7')] }));
+      expect(H.createList({ storage: storage, key: 'k2' }).list()).toEqual([]);
+      expect(seeds(H.createList({ storage: storage, key: 'k3', legacyKey: 'k1' }).list())).toEqual(['7']);
+      expect(storage.map.has('k2')).toBe(false);
+    });
+
+    it('a version-1 write after the migration changes nothing', function () {
+      ready();
+      var storage = fakeStorage();
+      storage.map.set(H.LEGACY_STORAGE_KEY, legacyText());
+      var list = H.createList({ storage: storage });
+      expect(seeds(list.list())).toEqual(['5', '4']);
+      storage.map.set(H.LEGACY_STORAGE_KEY, JSON.stringify({ version: 1, entries: [legacy('9')] }));
+      expect(seeds(list.list())).toEqual(['5', '4']);
+      expect(seeds(H.createList({ storage: storage }).list())).toEqual(['5', '4']);
+    });
+
+    it('entries in and out are copies, also in memory', function () {
+      ready();
+      [null, fakeStorage()].forEach(function (storage) {
+        var list = H.createList({ storage: storage });
+        var e = entry('a');
+        list.add(e);
+        e.variantOptions.x = 1;
+        list.list()[0].variantOptions.y = 2;
+        expect(list.list()[0].variantOptions).toEqual({});
+      });
+    });
   });
 })();

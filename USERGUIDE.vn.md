@@ -235,7 +235,8 @@ bản cũ lưu mà giữ số 8 được hiểu là dùng mặc định vì khô
 lại 8 sẽ giữ số đó như một lựa chọn tường minh, cho mọi bàn. Các thiết lập còn được lưu trong
 `localStorage` của trình duyệt, không bao giờ gửi đi đâu: `sg.prefs.v1` (ngôn ngữ, giao diện, cỡ chữ, giảm chuyển
 động, ký hiệu hỗ trợ người mù màu), `sg.lastConfig.v1` (các tùy chọn gần nhất), `sg.cache.v1` (tối đa 20 đề vừa
-tạo, để cùng một đề mở ra ngay), `sg.history.v1` (danh sách các đề đã tạo ở bên trái, tối đa 100). Liên kết có nêu
+tạo, để cùng một đề mở ra ngay), `sg.history.v2` (danh sách các đề đã tạo ở bên trái, tối đa 100; danh sách do
+phiên bản cũ hơn giữ trong `sg.history.v1` được đọc một lần và để nguyên). Liên kết có nêu
 tham số của đề thì được ưu tiên hơn các tùy chọn đã lưu. Nếu bị chặn lưu trữ, trang giữ mọi thứ trong bộ nhớ trong
 suốt phiên.
 

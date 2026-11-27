@@ -1,12 +1,14 @@
 /**
  * Puzzle history `SG.history`: every generated puzzle is added to a list kept in `localStorage` (key
- * `sg.history.v1`, newest first, at most 100) and shown in the left panel (`#history-root`). An entry holds
- * what the list and the export picker show (variant, level, seed, clues, score) and the configuration that
- * rebuilds the puzzle; its `id` (`keyOf`) is derived from those fields when the list is read, not stored.
- * An entry may also hold `ratingVersion`, the `rating.ratingVersion` of the result it was made from (a
- * positive integer, never the current version; it is display data, not part of the key or of the recipe). The
- * panel says "made by an earlier version" for an entry without it or with a smaller one than the current
- * `SG.difficulty.RATING_VERSION`, because no puzzle is stored, only its recipe.
+ * `sg.history.v2`, newest first, at most 100) and shown in the left panel (`#history-root`). A list an older
+ * version kept under `sg.history.v1` is read once, when no version-2 list exists, written as version 2 and
+ * never written back or removed; an empty version-2 list stays empty. Entries that enter or leave the list
+ * are copies. An entry holds what the list and the export picker show (variant, level, seed, clues, score)
+ * and the configuration that rebuilds the puzzle; its `id` (`keyOf`) is derived from those fields when the
+ * list is read, not stored. An entry may also hold `ratingVersion`, the `rating.ratingVersion` of the result
+ * it was made from (a positive integer, never the current version; it is display data, not part of the key
+ * or of the recipe). The panel says "made by an earlier version" for an entry without it or with a smaller
+ * one than the current `SG.difficulty.RATING_VERSION`, because no puzzle is stored, only its recipe.
  * Picking one regenerates it from its recipe with the current rating model (the result cache serves it at
  * once when it holds a compatible one); an entry made by an earlier version may give another puzzle.
  * `entryOf`, `keyOf` and `createList` are pure data/storage (no DOM; storage access is guarded, memory-only
@@ -20,8 +22,10 @@
 
   if (SG.history && typeof SG.history.init === 'function') return;
 
-  const STORAGE_KEY = 'sg.history.v1';
-  const VERSION = 1;
+  const STORAGE_KEY = 'sg.history.v2';
+  const LEGACY_STORAGE_KEY = 'sg.history.v1';
+  const VERSION = 2;
+  const LEGACY_VERSION = 1;
   const LIMIT = 100;
   const STORED_FIELDS = Object.freeze(['variantId', 'requested', 'level', 'seed', 'clues', 'score',
     'symbolMode', 'symmetry', 'digOrder', 'maxAttempts', 'variantOptions', 'ratingVersion']);
@@ -59,7 +63,9 @@
   function keyOf(config, seed) {
     const c = config || {};
     const options = plainOptions(c.variantOptions);
-    const optionText = Object.keys(options).sort().map(function (name) { return name + '=' + options[name]; });
+    const optionText = Object.keys(options).sort().map(function (name) {
+      return name + '=' + options[name];
+    });
     return [c.variantId, c.difficulty, String(seed), c.symmetry, c.digOrder, c.maxAttempts,
       optionText.join('&')].join('|');
   }
@@ -70,7 +76,9 @@
   function entryOf(result) {
     if (result === null || typeof result !== 'object' || !result.config) return null;
     const config = result.config;
-    if (result.seed === undefined || result.seed === null || typeof config.variantId !== 'string') return null;
+    if (result.seed === undefined || result.seed === null || typeof config.variantId !== 'string') {
+      return null;
+    }
     const rating = result.rating || {};
     const requested = typeof config.difficulty === 'string' ? config.difficulty : rating.level;
     if (typeof requested !== 'string') return null;
@@ -107,7 +115,8 @@
     const out = {};
     STORED_FIELDS.forEach(function (name) {
       if (e[name] === undefined || (name === 'ratingVersion' && !isVersion(e[name]))) return;
-      out[name] = e[name];
+      out[name] = name === 'variantOptions' && e[name] !== null && typeof e[name] === 'object' ?
+        Object.assign({}, e[name]) : e[name];
     });
     return out;
   }
@@ -140,9 +149,13 @@
     const o = options || {};
     const limit = Number.isInteger(o.limit) && o.limit > 0 ? o.limit : LIMIT;
     const key = typeof o.key === 'string' ? o.key : STORAGE_KEY;
+    const legacyKey = typeof o.key !== 'string' ? LEGACY_STORAGE_KEY :
+      (typeof o.legacyKey === 'string' ? o.legacyKey : null);
     let memory = [];
     let persistent = false;
     let failed = false;
+
+    const copyOf = function (e) { return withId(storedEntry(e)); };
 
     function storage() {
       if (o.storage !== undefined) return o.storage;
@@ -153,38 +166,47 @@
       }
     }
 
-    // An unreadable or unwritable storage leaves the list in memory for the rest of the session.
+    // The valid entries of an envelope of `version`, as copies, each id once; null for any other envelope.
+    function entriesOf(text, version) {
+      const value = JSON.parse(text);
+      if (value === null || typeof value !== 'object' || value.version !== version ||
+          !Array.isArray(value.entries)) {
+        return null;
+      }
+      const seen = new Set();
+      return value.entries.filter(validEntry).map(copyOf).filter(function (e) {
+        if (seen.has(e.id)) return false;
+        seen.add(e.id);
+        return true;
+      });
+    }
+
+    // An unreadable or unwritable storage leaves the list in memory for the rest of the session. A list under
+    // `legacyKey` is read only while none exists under `key`; it is written as `key` at once, kept as it was.
     function read() {
       const st = storage();
       if (st === null || st === undefined || failed) {
         persistent = false;
-        return memory.slice();
+        return memory.map(copyOf);
       }
       try {
         const text = st.getItem(key);
         persistent = true;
-        if (typeof text !== 'string') return [];
-        const value = JSON.parse(text);
-        if (value === null || typeof value !== 'object' || value.version !== VERSION ||
-            !Array.isArray(value.entries)) {
-          return [];
-        }
-        const seen = new Set();
-        return value.entries.filter(validEntry).map(function (e) {
-          return withId(storedEntry(e));
-        }).filter(function (e) {
-          if (seen.has(e.id)) return false;
-          seen.add(e.id);
-          return true;
-        });
+        if (typeof text === 'string') return entriesOf(text, VERSION) || [];
+        const legacyText = legacyKey === null ? null : st.getItem(legacyKey);
+        if (typeof legacyText !== 'string') return [];
+        const converted = entriesOf(legacyText, LEGACY_VERSION);
+        if (converted === null) return [];
+        write(converted);
+        return converted;
       } catch (err) {
         persistent = false;
-        return memory.slice();
+        return memory.map(copyOf);
       }
     }
 
     function write(entries) {
-      memory = entries.slice();
+      memory = entries.map(copyOf);
       const st = storage();
       if (st === null || st === undefined) {
         persistent = false;
@@ -202,7 +224,7 @@
     return {
       list: function list() {
         const entries = read();
-        memory = entries.slice();
+        memory = entries.map(copyOf);
         return entries;
       },
 
@@ -441,6 +463,7 @@
 
   SG.history = {
     STORAGE_KEY: STORAGE_KEY,
+    LEGACY_STORAGE_KEY: LEGACY_STORAGE_KEY,
     VERSION: VERSION,
     LIMIT: LIMIT,
     keyOf: keyOf,

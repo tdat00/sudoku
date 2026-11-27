@@ -432,14 +432,14 @@ result, an own boolean `exact` and a complete rating of the current version, che
 `SG.pipeline.fromWire` does (that function reads an absent flag as false only in a version-1 wire; a shallow fallback, `exact: false`, is a valid entry; a canonical unrated result is refused). A
 regeneration is the same puzzle only when its givens, solution, exactness, whole standardized rating (version and
 technique counts included) and semantic model are equal; timings, work counters, target, trace and symbol display
-are ignored. The scores already stored in the history are not re-rated (its store stays version 1), and an exported
+are ignored. The scores already stored in the history are not re-rated (its store is version 2 since improve-generating-v5), and an exported
 document keeps the `sudoku-generator/v1` format and carries `difficulty.ratingVersion: 3` (2 in a document of
 rating v2, which stays a claim).
 
 ### Puzzle history
 
 `SG.history` (`js/ui/history.js`) adds every puzzle the page generates to a list kept in `localStorage`
-(`sg.history.v1`, newest first, 100 entries at most; with no storage the list lives in memory). An entry is small:
+(`sg.history.v2`, newest first, 100 entries at most; with no storage the list lives in memory). An entry is small:
 variant, level asked for and reached, seed, clues, score and the configuration that rebuilds the puzzle, plus, when
 the result states one, `ratingVersion`
 (`SG.history.entryOf(result)`; its key, `SG.history.keyOf`, is derived from the recipe when the list is read, not
@@ -448,7 +448,7 @@ stored); an imported puzzle is not listed because no seed rebuilds it. `ratingVe
 filled in with the current version for a result or an old entry that has none, never coerced from a string or a
 fraction, and a missing or malformed one is left out (the recipe is kept); a future positive version is kept. It is
 display data, not part of the key, of `SG.history.overridesOf` (the store state that generates the entry again), of
-the cache or of an exported puzzle, and the envelope stays `{ version: 1, entries }` under the same key. The list is the
+the cache or of an exported puzzle, and the envelope is `{ version: 2, entries }`. The list is the
 left panel of the page (`#history-root`; under the result on narrower screens). A puzzle that is generated again
 moves to the top; picking an entry writes its configuration to the form and generates it again with the current
 rating model (the cache serves a compatible result at once) without moving it, and the new result's own marker
@@ -458,7 +458,11 @@ re-rated. An entry without `ratingVersion`, or with a smaller one than the curre
 shows a second line "Made by an earlier version; selecting this entry regenerates the puzzle using the current
 rating model." and the explanation as the title of its button; an equal or a larger version (never called earlier),
 or a current version that is not a positive integer, shows neither, and an entry without a marker is not claimed to
-be of any version. Each entry can be removed, and **Remove all** empties the list.
+be of any version. Each entry can be removed, and **Remove all** empties the list. Since improve-generating-v5 the
+store is version 2 (`SG.history.STORAGE_KEY`, `sg.history.v2`). The version-1 list (`SG.history.LEGACY_STORAGE_KEY`,
+`sg.history.v1`) is read once, when no version-2 list exists, written as version 2 and never written back or removed,
+so a failed write leaves it as it was; an empty version-2 list stays empty. Entries that enter or leave the list are
+copies.
 
 ### The address bar and settings
 
@@ -535,7 +539,7 @@ must be idempotent — on each of these optional modules that exists, in this or
 | `SG.theme` | Light, dark and high-contrast themes (and "auto"), the hints of the empty / busy / error states |
 | `SG.help` | The Help dialog (rules, technique ladder, shortcuts) |
 | `SG.cache` | The cache and pre-generation described above; it replaces the generation client with a wrapper |
-| `SG.history` | The list of generated puzzles (`localStorage` key `sg.history.v1`, newest first, 100 at most) shown in the left panel; picking one writes its configuration to the form and generates it again |
+| `SG.history` | The list of generated puzzles (`localStorage` key `sg.history.v2`, newest first, 100 at most) shown in the left panel; picking one writes its configuration to the form and generates it again |
 
 Such a module listens with `SG.app.on('action', …)` (the Print and Play buttons of the main panel and the
 Settings and Help buttons of the header emit `action { id: 'export' | 'exportCode' | 'play' | 'settings' | 'help' }`), draws

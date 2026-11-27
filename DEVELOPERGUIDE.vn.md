@@ -418,13 +418,13 @@ một wire phiên bản 1; một kết quả dự phòng nông, `exact: false`, 
 chưa được chấm điểm bị từ chối). Đề tạo lại chỉ được coi là cùng một đề khi đề, lời giải, tính chính xác (`exact`),
 toàn bộ rating đã chuẩn hóa (cả phiên bản lẫn số lần dùng kỹ thuật) và mô hình ngữ nghĩa đều bằng nhau; thời gian,
 bộ đếm công việc, mục tiêu, trace và cách hiển thị ký hiệu bị bỏ qua. Điểm đã lưu trong lịch sử không được tính
-lại (kho lịch sử vẫn là phiên bản 1), và tài liệu xuất ra vẫn giữ định dạng `sudoku-generator/v1`, mang
+lại (kho lịch sử là phiên bản 2 kể từ improve-generating-v5), và tài liệu xuất ra vẫn giữ định dạng `sudoku-generator/v1`, mang
 `difficulty.ratingVersion: 3` (là 2 trong tài liệu của rating v2, vẫn chỉ là một tuyên bố).
 
 ### Lịch sử các đề
 
 `SG.history` (`js/ui/history.js`) thêm mọi đề trang tạo ra vào một danh sách lưu trong `localStorage`
-(`sg.history.v1`, mới nhất ở trên, tối đa 100 mục; không có storage thì danh sách chỉ nằm trong bộ nhớ). Mỗi mục
+(`sg.history.v2`, mới nhất ở trên, tối đa 100 mục; không có storage thì danh sách chỉ nằm trong bộ nhớ). Mỗi mục
 nhỏ gọn: biến thể, mức đã chọn và mức đạt được, seed, số ô cho sẵn, điểm và cấu hình để dựng lại đề, cùng
 `ratingVersion` khi kết quả có nêu
 (`SG.history.entryOf(result)`; khóa của mục, `SG.history.keyOf`, được suy ra từ công thức khi đọc danh
@@ -433,7 +433,7 @@ sách chứ không được lưu); đề nhập vào không được liệt kê 
 điền phiên bản hiện tại cho một kết quả hay một mục cũ không có nó, không ép kiểu từ chuỗi hay phân số, và giá trị
 thiếu hoặc sai dạng bị bỏ đi (công thức vẫn được giữ); số nguyên dương lớn hơn phiên bản hiện tại vẫn được giữ.
 Đó là dữ liệu để hiển thị, không thuộc khóa, không thuộc `SG.history.overridesOf` (trạng thái store để tạo lại mục
-đó), không thuộc bộ nhớ đệm hay đề xuất ra, và phong bì vẫn là `{ version: 1, entries }` dưới cùng khóa. Danh sách là
+đó), không thuộc bộ nhớ đệm hay đề xuất ra, và lớp bọc là `{ version: 2, entries }`. Danh sách là
 panel bên trái của trang (`#history-root`; nằm dưới phần kết quả trên màn hình hẹp). Đề được tạo lại sẽ lên đầu
 danh sách; bấm một mục sẽ ghi cấu hình của nó vào biểu mẫu rồi tạo lại đề bằng mô hình tính điểm hiện tại (bộ nhớ
 đệm trả về ngay một kết quả phù hợp nếu có) mà không đổi vị trí của mục, và dấu của kết quả mới thay dấu cũ, hoặc để
@@ -443,7 +443,11 @@ nhỏ hơn `SG.difficulty.RATING_VERSION` hiện tại, hiện thêm một dòng
 đề bằng mô hình tính điểm hiện tại." và phần giải thích làm tiêu đề (title) của nút; phiên bản bằng hoặc lớn hơn
 (không bao giờ gọi là cũ hơn), hay phiên bản hiện tại không phải số nguyên dương, thì không hiện gì, và mục không có
 dấu không bị khẳng định là của phiên bản nào. Mỗi mục có thể xóa, và
-nút **Xóa hết** làm trống danh sách.
+nút **Xóa hết** làm trống danh sách. Từ improve-generating-v5, kho lưu là phiên bản 2 (`SG.history.STORAGE_KEY`,
+`sg.history.v2`). Danh sách phiên bản 1 (`SG.history.LEGACY_STORAGE_KEY`, `sg.history.v1`) được đọc một lần khi chưa
+có danh sách phiên bản 2, được ghi thành phiên bản 2 và không bao giờ bị ghi ngược lại hay bị xóa, nên một lần ghi
+thất bại để nguyên nó; một danh sách phiên bản 2 rỗng vẫn rỗng. Các mục đi vào hay đi ra khỏi danh sách đều là bản
+sao.
 
 ### Thanh địa chỉ và cài đặt
 
@@ -505,7 +509,7 @@ một `try/catch` riêng:
 | `SG.theme` | Giao diện sáng, tối, tương phản cao (và "tự động"), gợi ý cho các trạng thái trống / bận / lỗi |
 | `SG.help` | Hộp thoại Trợ giúp (luật, bậc thang kỹ thuật, phím tắt) |
 | `SG.cache` | Bộ nhớ đệm và việc tạo sẵn đề mô tả ở trên; nó thay client sinh đề bằng một lớp bọc |
-| `SG.history` | Danh sách các đề đã tạo (`localStorage`, khóa `sg.history.v1`, mới nhất ở trên, tối đa 100) hiện ở panel bên trái; bấm một mục sẽ ghi cấu hình của nó vào biểu mẫu và tạo lại đề |
+| `SG.history` | Danh sách các đề đã tạo (`localStorage`, khóa `sg.history.v2`, mới nhất ở trên, tối đa 100) hiện ở panel bên trái; bấm một mục sẽ ghi cấu hình của nó vào biểu mẫu và tạo lại đề |
 
 Module như vậy lắng nghe bằng `SG.app.on('action', …)` (các nút In đề và Chơi ở khung chính, Cài đặt và Trợ
 giúp ở đầu trang phát `action { id: 'export' | 'exportCode' | 'play' | 'settings' | 'help' }`), vẽ hộp thoại bằng

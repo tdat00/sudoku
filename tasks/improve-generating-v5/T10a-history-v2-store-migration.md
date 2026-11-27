@@ -171,13 +171,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-27 22:55 to 23:36 +07:00, 41 min (developer's own: 22:54:04 to about 23:23) |
+| Waiting for rulings | about 3 min (pack author's acceptance of deviations, 23:24 to 23:27) |
+| Agent id, model | `fe350e46-dd1c-48a9-a741-d896ef578a2c`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 59 calls; 6,182,259 input, 33,496 output, 6,033,575 cache-read |
+| AI credits | 130.99 |
+| Questions and rulings | none. SA-Opus accepted the deviations (`design.md` line 1371 and the §14.3 sentence updated, §18 dated row kept; `storedEntry` copies any non-null `variantOptions`, harmless because `normalizeConfig` refuses arrays) and the two whitespace-only re-wraps in `history.js` (rule 4.2) |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 47 paths`; `VERIFY-T10a-E0-T10a-cmp` `E0 EQUAL 55 keys`; `VERIFY-T10a-H520-T10a-merge` all 520 unchanged; `VERIFY-G-T10a` 8 shards 0 failed (2439, 59, 159, 108, 1782, 75, 160, 70), 479.1 s; `VERIFY-P-T10a` 3002 passed, 111.2 s; FMT ok |
+| Commit | the commit "improve-generating-v5 T10a: History v2: the version-2 store and its one-time migration" |
+| Issues and named items | N-9 (the MS17a mutation script no longer matches the replaced history code; `design.md` §18 keeps its dated rows), `577e6750`. Allowance: E0-T10a 559.3 s of 1,280; H520-T10a 275.1 of 750 |
