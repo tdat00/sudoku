@@ -266,6 +266,13 @@ with `rebasedFrom: { mode: 'e1', file, sha256 }`, the form T02a's schema reserve
 `validateRecordFile`), then checked by an `E0` self-comparison of the complete new baseline (family
 `REBASE-T18a`); it is never made by renaming files.
 
+Reading `PLAIN`, `STATS` and `CENSUS` output (T02c rulings): a slot's four lines share one `request`, and each arm's
+two lines share one `options` (arm B's may differ from arm A's only by the block's `--generator-version-b`, which no
+task of this pack uses). Verdicts use only `readyMs` and `cpuMs`; the cold-wall totals per arm are context and are
+not comparable between arms, because arm A reads its sources with `git show` (3.98 s against 0.53 s for the tree in
+the T02c smoke run). The census is untimed: its two arms may run in parallel inside one lock slot, only its counts
+and equality are evidence, and its lock seconds serve the allowance alone.
+
 ### 4.7 The 520 regression hashes, check-only (`H520 <ID>`)
 
 ```powershell
