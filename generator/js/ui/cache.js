@@ -23,11 +23,13 @@
  * is flagged `result.fromCache = true`. A puzzle `SG.app.showResult` puts on screen (an import) is never
  * cached, gets no regeneration and disarms the pre-generator until the next generation.
  * Storage never throws: blocked storage means an in-memory LRU, a full one evicts and retries, a corrupt
- * item or another schema version is purged (schema 3: rating v3; a schema-2 list is dropped, not migrated).
+ * item or another schema version is purged (schema 4: the generator and rating versions are part of the key;
+ * an older list is dropped, not migrated).
  * Only a current canonical result enters: an own boolean `exact` and a complete rating of the current
  * `SG.difficulty.RATING_VERSION` (`ratingProblem`), checked by `serialize` before `SG.pipeline.toWire` can
  * coerce a missing flag and on the raw decoded wire before `SG.pipeline.fromWire` does; an unrated result
- * is refused too. A shallow fallback (`exact: false`) is a valid entry; nothing is inferred or repaired.
+ * is refused too. A time-limited result (`timed: true`) and a result without a recorded generator version are
+ * refused as well. A shallow fallback (`exact: false`) is a valid entry; nothing is inferred or repaired.
  * Every change re-reads the stored list (several tabs).
  *
  * API: init(app) -> boolean (idempotent; false when `app` has no `setClient`), configKey(config) -> ?string
@@ -37,7 +39,8 @@
  * pool? }), remove(key), has(key), clear(), stats(), setEnabled(on) / isEnabled() (the pre-generation
  * preference; the cache itself always works; not persisted), createStore(...) and createController(...)
  * (injectable storage, clocks and timers, for tests), serialize(result) (JSON-safe copy; typed arrays become
- * `{ $t, d }`), deserialize(data, { trace? }) (the inverse), estimateCost(config) (ms; Infinity: unknown),
+ * `{ $t, d }`), deserialize(data, { trace? }) (the inverse), encodeData(value) / decodeData(value) (the
+ * JSON-safe codec of `serialize`, shared with the history), estimateCost(config) (ms; Infinity: unknown),
  * VERSION, STORAGE_KEY, LIMIT.
  *
  * Loads in Node without a DOM; the DOM and `localStorage` are touched only inside functions.
@@ -49,8 +52,11 @@
 
   if (SG.cache && typeof SG.cache.createStore === 'function') return;
 
-  /** Schema version of the stored list; changing it purges every older cache (3: rating v3, MS17b). */
-  const SCHEMA_VERSION = 3;
+  /**
+   * Schema version of the stored list; changing it purges every older cache (4: the generator and rating
+   * versions in the key, improve-generating-v5; 3: rating v3, MS17b).
+   */
+  const SCHEMA_VERSION = 4;
   const STORAGE_KEY = 'sg.cache.v1';
   const LIMIT = 20;
   const POOL_PER_CONFIG = 2;
@@ -90,8 +96,8 @@
       hell1: 150, hell2: 2000 },
     killer: { veryEasy: 20, easy: 30, normal: 1500, hard: 1500, expert: 11500, master: 7000, nightmare: 4500,
       hell1: 2000, hell2: 6500 },
-    greaterThan: { veryEasy: 20, easy: 40, normal: 150, hard: 8000, expert: 7500, master: 3500, nightmare: 1500,
-      hell1: 400, hell2: 5000 },
+    greaterThan: { veryEasy: 20, easy: 40, normal: 150, hard: 8000, expert: 7500, master: 3500,
+      nightmare: 1500, hell1: 400, hell2: 5000 },
     samurai: { veryEasy: 20, easy: 20, normal: 200, hard: 350, expert: 600, master: 500, nightmare: 950,
       hell1: 3000, hell2: 5500 },
     sohei: { veryEasy: 20, easy: 20, normal: 200, hard: 400, expert: 450, master: 350, nightmare: 1500,
@@ -125,7 +131,8 @@
 
   function buildKey(norm, seedText) {
     return [norm.variantId, norm.difficulty, seedText, norm.symbolMode, norm.symmetry, norm.digOrder,
-      norm.maxAttempts, stableStringify(norm.variantOptions)].join('|');
+      norm.maxAttempts, stableStringify(norm.variantOptions), 'g' + norm.generatorVersion,
+      'r' + SG.difficulty.RATING_VERSION].join('|');
   }
 
   /**
@@ -280,9 +287,20 @@
     return null;
   }
 
-  /** Why the exactness flag or the rating of `holder` (a result or a decoded wire) cannot enter the cache. */
+  /**
+   * Why the exactness flag, the provenance (the producer's generator version, which the configuration must
+   * state too, and `timed`, which must be an own false) or the rating of `holder` (a result or a decoded
+   * wire) cannot enter or leave the cache.
+   */
   function classificationProblem(holder, rating, cellCount) {
     if (!isRecord(holder) || !hasOwn(holder, 'exact') || typeof holder.exact !== 'boolean') return 'exact';
+    if (!hasOwn(holder, 'generatorVersion') || !Number.isInteger(holder.generatorVersion) ||
+        holder.generatorVersion < 1) return 'generatorVersion';
+    if (!hasOwn(holder, 'timed') || holder.timed !== false) return 'timed';
+    const info = keyInfo(holder.config);
+    if (info === null || info.norm.generatorVersion !== holder.generatorVersion) {
+      return 'config.generatorVersion';
+    }
     return ratingProblem(rating, cellCount);
   }
 
@@ -1250,7 +1268,9 @@
       }
     }
 
-    /** The replay of the puzzle on show cannot have its record: it shows the fallback (nothing else changes) */
+    /**
+     * The replay of the puzzle on show cannot have its record: it shows the fallback (nothing else changes)
+     */
     function markUnavailable() {
       return attempt(function () {
         return typeof app.markTraceUnavailable === 'function' && app.markTraceUnavailable();
@@ -1578,6 +1598,8 @@
     estimateCost: estimateCost,
     serialize: serialize,
     deserialize: deserialize,
+    encodeData: encode,
+    decodeData: decode,
     createStore: createStore,
     createController: createController,
     get: function get(key, opts) {

@@ -423,7 +423,7 @@
       { variantId: 'killer', difficulty: 'normal', seed: 5, trace: 'full' },
       { variantId: 'greaterThan', difficulty: 'easy', seed: 5, trace: 'summary' },
       { variantId: 'jigsaw9', difficulty: 'easy', seed: 5, trace: 'full' },
-      { variantId: 'samurai', difficulty: 'easy', seed: 5, trace: 'full' },
+      { variantId: 'samurai', difficulty: 'veryEasy', seed: 5, trace: 'full' },
       { variantId: 'wordoku', difficulty: 'easy', seed: 5, trace: 'summary' },
       { variantId: 'mega12', difficulty: 'easy', seed: 5, trace: 'off' }
     ];
@@ -489,7 +489,7 @@
     });
 
     it('re-applies the trace verbosity of the request (the downgrade rule included)', function () {
-      const config = { variantId: 'samurai', difficulty: 'easy', seed: 5 };
+      const config = { variantId: 'samurai', difficulty: 'veryEasy', seed: 5 };
       const off = runAs(Object.assign({ trace: 'off' }, config), null);
       const full = runAs(Object.assign({ trace: 'full' }, config), null);
       expect(full.warnings).toContain('trace.downgraded');
@@ -656,7 +656,7 @@
     }
 
     it('MS17b-T01: schema 3 under the same key; a schema-2 list is purged, not migrated', function () {
-      expect(C.VERSION).toBe(3);
+      expect(C.VERSION).toBe(4);
       expect(SG.difficulty.RATING_VERSION).toBe(3);
       expect(C.STORAGE_KEY).toBe('sg.cache.v1');
       const made = runOnce(EASY);
@@ -667,7 +667,7 @@
       expect(current.list()).toEqual([]);
       expect(storage.data[C.STORAGE_KEY]).toBeUndefined();
       expect(putEntry(current, made)).toBe(true);
-      expect(stored(storage).version).toBe(3);
+      expect(stored(storage).version).toBe(4);
       expect(keysOf(C.createStore({ storage: storage }))).toEqual([key(made.config)]);
       expect(C.deserialize(current.get(key(made.config)).data).givens).toEqual(made.givens);
     });
@@ -1490,6 +1490,97 @@
       expect(calls).toBe(0);
       expect(snapshot()).toBe(before);
       expect(Object.keys(hit.rating.techniqueCounts)).toEqual(Object.keys(made.rating.techniqueCounts));
+    });
+
+    describe('schema 4 and the provenance in the key (T09b)', function () {
+      function copyOf(result) {
+        return Object.assign({}, result);
+      }
+
+      function otherVersionOf(version) {
+        return version === 1 ? 2 : 1;
+      }
+
+      function neverEnters(result) {
+        const before = C.stats().count;
+        expect(function () { return C.serialize(result); }).toThrow(SG.errors.GenerationError);
+        expect(C.put(result)).toBe(false);
+        expect(C.stats().count).toBe(before);
+      }
+
+      it('the key holds the generator and the rating version', function () {
+        const base = { variantId: 'classic4', difficulty: 'veryEasy', seed: 5 };
+        const first = C.configKey(base);
+        const second = C.configKey(Object.assign({ generatorVersion: 2 }, base));
+        expect(first.endsWith('|g1|r3')).toBe(true);
+        expect(second.endsWith('|g2|r3')).toBe(true);
+        expect(first).not.toBe(second);
+      });
+
+      it('a schema-3 list is purged, not served', function () {
+        const made = runOnce(EASY);
+        const storage = memoryStorage();
+        expect(putEntry(C.createStore({ storage: storage, version: 3 }), made)).toBe(true);
+        expect(stored(storage).version).toBe(3);
+        const current = C.createStore({ storage: storage });
+        expect(current.list()).toEqual([]);
+        expect(putEntry(current, made)).toBe(true);
+        expect(stored(storage).version).toBe(4);
+      });
+
+      it('a time-limited result never enters', function () {
+        neverEnters(Object.assign({}, runOnce(EASY), { timed: true }));
+      });
+
+      it('timed must be an own false', function () {
+        const missing = copyOf(runOnce(EASY));
+        delete missing.timed;
+        neverEnters(missing);
+        ['false', 0, null].forEach(function (value) {
+          neverEnters(Object.assign(copyOf(runOnce(EASY)), { timed: value }));
+        });
+      });
+
+      it('a result without a generator version never enters', function () {
+        const missing = copyOf(runOnce(EASY));
+        delete missing.generatorVersion;
+        neverEnters(missing);
+        [null, 0, '1'].forEach(function (value) {
+          neverEnters(Object.assign(copyOf(runOnce(EASY)), { generatorVersion: value }));
+        });
+      });
+
+      it('the producer must match its configuration', function () {
+        const made = runOnce(EASY);
+        const other = otherVersionOf(made.generatorVersion);
+        neverEnters(Object.assign({}, made, { generatorVersion: other }));
+        neverEnters(Object.assign({}, made, { config: Object.assign({}, made.config, {
+          generatorVersion: other }) }));
+      });
+
+      it('a stored wire that says timed is not served', function () {
+        const wire = wireOf(runOnce(EASY));
+        wire.timed = true;
+        refuses(wire);
+      });
+
+      it('a stored wire whose producer was changed is not served', function () {
+        const producer = wireOf(runOnce(EASY));
+        const other = otherVersionOf(producer.generatorVersion);
+        producer.generatorVersion = other;
+        refuses(producer);
+        const configuration = wireOf(runOnce(EASY));
+        configuration.config.generatorVersion = other;
+        refuses(configuration);
+      });
+
+      it('the shared codec round-trips typed arrays and non-finite numbers', function () {
+        const value = { a: Int32Array.from([1, -2]), b: [Uint8Array.from([3])], c: Infinity };
+        const back = C.decodeData(JSON.parse(JSON.stringify(C.encodeData(value))));
+        expect(back).toEqual(value);
+        expect(back.a instanceof Int32Array).toBe(true);
+        expect(back.b[0] instanceof Uint8Array).toBe(true);
+      });
     });
   });
 

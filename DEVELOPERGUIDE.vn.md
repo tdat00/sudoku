@@ -407,8 +407,10 @@ một hai đề với cùng tùy chọn trong một worker, để nút "Tạo đ
 ngay. Nó không bao giờ chạy khi đang có một lần tạo, tạm dừng khi tab bị ẩn, bỏ qua các cấu hình chậm, và
 không tồn tại ở chế độ luồng chính. Một công tắc trong Cài đặt tắt việc tạo sẵn (lựa chọn này không được nhớ).
 
-Rating v3 (MS17b) lại đổi ý nghĩa của một mức, nên `SG.difficulty.RATING_VERSION` và phiên bản lược đồ của bộ nhớ
-đệm đều là 3: danh sách lược đồ 2 bị bỏ (không chuyển đổi, không đóng dấu thành bản hiện tại), và bộ nhớ đệm chỉ
+Rating v3 (MS17b) lại đổi ý nghĩa của một mức, nên `SG.difficulty.RATING_VERSION` là 3; lược đồ của bộ nhớ đệm là 4
+(improve-generating-v5): khóa của nó chứa phiên bản trình sinh đề và phiên bản tính điểm bên cạnh mọi tùy chọn có
+hiệu lực, danh sách của lược đồ cũ hơn bị bỏ (không chuyển đổi, không đóng dấu thành bản hiện tại), một kết quả trả
+về khi hết thời gian không bao giờ được lưu, và bộ nhớ đệm chỉ
 nhận một kết quả chuẩn hiện tại, tức là có thuộc tính riêng `exact` kiểu boolean và một rating đầy đủ của phiên bản
 hiện tại, được kiểm tra trong `serialize` trước khi `SG.pipeline.toWire` kịp biến một cờ thiếu thành giá trị false
 hợp lệ, và trên wire đã giải mã trước khi `SG.pipeline.fromWire` làm vậy (hàm đó chỉ đọc cờ vắng mặt là false trong

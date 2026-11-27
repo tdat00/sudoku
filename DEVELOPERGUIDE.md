@@ -423,8 +423,10 @@ which "Generate" (with an empty seed) and "Generate random" then hand out instan
 generation is in progress, pauses in a hidden tab, skips configurations that are slow, and does not exist in
 main-thread mode. A switch in Settings turns the pre-generation off (the choice is not remembered).
 
-Rating v3 (MS17b) changed the meaning of a level again, so `SG.difficulty.RATING_VERSION` and the cache schema are
-3: a schema-2 list is purged (not migrated, not stamped as current), and the cache admits only a current canonical
+Rating v3 (MS17b) changed the meaning of a level again, so `SG.difficulty.RATING_VERSION` is 3; the cache schema is 4
+(improve-generating-v5): its key holds the generator version and the rating version besides every effective option,
+an older list is purged (not migrated, not stamped as current), a time-limited result is never stored, and the cache
+admits only a current canonical
 result, an own boolean `exact` and a complete rating of the current version, checked in `serialize` before
 `SG.pipeline.toWire` can turn a missing flag into a valid false and on the decoded wire before
 `SG.pipeline.fromWire` does (that function reads an absent flag as false only in a version-1 wire; a shallow fallback, `exact: false`, is a valid entry; a canonical unrated result is refused). A

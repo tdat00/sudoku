@@ -175,13 +175,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-27 22:04 to 22:54 +07:00, 50 min (developer's own: 22:02:39 to 22:40:15) |
+| Waiting for rulings | about 5 min (22:07 to 22:12) |
+| Agent id, model | `0ce79ace-f312-4ddf-875c-235b960af7a9`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 65 calls; 6,921,012 input, 34,551 output, 6,647,097 cache-read |
+| AI credits | 169.49 |
+| Questions and rulings | `QUESTION:` 1, two `cache: serialisation` cases serialized a hidden level (samurai easy) and hit the new refusal: SA-Opus ruled the inputs change to `veryEasy` (hidden levels never reach the cache in the product); `QUESTION:` 2, two pre-existing over-length lines in `cache.js` re-wrapped whitespace-only (new check-list 4.2 rule). `design.md` §15.2 `cache.test.js` row appended. Amendments in `8080616f` |
+| Fix rounds | 0 (the second turn completed the task after the ruling) |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 45 paths`; `VERIFY-T09b-E0-T09b-cmp` `E0 EQUAL 55 keys`; `VERIFY-T09b-H520-T09b-merge` all 520 unchanged; `VERIFY-G-T09b` 8 shards 0 failed (2439, 59, 159, 108, 1776, 75, 160, 70), 479.2 s; `VERIFY-P-T09b` 3002 passed, 111.1 s; FMT ok |
+| Commit | the commit "improve-generating-v5 T09b: cache schema 4 and the shared data codec" |
+| Issues and named items | None. The developer wrote `runs.txt` by hand from the printed lock lines (its first capture was empty). Allowance: E0-T09b 556.8 s of 1,280; H520-T09b 276.2 of 750 |
