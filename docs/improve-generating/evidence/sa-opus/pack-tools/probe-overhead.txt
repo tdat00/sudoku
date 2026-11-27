@@ -1,0 +1,18 @@
+sohei/nightmare/3775304032                78.8   103.0 1.31 p95
+mega16/nightmare/2386849625               60.8    68.7 1.13 p95
+greaterThan/nightmare/2873727455          46.1    64.4 1.40 p95
+samurai/hell2/231936877                   43.6    50.0 1.15 p95
+killer/hard/1                              2.0    29.5 14.73 regression
+killer/hard/3                              2.0    26.5 13.25 analysis
+greaterThan/expert/222669478              14.3    26.3 1.84 p95
+killer/hell2/2039473621                   21.2    26.1 1.23 p95
+sohei/nightmare/4010337793                18.3    25.4 1.38 analysis
+jigsaw9/nightmare/3420997876              18.1    24.5 1.36 p95
+sohei/nightmare/4043893031                17.2    24.0 1.40 p50
+samurai/hell2/239264227                   16.2    22.9 1.41 p50
+diagonalX/expert/179454741                11.8    22.4 1.90 p95
+classic9/hell1/3777041142                 12.6    19.6 1.55 hell1
+mega16/nightmare/2403627244               15.1    17.7 1.17 analysis+p50
+greaterThan/nightmare/743661144           12.9    17.6 1.37 analysis+p50
+with expectedMs 55 of 55 sum expected 492.2 sum e0 703.3 ratio 1.43
+requests > 10 s expected: 16 ratio 1.33

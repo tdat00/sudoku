@@ -88,7 +88,10 @@ price it and the owner can approve one complete, finite campaign.
      `boundary.cjs --reference=372112c8 --out=generator/tests/artifacts/improve-generating-v5/evidence/<t>/boundary.json`, exit 0).
    - `KGATE-N1` (T04), `KGATE-N2` (T05), `KGATE-N6` (T07), `KGATE-N3` (T08), `KGATE-N4` (T13b): the initial `PLAIN`
      blocks (targets slots 1 to 10, controls 1 to 5, `--reference=HEAD`) in blocks of at most 10 slots whose
-     projection (4 executions per slot at the MS18c p50 `ms` of the cell, plus 1 s per process) is at most 450 s;
+     projection (4 executions per slot at the MS18c p95 `ms` of the cell, plus 10 s per slot for its four process
+     starts and the reference's load from git) is at most 450 s, filled greedily in slot order (ruling on T03b, so
+     that no block can reach the 540 s ceiling: blocks sized at the p50 would exceed it with a probability up to 85%
+     by a bootstrap of the MS18c times, `docs/improve-generating/evidence/sa-opus/campaign-pricing.md`);
      `KGATE-<K>-ext` (conditional: only on `EXTEND`, only for the named cells, slots 11 to 20); `KGATE-<K>-stats` (F,
      1 or 2: `stats.cjs`, exit 0, 1 or 2).
    - `SELFTEST-<t>` (F, 1 each): T13a `--part=e`, T13b `--part=f`, T14b `--part=g`, T14c `--part=h`, T16 `--part=i`,

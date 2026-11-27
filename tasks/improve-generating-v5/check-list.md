@@ -230,12 +230,16 @@ order. An approved allowance is never silently expanded.
 Orchestrator verification of a task: the families `VERIFY-<ID>-<F>` (one per file-only family `<F>` of the task that
 keeps an invocation once its writers are left out, each with `<F>`'s working folder; none when no such family
 exists, for example T20a) and, where the task changes app files, `VERIFY-G-<ID>` and `VERIFY-P-<ID>` (the eight
-Generator shards and the Player set, as `QS-G` and `QS-P`); T03b step 2 lists them. No locked re-run without a
-priced amendment approved by the owner.
+Generator shards and the Player set, as `QS-G` and `QS-P`); T03b step 2 lists them. A verification copy whose
+`argv` writes a file of the task (the `--difference` descriptor of a `-cmp` copy) must leave it byte-identical: the
+orchestrator records the file's SHA-256 before the copy and compares it after; a change fails the verification. No
+locked re-run without a priced amendment approved by the owner.
 
 Before a locked run the task **stops and reports** when the manifest is not approved, when the command is not listed
 in it, or when its admitted bound exceeds the remaining approved allowance (`H/evidence/allowance.json`, kept by the
-orchestrator). The developer never edits an approved manifest.
+orchestrator). A command that runs past its per-invocation bound but ends before the 540 s kill keeps its result and
+its whole time counts as used; the allowance is never raised, so the next command of the family is admitted only
+when the remainder still covers its bound. The developer never edits an approved manifest.
 
 ### 4.6 Harness commands (contract fixed by T02a, T02b, T02c and T03a)
 

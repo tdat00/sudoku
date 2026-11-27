@@ -93,7 +93,9 @@ built and nothing in either app changes.
    absent from `timers`, never written as 0).
 4. `H/profile.cjs --block=<from>-<to> --out=<file.jsonl>` runs one child for the requests `from` to `to` (1-based in
    `profile.json`) and writes the child's lines, CRLF, as they come. Blocks (family `PROFILE-T14b`, through the
-   lock): consecutive requests whose summed `ms` is at most 300,000, at most six blocks; `Invoke-Dv3Node -Task
+   lock): consecutive requests whose summed `ms` is at most 150,000, at most six blocks (five at `e038030d`: requests
+   1-3, 4-7, 8-15, 16-23 and 24; ruling on T03b, so that an instrumented block stays far below the 540 s ceiling);
+   `Invoke-Dv3Node -Task
    'IG5-T14b-profile-<n>' -NodeArgs @('generator/tests/artifacts/improve-generating-v5/profile.cjs',
    '--block=<from>-<to>', '--out=generator/tests/artifacts/improve-generating-v5/evidence/T14b/profile-<n>.jsonl')`.
    `report.md`: the blocks, the lock lines and, per request, `outcome` and `wallMs`.
