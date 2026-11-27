@@ -537,8 +537,13 @@ Every text goes through `SG.i18n.t()` in `generator/js/ui/locale.en.js` and `loc
 | `history.open.stored.title` (new) | T10 | Open this saved puzzle | Mở đề đã lưu này |
 | `fullGrid.limit` (new, Generation Steps) | T17 | Work limit reached after {backtracks} dead ends. | Đã chạm giới hạn công việc sau {backtracks} ngõ cụt. |
 | `error.fullGrid.workLimit` (new) | T17 | The search for a complete grid of {variantId} reached its work limit. Try another seed. | Việc tìm lưới đầy đủ cho {variantId} đã chạm giới hạn công việc. Hãy thử seed khác. |
+| `fullGrid.retry` (new, Generation Steps) | T17 (pack T17b) | Attempt {attempt}: trying grid retry {retry} of 2. | Lần thử {attempt}: thử lại lưới lần {retry} trong 2 lần. |
+| `fullGrid.skipped` (new, Generation Steps) | T17 (pack T17b) | Attempt {attempt}: all three complete-grid searches reached their work limit; skipping this attempt. | Lần thử {attempt}: cả ba lần tìm lưới đầy đủ đều chạm giới hạn công việc; bỏ qua lần thử này. |
 | `generation.timed` (new warning) | T20 | The time limit was reached, so this is the best checked puzzle found so far. Its seed may not give this puzzle again. | Đã hết thời gian nên đây là đề tốt nhất đã được kiểm tra tìm được đến lúc này. Seed của đề có thể không tạo lại đúng đề này. |
 | `history.item.timed` (new) | T20 | Returned at the time limit; its seed may not give this puzzle again. | Được trả về khi hết thời gian; seed của đề có thể không tạo lại đúng đề này. |
+
+`fullGrid.retry` and `fullGrid.skipped`: added during break-tasks (finding 14 of
+`tasks/improve-generating-v5/review-1.md`) as a technical detail within the SAs' authority; no owner decision.
 
 B1 adds no text: its refusals use the existing `tooHard` texts.
 

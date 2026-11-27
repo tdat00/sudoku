@@ -1,0 +1,150 @@
+# T23: Publication of what passes
+
+| Item | Value |
+|---|---|
+| Feature, plan | improve-generating-v5, docs/improve-generating/plan.md §4.9 (publication, `PERF_TARGETS`), §6.1 B-5, B-6, §6.2 T-5, T-13, §5.1 S-OD7 (Q-IG5-4 (a)) |
+| Repository, branch, base | Q:\git\sudoku, improve-generating, 372112c8 |
+| Depends on | T22b, the pack author's `tasks/improve-generating-v5/T23-publication-table.md` and the owner's acceptance of the offers |
+| Pack author / reviewer | SA-Opus / SA-Astra |
+| Executor | Dev-Sonnet (claude-sonnet-5.5) |
+| Estimate | developer 2.5 h, machine about 35 min (quick suites only) |
+
+## Goal
+
+Offer to users exactly the cells that passed the requalification and that the owner accepted, with the generation
+targets and the documents in step, while Killer Hard and Expert stay withheld and Hell 1 stays unoffered.
+
+## Authority and fixed points
+
+- Plan §4.9 "publication": only cells that pass, after the owner accepts them: `difficultySupport`,
+  `generator/design.md` 9.1, both guides in both languages; S-OD7 and Hell 1's status kept; `PERF_TARGETS` aligned
+  (retained targets unchanged; a new cell `min(boardBudget, max(previousSelectedLevelTarget, ceil(3 * q)))` from the
+  raw new p95 `q`, previous target 0 when none, in global level order; no cascade, no fit to a GP miss, not a new GP
+  measurement); removed offers leave the active population, their historical records unchanged; the measured source
+  identity and the publication identity recorded separately, with the support, target and document-only diff; the
+  pack author supplies the table; the developer does not select target values.
+- The table `tasks/improve-generating-v5/T23-publication-table.md` (cells added or removed, each new target value with
+  its `q`, its previous target and its board budget) is the whole scope of the edits.
+- Must not change: puzzle fixtures, regression hashes, historical GQ or GP ledgers, test semantics, the generator's
+  code other than `difficultySupport`.
+
+## Scope
+
+- **Change:** the `difficultySupport` lists of the variants the table names (`generator/js/variants/*.js`);
+  `generator/tests/fixtures/perf-helper.js` (`PERF_TARGETS` `:62-78` and its comment `:50-61`: exactly the rows the
+  table adds and removes);
+  the current-population assertions the table names (by test file and test name); `generator/design.md` §9.1;
+  `USERGUIDE.md`, `USERGUIDE.vn.md` (the levels of each variant), `DEVELOPERGUIDE.md`, `DEVELOPERGUIDE.vn.md`
+  (where they list offered levels or targets).
+- **Create:** `H/evidence/T23/` (`identity.md`, `diff.txt`, `report.md`).
+- **Change (harness):** `H/tools/check-identity.cjs` gains `--print` (prints the tree's identity by the rules of
+  T22a step 1 as one JSON line, no comparison, exit 0).
+- **Allowlist** (`SCOPE`): the variant files the table names (`generator/js/variants/<variant>.js`, written out),
+  then `generator/tests/fixtures/perf-helper.js`, the test files the table names (written out),
+  `generator/design.md,USERGUIDE.md,USERGUIDE.vn.md,DEVELOPERGUIDE.md,DEVELOPERGUIDE.vn.md,generator/tests/artifacts/improve-generating-v5/tools/check-identity.cjs,generator/tests/artifacts/improve-generating-v5/evidence/T23/`.
+- **Frozen** (`GUARD-HEAD`): `core generator/js/engine generator/js/ui generator/js/worker generator/tests/fixtures/regression.js generator/tests/fixtures/replay-wire.js generator/tests/fixtures/replay-goldens.js docs/difficulty-v3 player/js generator/tests/artifacts/improve-generating-v5/manifests generator/tests/artifacts/improve-generating-v5/evidence/T22b`
+  → empty.
+
+## Steps
+
+1. Apply the table: add or remove each level in the variant's `difficultySupport`, in the level order of
+   `SG.difficulty.LEVELS`; Killer `hard` and `expert` and every `hell1` stay out (stop if the table says otherwise).
+2. `PERF_TARGETS`: exactly the additions and removals of the table: each added cell's row with its value from the
+   table (never computed here), each removed cell's row deleted, no other row touched; the comment gains one
+   sentence naming improve-generating-v5, the record
+   `generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json` and the rule.
+3. The current-population assertions the table names: update their expected lists to the new offers, nothing else.
+4. Documents: `generator/design.md` §9.1 (the offered cells and targets as the table); `USERGUIDE.md` and
+   `USERGUIDE.vn.md` (each variant's levels; the `help` suites check them against the registry);
+   `DEVELOPERGUIDE.md` and `DEVELOPERGUIDE.vn.md` where they name offered levels or targets.
+5. `identity.md`: the measured identity, read from the approved `H/manifests/qualification.json` (`identity`:
+   `sourceBaseCommit`, `engine.sources`, `qualifierHash`, `attemptPolicy`, `ratingVersion`) and from the merged record
+   `H/evidence/T22b/qualification.json` (`engine.sources`, `engine.commits`); and the publication's actual source
+   fingerprint, `node generator/tests/artifacts/improve-generating-v5/tools/check-identity.cjs --print` on the edited
+   tree (its `engine.sources` differs from the measured one if the publication changed a support list, since the
+   support lists are engine files; it is equal otherwise). `diff.txt`:
+   `git --no-pager diff --stat <identity.sourceBaseCommit>` and `git --no-pager diff --name-only
+   <identity.sourceBaseCommit>`, every path of which is a support list, `perf-helper.js`, a test the table names, a
+   document, or under `generator/tests/artifacts/improve-generating-v5/` or `docs/improve-generating/` (any other
+   path: stop). The publication commit does not exist yet: the orchestrator records it in this task's execution log
+   after committing.
+
+## Tests
+
+| Test file | Case name | Input | Expected |
+|---|---|---|---|
+| the population assertions named in the table | as named | the new offers | green |
+| `generator/tests/suites/help.test.js` (existing) | `mentions every registered variant id, with its digits, cell count and levels right` | the guides | green |
+
+## Documentation
+
+Step 4 (both guides in both languages, design); `identity.md`.
+
+## Commands and gates
+
+| Command | Where | Expected | Time limit |
+|---|---|---|---|
+| `QT-G help,variants-registry,perf-tooling,qualification-records,difficulty-floor,ui-contract` | generator | `0 failed` | 20 min |
+| `QT-P help` | player | `0 failed` | 10 min |
+| `QS-G`, `QS-P` | generator, player | `0 failed` | 20 min, 10 min |
+| `node generator/tests/artifacts/improve-generating-v5/tools/check-identity.cjs --print` (family `IDENTITY-T23`, file-only) | `Q:\git\sudoku` | one JSON line, exit 0 | 1 min |
+| `FMT`; `SCOPE` with the Allowlist; `GUARD-HEAD` of Frozen | `Q:\git\sudoku` | ok; `scope ok`; empty | 1 min |
+
+## Stop points and questions
+
+- Do not start without the table and the owner's acceptance recorded by the orchestrator.
+- Stop and report if the table would offer Killer Hard or Expert or a Hell 1 cell, if a value is missing from it, or
+  if a quick assertion outside the table's list fails.
+
+Send `QUESTION:` to the pack author through the orchestrator when: the task looks wrong or contradicts the code;
+an ambiguity changes behaviour or a contract; a gate fails for a reason not covered here; a change is needed
+outside the scope; a recorded decision would change. Never decide such a point yourself.
+
+## Acceptance criteria
+
+### Business
+
+| ID | Criterion | How it is verified | Evidence |
+|---|---|---|---|
+| T23-B01 | Users are offered exactly the accepted cells; S-OD7 and Hell 1 kept | the diff against the table | `H/evidence/T23/report.md` |
+| T23-B02 | The guides in both languages list the levels users can pick | `help` suites | `qs-g.txt`, `qs-p.txt` |
+
+### Technical
+
+| ID | Criterion | How it is verified | Evidence |
+|---|---|---|---|
+| T23-T01 | `PERF_TARGETS` equals the table; retained targets unchanged | the diff | `diff.txt` |
+| T23-T02 | Measured and publication identities recorded separately; only support, targets, assertions and documents changed | `identity.md` | the file |
+
+## Checklist
+
+The developer confirms every item in the final report:
+
+- [ ] Every step done; nothing outside the scope changed (guard command output)
+- [ ] Tests added and green; the full gate green
+- [ ] Documents updated (each language)
+- [ ] File format checks pass
+- [ ] Evidence files written
+- [ ] Every AC row has its evidence
+
+## Final report
+
+The developer's reply: start and end times; files changed; gate results with numbers; each AC row with its
+evidence; questions and rulings; deviations; named items for later.
+
+## Execution log
+
+Filled by the orchestrator, not by the developer.
+
+| Field | Value |
+|---|---|
+| Start, end, duration | |
+| Waiting for rulings | |
+| Agent id, model | |
+| Calls; input, output and cache-read tokens | |
+| AI credits | |
+| Questions and rulings | |
+| Fix rounds | |
+| Gates re-run by the orchestrator | |
+| Commit | |
+| Issues and named items | |

@@ -1,0 +1,131 @@
+# T22b: Requalification run and merge
+
+| Item | Value |
+|---|---|
+| Feature, plan | improve-generating-v5, docs/improve-generating/plan.md §4.9, §6.1 B-5, B-6, §6.2 T-14 (Q-IG5-4 (a); IG-S-D4) |
+| Repository, branch, base | Q:\git\sudoku, improve-generating, 372112c8 |
+| Depends on | T22a and the owner's approval of `H/manifests/qualification.json` |
+| Pack author / reviewer | SA-Opus / SA-Astra |
+| Executor | Dev-Sonnet (claude-sonnet-5.5) |
+| Estimate | developer 1.5 h, machine per the approved manifest (historically about 3 h) |
+
+## Goal
+
+Run the complete, unchanged qualification on the final source, cell by cell inside its approved price, and merge it
+into one record, so the owner can see which hidden cells now pass their budgets and settle the offers on measured
+evidence.
+
+## Authority and fixed points
+
+- Plan §4.9 (the protocol and the merger unchanged; the record of the current source identity), §6.1 B-5 (offers
+  change only through this record and the owner's acceptance), B-6 (for each of the nine cells of §3.1: hits and
+  p95 against budget; the projection is not a promise), §6.2 T-14.
+- Must not change: `qualify.js`, its seeds, the protocol, any production file, any offer (T23 does that).
+
+## Scope
+
+- **Create:** `H/tools/check-identity.cjs`, `H/evidence/T22b/` (`cells/`, `qualification.json`, `qualification.md`,
+  `identity.txt`, `identity-merge.txt`, `runs.txt`, `report.md`), `docs/improve-generating/qualification-v5.md`.
+- **Allowlist** (`SCOPE`): `generator/tests/artifacts/improve-generating-v5/tools/check-identity.cjs,generator/tests/artifacts/improve-generating-v5/evidence/T22b/,docs/improve-generating/qualification-v5.md`.
+- **Frozen** (`GUARD-HEAD`): `core generator/js generator/tests/suites generator/tests/fixtures generator/tests/qualify.js player generator/tests/artifacts/improve-generating-v5/manifests`
+  → empty.
+
+## Steps
+
+1. `H/tools/check-identity.cjs --manifest=generator/tests/artifacts/improve-generating-v5/manifests/qualification.json`
+   (file-only) computes `engine.sources`, `qualifierHash`, `attemptPolicy` and `ratingVersion` of the tree by the
+   rules of T22a step 1 and compares them with the approved manifest's `identity`; it prints `IDENTITY MATCH
+   sources=<16 hex> commit=<short HEAD>` (exit 0) or every field that differs (exit 1). Run it as the two invocations
+   of the manifest family `Q-identity`, saved with `NORM` as `identity.txt` (before the first cell) and
+   `identity-merge.txt` (before the merge). Commits made after `identity.sourceBaseCommit` (the manifest, its
+   approval, documents) are allowed when the identity matches; they are
+   listed in `report.md` (`git --no-pager log --oneline <sourceBaseCommit>..HEAD`). A mismatch (an engine, tool or
+   policy change) stops the run.
+2. For each cell family of the manifest, in its order, from `generator/`: its invocation, `Invoke-Dv3Node -Task
+   'IG5-T22b-<variant>-<level>' -NodeArgs @('tests/qualify.js', '--variant=<variant>', '--level=<level>', '--jobs=4',
+   '--quiet', '--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/<variant>-<level>.json')`. Before each,
+   compare its `boundSecondsPerInvocation` with the remaining allowance (check-list 4.5).
+3. The merge family `Q-merge` (file-only): its `argv` exactly as listed, from `generator/`; the merged record's
+   `engine.sources` must equal the manifest's `identity.engine.sources`, else stop. The measured ledgers are merged
+   once, as they are: no re-merge against changed support lists, no rewrite of their identity.
+4. `report.md`: every lock line, the merged summary per cell (hits, n, p95, budget, verdict), the identity of the
+   merge (`engine.sources`, `engine.commits`, `ratingVersion`); `docs/improve-generating/qualification-v5.md`
+   (English): the identity, the table of the nine cells of plan §3.1 (hits, p95 against budget, before in MS18c and
+   now), the full verdict list, and the cells that changed verdict, with no publication claim.
+
+## Tests
+
+| Test file | Case name | Input | Expected |
+|---|---|---|---|
+| — | no new test | — | the merged record is the evidence |
+
+## Documentation
+
+`docs/improve-generating/qualification-v5.md` (step 4). No guide change (offers change only in T23).
+
+## Commands and gates
+
+| Command | Where | Expected | Time limit |
+|---|---|---|---|
+| `node generator/tests/artifacts/improve-generating-v5/tools/check-identity.cjs --manifest=generator/tests/artifacts/improve-generating-v5/manifests/qualification.json` (family `Q-identity`, file-only; before the first cell and before the merge) | `Q:\git\sudoku` | `IDENTITY MATCH`, exit 0 | 1 min |
+| the merge | generator | exit 0; 135 cells merged | 5 min |
+| `FMT`; `SCOPE` with the Allowlist; `GUARD-HEAD` of Frozen | `Q:\git\sudoku` | ok; `scope ok`; empty | 1 min |
+
+## Stop points and questions
+
+- Stop before the first command if the manifest is not approved or `check-identity.cjs` does not print `IDENTITY MATCH`.
+- Stop and report on any cell that fails, exceeds its bound or 540 s: no retry, no shortening, no relabelling.
+- Stop at the end: the pack author derives `tasks/improve-generating-v5/T23-publication-table.md` and the owner
+  accepts the offers before T23.
+
+Send `QUESTION:` to the pack author through the orchestrator when: the task looks wrong or contradicts the code;
+an ambiguity changes behaviour or a contract; a gate fails for a reason not covered here; a change is needed
+outside the scope; a recorded decision would change. Never decide such a point yourself.
+
+## Acceptance criteria
+
+### Business
+
+| ID | Criterion | How it is verified | Evidence |
+|---|---|---|---|
+| T22b-B01 | Each of the nine cells of §3.1 has measured hits and p95 against its budget | `qualification-v5.md` | `docs/improve-generating/qualification-v5.md` |
+
+### Technical
+
+| ID | Criterion | How it is verified | Evidence |
+|---|---|---|---|
+| T22b-T01 | One complete record of the unchanged protocol, merged once, with the identity the owner approved | `IDENTITY MATCH`; the merge output | `H/evidence/T22b/identity.txt`, `identity-merge.txt`, `qualification.json` |
+| T22b-T02 | Every command inside the approved manifest | `runs.txt` | `H/evidence/T22b/runs.txt` |
+
+## Checklist
+
+The developer confirms every item in the final report:
+
+- [ ] Every step done; nothing outside the scope changed (guard command output)
+- [ ] Tests added and green; the full gate green
+- [ ] Documents updated (each language)
+- [ ] File format checks pass
+- [ ] Evidence files written
+- [ ] Every AC row has its evidence
+
+## Final report
+
+The developer's reply: start and end times; files changed; gate results with numbers; each AC row with its
+evidence; questions and rulings; deviations; named items for later.
+
+## Execution log
+
+Filled by the orchestrator, not by the developer.
+
+| Field | Value |
+|---|---|
+| Start, end, duration | |
+| Waiting for rulings | |
+| Agent id, model | |
+| Calls; input, output and cache-read tokens | |
+| AI credits | |
+| Questions and rulings | |
+| Fix rounds | |
+| Gates re-run by the orchestrator | |
+| Commit | |
+| Issues and named items | |
