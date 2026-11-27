@@ -214,13 +214,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-27 13:36 to 14:25 +07:00, 49 min (developer's own: 13:34:27 to 13:48:15, then the ruling fix to about 14:20) |
+| Waiting for rulings | about 15 min (13:49 to 14:04, the pack author's pricing found the block-size defect) |
+| Agent id, model | `f6b16a68-d184-4890-b805-2c67718df5c2`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 85 calls; 16,603,319 input, 124,280 output, 16,057,005 cache-read |
+| AI credits | 421.42 |
+| Questions and rulings | No `QUESTION:`. SA-Opus accepted readings 1, 2, 3, 5 to 10, both deviations and the named items; changed reading 4 and the kernel block rule (blocks sized at the cell's MS18c p95 plus 10 s per slot, `PROFILE_BLOCK_MS` 150000), because p50 blocks risked the 540 s kill (bootstrap 85 % greaterThan/nightmare 1-8). T03b step 2, T14b step 4 and check-list 4.5 amended in the commit before this one |
+| Fix rounds | 1 (builder rule; rebuilt to 306 families, 1,474 invocations, 887 locked) |
+| Gates re-run by the orchestrator | `price-campaign.cjs --write` (pack author's script) gives `totalBoundSeconds 150490`; `manifests ok`; validator `selftest ok`; `campaign selftest ok`; `format ok: 163 files`; approval null |
+| Commit | the commit "improve-generating-v5 T03b: campaign manifest draft, priced" |
+| Issues and named items | The owner's approval of `campaign.json` (Q-IG5-6) is needed before T04 |

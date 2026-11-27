@@ -1,0 +1,3 @@
+ok: two working folders
+ok: quick-only task
+campaign selftest ok

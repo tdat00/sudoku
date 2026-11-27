@@ -1,0 +1,1 @@
+SCOPE with the Allowlist plus the pack author's own working-tree files (tasks/improve-generating-v5/, docs/improve-generating/evidence/sa-opus/): scope ok: 22 paths

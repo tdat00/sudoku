@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const derive = require('./derive-seeds.cjs');
 const corpusTool = require('./build-corpus.cjs');
+const campaignTool = require('./build-campaign.cjs');
 
 const P = 'generator/tests/artifacts/improve-generating-v5/';
 const MANIFESTS = derive.MANIFESTS;
@@ -150,7 +151,9 @@ function checkManifest(m, opts) {
     if (!a || typeof a !== 'object' || !a.by || !a.date || !a.source) err('manifest-approval', 'approval incomplete');
   }
   let sum = 0;
+  let unpriced = false;
   if (bounded && !isPosInt(m.commandCeilingSeconds)) err('bound', 'commandCeilingSeconds is not a positive integer');
+  if (bounded && !isPosInt(m.commandCeilingSeconds))   err('bound', 'commandCeilingSeconds is not a positive integer');
   m.families.forEach(function (f) {
     const id = (f && f.id) || '?';
     FAMILY_FIELDS.forEach(function (name) {
@@ -188,9 +191,26 @@ function checkManifest(m, opts) {
         if (agg > f.invocations.length * per) err('bound', id + ': aggregate above invocations times bound');
         sum += agg;
       }
+    } else {
+      const per = f.boundSecondsPerInvocation;
+      const agg = f.aggregateBoundSeconds;
+      const okNum = function (v) { return v === null || isPosInt(v); };
+      if (!okNum(per) || !okNum(agg)) err('bound', id + ': a bound is neither null nor a positive integer');
+      else {
+        if (per !== null && per > CEILING) err('bound', id + ': per-invocation bound above the ceiling');
+        if (agg !== null && per === null) err('bound', id + ': aggregate bound without a per-invocation bound');
+        if (agg !== null && per !== null && agg > f.invocations.length * per) {
+          err('bound', id + ': aggregate above invocations times bound');
+        }
+      }
+      if (isPosInt(agg)) sum += agg;
+      else unpriced = true;
     }
   });
   if (bounded && m.totalBoundSeconds !== sum) err('bound', 'totalBoundSeconds ' + m.totalBoundSeconds + ' is not ' + sum);
+  if (!bounded && m.totalBoundSeconds !== null && (unpriced || m.totalBoundSeconds !== sum)) {
+    err('bound', 'totalBoundSeconds ' + m.totalBoundSeconds + ' is not the sum of fully priced aggregates');
+  }
   return errors;
 }
 
@@ -216,6 +236,137 @@ function checkFoundation(m) {
           (w[2] ? g.label === inv[0] && g.allowExit1 === inv[3].includes(1) : true);
       });
     if (!same) err('foundation-mismatch', 'family ' + w[0] + ' differs from step 6');
+  });
+  return errors;
+}
+
+const CWD_DIRS = {};
+CWD_DIRS[campaignTool.CWD_ROOT] = '';
+CWD_DIRS[campaignTool.CWD_GEN] = 'generator/';
+CWD_DIRS[campaignTool.CWD_PLAYER] = 'player/';
+
+function invKey(inv) {
+  return JSON.stringify([inv.argv, inv.exitCodes]);
+}
+
+// campaign.json (T03b step 3): the manifest rules, and the families of T03b step 2 as the builder derives them;
+// the bounds are free (the pack author prices them) except those of the quick families and the verification copies.
+function checkCampaign(m, input) {
+  const errors = checkManifest(m, { kind: 'campaign' });
+  const err = function (code, text) { errors.push({ code: code, text: text }); };
+  if (!m || !Array.isArray(m.families)) return errors;
+  if (!/^[0-9a-f]{40}$/.test(String(m.base))) err('campaign-mismatch', 'base is not a 40-hex commit');
+  if (m.commandCeilingSeconds !== campaignTool.CEILING) err('campaign-mismatch', 'commandCeilingSeconds is not 540');
+  const expected = campaignTool.buildFamilies(input).map(campaignTool.stripKind);
+  const byId = new Map();
+  m.families.forEach(function (f) {
+    if (byId.has(f.id)) err('family-duplicate', 'family ' + f.id + ' twice');
+    byId.set(f.id, f);
+  });
+  const wanted = new Set(expected.map(function (w) { return w.id; }));
+  expected.forEach(function (w) {
+    if (!byId.has(w.id)) err('family-missing', 'family ' + w.id + ' is missing');
+  });
+  m.families.forEach(function (f) {
+    if (!wanted.has(f.id)) err('family-extra', 'family ' + f.id + ' is not in T03b step 2');
+  });
+  if (expected.every(function (w) { return byId.has(w.id); }) && m.families.length === expected.length &&
+      !expected.every(function (w, i) { return m.families[i].id === w.id; })) {
+    err('family-order', 'the families are not in task order');
+  }
+  const lockedArgv = new Set();
+  m.families.forEach(function (f) {
+    if (f.locked === true && Array.isArray(f.invocations)) {
+      f.invocations.forEach(function (inv) { lockedArgv.add(JSON.stringify(inv.argv)); });
+    }
+  });
+
+  m.families.forEach(function (f) {
+    if (!Array.isArray(f.invocations)) return;
+    if (typeof f.what !== 'string' || f.what.trim() === '') err('what-missing', f.id + ': what is empty');
+    f.invocations.forEach(function (inv, n) {
+      const sub = CWD_DIRS[f.cwd];
+      const script = Array.isArray(inv.argv) && typeof inv.argv[0] === 'string' ? inv.argv[0] : '';
+      if (sub === undefined) err('cwd', f.id + ': cwd is none of the three working folders');
+      else if (!fs.existsSync(path.join(derive.ROOT, sub + script)) && campaignTool.CREATED[sub + script] === undefined) {
+        err('script-missing', f.id + ' #' + (n + 1) + ': ' + script + ' does not exist and no task creates it');
+      }
+    });
+  });
+
+  expected.forEach(function (w) {
+    const f = byId.get(w.id);
+    if (f === undefined || !Array.isArray(f.invocations)) return;
+    if (f.task !== w.task || f.locked !== w.locked) err('family-mismatch', w.id + ': task or locked differs');
+    if (f.cwd !== w.cwd) err('family-mismatch', w.id + ': cwd differs');
+    if (w.conditional !== null && (typeof f.conditional !== 'string' || f.conditional.trim() === '')) {
+      err('conditional-missing', w.id + ': a conditional family without its condition');
+    }
+    if (w.conditional === null && f.conditional !== null) err('family-mismatch', w.id + ': conditional differs');
+    if (f.outputPattern !== w.outputPattern) err('family-mismatch', w.id + ': outputPattern differs');
+    if (f.measuredUnitSeconds !== w.measuredUnitSeconds) err('family-mismatch', w.id + ': measuredUnitSeconds differs');
+    if (w.id.indexOf('QUICK-G-') === 0 && f.invocations.length !== w.invocations.length) {
+      err('quick-shards', w.id + ': ' + f.invocations.length + ' invocations, ' + w.invocations.length + ' shards');
+    }
+    if (w.id.indexOf('WINDOW-') === 0 && f.invocations.length !== 2) {
+      err('window-shape', w.id + ': ' + f.invocations.length + ' invocations, not the two of step 2');
+    }
+    if (!sameJson(f.invocations, w.invocations)) err('family-mismatch', w.id + ': invocations differ from step 2');
+    if (campaignTool.isQuickBound(w.id) && (f.boundSecondsPerInvocation !== w.boundSecondsPerInvocation ||
+        f.aggregateBoundSeconds !== w.aggregateBoundSeconds)) {
+      err('family-mismatch', w.id + ': bounds differ from step 2');
+    }
+    if (w.id.indexOf('QUICK-G-') === 0 && (typeof f.what !== 'string' || f.what.indexOf(input.quickSha) < 0)) {
+      err('quick-sha', w.id + ': what does not carry the SHA-256 of generator-quick.json');
+    }
+  });
+
+  m.families.forEach(function (f) {
+    if (f.id.indexOf('VERIFY-') !== 0 || !Array.isArray(f.invocations)) return;
+    if (f.locked !== false || f.invocations.some(function (inv) {
+      return inv.label !== undefined || inv.allowExit1 !== undefined || lockedArgv.has(JSON.stringify(inv.argv));
+    })) {
+      err('verify-locked', f.id + ': a verification family holds a locked invocation');
+    }
+    if (f.invocations.length === 0) err('verify-empty', f.id + ': a verification family is empty');
+    const quick = /^VERIFY-([GP])-(T\d{2}[a-c]?)$/.exec(f.id);
+    const file = /^VERIFY-(T\d{2}[a-c]?)-(.+)$/.exec(f.id);
+    if (quick !== null) {
+      const src = byId.get('QUICK-' + quick[1] + '-' + quick[2]);
+      if (src === undefined) err('verify-source', f.id + ': the quick family is missing');
+      else if (src.cwd !== f.cwd || !sameJson(src.invocations.map(invKey), f.invocations.map(invKey)) ||
+          src.conditional !== f.conditional || src.outputPattern !== f.outputPattern ||
+          src.boundSecondsPerInvocation !== f.boundSecondsPerInvocation ||
+          src.aggregateBoundSeconds !== f.aggregateBoundSeconds) {
+        err('verify-copy', f.id + ': not an exact copy of ' + src.id);
+      }
+      return;
+    }
+    if (file === null) {
+      err('verify-source', f.id + ': not a verification family name');
+      return;
+    }
+    const src = byId.get(file[2]);
+    if (src === undefined || src.locked !== false || src.task !== file[1] || /^(QUICK|VERIFY)-/.test(src.id)) {
+      err('verify-source', f.id + ': ' + file[2] + ' is not a file-only family of ' + file[1]);
+      return;
+    }
+    if (src.cwd !== f.cwd) err('verify-cwd', f.id + ': cwd differs from ' + src.id);
+    if (src.conditional !== f.conditional) err('verify-conditional', f.id + ': conditional differs from ' + src.id);
+    if (src.boundSecondsPerInvocation !== f.boundSecondsPerInvocation) {
+      err('verify-bound', f.id + ': per-invocation bound differs from ' + src.id);
+    }
+    const kept = campaignTool.retained(src);
+    if (f.invocations.length !== kept.length || !sameJson(kept.map(invKey), f.invocations.map(invKey))) {
+      err('verify-copy', f.id + ': not the non-writer invocations of ' + src.id);
+    }
+  });
+
+  m.families.forEach(function (f) {
+    if (f.locked !== false || /^(QUICK|VERIFY)-/.test(f.id) || f.task === 'orchestrator' || !Array.isArray(f.invocations)) return;
+    if (campaignTool.retained(f).length > 0 && !byId.has('VERIFY-' + f.task + '-' + f.id)) {
+      err('verify-missing', f.id + ': no VERIFY-' + f.task + '-' + f.id);
+    }
   });
   return errors;
 }
@@ -293,7 +444,8 @@ function checkCorpus(ctx) {
 function checkAll(ctx) {
   const errors = [];
   if (!sameJson(ctx.kernels, EXPECTED_KERNELS)) errors.push({ code: 'kernels-mismatch', text: 'kernels.json differs from step 4' });
-  return errors.concat(checkCorpus(ctx), checkSeeds(ctx), checkFoundation(ctx.foundation));
+  return errors.concat(checkCorpus(ctx), checkSeeds(ctx), checkFoundation(ctx.foundation),
+    checkCampaign(ctx.campaign, ctx.campaignInput));
 }
 
 function readJson(file) {
@@ -311,12 +463,18 @@ function loadContext() {
     corpus: corpus.value, corpusText: corpus.text,
     confirm: confirm.value, confirmText: confirm.text,
     diagnostic: diagnostic.value, diagnosticText: diagnostic.text,
-    foundation: readJson(path.join(MANIFESTS, 'foundation.json')).value
+    foundation: readJson(path.join(MANIFESTS, 'foundation.json')).value,
+    campaign: readJson(path.join(MANIFESTS, 'campaign.json')).value,
+    campaignInput: campaignTool.loadInput()
   };
 }
 
 function clone(v) {
   return JSON.parse(JSON.stringify(v));
+}
+
+function findFamily(m, id) {
+  return m.families.find(function (f) { return f.id === id; });
 }
 
 function selftest() {
@@ -342,6 +500,31 @@ function selftest() {
     ['placeholder', 'argv-placeholder', function (c) {
       const inv = c.foundation.families.find(function (f) { return f.id === 'F2'; }).invocations[0];
       inv.argv = inv.argv.map(function (a) { return a.indexOf('--shard=') === 0 ? '--shard=<k>/6' : a; });
+    }],
+    ['campaign placeholder', 'argv-placeholder', function (c) {
+      const inv = findFamily(c.campaign, 'E0-T04').invocations[0];
+      inv.argv = inv.argv.map(function (a) { return a.indexOf('--shard=') === 0 ? '--shard=<k>/6' : a; });
+    }],
+    ['campaign missing family', 'family-missing', function (c) {
+      c.campaign.families = c.campaign.families.filter(function (f) { return f.id !== 'PIN-T04'; });
+    }],
+    ['conditional family without its condition', 'conditional-missing', function (c) {
+      findFamily(c.campaign, 'KGATE-N1-ext').conditional = null;
+    }],
+    ['QUICK-G family with seven shards', 'quick-shards', function (c) { findFamily(c.campaign, 'QUICK-G-T04').invocations.pop(); }],
+    ['WINDOW family with a third invocation', 'window-shape', function (c) {
+      const f = findFamily(c.campaign, 'WINDOW-T04');
+      f.invocations.push(clone(f.invocations[0]));
+    }],
+    ['verification family holding a locked invocation', 'verify-locked', function (c) {
+      findFamily(c.campaign, 'VERIFY-T04-E0-T04-cmp').invocations.push(clone(findFamily(c.campaign, 'E0-T04').invocations[0]));
+    }],
+    ['empty verification family', 'verify-empty', function (c) { findFamily(c.campaign, 'VERIFY-T04-E0-T04-cmp').invocations = []; }],
+    ['verification family with another cwd', 'verify-cwd', function (c) {
+      findFamily(c.campaign, 'VERIFY-T04-H520-T04-merge').cwd = campaignTool.CWD_ROOT;
+    }],
+    ['locked argv naming no script', 'script-missing', function (c) {
+      findFamily(c.campaign, 'E0-T04').invocations[0].argv[0] = campaignTool.P + 'record-missing.cjs';
     }]
   ];
   let bad = 0;
@@ -374,4 +557,4 @@ function main(argv) {
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
-module.exports = { checkManifest, checkFoundation, checkAll, expectedFoundation, EXPECTED_KERNELS };
+module.exports = { checkManifest, checkFoundation, checkCampaign, checkAll, expectedFoundation, EXPECTED_KERNELS };

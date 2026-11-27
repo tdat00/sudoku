@@ -1,0 +1,12 @@
+Task T03b, Dev-Sonnet, started 2026-11-27T13:34:27+07:00. HEAD at entry e038030d (`git rev-parse HEAD`: e038030d45a9457e99de823f722feb015dd50666); reference 372112c8.
+Task T03b ran no locked command and took no timing slot: every gate is file-only and ran directly. No command of campaign.json was run.
+Gates (file-only, from Q:\git\sudoku, 2026-11-27, output in the files named):
+node generator/tests/artifacts/improve-generating-v5/tools/build-campaign.cjs --selftest  exit=0 seconds=0.20 (limit 120; output in campaign-selftest.txt: campaign selftest ok)
+node generator/tests/artifacts/improve-generating-v5/tools/build-campaign.cjs  exit=0 seconds=0.30 (limit 120; output in build.txt: campaign.json written: 306 families, 1393 invocations (806 locked))
+node generator/tests/artifacts/improve-generating-v5/tools/validate-manifests.cjs  exit=0 seconds=0.28 (limit 120; output in validate.txt: manifests ok)
+node generator/tests/artifacts/improve-generating-v5/tools/validate-manifests.cjs --selftest  exit=0 seconds=1.32 (limit 60; output in validate-selftest.txt: 15 rejected lines, selftest ok)
+FMT  exit=0 seconds=0.76 (limit 60; fmt.txt: format ok: 158 files)
+SCOPE with the Allowlist  exit=0 seconds=0.49 (limit 60; scope.txt: scope ok: 14 paths)
+GUARD-HEAD of Frozen  seconds=0.21 (limit 60; guard.txt: both outputs empty)
+Development checks (check-list 4.4, no manifest run, never gate evidence): node --check of the two scripts; the builder self-test and the validator (with and without --selftest) run several times while building, on built-in data and the written file; one inline node script that printed families, block lists and counts of campaign.json for the report; the first FMT and GUARD-HEAD captures were redone because the redirect target itself was an empty or CRLF-less evidence file (fmt.txt, guard.txt).
+No command reached its limit; no run was repeated except the development checks above.

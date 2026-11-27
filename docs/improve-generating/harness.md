@@ -23,8 +23,8 @@ The harness root is `generator/tests/artifacts/improve-generating-v5/` (`H` belo
 
 | Path | Content |
 |---|---|
-| `H/tools/` | file-only tools: `check-format.cjs`, `check-scope.cjs`, `normalize.cjs`, `derive-seeds.cjs`, `build-corpus.cjs`, `validate-manifests.cjs`, `check-pinned.cjs` |
-| `H/manifests/` | `kernels.json`, `confirm-seeds.json`, `diagnostic-seeds.json`, `corpus.json`, `foundation.json`, `boundary-positions.json`, `boundary-cases.json` (later `campaign.json`, `qualification.json`) |
+| `H/tools/` | file-only tools: `check-format.cjs`, `check-scope.cjs`, `normalize.cjs`, `derive-seeds.cjs`, `build-corpus.cjs`, `build-campaign.cjs`, `validate-manifests.cjs`, `check-pinned.cjs` |
+| `H/manifests/` | `kernels.json`, `confirm-seeds.json`, `diagnostic-seeds.json`, `corpus.json`, `foundation.json`, `boundary-positions.json`, `boundary-cases.json`, `campaign.json` (draft, T03b; later `qualification.json`) |
 | `H/lib/` | `load.cjs` (loader), `probes.cjs` (the probe table), `instrument.cjs` (instrumentation, request records, record schema), `compare.cjs` (comparison, descriptor and window schemas), `plain-child.cjs` (one timed request in a fresh process), `census-child.cjs` (one census arm), `positions.cjs` (boundary positions: schema, validator, model and state), `boundary-child.cjs` (one boundary shard) |
 | `H/record.cjs`, `H/compare.cjs`, `H/plain.cjs`, `H/stats.cjs`, `H/census.cjs`, `H/boundary.cjs`, `H/selftest.cjs` | the recorder (with the window mode), the comparator, the timing mode and its statistics, the census, the boundary mode and the self-test (parts `a`, `b`, `c` and `d`) |
 | `H/known-bad/` | the frozen withdrawn count-only N4 replay: `sa-opus-patches-607edac9.cjs` and `n4-count-only.cjs` (T03a) |
@@ -52,7 +52,7 @@ The priced manifests are listed in the check-list of the task pack (section 4.5)
 | Manifest | Covers | Approval |
 |---|---|---|
 | `foundation.json` | the self-tests, baseline, parity, smoke, census and boundary commands of T02a to T03a, and their file-only verification (families F1a to F7 and FV; 10,020 s in all) | the owner, before T02a runs its first self-check |
-| `campaign.json` | every command of T04 to T21 (written by T03b) | the owner, before T04 starts |
+| `campaign.json` | every command of T04 to T21, the file-only commands of T22a and T23 and the quick families of T23, by family (written by `build-campaign.cjs` in T03b; see "Campaign") | the owner, before T04 starts |
 | `qualification.json` | the requalification of T22b (written by T22a) | the owner, before T22b starts |
 
 Only an approved manifest admits a timed or heavy run. A manifest family lists its literal executable and arguments,
@@ -74,6 +74,8 @@ All commands run from `Q:\git\sudoku`; `H` stands for `generator/tests/artifacts
 | Corpus builder | `node H/tools/build-corpus.cjs` | writes `corpus.json`; prints the request count and the shard sizes, exit 0 |
 | Manifest validator | `node H/tools/validate-manifests.cjs` | `manifests ok`, exit 0; otherwise one `<code>: <text>` line per problem, exit 1 |
 | Validator self-test | `node H/tools/validate-manifests.cjs --selftest` | one `rejected: <case>` line per built-in damaged copy, then `selftest ok` |
+| Campaign builder | `node H/tools/build-campaign.cjs` | writes `manifests/campaign.json` and `evidence/T03b/families.md`; prints the family and invocation counts, exit 0 (exit 2, nothing written, when `campaign.json` is already priced or approved and `--force` is not given) |
+| Campaign builder self-test | `node H/tools/build-campaign.cjs --selftest` | builds the families of T04 and T20a in memory; `campaign selftest ok` |
 
 `check-format.cjs` checks the files changed since `372112c8` and the untracked files with the extensions `.js .cjs
 .json .jsonl .md .html .css .txt .ps1`: no byte order mark, CRLF line ends only, no trailing space or tab, exactly one
@@ -83,7 +85,8 @@ final CRLF, and at most 110 characters per line in `core/js/` and `generator/js/
 files, checks that every seed is distinct and outside the rejection set, that `kernels.json` equals the kernel table,
 and that `foundation.json` follows its specification and the manifest rules (literal arguments, locked invocations
 labelled `IG5-...` with `allowExit1` set exactly when exit 1 is permitted, positive integer bounds within the
-540-second command ceiling, and a total equal to the sum of the aggregates).
+540-second command ceiling, and a total equal to the sum of the aggregates). For `campaign.json` it also re-derives
+the families of the "Campaign" section in memory and compares them with the file (see there).
 
 ## Loader
 
@@ -543,3 +546,74 @@ a captured classic 4 x 4 position written by the writer and read back is rebuilt
 original model (canonical JSON) and state; the six recipes build their models and states; the injector fails at the
 ordinal given in each mode; and the case runner, with stubbed finders, keeps the primer outside the measured interval
 and publishes no record for a propagated error.
+
+## Campaign
+
+`manifests/campaign.json` (`ig5-manifest-2`, kind `campaign`) enumerates every command that T04 to T23 run on the
+machine or as a file-only check, literally and invocation by invocation, so that the pack author can price it and the
+owner can approve one complete, finite campaign before any kernel work. It is written by
+`node H/tools/build-campaign.cjs` (T03b) as a draft: `approval` is `null`, `totalBoundSeconds` is `null` and so are the
+bounds of every family except the quick ones. The pack author fills the bounds and freezes the file; the orchestrator
+records the owner's approval. Only the approved manifest admits a run: a command that is not listed, or whose bound
+exceeds the remaining allowance (`H/evidence/allowance.json`), is not run, and the developer never edits the manifest.
+The builder does not overwrite a priced or approved file without `--force`; the requalification has its own manifest
+(`qualification.json`, T22a) and is not listed here.
+
+A family has the shape of the foundation manifest: `id`, `task`, `what`, `locked`, `cwd`, `conditional`,
+`invocations` (`label` and `allowExit1` for a locked invocation only; `argv` after `node`, written out in full;
+`out` as a repository path; `exitCodes`), `outputPattern`, `measuredUnitSeconds` (the largest observed seconds of that
+kind of command in the `runs.txt` of T02b, T02c and T03a, or `null`), `boundSecondsPerInvocation` and
+`aggregateBoundSeconds`. The output patterns of the invocations of a family are joined by `; ` in invocation order
+(one text when all are equal). `cwd` is `Q:\git\sudoku`, `Q:\git\sudoku\generator` or `Q:\git\sudoku\player`.
+`--reference=HEAD` and `--source=HEAD` stay literal (`HEAD` is the commit at the task's entry); a boundary reference
+is the literal `372112c8`.
+
+The families, in task order (`L` locked, `F` file-only, `Q` a quick set):
+
+| Family | Kind | Invocations |
+|---|---|---|
+| `E0-<t>`, `E0-<t>-cmp` for T04 to T12, T13b, T14a, T15 (`E0-T19a` with `--checkpoints`, `E0-T19b`, both against `baseline/e0-v2`) | L, F | six shard records on the tree arm; the comparison with `--difference=H/evidence/<t>/difference-e0.json`, exit 0 or 1 |
+| `E1-T16`, `E1-T18a`, with `-cmp` (and `E1-T16-soundness`) | L, F | six shard records (T16 with `--generator-version=2 --soundness`); the E1 comparison, exit 0 or 1; the soundness check |
+| `H520-<t>`, `H520-<t>-merge` for the E0 tasks and T16, T17a, T17b, T18a, T19a, T19b | L, F | the 26 ledgers (from `generator/`, check-only); the merge check (exit 0; T18a exit 0 or 1) |
+| `WINDOW-<t>` for the E0 tasks, T19a, T19b (`difference-e0.json`) and T16, T18a (`difference-e1.json`) | L | exactly two invocations, arms `a` and `b`, only when the descriptor has `eligible: true` |
+| `QUICK-G-<t>`, `QUICK-P-<t>` for T04 to T12, T13b, T14a, T15, T16, T17a, T17b, T18a, T18b, T19a, T19b, T20a, T20b, T23 | Q | one invocation per shard of `.github/scripts/generator-quick.json` at `HEAD` in file order (eight at the base; the SHA-256 of the file is in the `what` text), exit 0, `0 failed`, bounds 350 s per shard and 910 s in all; the Player set, bound 190 s |
+| `PIN-T04`, `PIN-T08`, `BYTES-T10b` | L | one each |
+| `BND-T04` (fish), `BND-T05` (leftovers), `BND-T08` (als), `BND-T13b` (chain) | L | one comparison against `372112c8`, exit 0 |
+| `KGATE-<K>`, `KGATE-<K>-ext`, `KGATE-<K>-stats` for N1 (T04), N2 (T05), N6 (T07), N3 (T08), N4 (T13b) | L, L, F | initial blocks (targets slots 1 to 10, controls 1 to 5); extension blocks (target cells, slots 11 to 20, only on `EXTEND`); the statistics (a second invocation only after the extension) |
+| `SELFTEST-<t>` for T13a (`e`), T13b (`f`), T14b (`g`), T14c (`h`), T16 (`i`), T19a (`j`), T21 (`k`), T22a (`l`); `BUILD-T22a` | F | one each; two |
+| `ADMIT-T13a`, `ADMIT-T13a-stat`, `ADOPTED-T13b` | L, F, F | the pilot block (`--pilot --patch-b=...`); the admission statistic; the adoption check |
+| `PROFILE-LIST-T14b`, `PROFILE-T14b`, `REPORT-T14c` | F, L, F | the list; the profile blocks; the report |
+| `CENSUS-T17a`, `SAV11-T17b` | L | 13 variants, the tail on the B arm; one S-AV11 request |
+| `SAV11-T18a`, `REBASE-T18a`, `ARTIFACT-CHECK-T18a` | L, F, L | one; the rebaseline then the self-comparison; 19 checks (exit 0 or 1) |
+| `REFRESH-T18b`, `REFRESH-T18b-merge` | L, F | the 19 recorders and the merges, only the artifacts of the pack author's list |
+| `DIAG-T21`, `DIAG-T21-summary` | L, F | five blocks of three slots with 140,000 ms of analysis per block and 10,000 ms per floor check; the summary |
+| `IDENTITY-T23` | F | `check-identity.cjs --print` |
+| `VERIFY-<t>-<F>`, `VERIFY-G-<t>`, `VERIFY-P-<t>` | F, Q | the orchestrator's verification (task `orchestrator`) |
+
+The families of T13b are conditional on the T13a ruling "admitted". The blocks of a kernel gate are blocks of one cell
+of at most 10 slots whose projection (4 executions per slot at the MS18c p95 ms of the cell, plus 10 s per slot for
+its four process starts and the reference's load from git) is at most 450 s, filled greedily in slot order; the
+extension blocks continue the numbering
+of `plain-<n>.jsonl`. The profile blocks are the consecutive requests of the 24 of T14b whose summed MS18c `ms` is at
+most 150,000 (at most six blocks, filled greedily).
+
+**Verification families.** For each file-only family `<F>` of a task `<t>`, the family `VERIFY-<t>-<F>` (task
+`orchestrator`) holds literal copies of its invocations with `<F>`'s `cwd`, `conditional`, `argv`, `exitCodes`,
+`outputPattern` and per-invocation bound (only their `out` gets the prefix `verify-`, so that the developer's evidence
+is not overwritten), after leaving out the writer invocations: every invocation of `PROFILE-LIST-T14b`,
+`REPORT-T14c`, `DIAG-T21-summary` and `REFRESH-T18b-merge`, and the first of `REBASE-T18a` and `BUILD-T22a`. A family
+with no invocation left has no verification family (T20a has only `VERIFY-G-T20a` and `VERIFY-P-T20a`, copies of the
+quick families). A verification family never holds a locked invocation.
+
+`validate-manifests.cjs` checks `campaign.json` with the manifest rules (bounds may be `null` while `approval` is
+`null`; a bound that is set must be a positive integer within the ceiling and the aggregate at most the count times
+the per-invocation bound), re-derives the families of this section in memory and requires every family by `id`, in
+task order, with the same invocations, conditions and output patterns; the bounds of the quick families and their
+copies; the `QUICK-G` family with one invocation per shard of `generator-quick.json`; every `WINDOW` family with its
+two invocations; every conditional family with a non-empty condition; every script named by an `argv` to exist or to
+be created by its task; and the verification rules above (an existing non-locked source, the non-writer invocations,
+the source's `cwd`, condition and per-invocation bound, never empty, none for a family without a retained invocation).
+Its `--selftest` rejects a placeholder in an `argv`, a missing family, a conditional family without its condition, a
+`QUICK-G` family with seven shards, a `WINDOW` family with a third invocation, a verification family holding a locked
+invocation, an empty verification family, a verification family whose `cwd` differs from its source's and an `argv`
+naming no script.

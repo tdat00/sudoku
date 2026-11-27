@@ -1,0 +1,5 @@
+GUARD-HEAD of Frozen (T03b), run from Q:\git\sudoku
+git --no-pager diff --stat HEAD -- <6 frozen manifests>:
+(empty)
+git status --porcelain -- <6 frozen manifests>:
+(empty)
