@@ -246,4 +246,4 @@ Q-IG5-7 was answered (b) on 2026-11-27; its full text is in this file at commit 
   a single slow seed as with N1; N1 decided sohei's verdict (29.8 s of 30), N3 decides none.
 - **What is blocked meanwhile:** T08's commit and T09a (held so that no re-run is needed).
 
-**Answer (owner, <date>):**
+**Answer (owner, 2026-11-27 21:03 +07:00, Discord ai-ws-2):** "Q-IG5-8 a" — option (a).
