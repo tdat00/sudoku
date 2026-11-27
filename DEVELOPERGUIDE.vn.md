@@ -217,11 +217,16 @@ dưới). Các mức cao nhất
 đếm chứ không đo giờ), nên một seed cho cùng một đề trên mọi máy. Nếu dùng hết mọi lần thử, đề tốt nhất được trả
 về kèm thông báo thay vì báo lỗi (chỉ đề có lời giải logic trọn vẹn mới được trả về). `SG.pipeline.runSteps` là
 cùng thuật toán đó dưới dạng generator, nhường quyền ở những ranh giới tự nhiên (là cái worker và chế độ luồng
-chính chạy), còn `SG.pipeline.toWire` / `fromWire` chuyển kết quả qua `postMessage`. `result.exact` là một giá trị
+chính chạy), còn `SG.pipeline.toWire` / `fromWire` chuyển kết quả qua `postMessage`. Mọi kết quả đều mang `generatorVersion`, phiên bản
+của thuật toán tìm kiếm đã tạo ra nó (`SG.pipeline.GENERATOR_VERSION`, hiện là 1; chỉ các bài kiểm thử và bộ harness
+mới yêu cầu một giá trị khác trong `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`, không bao giờ là trang hay thanh địa
+chỉ), và `timed`, là false trừ khi kết quả được trả về khi hết thời gian. `result.exact` là một giá trị
 boolean, kết luận của bộ đào cho đề được trả về và cũng là `exact` của sự kiện `done`: đề có lời giải logic trọn
 vẹn, mức độ đúng bằng mức yêu cầu **và** cần một kỹ thuật thuộc tầng của mức đó (`SG.difficulty.requiredOf`; mức
 rất dễ không đòi gì). Nó đi qua wire như một cờ
-chặt chẽ (phiên bản wire vẫn là 1; wire không có cờ này, chẳng hạn một mục cũ trong cache, được đọc là `false`)
+chặt chẽ (wire phiên bản 2 bắt buộc có cờ này, cùng với `generatorVersion` và `timed`; một wire phiên bản 1, chẳng
+hạn các kết quả đã lưu cho phần phát lại, được đọc qua một nhánh cũ riêng, trong đó cờ vắng mặt được đọc là `false`,
+`timed` là `false` và `generatorVersion` là `null`, tức là không được ghi lại)
 và không bao giờ được dựng lại từ việc hai tên mức độ trùng nhau, nên bảng kết quả hiển thị đúng điều cờ nói. Ba
 kết luận về dải điểm của bước `tune` (`tune.hit`, `tune.miss` và `tune.shallow`) mang `required` (`true` cho một
 lần đạt, `false` cho một đề nông, `null` cho mọi lần trượt khác, kể cả đề đã giải xong nhưng nằm ngoài dải) và có
@@ -406,8 +411,8 @@ Rating v3 (MS17b) lại đổi ý nghĩa của một mức, nên `SG.difficulty.
 đệm đều là 3: danh sách lược đồ 2 bị bỏ (không chuyển đổi, không đóng dấu thành bản hiện tại), và bộ nhớ đệm chỉ
 nhận một kết quả chuẩn hiện tại, tức là có thuộc tính riêng `exact` kiểu boolean và một rating đầy đủ của phiên bản
 hiện tại, được kiểm tra trong `serialize` trước khi `SG.pipeline.toWire` kịp biến một cờ thiếu thành giá trị false
-hợp lệ, và trên wire đã giải mã trước khi `SG.pipeline.fromWire` làm vậy (hàm đó vẫn đọc cờ vắng mặt là false cho
-wire của worker, vẫn là phiên bản 1; một kết quả dự phòng nông, `exact: false`, là mục hợp lệ; một kết quả chuẩn
+hợp lệ, và trên wire đã giải mã trước khi `SG.pipeline.fromWire` làm vậy (hàm đó chỉ đọc cờ vắng mặt là false trong
+một wire phiên bản 1; một kết quả dự phòng nông, `exact: false`, là mục hợp lệ; một kết quả chuẩn
 chưa được chấm điểm bị từ chối). Đề tạo lại chỉ được coi là cùng một đề khi đề, lời giải, tính chính xác (`exact`),
 toàn bộ rating đã chuẩn hóa (cả phiên bản lẫn số lần dùng kỹ thuật) và mô hình ngữ nghĩa đều bằng nhau; thời gian,
 bộ đếm công việc, mục tiêu, trace và cách hiển thị ký hiệu bị bỏ qua. Điểm đã lưu trong lịch sử không được tính

@@ -787,7 +787,8 @@
       var cfg = P.normalizeConfig({ variantId: 'classic9', seed: 5 });
       expect(cfg).toEqual({
         variantId: 'classic9', difficulty: 'normal', seed: 5, symbolMode: 'digits', symmetry: 'rotational180',
-        digOrder: 'random', maxAttempts: 8, trace: 'summary', variantOptions: {}
+        digOrder: 'random', maxAttempts: 8, trace: 'summary', variantOptions: {},
+        generatorVersion: P.GENERATOR_VERSION
       });
       expect(P.normalizeConfig({ variantId: 'classic9', seed: -1 }).seed).toBe(4294967295);
       expect(P.normalizeConfig({ variantId: 'classic9', seed: 2 * 4294967296 + 7 }).seed).toBe(7);
@@ -802,7 +803,7 @@
       };
       var before = JSON.parse(JSON.stringify(given));
       var cfg = P.normalizeConfig(given);
-      expect(cfg).toEqual(before);
+      expect(cfg).toEqual(Object.assign({}, before, { generatorVersion: P.GENERATOR_VERSION }));
       expect(cfg.variantOptions).not.toBe(given.variantOptions);
       run(Object.assign({}, given, { trace: 'summary' }));
       expect(given).toEqual(before);
@@ -865,8 +866,8 @@
   describe('pipeline: the PuzzleResult (design.md 13.9)', function () {
     it('has exactly the fields of the contract', function () {
       var out = run({ difficulty: 'easy', seed: 4 });
-      expect(Object.keys(out.result).sort()).toEqual(['attempts', 'config', 'digLog', 'exact', 'givens',
-        'model', 'rating', 'seed', 'solution', 'target', 'timings', 'warnings', 'work']);
+      expect(Object.keys(out.result).sort()).toEqual(['attempts', 'config', 'digLog', 'exact', 'generatorVersion',
+        'givens', 'model', 'rating', 'seed', 'solution', 'target', 'timed', 'timings', 'warnings', 'work']);
     });
 
     it('MS06c2: the result carries the target of the sample it comes from, and the verdict of that sample ' +
@@ -1205,7 +1206,7 @@
       expect(done.i18nArgs.exact).toBe(exact);
       var wire = P.toWire(out.result);
       expect(wire.exact).toBe(exact);
-      expect(wire.v).toBe(1);
+      expect(wire.v).toBe(2);
       var back = P.fromWire(wire);
       expect(back.exact).toBe(exact);
       if (SG.resultView) expect(SG.resultView.viewModel(back).exact).toBe(exact);
@@ -1224,6 +1225,107 @@
         expectAgreement(out, false);
       });
     }, 60000);
+  });
+
+  describe('pipeline: generator version and wire v2 (T09a)', function () {
+    var made = null;
+    function result() {
+      if (made === null) {
+        made = P.run({ variantId: 'classic4', difficulty: 'veryEasy', seed: 1, trace: 'off' }, null);
+      }
+      return made;
+    }
+    function base(extra) {
+      return Object.assign({ variantId: 'classic4', difficulty: 'veryEasy', seed: 1 }, extra);
+    }
+    function wireV2() { return structuredClone(P.toWire(result())); }
+    function wireV1() {
+      var wire = wireV2();
+      wire.v = 1;
+      delete wire.generatorVersion;
+      delete wire.timed;
+      return wire;
+    }
+
+    it('the configuration carries the current generator version by default', function () {
+      expect(P.normalizeConfig(base()).generatorVersion).toBe(1);
+      expect(P.GENERATOR_VERSION).toBe(1);
+      expect(P.SUPPORTED_GENERATOR_VERSIONS).toEqual([1, 2]);
+      expect(P.WIRE_VERSION).toBe(2);
+    });
+
+    it('tests may ask for version 2', function () {
+      expect(P.normalizeConfig(base({ generatorVersion: 2 })).generatorVersion).toBe(2);
+    });
+
+    it('an unsupported version is refused', function () {
+      [0, 3, '1', 1.5, null].forEach(function (value) {
+        var err = expectCode(function () {
+          P.normalizeConfig(base({ generatorVersion: value }));
+        }, 'pipeline.invalidOption');
+        expect(err.i18nArgs.option).toBe('generatorVersion');
+      });
+    });
+
+    it('a result carries its generator version and is not timed', function () {
+      expect(result().generatorVersion).toBe(1);
+      expect(result().timed).toBe(false);
+      expect(result().config.generatorVersion).toBe(1);
+    });
+
+    it('wire v2 carries the provenance and reads it back', function () {
+      var wire = wireV2();
+      expect(wire.v).toBe(2);
+      expect(wire.generatorVersion).toBe(1);
+      expect(wire.timed).toBe(false);
+      expect(typeof wire.exact).toBe('boolean');
+      var back = P.fromWire(wire);
+      expect(back.generatorVersion).toBe(1);
+      expect(back.timed).toBe(false);
+      expect(back.exact).toBe(wire.exact);
+    });
+
+    it('wire v2 refuses a missing or mistyped field', function () {
+      var cases = [
+        function (w) { delete w.generatorVersion; },
+        function (w) { w.generatorVersion = 0; },
+        function (w) { w.generatorVersion = '1'; },
+        function (w) { w.generatorVersion = 1.5; },
+        function (w) { delete w.timed; },
+        function (w) { w.timed = 'false'; },
+        function (w) { delete w.exact; },
+        function (w) { w.exact = 1; }
+      ];
+      cases.forEach(function (mutate, k) {
+        var wire = wireV2();
+        mutate(wire);
+        var err = expectCode(function () { P.fromWire(wire); }, 'unexpected');
+        expect([k, err.i18nArgs.message.indexOf('invalid result wire: ')]).toEqual([k, 0]);
+      });
+    });
+
+    it('a version-1 wire is read by the legacy branch', function () {
+      var wire = wireV1();
+      delete wire.exact;
+      var back = P.fromWire(wire);
+      expect(back.exact).toBe(false);
+      expect(back.timed).toBe(false);
+      expect(back.generatorVersion).toBe(null);
+    });
+
+    it('a legacy result is written back as its version-1 wire', function () {
+      var v1 = wireV1();
+      v1.exact = true;
+      expect(P.toWire(P.fromWire(v1))).toEqual(v1);
+    });
+
+    it('another wire version is refused', function () {
+      [0, 3, '2'].forEach(function (v) {
+        var wire = wireV2();
+        wire.v = v;
+        expectCode(function () { P.fromWire(wire); }, 'unexpected');
+      });
+    });
   });
 
   describe('pipeline: variant hooks', function () {

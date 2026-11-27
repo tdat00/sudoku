@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "regression-hashes",
+  "sourceHash": "738d29cb8d2dee09b6f03dd56ddfa060246241e6fba774512906007922e0b32c",
+  "manifestHash": "b022818aa3fb6736595d5280e80e9e3320e0fca83c1658e18ea8fcacef094304",
+  "node": "v26.13.0",
+  "commit": "a5f41b98503e1859d653d34c437b70b2eeef94c3",
+  "dirty": true,
+  "generatedAt": "2026-11-27T14:48:46.310Z",
+  "argv": ["--hash-key=wordoku/normal","--hash-record=tests/artifacts/improve-generating-v5/evidence/T09a/h520/wordoku-normal.json"],
+  "records": [
+    {"key":"wordoku/normal#1","variant":"wordoku","level":"normal","seed":1,"hash":"106d019f85ac4e3b","ms":528,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#2","variant":"wordoku","level":"normal","seed":2,"hash":"84c18ad36aa77cf7","ms":8,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#3","variant":"wordoku","level":"normal","seed":3,"hash":"b759edc0722cbfe4","ms":536,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#5","variant":"wordoku","level":"normal","seed":5,"hash":"cdb6125093a657cc","ms":449,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#8","variant":"wordoku","level":"normal","seed":8,"hash":"3749ae2311557287","ms":350,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#13","variant":"wordoku","level":"normal","seed":13,"hash":"e5e9ffb1f77da01d","ms":428,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#21","variant":"wordoku","level":"normal","seed":21,"hash":"13c404cb2d2927c7","ms":180,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#34","variant":"wordoku","level":"normal","seed":34,"hash":"fece246665d97f82","ms":13,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#55","variant":"wordoku","level":"normal","seed":55,"hash":"ae8755effe00e4ab","ms":74,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#89","variant":"wordoku","level":"normal","seed":89,"hash":"e8bd112ddf6387e1","ms":23,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#144","variant":"wordoku","level":"normal","seed":144,"hash":"c5bc5f5b181d99bf","ms":220,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#233","variant":"wordoku","level":"normal","seed":233,"hash":"796cb18ce3db12e0","ms":662,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#377","variant":"wordoku","level":"normal","seed":377,"hash":"53105a2fdb847f13","ms":6,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#610","variant":"wordoku","level":"normal","seed":610,"hash":"9af316182f69aa0c","ms":690,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#987","variant":"wordoku","level":"normal","seed":987,"hash":"0a64915ebe8dac5a","ms":13,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#1597","variant":"wordoku","level":"normal","seed":1597,"hash":"48d651654af67b51","ms":510,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#2584","variant":"wordoku","level":"normal","seed":2584,"hash":"9bd86cc4381884b0","ms":105,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#4181","variant":"wordoku","level":"normal","seed":4181,"hash":"9acdf3ec4b782cb0","ms":161,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#6765","variant":"wordoku","level":"normal","seed":6765,"hash":"9881e4742566e8b8","ms":410,"overrides":["wordoku:normal"]},
+    {"key":"wordoku/normal#10946","variant":"wordoku","level":"normal","seed":10946,"hash":"a779152d916fb241","ms":787,"overrides":["wordoku:normal"]}
+  ]
+}

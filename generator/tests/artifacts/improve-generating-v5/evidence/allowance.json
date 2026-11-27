@@ -544,26 +544,26 @@
         },
         "QUICK-G-T09a": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 478,
+          "runs": 8,
           "locked": false
         },
         "QUICK-P-T09a": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 110.9,
+          "runs": 1,
           "locked": false
         },
         "E0-T09a": {
           "admitted": 1280,
-          "used": 0,
-          "runs": 0,
+          "used": 563.363,
+          "runs": 6,
           "locked": true
         },
         "E0-T09a-cmp": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 1,
+          "runs": 1,
           "locked": false
         },
         "WINDOW-T09a": {
@@ -574,38 +574,38 @@
         },
         "H520-T09a": {
           "admitted": 750,
-          "used": 0,
-          "runs": 0,
+          "used": 274.271,
+          "runs": 26,
           "locked": true
         },
         "H520-T09a-merge": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 1,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T09a-E0-T09a-cmp": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.59,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T09a-H520-T09a-merge": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.6,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-G-T09a": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 481.7,
+          "runs": 8,
           "locked": false
         },
         "VERIFY-P-T09a": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 111.1,
+          "runs": 1,
           "locked": false
         },
         "QUICK-G-T09b": {
@@ -1925,5 +1925,5 @@
       }
     }
   },
-  "updated": "2026-11-27, T08"
+  "updated": "2026-11-27, T09a"
 }

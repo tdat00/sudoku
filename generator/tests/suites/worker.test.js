@@ -621,7 +621,7 @@
         function wireOf(result) { return structuredClone(P.toWire(result)); }
         [true, false].forEach(function (flag) {
           var wire = wireOf(Object.assign({}, made, { exact: flag }));
-          expect(wire.v).toBe(1);
+          expect(wire.v).toBe(2);
           expect(wire.exact).toBe(flag);
           expect(P.fromWire(wire).exact).toBe(flag);
         });
@@ -630,9 +630,11 @@
         delete bare.exact;
         expect(wireOf(bare).exact).toBe(false);
         expect(P.fromWire(wireOf(bare)).exact).toBe(false);
-        // A wire written before the flag (a cached entry) decodes as false, even when the level names match.
-        var old = wireOf(Object.assign({}, made, { exact: true }));
+        // A version-1 wire written before the flag (a cached entry) decodes as false, even when the level names match.
+        var old = Object.assign(wireOf(Object.assign({}, made, { exact: true })), { v: 1 });
         delete old.exact;
+        delete old.generatorVersion;
+        delete old.timed;
         var rebuilt = P.fromWire(old);
         expect(rebuilt.rating.level).toBe(rebuilt.config.difficulty);
         expect(rebuilt.exact).toBe(false);
@@ -728,7 +730,7 @@
         [812.5, 0, -3, null].forEach(function (value) {
           var source = Object.assign({}, made, { target: value });
           var wire = wireOf(source);
-          expect(wire.v).toBe(1);
+          expect(wire.v).toBe(2);
           expect(wire.target).toBe(value);
           expect(P.fromWire(wire).target).toBe(value);
           // a number is a copy: a later change of the source or of a rebuilt result reaches no other

@@ -233,11 +233,16 @@ has fixed work caps (full ratings and proposed moves, counted, never timed), so 
 every machine. If every attempt is used, the best puzzle is returned with a notice instead of an error (only
 a puzzle with a complete logical proof is ever returned). `SG.pipeline.runSteps` is the same algorithm as a
 generator that yields at natural boundaries (what the worker and the main-thread mode run), and
-`SG.pipeline.toWire` / `fromWire` carry a result across `postMessage`. `result.exact` is a boolean, the digger's
+`SG.pipeline.toWire` / `fromWire` carry a result across `postMessage`. Every result carries `generatorVersion`, the
+version of the search that made it (`SG.pipeline.GENERATOR_VERSION`, 1 today; only tests and the harness ask for
+another value of `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`, never the page or the address), and `timed`, false unless
+the result was returned at the time limit. `result.exact` is a boolean, the digger's
 verdict for the returned puzzle and the `exact` of the `done` event: a complete proof whose level is the requested
 one **and** that needs a technique of that level's tier (`SG.difficulty.requiredOf`; nothing is required of Very
-Easy). It crosses the wire as a strict flag (the wire version stays 1; a wire without it, such as an older cache
-entry, reads as `false`) and is never rebuilt from matching level names, so the result panel shows exactly what it
+Easy). It crosses the wire as a strict flag (wire version 2 requires it, with `generatorVersion` and `timed`; a
+version-1 wire, such as the saved replay fixtures, is read through an explicit legacy branch in which an absent
+flag reads as `false`, `timed` as `false` and `generatorVersion` as `null`, not recorded) and is never rebuilt from
+matching level names, so the result panel shows exactly what it
 says. The three band verdicts of the `tune` step (`tune.hit`, `tune.miss` and `tune.shallow`) carry `required`
 (`true` for a hit, `false` for a shallow result, `null` for every other miss, a solved one outside the band
 included) and may carry `target` (a finite number, zero included; left out for `null`: every sample of a finite
@@ -422,8 +427,7 @@ Rating v3 (MS17b) changed the meaning of a level again, so `SG.difficulty.RATING
 3: a schema-2 list is purged (not migrated, not stamped as current), and the cache admits only a current canonical
 result, an own boolean `exact` and a complete rating of the current version, checked in `serialize` before
 `SG.pipeline.toWire` can turn a missing flag into a valid false and on the decoded wire before
-`SG.pipeline.fromWire` does (that function still reads an absent flag as false for the worker wire, which stays
-version 1; a shallow fallback, `exact: false`, is a valid entry; a canonical unrated result is refused). A
+`SG.pipeline.fromWire` does (that function reads an absent flag as false only in a version-1 wire; a shallow fallback, `exact: false`, is a valid entry; a canonical unrated result is refused). A
 regeneration is the same puzzle only when its givens, solution, exactness, whole standardized rating (version and
 technique counts included) and semantic model are equal; timings, work counters, target, trace and symbol display
 are ignored. The scores already stored in the history are not re-rated (its store stays version 1), and an exported

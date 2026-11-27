@@ -209,13 +209,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-27 21:10 to 22:03 +07:00, 53 min (developer's own: 21:08 to 21:49) |
+| Waiting for rulings | about 6 min (21:13 to 21:19) |
+| Agent id, model | `9d0b0918-75d2-493f-b7b1-e87e0b3f2be4`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 68 calls; 7,745,151 input, 39,356 output, 7,611,096 cache-read |
+| AI credits | 148.97 |
+| Questions and rulings | `QUESTION:` 1, two `pipeline: configuration` assertions (`pipeline.test.js:786-791`, `:803`) pinned the normalized keys: SA-Opus ruled option (a) with `P.GENERATOR_VERSION` instead of a literal 1 (step 7 amended in `a5f41b98`); classic4 test inputs use `difficulty: 'veryEasy'` (accepted). Two `design.md` rewordings ("wire version stays 1") accepted; the §18 MS17b row kept as history. Named item: T18a step 5 amended to cover `GENERATOR_VERSION` and `SUPPORTED_GENERATOR_VERSIONS` (`3f110e1f`) |
+| Fix rounds | 0 (the second turn completed the task after the ruling) |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 47 paths`; `VERIFY-T09a-E0-T09a-cmp` `E0 EQUAL 55 keys`; `VERIFY-T09a-H520-T09a-merge` all 520 unchanged; `VERIFY-G-T09a` 8 shards 0 failed (2439, 59, 159, 108, 1767, 75, 160, 70), 481.7 s; `VERIFY-P-T09a` 3002 passed, 111.1 s; FMT ok |
+| Commit | the commit "improve-generating-v5 T09a: generatorVersion and result wire v2" |
+| Issues and named items | None open. Allowance: E0-T09a 563.4 s of 1,280; H520-T09a 274.3 of 750 |

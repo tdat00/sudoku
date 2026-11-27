@@ -699,10 +699,15 @@
         const absent = wireOf(made);
         delete absent.exact;
         refuses(absent);
-        // the shared wire keeps its worker compatibility: it reads a missing flag as false, never as exact
-        const shared = P.toWire(made);
-        delete shared.exact;
-        expect(P.fromWire(shared).exact).toBe(false);
+        // a version-1 wire reads a missing flag as false, never as exact; version 2 refuses it
+        const legacy = Object.assign(P.toWire(made), { v: 1 });
+        delete legacy.generatorVersion;
+        delete legacy.timed;
+        delete legacy.exact;
+        expect(P.fromWire(legacy).exact).toBe(false);
+        const strict = P.toWire(made);
+        delete strict.exact;
+        expect(function () { return P.fromWire(strict); }).toThrow(SG.errors.GenerationError);
         expect(C.put(made)).toBe(true);
         expect(C.has(key(made.config))).toBe(true);
       });
