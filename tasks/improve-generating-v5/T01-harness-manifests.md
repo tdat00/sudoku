@@ -223,13 +223,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-27 11:40 to 11:51 +07:00, 11 min (developer's own: 11:40:14 to 11:45:57) |
+| Waiting for rulings | about 3 min (pack author's confirmation of six step-6 interpretations, 11:47 to 11:50) |
+| Agent id, model | `ae1d181e-cd4c-4910-863c-e569b9edff91`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 33 calls; 2,984,244 input, 55,208 output, 2,858,479 cache-read |
+| AI credits | 115.23 |
+| Questions and rulings | No `QUESTION:`. Six interpretations of step 6 (output patterns joined by `; `, F6 `out`, FV names `verify-<script>.txt`, labels and `allowExit1`, validator extras, format base) were all accepted as written by SA-Opus; the `; ` pattern rule becomes a pack convention for T03b and T22a |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | derive-seeds (270 seeds, j = 0), build-corpus (55 requests, shards 9/9/9/9/9/10), manifests unchanged by re-derivation, `manifests ok`, `selftest ok`, `format ok: 79 files`, `scope ok: 21 paths`, GUARD-HEAD of Frozen and `tasks/` empty |
+| Commit | the commit "improve-generating-v5 T01: harness manifests, seed derivation and tools" |
+| Issues and named items | N-1 (the `; ` output-pattern rule to be written into T03b and T22a by the pack author); N-2 (the owner's approval to be recorded in `foundation.json` before T02a) |

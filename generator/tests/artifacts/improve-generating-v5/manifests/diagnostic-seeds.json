@@ -1,0 +1,115 @@
+{
+  "schema": "ig5-seeds-1",
+  "base": 20261127,
+  "rule": "SG.rng.create(20261127).fork('ig-v5-diag|hell1|' + variant + '|' + level + '|' + i + '|' + j).seed (pilot cell killer/hell2: 'ig-v5-pilot|N4|killer|hell2|' + i + '|' + j), for j = 0, 1, ...: the first value that is not a request seed of the MS18c record, not one of the 20 regression seeds, not 1111 and not already chosen in either seed file",
+  "cells": {
+    "classic9/hell1": [
+      {
+        "slot": 1,
+        "seed": 3243394102,
+        "j": 0
+      },
+      {
+        "slot": 2,
+        "seed": 4175813584,
+        "j": 0
+      },
+      {
+        "slot": 3,
+        "seed": 3813294007,
+        "j": 0
+      },
+      {
+        "slot": 4,
+        "seed": 2136009580,
+        "j": 0
+      },
+      {
+        "slot": 5,
+        "seed": 1195923284,
+        "j": 0
+      }
+    ],
+    "diagonalX/hell1": [
+      {
+        "slot": 1,
+        "seed": 3908659138,
+        "j": 0
+      },
+      {
+        "slot": 2,
+        "seed": 2647429783,
+        "j": 0
+      },
+      {
+        "slot": 3,
+        "seed": 3800727905,
+        "j": 0
+      },
+      {
+        "slot": 4,
+        "seed": 3621787363,
+        "j": 0
+      },
+      {
+        "slot": 5,
+        "seed": 2907294267,
+        "j": 0
+      }
+    ],
+    "samurai/hell1": [
+      {
+        "slot": 1,
+        "seed": 417056116,
+        "j": 0
+      },
+      {
+        "slot": 2,
+        "seed": 3583867740,
+        "j": 0
+      },
+      {
+        "slot": 3,
+        "seed": 3276044145,
+        "j": 0
+      },
+      {
+        "slot": 4,
+        "seed": 2587856693,
+        "j": 0
+      },
+      {
+        "slot": 5,
+        "seed": 2373846036,
+        "j": 0
+      }
+    ],
+    "pilot:killer/hell2": [
+      {
+        "slot": 1,
+        "seed": 4222188518,
+        "j": 0
+      },
+      {
+        "slot": 2,
+        "seed": 1408756028,
+        "j": 0
+      },
+      {
+        "slot": 3,
+        "seed": 2004373985,
+        "j": 0
+      },
+      {
+        "slot": 4,
+        "seed": 1576126661,
+        "j": 0
+      },
+      {
+        "slot": 5,
+        "seed": 2820028403,
+        "j": 0
+      }
+    ]
+  }
+}

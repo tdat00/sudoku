@@ -1,0 +1,1 @@
+Task T01 ran no locked command and took no timing slot: every gate is file-only and ran directly.

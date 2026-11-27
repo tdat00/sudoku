@@ -23,7 +23,7 @@ written out as `generator/tests/artifacts/improve-generating-v5/`.
 Execution order (one repository, strictly serial). A task starts only when the previous one is committed and its
 named dependency or approval is in place.
 
-- [ ] T01 Harness manifests, seed derivation and tools (depends on: nothing): [`T01-harness-manifests.md`](T01-harness-manifests.md)
+- [x] T01 Harness manifests, seed derivation and tools (depends on: nothing): [`T01-harness-manifests.md`](T01-harness-manifests.md)
 - [ ] T02a Harness loader, probes, instrumentation and recorder (depends on: T01; the owner's approval of `H/manifests/foundation.json`): [`T02a-harness-loader-recorder.md`](T02a-harness-loader-recorder.md)
 - [ ] T02b Harness comparator, pinned check and the frozen baseline (depends on: T02a): [`T02b-harness-comparator-baseline.md`](T02b-harness-comparator-baseline.md)
 - [ ] T02c Harness timing and census modes (depends on: T02b): [`T02c-harness-timing-census.md`](T02c-harness-timing-census.md)
@@ -337,8 +337,8 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 
 | ID | Description | Numbers | Routed to |
 |---|---|---|---|
-| | | | |
-| | | | |
+| N-1 | Output patterns of a family with several invocations are joined by `; ` in invocation order (T01 ruling); the sentence is to be written into T03b and T22a before they start | T01 interpretations 1 and 2 | SA-Opus (pack author), before T03b |
+| N-2 | The owner's approval of `H/manifests/foundation.json` (12 families, at most 10,020 s) is recorded in the file before T02a starts | `totalBoundSeconds` 10020 | owner, then orchestrator |
 | | | | |
 | | | | |
 | | | | |
@@ -347,7 +347,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 
 | ID | Start | End | Duration | AI credits | Commit |
 |---|---|---|---|---|---|
-| T01 | | | | | |
+| T01 | 2026-11-27 11:40 | 2026-11-27 11:51 | 11 min | 115.23 | see git log (improve-generating-v5 T01) |
 | T02a | | | | | |
 | T02b | | | | | |
 | T02c | | | | | |

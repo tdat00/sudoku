@@ -1,0 +1,17 @@
+{
+  "schema": "ig5-kernels-1",
+  "controlMin": 0.95,
+  "cpuTargetMin": 1.0,
+  "cpuControlMin": 0.95,
+  "extensionMargin": 0.05,
+  "initialTargetSlots": 10,
+  "reserveTargetSlots": 20,
+  "controlSlots": 5,
+  "kernels": {
+    "N1": { "task": "T04", "targets": [["sohei/nightmare", 1.15], ["killer/hell2", 1.15], ["mega16/nightmare", 1.15]], "controls": ["classic9/nightmare", "jigsaw9/nightmare", "greaterThan/hard"], "identity": ["samurai/easy"] },
+    "N2": { "task": "T05", "targets": [["jigsaw9/nightmare", 1.15]], "controls": ["jigsaw9/normal", "jigsaw9/expert"], "identity": ["classic9/nightmare"] },
+    "N3": { "task": "T08", "targets": [["greaterThan/nightmare", 1.10], ["mega16/nightmare", 1.10]], "controls": ["classic9/nightmare", "jigsaw9/nightmare", "killer/hell2", "diagonalX/expert"], "identity": [] },
+    "N6": { "task": "T07", "targets": [["greaterThan/normal", 1.15], ["greaterThan/expert", 1.15]], "controls": ["greaterThan/hard", "greaterThan/nightmare"], "identity": ["killer/hard"] },
+    "N4": { "task": "T13b", "targets": [["killer/hell2", 1.15]], "controls": ["greaterThan/nightmare", "mega16/nightmare", "classic9/nightmare"], "identity": [] }
+  }
+}

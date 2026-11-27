@@ -1,0 +1,3 @@
+git --no-pager diff --stat HEAD -- <frozen paths>
+git status --porcelain -- <frozen paths>
+(both outputs empty above)
