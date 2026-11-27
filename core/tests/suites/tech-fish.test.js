@@ -6421,4 +6421,80 @@
       });
     });
   });
+
+  // Two real classic9 nightmare positions (seed 1, requests 58 and 60 of the canonical solve) with the Finding and
+  // the work of each finned finder recorded on the code before the pruning of finnedOf.
+  describe('finned fish: pruning keeps every result (N1)', function () {
+    const PINNED = [
+      {
+        positionId: 'classic9.nightmare.1.fish.1',
+        candidates: [
+          16, 64, 2, 392, 388, 265, 32, 13, 268, 32, 1, 256, 64, 22, 26, 10, 12, 128, 128, 8, 4, 259, 258, 32,
+          16, 64, 259, 326, 16, 40, 258, 1, 128, 330, 44, 78, 262, 128, 40, 16, 64, 262, 267, 45, 14, 326,
+          260, 1, 32, 8, 262, 322, 128, 16, 257, 32, 128, 4, 272, 281, 73, 2, 72, 8, 2, 16, 129, 160, 64, 4,
+          256, 33, 261, 260, 64, 266, 290, 267, 128, 16, 40
+        ],
+        value: [
+          5, 7, 2, 0, 0, 0, 6, 0, 0, 6, 1, 9, 7, 0, 0, 0, 0, 8, 8, 4, 3, 0, 0, 6, 5, 7, 0, 0, 5, 0, 0, 1, 8,
+          0, 0, 0, 0, 8, 0, 5, 7, 0, 0, 0, 0, 0, 0, 1, 6, 4, 0, 0, 8, 5, 0, 6, 8, 3, 0, 0, 0, 2, 0, 4, 2, 5,
+          0, 0, 7, 3, 9, 0, 0, 0, 7, 0, 0, 0, 8, 5, 0
+        ],
+        finnedXWing: { finding: null, work: 184 },
+        finnedSwordfish: { finding: null, work: 240 }
+      },
+      {
+        positionId: 'classic9.nightmare.1.fish.2',
+        candidates: [
+          16, 64, 2, 392, 388, 265, 32, 13, 268, 32, 1, 256, 64, 22, 26, 10, 12, 128, 128, 8, 4, 259, 258, 32,
+          16, 64, 259, 326, 16, 40, 258, 1, 128, 330, 44, 78, 262, 128, 40, 16, 64, 262, 267, 45, 14, 326,
+          260, 1, 32, 8, 262, 322, 128, 16, 257, 32, 128, 4, 272, 281, 73, 2, 72, 8, 2, 16, 129, 160, 64, 4,
+          256, 33, 261, 260, 64, 266, 290, 267, 128, 16, 40
+        ],
+        value: [
+          5, 7, 2, 0, 0, 0, 6, 0, 0, 6, 1, 9, 7, 0, 0, 0, 0, 8, 8, 4, 3, 0, 0, 6, 5, 7, 0, 0, 5, 0, 0, 1, 8,
+          0, 0, 0, 0, 8, 0, 5, 7, 0, 0, 0, 0, 0, 0, 1, 6, 4, 0, 0, 8, 5, 0, 6, 8, 3, 0, 0, 0, 2, 0, 4, 2, 5,
+          0, 0, 7, 3, 9, 0, 0, 0, 7, 0, 0, 0, 8, 5, 0
+        ],
+        finnedXWing: { finding: null, work: 184 },
+        finnedSwordfish: { finding: null, work: 240 }
+      }
+    ];
+    const model = SG.classicModel.build(9);
+
+    function stateOf(position) {
+      const value = Int32Array.from(position.value);
+      let unsolved = 0;
+      for (let i = 0; i < value.length; i++) if (value[i] === 0) unsolved++;
+      return { candidates: Int32Array.from(position.candidates), value: value, unsolvedCount: unsolved };
+    }
+
+    function run(name, position, opts) {
+      const seen = [];
+      const ctx = SG.techniques.createContext(model, { onPatternWork: function (r) { seen.push(r); } });
+      const found = SG.fishSearch[name](model, stateOf(position), ctx, opts);
+      expect(seen.length).toBe(1);
+      return { finding: found === null ? null : JSON.stringify(found), record: seen[0] };
+    }
+
+    PINNED.forEach(function (position, index) {
+      ['finnedXWing', 'finnedSwordfish'].forEach(function (name) {
+        it(name + ' keeps its result and work on position ' + (index + 1), function () {
+          const out = run(name, position);
+          expect(out.finding).toBe(position[name].finding);
+          expect(out.record.work).toBe(position[name].work);
+          expect(out.record.capHit).toBeNull();
+        });
+      });
+    });
+
+    it('a work limit still caps at the same unit', function () {
+      const position = PINNED[0];
+      const W = position.finnedSwordfish.work;
+      expect(W).toBeGreaterThan(0);
+      const out = run('finnedSwordfish', position, { workLimit: W - 1 });
+      expect(out.finding).toBeNull();
+      expect(out.record.work).toBe(W - 1);
+      expect(out.record.capHit).toBe('work');
+    });
+  });
 })();

@@ -158,13 +158,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-27 14:27 to 16:20 +07:00, 1 h 53 min (developer's own: 14:27 to 15:35 for the gates, report 16:06) |
+| Waiting for rulings | 28 min (15:35 to 16:03: pack author's ruling and the owner's answer to Q-IG5-7) |
+| Agent id, model | `050bc541-e69d-4c3d-a535-aa483e3f51e2`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 64 calls; 6,885,053 input, 33,933 output, 6,634,111 cache-read |
+| AI credits | 163.00 |
+| Questions and rulings | `QUESTION:` 1, `KGATE T04 N1` FAIL on killer/hell2 (wall 1.079 < 1.15): SA-Opus ruled N1 not mergeable under plan 4.3 and IG-S-Q20 and raised owner question Q-IG5-7; the owner answered "Q-ig5-7 b" (16:03): N1 merged as a one-time exception with the Killer Hell 2 target recorded as failed (plan Decisions, `37b6474c`). `QUESTION:` 2, the twice-pinned position: default accepted (named item N-7). `KGATE-N1-ext` not run |
+| Fix rounds | 0 (the second turn only wrote `report.md`) |
+| Gates re-run by the orchestrator | `VERIFY-T04-E0-T04-cmp` `E0 EQUAL 55 keys` (difference file SHA unchanged); `VERIFY-T04-H520-T04-merge` all 520 unchanged; `VERIFY-T04-KGATE-N1-stats` byte-identical to `stats.txt` (exit 1, FAIL killer/hell2); `VERIFY-G-T04` 8 shards 0 failed (2423, 59, 159, 108, 1767, 75, 151, 70), 507.6 s; `VERIFY-P-T04` 2986 passed, 112 s; FMT ok |
+| Commit | the commit "improve-generating-v5 T04: N1 finned-fish pruning" |
+| Issues and named items | N-6 (N1 merged by exception), N-7 (pinned positions are one board state). Allowance: KGATE-N1 2,286.4 s of 4,280; E0-T04 596.8 of 1,280; H520-T04 317.0 of 750 |

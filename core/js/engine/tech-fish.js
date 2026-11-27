@@ -1065,9 +1065,56 @@
     return null;
   }
 
+  // Whether some box could hold every fin of the chosen base lines: for a box of a base candidate, the
+  // distinct covers of the candidates outside that box number at most `size` (all of them would have to be
+  // chosen, or they would be fins outside the box; a candidate in no box always counts). The marks of
+  // `finPoolMark`, all zero on entry, are cleared before every exit.
+  function finBoxFits(info, size) {
+    const stride = info.finStride;
+    for (let s = 0; s < size; s++) {
+      const i = info.finPick[s];
+      for (let k = 0; k < info.finCount[i]; k++) {
+        const box = info.boxOf[info.finCell[i * stride + k]];
+        if (box === -1) continue;
+        let seenBefore = false;
+        for (let t = 0; t <= s && !seenBefore; t++) {
+          const j = info.finPick[t];
+          const end = t === s ? k : info.finCount[j];
+          for (let m = 0; m < end; m++) {
+            if (info.boxOf[info.finCell[j * stride + m]] === box) {
+              seenBefore = true;
+              break;
+            }
+          }
+        }
+        if (seenBefore) continue;
+        let outside = 0;
+        for (let t = 0; t < size; t++) {
+          const j = info.finPick[t];
+          for (let m = 0; m < info.finCount[j]; m++) {
+            if (info.boxOf[info.finCell[j * stride + m]] === box) continue;
+            const cover = info.finCover[j * stride + m];
+            if (info.finPoolMark[cover] === 0) {
+              info.finPoolMark[cover] = 1;
+              outside++;
+            }
+          }
+        }
+        for (let t = 0; t < size; t++) {
+          const j = info.finPick[t];
+          for (let m = 0; m < info.finCount[j]; m++) info.finPoolMark[info.finCover[j * stride + m]] = 0;
+        }
+        if (outside <= size) return true;
+      }
+    }
+    return false;
+  }
+
   // The finned fish of the chosen base lines (`info.finPick`) or null: every combination of covers among the
   // covers of the candidates of the lines, in unit order (a cover without a candidate of a base line would
-  // have no body cell).
+  // have no body cell). A base combination is rejected before that enumeration when all its covers would be
+  // chosen (no fin) or when no single box can hold all its fins (more than `size` covers outside every box).
+  // Both are necessary conditions, so the result and the work of the call are unchanged.
   function finnedOf(model, state, info, f) {
     const size = f.size;
     const stride = info.finStride;
@@ -1083,7 +1130,7 @@
       }
     }
     for (let k = 0; k < pool; k++) info.finPoolMark[info.finPool[k]] = 0;
-    if (pool < size) return null;
+    if (pool <= size || !finBoxFits(info, size)) return null;
     for (let k = 1; k < pool; k++) {
       const u = info.finPool[k];
       let m = k - 1;
