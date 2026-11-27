@@ -400,7 +400,10 @@ is absent or smaller, and, from T18, for every recipe entry made before version 
 - *Storage safety.* Keep the legacy bytes on migration or write failure, and do not let an older tab overwrite v2
   snapshots. An existing empty v2 store is intentional and must not re-import entries removed by the user. Memory-only
   mode and quota errors behave as today. Preserve the 100-entry policy; T10 measures the bytes of stored entries
-  (classic9, mega16, samurai, Killer, Greater-Than) and stops with a QUESTION if 100 entries could exceed 2 MB.
+  (classic9, mega16, samurai, Killer, Greater-Than) and stops with a QUESTION if 100 entries could exceed 2 MB. T10b
+  measured 21,222 bytes for a samurai entry, so 100 of them take 2,122,200 bytes (1.2 % over); the pack author accepted
+  it (a worst case that needs 100 samurai entries; a mixed list stays near 1 MB; on a quota error the stored list is
+  kept and the new entries live in memory, `history.js` `write`), with no change to the snapshot or the 100 entries.
 - The task pack pins the custom-key migration behaviour and the codec APIs before development; the developer does not
   choose them ad hoc.
 

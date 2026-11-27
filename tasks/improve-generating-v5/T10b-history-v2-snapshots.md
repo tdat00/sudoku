@@ -164,7 +164,7 @@ Step 12 (both developer guides, `generator/design.md`). No user-guide change (no
 | Command | Where | Expected | Time limit |
 |---|---|---|---|
 | `QT-G history,export,cache,result-view,ui-contract,help,i18n` | generator | `0 failed` | 15 min |
-| `BYTES-T10b` (step 13) | `Q:\git\sudoku` | `exit=0`; 7 lines and `max`; `x100` at most 2,097,152 | 540 s |
+| `BYTES-T10b` (step 13) | `Q:\git\sudoku` | `exit=0`; 7 lines and `max`; `x100` at most 2,097,152, or the measured 2,122,200 accepted by the pack author's ruling (samurai, 21,222 bytes per entry) | 540 s |
 | `QS-G`, `QS-P` | generator, player | `0 failed` | 20 min, 10 min |
 | `E0 T10b` | `Q:\git\sudoku` | `E0 EQUAL` | 6 x 540 s |
 | `H520 T10b` | generator | merge-check exit 0 | 26 x 540 s |
@@ -173,7 +173,8 @@ Step 12 (both developer guides, `generator/design.md`). No user-guide change (no
 ## Stop points and questions
 
 - Stop with a `QUESTION:` when `x100` of the byte measurement exceeds 2,097,152 (plan §4.5: 100 entries could exceed
-  2 MB), with the seven numbers; do not shrink the snapshot on your own.
+  2 MB), with the seven numbers; do not shrink the snapshot on your own. Ruling (2026-11-27): the measured 2,122,200
+  (`H/evidence/T10b/bytes.txt`) is accepted; continue with the gates in manifest order.
 - Stop before any locked command outside the approved campaign manifest or its remaining allowance.
 - Stop and report if a quick assertion other than those of step 11 fails, or if `E0` or `H520` differs.
 
@@ -188,7 +189,7 @@ outside the scope; a recorded decision would change. Never decide such a point y
 | ID | Criterion | How it is verified | Evidence |
 |---|---|---|---|
 | T10b-B01 | A generated puzzle is saved with its puzzle and provenance; a damaged entry never comes back | the new tests | `H/evidence/T10b/qt.txt` |
-| T10b-B02 | 100 saved puzzles fit in 2 MB | `bytes.cjs` | `H/evidence/T10b/bytes.txt` |
+| T10b-B02 | 100 saved puzzles fit in 2 MB, or in the measured worst case accepted by ruling (100 samurai entries, 2,122,200 bytes, 1.2 % over) | `bytes.cjs` | `H/evidence/T10b/bytes.txt` |
 
 ### Technical
 
