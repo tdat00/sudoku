@@ -241,7 +241,8 @@ those of the approved manifest. Each record set of a run is written to its own d
 the comparator reads every `*.json` of a directory and fails on a file of another schema. Every digest of a
 manifest's text (`population.sha256` in records and descriptors, the corpus text that `windowPlan` checks) is the
 SHA-256 of the file's text with CRLF turned into LF and a BOM removed, as the loader normalizes sources;
-`population.shard` is the string `<k>/<n>`.
+`population.shard` is the string `<k>/<n>`. A digest of a file that a tool writes and another reads as a whole
+(`arms[].sha256`, `descriptor.sha256`, `rebasedFrom.sha256`) is the SHA-256 of its raw bytes as written.
 
 | Name | Command | Expected |
 |---|---|---|
