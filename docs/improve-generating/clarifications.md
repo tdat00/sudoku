@@ -239,4 +239,4 @@ answers is in this file at commit `a9a013da`; [plan.md](plan.md) records them in
   cannot change any result.
 - **What is blocked meanwhile:** T04's commit and T05 (held so that no re-run is needed).
 
-**Answer (owner, <date>):**
+**Answer (owner, 2026-11-27 16:03 +07:00, Discord ai-ws-2):** "Q-ig5-7 b" — option (b).
