@@ -50,10 +50,16 @@ and Vietnamese.
    currentId = entry.id; render(); }`. A recipe: today's code (`app.generate(overridesOf(entry))`).
 4. `item(entry)`: the button title is `t('history.open.stored.title')` for a stored entry; a recipe keeps
    `t(earlier ? 'history.item.earlier.title' : 'history.open.title')`. `onResult(payload)`: unchanged for an imported
-   payload; for a generated one, `const recipeId = idOf(Object.assign({}, entry, { kind: 'recipe' }));` and, when
-   `opening !== null && opening === recipeId && opening !== entry.id`,
-   `entries = list.add(entry, { touch: false, replaces: opening })`; otherwise today's
-   `list.add(entry, { touch: opening !== entry.id })`.
+   payload; for a generated one,
+   `const opened = opening === null ? null : entries.find(function (e) { return e.id === opening; }) || null;`
+   and, when `opened !== null && opened.id !== entry.id && sameRecipe(opened, entry)`,
+   `entries = list.add(entry, { touch: false, replaces: opened.id })`; otherwise today's
+   `list.add(entry, { touch: opening !== entry.id })`. New private `sameRecipe(recipe, entry)`: `const asked = {};`,
+   for each `name` of `['symmetry', 'digOrder', 'maxAttempts']`
+   `asked[name] = recipe[name] !== undefined && recipe[name] !== null ? recipe[name] : entry[name];`, then
+   `return recipeId(Object.assign({}, recipe, asked)) === recipeId(entry);` (a field the opened recipe never recorded
+   was filled by `app.generate` from the current settings, so it matches any value; ruling on the browser check,
+   item 4: a recipe without those fields was added again instead of being replaced).
 5. Texts of the history fragment (exact):
    - `history.item.earlier` EN "Made by an earlier version; selecting this entry generates the puzzle again with the
      current generator and rating model." VI "Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề
@@ -122,10 +128,12 @@ and Vietnamese.
    server started at the repository root (`python -m http.server 8080` in `Q:\git\sudoku`, page
    `http://localhost:8080/generator/index.html`): (1) generate classic9 Easy, then another puzzle, then select the
    first entry: the same puzzle appears at once, with no generation progress; (2) its replay offers only the
-   solution, the structure and the finished puzzle; (3) its button title is "Open this saved puzzle" / "Mở đề đã lưu
+   solution, the structure (only on a board that has one, cages or signs: `replay.js:216`, `:806`; none on classic9)
+   and the finished puzzle; (3) its button title is "Open this saved puzzle" / "Mở đề đã lưu
    này"; (4) an entry of an older list (put `{"version":1,"entries":[{"variantId":"classic9","requested":"easy",
    "level":"easy","seed":"7","clues":30,"score":100,"variantOptions":{}}]}` under `sg.history.v1` in a fresh
-   profile) shows the note of step 5 and is generated again when selected.
+   profile) shows the note of step 5, is generated again when selected, and is replaced in place by the stored
+   puzzle (the list keeps one entry, without the note).
 
 ## Tests
 
@@ -135,6 +143,8 @@ and Vietnamese.
 | same | `a stored puzzle has no earlier-version note and its own title` | the same panel; then `SG.i18n.setLocale('vi')` and `handlers.locale()` | `noteOf(row)` null; title `'Open this saved puzzle'`, then `'Mở đề đã lưu này'` |
 | same | `a recipe is generated again and shows the new note` | `saved: [legacy('1')]`, current 3, click | the note text `EN_NOTE`; `generated` 1 |
 | same | `an opened recipe that comes back stored is replaced in place` | `saved: [legacy('1'), legacy('2')]`; click the second; `handlers.result({ result: r2 })` with `r2 = SG.pipeline.run({ variantId: 'classic9', difficulty: 'hard', seed: 2, symmetry: 'rotational180', digOrder: 'random', maxAttempts: 8, trace: 'off' }, null)` | 2 rows; the second is stored, its seed `'2'` |
+| same | `an opened recipe without its default fields is replaced in place` | `saved: [{ variantId: 'classic9', requested: 'easy', level: 'easy', seed: '7', clues: 30, score: 100, variantOptions: {} }]` (no `symmetry`, `digOrder`, `maxAttempts`); click it; `handlers.result({ result: r7 })` with `r7 = SG.pipeline.run({ variantId: 'classic9', difficulty: 'easy', seed: 7, trace: 'off' }, null)` | 1 row: stored, seed `'7'`, `noteOf(row)` null |
+| same | `a result of another request does not replace the opened recipe` | the same saved entry; click it; `handlers.result({ result: r8 })`, `r8` as `r7` with `seed: 8` | 2 rows: first the stored seed `'8'`, then the recipe seed `'7'` with its note |
 | same | `a stored entry that cannot be restored is removed` | `stored: [H.entryOf(Object.assign({}, r, { solution: wrong }))]` (`wrong` = the solution with cells 0 and 1 swapped); click | no row left; `generated` and `shown` empty |
 | `generator/tests/suites/i18n.test.js` (existing checks) | every key in both languages | the fragment | green, unchanged |
 
