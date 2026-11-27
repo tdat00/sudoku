@@ -82,7 +82,7 @@ the candidate must equal the reference's. The mode must catch the known-bad N4 r
      (`tech-als.test.js:201-209`: `SG.testkit.rng.create(1)`, masks of two bits from `rng.int(model.digits)`);
      `als.sdc-base` (measured `sueDeCoq`) — `SG.classicModel.build(9)` with the candidates `{ R1C1: '1234', R1C2:
      '1234', R1C5: '12', R2C3: '34' }` and all others full (`tech-als.test.js:2285`); `als.samurai-blank` (measured
-     `sueDeCoq`: its geometry checks over the 405 cells, the cadence case of `tech-als.test.js:3291-3379`) —
+     `sueDeCoq`: its geometry checks on the 369-cell Samurai board, the cadence case of `tech-als.test.js:3291-3379`) —
      `SG.fixtures.models.samurai()` (as `tech-als.test.js:146`) with `SG.model.initState`;
      `chain.c4-blank.fresh` and `chain.c4-blank.primed` (measured `forcingChainLong`) — `SG.classicModel.build(4)`
      with `SG.model.initState`; the primed position first runs `forcingChain` to completion on the same context,

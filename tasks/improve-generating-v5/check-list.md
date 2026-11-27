@@ -201,7 +201,10 @@ Invoke-Dv3Node -Task 'IG5-<ID>-<label>' -NodeArgs @('<script>', '<arg>', ...)
 It waits for the slot (at most 20 minutes, then it throws "No timing slot"), holds `%TEMP%\dv3-sudoku.lock`, kills
 the command at 540 s and prints `<label> exit=<code> seconds=<s>`; a non-zero exit throws, except exit 1 when the
 call has `-AllowExit1`. A locked command whose documented outcome includes exit 1 (a `DIFFER` that the task expects,
-an artifact check with listed differences) is run with `-AllowExit1`; no locked command documents exit 2. Record every
+an artifact check with listed differences) is run with `-AllowExit1`; no locked command documents exit 2. A harness
+command exits 2 for a command-level failure (invalid input, an exception), so `-AllowExit1` never hides one; an
+existing script run with `-AllowExit1` whose crash would also exit 1 (the replay checks of T18a) counts as its
+documented outcome only when its output shows the documented difference lines. Record every
 such line in the task's evidence (`H/evidence/<ID>/runs.txt`). A command that reaches 540 s, or a run that would
 exceed its approved manifest allowance, is not retried, shortened or relabelled: stop and report.
 
@@ -356,7 +359,9 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 |---|---|---|---|
 | N-1 | Output patterns of a family with several invocations are joined by `; ` in invocation order (T01 ruling); the sentence is to be written into T03b and T22a before they start | T01 interpretations 1 and 2 | SA-Opus (pack author), before T03b |
 | N-2 | The owner's approval of `H/manifests/foundation.json` (12 families, at most 10,020 s) is recorded in the file before T02a starts | `totalBoundSeconds` 10020 | owner, then orchestrator |
-| | | | |
+| N-3 | The boundary list has no Killer or Greater-Than position (their Hard requests made no qualifying call). Accepted for T04, T05, T08 and T13b: the four bounded families read only units, peers and candidates, which those boards share with classic9 (`core/js/engine/model.js:79-127`); whole-request equality on them is E0's (6 Killer and 10 Greater-Than requests of the 55), and the geometry sharing of T07 is covered by E0 and T07's tests | 20 positions, 4,043 cases | pack author; reopen only if a kernel adds a cage- or sign-specific path to those families |
+| N-4 | `modelOf` of `H/lib/positions.cjs` builds a model with `SG.model.create` only; before a Killer or Greater-Than position is ever added it must enable cage and sign propagation as `SG.pipeline.fromWire` does (`pipeline.js:354-360`) | none | any task that extends the boundary list |
+| N-5 | Pricing input for the `BND` families of the campaign: preparation projection 24.666 s, one comparison about 6.5 s (4,043 cases, sharded), F6 used 31.981 s | 24.666 s; 6.5 s | SA-Opus, pricing of `campaign.json` (T03b) |
 | | | | |
 | | | | |
 
