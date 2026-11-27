@@ -135,9 +135,9 @@ for (const name of names) {
 const list = fs.readFileSync(path.join(PACK, 'check-list.md'), 'utf8').split('\r\n');
 const index = [];
 for (const l of list) {
-  const m = /^- \[ \] (T\d\d[a-z]?) (.*?) \(depends on:? (.*?)\): \[`(T[^`]+\.md)`\]\(\4\)$/.exec(l);
+  const m = /^- \[[ x]\] (T\d\d[a-z]?) (.*?) \(depends on:? (.*?)\): \[`(T[^`]+\.md)`\]\(\4\)$/.exec(l);
   if (m) index.push({ id: m[1], title: m[2], depends: m[3], file: m[4] });
-  else if (/^- \[ \] T\d/.test(l)) warn('check-list.md', 'index line not in the expected form: ' + l.slice(0, 60));
+  else if (/^- \[[ x]\] T\d/.test(l)) warn('check-list.md', 'index line not in the expected form: ' + l.slice(0, 60));
 }
 const ids = (s) => (s.match(/(?<![-\w])T\d\d[a-z]?(?![-\w])/g) || []).filter((x, i, a) => a.indexOf(x) === i).sort();
 index.forEach((e, k) => {

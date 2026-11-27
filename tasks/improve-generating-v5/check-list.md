@@ -186,6 +186,12 @@ T04 and T08, the byte script of T10b, `perf.js` (every mode except `--hash-merge
 generates), `replay-fixtures.js` and `replay-goldens.js`
 (`--check` and `--record`). File-only commands (`compare.cjs`, `stats.cjs`, `admission.cjs`, `soundness.cjs`, the
 validators, `check-pinned.cjs`, `rebaseline.cjs`, the self-tests, the merges) run directly and never take the lock.
+Development checks are not manifest runs: while building a task the developer may run, without the lock and outside
+any manifest, commands that generate no puzzle, run no request and no finder or solver on a position, and time
+nothing (`node --check`, self-test cases on built-in data, scripts that only read or rewrite text, argument refusals
+that exit before any request, the quick suites of 4.3). They write nothing outside the task's Allowlist and are never
+cited as gate evidence; every run of a harness script that does real work (a request, a position, a census, a
+timing) is only its listed manifest invocation.
 
 ```powershell
 . Q:\git\sudoku\generator\tests\artifacts\difficulty-v3\MS18c\invoke-dv3node.ps1
@@ -232,7 +238,10 @@ orchestrator). The developer never edits an approved manifest.
 
 Run from `Q:\git\sudoku`. The templates below describe the families of the manifests; the literal invocations are
 those of the approved manifest. Each record set of a run is written to its own directory (`e0/`, `e1/`, `native/`):
-the comparator reads every `*.json` of a directory and fails on a file of another schema.
+the comparator reads every `*.json` of a directory and fails on a file of another schema. Every digest of a
+manifest's text (`population.sha256` in records and descriptors, the corpus text that `windowPlan` checks) is the
+SHA-256 of the file's text with CRLF turned into LF and a BOM removed, as the loader normalizes sources;
+`population.shard` is the string `<k>/<n>`.
 
 | Name | Command | Expected |
 |---|---|---|
