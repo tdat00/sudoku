@@ -190,7 +190,8 @@
   // Builds (once per model and `completeUnits` table) the lines and every scratch buffer; `ctx.completeUnits`
   // decides which units count as lines.
   function infoFor(model, ctx) {
-    let info = infos.get(model);
+    const key = SG.model.geometryOf(model) || model;
+    let info = infos.get(key);
     if (info !== undefined && info.complete === ctx.completeUnits) return info;
 
     const nUnits = model.units.length;
@@ -292,7 +293,7 @@
       touched: new Int32Array(nCells),
       witness: new Int32Array(4)
     };
-    infos.set(model, info);
+    infos.set(key, info);
     return info;
   }
 

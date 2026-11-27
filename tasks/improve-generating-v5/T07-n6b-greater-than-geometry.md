@@ -158,13 +158,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-27 18:03 to 18:58 +07:00, 55 min (developer's own: 18:01:36 to about 18:45) |
+| Waiting for rulings | none |
+| Agent id, model | `5f997a95-a290-4119-96b7-80fc682d3cb1`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 59 calls; 6,115,033 input, 31,866 output, 5,958,920 cache-read |
+| AI credits | 130.48 |
+| Questions and rulings | none (deviation: the workspace body is one `createWorkspace(model)` helper used for the stored and the nested workspace) |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` with the Allowlist `scope ok: 60 paths`; `VERIFY-T07-E0-T07-cmp` `E0 EQUAL 55 keys` (difference file unchanged); `VERIFY-T07-H520-T07-merge` all 520 unchanged; `VERIFY-T07-KGATE-N6-stats` `PASS` (greaterThan/normal 2.221, greaterThan/expert 1.862 wall; controls hard 1.560, nightmare 1.041); second stats invocation not run (no extension); `VERIFY-G-T07` 8 shards 0 failed, 481.5 s; `VERIFY-P-T07` 3002 passed, 110.2 s; FMT ok |
+| Commit | the commit "improve-generating-v5 T07: N6b Greater-Than adoption and geometry-keyed scratch" |
+| Issues and named items | None. Allowance: KGATE-N6 749.0 s of 1,900; E0-T07 563.5 of 1,280; H520-T07 276.8 of 750 |

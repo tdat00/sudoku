@@ -1,0 +1,7 @@
+greaterThan/normal target slots=10 wall=2.221 cpu=2.424 PASS
+greaterThan/expert target slots=10 wall=1.862 cpu=1.952 PASS
+greaterThan/hard control slots=5 wall=1.560 cpu=1.424 PASS
+greaterThan/nightmare control slots=5 wall=1.041 cpu=1.067 PASS
+arm A cold-wall=509.367 s cpu=390.081 s (reported, not judged)
+arm B cold-wall=230.039 s cpu=258.794 s (reported, not judged)
+PASS

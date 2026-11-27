@@ -1,0 +1,33 @@
+QT-G (development check) suites solver,techniques,tech-basic,tech-fish,model,constraints,logical-solver,digger,pipeline
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   constraints: 43 passed  (111 ms)
+ok   digger: 64 passed  (947 ms)
+ok   logical-solver: 100 passed  (256 ms)
+ok   model: 55 passed  (38 ms)
+ok   pipeline: 151 passed  (40.61 s)
+ok   solver: 53 passed  (2.06 s)
+ok   tech-basic: 167 passed  (1.48 s)
+ok   tech-fish: 488 passed  (19.48 s)
+ok   techniques: 286 passed  (5.99 s)
+
+Suites: 9
+Tests:  1407 total, 1407 passed, 0 failed, 0 skipped
+Time:   70.98 s running tests, 71.30 s total
+QT-G exit=0 seconds=71.4
+QT-P (development check) suites solver,techniques,tech-basic,tech-fish,model,constraints
+Sudoku Player tests  (node v26.13.0)
+Sources: 40 loaded, 0 listed but not present (--verbose lists them)
+
+ok   constraints: 43 passed  (110 ms)
+ok   model: 55 passed  (40 ms)
+ok   solver: 53 passed  (2.23 s)
+ok   tech-basic: 167 passed  (1.60 s)
+ok   tech-fish: 488 passed  (19.74 s)
+ok   techniques: 286 passed  (6.42 s)
+
+Suites: 6
+Tests:  1092 total, 1092 passed, 0 failed, 0 skipped
+Time:   30.14 s running tests, 30.31 s total
+QT-P exit=0 seconds=30.4

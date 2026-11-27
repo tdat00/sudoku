@@ -1,0 +1,121 @@
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   bits: 32 passed  (62 ms)
+ok   board-view: 37 passed  (65 ms)
+ok   constraints: 43 passed  (76 ms)
+ok   exchange: 20 passed  (221 ms)
+ok   harness: 25 passed  (2.10 s)
+ok   logical-solver: 100 passed  (356 ms)
+ok   model: 55 passed  (44 ms)
+ok   solver: 53 passed  (2.70 s)
+ok   symbols: 12 passed  (2 ms)
+ok   tech-als: 174 passed  (16.49 s)
+ok   tech-basic: 167 passed  (1.85 s)
+ok   tech-cage: 33 passed  (27 ms)
+ok   tech-chain: 239 passed  (25.87 s)
+ok   tech-fish: 488 passed  (21.75 s)
+ok   tech-subset: 172 passed  (8.81 s)
+ok   tech-wing: 496 passed  (11.52 s)
+ok   techniques: 286 passed  (6.78 s)
+ok   wordbook: 7 passed  (9 ms)
+
+Suites: 18
+Tests:  2439 total, 2439 passed, 0 failed, 0 skipped
+Time:   98.72 s running tests, 98.99 s total
+shard core-shared exit=0 seconds=99.2
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   steps: 59 passed  (37.33 s)
+
+Suites: 1
+Tests:  59 total, 59 passed, 0 failed, 0 skipped
+Time:   37.33 s running tests, 37.43 s total
+shard steps exit=0 seconds=37.5
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   replay: 159 passed  (35.63 s)
+
+Suites: 1
+Tests:  159 total, 159 passed, 0 failed, 0 skipped
+Time:   35.63 s running tests, 35.73 s total
+shard replay exit=0 seconds=35.8
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   mega: 108 passed  (27.19 s)
+
+Suites: 1
+Tests:  108 total, 108 passed, 0 failed, 0 skipped
+Time:   27.19 s running tests, 27.30 s total
+shard mega exit=0 seconds=27.4
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   a11y: 31 passed  (74 ms)
+ok   cache: 119 passed  (15.57 s)
+(node:18572) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok   controls: 52 passed  (155 ms)
+ok   difficulty-diagnostics: 94 passed  (14.43 s)
+ok   difficulty-floor: 48 passed  (17.18 s)
+ok   digger: 64 passed  (954 ms)
+ok   events: 68 passed  (618 ms)
+ok   export: 79 passed  (6.92 s)
+ok   format: 18 passed  (154 ms)
+ok   full-grid: 42 passed  (2.45 s)
+ok   help: 30 passed  (5.60 s)
+ok   history: 30 passed  (1.89 s)
+ok   i18n: 97 passed  (1.71 s)
+ok   manual-corpus: 53 passed  (2.51 s)
+ok   mega-contract: 44 passed  (2.06 s)
+ok   multigrid: 184 passed  (25.83 s)
+ok   pattern-cost-tools: 44 passed  (4.71 s)
+ok   perf-tooling: 31 passed  (13.06 s)
+ok   purity: 42 passed  (25 ms)
+ok   qualification-records: 46 passed  (1.99 s)
+ok   recovery-profile: 28 passed  (637 ms)
+ok   replay-recorders: 39 passed  (12.51 s)
+ok   result-view: 22 passed  (2.83 s)
+ok   rng: 28 passed  (27 ms)
+ok   smoke: 44 passed  (3.12 s)
+ok   store: 91 passed  (103 ms)
+ok   technique-weights: 18 passed  (6 ms)
+ok   theme: 57 passed  (33 ms)
+ok   ui-contract: 68 passed  (354 ms)
+ok   variants-registry: 12 passed  (10 ms)
+ok   worker: 144 passed  (51.53 s)
+
+Suites: 31
+Tests:  1767 total, 1767 passed, 0 failed, 0 skipped
+Time:   189.05 s running tests, 189.34 s total
+shard own-fast exit=0 seconds=189.5
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   digger-target: 75 passed  (2.01 s)
+
+Suites: 1
+Tests:  75 total, 75 passed, 0 failed, 0 skipped
+Time:   2.01 s running tests, 2.12 s total
+shard digger-target exit=0 seconds=2.2
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   pipeline: 151 passed  (39.68 s)
+
+Suites: 1
+Tests:  151 total, 151 passed, 0 failed, 0 skipped
+Time:   39.68 s running tests, 39.79 s total
+shard pipeline exit=0 seconds=39.9
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   player: 70 passed  (50.12 s)
+
+Suites: 1
+Tests:  70 total, 70 passed, 0 failed, 0 skipped
+Time:   50.13 s running tests, 50.22 s total
+shard player exit=0 seconds=50.3

@@ -415,4 +415,37 @@
       });
     });
   });
+
+  describe('techniques: geometry-keyed tables (N6)', function () {
+    var base = SG.classicModel.build(9);
+    var S1 = [{ a: 0, b: 1 }, { a: 9, b: 10 }];
+    var S2 = [{ a: 1, b: 0 }, { a: 10, b: 9 }];
+
+    function created(signs) {
+      return SG.model.create({
+        variantId: base.variantId,
+        digits: base.digits,
+        cellCount: base.cellCount,
+        units: base.units,
+        unitMeta: base.unitMeta,
+        layout: base.layout,
+        cages: base.cages,
+        inequalities: signs,
+        symbols: base.symbols,
+        fixedCells: base.fixedCells
+      });
+    }
+
+    function completeUnits(m) { return SG.techniques.createContext(m, {}).completeUnits; }
+
+    it('sign models of one board share the complete-unit table', function () {
+      var m1 = SG.model.withInequalities(base, S1);
+      var m2 = SG.model.withInequalities(base, S2);
+      expect(completeUnits(m1)).toBe(completeUnits(m2));
+    });
+
+    it('separately created models do not share it', function () {
+      expect(completeUnits(created(S1))).not.toBe(completeUnits(created(S2)));
+    });
+  });
 })();

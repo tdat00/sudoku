@@ -192,7 +192,8 @@
   }
 
   function infoFor(model) {
-    let info = modelInfo.get(model);
+    const key = SG.model.geometryOf(model) || model;
+    let info = modelInfo.get(key);
     if (info === undefined) {
       const completeUnits = new Uint8Array(model.units.length);
       for (let u = 0; u < completeUnits.length; u++) {
@@ -200,7 +201,7 @@
         completeUnits[u] = model.units[u].length === model.digits && !(meta && meta.partial) ? 1 : 0;
       }
       info = { completeUnits: completeUnits, fullMask: SG.bits.full(model.digits) };
-      modelInfo.set(model, info);
+      modelInfo.set(key, info);
     }
     return info;
   }
