@@ -10,8 +10,8 @@
   the verdict on every audit claim and item and the evidence of both SAs.
 - **Base commit:** `a9a013da` on branch `improve-generating` (the analyses are at `607edac9`). Production code is
   identical to `main` at `1cfc810c` (rating-v3, post-MS18e, frozen difficulty-v3 catalogue).
-- **Owner decisions:** Q-IG5-1 to Q-IG5-4 are decided, see Decisions (5.1). The later owner gates are named open items
-  (section 9).
+- **Owner decisions:** Q-IG5-1 to Q-IG5-4 are decided, and Q-IG5-7 (b) merges N1 as a one-time exception to the
+  kernel gate (4.3); see Decisions (5.1). The later owner gates are named open items (section 9).
 - **Labels:** **V** verified (code at the base, a frozen record or a kept measurement); **A** assumption, projection or
   recommendation. A factor `2.0x` is reference time divided by new time.
 
@@ -278,7 +278,9 @@ frozen now, before any confirmation run (the analyses' timings were pilots):
   comparisons distinguish an intrinsic mismatch from a wall-only censor; neither an absent reference result nor a
   faster completion alone establishes e0 parity.
 - **Pass:** every target reaches its threshold and every control 0.95, on wall and CPU; identity-only cells are E0-equal.
-  A kernel that fails is not merged; the developer stops with a QUESTION for the pack author. The seed-base constant is
+  A kernel that fails is not merged; the developer stops with a QUESTION for the pack author. One owner exception,
+  Q-IG5-7 (b) (5.1): N1 is merged although its Killer Hell 2 target failed (wall 1.079, CPU 1.071, below 1.15 and
+  outside the extension band), recorded as failed; every other kernel keeps this rule. The seed-base constant is
   a technical selection of the SAs.
 - **Admission profile (T14):** on the source after T13, the p50 and p95-rank requests of the nine cells of 3.1 plus
   Killer Master and Nightmare and two Hell 1 requests, attributed by finder, stage and kernel. A conditional item is
@@ -586,6 +588,7 @@ Only the owner can amend these; the last column says how plan v5 applies them.
 | Q-IG5-2 | (a): generator version 2 = B1 and S7-tail, activated once after the provenance work, with the artifact refresh its activation task lists | owner (Discord ai-ws-2) | 2026-11-27 | `a9a013da` (as above) | In force: T15 to T18; decides OD-S1 |
 | Q-IG5-3 | (a): the anytime (time-limited) result at the 120 s guard, in phase 2, independent of any pool, with the request-wall deadline in the single-worker and main-thread modes as well | owner (Discord ai-ws-2) | 2026-11-27 | `a9a013da` (as above) | In force: T19, T20; decides OD-S2; extends IG-S-Q02 |
 | Q-IG5-4 | (a): one complete requalification under the unchanged protocol after the closure of every approved change, under its separately priced and approved manifest, then publication of the passing cells after the owner's acceptance, with the `PERF_TARGETS` alignment under the new-cell rule | owner (Discord ai-ws-2) | 2026-11-27 | `a9a013da` (as above) | In force: T22, T23 |
+| Q-IG5-7 | (b): N1 merged as a one-time exception; its Killer Hell 2 target recorded as failed (wall 1.079); later kernels keep the rule | owner (Discord ai-ws-2) | 2026-11-27 | `806ef940` (full question and answer text in `clarifications.md` there) | In force: T04 (evidence `H/evidence/T04/stats.txt`); an exception to the pass rule of 4.3 (IG-S-Q20), which stays in force for N2, N3, N4 and N6 |
 | OD-S1 (plan v4) | A new generator-algorithm version for the changed search | owner | 2026-11-27 | `a9a013da` | **Decided by Q-IG5-2 (a)** |
 | OD-S2 (plan v4) | At the time guard, return the best validated puzzle with a warning (S6) | owner | 2026-11-27 | `a9a013da` | **Decided by Q-IG5-3 (a)** |
 | S-OD7 (difficulty-v3) | Killer Hard and Expert withheld until a later calibration; no weight change inside v3 | owner | recorded in difficulty-v3 | — | Kept: speed re-offers nothing |
@@ -617,9 +620,10 @@ Decided by SA-Opus and SA-Astra on 2026-11-27 (round-1 documents at `607edac9`; 
 
 ### 5.4 Later owner gates
 
-No owner question is open: Q-IG5-1 to Q-IG5-4 are decided (5.1). The later owner gates are named open items (section
-9): the priced manifests of 8.3 (the foundation self-checks, the validation campaign after T03, the qualification before
-T22; O-8), the pool's enablement only if T14 admits a pool item (O-1), and the Hell 1 route after T21 (O-2).
+No owner question is open: Q-IG5-1 to Q-IG5-4 and Q-IG5-7 are decided (5.1). The later owner gates are named open
+items (section 9): the priced manifests of 8.3 (the foundation self-checks, the validation campaign after T03, the
+qualification before T22; O-8), the pool's enablement only if T14 admits a pool item (O-1), and the Hell 1 route after
+T21 (O-2).
 
 ## 6. Acceptance criteria
 

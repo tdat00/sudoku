@@ -125,14 +125,14 @@ outside the scope; a recorded decision would change. Never decide such a point y
 | ID | Criterion | How it is verified | Evidence |
 |---|---|---|---|
 | T04-B01 | No puzzle, rating, hint or Generation Steps line changes | `E0`, `H520`, both quick sets | `H/evidence/T04/e0.txt`, `h520/` |
-| T04-B02 | The N1 target cells get faster by the frozen rule | `STATS T04 N1` `PASS` | `H/evidence/T04/stats.txt` |
+| T04-B02 | The N1 target cells get faster by the frozen rule; by the owner's one-time exception Q-IG5-7 (b) (`806ef940`), N1 is accepted with sohei and mega16 Nightmare `PASS` and Killer Hell 2 recorded as `FAIL` | `STATS T04 N1`: `PASS` on sohei and mega16 Nightmare and the three controls, `FAIL` on Killer Hell 2 (exit 1, no extension), accepted under Q-IG5-7 (b) | `H/evidence/T04/stats.txt`; the exception paragraph of `H/evidence/T04/report.md` |
 
 ### Technical
 
 | ID | Criterion | How it is verified | Evidence |
 |---|---|---|---|
 | T04-T01 | Findings, work, caps and checks of the fish finders are unchanged at every check ordinal and cap boundary | `BND T04 fish` | `H/evidence/T04/boundary.json` |
-| T04-T02 | The new tests pin results and work on two real positions | `QT-G tech-fish` | `H/evidence/T04/qt.txt` |
+| T04-T02 | The new tests pin results and work on two real positions (at `HEAD` they are one board state, both `null`: named item N-7, accepted) | `QT-G tech-fish` | `H/evidence/T04/qt.txt` |
 | T04-T03 | No allocation per call, cover order unchanged | code review of the diff | the diff in the report |
 | T04-T04 | Every command inside the approved manifest | `runs.txt` | `H/evidence/T04/runs.txt` |
 

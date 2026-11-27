@@ -101,6 +101,7 @@ named dependency or approval is in place.
 | §5.1 IG-S-D6 | none (moot after the freeze) |
 | §5.1 Q-IG5-0 | this pack's location and branch |
 | §5.1 Q-IG5-1 / Q-IG5-2 / Q-IG5-3 / Q-IG5-4 | whole pack / T15 to T18b / T19a to T20b / T22a, T22b, T23 |
+| §5.1 Q-IG5-7 (the N1 exception to the gate of §4.3) | T04 (T04-B02) |
 | §5.1 S-OD7 | T23 keeps Killer Hard and Expert hidden |
 | §5.3 TD-1 / TD-2 / TD-3 / TD-4 / TD-5 | T17a, T17b / T03a (known-bad), T13a, T13b / T14b, T14c / T01, T04 to T08, T13b / T16 |
 | §5.3 TD-6 / TD-7 / TD-8 / TD-9 / TD-10 | T15 to T18a / T10b, T10c / T02b / T01 / T19a, T19b, T20a |
@@ -333,6 +334,7 @@ Copied from `docs/improve-generating/plan.md` §5 (sources there); plan §§5.2 
 | Q-IG5-2 (a) | Generator version 2 = B1 + S7-tail, activated once after provenance, with the artifact refresh its activation task lists (decides OD-S1) | owner | 2026-11-27 | `a9a013da` | T15 to T18b |
 | Q-IG5-3 (a) | Anytime result at the 120 s guard, independent of any pool, request-wall deadline in every mode (decides OD-S2) | owner | 2026-11-27 | `a9a013da` | T19a to T20b |
 | Q-IG5-4 (a) | One complete requalification after every approved change, under its priced manifest, then publication after acceptance with the `PERF_TARGETS` alignment | owner | 2026-11-27 | `a9a013da` | T22a to T23 |
+| Q-IG5-7 (b) | N1 merged as a one-time exception; its Killer Hell 2 target recorded as failed (wall 1.079); later kernels keep the rule of plan 4.3 | owner | 2026-11-27 | `806ef940` | T04 (T04-B02); N2, N3, N4 and N6 unchanged |
 | S-OD7 (difficulty-v3) | Killer Hard and Expert withheld until a later calibration | owner | recorded there | — | T23 |
 
 Plan-author answers in force (plan §5.2, copied): IG-S-Q03 to IG-S-Q27 as listed in plan v4 section 7 (`7761da17`;
@@ -366,7 +368,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 | N-3 | The boundary list has no Killer or Greater-Than position (their Hard requests made no qualifying call). Accepted for T04, T05, T08 and T13b: the four bounded families read only units, peers and candidates, which those boards share with classic9 (`core/js/engine/model.js:79-127`); whole-request equality on them is E0's (6 Killer and 10 Greater-Than requests of the 55), and the geometry sharing of T07 is covered by E0 and T07's tests | 20 positions, 4,043 cases | pack author; reopen only if a kernel adds a cage- or sign-specific path to those families |
 | N-4 | `modelOf` of `H/lib/positions.cjs` builds a model with `SG.model.create` only; before a Killer or Greater-Than position is ever added it must enable cage and sign propagation as `SG.pipeline.fromWire` does (`pipeline.js:354-360`) | none | any task that extends the boundary list |
 | N-5 | Pricing input for the `BND` families of the campaign: preparation projection 24.666 s, one comparison about 6.5 s (4,043 cases, sharded), F6 used 31.981 s | 24.666 s; 6.5 s | SA-Opus, pricing of `campaign.json` (T03b) |
-| N-6 | N1 kernel gate `FAIL` on Killer Hell 2 (T04 `stats.txt`): not merged under plan 4.3; the candidate is kept as `H/evidence/T04/candidate.patch`. Killer Hell 2's target rested on one slow analysis seed (2090100668: finned fish 45.4 % of solver time, N1 1.44); ten fresh slots imply about 11 % | wall: sohei 1.801, Killer Hell 2 1.079, mega16 1.266; controls 1.005 to 1.031 | owner (Q-IG5-6, exception or not); T14b profiles Killer Hell 2 |
+| N-6 | N1 kernel gate `FAIL` on Killer Hell 2 (T04 `stats.txt`): merged as a one-time owner exception, Q-IG5-7 (b) (`806ef940`), with Killer Hell 2 recorded as failed; the rule of plan 4.3 stays for every other kernel. Killer Hell 2's target rested on one slow analysis seed (2090100668: finned fish 45.4 % of solver time, N1 1.44); ten fresh slots imply about 11 % (an inference) | wall: sohei 1.801, Killer Hell 2 1.079, mega16 1.266; controls 1.005 to 1.031 | decided (owner); T14b profiles Killer Hell 2 on the source with N1 |
 | N-7 | T04's two pinned fish positions are one state (calls 58 and 60, the two finned finders on the same candidates), both `null`; non-null Findings are covered by `BND` (72 fish cases) and `E0`. T08 step 1 pins two distinct classic9 states instead | W 184 and 240 | accepted (T04 ruling) |
 | | | | |
 | | | | |
