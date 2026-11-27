@@ -27,7 +27,7 @@ named dependency or approval is in place.
 - [x] T02a Harness loader, probes, instrumentation and recorder (depends on: T01; the owner's approval of `H/manifests/foundation.json`): [`T02a-harness-loader-recorder.md`](T02a-harness-loader-recorder.md)
 - [x] T02b Harness comparator, pinned check and the frozen baseline (depends on: T02a): [`T02b-harness-comparator-baseline.md`](T02b-harness-comparator-baseline.md)
 - [x] T02c Harness timing and census modes (depends on: T02b): [`T02c-harness-timing-census.md`](T02c-harness-timing-census.md)
-- [ ] T03a Harness boundary mode (depends on: T02c): [`T03a-harness-boundary.md`](T03a-harness-boundary.md)
+- [x] T03a Harness boundary mode (depends on: T02c): [`T03a-harness-boundary.md`](T03a-harness-boundary.md)
 - [ ] T03b Campaign manifest draft (depends on: T03a; ends with a stop for the pack author's pricing and the owner's approval): [`T03b-campaign-manifest.md`](T03b-campaign-manifest.md)
 - [ ] T04 N1: finned-fish pruning (depends on: T03b; the owner's approval of `H/manifests/campaign.json`): [`T04-n1-finned-fish.md`](T04-n1-finned-fish.md)
 - [ ] T05 N2: Law of Leftovers geometry plan (depends on: T04): [`T05-n2-leftovers-plan.md`](T05-n2-leftovers-plan.md)
@@ -373,7 +373,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 | T02a | 2026-11-27 11:53 | 2026-11-27 12:10 | 17 min | 225.51 | see git log (improve-generating-v5 T02a) |
 | T02b | 2026-11-27 12:11 | 2026-11-27 12:49 | 38 min | 276.08 | see git log (improve-generating-v5 T02b) |
 | T02c | 2026-11-27 12:50 | 2026-11-27 13:04 | 14 min | 183.84 | see git log (improve-generating-v5 T02c) |
-| T03a | | | | | |
+| T03a | 2026-11-27 13:05 | 2026-11-27 13:35 | 30 min | 503.09 | see git log (improve-generating-v5 T03a) |
 | T03b | | | | | |
 | T04 | | | | | |
 | T05 | | | | | |

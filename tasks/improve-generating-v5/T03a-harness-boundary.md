@@ -249,13 +249,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-27 13:05 to 13:35 +07:00, 30 min (developer's own: 13:04:05 to 13:27:40) |
+| Waiting for rulings | about 5 min (13:29 to 13:33) |
+| Agent id, model | `3e2965d1-d8d0-4fc1-980b-2da608541129`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 107 calls; 23,718,228 input, 182,034 output, 23,368,700 cache-read |
+| AI credits | 503.09 |
+| Questions and rulings | No `QUESTION:`. SA-Opus accepted all seven readings (null reference fields for injected cases; compacted records, full comparison; sharding and side-by-side arms, untimed; exit 2 for command-level failure, now check-list 4.4; Samurai fixture 369 cells, T03a wording fixed; `modelOf` without propagation; 1-based `request.call`). No Killer or Greater-Than boundary position is required for T04 to T08 (cages and signs are not units; E0 covers 16 Killer/Greater-Than requests); named items N-3 to N-5 added. Amendments in the commit before this one |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | F7 `boundary.cjs --validate` gives `cases ok 4043`; `selftest d ok`; `format ok: 146 files`; `manifests ok`; guards on `core`, `generator/js`, suites, fixtures, `player`, `tasks`, baseline, `foundation.json`, `corpus.json` and the T02 harness files empty. Locked F6: prepare 18.989 s (20 positions, 4,043 cases, 6 required reached), self `BOUNDARY EQUAL 4043 cases` 6.581 s, known-bad `BOUNDARY DIFFER 285 of 2860 cases` 6.411 s (exit 1 expected); 31.981 s of 1,620 s |
+| Commit | the commit "improve-generating-v5 T03a: harness boundary mode" |
+| Issues and named items | N-3 (Killer/Greater-Than boundary positions only if a kernel adds a cage- or sign-specific path), N-4 (`modelOf` must enable propagation if such a position is added), N-5 (boundary timings, input to T03b pricing) |

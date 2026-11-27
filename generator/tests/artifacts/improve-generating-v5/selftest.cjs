@@ -5,6 +5,7 @@
  *   node selftest.cjs --part=a   loader, probes, instrumentation, recorder schema (T02a)
  *   node selftest.cjs --part=b   comparator, difference descriptor, windows, pinned check (T02b)
  *   node selftest.cjs --part=c   timing statistics, plain arguments, census comparison (T02c)
+ *   node selftest.cjs --part=d   boundary case files, positions, writer, injector, case runner (T03a)
  * It generates no puzzle and runs no request on the real engine. Prints one `ok: <case>` line per case and
  * `selftest <part> ok` when every case has its verdict; the first failing case stops it with exit 1.
  */
@@ -1132,6 +1133,391 @@ function mainC() {
   process.stdout.write('selftest c ok\n');
 }
 
+// ---- part d: boundary mode (T03a) ----
+
+const boundary = require('./boundary.cjs');
+const positionsLib = require('./lib/positions.cjs');
+const boundaryChild = require('./lib/boundary-child.cjs');
+
+const D_REFERENCE = 'a'.repeat(40);
+
+function dFree(sites, work) {
+  return {
+    checks: sites.map((s, i) => ({ ordinal: i + 1, position: s[0], siteId: s[1] })), work, capHit: null,
+    outcome: 'none'
+  };
+}
+
+function dCaptured(id, family, measured, sites, work) {
+  return {
+    positionId: id, family, kind: 'captured', request: { variant: 'classic9', level: 'easy', seed: 1, call: 1 },
+    recipe: null, model: { cellCount: 4 }, candidates: [15, 15, 15, 15], value: [0, 0, 0, 0], primer: null, measured,
+    free: dFree(sites, work)
+  };
+}
+
+function dFixed(id, family, measured, primer, sites, work) {
+  return {
+    positionId: id, family, kind: 'fixed', request: null, recipe: id, model: null, candidates: null, value: null,
+    primer, measured, free: dFree(sites, work)
+  };
+}
+
+// A small frozen set that satisfies every rule of the validator: positions, cases, projection and their bytes.
+function dSet() {
+  const list = [
+    dCaptured('classic9.easy.1.fish.1', 'fish', 'finnedXWing', [[0, 'fish.entry'], [256, 'fish.spend']], 300),
+    dCaptured('classic9.easy.1.leftovers.1', 'leftovers', 'lawOfLeftovers', [[0, 'left.entry']], 10),
+    dCaptured('classic9.easy.1.als.1', 'als', 'alsXz',
+      [[0, 'als.enum'], [0, 'als.xz.pre'], [512, 'als.checkpoint']], 600),
+    dCaptured('classic9.easy.1.chain.1', 'chain', 'forcingChain',
+      [[0, 'chain.construct.entry'], [256, 'chain.construct.geometry'], [300, 'chain.grouped.entry']], 400),
+    dFixed('als.m16-all3', 'als', 'alsXz', null, [[0, 'als.enum'], [256, 'als.checkpoint']], 50000),
+    dFixed('als.m16-two', 'als', 'alsPatterns.enumerate', null, [[0, 'als.enum'], [256, 'als.spend']], 4096),
+    dFixed('als.sdc-base', 'als', 'sueDeCoq', null, [[0, 'als.enum']], 30),
+    dFixed('als.samurai-blank', 'als', 'sueDeCoq', null, [[0, 'als.enum']], 100),
+    dFixed('chain.c4-blank.fresh', 'chain', 'forcingChainLong', null, [[0, 'chain.construct.entry']], 256),
+    dFixed('chain.c4-blank.primed', 'chain', 'forcingChainLong', 'forcingChain',
+      [[0, 'chain.construct.entry'], [256, 'chain.construct.geometry'], [256, 'chain.grouped.entry'],
+        ['a0', 'chain.adjacency.units']], 256)
+  ];
+  const cases = boundary.buildCases(list, { 'classic9.easy.1.chain.1': 2 });
+  for (const need of boundary.REQUIRED_CASES) {
+    cases.find((c) => c.caseId === need.caseId).reference = { outcome: 'none', capHit: need.capHit, work: 1 };
+  }
+  return assembleSet(list, cases);
+}
+
+function assembleSet(list, cases) {
+  const positions = { schema: positionsLib.SCHEMA, reference: D_REFERENCE, positions: list };
+  const positionsBytes = boundary.jsonBytes(positions);
+  const casesFile = { schema: boundary.CASES_SCHEMA, reference: D_REFERENCE,
+    positionsSha256: loader.sha256(positionsBytes), cases };
+  const casesBytes = boundary.jsonBytes(casesFile);
+  const projection = {
+    schema: boundary.PROJECTION_SCHEMA, reference: D_REFERENCE, positionsSha256: loader.sha256(positionsBytes),
+    casesSha256: loader.sha256(casesBytes), cases: cases.length,
+    required: cases.filter((c) => c.required).length, unreachable: [], projectedSeconds: 1.5
+  };
+  return { positions, cases: casesFile, projection, positionsBytes, casesBytes };
+}
+
+function dCopy(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function dCopySet(set) {
+  return { positions: dCopy(set.positions), cases: dCopy(set.cases), projection: dCopy(set.projection) };
+}
+
+function expectProblem(problems, pattern, label) {
+  assert(problems.some((p) => pattern.test(p)), label + ': no problem matches ' + pattern + ' in ' +
+    JSON.stringify(problems.slice(0, 3)));
+}
+
+function caseBoundaryCases() {
+  const set = dSet();
+  assert(boundary.validateBoundary(set).length === 0, 'the built-in set is valid: ' +
+    JSON.stringify(boundary.validateBoundary(set).slice(0, 3)));
+  const ids = set.cases.cases.map((c) => c.caseId);
+  assert(ids.indexOf('als.m16-all3.work.50001') !== -1 && ids.indexOf('als.m16-two.records.4097') !== -1 &&
+    ids.indexOf('chain.c4-blank.primed.sticky.k3') !== -1, 'the named cases are built');
+  assert(ids.indexOf('classic9.easy.1.chain.1.groups.1') !== -1 &&
+    ids.indexOf('classic9.easy.1.chain.1.groups.3') !== -1 &&
+    ids.indexOf('classic9.easy.1.chain.1.groups.0') === -1, 'groups cases G - 1, G, G + 1 for G = 2');
+  assert(ids.indexOf('classic9.easy.1.als.1.cancel.als.checkpoint.k3') !== -1 &&
+    ids.indexOf('classic9.easy.1.als.1.error.mid.k2') !== -1, 'site and mid cases');
+  assert(ids.indexOf('classic9.easy.1.als.1.work.511') !== -1 &&
+    ids.indexOf('classic9.easy.1.als.1.work.513') !== -1 && ids.indexOf('classic9.easy.1.fish.1.work.255') !== -1,
+  'work cases at the phase positions and at the cadence limits');
+  assert(new Set(ids).size === ids.length, 'case ids are unique');
+
+  const withoutChain = dCopySet(set);
+  const chainIds = new Set(withoutChain.positions.positions.filter((p) => p.family === 'chain')
+    .map((p) => p.positionId));
+  withoutChain.cases.cases = withoutChain.cases.cases.filter((c) => !chainIds.has(c.positionId));
+  expectProblem(boundary.validateBoundary(withoutChain), /no case of the family chain/, 'no chain family');
+  const without = dCopySet(set);
+  without.cases.cases = without.cases.cases.filter((c) => c.caseId !== 'als.m16-all3.work.50001');
+  expectProblem(boundary.validateBoundary(without), /required case als\.m16-all3\.work\.50001 is missing/,
+    'no work.50001');
+  const uncapped = dCopySet(set);
+  uncapped.cases.cases.find((c) => c.caseId === 'als.m16-two.records.4097').reference.capHit = null;
+  expectProblem(boundary.validateBoundary(uncapped), /als\.m16-two\.records\.4097 must have capHit records/,
+    'records.4097 without its cap');
+  const noKnownBad = dCopySet(set);
+  noKnownBad.cases.cases = noKnownBad.cases.cases.filter((c) => c.caseId !== 'chain.c4-blank.primed.sticky.k3');
+  expectProblem(boundary.validateBoundary(noKnownBad), /known-bad case chain\.c4-blank\.primed\.sticky\.k3/,
+    'no known-bad case');
+  const altered = Object.assign({}, set, { positionsBytes: Buffer.concat([set.positionsBytes, Buffer.from(' ')]) });
+  expectProblem(boundary.validateBoundary(altered), /positionsSha256 differs/, 'a changed positions file');
+  pass('cases: the built-in set validates; a set without the chain family, work.50001, a capped records.4097 or ' +
+    'the known-bad case is rejected');
+}
+
+function casePositionSchema() {
+  const file = dSet().positions;
+  assert(positionsLib.validatePositionsFile(file) === true, 'the built-in positions are valid');
+  const misnamed = dCopy(file);
+  misnamed.positions[0].values = misnamed.positions[0].value;
+  delete misnamed.positions[0].value;
+  expectThrows(() => positionsLib.validatePositionsFile(misnamed), /^positions\[0\]\.value: is missing$/,
+    'values instead of value');
+  const extra = dCopy(file);
+  extra.positions[1].values = [0, 0, 0, 0];
+  expectThrows(() => positionsLib.validatePositionsFile(extra), /^positions\[1\]\.values: is not a field/,
+    'an extra values key');
+  const short = dCopy(file);
+  short.positions[0].value = [0, 0, 0];
+  expectThrows(() => positionsLib.validatePositionsFile(short),
+    /^positions\[0\]\.value: must be an array of 4 integers$/, 'a value of the wrong length');
+  const fixed = dCopy(file);
+  fixed.positions[4].value = [0, 0, 0, 0];
+  expectThrows(() => positionsLib.validatePositionsFile(fixed),
+    /^positions\[4\]\.value: must be null for a fixed position$/, 'a fixed position with a value array');
+  const wrongSet = dCopy(file);
+  wrongSet.positions[2].measured = 'forcingChain';
+  expectThrows(() => positionsLib.validatePositionsFile(wrongSet), /^positions\[2\]\.measured: /,
+    'a callable of another family');
+  const draft = dCopy(file);
+  draft.positions[0].free = null;
+  expectThrows(() => positionsLib.validatePositionsFile(draft), /^positions\[0\]\.free: must be an object$/,
+    'a missing free run');
+  assert(positionsLib.validatePositionsFile(draft, { draft: true }) === true, 'a draft may lack the free run');
+  pass('positions: values for value, a wrong length, a fixed position with a state and a foreign callable are rejected');
+}
+
+function caseFormat() {
+  const value = { a: [1, 2, 3], b: { x: 'y', n: null }, c: [{ ordinal: 1, position: 'a0', siteId: 's' }],
+    d: Array.from({ length: 120 }, (_, i) => i), e: [], f: {}, g: 'long '.repeat(40) };
+  const text = boundary.formatJson(value);
+  assert(JSON.stringify(JSON.parse(text)) === JSON.stringify(value), 'the written JSON reads back equal');
+  assert(text.split('\n').every((line) => line.length <= 220), 'no line grows without bound');
+  const bytes = boundary.jsonBytes(value).toString('utf8');
+  assert(/\r\n$/.test(bytes) && !/[^\r]\n/.test(bytes) && !/[ \t]\r\n/.test(bytes), 'CRLF, final line end, no trailing blanks');
+  pass('writer: arrays of scalars and flat objects are compact, the file has CRLF and reads back equal');
+}
+
+function caseHandoff(SG) {
+  const model = SG.classicModel.build(4);
+  const state = SG.model.initState(model);
+  assert(SG.constraints.assign(model, state, 0, 1), 'a cell is assigned');
+  const position = {
+    positionId: 'classic4.veryEasy.1.fish.1', family: 'fish', kind: 'captured',
+    request: { variant: 'classic4', level: 'veryEasy', seed: 1, call: 1 }, recipe: null,
+    model: JSON.parse(instrumentation.canonicalJson(SG.pipeline.toWire({ model }).model)),
+    candidates: Array.from(state.candidates), value: Array.from(state.value), primer: null,
+    measured: 'finnedXWing', free: dFree([[0, 'fish.entry']], 0)
+  };
+  const file = { schema: positionsLib.SCHEMA, reference: D_REFERENCE, positions: [position] };
+  const back = JSON.parse(boundary.jsonBytes(file).toString('utf8'));
+  assert(positionsLib.validatePositionsFile(back) === true, 'the written position validates');
+  const rebuilt = positionsLib.modelOf(SG, back.positions[0]);
+  assert(instrumentation.canonicalJson(rebuilt) === instrumentation.canonicalJson(model),
+    'the rebuilt model has the canonical JSON of the original');
+  const rebuiltState = positionsLib.stateOf(back.positions[0]);
+  assert(JSON.stringify(Array.from(rebuiltState.candidates)) === JSON.stringify(Array.from(state.candidates)) &&
+    JSON.stringify(Array.from(rebuiltState.value)) === JSON.stringify(Array.from(state.value)) &&
+    rebuiltState.unsolvedCount === state.unsolvedCount, 'the rebuilt state equals the original');
+  const built = positionsLib.build(SG, back.positions[0]);
+  assert(built.model !== rebuilt && built.state.unsolvedCount === state.unsolvedCount, 'build gives a fresh model');
+  expectThrows(() => positionsLib.stateOf(dFixed('als.m16-all3', 'als', 'alsXz', null, [[0, 'als.enum']], 1)),
+    /built by its recipe/, 'a fixed position has no plain state');
+  pass('handoff: a captured classic4 position written, read back and rebuilt equals the original model and state');
+}
+
+function caseInjector(SG) {
+  const spec = (kind, k) => ({ kind, k, variant: {} });
+  const run = (kind, k, calls) => {
+    const inj = boundaryChild.createInjector(SG, spec(kind, k), true);
+    const ctx = SG.techniques.createContext(SG.classicModel.build(4), { budget: inj.budget });
+    inj.arm();
+    const thrown = [];
+    for (let i = 1; i <= calls; i++) {
+      try {
+        ctx.check();
+      } catch (err) {
+        thrown.push(i + ':' + err.code);
+      }
+    }
+    return { thrown, count: inj.count(), transcript: inj.transcript(), sites: inj.sites() };
+  };
+  assert(run('sticky', 3, 5).thrown.join() === '3:budget.exceeded,4:budget.exceeded,5:budget.exceeded',
+    'sticky fails from check 3 on');
+  assert(run('transient', 3, 5).thrown.join() === '3:budget.exceeded', 'transient fails at check 3 only');
+  assert(run('cancel', 2, 4).thrown.join() === '2:budget.cancelled,3:budget.cancelled,4:budget.cancelled',
+    'cancellation stays');
+  const err = run('error', 2, 4);
+  assert(err.thrown.join() === '2:boundary.injected', 'an unexpected error at check 2 only');
+  assert(err.count === 4 && err.transcript.join() === '1@-,2@-,3@-,4@-', 'every check is in the transcript');
+  const inj = boundaryChild.createInjector(SG, spec('sticky', 2), true);
+  const ctx = SG.techniques.createContext(SG.classicModel.build(4), { budget: inj.budget });
+  inj.note(5, 'x');
+  ctx.check();
+  ctx.check();
+  assert(inj.count() === 0 && inj.transcript().length === 0 && inj.sites().length === 0,
+    'a disarmed budget passes and records nothing');
+  inj.arm();
+  inj.note(256, 'als.checkpoint');
+  ctx.check();
+  inj.note('a3', 'chain.adjacency.units');
+  let code = null;
+  try {
+    ctx.check();
+  } catch (e) {
+    code = e.code;
+  }
+  assert(code === 'budget.exceeded' && inj.transcript().join() === '1@256,2@a3', 'positions in the transcript');
+  assert(JSON.stringify(inj.sites()) === JSON.stringify([
+    { ordinal: 1, position: 256, siteId: 'als.checkpoint' }, { ordinal: 2, position: 'a3', siteId: 'chain.adjacency.units' }
+  ]), 'the preparation keeps ordinal, position and site ID');
+  const quiet = boundaryChild.createInjector(SG, spec('none', 0), false);
+  quiet.arm();
+  assert(quiet.sites() === null, 'the cases mode keeps no site ID');
+  pass('injector: sticky, transient, cancel and error at the given ordinal; disarmed passes; transcript and sites');
+}
+
+function stubWorld(SG, calls) {
+  const world = Object.create(SG);
+  const observer = (ctx, record) => ctx.options.onPatternWork(record);
+  world.chainSearch = {
+    SHORT_MAX: 4,
+    groupedForcing(model, state, ctx, spec) {
+      calls.push(spec);
+      try {
+        ctx.check();
+        ctx.check();
+        ctx.check();
+      } catch (err) {
+        if (!(err && err.code === 'budget.exceeded')) throw err;
+      }
+      observer(ctx, { id: spec.id, work: 7, limit: null, capHit: null, retained: null, grouped: { additional: 3 } });
+      return null;
+    }
+  };
+  world.techniques = {
+    get: () => ({ find: (model, state, ctx) => { ctx.check(); ctx.check(); return null; } }),
+    createContext: SG.techniques.createContext
+  };
+  world.alsPatterns = {
+    createWork: (limit) => ({ limit: limit === undefined ? 50000 : limit, used: 0 }),
+    enumerate(model, state, ctx, work, limits) {
+      calls.push({ work: work.limit, limits });
+      ctx.check();
+      work.used = 12;
+      if (limits !== undefined && limits.records === 4) ctx.options.onPatternWork({ id: 'oops' });
+      return { records: [1, 2, 3], complete: false, capHit: 'records' };
+    }
+  };
+  return world;
+}
+
+function caseRunCase(SG) {
+  const calls = [];
+  const world = stubWorld(SG, calls);
+  const primed = dFixed('chain.c4-blank.primed', 'chain', 'forcingChainLong', 'forcingChain',
+    [[0, 'chain.construct.entry']], 7);
+  const mk = (mode, param) => ({ caseId: 'x.' + mode, mode, param });
+  const free = boundaryChild.runCase(world, primed, boundaryChild.FREE_CASE, { sites: true });
+  assert(free.record.transcript.count === 3 && free.record.work === 7 && free.record.outcome === 'none' &&
+    free.record.observers.length === 1 && free.sites.length === 3 && free.additional === 3,
+  'the primer is outside the measured interval: three checks, one record');
+  assert(calls[0].id === 'forcingChainLong' && calls[0].minLength === 5 && calls[0].maxLength === 12 &&
+    calls[0].fallback === false, 'the forcingChainLong window and no fallback');
+  const sticky = boundaryChild.runCase(world, primed, mk('sticky', { k: 3 }), null);
+  assert(sticky.record.transcript.count === 3 && sticky.record.observers.length === 1 &&
+    sticky.record.error === null && sticky.sites === null, 'sticky at the last check is published as a record');
+  const cancel = boundaryChild.runCase(world, primed, mk('cancel.chain.construct.entry', { k: 2 }), null);
+  assert(cancel.record.outcome === 'error:budget.cancelled' && cancel.record.observers.length === 0 &&
+    cancel.record.work === null, 'cancellation propagates and leaves no record');
+  const unexpected = boundaryChild.runCase(world, primed, mk('error.mid', { k: 2 }), null);
+  assert(unexpected.record.outcome === 'error:boundary.injected' && unexpected.record.observers.length === 0,
+    'an unexpected error propagates and leaves no record');
+  boundaryChild.runCase(world, primed, mk('work', { w: 9 }), null);
+  boundaryChild.runCase(world, primed, mk('groups', { g: 5 }), null);
+  assert(calls[calls.length - 2].workLimit === 9 && calls[calls.length - 1].groupLimit === 5,
+    'work and groups limits reach the chain adapter');
+  const enumerate = dFixed('als.m16-two', 'als', 'alsPatterns.enumerate', null, [[0, 'als.enum']], 12);
+  const one = boundaryChild.runCase(world, enumerate, mk('records', { r: 4095 }), null);
+  assert(one.record.outcome === 'incomplete' && one.record.work === 12 && one.record.capHit === 'records' &&
+    one.record.records === 3 && one.record.complete === false && one.record.failure === null,
+  'the enumerator reports its work object, cap and records');
+  const wrong = boundaryChild.runCase(world, enumerate, mk('records', { r: 4 }), null);
+  assert(wrong.record.failure === 'unexpected observer record', 'an observer record of the enumerator is a failure');
+  boundaryChild.runCase(world, enumerate, mk('work', { w: 77 }), null);
+  assert(calls[calls.length - 1].work === 77, 'the enumerator work limit goes to createWork');
+  pass('case runner: primer outside the interval, sticky, cancel, error, limits and the enumerator adapter (stubs)');
+}
+
+function caseCompare() {
+  const record = (edit) => {
+    const base = { caseId: 'c', outcome: 'none', finding: null, error: null, observers: [{ id: 'a', work: 1 }], work: 1,
+      capHit: null, records: null, complete: null,
+      transcript: { count: 3, sha: 's'.repeat(64), chunks: ['aaaaaaaa'], head: ['1@0', '2@256', '3@300'], tail: ['1@0', '2@256', '3@300'] },
+      failure: null };
+    return edit === undefined ? base : Object.assign(base, edit(base));
+  };
+  assert(boundary.recordDifference(record(), record()) === null, 'equal records');
+  assert(/^work: /.test(boundary.recordDifference(record(), record(() => ({ work: 2 })))), 'a work difference');
+  assert(/^observers: /.test(boundary.recordDifference(record(),
+    record(() => ({ observers: [{ id: 'a', work: 2 }] })))), 'an observer difference');
+  const moved = record((r) => ({ transcript: Object.assign({}, r.transcript, { sha: 't'.repeat(64),
+    head: ['1@0', '2@-', '3@300'] }) }));
+  assert(/^transcript: check 2 is 2@256 in the reference, 2@- in the candidate/.test(
+    boundary.recordDifference(record(), moved)), 'a moved work position in the transcript');
+  assert(/case failure in the candidate arm: boom/.test(boundary.recordDifference(record(),
+    record(() => ({ failure: 'boom' })))), 'a case failure');
+  const list = [1, 2, 3, 4, 5].map((n) => ({ positionId: 'p' + n, free: { checks: new Array(n * 10) } }));
+  const cases = list.map((p) => ({ positionId: p.positionId }));
+  const shards = boundary.shardsOf(list, cases, 2);
+  assert(shards.length === 2 && shards.flat().sort().join() === 'p1,p2,p3,p4,p5' &&
+    JSON.stringify(shards) === JSON.stringify(boundary.shardsOf(list, cases, 2)), 'balanced, complete, repeatable shards');
+  expectThrows(() => boundary.parseArgs(['--families=chain', '--reference=372112c8']), /--out is required/, 'no --out');
+  expectThrows(() => boundary.parseArgs(['--families=other', '--reference=r', '--out=x']), /unknown family/, 'a family');
+  expectThrows(() => boundary.parseArgs(['--prepare', '--validate']), /not both/, 'two modes');
+  assert(boundary.parseArgs(['--families=all', '--reference=r', '--out=generator/tests/artifacts/' +
+    'improve-generating-v5/evidence/T03a/none-here.json']).familyList.length === 4, 'all four families');
+  pass('compare: field and transcript differences, case failures, shards and arguments');
+}
+
+function caseRecipes(SG) {
+  const pos = (id) => ({ kind: 'fixed', recipe: id });
+  const all3 = positionsLib.build(SG, pos('als.m16-all3'));
+  assert(all3.model.cellCount === 256 && all3.model.digits === 16 && all3.model.variantId === 'als-16' &&
+    all3.state.candidates.every((m) => m === 3) && all3.state.value.every((v) => v === 0) &&
+    all3.state.unsolvedCount === 256, 'als.m16-all3: 16 x 16, mask 3, nothing placed');
+  const two = positionsLib.build(SG, pos('als.m16-two'));
+  const bits = (m) => { let n = 0; for (let x = m; x !== 0; x >>>= 1) n += x & 1; return n; };
+  assert(two.state.candidates.every((m) => bits(m) === 2), 'als.m16-two: two candidates in every cell');
+  const again = positionsLib.build(SG, pos('als.m16-two'));
+  assert(JSON.stringify(Array.from(again.state.candidates)) === JSON.stringify(Array.from(two.state.candidates)),
+    'als.m16-two: the seed 1 gives the same masks again');
+  const sdc = positionsLib.build(SG, pos('als.sdc-base'));
+  const cand = sdc.state.candidates;
+  assert(cand[0] === 15 && cand[1] === 15 && cand[4] === 3 && cand[9 + 2] === 12 && cand[2] === 511 &&
+    cand[80] === 511, 'als.sdc-base: R1C1, R1C2, R1C5 and R2C3 restricted, the others full');
+  const samurai = positionsLib.build(SG, pos('als.samurai-blank'));
+  assert(samurai.model.cellCount === 369 && samurai.state.unsolvedCount === 369, 'als.samurai-blank');
+  const c4 = positionsLib.build(SG, pos('chain.c4-blank.fresh'));
+  assert(c4.model.cellCount === 16 && c4.model.digits === 4 && c4.state.candidates.every((m) => m === 15),
+    'chain.c4-blank: 4 x 4, blank');
+  pass('recipes: the six fixed positions build their models and states (no finder is run)');
+}
+
+function mainD() {
+  caseBoundaryCases();
+  casePositionSchema();
+  caseFormat();
+  caseCompare();
+  const SG = loader.loadEngine({ source: 'tree' }).SG;
+  positionsLib.loadFixtures('tree');
+  caseHandoff(SG);
+  caseRecipes(SG);
+  caseInjector(SG);
+  caseRunCase(SG);
+  process.stdout.write('selftest d ok\n');
+}
+
 function mainA() {
   caseFileList();
   caseProbeTable();
@@ -1149,19 +1535,20 @@ function mainA() {
 
 function main(argv) {
   const part = argv.map((a) => /^--part=(.*)$/.exec(a)).filter(Boolean).map((m) => m[1]);
-  if (part.length !== 1 || ['a', 'b', 'c'].indexOf(part[0]) === -1 || argv.length !== 1) {
-    throw new Error('usage: node selftest.cjs --part=a|b|c');
+  if (part.length !== 1 || ['a', 'b', 'c', 'd'].indexOf(part[0]) === -1 || argv.length !== 1) {
+    throw new Error('usage: node selftest.cjs --part=a|b|c|d');
   }
   if (part[0] === 'a') mainA();
   else if (part[0] === 'b') mainB();
-  else mainC();
+  else if (part[0] === 'c') mainC();
+  else mainD();
 }
 
 if (require.main === module) {
   try {
     main(process.argv.slice(2));
   } catch (err) {
-    const part = /^--part=([abc])$/.exec(process.argv[2] || '');
+    const part = /^--part=([abcd])$/.exec(process.argv[2] || '');
     process.stderr.write('selftest ' + (part === null ? '' : part[1] + ' ') + 'FAILED: ' +
       (err && err.message ? err.message : String(err)) + '\n');
     process.exitCode = 1;

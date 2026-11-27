@@ -1,0 +1,14 @@
+Task T03a, Dev-Sonnet, started 2026-11-27T13:04:05+07:00. HEAD at entry 98e9dd46 (`git rev-parse HEAD`); reference 372112c8 (resolved 372112c806d220918a3a9ab5853fca5a795e4536).
+Allowance read before the first locked run (H/evidence/allowance.json): F6 admitted 1620 s, used 0.0, runs 0.
+F6 started 2026-11-27T13:24:27+07:00, ended 13:25:38 (three locked commands, bound 540 s each, 1620 s in all):
+IG5-T03a-prepare exit=0 seconds=18.989
+  output: 20 positions, 4043 cases (6 required, 12 unreachable dropped), projected 24.666 s; projection fits the remaining 1620 s of F6 (stop rule of the task: not triggered)
+IG5-T03a-bnd-self exit=0 seconds=6.581
+  output: BOUNDARY EQUAL 4043 cases
+IG5-T03a-bnd-bad exit=1 seconds=6.411 (-AllowExit1)
+  output: BOUNDARY DIFFER 285 of 2860 cases; chain.c4-blank.primed.sticky.k3 listed first
+F6 total 31.981 s of 1620 s admitted.
+F7 (not locked): node generator/tests/artifacts/improve-generating-v5/boundary.cjs --validate  exit=0 seconds=0.118 (limit 60; output in validate.txt: cases ok 4043)
+F7 (not locked): node generator/tests/artifacts/improve-generating-v5/selftest.cjs --part=d  exit=0 seconds=0.281 (limit 60; output in selftest.txt)
+Development checks (check-list 4.4, no manifest run, never gate evidence): node --check of the five scripts; loadEngine at 372112c8 with probes and the n4-count-only patch (load only: the patch applies, the probes anchor); the self-test of part d run several times on built-in data before F7 (the first runs failed on a Buffer copied through JSON and on the fixtures that the stub case needed); selftest parts a, b and c once each after the dispatch edit (all ok); one in-memory call of validateBoundary on the three written files before the self comparison (0 problems).
+No command reached 540 s; no run was repeated, shortened or relabelled.

@@ -63,14 +63,14 @@
         },
         "F6": {
           "admitted": 1620,
-          "used": 0.0,
-          "runs": 0,
+          "used": 31.981,
+          "runs": 3,
           "locked": true
         },
         "F7": {
           "admitted": 120,
-          "used": 0.0,
-          "runs": 0,
+          "used": 0.399,
+          "runs": 2,
           "locked": false
         },
         "FV": {
@@ -82,5 +82,5 @@
       }
     }
   },
-  "updated": "2026-11-27, T02c"
+  "updated": "2026-11-27, T03a"
 }

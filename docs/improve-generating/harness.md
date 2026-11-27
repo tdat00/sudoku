@@ -24,9 +24,10 @@ The harness root is `generator/tests/artifacts/improve-generating-v5/` (`H` belo
 | Path | Content |
 |---|---|
 | `H/tools/` | file-only tools: `check-format.cjs`, `check-scope.cjs`, `normalize.cjs`, `derive-seeds.cjs`, `build-corpus.cjs`, `validate-manifests.cjs`, `check-pinned.cjs` |
-| `H/manifests/` | `kernels.json`, `confirm-seeds.json`, `diagnostic-seeds.json`, `corpus.json`, `foundation.json` (later `campaign.json`, `qualification.json`) |
-| `H/lib/` | `load.cjs` (loader), `probes.cjs` (the probe table), `instrument.cjs` (instrumentation, request records, record schema), `compare.cjs` (comparison, descriptor and window schemas), `plain-child.cjs` (one timed request in a fresh process), `census-child.cjs` (one census arm) |
-| `H/record.cjs`, `H/compare.cjs`, `H/plain.cjs`, `H/stats.cjs`, `H/census.cjs`, `H/selftest.cjs` | the recorder (with the window mode), the comparator, the timing mode and its statistics, the census and the self-test (parts `a`, `b` and `c`; the later part comes with T03a) |
+| `H/manifests/` | `kernels.json`, `confirm-seeds.json`, `diagnostic-seeds.json`, `corpus.json`, `foundation.json`, `boundary-positions.json`, `boundary-cases.json` (later `campaign.json`, `qualification.json`) |
+| `H/lib/` | `load.cjs` (loader), `probes.cjs` (the probe table), `instrument.cjs` (instrumentation, request records, record schema), `compare.cjs` (comparison, descriptor and window schemas), `plain-child.cjs` (one timed request in a fresh process), `census-child.cjs` (one census arm), `positions.cjs` (boundary positions: schema, validator, model and state), `boundary-child.cjs` (one boundary shard) |
+| `H/record.cjs`, `H/compare.cjs`, `H/plain.cjs`, `H/stats.cjs`, `H/census.cjs`, `H/boundary.cjs`, `H/selftest.cjs` | the recorder (with the window mode), the comparator, the timing mode and its statistics, the census, the boundary mode and the self-test (parts `a`, `b`, `c` and `d`) |
+| `H/known-bad/` | the frozen withdrawn count-only N4 replay: `sa-opus-patches-607edac9.cjs` and `n4-count-only.cjs` (T03a) |
 | `H/evidence/<task>/` | the gate outputs and `report.md` of each task |
 | `H/baseline/` | the frozen e0 baseline (T02b): `e0/e0-1.json` to `e0-6.json` |
 
@@ -398,3 +399,147 @@ forks whose `stats.attempts` exceeds 50 in either arm. On success the command pr
 **Self-test.** `node H/selftest.cjs --part=c` (file-only, built-in lines) prints `selftest c ok` when every rule above
 holds: slot ratio, geometric mean, extension, an incomplete slot of each kind, a control below 0.95, the smoke
 rule, and census lines that differ only in one part of the model or lack a fork.
+
+## Boundary
+
+The boundary mode proves the guard-prefix contract of plan 4.1 (E0: what is published when the parent stops at any
+check ordinal) for the four bounded finder families: `fish` (`finnedXWing`, `finnedSwordfish`), `leftovers`
+(`lawOfLeftovers`), `als` (`alsXz`, `sueDeCoq`, the enumerator) and `chain` (`forcingChain`, `forcingChainLong`). For a
+finite, frozen list of cases every check ordinal of a call is failed on purpose, every local cap is tried at its
+boundary, and the published record of the candidate must equal the reference's (T-1, T-3, TD-2). It also reports the
+frozen copy of the withdrawn count-only N4 replay as a failure.
+
+**Positions** (`H/manifests/boundary-positions.json`, schema `ig5-boundary-positions-1`, validated by
+`validatePositionsFile` of `H/lib/positions.cjs`): `{ schema, reference, positions }`; a position is exactly
+`{ positionId, family, kind, request, recipe, model, candidates, value, primer, measured, free }`.
+
+- A **captured** position (`kind: 'captured'`) comes from the canonical solve of a request, `SG.logicalSolver.solve(
+  result.model, result.givens, { collectSteps: false })` with every `find` wrapped: the first two calls per (request,
+  family) whose unfailed run, on a fresh context and a copy of the state, makes at least one check.
+  `positionId` is `<variant>.<level>.<seed>.<family>.<n>`; `request` is `{ variant, level, seed, call }` (`call` is the
+  1-based number of the find call in that solve); `model` is the plain `SG.pipeline.toWire(result).model`; `candidates`
+  and `value` are plain integer arrays of `model.cellCount` entries (the spelling is `value`, singular, as
+  `SolveState.value`; a misnamed key is rejected with its path); `measured` is the technique that was called. The
+  requests are `classic9/nightmare:1`, `diagonalX/nightmare:2`, `jigsaw9/master:21`, `killer/hard:3`,
+  `greaterThan/hard:13` and `samurai/easy:5`, generated on the reference with `withRequestedLevel`.
+- A **fixed** position (`kind: 'fixed'`) names a `recipe` and has `request`, `model`, `candidates` and `value` null:
+  `als.m16-all3` (`alsXz`; a 16 x 16 box grid, every candidate mask 3), `als.m16-two` (`alsPatterns.enumerate`; the same
+  grid, two candidates per cell from `SG.testkit.rng.create(1)`), `als.sdc-base` (`sueDeCoq`; classic 9 x 9 with
+  `R1C1` and `R1C2` = 1234, `R1C5` = 12, `R2C3` = 34), `als.samurai-blank` (`sueDeCoq`; the 369-cell blank Samurai
+  board of the fixtures), `chain.c4-blank.fresh` and `chain.c4-blank.primed` (`forcingChainLong`; a blank classic 4 x 4,
+  the primed one first runs `forcingChain` to completion on the same context, outside the measured interval).
+  `loadFixtures(source)` runs `core/tests/fixtures/classic.js` and `testkit.js` of the source after the engine.
+- `free` is the reference's unfailed run of the measured interval: `{ checks: [{ ordinal, position, siteId }], work,
+  capHit, outcome }`, ordinals counted from 1. The site ID is the id of the probe at that check (`H/lib/probes.cjs`); it
+  only selects where an injection goes and no comparison reads it, because a candidate may reach an equal check from
+  another source site.
+- `modelOf(SG, position)` is `SG.model.create(position.model)` for a captured position and the recipe's model for a
+  fixed one; `stateOf(position)` is the plain state of a captured position; `build(SG, position)` is a fresh
+  `{ model, state }` of either kind. Every consumer (the child, the validator, the pin scripts of T04 and T08) uses these.
+  The model is created as the schema says, with no `SG.comboTable.enablePropagation` or `SG.ineq.ensureExtension`
+  call (`SG.pipeline.fromWire` makes them): a Killer or Greater-Than position runs without those extensions, in both
+  arms alike.
+
+**Adapters.** Every case calls its position's measured callable through exactly one adapter, on its own fresh model,
+state and context (`SG.techniques.createContext(model, { budget: injector, onPatternWork: recorder })`):
+
+| Measured | Call | Limit cases | `work` and `capHit` from |
+|---|---|---|---|
+| `finnedXWing`, `finnedSwordfish` | `SG.fishSearch[id](model, state, ctx, {})` | `work`: `{ workLimit }` | the observer record |
+| `lawOfLeftovers` | `SG.leftoverPatterns.find(model, state, ctx, {})` | `work`: `{ workLimit }` | the observer record |
+| `alsXz`, `sueDeCoq` | `SG.alsPatterns.findXz` / `findSueDeCoq(model, state, ctx, {})` | `work`: `{ workLimit }` | the observer record |
+| `alsPatterns.enumerate` | `enumerate(model, state, ctx, SG.alsPatterns.createWork(), undefined)` | `work`: `createWork(w)`; `records`: `limits` `{ records: r }` | `work.used` and `result.capHit` (an observer record is a case failure) |
+| `forcingChain` | `SG.chainSearch.groupedForcing(model, state, ctx, { id, minLength: 1, maxLength: SHORT_MAX, fallback: true })` | `work`: `workLimit`; `groups`: `groupLimit` | the observer record |
+| `forcingChainLong` | the same with `minLength: SHORT_MAX + 1`, `maxLength: 12`, `fallback: false` | as `forcingChain` | the observer record |
+
+For a captured position the preparation also runs the registered finder (`SG.techniques.get(measured).find`) on a fresh
+context; a Finding or observer record that differs from the free adapter call stops it (`adapter differs from the
+finder: <positionId>`).
+
+**The parent budget** (`createInjector` of `H/lib/boundary-child.cjs`) wraps `SG.budget.create({})` and counts every
+`check()` of the measured interval, the unprobed ones of `constraints.propagate` included: `sticky.k<k>` throws
+`budget.exceeded` at check `k` and at every later one; `transient.k<k>` only at check `k`; `cancel` throws
+`budget.cancelled` from check `k` on; `error` throws an unexpected error at check `k`. A thrown error propagates
+out of the finder, which leaves no record. The transcript of a case is the list `ordinal@position` (`-` without a probe).
+
+**Cases** (`H/manifests/boundary-cases.json`, schema `ig5-boundary-cases-1`): `{ schema, reference, positionsSha256,
+cases }`, a case `{ caseId, positionId, mode, param, required, reference: { outcome, capHit, work } }` with `caseId =
+positionId + '.' + mode + '.' + param text` (`k3`, `50001`; `free` has no param text). Per position:
+
+| Mode | `param` | Which |
+|---|---|---|
+| `free` | `{}` | the unfailed run |
+| `sticky`, `transient` | `{ k }` | every k from 1 to K, K the checks of the free run |
+| `cancel.<site>`, `error.<site>` | `{ k }` | k the first check of the free run at that site, for the sites `chain.construct.entry`, `chain.adjacency.units`, `chain.grouped.root`, `als.enum`, `als.xz.pre`, `als.checkpoint`, `fish.entry`, `left.entry` that it reaches; and `cancel.mid`, `error.mid` at k = ceil(K / 2) |
+| `work` | `{ w }` | W - 1, W, W + 1 (W the free run's work), 255, 256, 257, and p - 1, p, p + 1 for every work position p recorded at `als.checkpoint`, `als.xz.pre`, `als.xz.post`, `als.sdc.post`, `chain.construct.geometry`, `chain.grouped.entry` or `chain.fallback`; for `als.m16-all3` also 49,999, 50,000, 50,001; negative values are skipped |
+| `records` | `{ r }` | `als.m16-two` only: 4,095, 4,096, 4,097 |
+| `groups` | `{ g }` | a chain position whose free graph has G >= 1 additional nodes: G - 1, G, G + 1 |
+
+The six required cases are `als.m16-all3.work.{49999,50000,50001}` (cap `work`) and
+`als.m16-two.records.{4095,4096,4097}` (cap `records`). Every `work`, `records` and `groups` case is run once on the
+reference with its own explicit limit and its `reference` field records that run's outcome, cap and work; a required
+case that does not end with its cap stops the preparation (`required case not reached: <caseId>`, nothing written); an
+optional case that ends without a cap while its limit exceeds W + 1 repeats the free run and is dropped and listed in
+`unreachable`. The `reference` of a `free` case is the free run's; the injected cases (`sticky`, `transient`, `cancel`,
+`error`) are not run by the preparation, so their `reference` is `{ outcome: null, capHit: null, work: null }`: their
+reference result is the reference arm of the comparison. `outcome` is `finding`, `none`, `complete`, `incomplete` or
+`error:<code>`.
+
+**Projection** (`H/evidence/T03a/projection.json`, schema `ig5-boundary-projection-1`): `{ reference, positionsSha256,
+casesSha256, cases, required, unreachable, projectedSeconds }`. The two digests are the SHA-256 of the raw bytes of the
+two files; `projectedSeconds` is the sum over positions of the free run's seconds times the position's number of
+cases, doubled for the two arms, plus 10 %. It is checked against the remaining allowance of the manifest family
+before any comparison runs; a case is never dropped to fit it.
+
+**The frozen list at `372112c8`** (prepared once, `IG5-T03a-prepare`): 20 positions (14 captured, 6 fixed) and 4,043
+cases (1,865 `sticky`, 1,865 `transient`, 53 `cancel`, 53 `error`, 166 `work`, 18 `groups`, 3 `records`, 20 `free`),
+12 optional cases dropped as `unreachable` (the limits 255, 256 and 257 on four fish positions whose whole call is
+shorter), projected 24.666 s; `positionsSha256` `464d2125...b343d`, `casesSha256` `85987157...d0c78`. The captured
+positions come from three of the six requests: `classic9/nightmare:1` (2 fish, 1 ALS, 2 chain), `diagonalX/nightmare:2`
+(2 fish, 2 ALS, 2 chain) and `jigsaw9/master:21` (2 fish, 1 leftovers). The solves of `killer/hard:3`,
+`greaterThan/hard:13` and `samurai/easy:5` gave no call of the four families whose unfailed run makes a check, so those
+requests add no position: Killer and Greater-Than boards are not in the list, and the Samurai board is covered by
+`als.samurai-blank` only.
+
+**Commands** (from `Q:\git\sudoku`; `H` as above):
+
+| Command | Purpose |
+|---|---|
+| `node H/boundary.cjs --prepare --reference=<commit>` | locked: captures the positions, runs the free runs and the cap cases on the reference, writes the three files |
+| `node H/boundary.cjs --validate` | file-only: checks the three files and prints `cases ok <n>` (exit 0) or the problems (exit 1) |
+| `node H/boundary.cjs --families=<fish,leftovers,als,chain\|all> --reference=<commit> [--candidate-patch=<module>] --out=<file.json> [--shards=<n>]` | locked: the comparison |
+| `node H/lib/boundary-child.cjs --source=<s> (--capture=<variant/level>:<seed> \| --free \| --positions=<file> --cases=<file> \| --stdin) [--only=<ids>] [--families=<list>] [--patch=<module>]` | one shard; started by `boundary.cjs` only |
+
+`--validate` checks: the positions file (`validatePositionsFile`); the schemas of the cases file and the projection;
+that `positionsSha256` and `casesSha256` equal the SHA-256 of the two files; that every family has a captured
+position and cases; that the six fixed positions, the six required cases (with `required: true` and the cap of their
+kind) and `chain.c4-blank.primed.sticky.k3` are present; that every case id follows its position, mode and param; and
+that the `sticky` and `transient` cases of a position are exactly k = 1 to K.
+
+**Comparison.** It refuses a list whose digests or reference do not match the files and `--reference`, and an `--out`
+that exists. The reference arm (`--reference`) and the candidate arm (the working tree, with `--candidate-patch` applied
+in memory when given) run side by side; each arm is split by position into `--shards` (default 6) child processes of
+near equal weight (the cases of a position times its checks); the cases are independent, so the split changes no result.
+Per case a record holds `{ outcome, finding (digest and head), error, observers, work, capHit, records, complete,
+transcript (count, digest, 32-entry chunk digests, first and last 8 entries), failure }`. Compared: all of them; never
+a site ID. `failure` is a case failure of its own (`unexpected observer record`, `expected one observer record`, a
+primer that threw). On success the command prints `BOUNDARY EQUAL <cases> cases` and exits 0; otherwise one line
+`<caseId>: <first difference>` per differing case (the first 60, the known-bad case first; all of them are in the
+`--out` file) and `BOUNDARY DIFFER <d> of <cases> cases`, exit 1. The `--out` file (`ig5-boundary-result-1`) holds the
+identities of both arms, the digest of each arm's records and every difference. A failure of the command itself (a
+child that fails, a list that does not match) exits 2.
+
+**Known-bad.** `H/known-bad/sa-opus-patches-607edac9.cjs` is a byte-for-byte copy (with CRLF) of the patch file of
+SA-Opus at `607edac9`; `n4-count-only.cjs` exports its patch `n4` under the repository path
+`core/js/engine/tech-chain.js`. With `--candidate-patch` pointing to it, `--families=chain` must end `BOUNDARY DIFFER`
+and list `chain.c4-blank.primed.sticky.k3`: the reference stops the long call's construction at work 256 with an
+incomplete graph, the count-only replay does not.
+
+**Self-test.** `node H/selftest.cjs --part=d` (file-only, built-in data and stubs, no finder is run on a position)
+prints `selftest d ok` when: the validator accepts a built-in set and rejects one without the chain family, one without
+`als.m16-all3.work.50001`, one whose `als.m16-two.records.4097` has no cap and one without the known-bad case;
+`validatePositionsFile` rejects `values` for `value`, a `value` of the wrong length and a fixed position with a state;
+a captured classic 4 x 4 position written by the writer and read back is rebuilt by `modelOf` and `stateOf` to the
+original model (canonical JSON) and state; the six recipes build their models and states; the injector fails at the
+ordinal given in each mode; and the case runner, with stubbed finders, keeps the primer outside the measured interval
+and publishes no record for a propagated error.
