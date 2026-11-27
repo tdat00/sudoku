@@ -216,4 +216,34 @@ The request and set-up are in [request-v5.md](request-v5.md). The owner answered
 on 2026-11-27 (Discord, 05:52 to 05:55 +07:00); both SAs accepted the answers. The full text of the questions and the
 answers is in this file at commit `a9a013da`; [plan.md](plan.md) records them in its Decisions table.
 
-No open questions. Q-IG5-7 was answered (b) on 2026-11-27; its full text is in this file at commit `806ef940`.
+Q-IG5-7 was answered (b) on 2026-11-27; its full text is in this file at commit `806ef940`.
+
+### Q-IG5-8 — Merge N3 although its mega16 Nightmare speed target failed?
+
+- **Addressee:** owner. **Raised by:** SA-Opus (pack author), from T08's kernel gate. **Date:** 2026-11-27.
+- **Decision needed:** merge N3 (the faster ALS-XZ pair check, with one cached peer table per board shape) although
+  its mega16 Nightmare target failed?
+- **Context and current state:** plan 4.3 drops a kernel that fails. Q-IG5-7 (b) made one exception, for N1, and kept
+  the rule for every other kernel; only the owner can make another. T08's code is done and uncommitted; every
+  correctness gate passed.
+- **Evidence** (`generator/tests/artifacts/improve-generating-v5/evidence/T08/stats.txt`, `stats-ext.txt`):
+  Greater-Than Nightmare 1.174 wall, 1.152 CPU, pass; mega16 Nightmare 1.066 after 10 slots, extended to 20 as the plan
+  allows, 1.084 wall / 1.075 CPU, fail (target 1.10); controls pass: classic9 Nightmare 1.218, jigsaw9 Nightmare 1.119,
+  Killer Hell 2 1.024, diagonalX Expert 1.075. E0 equal on 55 keys, boundary equal on 1,072 cases, all 520 regression
+  hashes unchanged: no result changes and no cell is slower. By plan 3.4's estimates no cell's budget verdict depends
+  on N3 (Greater-Than Nightmare about 29.5 s of 10 even with every kernel; mega16 about 12.7 s of 30; diagonalX Expert
+  about 8.6 to 9.2 s of 10 without N3).
+- **Options:**
+  - **(a) Keep the rule:** N3 is not merged; Greater-Than and mega16 Nightmare lose 1.17x and 1.08x, and the gains on
+    the control cells go too; the code is kept as a patch. No cost.
+  - **(b) A second one-time exception:** merge N3 and record mega16 as failed; two of five kernels would then be merged
+    against their gate.
+  - **(c) A general rule:** merge any kernel with exactly equal results, no cell below 1.0, and at least one target
+    passing, recording the failed targets; it applies to N3 now and N4 later, but changes the rule after a result.
+  - Cost of (b) or (c): nothing if decided before T09a starts; decided later, a priced re-run of QS, E0, BND and H520,
+    about 4,300 s.
+- **SAs' recommendation:** (a). Q-IG5-7 was one-time by its own terms, and mega16 failed on its complete cohort, not on
+  a single slow seed as with N1; N1 decided sohei's verdict (29.8 s of 30), N3 decides none.
+- **What is blocked meanwhile:** T08's commit and T09a (held so that no re-run is needed).
+
+**Answer (owner, <date>):**

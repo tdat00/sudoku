@@ -82,7 +82,10 @@ shape; every result, work unit and check stays the same; Greater-Than and mega16
    `model.peers[a.occurrences[z][0]]`). Delete `commonDigits` and `sees`, which have no other caller.
 6. Header (`:202-203`): replace "There is no cache at all, so no geometry can go stale either." by "The only shared
    table is the peer matrix of `SG.model.peerMatrix`, one per geometry, which depends on the units alone; the pair
-   phase keeps the records' digit masks in a private array of the call, never on the records."
+   phase keeps the records' digit masks in a private array of the call, never on the records." In the same
+   "Ownership." paragraph replace "nothing is shared between calls or kept after one, and no candidate-dependent list
+   is cached," by "nothing that depends on the candidates is shared between calls or kept after one," (ruling on the
+   T08 deviation: the old clause contradicted the peer matrix).
 7. Tests of the Tests table: in `tech-als.test.js` a new
    `describe('als-xz: the mask pair phase keeps every result (N3)', ...)` that embeds only plain data from
    `pinned.json` (the two `candidates` and `value` arrays, the Finding texts and observer records); the model is
