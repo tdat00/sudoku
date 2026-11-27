@@ -247,3 +247,25 @@ Q-IG5-7 was answered (b) on 2026-11-27; its full text is in this file at commit 
 - **What is blocked meanwhile:** T08's commit and T09a (held so that no re-run is needed).
 
 **Answer (owner, 2026-11-27 21:03 +07:00, Discord ai-ws-2):** "Q-IG5-8 a" — option (a).
+
+### Q-IG5-9 — Priced amendment: quick-set runs after a fix round
+
+- **Addressee:** owner. **Raised by:** SA-Opus (pack author), from T10c's browser check. **Date:** 2026-11-28.
+- **Decision needed:** approve extra Generator and Player quick-set runs for code that changes after a task's
+  approved quick sets have run (a fix round)?
+- **Context and current state:** `campaign.json` (approved, Q-IG5-6 a) gives each task one developer quick-set run and
+  one orchestrator verification run, and forbids any re-run without a priced amendment. T10c's headless browser check
+  found a defect (an older-list entry is regenerated but not replaced in place); the fix changes `history.js` after
+  both quick-set runs, so the fixed tree needs one new complete quick set. E0 and H520 do not load `history.js` and
+  stay valid.
+- **Evidence:** `generator/tests/artifacts/improve-generating-v5/evidence/T10c/manual-check.md`, `browser-check.txt`;
+  `tasks/improve-generating-v5/T10c-history-v2-restore.md` step 4 (the fix rule).
+- **Options:**
+  - **(a) A reserve of five quick sets:** 5 x (Generator 910 s + Player 190 s) = 5,500 s, each use logged in
+    `allowance.json` with its task and reason; later fix rounds do not stop for the same reason.
+  - **(b) One quick set for T10c only:** 1,100 s; a later fix round asks again.
+  - **(c) No amendment:** T10c cannot be accepted with the fix (its quick-set evidence would predate the code).
+- **SAs' recommendation:** (a).
+- **What is blocked meanwhile:** T10c's acceptance and T11.
+
+**Answer (owner, <date>):**
