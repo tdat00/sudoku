@@ -1,0 +1,13 @@
+Task T02c, Dev-Sonnet, started 2026-11-27T12:49:26+07:00. HEAD at entry 6006bc51 (`git rev-parse HEAD`); reference 372112c8.
+F1c (not locked): node generator/tests/artifacts/improve-generating-v5/selftest.cjs --part=c  exit=0 seconds=0.18 (limit 120; output in selftest.txt)
+F4 started 2026-11-27T12:57:23+07:00, ended 12:57:44 (one locked command, bound 300 s):
+IG5-T02c-smoke exit=0 seconds=20.246
+F4v (not locked): node generator/tests/artifacts/improve-generating-v5/stats.cjs --kernel=SMOKE --in=generator/tests/artifacts/improve-generating-v5/evidence/T02c  exit=0 seconds=0.09 (limit 60; output in stats-smoke.txt)
+F5 started 2026-11-27T12:57:54+07:00, ended 12:58:15 (two locked commands, bound 540 s each, 1080 s in all):
+IG5-T02c-census-jigsaw9 exit=0 seconds=11.13
+IG5-T02c-census-samurai exit=0 seconds=4.673
+F4 total 20.246 s of 300 s admitted; F5 total 15.803 s of 1080 s admitted.
+Development checks (check-list 4.4, no manifest run, never gate evidence): node --check of the six scripts; the self-test
+of part c run twice on built-in data before F1c (the first run failed on a wrong constant of its own case: a ratio of 1.20
+is within 0.05 of the threshold 1.15, so EXTEND); one inline call of stats.cjs on built-in lines to see that output.
+No command reached 540 s; no run was repeated, shortened or relabelled.

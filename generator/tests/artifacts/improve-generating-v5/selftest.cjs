@@ -4,6 +4,7 @@
  * Self-test of the improve-generating harness.
  *   node selftest.cjs --part=a   loader, probes, instrumentation, recorder schema (T02a)
  *   node selftest.cjs --part=b   comparator, difference descriptor, windows, pinned check (T02b)
+ *   node selftest.cjs --part=c   timing statistics, plain arguments, census comparison (T02c)
  * It generates no puzzle and runs no request on the real engine. Prints one `ok: <case>` line per case and
  * `selftest <part> ok` when every case has its verdict; the first failing case stops it with exit 1.
  */
@@ -857,6 +858,280 @@ function mainB() {
   process.stdout.write('selftest b ok\n');
 }
 
+// ---- part c: timing statistics and census ----
+
+const plainCli = require('./plain.cjs');
+const statsLib = require('./stats.cjs');
+const censusCli = require('./census.cjs');
+const censusChild = require('./lib/census-child.cjs');
+
+const C_TABLE = {
+  controlMin: 0.95, cpuTargetMin: 1.0, cpuControlMin: 0.95, extensionMargin: 0.05, initialTargetSlots: 10,
+  reserveTargetSlots: 20, controlSlots: 5,
+  kernels: {
+    T: { targets: [['a/x', 1.15]], controls: ['b/y'] },
+    U: { targets: [['a/x', 1.15]], controls: [] }
+  }
+};
+const C_SEEDS = { kernels: { T: { 'a/x': [], 'b/y': [] }, U: { 'a/x': [] } } };
+for (let slot = 1; slot <= 20; slot++) {
+  C_SEEDS.kernels.T['a/x'].push({ slot, seed: 1000 + slot });
+  C_SEEDS.kernels.U['a/x'].push({ slot, seed: 1000 + slot });
+  if (slot <= 5) C_SEEDS.kernels.T['b/y'].push({ slot, seed: 2000 + slot });
+}
+const SRC_A = 'a'.repeat(64);
+const SRC_B = 'b'.repeat(64);
+const SHA = 'd'.repeat(64);
+
+// The four lines of one slot; `r` is the ready and CPU ratio of the slot (reference over new).
+function cSlot(kernel, cell, slot, seed, wall, cpu) {
+  const arms = ['A', 'B', 'B', 'A'];
+  const [variant, level] = cell.split('/');
+  return arms.map((arm, i) => {
+    const ready = arm === 'A' ? 100 * wall : 100;
+    return {
+      kernel, cell, slot, seed, position: i + 1, arm, request: { variant, level, seed }, options: {},
+      source: arm === 'A' ? SRC_A : SRC_B, commit: arm === 'A' ? 'c'.repeat(40) : 'tree', patchSha: null,
+      outcome: 'ok', readyMs: ready, coldMs: ready + 100, cpuMs: arm === 'A' ? 100 * cpu : 100,
+      puzzleSha: SHA, exact: true, error: null
+    };
+  });
+}
+
+function cCohort(kernel, cell, slots, wall, cpu, edit) {
+  const out = [];
+  for (let slot = 1; slot <= slots; slot++) {
+    const seed = (cell === 'b/y' ? 2000 : 1000) + slot;
+    const lines = cSlot(kernel, cell, slot, seed, wall, cpu);
+    out.push(edit !== undefined && edit.slot === slot ? edit.change(lines) : lines);
+  }
+  return [].concat(...out);
+}
+
+function cRun(kernel, lines) {
+  const text = lines.map((line) => JSON.stringify(line)).join('\r\n') + '\r\n';
+  return statsLib.evaluate({ kernel, table: C_TABLE, seeds: C_SEEDS, texts: [{ where: 'built-in.jsonl', text }] });
+}
+
+function cCell(result, cell) {
+  return result.cells.find((c) => c.cell === cell);
+}
+
+function caseSlotStatistics() {
+  assert(statsLib.slotRatio(100, 50, 50, 100).toFixed(3) === '2.000', 'slot ratio of A = 100, 100 and B = 50, 50');
+  assert(statsLib.geometricMean([1.21, 1.0]).toFixed(3) === '1.100', 'geometric mean of 1.21 and 1.00');
+  const passed = cRun('U', cCohort('U', 'a/x', 10, 1.3, 1.1));
+  assert(passed.verdict === 'PASS' && passed.exitCode === 0, 'ten slots at 1.30 and CPU 1.10 pass');
+  assert(cCell(passed, 'a/x').slots === 10 && /wall=1\.300 cpu=1\.100 PASS/.test(passed.lines[0]), 'cell line');
+  const cpuFail = cRun('U', cCohort('U', 'a/x', 10, 1.3, 0.9));
+  assert(cpuFail.verdict === 'FAIL a/x' && cpuFail.exitCode === 1, 'a CPU ratio below 1.0 fails a target');
+  const slow = cRun('U', cCohort('U', 'a/x', 10, 1.05, 1.1));
+  assert(slow.verdict === 'FAIL a/x', 'ten slots at 1.05 fail (further than 0.05 from 1.15)');
+  pass('statistics: slot ratio 2.000, geometric mean 1.100, target pass, CPU fail and wall fail');
+}
+
+function caseExtension() {
+  const extend = cRun('U', cCohort('U', 'a/x', 10, 1.12, 1.2));
+  assert(extend.verdict === 'EXTEND a/x' && extend.exitCode === 2, 'ten slots, 1.12 against 1.15: EXTEND');
+  assert(/wall=1\.120/.test(extend.lines[0]), 'the statistic of the extension case');
+  const twenty = cRun('U', cCohort('U', 'a/x', 20, 1.12, 1.2));
+  assert(twenty.verdict === 'FAIL a/x' && twenty.exitCode === 1 && cCell(twenty, 'a/x').slots === 20,
+    'twenty slots at 1.12 decide, with no further extension');
+  const partial = cRun('U', cCohort('U', 'a/x', 10, 1.12, 1.2).concat(cSlot('U', 'a/x', 11, 1011, 1.12, 1.2)));
+  assert(partial.verdict === 'INCOMPLETE a/x' && partial.exitCode === 1, 'a started extension must be complete');
+  pass('extension: EXTEND within 0.05 at ten slots, the twenty-slot statistic decides, a partial extension');
+}
+
+function caseInvalidSlots() {
+  const swap = (slot, change) => cRun('U', cCohort('U', 'a/x', 10, 1.3, 1.2, { slot, change }));
+  const incomplete = (result, text, label) => {
+    assert(result.verdict === 'INCOMPLETE a/x' && result.exitCode === 1, label + ': INCOMPLETE');
+    assert(cCell(result, 'a/x').wall === null, label + ': no ratio');
+    assert(result.lines.some((line) => line.indexOf(text) !== -1), label + ': says "' + text + '"');
+  };
+  incomplete(swap(3, (lines) => {
+    lines[1] = Object.assign({}, lines[1], { outcome: 'timeout', readyMs: null, coldMs: null, cpuMs: null,
+      puzzleSha: null, exact: null, error: { code: 'timeout', message: 'killed' } });
+    return lines;
+  }), 'slot 3 position 2: outcome timeout', 'a timeout execution');
+  incomplete(swap(4, (lines) => [lines[0], lines[1], Object.assign({}, lines[2], { position: 2 }), lines[3]]),
+    'duplicate position 2', 'a duplicate position');
+  incomplete(swap(5, (lines) => lines.map((line) => Object.assign({}, line, { seed: 999 }))),
+    'wrong seed', 'a wrong seed');
+  incomplete(swap(6, (lines) => lines.map((line) => Object.assign({}, line,
+    { request: Object.assign({}, line.request, { seed: 999 }) }))), 'wrong request', 'a wrong request seed');
+  incomplete(swap(7, (lines) => {
+    lines[3] = Object.assign({}, lines[3], { source: 'e'.repeat(64) });
+    return lines;
+  }), 'the two A lines differ', 'a foreign source in one line');
+  incomplete(swap(8, (lines) => lines.map((line) => (line.arm === 'A'
+    ? Object.assign({}, line, { source: 'e'.repeat(64) }) : line))), 'a foreign source in arm A',
+  'a foreign reference source in a whole slot');
+  incomplete(swap(9, (lines) => lines.map((line) => (line.arm === 'B'
+    ? Object.assign({}, line, { commit: 'f'.repeat(40) }) : line))), 'the new arm is not the working tree',
+  'a new arm that is not the tree');
+  incomplete(swap(10, (lines) => {
+    lines[2] = Object.assign({}, lines[2], { puzzleSha: 'e'.repeat(64) });
+    return lines;
+  }), 'the puzzle digests differ', 'two puzzle digests');
+  incomplete(swap(2, (lines) => {
+    lines[0] = Object.assign({}, lines[0], { readyMs: 0 });
+    return lines;
+  }), 'no positive ready or CPU time', 'a zero ready time');
+  const garbled = statsLib.evaluate({
+    kernel: 'U', table: C_TABLE, seeds: C_SEEDS,
+    texts: [{ where: 'built-in.jsonl', text: cCohort('U', 'a/x', 10, 1.3, 1.2).map((l) => JSON.stringify(l))
+      .join('\r\n') + '\r\n{"kernel": "U", "cell"\r\n' }]
+  });
+  assert(garbled.verdict === 'INCOMPLETE input' && garbled.exitCode === 1, 'a malformed line is never ignored');
+  const absent = cRun('U', []);
+  assert(absent.verdict === 'INCOMPLETE a/x', 'a cell with no line is incomplete');
+  const other = cRun('U', cCohort('T', 'a/x', 10, 1.3, 1.2));
+  assert(other.verdict === 'INCOMPLETE a/x', 'lines of another kernel are not counted');
+  pass('invalid slots: timeout, duplicate position, wrong seed, foreign source, two digests, malformed line');
+}
+
+function caseControl() {
+  const lines = (wall) => cCohort('T', 'a/x', 10, 1.3, 1.2).concat(cCohort('T', 'b/y', 5, wall, 1.0));
+  const low = cRun('T', lines(0.94));
+  assert(cCell(low, 'b/y').verdict === 'FAIL' && low.verdict === 'FAIL b/y' && low.exitCode === 1,
+    'a control at 0.94 fails');
+  const ok = cRun('T', lines(0.96));
+  assert(cCell(ok, 'b/y').verdict === 'PASS' && ok.verdict === 'PASS' && ok.exitCode === 0, 'a control at 0.96 passes');
+  const short = cRun('T', cCohort('T', 'a/x', 10, 1.3, 1.2).concat(cCohort('T', 'b/y', 4, 1.0, 1.0)));
+  assert(short.verdict === 'INCOMPLETE b/y', 'four of five control slots is incomplete');
+  assert(ok.lines.some((line) => /^arm A cold-wall=.* \(reported, not judged\)$/.test(line)), 'cold totals reported');
+  pass('control: 0.94 fails, 0.96 passes, four slots are incomplete, totals are reported');
+}
+
+function caseSmoke() {
+  const slots = (count, cpu) => [].concat(
+    cSlot('SMOKE', 'classic9/nightmare', 1, 1, 1.0, cpu),
+    count > 1 ? cSlot('SMOKE', 'classic9/nightmare', 2, 3781267577, 1.0, cpu) : []);
+  const sameSource = (lines) => lines.map((line) => Object.assign({}, line, { source: SRC_A }));
+  const ok = cRun('SMOKE', sameSource(slots(2, 0.97)));
+  assert(ok.verdict === 'SMOKE OK' && ok.exitCode === 0, 'a valid same-source smoke: SMOKE OK');
+  assert(/classic9\/nightmare smoke slots=2 wall=1\.000 cpu=0\.970$/.test(ok.lines[0]), 'smoke statistics, no verdict');
+  const one = cRun('SMOKE', sameSource(slots(1, 1.0)));
+  assert(one.verdict === 'SMOKE INCOMPLETE classic9/nightmare' && one.exitCode === 1, 'one smoke slot is incomplete');
+  const wrong = cRun('SMOKE', sameSource(slots(2, 1.0)).map((line) => (line.slot === 2
+    ? Object.assign({}, line, { seed: 5, request: Object.assign({}, line.request, { seed: 5 }) }) : line)));
+  assert(wrong.exitCode === 1, 'a smoke slot with another seed is incomplete');
+  pass('smoke: same-source slots with CPU 0.97 give SMOKE OK, one slot or a wrong seed do not');
+}
+
+function caseTimingArguments() {
+  const asked = (argv) => () => plainCli.parseArgs(argv);
+  const good = ['--kernel=N1', '--block=sohei/nightmare:1-10', '--reference=372112c8', '--out=x.jsonl'];
+  const seeds = JSON.parse(require('fs').readFileSync(path.join(__dirname, 'manifests', 'confirm-seeds.json'),
+    'utf8'));
+  const block = plainCli.parseArgs(good);
+  assert(plainCli.planBlock(block, seeds).length === 10, 'ten slots of a target are planned');
+  expectThrows(() => plainCli.planBlock(plainCli.parseArgs(
+    ['--kernel=N1', '--block=sohei/nightmare:1-11', '--reference=r', '--out=x']), seeds), /at most 10 slots/,
+  'eleven slots in a block');
+  expectThrows(() => plainCli.planBlock(plainCli.parseArgs(
+    ['--kernel=N1', '--block=classic9/nightmare:6-6', '--reference=r', '--out=x']), seeds), /no seed/,
+  'a control slot beyond the fifth');
+  expectThrows(asked(['--kernel=N9', '--block=a/b:1-2', '--reference=r', '--out=x']), /--kernel must be/,
+    'an unknown kernel');
+  expectThrows(asked(['--kernel=N1', '--block=a/b:1-2', '--reference=r']), /--out is required/, 'no --out');
+  const smoke = plainCli.planBlock(plainCli.parseArgs(
+    ['--kernel=SMOKE', '--block=classic9/nightmare:1-2', '--reference=r', '--out=x']), null);
+  assert(smoke.length === 2 && smoke[0].seed === 1 && smoke[1].seed === 3781267577, 'the two smoke seeds');
+  const refused = childProcess.spawnSync(process.execPath,
+    [path.join(__dirname, 'lib', 'census-child.cjs'), '--source=tree', '--variant=jigsaw9', '--tail=luby'],
+    { cwd: loader.REPO, encoding: 'utf8' });
+  assert(refused.status === 1 && /reserved for T17a/.test(refused.stderr), 'the tail option is refused before T17a');
+  pass('timing arguments: block size, seeds, kernel names, smoke seeds, the tail option');
+}
+
+// A small model with every part of the digest of the census.
+function censusModel() {
+  return {
+    variantId: 'toy', cellCount: 4, digits: 2,
+    units: [new Int32Array([0, 1]), new Int32Array([2, 3])],
+    cellUnits: [[0], [0], [1], [1]],
+    peers: [new Int32Array([1]), new Int32Array([0]), new Int32Array([3]), new Int32Array([2])],
+    unitMeta: [{ kind: 'row', partial: false }, { kind: 'row', partial: false }],
+    cages: [{ cells: [0, 1], sum: 3, distinct: true }],
+    inequalities: [{ a: 0, b: 1 }],
+    layout: { rows: 2, cols: 2, cellRegion: new Int32Array([0, 0, 1, 1]), overlays: [] },
+    symbols: ['1', '2'],
+    fixedCells: [0, 0, 0, 0]
+  };
+}
+
+function caseCensus() {
+  const digest = censusChild.modelDigest(censusModel());
+  assert(digest === censusChild.modelDigest(censusModel()), 'the digest of equal models is equal');
+  const seeds = [11, 22];
+  const lines = (shaOf, forkOf) => {
+    const rows = [];
+    for (const seed of seeds) {
+      rows.push({ seed, modelSha: shaOf(seed) });
+      for (let fork = 1; fork <= 2; fork++) {
+        const row = { seed, fork, solutionSha: SHA, stats: { attempts: 1, restarts: 0, backtracks: 3, fastSeed: false },
+          checks: 7, error: null };
+        const edited = forkOf === undefined ? row : forkOf(row);
+        if (edited !== null) rows.push(edited);
+      }
+    }
+    return rows.map((row) => JSON.stringify(row)).join('\r\n') + '\r\n';
+  };
+  const base = lines(() => digest);
+  const same = censusCli.compareArms('toy', seeds, 2, base, base);
+  assert(same.equal && same.forks === 4 && same.models === 2 && same.tailForks === 0, 'equal arms are equal');
+  assert(same.maxBacktracks === 3 && same.maxRestarts === 0, 'maxima are reported');
+
+  const mutations = [
+    ['layout.cellRegion', (m) => { m.layout.cellRegion[2] = 0; }],
+    ['unitMeta[0].partial', (m) => { m.unitMeta[0].partial = true; }],
+    ['a symbol', (m) => { m.symbols[1] = 'x'; }],
+    ['one peer', (m) => { m.peers[3] = new Int32Array([1]); }],
+    ['an extra model key', (m) => { m.extra = 1; }]
+  ];
+  for (const [name, mutate] of mutations) {
+    const model = censusModel();
+    mutate(model);
+    const changed = censusChild.modelDigest(model);
+    assert(changed !== digest, 'the model digest sees a change only in ' + name);
+    const other = lines((seed) => (seed === 22 ? changed : digest));
+    const result = censusCli.compareArms('toy', seeds, 2, base, other);
+    assert(!result.equal && /seed 22 model: modelSha/.test(result.firstDifferences[0]),
+      'a model that differs only in ' + name + ' fails');
+  }
+  const noFork = censusCli.compareArms('toy', seeds, 2, base,
+    lines(() => digest, (row) => (row.seed === 22 && row.fork === 2 ? null : row)));
+  assert(!noFork.equal && /arm b: missing fork 22#2/.test(noFork.firstDifferences[0]), 'a missing fork fails');
+  const extraFork = censusCli.compareArms('toy', seeds, 2, base + JSON.stringify(
+    { seed: 22, fork: 3, solutionSha: SHA, stats: {}, checks: 1, error: null }) + '\r\n', base);
+  assert(!extraFork.equal && /arm a: extra fork 22#3/.test(extraFork.firstDifferences[0]), 'an extra fork fails');
+  const duplicate = censusCli.compareArms('toy', seeds, 2, base, base + base.split('\r\n')[0] + '\r\n');
+  assert(!duplicate.equal && /arm b: duplicate model of seed 11/.test(duplicate.firstDifferences[0]),
+    'a duplicate model fails');
+  const field = (name, value) => censusCli.compareArms('toy', seeds, 2, base,
+    lines(() => digest, (row) => (row.seed === 11 && row.fork === 1 ? Object.assign({}, row, { [name]: value }) : row)));
+  assert(!field('solutionSha', 'e'.repeat(64)).equal, 'a solution that differs fails');
+  assert(!field('stats', { attempts: 1, restarts: 1, backtracks: 3, fastSeed: false }).equal, 'stats that differ fail');
+  assert(!field('checks', 8).equal, 'checks that differ fail');
+  assert(!field('error', { code: 'x', message: 'y' }).equal, 'an error that differs fails');
+  const tail = field('stats', { attempts: 51, restarts: 50, backtracks: 9, fastSeed: false });
+  assert(tail.tailForks === 1 && tail.maxRestarts === 50 && tail.maxBacktracks === 9, 'tail forks are counted');
+  pass('census: whole-model digest and the fork population, each difference and each missing line fails');
+}
+
+function mainC() {
+  caseSlotStatistics();
+  caseExtension();
+  caseInvalidSlots();
+  caseControl();
+  caseSmoke();
+  caseTimingArguments();
+  caseCensus();
+  process.stdout.write('selftest c ok\n');
+}
+
 function mainA() {
   caseFileList();
   caseProbeTable();
@@ -874,18 +1149,19 @@ function mainA() {
 
 function main(argv) {
   const part = argv.map((a) => /^--part=(.*)$/.exec(a)).filter(Boolean).map((m) => m[1]);
-  if (part.length !== 1 || (part[0] !== 'a' && part[0] !== 'b') || argv.length !== 1) {
-    throw new Error('usage: node selftest.cjs --part=a|b');
+  if (part.length !== 1 || ['a', 'b', 'c'].indexOf(part[0]) === -1 || argv.length !== 1) {
+    throw new Error('usage: node selftest.cjs --part=a|b|c');
   }
   if (part[0] === 'a') mainA();
-  else mainB();
+  else if (part[0] === 'b') mainB();
+  else mainC();
 }
 
 if (require.main === module) {
   try {
     main(process.argv.slice(2));
   } catch (err) {
-    const part = /^--part=([ab])$/.exec(process.argv[2] || '');
+    const part = /^--part=([abc])$/.exec(process.argv[2] || '');
     process.stderr.write('selftest ' + (part === null ? '' : part[1] + ' ') + 'FAILED: ' +
       (err && err.message ? err.message : String(err)) + '\n');
     process.exitCode = 1;

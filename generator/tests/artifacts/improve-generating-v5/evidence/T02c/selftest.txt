@@ -1,0 +1,8 @@
+ok: statistics: slot ratio 2.000, geometric mean 1.100, target pass, CPU fail and wall fail
+ok: extension: EXTEND within 0.05 at ten slots, the twenty-slot statistic decides, a partial extension
+ok: invalid slots: timeout, duplicate position, wrong seed, foreign source, two digests, malformed line
+ok: control: 0.94 fails, 0.96 passes, four slots are incomplete, totals are reported
+ok: smoke: same-source slots with CPU 0.97 give SMOKE OK, one slot or a wrong seed do not
+ok: timing arguments: block size, seeds, kernel names, smoke seeds, the tail option
+ok: census: whole-model digest and the fork population, each difference and each missing line fails
+selftest c ok

@@ -179,13 +179,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-27 12:50 to 13:04 +07:00, 14 min (developer's own: 12:49:26 to 12:59:30) |
+| Waiting for rulings | about 4 min (13:00 to 13:03) |
+| Agent id, model | `1d14b499-9654-4a24-9822-32c5ebf8d715`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 57 calls; 7,276,797 input, 75,528 output, 7,128,666 cache-read |
+| AI credits | 183.84 |
+| Questions and rulings | No `QUESTION:`. SA-Opus accepted all six readings (options compared per arm; a non-JSON line makes the input INCOMPLETE; `--tail=luby` refused until T17a; forks per seed from the record's cell count; census arms in parallel, the census being untimed; foreign source by per-slot check plus majority vote). Cold totals are context only; no T16 ruling needed. Check-list 4.6 amended in the commit before this one |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `selftest c ok`; F4v `stats --kernel=SMOKE` gives `SMOKE OK`; `format ok: 129 files`; `manifests ok`; guards on `core`, `generator/js`, suites, fixtures, `player`, `tasks`, manifests, baseline and T02a/T02b harness files empty. Locked: F4 20.246 s of its bound, F5 15.803 s (jigsaw9 2,480 forks / 310 models, samurai 576 forks / 288 models, `CENSUS EQUAL`, `tailForks` 0) |
+| Commit | the commit "improve-generating-v5 T02c: harness timing and census modes" |
+| Issues and named items | None new (cold-wall note recorded in check-list 4.6) |
