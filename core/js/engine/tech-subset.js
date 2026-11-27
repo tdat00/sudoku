@@ -286,6 +286,11 @@
   // caller re-checks its own budget), cancellation and every other error propagate. The observer
   // ctx.options.onPatternWork gets { id, work, limit, capHit, retained } of every call that returns.
   //
+  // The unit walk (which rows, columns and regions are tried, and in what order) depends only on the board's
+  // geometry and its table of complete units, not on the digits: it is planned once per model and table, and
+  // each call replays the planned charges one by one, in the same order, between the conclusions, which are
+  // state dependent and run unchanged. scanLeftovers is the same walk without a plan, kept for the tests.
+  //
   // Finding: technique 'lawOfLeftovers', key technique.lawOfLeftovers.step, no placements; cells = the
   // distinct cells left over on both sides (fixed ones and ones with no removal included, the cancelled
   // shared cells not), ascending by cell index; eliminations ascending by cell, then digit; i18nArgs
@@ -498,9 +503,153 @@
     return null;
   }
 
+  // The plan of the unit walk of one model and one table of complete units: the same loops, pools, marks
+  // and order as scanLeftovers, chooseLeftoverUnits, chooseLeftoverRegions and leftoverChoice, with no state.
+  // Each choice that reaches leftoverConclusion is an event, with the work units charged since the previous
+  // one (charges); `trailing` is what the walk charges after the last event. Every array of the plan is
+  // plain and frozen.
+  function buildLeftoverPlan(model, complete) {
+    const rows = [];
+    const cols = [];
+    const regions = [];
+    for (let u = 0; u < model.units.length; u++) {
+      if (complete[u] !== 1) continue;
+      const kind = model.unitMeta[u].kind;
+      if (kind === 'row') rows.push(u);
+      else if (kind === 'col') cols.push(u);
+      else if (kind === 'region') regions.push(u);
+    }
+    const frame = {
+      n: 0, lineUnits: [], regionUnits: [],
+      inLine: new Uint8Array(model.cellCount), inRegion: new Uint8Array(model.cellCount)
+    };
+    const events = [];
+    let charges = 0;
+
+    function choice() {
+      const cellsA = [];
+      const cellsB = [];
+      let i;
+      let k;
+      for (i = 0; i < frame.n; i++) {
+        const line = model.units[frame.lineUnits[i]];
+        for (k = 0; k < line.length; k++) if (frame.inRegion[line[k]] === 0) cellsA.push(line[k]);
+        const region = model.units[frame.regionUnits[i]];
+        for (k = 0; k < region.length; k++) if (frame.inLine[region[k]] === 0) cellsB.push(region[k]);
+      }
+      if (cellsA.length > LEFTOVER_LIMITS.cells) return;
+      events.push(Object.freeze({
+        charges: charges,
+        lineUnits: Object.freeze(frame.lineUnits.slice()),
+        regionUnits: Object.freeze(frame.regionUnits.slice()),
+        cellsA: Object.freeze(cellsA.sort(numeric)),
+        cellsB: Object.freeze(cellsB.sort(numeric))
+      }));
+      charges = 0;
+    }
+
+    function choose(pool, mark, chosen, depth, from, then) {
+      const last = pool.length - (frame.n - depth);
+      for (let i = from; i <= last; i++) {
+        charges++;
+        const cells = model.units[pool[i]];
+        let free = true;
+        let k;
+        for (k = 0; k < cells.length && free; k++) free = mark[cells[k]] === 0;
+        if (!free) continue;
+        for (k = 0; k < cells.length; k++) mark[cells[k]] = 1;
+        chosen[depth] = pool[i];
+        if (depth + 1 < frame.n) choose(pool, mark, chosen, depth + 1, i + 1, then);
+        else then();
+        for (k = 0; k < cells.length; k++) mark[cells[k]] = 0;
+      }
+    }
+
+    function chooseRegions() {
+      choose(regions, frame.inRegion, frame.regionUnits, 0, 0, choice);
+    }
+
+    for (let n = 1; n <= LEFTOVER_LIMITS.units; n++) {
+      frame.n = n;
+      choose(rows, frame.inLine, frame.lineUnits, 0, 0, chooseRegions);
+      choose(cols, frame.inLine, frame.lineUnits, 0, 0, chooseRegions);
+    }
+    return Object.freeze({ events: Object.freeze(events), trailing: charges });
+  }
+
+  // One plan per model, for the table of complete units it was built for; the copy of the table is private.
+  const leftoverPlans = new WeakMap();
+
+  function leftoverPlanOf(model, complete) {
+    const entry = leftoverPlans.get(model);
+    if (entry !== undefined && entry.complete.length === complete.length) {
+      let same = true;
+      for (let u = 0; u < complete.length && same; u++) same = entry.complete[u] === complete[u];
+      if (same) return entry.plan;
+    }
+    const plan = buildLeftoverPlan(model, complete);
+    leftoverPlans.set(model, { complete: Uint8Array.from(complete), plan: plan });
+    return plan;
+  }
+
+  // scanLeftovers over a plan: the charges of the walk are replayed one by one, in the same order, between
+  // the conclusions, which run unchanged on the state.
+  function scanLeftoversPlanned(model, state, ctx, run, plan) {
+    const weights = [];
+    for (let d = 0; d < model.digits; d++) weights.push(Math.pow(SIGNATURE_RADIX, d));
+    const frame = { model: model, state: state, run: run, weights: weights, lineUnits: [], regionUnits: [] };
+    for (let e = 0; e < plan.events.length; e++) {
+      const event = plan.events[e];
+      for (let c = 0; c < event.charges; c++) spendLeftover(run);
+      frame.lineUnits = event.lineUnits.slice();
+      frame.regionUnits = event.regionUnits.slice();
+      const r = leftoverConclusion(frame, event.cellsA.slice(), event.cellsB.slice());
+      if (r !== null) return r === LEFTOVER_DECLINED ? null : r;
+    }
+    for (let c = 0; c < plan.trailing; c++) spendLeftover(run);
+    return null;
+  }
+
   // The seam of the tests: an explicit work limit (absent = LEFTOVER_LIMITS.work, a finite number of at
   // least 0 is floored, anything else is solver.invalidOption). Out of scope the call costs nothing.
   function findLeftovers(model, state, ctx, opts) {
+    let limit = LEFTOVER_LIMITS.work;
+    const given = opts === undefined || opts === null ? undefined : opts.workLimit;
+    if (given !== undefined) {
+      if (typeof given !== 'number' || !Number.isFinite(given) || given < 0) {
+        const err = new SG.errors.GenerationError('solver.invalidOption',
+          { option: 'leftoverPatterns.workLimit' });
+        err.message = 'solver.invalidOption: leftoverPatterns workLimit must be a number of at least 0';
+        throw err;
+      }
+      limit = Math.floor(given);
+    }
+    const run = { ctx: ctx, limit: limit, work: 0, checkedAt: 0, capped: false };
+    let found = null;
+    try {
+      ctx.check();
+      if (model.variantId === LEFTOVER_VARIANT) {
+        found = scanLeftoversPlanned(model, state, ctx, run, leftoverPlanOf(model, ctx.completeUnits));
+      }
+    } catch (err) {
+      if (err === LEFTOVER_CAP) run.capped = true;
+      else if (!(err && err.code === 'budget.exceeded')) throw err;
+    }
+    const observer = ctx.options ? ctx.options.onPatternWork : undefined;
+    if (typeof observer === 'function') {
+      observer({
+        id: LEFTOVER_ID,
+        work: run.work,
+        limit: limit,
+        capHit: run.capped ? 'work' : null,
+        retained: null
+      });
+    }
+    return found;
+  }
+
+  // For the tests only: findLeftovers over scanLeftovers, the walk without a plan.
+  function findReferenceLeftovers(model, state, ctx, opts) {
     let limit = LEFTOVER_LIMITS.work;
     const given = opts === undefined || opts === null ? undefined : opts.workLimit;
     if (given !== undefined) {
@@ -534,7 +683,9 @@
     return found;
   }
 
-  SG.leftoverPatterns = { find: findLeftovers, LIMITS: LEFTOVER_LIMITS };
+  SG.leftoverPatterns = {
+    find: findLeftovers, findReference: findReferenceLeftovers, LIMITS: LEFTOVER_LIMITS
+  };
 
   // The registered finder takes no options: it always runs with the default work limit.
   if (!SG.techniques.has(LEFTOVER_ID)) {

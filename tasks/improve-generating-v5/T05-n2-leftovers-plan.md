@@ -155,13 +155,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-27 16:21 to 17:20 +07:00, 59 min (developer's own: 16:19:34 to 17:04:32) |
+| Waiting for rulings | about 10 min (16:35 to 16:45) |
+| Agent id, model | `44a7ef60-723c-453a-9a8f-8a0f223a0810`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 69 calls; 7,594,376 input, 43,134 output, 7,305,711 cache-read |
+| AI credits | 188.35 |
+| Questions and rulings | `QUESTION:` 1, the first `E0-T05` shard aborted during setup (probe anchor `function findLeftovers(model, state, ctx, opts) {` not found after a helper refactor; 0.098 s, nothing written): SA-Opus ruled it a setup failure, re-run once allowed (new check-list 4.4 rule, `e2f3cfb0`). `QUESTION:` 2, `QUICK-G/P-T05` captured on the earlier layout: superseded; the orchestrator's `VERIFY-G/P-T05` on the final code are the evidence (new 4.5 rule). Duplicated reference body accepted as designed |
+| Fix rounds | 0 (the second turn continued the gates after the ruling) |
+| Gates re-run by the orchestrator | `VERIFY-T05-E0-T05-cmp` `E0 EQUAL 55 keys` (difference file unchanged); `VERIFY-T05-H520-T05-merge` all 520 unchanged; `VERIFY-T05-KGATE-N2-stats` `PASS` (jigsaw9/nightmare target 1.586 wall; controls 1.241, 2.106); `VERIFY-G-T05` 8 shards 0 failed, 504.1 s; `VERIFY-P-T05` 2991 passed, 112.2 s; FMT ok. Orchestrator slip: the conditional second invocation of `VERIFY-T05-KGATE-N2-stats` (only after `KGATE-N2-ext`, which did not run) was run once by mistake; file-only, 0.08 s, its output `verify-stats-ext.txt` deleted; counted in the allowance |
+| Commit | the commit "improve-generating-v5 T05: N2 Law of Leftovers geometry plan" |
+| Issues and named items | None new. Allowance: E0-T05 594.1 s of 1,280 (7 runs incl. the setup failure); KGATE-N2 464.0 of 1,350; H520-T05 312.2 of 750 |

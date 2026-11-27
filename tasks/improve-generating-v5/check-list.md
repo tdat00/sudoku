@@ -30,7 +30,7 @@ named dependency or approval is in place.
 - [x] T03a Harness boundary mode (depends on: T02c): [`T03a-harness-boundary.md`](T03a-harness-boundary.md)
 - [x] T03b Campaign manifest draft (depends on: T03a; ends with a stop for the pack author's pricing and the owner's approval): [`T03b-campaign-manifest.md`](T03b-campaign-manifest.md)
 - [x] T04 N1: finned-fish pruning (depends on: T03b; the owner's approval of `H/manifests/campaign.json`): [`T04-n1-finned-fish.md`](T04-n1-finned-fish.md)
-- [ ] T05 N2: Law of Leftovers geometry plan (depends on: T04): [`T05-n2-leftovers-plan.md`](T05-n2-leftovers-plan.md)
+- [x] T05 N2: Law of Leftovers geometry plan (depends on: T04): [`T05-n2-leftovers-plan.md`](T05-n2-leftovers-plan.md)
 - [ ] T06 N6a: geometry identity and sign-model derivation (depends on: T05): [`T06-n6a-geometry-identity.md`](T06-n6a-geometry-identity.md)
 - [ ] T07 N6b: Greater-Than adoption and geometry-keyed scratch (depends on: T06): [`T07-n6b-greater-than-geometry.md`](T07-n6b-greater-than-geometry.md)
 - [ ] T08 N3: ALS-XZ pair phase (depends on: T07): [`T08-n3-als-xz-pair-phase.md`](T08-n3-als-xz-pair-phase.md)
@@ -395,7 +395,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 | T03a | 2026-11-27 13:05 | 2026-11-27 13:35 | 30 min | 503.09 | see git log (improve-generating-v5 T03a) |
 | T03b | 2026-11-27 13:36 | 2026-11-27 14:25 | 49 min | 421.42 | see git log (improve-generating-v5 T03b) |
 | T04 | 2026-11-27 14:27 | 2026-11-27 16:20 | 1 h 53 min | 163.00 | see git log (improve-generating-v5 T04) |
-| T05 | | | | | |
+| T05 | 2026-11-27 16:21 | 2026-11-27 17:20 | 59 min | 188.35 | see git log (improve-generating-v5 T05) |
 | T06 | | | | | |
 | T07 | | | | | |
 | T08 | | | | | |

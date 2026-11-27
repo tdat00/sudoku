@@ -1334,6 +1334,7 @@ SG.workerClient = {
 - Clear the previous generation's trace before starting a new one.
 - When a caller asks for a `full` trace of `samurai`, the pipeline automatically downgrades it to `summary` (warning `trace.downgraded`, shown in the result panel), because `full` can produce hundreds of thousands of events. The page itself never asks for `full`: it sends no `trace` and gets `summary`.
 - The cache never stores the trace (it can be megabytes) nor the dig log; a cached puzzle's trace and dig log are regenerated from its seed ([§6.8 ⑦](#68--optimal-hole-digging-strategy)).
+- Law of Leftovers keeps one plan of its unit walk per model and complete-unit table (a WeakMap, released with the model).
 
 ---
 
