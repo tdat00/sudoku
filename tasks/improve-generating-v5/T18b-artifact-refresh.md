@@ -33,8 +33,11 @@ generator users now get. Nothing outside the list changes.
 - **Allowlist** (`SCOPE`): the fixture files that the list names (a subset of the three above, written out), then
   `generator/tests/artifacts/improve-generating-v5/evidence/T18b/`; with all three named:
   `generator/tests/fixtures/regression.js,generator/tests/fixtures/replay-wire.js,generator/tests/fixtures/replay-goldens.js,generator/tests/artifacts/improve-generating-v5/evidence/T18b/`.
+  With the list of 2026-11-28 (only `replay-wire.js`), the Allowlist is
+  `generator/tests/fixtures/replay-wire.js,generator/tests/artifacts/improve-generating-v5/evidence/T18b/`.
 - **Frozen** (`GUARD-HEAD`): `core generator/js player generator/tests/suites generator/tests/manual generator/tests/artifacts/improve-generating-v5/manifests generator/tests/artifacts/improve-generating-v5/baseline`
-  → empty (`player/js/ui/help-examples.js` included).
+  → empty (`player/js/ui/help-examples.js` included). With the list of 2026-11-28 also
+  `generator/tests/fixtures/regression.js generator/tests/fixtures/replay-goldens.js` → empty.
 
 ## Steps
 
@@ -45,11 +48,16 @@ generator users now get. Nothing outside the list changes.
    --merge=tests/artifacts/improve-generating-v5/evidence/T18b/wire --write`, `node tests/replay-goldens.js
    --merge=tests/artifacts/improve-generating-v5/evidence/T18b/goldens --write`, and, when the list names the
    hashes, `node tests/perf.js --hash-merge=tests/artifacts/improve-generating-v5/evidence/T18a/h520
-   --update-hashes`.
+   --update-hashes`. The list of 2026-11-28 names only `replay-wire.js` (G09 to G13): run its §3 in order, that is
+   `REFRESH-T18b` invocations 1 to 5, the development check before the write, `REFRESH-T18b-merge` invocation 1,
+   the same check after it, then step 2. `REFRESH-T18b` invocations 6 to 19 and `REFRESH-T18b-merge` invocations
+   2 and 3 are not run.
 2. Then `node tests/perf.js --hash-merge=tests/artifacts/improve-generating-v5/evidence/T18a/h520 --check-hashes`
    (exit 0), `QS-G`, `QS-P`.
 3. `report.md`: each artifact with its commands, exit codes and seconds, and the diff stat; confirm that
-   `help-examples.js` is unchanged.
+   `help-examples.js` is unchanged. With the list of 2026-11-28 the report also quotes both development checks of
+   the list's §3 (the field lines before the write; `replay-wire.js is up to date` after it) and the
+   `git --no-pager diff --numstat` line of `generator/tests/fixtures/replay-wire.js` (5 added, 5 deleted).
 
 ## Tests
 
