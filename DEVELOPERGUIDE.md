@@ -1889,7 +1889,9 @@ Choose **Settings → Pages → Build and deployment → Source → GitHub Actio
 [deployment workflow](.github/workflows/pages.yml) of the repository runs the Node 24 quick tests of both apps (the
 generator's in the checked groups of `.github/scripts/generator-quick.json`; not the heavy suites and not the browser
 scripts) and publishes the player, the generator and the code they share after every
-push to `main`; you can also run it manually from the **Actions** tab. Only the app files and licence are
+push to `main`; you can also run it manually from the **Actions** tab. If its deployment fails, run the workflow again
+from that tab rather than re-running its jobs: a re-run uploads a second site artifact into the same run, and the
+deployment refuses two. Only the app files and licence are
 published, not the tests or working notes. The live app is at
 **[tdat00.github.io/sudoku/player](https://tdat00.github.io/sudoku/player/)**. Sudoku Generator's “Play”
 button opens the player next to it (`../player/index.html`); the page finds the generator the same way, from

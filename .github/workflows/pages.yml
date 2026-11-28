@@ -29,6 +29,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -153,6 +154,28 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+
+      # The artifact list of a run can lag behind the upload: deploy-pages then finds no "github-pages" artifact and
+      # fails (2026-11-28, runs 46157790504 and 46158784361). Wait until the run lists exactly one, at most 150 s.
+      # Run the workflow again from the Actions tab rather than "Re-run jobs": a re-run uploads a second artifact
+      # into the same run, and deploy-pages refuses two.
+      - name: Wait for the artifact to be listed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIST: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?name=github-pages
+        run: |
+          for i in $(seq 1 30); do
+            count=$(gh api "$LIST" --jq '.total_count')
+            echo "attempt $i: $count artifact(s) named github-pages"
+            if [ "$count" = "1" ]; then exit 0; fi
+            if [ "$count" -gt 1 ]; then
+              echo "::error::$count artifacts named github-pages in this run; run the workflow again instead of re-running jobs"
+              exit 1
+            fi
+            sleep 5
+          done
+          echo "::error::the github-pages artifact was not listed after 150 s"
+          exit 1
 
       - name: Deploy to GitHub Pages
         id: deployment
