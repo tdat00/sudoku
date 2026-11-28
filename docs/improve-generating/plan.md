@@ -11,8 +11,8 @@
 - **Base commit:** `a9a013da` on branch `improve-generating` (the analyses are at `607edac9`). Production code is
   identical to `main` at `1cfc810c` (rating-v3, post-MS18e, frozen difficulty-v3 catalogue).
 - **Owner decisions:** Q-IG5-1 to Q-IG5-4 are decided; Q-IG5-7 (b) merges N1 as a one-time exception to the kernel
-  gate (4.3) and Q-IG5-8 (a) keeps that gate for N3, which is not merged; see Decisions (5.1). The later owner gates
-  are named open items (section 9).
+  gate (4.3) and Q-IG5-8 (a) keeps that gate for N3, which is not merged; Q-IG5-10 (b) runs no pilot of the T14
+  nominations in this feature; see Decisions (5.1). The later owner gates are named open items (section 9).
 - **Labels:** **V** verified (code at the base, a frozen record or a kept measurement); **A** assumption, projection or
   recommendation. A factor `2.0x` is reference time divided by new time.
 
@@ -52,6 +52,8 @@ of `docs/difficulty-v3/limits-v3.md` do not change. Every returned canonical puz
   still fails, each then with its own costed task and, for a pool, the owner gates): N5 (occurrence reuse, BFS scratch,
   key representation), N5a (cap prediction), N7 (ordered guided-batch evaluator), S5a (attempt pool), N8 (local-search
   abort, only under a later version), K2 (trail and undo), N1b (base-subtree pruning), N4b (alsXz to sueDeCoq reuse).
+  Outcome (T14c rulings, Q-IG5-10 (b)): none admitted; N5a, K2 and N4b cannot reach the gate; N5, N1b, N8, N7 and S5a
+  are nominated for pilots and stay named items for a later feature or version (O-3).
 - **Parked as in plan v4:** S5b, S8, S9, S10, K1. **Dropped as in plan v4:** S1, S2, the cheap S3 scopes, K3, K5.
 - **Rejected:** Luby or a threshold of 200 from the first restart (B2 as written); the nishio to nishioDeep reuse (0.5 %);
   any reuse of a result ended by a cap or a budget; any test-only bypass of a guard.
@@ -290,7 +292,9 @@ frozen now, before any confirmation run (the analyses' timings were pilots):
   admitted only if `1 / (1 - f + f/s + u)` can reach its threshold on a cell that still fails its budget (`f` share,
   `s` kernel gain, `u` overhead; plan v4 5.4). The report names each item admitted or not built, with its numbers. An
   admission hypothesis must be rechecked against the source actually used for its later implementation; in particular,
-  a pool is not built or enabled on a pre-B1 profile as if it described the final selected bundle.
+  a pool is not built or enabled on a pre-B1 profile as if it described the final selected bundle. Result (T14c,
+  `tasks/improve-generating-v5/T14c-admission-rulings.md`): no item admitted; five nominated for pilots, none run in
+  this feature (Q-IG5-10 (b)).
 
 ### 4.4 Equal-result kernels (E0)
 
@@ -606,6 +610,7 @@ Only the owner can amend these; the last column says how plan v5 applies them.
 | Q-IG5-7 | (b): N1 merged as a one-time exception; its Killer Hell 2 target recorded as failed (wall 1.079); later kernels keep the rule | owner (Discord ai-ws-2) | 2026-11-27 | `806ef940` (full question and answer text in `clarifications.md` there) | In force: T04 (evidence `H/evidence/T04/stats.txt`); an exception to the pass rule of 4.3 (IG-S-Q20), which stays in force for N2, N3, N4 and N6 |
 | Q-IG5-8 | (a): N3 not merged (mega16 Nightmare 1.084 < 1.10 on its full 20-slot cohort); the code is kept as `evidence/T08/candidate.patch` | owner (Discord ai-ws-2) | 2026-11-27 | `fab92987` (full question and answer text in `clarifications.md` there) | In force: T08 closes with its evidence only (`H/evidence/T08/stats.txt`); the pass rule of 4.3 applies unchanged |
 | Q-IG5-9 | (a): a reserve of five quick sets for fix rounds, 5 x (Generator 910 s + Player 190 s) = 5,500 s, each use logged in `allowance.json` with its task and reason | owner (Discord ai-ws-2) | 2026-11-28 | `ae8f7ff2` | In force: a priced amendment of the campaign (8.3) for quick sets only; first use T10c; check-list 4.5 states the rule |
+| Q-IG5-10 | (b): no pilots in this feature for the five items the T14 screen nominates (N5, N1b, N8, N7, S5a); T22 requalifies the planned bundle; the nominations stay as named items for a later feature or version | owner (Discord ai-ws-2) | 2026-11-28 | `61c9f699` (full question in `clarifications.md` there; the SAs' rulings in `tasks/improve-generating-v5/T14c-admission-rulings.md`) | In force: no item is admitted from T14 (N5a, K2 and N4b cannot reach the gate); phase 4 is empty in this feature; T22 follows T18 and T20 only; O-1 not triggered |
 | OD-S1 (plan v4) | A new generator-algorithm version for the changed search | owner | 2026-11-27 | `a9a013da` | **Decided by Q-IG5-2 (a)** |
 | OD-S2 (plan v4) | At the time guard, return the best validated puzzle with a warning (S6) | owner | 2026-11-27 | `a9a013da` | **Decided by Q-IG5-3 (a)** |
 | S-OD7 (difficulty-v3) | Killer Hard and Expert withheld until a later calibration; no weight change inside v3 | owner | recorded in difficulty-v3 | — | Kept: speed re-offers nothing |
@@ -637,7 +642,7 @@ Decided by SA-Opus and SA-Astra on 2026-11-27 (round-1 documents at `607edac9`; 
 
 ### 5.4 Later owner gates
 
-No owner question is open: Q-IG5-1 to Q-IG5-4 and Q-IG5-7 to Q-IG5-9 are decided (5.1). The later owner gates are named
+No owner question is open: Q-IG5-1 to Q-IG5-4 and Q-IG5-7 to Q-IG5-10 are decided (5.1). The later owner gates are named
 open items (section 9): the priced manifests of 8.3 (the foundation self-checks, the validation campaign after T03, the
 qualification before T22; O-8), the pool's enablement only if T14 admits a pool item (O-1), and the Hell 1 route after
 T21 (O-2).
@@ -702,7 +707,7 @@ T21 (O-2).
 | 1. Equal results and provenance | T04 to T14 | 1 | The validation campaign manifest approved (8.3) before any kernel confirmation or 520 run; every task: T-2 to T-8 as listed; T14: both complete quick sets, the complete 520 check, the admission report |
 | 2. Version 2 and anytime result | T15 to T20 | 2 from T18 | Decided (Q-IG5-2 (a) for T15 to T18, Q-IG5-3 (a) for T19 and T20); T-9 to T-12 |
 | 3. Diagnosis, requalification, publication | T21 to T23 | 2 | Q-IG5-4 (a); the approved qualification manifest for T22; the owner's acceptance of offers for T23 |
-| 4. Admitted items | from T14's report | per item | Their own costed tasks and owner gates |
+| 4. Admitted items | from T14's report | per item | Their own costed tasks and owner gates (none in this feature: T14 admitted no item, and Q-IG5-10 (b) runs no pilot) |
 
 ### 8.2 Task outline
 
@@ -789,7 +794,7 @@ truncated, retried, relabelled as complete or granted an overrun.
 |---|---|---|
 | O-1 | Pool enablement (IG-S-D1, OD-S5) with F2 and F5b, CPU, cold-wall, ready-wall and phone-class gates | Only if T14 admits S5a or N7; the admission is rechecked on the source used for the implementation (never a pre-B1 profile standing for the final bundle), and F2, F5b and the CPU, cold, ready and phone gates stay mandatory for any default or mobile enablement |
 | O-2 | Hell 1 route (OD-S3): a named live-search hypothesis, a priced bank plan, or a request to the rating feature | Owner, after T21 |
-| O-3 | Admission candidates: N5, N5a, N7, S5a, N4b, N8, K2, N1b, S10, K1, S5b | T14 report |
+| O-3 | Admission candidates: N5, N5a, N7, S5a, N4b, N8, K2, N1b, S10, K1, S5b. T14 (Q-IG5-10 (b)): N5 (construction representation and key handling), N1b, N8 (a later generator version), N7 and S5a (pools, O-1) nominated for pilots; N5a, K2 and N4b cannot reach the gate | A later feature or version: a screen on its current source, then a pilot per item |
 | O-4 | Other unbounded pieces (`secureUniqueness`, Greater-Than per-sign solves, Jigsaw layout build) | A measured pathology; a later generator version |
 | O-5 | Greater-Than look-ahead or a `solveWithin` bound | A measured share and a design that keeps its reveal semantics |
 | O-6 | Killer Hard and Expert (S-OD7), Hell 1 calibration | The rating feature |

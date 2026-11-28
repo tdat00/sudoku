@@ -103,6 +103,7 @@ named dependency or approval is in place.
 | §5.1 Q-IG5-1 / Q-IG5-2 / Q-IG5-3 / Q-IG5-4 | whole pack / T15 to T18b / T19a to T20b / T22a, T22b, T23 |
 | §5.1 Q-IG5-7 (the N1 exception to the gate of §4.3) | T04 (T04-B02) |
 | §5.1 Q-IG5-8 (N3 not merged under the gate of §4.3) | T08 (T08-B02; evidence and `candidate.patch` only) |
+| §5.1 Q-IG5-10 (no pilots of the T14 nominations in this feature) | T14c (`T14c-admission-rulings.md`); T22a, T22b; N-14 |
 | §5.1 S-OD7 | T23 keeps Killer Hard and Expert hidden |
 | §5.3 TD-1 / TD-2 / TD-3 / TD-4 / TD-5 | T17a, T17b / T03a (known-bad), T13a, T13b / T14b, T14c / T01, T04 to T08, T13b / T16 |
 | §5.3 TD-6 / TD-7 / TD-8 / TD-9 / TD-10 | T15 to T18a / T10b, T10c / T02b / T01 / T19a, T19b, T20a |
@@ -364,7 +365,8 @@ Copied from `docs/improve-generating/plan.md` §5 (sources there); plan §§5.2 
 | Q-IG5-4 (a) | One complete requalification after every approved change, under its priced manifest, then publication after acceptance with the `PERF_TARGETS` alignment | owner | 2026-11-27 | `a9a013da` | T22a to T23 |
 | Q-IG5-7 (b) | N1 merged as a one-time exception; its Killer Hell 2 target recorded as failed (wall 1.079); later kernels keep the rule of plan 4.3 | owner | 2026-11-27 | `806ef940` | T04 (T04-B02); N2, N3, N4 and N6 unchanged |
 | Q-IG5-8 (a) | N3 not merged (mega16 Nightmare 1.084 < 1.10 on its full 20-slot cohort); the code is kept as `evidence/T08/candidate.patch` | owner | 2026-11-27 | `fab92987` | T08 (T08-B02); later tasks run on a tree without N3 |
-| Q-IG5-9 (a) | A reserve of five quick sets for fix rounds (5 x 1,100 s = 5,500 s), each use logged in `allowance.json` with its task and reason | owner | 2026-11-28 | the commit that records the answer | 4.5 (the reserve rule); first use T10c |
+| Q-IG5-9 (a) | A reserve of five quick sets for fix rounds (5 x 1,100 s = 5,500 s), each use logged in `allowance.json` with its task and reason | owner | 2026-11-28 | `ae8f7ff2` | 4.5 (the reserve rule); first use T10c |
+| Q-IG5-10 (b) | No pilots in this feature for the five items the T14 screen nominates (N5, N1b, N8, N7, S5a); T22 requalifies the planned bundle | owner (Discord) | 2026-11-28 | `61c9f699` | T14c rulings; T22a and T22b (no addition precedes them); N-14 |
 | S-OD7 (difficulty-v3) | Killer Hard and Expert withheld until a later calibration | owner | recorded there | — | T23 |
 
 Plan-author answers in force (plan §5.2, copied): IG-S-Q03 to IG-S-Q27 as listed in plan v4 section 7 (`7761da17`;
@@ -406,6 +408,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 | N-11 | The Play link carries no language: `SG.exchange.playerUrl` (`core/js/ui/exchange.js`) adds only the token and the active puzzle, and the Player takes `?lang=`, then its own stored choice (`sg.player.prefs.v1`), then the browser languages (`player/js/ui/i18n.js:57`). A Vietnamese Generator can therefore open an English Player in a fresh profile (T11 browser check). Pre-existing: each app keeps its own language (USERGUIDE, stored settings); not a T11 defect | 4 Vietnamese runs | a later plan only (it would change `exchange.js` and both guides) |
 | N-12 | The developer guide's test counts are stale (Generator quick set "55 suites, 4,807 tests"; Player "32, 2,981 tests"; both languages): every task that adds a test moves them, so they are updated once, from T23's own quick runs. T12's `storedDocument` puts `provenance` after the literal (before `wordoku` and `model`), not right after `seed`: accepted, because the Player's stored document is its own key set, read only as JSON and identified by `puzzleId(model, givens)` (`importer.js:612`); T12 step 3 now says so | Generator 4,878 tests, Player 3,009 at T12 | T23 step 4 (counts); accepted (T12 order) |
 | N-13 | N4 not built: T13a's admission (`H/evidence/T13a/admission.md`) gave wall 1.049, CPU 1.007 over the five Killer Hell 2 pilot slots (needs 1.15 and 1.0; every puzzle unchanged). T13b and its campaign families (`SELFTEST-T13b`, `ADOPTED-T13b`, the quick, `E0`, `BND`, `H520` and `KGATE-N4` families of T13b and their verification copies) are skipped; T14a follows T13a; T14b's optional `N4.reuse` timer is absent (reported `false`). Like N1's, Killer Hell 2's N4 target rested on the one slow analysis seed 2090100668 | wall 1.049, CPU 1.007; per slot wall 1.017 to 1.105 | decided by the admission rule (T13a ruling) |
+| N-14 | The T14 admission screen (`T14c-admission-rulings.md`) admitted no item; N5a, K2 and N4b cannot reach the gate. Five items are nominated for pilots, and none is run in this feature (Q-IG5-10 (b)): N5 (construction representation and key handling; combined bound 1.807), N1b (1.609; timer-inflated, needs an uninstrumented control), N8 (3.545; a later generator version only), N7 (4.837) and S5a (31.3), the last two pools under O-1 and IG-S-D1's gates. A later screen uses the as-recorded N5 reading and the open-point rulings of that file | bounds as listed; 9 of 12 cells failed in the instrumented screen | a later feature or version (plan O-3): a screen on its current source, then a pilot per item |
 | | | | |
 | | | | |
 

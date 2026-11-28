@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Status | Revision 2 by SA-Opus (pack author), 2026-11-28, taking SA-Astra's review findings 1 to 6 |
+| Status | Final, 2026-11-28: revision 2 by SA-Opus (pack author), taking SA-Astra's review findings 1 to 6; Q-IG5-10 answered (b) |
 | Source | `generator/tests/artifacts/improve-generating-v5/evidence/T14c/report.md` and `report.json` (tree at `25f84c35`), from the T14b profile (`evidence/T14b/profile-1..5.jsonl`: 24 requests, all `ok`, one identity) |
 | Authority | Plan §4.3 "Admission profile (T14)", §2.2 "By admission only", §8.1 phase 4, §9 O-1 and O-3; TD-3; the stop point of T14c (an item ruled `pilot needed` or `admitted` becomes its own costed task outside this pack; a pool item also needs the owner's gates) |
 
@@ -93,4 +93,6 @@ be rechecked on the source it would ship on.
   still needs a source-current screen and pilots.
 - **What is blocked meanwhile:** nothing now (T15 to T21 proceed). T22's start needs the answer.
 
-**Answer (owner, date):**
+**Answer (owner, 2026-11-28 11:46 +07:00, Discord ai-ws-2):** "Q-ig5-10 b": option (b), no pilots in this feature.
+T22 requalifies the planned bundle; the five nominations (N5, N1b, N8, N7, S5a) stay as named items for a later
+feature or version (check-list N-14); plan §2.2, §4.3, §5.1 and O-3 record it.

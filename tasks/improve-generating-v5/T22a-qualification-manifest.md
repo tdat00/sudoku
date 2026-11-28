@@ -18,7 +18,8 @@ cell, so the owner approves a known cost and every command fits the machine's li
 
 - Plan §4.9: one complete current-source run of the unchanged protocol (`qualify.js`, 135 cells, `--jobs=4`, the
   120 s guard, complete cohorts) after the closure of every approved change (T18 and T20 of the plan: T18a, T18b,
-  T20a and T20b here), in supported per-cell invocations under its own priced manifest, merged with the existing
+  T20a and T20b here; no admitted item or pilot precedes it, Q-IG5-10 (b)), in supported per-cell invocations under
+  its own priced manifest, merged with the existing
   merger without changing its protocol; MS18c's
   about 2.8 hours is context, not a bound. §8.3: no command whose admitted bound exceeds the remaining allowance; a
   command that cannot fit is held for a QUESTION. IG-S-D4 (difficulty-v3's qualification unchanged).

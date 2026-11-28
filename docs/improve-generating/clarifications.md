@@ -222,38 +222,4 @@ Q-IG5-8 was answered (a) on 2026-11-27; its full text is in this file at commit 
 
 Q-IG5-9 was answered (a) on 2026-11-28; its full text is in this file at commit `ae8f7ff2`.
 
-### Q-IG5-10 — The five items the T14 screen nominates: pilots in this feature, or later?
-
-- **Addressee:** owner. **Raised by:** SA-Opus and SA-Astra, from T14c's admission report. **Date:** 2026-11-28.
-- **Decision needed:** when, if at all, should the five nominated items (N5, N1b, N8, and the pools N7 and S5a) get
-  pilots: before the requalification, in this feature, or in a later feature or version?
-- **Context and current state:** T14's screen (24 instrumented requests on the version-1 source after T13) gives an
-  upper bound per item; it cannot admit anything, because admission needs a pilot's measured gain. Plan §4.3 requires
-  any admission hypothesis to be rechecked on the source it would ship on (version 2, after T18). Each pilot, and
-  each item that passes one, is its own costed task with its own priced manifest; a pool also needs IG-S-D1's gates;
-  N8 can ship only under a later generator version. N5a, K2 and N4b cannot reach the gate.
-- **Evidence:** `generator/tests/artifacts/improve-generating-v5/evidence/T14c/report.md` (per item and cell) and
-  `tasks/improve-generating-v5/T14c-admission-rulings.md`. Nine of the twelve profiled cells fail at their p95-rank
-  request. The largest bounds: N5 combined 1.807, N1b 1.609, N8 3.545, N7 4.837, S5a 31.3.
-- **Options:**
-  - **(a) Re-screen after T18, then rule on pilots, all before T22:** a version-2 profile of the same 24 requests with
-    an uninstrumented control, about 2,700 s of machine time and one small developer task; then one owner decision
-    per nominated pilot (each about 150 to 950 s of machine time plus a developer task), and a costed task for each
-    item that passes. These prices are provisional estimates, not authorization. Finite manifests covering both arms
-    and all gates require separate owner approval before any run. T22 waits for all of it; a pool also needs its
-    gates.
-  - **(b) No pilots in this feature:** T22 requalifies the bundle as planned (N1, N2, N6, B1, S7-tail and the
-    anytime result); the five nominations, with their numbers, stay as named items for a later feature or version.
-    T22 supplies uninstrumented cell outcomes, not mechanism shares or pilot gains; future admission still needs
-    those proofs. No particular cell rescue is established.
-  - **(c) Pilots now, on the version-1 source:** exploratory version-1 pilots require separately approved tasks and
-    manifests; adoption requires source-current confirmation (plan §4.3), so a passing pilot is confirmed again after
-    T18. T22 waits for the additions approved under it. Not recommended: the confirmation after T18 repeats the
-    work.
-- **SAs' recommendation:** (b). The bounds are upper bounds (no gain measured, `s = Infinity`, instrumented runs) and
-  no particular cell rescue is established; (a) or (c) would delay T22 by a re-screen or pilots and at least one
-  implementation task without a measured gain. The nominations stay recorded for a later feature or version, which
-  still needs a source-current screen and pilots.
-- **What is blocked meanwhile:** nothing now (T15 to T21 proceed). T22's start needs the answer.
-
-**Answer (owner, <date>):**
+Q-IG5-10 was answered (b) on 2026-11-28 (Discord, 11:46 +07:00); its full text is in this file at commit `61c9f699`.
