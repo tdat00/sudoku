@@ -1,0 +1,1 @@
+no locked command in T14c: the self-test, the report and the gates are file-only (allowance.json read, not edited)

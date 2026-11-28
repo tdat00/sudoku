@@ -152,13 +152,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 09:07 to 09:30 +07:00, 23 min (developer's own: 09:05:45 to 09:13) |
+| Waiting for rulings | about 15 min (joint SA rulings: draft, review, revision, accept) |
+| Agent id, model | `38fd4ee3-39da-469a-9840-a2927f6fa2a8`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 37 calls; 4,638,853 input, 59,622 output, 4,490,516 cache-read |
+| AI credits | 141.61 |
+| Questions and rulings | No `QUESTION:`; five open points for the SAs. Joint SA rulings in `T14c-admission-rulings.md` (`61c9f699`; SA-Opus draft, SA-Astra review with six findings, all taken, accept): none admitted; pilot needed for N5, N1b, N8 (versioned), N7, S5a; not built N5a, K2, N4b; O-1 not triggered; phase 2 proceeds; owner question Q-IG5-10 (pilots in this feature or later; SAs recommend (b)), needed before T22 |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 8 paths`; `VERIFY-T14c-SELFTEST-T14c` `selftest h ok`; no locked command; FMT ok |
+| Commit | the commit "improve-generating-v5 T14c: Admission report" |
+| Issues and named items | Q-IG5-10 open (blocks T22 only). Report tool run three times (two development runs while fixing its layout); `report.md` has the final report appended by hand |

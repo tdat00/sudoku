@@ -1,0 +1,6005 @@
+{
+  "schema": "ig5-admission-report-1",
+  "identity": {
+    "commit": "tree",
+    "combined": "0f7dee2b35523a5598af17df02bbe49be660ef1a4f43c51b5a9b21d340124e57",
+    "patchSha": "dfa138ea930f9fb0e5818abe0c5af9f36917393eb71a72c7206bb5c13ce8b03e"
+  },
+  "assumptions": {
+    "s": "Infinity",
+    "u": 0.02,
+    "threshold": 1.15,
+    "bound": "1 / (1 - f + 0.02), three decimals",
+    "note": "a bound nominates a separately priced pilot; it is no measured gain"
+  },
+  "cells": [
+    {
+      "cell": "mega16/nightmare",
+      "budget": 30000,
+      "status": "fails",
+      "reason": null,
+      "p95": {
+        "key": "mega16/nightmare:2386849625",
+        "state": "ok",
+        "wallMs": 49164.60890000001
+      },
+      "p50": {
+        "key": "mega16/nightmare:2403627244",
+        "state": "ok",
+        "wallMs": 12700.1427
+      }
+    },
+    {
+      "cell": "sohei/nightmare",
+      "budget": 30000,
+      "status": "fails",
+      "reason": null,
+      "p95": {
+        "key": "sohei/nightmare:3775304032",
+        "state": "ok",
+        "wallMs": 51102.4322
+      },
+      "p50": {
+        "key": "sohei/nightmare:4043893031",
+        "state": "ok",
+        "wallMs": 12188.836700000007
+      }
+    },
+    {
+      "cell": "jigsaw9/nightmare",
+      "budget": 10000,
+      "status": "fails",
+      "reason": null,
+      "p95": {
+        "key": "jigsaw9/nightmare:3420997876",
+        "state": "ok",
+        "wallMs": 10845.833200000001
+      },
+      "p50": {
+        "key": "jigsaw9/nightmare:3236444067",
+        "state": "ok",
+        "wallMs": 3078.0250000000015
+      }
+    },
+    {
+      "cell": "greaterThan/nightmare",
+      "budget": 10000,
+      "status": "fails",
+      "reason": null,
+      "p95": {
+        "key": "greaterThan/nightmare:2873727455",
+        "state": "ok",
+        "wallMs": 42130.7788
+      },
+      "p50": {
+        "key": "greaterThan/nightmare:743661144",
+        "state": "ok",
+        "wallMs": 12810.176500000001
+      }
+    },
+    {
+      "cell": "killer/hell2",
+      "budget": 10000,
+      "status": "fails",
+      "reason": null,
+      "p95": {
+        "key": "killer/hell2:2039473621",
+        "state": "ok",
+        "wallMs": 18919.427799999998
+      },
+      "p50": {
+        "key": "killer/hell2:1972363145",
+        "state": "ok",
+        "wallMs": 2993.8476999999984
+      }
+    },
+    {
+      "cell": "samurai/hell2",
+      "budget": 30000,
+      "status": "passes",
+      "reason": null,
+      "p95": {
+        "key": "samurai/hell2:231936877",
+        "state": "ok",
+        "wallMs": 26242.023
+      },
+      "p50": {
+        "key": "samurai/hell2:239264227",
+        "state": "ok",
+        "wallMs": 11545.4375
+      }
+    },
+    {
+      "cell": "greaterThan/normal",
+      "budget": 10000,
+      "status": "passes",
+      "reason": null,
+      "p95": {
+        "key": "greaterThan/normal:2999932227",
+        "state": "ok",
+        "wallMs": 3406.8174000000145
+      },
+      "p50": {
+        "key": "greaterThan/normal:700957139",
+        "state": "ok",
+        "wallMs": 753.3781000000017
+      }
+    },
+    {
+      "cell": "greaterThan/expert",
+      "budget": 10000,
+      "status": "passes",
+      "reason": null,
+      "p95": {
+        "key": "greaterThan/expert:222669478",
+        "state": "ok",
+        "wallMs": 6535.389999999999
+      },
+      "p50": {
+        "key": "greaterThan/expert:272855240",
+        "state": "ok",
+        "wallMs": 1818.6391999999905
+      }
+    },
+    {
+      "cell": "diagonalX/expert",
+      "budget": 10000,
+      "status": "fails",
+      "reason": null,
+      "p95": {
+        "key": "diagonalX/expert:179454741",
+        "state": "ok",
+        "wallMs": 11947.529199999999
+      },
+      "p50": {
+        "key": "diagonalX/expert:95566646",
+        "state": "ok",
+        "wallMs": 1902.445200000001
+      }
+    },
+    {
+      "cell": "killer/master",
+      "budget": 10000,
+      "status": "fails",
+      "reason": null,
+      "p95": {
+        "key": "killer/master:398248222",
+        "state": "ok",
+        "wallMs": 41002.361
+      },
+      "p50": {
+        "key": "killer/master:1241628333",
+        "state": "ok",
+        "wallMs": 15964.9607
+      }
+    },
+    {
+      "cell": "killer/nightmare",
+      "budget": 10000,
+      "status": "fails",
+      "reason": null,
+      "p95": {
+        "key": "killer/nightmare:667646504",
+        "state": "ok",
+        "wallMs": 30868.434900000007
+      },
+      "p50": {
+        "key": "killer/nightmare:2596528236",
+        "state": "ok",
+        "wallMs": 5882.656399999993
+      }
+    },
+    {
+      "cell": "classic9/hell1",
+      "budget": 10000,
+      "status": "fails",
+      "reason": null,
+      "p95": {
+        "key": "classic9/hell1:3844151618",
+        "state": "ok",
+        "wallMs": 16571.835
+      },
+      "p50": {
+        "key": "classic9/hell1:3777041142",
+        "state": "ok",
+        "wallMs": 13457.5009
+      }
+    }
+  ],
+  "requests": [
+    {
+      "key": "mega16/nightmare:2403627244",
+      "cell": "mega16/nightmare",
+      "rank": "p50",
+      "state": "ok",
+      "error": null,
+      "wallMs": 12700.1427,
+      "shares": {
+        "N5.construction": {
+          "value": 0.10520043999190513,
+          "ms": 1336.060599999982,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.015596722389585111,
+          "ms": 198.08060000001592,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5a.capped absent"
+        },
+        "N7.pool": {
+          "value": 0.8042094834099773,
+          "ms": 10213.575199999996,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": null,
+          "ms": null,
+          "why": "timer N8.keeperInBand absent"
+        },
+        "N1b.coverEmpty": {
+          "value": 0.28528331417888747,
+          "ms": 3623.138800000804,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.01203040813076708,
+          "ms": 152.7878999999822,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.07731382419821073,
+          "ms": 981.8965999999893,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.061717101808625614,
+          "ms": 783.8159999999734,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.18251426419011588,
+          "ms": 2317.9571999999716,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.19811098657970097,
+          "ms": 2516.0377999999873,
+          "why": null
+        },
+        "K2": {
+          "value": 0.0003972572380623733,
+          "ms": 5.0452236120000125,
+          "why": null
+        },
+        "S5a": {
+          "value": 0,
+          "ms": 0,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.00005363719259626821,
+          "buildModel": 0.00016602963051745833,
+          "fullGrid": 0.0005180886668304921,
+          "extraStructure": 0.000008598328584135949,
+          "dig": 0.9948806559472754,
+          "rate": 0.004210984180516351,
+          "tune": 0.00000765345731109365
+        },
+        "finders": [
+          {
+            "id": "finnedSwordfish",
+            "calls": 1497,
+            "ms": 3366.776800000007,
+            "share": 0.2650975567384772
+          },
+          {
+            "id": "alsXz",
+            "calls": 934,
+            "ms": 1938.7719000000016,
+            "share": 0.15265748943120155
+          },
+          {
+            "id": "forcingChain",
+            "calls": 1240,
+            "ms": 1700.25180000002,
+            "share": 0.1338765902213067
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 1521,
+            "ms": 1112.4277000000072,
+            "share": 0.08759174808327211
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 729,
+            "ms": 987.7287000000289,
+            "share": 0.07777303951081029
+          },
+          {
+            "id": "wxyzWing",
+            "calls": 1438,
+            "ms": 697.4925000000069,
+            "share": 0.05492005219752427
+          },
+          {
+            "id": "sueDeCoq",
+            "calls": 730,
+            "ms": 469.2594999999865,
+            "share": 0.03694915176031734
+          },
+          {
+            "id": "nishio",
+            "calls": 507,
+            "ms": 411.15529999999455,
+            "share": 0.03237406930868537
+          },
+          {
+            "id": "simpleColouring",
+            "calls": 1579,
+            "ms": 252.46190000002986,
+            "share": 0.019878666402703478
+          },
+          {
+            "id": "xyChain",
+            "calls": 1302,
+            "ms": 200.0275000000023,
+            "share": 0.01575001987969807
+          }
+        ]
+      }
+    },
+    {
+      "key": "mega16/nightmare:2386849625",
+      "cell": "mega16/nightmare",
+      "rank": "p95",
+      "state": "ok",
+      "error": null,
+      "wallMs": 49164.60890000001,
+      "shares": {
+        "N5.construction": {
+          "value": 0.11528730171593339,
+          "ms": 5668.055100000165,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.01517544869557613,
+          "ms": 746.0950000000157,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": 0.0011179037366452016,
+          "ms": 54.96130000000994,
+          "why": null
+        },
+        "N7.pool": {
+          "value": 0.813267390803958,
+          "ms": 39983.97320000006,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": null,
+          "ms": null,
+          "why": "timer N8.keeperInBand absent"
+        },
+        "N1b.coverEmpty": {
+          "value": 0.2857721705582968,
+          "ms": 14049.877000002758,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.011390366211172195,
+          "ms": 560.0029000000559,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.07269850772676358,
+          "ms": 3574.19369999996,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.05752305903118744,
+          "ms": 2828.098699999944,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.18798580944269697,
+          "ms": 9242.248800000125,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.2031612581382731,
+          "ms": 9988.34380000014,
+          "why": null
+        },
+        "K2": {
+          "value": 0.00046581458427914096,
+          "ms": 22.901591856000056,
+          "why": null
+        },
+        "S5a": {
+          "value": 0,
+          "ms": 0,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.0000023777266333729826,
+          "buildModel": 0.00001198016242126441,
+          "fullGrid": 0.00001419923834682661,
+          "extraStructure": 2.9085963095560196e-7,
+          "dig": 0.9974039577888313,
+          "rate": 0.0025428067627729298,
+          "tune": 0.000001895672559721333
+        },
+        "finders": [
+          {
+            "id": "finnedSwordfish",
+            "calls": 5833,
+            "ms": 12931.450100000024,
+            "share": 0.26302355270032507
+          },
+          {
+            "id": "alsXz",
+            "calls": 3506,
+            "ms": 7432.452100000102,
+            "share": 0.15117484439096396
+          },
+          {
+            "id": "forcingChain",
+            "calls": 4511,
+            "ms": 6678.459399999967,
+            "share": 0.13583875778578533
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 3203,
+            "ms": 4344.223799999851,
+            "share": 0.08836079239104555
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 6116,
+            "ms": 4275.527699999915,
+            "share": 0.08696352509782529
+          },
+          {
+            "id": "wxyzWing",
+            "calls": 5486,
+            "ms": 2620.5136999995484,
+            "share": 0.05330081452147071
+          },
+          {
+            "id": "nishio",
+            "calls": 2425,
+            "ms": 2055.7685999999467,
+            "share": 0.041813992747940815
+          },
+          {
+            "id": "sueDeCoq",
+            "calls": 3208,
+            "ms": 1800.766500000018,
+            "share": 0.03662729227975243
+          },
+          {
+            "id": "simpleColouring",
+            "calls": 6272,
+            "ms": 920.6786000002467,
+            "share": 0.018726450196581274
+          },
+          {
+            "id": "xyChain",
+            "calls": 4884,
+            "ms": 741.4750000000404,
+            "share": 0.015081478660965007
+          }
+        ]
+      }
+    },
+    {
+      "key": "sohei/nightmare:4043893031",
+      "cell": "sohei/nightmare",
+      "rank": "p50",
+      "state": "ok",
+      "error": null,
+      "wallMs": 12188.836700000007,
+      "shares": {
+        "N5.construction": {
+          "value": 0.06322076658882275,
+          "ms": 770.5875999999771,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.008276425591971767,
+          "ms": 100.88000000024476,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": 0.009638581834482978,
+          "ms": 117.48310000009951,
+          "why": null
+        },
+        "N7.pool": {
+          "value": 0.9034263376422047,
+          "ms": 11011.716099999903,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": null,
+          "ms": null,
+          "why": "timer N8.keeperInBand absent"
+        },
+        "N1b.coverEmpty": {
+          "value": 0.33538372041805514,
+          "ms": 4087.9374000141324,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.007126873723722956,
+          "ms": 86.86829999998008,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.03808069723337018,
+          "ms": 464.15939999969123,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.029804271641398417,
+          "ms": 363.27939999944647,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.10130146382219295,
+          "ms": 1234.7469999996683,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.10957788941416471,
+          "ms": 1335.626999999913,
+          "why": null
+        },
+        "K2": {
+          "value": 0.00017632413731480541,
+          "ms": 2.149186115998541,
+          "why": null
+        },
+        "S5a": {
+          "value": 0,
+          "ms": 0,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.0000085980313446137,
+          "buildModel": 0.0001206759952736306,
+          "fullGrid": 0.0000643703758865721,
+          "extraStructure": 0.0000010009158624130463,
+          "dig": 0.9909183047796508,
+          "rate": 0.008794744128453555,
+          "tune": 0.000004241586074485389
+        },
+        "finders": [
+          {
+            "id": "finnedSwordfish",
+            "calls": 2830,
+            "ms": 4208.656499999881,
+            "share": 0.34528779108180835
+          },
+          {
+            "id": "forcingChain",
+            "calls": 1597,
+            "ms": 1322.2708999999377,
+            "share": 0.10848212446721325
+          },
+          {
+            "id": "alsXz",
+            "calls": 480,
+            "ms": 1115.4057999998986,
+            "share": 0.09151043922016758
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 2854,
+            "ms": 1106.8617000000886,
+            "share": 0.0908094617429806
+          },
+          {
+            "id": "wxyzWing",
+            "calls": 2502,
+            "ms": 1014.434999999743,
+            "share": 0.0832265641888321
+          },
+          {
+            "id": "xyChain",
+            "calls": 2208,
+            "ms": 351.0159000002095,
+            "share": 0.02879814609381134
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 404,
+            "ms": 330.9086000001189,
+            "share": 0.027148497280312132
+          },
+          {
+            "id": "simpleColouring",
+            "calls": 3214,
+            "ms": 304.9481999996715,
+            "share": 0.02501864677534578
+          },
+          {
+            "id": "emptyRectangle",
+            "calls": 3065,
+            "ms": 279.63750000000437,
+            "share": 0.022942099142242524
+          },
+          {
+            "id": "nishio",
+            "calls": 364,
+            "ms": 257.96120000001974,
+            "share": 0.021163725985435478
+          }
+        ]
+      }
+    },
+    {
+      "key": "sohei/nightmare:3775304032",
+      "cell": "sohei/nightmare",
+      "rank": "p95",
+      "state": "ok",
+      "error": null,
+      "wallMs": 51102.4322,
+      "shares": {
+        "N5.construction": {
+          "value": 0.05590025908786539,
+          "ms": 2856.639200000075,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.006090076080568453,
+          "ms": 311.2177000000911,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": 0.00826492559780752,
+          "ms": 422.3578000000033,
+          "why": null
+        },
+        "N7.pool": {
+          "value": 0.5166908220074871,
+          "ms": 26404.15769999988,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": 0.3256374204435604,
+          "ms": 16640.86419999994,
+          "why": null
+        },
+        "N1b.coverEmpty": {
+          "value": 0.39853344005810387,
+          "ms": 20366.02810000202,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.005359476803922535,
+          "ms": 273.88229999992404,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.023157445723295395,
+          "ms": 1183.401799999883,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.017067369642726943,
+          "ms": 872.1840999997919,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.07905770481116078,
+          "ms": 4040.0409999999583,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.08514778089172924,
+          "ms": 4351.258700000049,
+          "why": null
+        },
+        "K2": {
+          "value": 0.00011872824675456515,
+          "ms": 6.067302180000036,
+          "why": null
+        },
+        "S5a": {
+          "value": null,
+          "ms": null,
+          "why": "the result is not exact"
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.000013515990732042317,
+          "buildModel": 0.000050747095360365235,
+          "fullGrid": 0.00013054760238980536,
+          "extraStructure": 0.0000031192253115327064,
+          "dig": 0.9931600828971893,
+          "rate": 0.00654548688976092,
+          "tune": 0.0000063225953460066264
+        },
+        "finders": [
+          {
+            "id": "finnedSwordfish",
+            "calls": 8373,
+            "ms": 21794.87209999969,
+            "share": 0.42649383134448327
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 8820,
+            "ms": 5199.301499999605,
+            "share": 0.1017427405343655
+          },
+          {
+            "id": "forcingChain",
+            "calls": 3109,
+            "ms": 4746.777400000183,
+            "share": 0.09288750448163957
+          },
+          {
+            "id": "alsXz",
+            "calls": 1486,
+            "ms": 3689.6242000000507,
+            "share": 0.07220055956553963
+          },
+          {
+            "id": "wxyzWing",
+            "calls": 6625,
+            "ms": 3443.3609000002534,
+            "share": 0.06738154627403925
+          },
+          {
+            "id": "simpleColouring",
+            "calls": 10158,
+            "ms": 1183.6005000000341,
+            "share": 0.023161333992240667
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 1235,
+            "ms": 1030.2192000000439,
+            "share": 0.020159885853731317
+          },
+          {
+            "id": "emptyRectangle",
+            "calls": 9057,
+            "ms": 1008.1762000000678,
+            "share": 0.01972853652159569
+          },
+          {
+            "id": "xyChain",
+            "calls": 4445,
+            "ms": 991.1800999999149,
+            "share": 0.019395947655108183
+          },
+          {
+            "id": "sueDeCoq",
+            "calls": 1239,
+            "ms": 769.3107000000647,
+            "share": 0.01505428737695316
+          }
+        ]
+      }
+    },
+    {
+      "key": "jigsaw9/nightmare:3236444067",
+      "cell": "jigsaw9/nightmare",
+      "rank": "p50",
+      "state": "ok",
+      "error": null,
+      "wallMs": 3078.0250000000015,
+      "shares": {
+        "N5.construction": {
+          "value": 0.08257869900338029,
+          "ms": 254.17929999987973,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.013639460368240042,
+          "ms": 41.98259999995207,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5a.capped absent"
+        },
+        "N7.pool": {
+          "value": 0.654951243086083,
+          "ms": 2015.9563000000417,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": 0.1714106610570347,
+          "ms": 527.6063000000795,
+          "why": null
+        },
+        "N1b.coverEmpty": {
+          "value": 0.23135276678944391,
+          "ms": 712.1095999970785,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.0102293191250653,
+          "ms": 31.486099999929138,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.07740304253542793,
+          "ms": 238.24850000011065,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.06376358216718789,
+          "ms": 196.26590000015858,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.1599817415388082,
+          "ms": 492.4277999999904,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.17362120190704824,
+          "ms": 534.4103999999425,
+          "why": null
+        },
+        "K2": {
+          "value": 0.00031058738639139335,
+          "ms": 0.955995739997369,
+          "why": null
+        },
+        "S5a": {
+          "value": 0.5862428017966064,
+          "ms": 1804.47,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.00023999155302562497,
+          "buildModel": 0.0025345798036082857,
+          "fullGrid": 0.00014233152752150954,
+          "extraStructure": 0.000009973928085608227,
+          "dig": 0.9749226858131451,
+          "rate": 0.02140736348794989,
+          "tune": 0.00003414527172241915
+        },
+        "finders": [
+          {
+            "id": "finnedSwordfish",
+            "calls": 1294,
+            "ms": 607.4841999999699,
+            "share": 0.1973616848466044
+          },
+          {
+            "id": "alsXz",
+            "calls": 345,
+            "ms": 536.1942000000854,
+            "share": 0.17420072936382425
+          },
+          {
+            "id": "forcingChain",
+            "calls": 752,
+            "ms": 351.2150999999867,
+            "share": 0.11410404398924198
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 1542,
+            "ms": 321.9130000002333,
+            "share": 0.10458427075811053
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 322,
+            "ms": 185.95589999995718,
+            "share": 0.060414031724874584
+          },
+          {
+            "id": "wxyzWing",
+            "calls": 1083,
+            "ms": 157.16019999988202,
+            "share": 0.05105877957452651
+          },
+          {
+            "id": "lawOfLeftovers",
+            "calls": 2980,
+            "ms": 114.05239999957848,
+            "share": 0.03705376012201929
+          },
+          {
+            "id": "simpleColouring",
+            "calls": 2116,
+            "ms": 70.92840000025899,
+            "share": 0.023043477554684888
+          },
+          {
+            "id": "sueDeCoq",
+            "calls": 322,
+            "ms": 70.8533999999272,
+            "share": 0.023019111280748912
+          },
+          {
+            "id": "emptyRectangle",
+            "calls": 1638,
+            "ms": 57.92070000007516,
+            "share": 0.018817488486960025
+          }
+        ]
+      }
+    },
+    {
+      "key": "jigsaw9/nightmare:3420997876",
+      "cell": "jigsaw9/nightmare",
+      "rank": "p95",
+      "state": "ok",
+      "error": null,
+      "wallMs": 10845.833200000001,
+      "shares": {
+        "N5.construction": {
+          "value": 0.10516701473888444,
+          "ms": 1140.6238999998823,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.015486030155785164,
+          "ms": 167.9588999998159,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5a.capped absent"
+        },
+        "N7.pool": {
+          "value": 0.635463073505483,
+          "ms": 6892.126499999809,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": 0.19181169963041192,
+          "ms": 2080.3576999999495,
+          "why": null
+        },
+        "N1b.coverEmpty": {
+          "value": 0.29291472046558403,
+          "ms": 3176.904199994351,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.0063485855563386534,
+          "ms": 68.85569999997824,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.07105335162264388,
+          "ms": 770.6328000001449,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.055567321466858714,
+          "ms": 602.673900000329,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.17622036636152832,
+          "ms": 1911.2567000000272,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.19170639651731347,
+          "ms": 2079.215599999843,
+          "why": null
+        },
+        "K2": {
+          "value": 0.00028390926129967823,
+          "ms": 3.0792324919915255,
+          "why": null
+        },
+        "S5a": {
+          "value": 0.8315525265500117,
+          "ms": 9018.88,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.000007920092298507674,
+          "buildModel": 0.0016473330974699732,
+          "fullGrid": 0.00007140991251825026,
+          "extraStructure": 0.000004010756869010591,
+          "dig": 0.9748058729134835,
+          "rate": 0.023110036396280675,
+          "tune": 0.000024350365262214245
+        },
+        "finders": [
+          {
+            "id": "finnedSwordfish",
+            "calls": 4353,
+            "ms": 2740.670800000058,
+            "share": 0.25269343069005135
+          },
+          {
+            "id": "forcingChain",
+            "calls": 3023,
+            "ms": 1585.9429999998829,
+            "share": 0.14622601793284842
+          },
+          {
+            "id": "alsXz",
+            "calls": 927,
+            "ms": 1515.1128999999055,
+            "share": 0.1396953901153399
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 5072,
+            "ms": 1305.0272999998633,
+            "share": 0.12032522314651337
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 797,
+            "ms": 503.12109999981476,
+            "share": 0.04638842315957936
+          },
+          {
+            "id": "wxyzWing",
+            "calls": 3780,
+            "ms": 435.6496000000916,
+            "share": 0.040167462652854695
+          },
+          {
+            "id": "lawOfLeftovers",
+            "calls": 10353,
+            "ms": 353.39630000005855,
+            "share": 0.03258360086157867
+          },
+          {
+            "id": "simpleColouring",
+            "calls": 7510,
+            "ms": 246.3690999995597,
+            "share": 0.022715553102878226
+          },
+          {
+            "id": "emptyRectangle",
+            "calls": 5621,
+            "ms": 187.86089999991964,
+            "share": 0.017321020574050466
+          },
+          {
+            "id": "sueDeCoq",
+            "calls": 797,
+            "ms": 176.87649999996938,
+            "share": 0.016308244533944093
+          }
+        ]
+      }
+    },
+    {
+      "key": "greaterThan/nightmare:743661144",
+      "cell": "greaterThan/nightmare",
+      "rank": "p50",
+      "state": "ok",
+      "error": null,
+      "wallMs": 12810.176500000001,
+      "shares": {
+        "N5.construction": {
+          "value": 0.1632112875259092,
+          "ms": 2090.7653999991453,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.020764163553846523,
+          "ms": 265.99259999964124,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5a.capped absent"
+        },
+        "N7.pool": {
+          "value": null,
+          "ms": null,
+          "why": "timer N7.pool absent"
+        },
+        "N8.keeperInBand": {
+          "value": null,
+          "ms": null,
+          "why": "timer N8.keeperInBand absent"
+        },
+        "N1b.coverEmpty": {
+          "value": 0.20835687158673474,
+          "ms": 2669.0883000139074,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.014993501455616525,
+          "ms": 192.06939999945462,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.11928129171360935,
+          "ms": 1528.0143999993234,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.09851712815976282,
+          "ms": 1262.0217999996821,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.28249257923951854,
+          "ms": 3618.7797999984687,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.30325674279336506,
+          "ms": 3884.77239999811,
+          "why": null
+        },
+        "K2": {
+          "value": 0.0001488517261252998,
+          "ms": 1.906816883994752,
+          "why": null
+        },
+        "S5a": {
+          "value": 0,
+          "ms": 0,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.000008056095089536162,
+          "buildModel": 0.0000407800782449526,
+          "fullGrid": 0.00002949998386044871,
+          "extraStructure": 0.000028906705540108413,
+          "dig": 0.9998110486611946,
+          "rate": 0.0000059015580316973905,
+          "tune": 0.0000040670790145119026
+        },
+        "finders": [
+          {
+            "id": "alsXz",
+            "calls": 2507,
+            "ms": 2962.0136000005077,
+            "share": 0.23122348080063593
+          },
+          {
+            "id": "finnedSwordfish",
+            "calls": 3633,
+            "ms": 2245.552799999954,
+            "share": 0.17529444656753587
+          },
+          {
+            "id": "forcingChain",
+            "calls": 3139,
+            "ms": 2145.545100000003,
+            "share": 0.16748755179134361
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 2141,
+            "ms": 1752.4684000008347,
+            "share": 0.13680283015623043
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 3754,
+            "ms": 1086.4481000002634,
+            "share": 0.08481132949263137
+          },
+          {
+            "id": "sueDeCoq",
+            "calls": 2141,
+            "ms": 557.3437000004778,
+            "share": 0.043507886093566144
+          },
+          {
+            "id": "wxyzWing",
+            "calls": 3443,
+            "ms": 420.98599999957514,
+            "share": 0.03286340356040958
+          },
+          {
+            "id": "simpleColouring",
+            "calls": 3821,
+            "ms": 155.7221999996691,
+            "share": 0.012156132274966631
+          },
+          {
+            "id": "nishio",
+            "calls": 1285,
+            "ms": 139.85059999980876,
+            "share": 0.010917148565424431
+          },
+          {
+            "id": "xyChain",
+            "calls": 3214,
+            "ms": 125.10510000008799,
+            "share": 0.009766071529154026
+          }
+        ]
+      }
+    },
+    {
+      "key": "greaterThan/nightmare:2873727455",
+      "cell": "greaterThan/nightmare",
+      "rank": "p95",
+      "state": "ok",
+      "error": null,
+      "wallMs": 42130.7788,
+      "shares": {
+        "N5.construction": {
+          "value": 0.13404965587771028,
+          "ms": 5647.616399999932,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.018477849737734232,
+          "ms": 778.486200000119,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5a.capped absent"
+        },
+        "N7.pool": {
+          "value": null,
+          "ms": null,
+          "why": "timer N7.pool absent"
+        },
+        "N8.keeperInBand": {
+          "value": 0.000045983009457199865,
+          "ms": 1.9372999999995955,
+          "why": null
+        },
+        "N1b.coverEmpty": {
+          "value": 0.2075552659853873,
+          "ms": 8744.465000005515,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.010923935258465172,
+          "ms": 460.233899999917,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.11092890834479009,
+          "ms": 4673.521299999826,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.09245105860705587,
+          "ms": 3895.0350999997067,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.2449785642225004,
+          "ms": 10321.137699999757,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.2634564139602346,
+          "ms": 11099.623899999877,
+          "why": null
+        },
+        "K2": {
+          "value": 0.00047199242830042466,
+          "ms": 19.88540859200005,
+          "why": null
+        },
+        "S5a": {
+          "value": 0.7586394296608635,
+          "ms": 31962.07,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.0000169828334623622,
+          "buildModel": 0.00003221397844181333,
+          "fullGrid": 0.00007039271725966651,
+          "extraStructure": 0.000015264374842293254,
+          "dig": 0.999737047348387,
+          "rate": 0.000010961107606867492,
+          "tune": 0.000007481466257861127
+        },
+        "finders": [
+          {
+            "id": "alsXz",
+            "calls": 6695,
+            "ms": 8696.154599999874,
+            "share": 0.20640858886757332
+          },
+          {
+            "id": "finnedSwordfish",
+            "calls": 13265,
+            "ms": 7349.051300000146,
+            "share": 0.17443426182285873
+          },
+          {
+            "id": "forcingChain",
+            "calls": 10639,
+            "ms": 6738.204399999977,
+            "share": 0.15993543418665634
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 5619,
+            "ms": 4409.528900000032,
+            "share": 0.10466288603238524
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 13777,
+            "ms": 3418.4855000000334,
+            "share": 0.08113986015373714
+          },
+          {
+            "id": "wxyzWing",
+            "calls": 12393,
+            "ms": 1492.0454000001703,
+            "share": 0.03541461711598292
+          },
+          {
+            "id": "sueDeCoq",
+            "calls": 5622,
+            "ms": 1304.0570999999545,
+            "share": 0.030952598958364247
+          },
+          {
+            "id": "simpleColouring",
+            "calls": 14275,
+            "ms": 564.6748000000534,
+            "share": 0.013402904386853001
+          },
+          {
+            "id": "emptyRectangle",
+            "calls": 14042,
+            "ms": 503.6831000003362,
+            "share": 0.011955228798199576
+          },
+          {
+            "id": "xyChain",
+            "calls": 11065,
+            "ms": 483.5842999999675,
+            "share": 0.011478171393308484
+          }
+        ]
+      }
+    },
+    {
+      "key": "killer/hell2:1972363145",
+      "cell": "killer/hell2",
+      "rank": "p50",
+      "state": "ok",
+      "error": null,
+      "wallMs": 2993.8476999999984,
+      "shares": {
+        "N5.construction": {
+          "value": 0.14500734289188402,
+          "ms": 434.1298999999781,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.0137045381433307,
+          "ms": 41.029299999972864,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5a.capped absent"
+        },
+        "N7.pool": {
+          "value": 0.40726674239309496,
+          "ms": 1219.2946000000593,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": null,
+          "ms": null,
+          "why": "timer N8.keeperInBand absent"
+        },
+        "N1b.coverEmpty": {
+          "value": 0.14015335516241764,
+          "ms": 419.59780000028695,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.0046820016930375725,
+          "ms": 14.017200000096636,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.03358781410290613,
+          "ms": 100.55680000001303,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.01988327595957543,
+          "ms": 59.52750000004016,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.17859515699479014,
+          "ms": 534.6866999999911,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.19229969513812084,
+          "ms": 575.715999999964,
+          "why": null
+        },
+        "K2": {
+          "value": 0.0030051592738000767,
+          "ms": 8.996989180000025,
+          "why": null
+        },
+        "S5a": {
+          "value": 0,
+          "ms": 0,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.00021273627245557459,
+          "buildModel": 0.0003508194488301233,
+          "fullGrid": 0.00012465563963117305,
+          "extraStructure": 0.43332321146463043,
+          "dig": 0.4846532106492921,
+          "rate": 0.08107059019735338,
+          "tune": 0.000015131030214137837
+        },
+        "finders": [
+          {
+            "id": "finnedSwordfish",
+            "calls": 482,
+            "ms": 371.28479999992123,
+            "share": 0.12401592773069967
+          },
+          {
+            "id": "forcingChain",
+            "calls": 347,
+            "ms": 353.2452999999441,
+            "share": 0.11799040412107278
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 246,
+            "ms": 249.21849999997357,
+            "share": 0.08324354642354509
+          },
+          {
+            "id": "alsXz",
+            "calls": 284,
+            "ms": 206.73899999996502,
+            "share": 0.06905461490240974
+          },
+          {
+            "id": "ruleOf45",
+            "calls": 921,
+            "ms": 175.99599999992643,
+            "share": 0.0587858894759164
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 497,
+            "ms": 140.14070000004722,
+            "share": 0.04680956215643411
+          },
+          {
+            "id": "nishio",
+            "calls": 239,
+            "ms": 50.158000000039465,
+            "share": 0.016753691244895154
+          },
+          {
+            "id": "cageCombo",
+            "calls": 10780,
+            "ms": 47.36540000019886,
+            "share": 0.015820911665011844
+          },
+          {
+            "id": "sueDeCoq",
+            "calls": 246,
+            "ms": 44.61529999997583,
+            "share": 0.014902327863897637
+          },
+          {
+            "id": "pointing",
+            "calls": 16543,
+            "ms": 29.40079999943555,
+            "share": 0.009820406027813493
+          }
+        ]
+      }
+    },
+    {
+      "key": "killer/hell2:2039473621",
+      "cell": "killer/hell2",
+      "rank": "p95",
+      "state": "ok",
+      "error": null,
+      "wallMs": 18919.427799999998,
+      "shares": {
+        "N5.construction": {
+          "value": 0.39487371811529476,
+          "ms": 7470.78479999987,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.03228904734635767,
+          "ms": 610.8903000001956,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": 0.0037015707208670687,
+          "ms": 70.03160000003845,
+          "why": null
+        },
+        "N7.pool": {
+          "value": 0.0024220235666963952,
+          "ms": 45.82330000001093,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": null,
+          "ms": null,
+          "why": "timer N8.keeperInBand absent"
+        },
+        "N1b.coverEmpty": {
+          "value": 0.3018370989003165,
+          "ms": 5710.585200005997,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.003911022087040185,
+          "ms": 73.9942999999621,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.03958477010597716,
+          "ms": 748.9211999996332,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.00729572275961949,
+          "ms": 138.03089999943768,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.4344584882212719,
+          "ms": 8219.705999999504,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.4667475355676296,
+          "ms": 8830.5962999997,
+          "why": null
+        },
+        "K2": {
+          "value": 0.00045019688692699385,
+          "ms": 8.517467498000023,
+          "why": null
+        },
+        "S5a": {
+          "value": 0,
+          "ms": 0,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.000005354284551992838,
+          "buildModel": 0.000011432692483440043,
+          "fullGrid": 0.000006205261662449287,
+          "extraStructure": 0.9897756210153461,
+          "dig": 0.010186492003738135,
+          "rate": 5.972696488368606e-7,
+          "tune": 4.1227462489147175e-7
+        },
+        "finders": [
+          {
+            "id": "finnedSwordfish",
+            "calls": 2392,
+            "ms": 5147.6675999997315,
+            "share": 0.27208368320736065
+          },
+          {
+            "id": "forcingChain",
+            "calls": 2369,
+            "ms": 5023.643099999972,
+            "share": 0.26552827882035485
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 2180,
+            "ms": 4238.302799999852,
+            "share": 0.22401855092043813
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 2408,
+            "ms": 1586.1564000000144,
+            "share": 0.08383744036910115
+          },
+          {
+            "id": "ruleOf45",
+            "calls": 5396,
+            "ms": 546.5666000001438,
+            "share": 0.028889171796207487
+          },
+          {
+            "id": "nishio",
+            "calls": 2160,
+            "ms": 502.72079999993,
+            "share": 0.02657167041806254
+          },
+          {
+            "id": "sueDeCoq",
+            "calls": 2180,
+            "ms": 357.7310999998663,
+            "share": 0.0189081352661134
+          },
+          {
+            "id": "alsXz",
+            "calls": 2195,
+            "ms": 160.2347999999838,
+            "share": 0.00846932590635663
+          },
+          {
+            "id": "nishioDeep",
+            "calls": 34,
+            "ms": 69.46840000003431,
+            "share": 0.003671802378718574
+          },
+          {
+            "id": "cageCombo",
+            "calls": 14551,
+            "ms": 68.97289999962231,
+            "share": 0.003645612368869968
+          }
+        ]
+      }
+    },
+    {
+      "key": "samurai/hell2:239264227",
+      "cell": "samurai/hell2",
+      "rank": "p50",
+      "state": "ok",
+      "error": null,
+      "wallMs": 11545.4375,
+      "shares": {
+        "N5.construction": {
+          "value": 0.03021532964861634,
+          "ms": 348.8491999999969,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.004705616396090851,
+          "ms": 54.328400000042166,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": 0.004235681844021923,
+          "ms": 48.90280000003986,
+          "why": null
+        },
+        "N7.pool": {
+          "value": 0.8658374704293361,
+          "ms": 9996.472399999999,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": null,
+          "ms": null,
+          "why": "timer N8.keeperInBand absent"
+        },
+        "N1b.coverEmpty": {
+          "value": 0.30510558824596284,
+          "ms": 3522.577499994499,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.006420449636509765,
+          "ms": 74.12690000022121,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.03009436411565949,
+          "ms": 347.45259999958944,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.02538874771956864,
+          "ms": 293.1241999995473,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.060309693764275835,
+          "ms": 696.3017999995864,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.06501531016036668,
+          "ms": 750.6301999996285,
+          "why": null
+        },
+        "K2": {
+          "value": 0.003058822458648869,
+          "ms": 35.31544351992685,
+          "why": null
+        },
+        "S5a": {
+          "value": 0,
+          "ms": 0,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.000010488991863379702,
+          "buildModel": 0.00010806866348719095,
+          "fullGrid": 0.00008390327347966685,
+          "extraStructure": 8.488201508010186e-7,
+          "dig": 0.998189527248316,
+          "rate": 0.0015393180206474835,
+          "tune": 0.00000934568308618197
+        },
+        "finders": [
+          {
+            "id": "finnedSwordfish",
+            "calls": 1631,
+            "ms": 3781.9659000002503,
+            "share": 0.3275723332268916
+          },
+          {
+            "id": "nishioDeep",
+            "calls": 160,
+            "ms": 1839.8796999999104,
+            "share": 0.1593598943305449
+          },
+          {
+            "id": "alsXz",
+            "calls": 533,
+            "ms": 1283.608500000002,
+            "share": 0.11117885311838568
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 1914,
+            "ms": 892.8807000004454,
+            "share": 0.07733623779960226
+          },
+          {
+            "id": "wxyzWing",
+            "calls": 1228,
+            "ms": 521.4144000001252,
+            "share": 0.04516194384146336
+          },
+          {
+            "id": "forcingChain",
+            "calls": 733,
+            "ms": 520.2183000001824,
+            "share": 0.04505834447591807
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 496,
+            "ms": 311.09359999997105,
+            "share": 0.02694515474185981
+          },
+          {
+            "id": "simpleColouring",
+            "calls": 1998,
+            "ms": 218.54539999990084,
+            "share": 0.018929157080439858
+          },
+          {
+            "id": "emptyRectangle",
+            "calls": 1935,
+            "ms": 205.64059999994788,
+            "share": 0.01781141684755973
+          },
+          {
+            "id": "sueDeCoq",
+            "calls": 496,
+            "ms": 199.622399999942,
+            "share": 0.017290154660656382
+          }
+        ]
+      }
+    },
+    {
+      "key": "samurai/hell2:231936877",
+      "cell": "samurai/hell2",
+      "rank": "p95",
+      "state": "ok",
+      "error": null,
+      "wallMs": 26242.023,
+      "shares": {
+        "N5.construction": {
+          "value": 0.059004098121538784,
+          "ms": 1548.3868999996776,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.006368800149296683,
+          "ms": 167.130200000247,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": 0.00606241752017592,
+          "ms": 159.09010000005946,
+          "why": null
+        },
+        "N7.pool": {
+          "value": 0.954869695068851,
+          "ms": 25057.712499999776,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": null,
+          "ms": null,
+          "why": "timer N8.keeperInBand absent"
+        },
+        "N1b.coverEmpty": {
+          "value": 0.39645249148666933,
+          "ms": 10403.715400000481,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.00617929875299431,
+          "ms": 162.157299999948,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.02536828810796119,
+          "ms": 665.7151999997441,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.018999487958664508,
+          "ms": 498.5849999994971,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.08437238622949997,
+          "ms": 2214.1020999994216,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.09074118637879665,
+          "ms": 2381.2322999996686,
+          "why": null
+        },
+        "K2": {
+          "value": 0.001189297534261568,
+          "ms": 31.209573247935356,
+          "why": null
+        },
+        "S5a": {
+          "value": 0,
+          "ms": 0,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.000003132380457267994,
+          "buildModel": 0.000022121007972456663,
+          "fullGrid": 0.000033000504572725984,
+          "extraStructure": 4.039322733886738e-7,
+          "dig": 0.9722787759160185,
+          "rate": 0.027646694768921364,
+          "tune": 5.982770460784334e-7
+        },
+        "finders": [
+          {
+            "id": "finnedSwordfish",
+            "calls": 3404,
+            "ms": 11359.93839999997,
+            "share": 0.4328911075186532
+          },
+          {
+            "id": "alsXz",
+            "calls": 763,
+            "ms": 2393.732699999964,
+            "share": 0.09121753684919658
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 3681,
+            "ms": 2310.6381999997684,
+            "share": 0.08805106984319648
+          },
+          {
+            "id": "forcingChain",
+            "calls": 1349,
+            "ms": 2309.4855999997962,
+            "share": 0.08800714792452534
+          },
+          {
+            "id": "nishioDeep",
+            "calls": 99,
+            "ms": 1695.415500000061,
+            "share": 0.06460689025385204
+          },
+          {
+            "id": "wxyzWing",
+            "calls": 2317,
+            "ms": 1219.3770000001969,
+            "share": 0.046466577672010914
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 593,
+            "ms": 682.1170000000129,
+            "share": 0.025993308518935943
+          },
+          {
+            "id": "simpleColouring",
+            "calls": 3890,
+            "ms": 470.9033999995154,
+            "share": 0.01794463025962272
+          },
+          {
+            "id": "sueDeCoq",
+            "calls": 594,
+            "ms": 457.3399999999092,
+            "share": 0.017427772241488743
+          },
+          {
+            "id": "emptyRectangle",
+            "calls": 3769,
+            "ms": 422.73349999892525,
+            "share": 0.016109028636966182
+          }
+        ]
+      }
+    },
+    {
+      "key": "greaterThan/normal:700957139",
+      "cell": "greaterThan/normal",
+      "rank": "p50",
+      "state": "ok",
+      "error": null,
+      "wallMs": 753.3781000000017,
+      "shares": {
+        "N5.construction": {
+          "value": 0.0018332096460107414,
+          "ms": 1.381100000013248,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.0003151140177602829,
+          "ms": 0.23739999998360872,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5a.capped absent"
+        },
+        "N7.pool": {
+          "value": null,
+          "ms": null,
+          "why": "timer N7.pool absent"
+        },
+        "N8.keeperInBand": {
+          "value": null,
+          "ms": null,
+          "why": "timer N8.keeperInBand absent"
+        },
+        "N1b.coverEmpty": {
+          "value": 0.00690622676746435,
+          "ms": 5.203000000241445,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.reusable absent"
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.0014545153356728259,
+          "ms": 1.0958000000100583,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.001139401317912543,
+          "ms": 0.8584000000264496,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.003287724981683567,
+          "ms": 2.4769000000233063,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.0036028389994438503,
+          "ms": 2.714300000006915,
+          "why": null
+        },
+        "K2": {
+          "value": 0.002558018341653415,
+          "ms": 1.9271549980000051,
+          "why": null
+        },
+        "S5a": {
+          "value": 0.9440412456905748,
+          "ms": 711.22,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.00009065832946165899,
+          "buildModel": 0.00039196785783652383,
+          "fullGrid": 0.0005339948161508266,
+          "extraStructure": 0.00021158034724409622,
+          "dig": 0.9976432816404216,
+          "rate": 0.00008017222693640633,
+          "tune": 0.00008322514287248242
+        },
+        "finders": [
+          {
+            "id": "pointing",
+            "calls": 20823,
+            "ms": 26.650099999271333,
+            "share": 0.03537413683683037
+          },
+          {
+            "id": "ineqChain",
+            "calls": 14267,
+            "ms": 25.705799999414012,
+            "share": 0.03412071574606954
+          },
+          {
+            "id": "nakedSingle",
+            "calls": 102004,
+            "ms": 22.911299999410403,
+            "share": 0.030411422895635472
+          },
+          {
+            "id": "hiddenSingleBox",
+            "calls": 42271,
+            "ms": 17.68780000062543,
+            "share": 0.023477985357717977
+          },
+          {
+            "id": "hiddenSingleLine",
+            "calls": 24096,
+            "ms": 15.52770000041346,
+            "share": 0.020610766360760188
+          },
+          {
+            "id": "minMaxForcing",
+            "calls": 52,
+            "ms": 6.40590000001248,
+            "share": 0.008502901796604474
+          },
+          {
+            "id": "finnedSwordfish",
+            "calls": 9,
+            "ms": 4.937000000005355,
+            "share": 0.006553150403503027
+          },
+          {
+            "id": "forcingChain",
+            "calls": 6,
+            "ms": 2.7378000000026077,
+            "share": 0.0036340318360762033
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 9,
+            "ms": 2.252599999977974,
+            "share": 0.002989999311073642
+          },
+          {
+            "id": "wxyzWing",
+            "calls": 7,
+            "ms": 0.9693000000261236,
+            "share": 0.001286604959748792
+          }
+        ]
+      }
+    },
+    {
+      "key": "greaterThan/normal:2999932227",
+      "cell": "greaterThan/normal",
+      "rank": "p95",
+      "state": "ok",
+      "error": null,
+      "wallMs": 3406.8174000000145,
+      "shares": {
+        "N5.construction": {
+          "value": 0.0001673115794208491,
+          "ms": 0.569999999992433,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.00002835490977293006,
+          "ms": 0.09659999998984858,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5a.capped absent"
+        },
+        "N7.pool": {
+          "value": null,
+          "ms": null,
+          "why": "timer N7.pool absent"
+        },
+        "N8.keeperInBand": {
+          "value": 0.00004047766105736577,
+          "ms": 0.13790000000153668,
+          "why": null
+        },
+        "N1b.coverEmpty": {
+          "value": 0.0006049634476397902,
+          "ms": 2.0609999997832347,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.00002530220727140816,
+          "ms": 0.08619999999064021,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.0002186204637753232,
+          "ms": 0.7447999999858439,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.00019026555400239312,
+          "ms": 0.6481999999959953,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.0003859320431961723,
+          "ms": 1.314799999978277,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.0004142869529691023,
+          "ms": 1.4113999999681255,
+          "why": null
+        },
+        "K2": {
+          "value": 0.002904594404736803,
+          "ms": 9.895422758000025,
+          "why": null
+        },
+        "S5a": {
+          "value": 0.9557277710275832,
+          "ms": 3255.9900000000002,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.00003178920009248146,
+          "buildModel": 0.00006589727996903353,
+          "fullGrid": 0.00024999872314825306,
+          "extraStructure": 0.00010250035708150283,
+          "dig": 0.9986881010998792,
+          "rate": 0.00010754905736492425,
+          "tune": 0.00007393997692530423
+        },
+        "finders": [
+          {
+            "id": "pointing",
+            "calls": 115100,
+            "ms": 152.29300000153307,
+            "share": 0.044702425202340586
+          },
+          {
+            "id": "ineqChain",
+            "calls": 82089,
+            "ms": 144.2264000011346,
+            "share": 0.042334643471391806
+          },
+          {
+            "id": "nakedSingle",
+            "calls": 524258,
+            "ms": 123.96639999892795,
+            "share": 0.036387744174057414
+          },
+          {
+            "id": "hiddenSingleBox",
+            "calls": 221067,
+            "ms": 93.7216000034241,
+            "share": 0.027510015653737036
+          },
+          {
+            "id": "hiddenSingleLine",
+            "calls": 133145,
+            "ms": 85.40310000024328,
+            "share": 0.02506829394503002
+          },
+          {
+            "id": "minMaxForcing",
+            "calls": 173,
+            "ms": 8.850900000092224,
+            "share": 0.0025979965935633022
+          },
+          {
+            "id": "alsXz",
+            "calls": 1,
+            "ms": 2.413799999994808,
+            "share": 0.0007085205094921722
+          },
+          {
+            "id": "finnedSwordfish",
+            "calls": 6,
+            "ms": 1.7192999999970198,
+            "share": 0.0005046645587747123
+          },
+          {
+            "id": "nakedPair",
+            "calls": 552,
+            "ms": 1.5646999999444233,
+            "share": 0.00045928496195434974
+          },
+          {
+            "id": "hiddenPair",
+            "calls": 337,
+            "ms": 1.483699999997043,
+            "share": 0.00043550910594651674
+          }
+        ]
+      }
+    },
+    {
+      "key": "greaterThan/expert:272855240",
+      "cell": "greaterThan/expert",
+      "rank": "p50",
+      "state": "ok",
+      "error": null,
+      "wallMs": 1818.6391999999905,
+      "shares": {
+        "N5.construction": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5.construction absent"
+        },
+        "N5.adjacency": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5.adjacency absent"
+        },
+        "N5a.capped": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5a.capped absent"
+        },
+        "N7.pool": {
+          "value": null,
+          "ms": null,
+          "why": "timer N7.pool absent"
+        },
+        "N8.keeperInBand": {
+          "value": null,
+          "ms": null,
+          "why": "timer N8.keeperInBand absent"
+        },
+        "N1b.coverEmpty": {
+          "value": 0.0488309060973755,
+          "ms": 88.80580000020564,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.reusable absent"
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchOnly": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5.search absent"
+        },
+        "N5.searchRecorded": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5.search absent"
+        },
+        "N5.sum": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5.construction absent; timer N5.adjacency absent; timer N5.search absent"
+        },
+        "N5.sumRecorded": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5.construction absent; timer N5.adjacency absent; timer N5.search absent"
+        },
+        "K2": {
+          "value": 0.003315004309815848,
+          "ms": 6.028796786000015,
+          "why": null
+        },
+        "S5a": {
+          "value": 0.918576922789308,
+          "ms": 1670.5600000000002,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.0001820042150227432,
+          "buildModel": 0.0001695223549587181,
+          "fullGrid": 0.00024413858449141184,
+          "extraStructure": 0.00005614087720296722,
+          "dig": 0.9984316845254442,
+          "rate": 0.00007346152000458438,
+          "tune": 0.00005987993660674592
+        },
+        "finders": [
+          {
+            "id": "pointing",
+            "calls": 69554,
+            "ms": 94.98459999910847,
+            "share": 0.052228391425362966
+          },
+          {
+            "id": "ineqChain",
+            "calls": 52587,
+            "ms": 93.83929999878455,
+            "share": 0.05159863484674972
+          },
+          {
+            "id": "finnedSwordfish",
+            "calls": 206,
+            "ms": 68.96619999989343,
+            "share": 0.03792187037423025
+          },
+          {
+            "id": "nakedSingle",
+            "calls": 243911,
+            "ms": 59.73089999664808,
+            "share": 0.03284373282872622
+          },
+          {
+            "id": "hiddenSingleLine",
+            "calls": 78801,
+            "ms": 52.59239999954298,
+            "share": 0.02891854525050557
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 267,
+            "ms": 52.0325999999186,
+            "share": 0.028610732684041382
+          },
+          {
+            "id": "hiddenSingleBox",
+            "calls": 123171,
+            "ms": 51.65189999929862,
+            "share": 0.028401400343344017
+          },
+          {
+            "id": "minMaxForcing",
+            "calls": 893,
+            "ms": 32.22960000015155,
+            "share": 0.01772182189856664
+          },
+          {
+            "id": "simpleColouring",
+            "calls": 346,
+            "ms": 12.34500000011758,
+            "share": 0.0067880424001185305
+          },
+          {
+            "id": "emptyRectangle",
+            "calls": 305,
+            "ms": 9.456399999835412,
+            "share": 0.005199711960368753
+          }
+        ]
+      }
+    },
+    {
+      "key": "greaterThan/expert:222669478",
+      "cell": "greaterThan/expert",
+      "rank": "p95",
+      "state": "ok",
+      "error": null,
+      "wallMs": 6535.389999999999,
+      "shares": {
+        "N5.construction": {
+          "value": 0.00032581070142712683,
+          "ms": 2.12929999999983,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.0000905837295096541,
+          "ms": 0.5920000000000982,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5a.capped absent"
+        },
+        "N7.pool": {
+          "value": null,
+          "ms": null,
+          "why": "timer N7.pool absent"
+        },
+        "N8.keeperInBand": {
+          "value": null,
+          "ms": null,
+          "why": "timer N8.keeperInBand absent"
+        },
+        "N1b.coverEmpty": {
+          "value": 0.0380847355704801,
+          "ms": 248.8985999999599,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.reusable absent"
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.0003247396100309233,
+          "ms": 2.1222999999999956,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.0002341558805212692,
+          "ms": 1.5302999999998974,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.0006505503114580501,
+          "ms": 4.251599999999826,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.0007411340409677042,
+          "ms": 4.843599999999924,
+          "why": null
+        },
+        "K2": {
+          "value": 0.004159152046932156,
+          "ms": 27.18168069599994,
+          "why": null
+        },
+        "S5a": {
+          "value": 0.9517060190746076,
+          "ms": 6219.7699999999995,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.00010440080852099079,
+          "buildModel": 0.0002044560462344238,
+          "fullGrid": 0.0005931551139257398,
+          "extraStructure": 0.00013111688820401766,
+          "dig": 0.9977248182587426,
+          "rate": 0.00011578497993197592,
+          "tune": 0.00006226101273238284
+        },
+        "finders": [
+          {
+            "id": "ineqChain",
+            "calls": 167624,
+            "ms": 318.13969999996993,
+            "share": 0.04867952792411317
+          },
+          {
+            "id": "pointing",
+            "calls": 214443,
+            "ms": 310.46860000005836,
+            "share": 0.047505749465610835
+          },
+          {
+            "id": "finnedSwordfish",
+            "calls": 666,
+            "ms": 200.2737000000065,
+            "share": 0.03064449099441755
+          },
+          {
+            "id": "nakedSingle",
+            "calls": 716123,
+            "ms": 173.51159999969653,
+            "share": 0.026549540272225
+          },
+          {
+            "id": "hiddenSingleLine",
+            "calls": 241331,
+            "ms": 160.96859999995232,
+            "share": 0.02463029750327866
+          },
+          {
+            "id": "hiddenSingleBox",
+            "calls": 366521,
+            "ms": 158.9924999999275,
+            "share": 0.02432792840211946
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 802,
+            "ms": 126.4795999999914,
+            "share": 0.019353030194065146
+          },
+          {
+            "id": "minMaxForcing",
+            "calls": 2025,
+            "ms": 102.32709999999474,
+            "share": 0.01565738234443465
+          },
+          {
+            "id": "simpleColouring",
+            "calls": 857,
+            "ms": 31.774900000006596,
+            "share": 0.004861974572291264
+          },
+          {
+            "id": "emptyRectangle",
+            "calls": 849,
+            "ms": 28.370599999989338,
+            "share": 0.004341072223691216
+          }
+        ]
+      }
+    },
+    {
+      "key": "diagonalX/expert:95566646",
+      "cell": "diagonalX/expert",
+      "rank": "p50",
+      "state": "ok",
+      "error": null,
+      "wallMs": 1902.445200000001,
+      "shares": {
+        "N5.construction": {
+          "value": 0.10703893074029135,
+          "ms": 203.63569999999982,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.018162415400980157,
+          "ms": 34.55300000000079,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5a.capped absent"
+        },
+        "N7.pool": {
+          "value": 0.08594392101281069,
+          "ms": 163.50360000000092,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": 0.859584076324516,
+          "ms": 1635.31160000001,
+          "why": null
+        },
+        "N1b.coverEmpty": {
+          "value": 0.2345216566553492,
+          "ms": 446.16460000001734,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.007940465249668452,
+          "ms": 15.106299999998555,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.07115290364211928,
+          "ms": 135.3645000000124,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.052990488241139125,
+          "ms": 100.81150000001162,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.17819183438241062,
+          "ms": 339.0002000000122,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.19635424978339078,
+          "ms": 373.553200000013,
+          "why": null
+        },
+        "K2": {
+          "value": 0.00013380451641918482,
+          "ms": 0.25455575999999946,
+          "why": null
+        },
+        "S5a": {
+          "value": 0,
+          "ms": 0,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.0002850016389433272,
+          "buildModel": 0.0006545786443680465,
+          "fullGrid": 0.00018229171594548815,
+          "extraStructure": 0.000005729468580866207,
+          "dig": 0.9947048146248832,
+          "rate": 0.0033660365092249914,
+          "tune": 0.000024494792281312804
+        },
+        "finders": [
+          {
+            "id": "finnedSwordfish",
+            "calls": 801,
+            "ms": 397.84480000000076,
+            "share": 0.20912286987294065
+          },
+          {
+            "id": "alsXz",
+            "calls": 176,
+            "ms": 330.9999999999927,
+            "share": 0.17398661469985707
+          },
+          {
+            "id": "forcingChain",
+            "calls": 451,
+            "ms": 263.4193999999752,
+            "share": 0.13846359411560188
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 852,
+            "ms": 186.53820000001178,
+            "share": 0.09805181247796871
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 159,
+            "ms": 114.92429999999513,
+            "share": 0.060408730827040416
+          },
+          {
+            "id": "wxyzWing",
+            "calls": 604,
+            "ms": 72.30589999996937,
+            "share": 0.03800682405988321
+          },
+          {
+            "id": "simpleColouring",
+            "calls": 1873,
+            "ms": 55.91039999996519,
+            "share": 0.02938870459972522
+          },
+          {
+            "id": "sueDeCoq",
+            "calls": 159,
+            "ms": 43.21839999999611,
+            "share": 0.02271729035874257
+          },
+          {
+            "id": "emptyRectangle",
+            "calls": 944,
+            "ms": 33.03460000000632,
+            "share": 0.017364284658504908
+          },
+          {
+            "id": "xWing",
+            "calls": 2339,
+            "ms": 33.01589999998214,
+            "share": 0.017354455203220636
+          }
+        ]
+      }
+    },
+    {
+      "key": "diagonalX/expert:179454741",
+      "cell": "diagonalX/expert",
+      "rank": "p95",
+      "state": "ok",
+      "error": null,
+      "wallMs": 11947.529199999999,
+      "shares": {
+        "N5.construction": {
+          "value": 0.10580519024803617,
+          "ms": 1264.1105999999672,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.014142028629648619,
+          "ms": 168.96229999996285,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5a.capped absent"
+        },
+        "N7.pool": {
+          "value": 0.11144091616867471,
+          "ms": 1331.4435999999932,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": 0.7378818124169149,
+          "ms": 8815.864500000012,
+          "why": null
+        },
+        "N1b.coverEmpty": {
+          "value": 0.2132899076741331,
+          "ms": 2548.2874000020092,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.005940039887069978,
+          "ms": 70.96879999993325,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.07479058515296418,
+          "ms": 893.5627000001259,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.06064855652331556,
+          "ms": 724.6004000001631,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.18059577540100036,
+          "ms": 2157.673300000093,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.19473780403064897,
+          "ms": 2326.635600000056,
+          "why": null
+        },
+        "K2": {
+          "value": 0.00012150167768579274,
+          "ms": 1.451644841999997,
+          "why": null
+        },
+        "S5a": {
+          "value": null,
+          "ms": null,
+          "why": "the result is not exact"
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.000006419737396535322,
+          "buildModel": 0.00003942237697142845,
+          "fullGrid": 0.0001093029343674843,
+          "extraStructure": 0.000015568072434870667,
+          "dig": 0.9949747768768786,
+          "rate": 0.004451246706306396,
+          "tune": 0.00004344831398273759
+        },
+        "finders": [
+          {
+            "id": "finnedSwordfish",
+            "calls": 4193,
+            "ms": 2258.724000000011,
+            "share": 0.18905364968683327
+          },
+          {
+            "id": "forcingChain",
+            "calls": 2440,
+            "ms": 1619.1792000000405,
+            "share": 0.13552418854938145
+          },
+          {
+            "id": "alsXz",
+            "calls": 1101,
+            "ms": 1451.0406999999614,
+            "share": 0.1214511114147318
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 4505,
+            "ms": 1100.2649000000201,
+            "share": 0.0920914175292428
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 842,
+            "ms": 719.176500000025,
+            "share": 0.060194579813207326
+          },
+          {
+            "id": "simpleColouring",
+            "calls": 12711,
+            "ms": 332.660200000013,
+            "share": 0.0278434305898171
+          },
+          {
+            "id": "wxyzWing",
+            "calls": 2916,
+            "ms": 298.39970000003996,
+            "share": 0.024975850236887472
+          },
+          {
+            "id": "xWing",
+            "calls": 16862,
+            "ms": 209.01310000016747,
+            "share": 0.017494253121404173
+          },
+          {
+            "id": "sueDeCoq",
+            "calls": 842,
+            "ms": 205.8212999999414,
+            "share": 0.01722710165043509
+          },
+          {
+            "id": "skyscraper",
+            "calls": 16383,
+            "ms": 197.63359999993918,
+            "share": 0.016541796775850458
+          }
+        ]
+      }
+    },
+    {
+      "key": "killer/master:1241628333",
+      "cell": "killer/master",
+      "rank": "p50",
+      "state": "ok",
+      "error": null,
+      "wallMs": 15964.9607,
+      "shares": {
+        "N5.construction": {
+          "value": 0.1387067930583776,
+          "ms": 2214.4485000000313,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.009163655504641566,
+          "ms": 146.29739999994126,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": 0.03603623653141847,
+          "ms": 575.3171000000002,
+          "why": null
+        },
+        "N7.pool": {
+          "value": 0.11699924197121984,
+          "ms": 1867.8883000003152,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": 0.03163745965249977,
+          "ms": 505.0907999999945,
+          "why": null
+        },
+        "N1b.coverEmpty": {
+          "value": 0.16709514981775353,
+          "ms": 2667.6675000010473,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.001970152046788677,
+          "ms": 31.453400000005786,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.012183763158284655,
+          "ms": 194.5133000001224,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.0030201076536430895,
+          "ms": 48.215900000181136,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.15089055621666228,
+          "ms": 2408.9618000001537,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.16005421172130382,
+          "ms": 2555.259200000095,
+          "why": null
+        },
+        "K2": {
+          "value": 0.002251939121654081,
+          "ms": 35.95211957599992,
+          "why": null
+        },
+        "S5a": {
+          "value": 0.9128891873814635,
+          "ms": 14574.24,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.000004522403866759281,
+          "buildModel": 0.00004479810589213471,
+          "fullGrid": 0.00005549653498423688,
+          "extraStructure": 0.6555620897958114,
+          "dig": 0.3364064403866632,
+          "rate": 0.007725963271555497,
+          "tune": 0.000017738847300755364
+        },
+        "finders": [
+          {
+            "id": "finnedSwordfish",
+            "calls": 1344,
+            "ms": 2440.406499999921,
+            "share": 0.1528601633200338
+          },
+          {
+            "id": "forcingChain",
+            "calls": 1165,
+            "ms": 1656.2175999999636,
+            "share": 0.10374078778659089
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 747,
+            "ms": 1060.259399999948,
+            "share": 0.06641165111041884
+          },
+          {
+            "id": "ruleOf45",
+            "calls": 17838,
+            "ms": 1055.0158999998712,
+            "share": 0.06608321309553059
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 1428,
+            "ms": 754.1059000000241,
+            "share": 0.04723506146808267
+          },
+          {
+            "id": "cageCombo",
+            "calls": 181361,
+            "ms": 636.8099000005313,
+            "share": 0.03988797166287615
+          },
+          {
+            "id": "pointing",
+            "calls": 258688,
+            "ms": 415.4624999994485,
+            "share": 0.02602339634944723
+          },
+          {
+            "id": "hiddenSingleBox",
+            "calls": 388208,
+            "ms": 248.4055999977063,
+            "share": 0.01555942445869637
+          },
+          {
+            "id": "hiddenSingleLine",
+            "calls": 279929,
+            "ms": 204.2635000006012,
+            "share": 0.012794488119259899
+          },
+          {
+            "id": "nakedSingle",
+            "calls": 899241,
+            "ms": 197.18390000010186,
+            "share": 0.012351041991609905
+          }
+        ]
+      }
+    },
+    {
+      "key": "killer/master:398248222",
+      "cell": "killer/master",
+      "rank": "p95",
+      "state": "ok",
+      "error": null,
+      "wallMs": 41002.361,
+      "shares": {
+        "N5.construction": {
+          "value": 0.24975450803917756,
+          "ms": 10240.52449999976,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.020323451617830574,
+          "ms": 833.3095000003232,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": 0.00868564861423474,
+          "ms": 356.13210000000254,
+          "why": null
+        },
+        "N7.pool": {
+          "value": 0.07277523604065914,
+          "ms": 2983.9564999993163,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": 0.5777908033149659,
+          "ms": 23690.787100000227,
+          "why": null
+        },
+        "N1b.coverEmpty": {
+          "value": 0.21079975857965244,
+          "ms": 8643.287799995756,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.0025551870049576476,
+          "ms": 104.76869999978226,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.027130708399943564,
+          "ms": 1112.4231000002183,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.006807256782112988,
+          "ms": 279.1135999998951,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.2768852164391211,
+          "ms": 11352.947599999978,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.2972086680569517,
+          "ms": 12186.2571000003,
+          "why": null
+        },
+        "K2": {
+          "value": 0.0018311977931709795,
+          "ms": 75.08343297799983,
+          "why": null
+        },
+        "S5a": {
+          "value": 0.9880518831586308,
+          "ms": 40512.46,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.000002131584569093019,
+          "buildModel": 0.000006467920225414372,
+          "fullGrid": 0.000019384249604456444,
+          "extraStructure": 0.20051040231561257,
+          "dig": 0.7944774082643674,
+          "rate": 0.004871265827840259,
+          "tune": 0.000007789795323700664
+        },
+        "finders": [
+          {
+            "id": "finnedSwordfish",
+            "calls": 4564,
+            "ms": 7802.035400000284,
+            "share": 0.19028258884897592
+          },
+          {
+            "id": "forcingChain",
+            "calls": 3994,
+            "ms": 7232.401600000179,
+            "share": 0.17638988154853277
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 3042,
+            "ms": 5498.930499999966,
+            "share": 0.13411253317827151
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 4618,
+            "ms": 2522.5675999996383,
+            "share": 0.06152249622892785
+          },
+          {
+            "id": "nishio",
+            "calls": 3000,
+            "ms": 2202.4794999998703,
+            "share": 0.05371591894427422
+          },
+          {
+            "id": "ruleOf45",
+            "calls": 30360,
+            "ms": 1771.8224999999293,
+            "share": 0.04321269450800478
+          },
+          {
+            "id": "nishioDeep",
+            "calls": 385,
+            "ms": 1090.2740000000413,
+            "share": 0.026590517555807124
+          },
+          {
+            "id": "cageCombo",
+            "calls": 241194,
+            "ms": 822.5830000026035,
+            "share": 0.020061844731394943
+          },
+          {
+            "id": "alsXz",
+            "calls": 3161,
+            "ms": 562.7569999997577,
+            "share": 0.01372499012922104
+          },
+          {
+            "id": "pointing",
+            "calls": 335490,
+            "ms": 560.8376999982502,
+            "share": 0.013678180629604481
+          }
+        ]
+      }
+    },
+    {
+      "key": "killer/nightmare:2596528236",
+      "cell": "killer/nightmare",
+      "rank": "p50",
+      "state": "ok",
+      "error": null,
+      "wallMs": 5882.656399999993,
+      "shares": {
+        "N5.construction": {
+          "value": 0.07704002565915342,
+          "ms": 453.19999999998254,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.006145182982314169,
+          "ms": 36.15000000008149,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": 0.01372128414639161,
+          "ms": 80.71759999998903,
+          "why": null
+        },
+        "N7.pool": {
+          "value": 0.22227261140054635,
+          "ms": 1307.5534000001353,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": 0.00928893280252893,
+          "ms": 54.64359999996668,
+          "why": null
+        },
+        "N1b.coverEmpty": {
+          "value": 0.08787241083728149,
+          "ms": 516.9231999953627,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.0022444622126509637,
+          "ms": 13.203399999809335,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.018026975024389647,
+          "ms": 106.04649999986577,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.011881792042075477,
+          "ms": 69.89649999978428,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.09506700068354307,
+          "ms": 559.2464999998483,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.10121218366585724,
+          "ms": 595.3964999999298,
+          "why": null
+        },
+        "K2": {
+          "value": 0.003813934511966393,
+          "ms": 22.43606626599995,
+          "why": null
+        },
+        "S5a": {
+          "value": 0.8918742899891292,
+          "ms": 5246.59,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.00001167839753541376,
+          "buildModel": 0.000026110653004499665,
+          "fullGrid": 0.00003353926977859286,
+          "extraStructure": 0.6229160010093387,
+          "dig": 0.37111541989771296,
+          "rate": 0.005706911591843212,
+          "tune": 0.000009247522940175874
+        },
+        "finders": [
+          {
+            "id": "finnedSwordfish",
+            "calls": 360,
+            "ms": 473.14970000003814,
+            "share": 0.08043129971011714
+          },
+          {
+            "id": "forcingChain",
+            "calls": 299,
+            "ms": 357.4246000001003,
+            "share": 0.06075904756227149
+          },
+          {
+            "id": "ruleOf45",
+            "calls": 4145,
+            "ms": 264.7981999994954,
+            "share": 0.045013371850087275
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 222,
+            "ms": 253.39279999994324,
+            "share": 0.043074553869905365
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 362,
+            "ms": 158.17240000011225,
+            "share": 0.02688792090595542
+          },
+          {
+            "id": "cageCombo",
+            "calls": 48436,
+            "ms": 142.322899999519,
+            "share": 0.024193644898165254
+          },
+          {
+            "id": "alsXz",
+            "calls": 227,
+            "ms": 112.17379999991681,
+            "share": 0.019068562290994413
+          },
+          {
+            "id": "pointing",
+            "calls": 68483,
+            "ms": 110.62089999814634,
+            "share": 0.0188045829088618
+          },
+          {
+            "id": "hiddenSingleBox",
+            "calls": 97641,
+            "ms": 66.23920000117505,
+            "share": 0.011260083115032035
+          },
+          {
+            "id": "hiddenSingleLine",
+            "calls": 73953,
+            "ms": 54.43169999847305,
+            "share": 0.009252911660533686
+          }
+        ]
+      }
+    },
+    {
+      "key": "killer/nightmare:667646504",
+      "cell": "killer/nightmare",
+      "rank": "p95",
+      "state": "ok",
+      "error": null,
+      "wallMs": 30868.434900000007,
+      "shares": {
+        "N5.construction": {
+          "value": 0.2049485346598877,
+          "ms": 6326.440499999138,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.016835463206459015,
+          "ms": 519.6843999999255,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": 0.011962197020874562,
+          "ms": 369.25429999984044,
+          "why": null
+        },
+        "N7.pool": {
+          "value": 0.32241623626989113,
+          "ms": 9952.484600000156,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": 0.09784063266517543,
+          "ms": 3020.187199999782,
+          "why": null
+        },
+        "N1b.coverEmpty": {
+          "value": 0.20818062596361242,
+          "ms": 6426.210099999022,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.002781161412237316,
+          "ms": 85.85010000003967,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.025792486809890627,
+          "ms": 796.1737000002177,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.00895702360343161,
+          "ms": 276.48930000029213,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.23074102146977832,
+          "ms": 7122.614199999356,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.24757648467623733,
+          "ms": 7642.298599999282,
+          "why": null
+        },
+        "K2": {
+          "value": 0.0021822159930758207,
+          "ms": 67.36159231999984,
+          "why": null
+        },
+        "S5a": {
+          "value": 0.5939079859212426,
+          "ms": 18333.01,
+          "why": null
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.000002951234822893433,
+          "buildModel": 0.000005280475039583741,
+          "fullGrid": 0.000015248586509669672,
+          "extraStructure": 0.06730920782770297,
+          "dig": 0.9270560879651208,
+          "rate": 0.005496478864236751,
+          "tune": 0.000006521224695654287
+        },
+        "finders": [
+          {
+            "id": "finnedSwordfish",
+            "calls": 3022,
+            "ms": 5865.068900000333,
+            "share": 0.19000214682087208
+          },
+          {
+            "id": "forcingChain",
+            "calls": 2568,
+            "ms": 4651.5767999993695,
+            "share": 0.15069039992044975
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 1898,
+            "ms": 3355.390200000329,
+            "share": 0.10869971901297555
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 3073,
+            "ms": 1832.4791999994486,
+            "share": 0.05936417592715231
+          },
+          {
+            "id": "nishio",
+            "calls": 1846,
+            "ms": 1418.875600000145,
+            "share": 0.04596525883468568
+          },
+          {
+            "id": "nishioDeep",
+            "calls": 197,
+            "ms": 1009.9782000000268,
+            "share": 0.03271880169085044
+          },
+          {
+            "id": "cageCombo",
+            "calls": 184140,
+            "ms": 556.5416999995068,
+            "share": 0.018029475799549093
+          },
+          {
+            "id": "ruleOf45",
+            "calls": 13518,
+            "ms": 521.1531999995059,
+            "share": 0.01688304579379584
+          },
+          {
+            "id": "alsXz",
+            "calls": 1926,
+            "ms": 489.42970000010973,
+            "share": 0.0158553454875715
+          },
+          {
+            "id": "pointing",
+            "calls": 265290,
+            "ms": 430.9791999946319,
+            "share": 0.013961809252422831
+          }
+        ]
+      }
+    },
+    {
+      "key": "classic9/hell1:3777041142",
+      "cell": "classic9/hell1",
+      "rank": "p50",
+      "state": "ok",
+      "error": null,
+      "wallMs": 13457.5009,
+      "shares": {
+        "N5.construction": {
+          "value": 0.04215463957352949,
+          "ms": 567.2960999999486,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.008054600984573158,
+          "ms": 108.39479999903415,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5a.capped absent"
+        },
+        "N7.pool": {
+          "value": 0.5570940961259578,
+          "ms": 7497.094299999764,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": 0.23968734789385515,
+          "ms": 3225.5927000001684,
+          "why": null
+        },
+        "N1b.coverEmpty": {
+          "value": 0.11368783932249743,
+          "ms": 1529.9542000015645,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.00823895170606685,
+          "ms": 110.87569999945117,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.059227155615584795,
+          "ms": 797.0495000011724,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.05117255463101164,
+          "ms": 688.6547000021383,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.10138179518911429,
+          "ms": 1364.345600001121,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.10943639617368744,
+          "ms": 1472.7404000001552,
+          "why": null
+        },
+        "K2": {
+          "value": 0.0030033166059829064,
+          "ms": 40.41713592799991,
+          "why": null
+        },
+        "S5a": {
+          "value": null,
+          "ms": null,
+          "why": "the result is not exact"
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.000005313022123258526,
+          "buildModel": 0.000032866429159604006,
+          "fullGrid": 0.00006877205559002083,
+          "extraStructure": 0.000009786363827227588,
+          "dig": 0.9880073870178919,
+          "rate": 0.011585702364695236,
+          "tune": 0.000021066318493972187
+        },
+        "finders": [
+          {
+            "id": "alsXz",
+            "calls": 1775,
+            "ms": 2870.7081000003673,
+            "share": 0.21331658242730397
+          },
+          {
+            "id": "nishioDeep",
+            "calls": 679,
+            "ms": 2142.054600000076,
+            "share": 0.15917179689730326
+          },
+          {
+            "id": "finnedSwordfish",
+            "calls": 4555,
+            "ms": 1304.6265000002604,
+            "share": 0.09694418820364044
+          },
+          {
+            "id": "forcingChain",
+            "calls": 2418,
+            "ms": 862.2772999998851,
+            "share": 0.06407410308996414
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 4769,
+            "ms": 755.3832000002876,
+            "share": 0.05613101612352764
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 1509,
+            "ms": 621.3308999999281,
+            "share": 0.04616985758477104
+          },
+          {
+            "id": "wxyzWing",
+            "calls": 3845,
+            "ms": 578.0144000001601,
+            "share": 0.04295109502836148
+          },
+          {
+            "id": "sueDeCoq",
+            "calls": 1510,
+            "ms": 293.9826000000903,
+            "share": 0.02184525954593028
+          },
+          {
+            "id": "simpleColouring",
+            "calls": 5038,
+            "ms": 184.70710000081453,
+            "share": 0.013725215504225941
+          },
+          {
+            "id": "emptyRectangle",
+            "calls": 4931,
+            "ms": 175.52469999992172,
+            "share": 0.013042889709182314
+          }
+        ]
+      }
+    },
+    {
+      "key": "classic9/hell1:3844151618",
+      "cell": "classic9/hell1",
+      "rank": "p95",
+      "state": "ok",
+      "error": null,
+      "wallMs": 16571.835,
+      "shares": {
+        "N5.construction": {
+          "value": 0.04887580645112819,
+          "ms": 809.9618000000319,
+          "why": null
+        },
+        "N5.adjacency": {
+          "value": 0.009492521498074852,
+          "ms": 157.30850000004926,
+          "why": null
+        },
+        "N5a.capped": {
+          "value": null,
+          "ms": null,
+          "why": "timer N5a.capped absent"
+        },
+        "N7.pool": {
+          "value": 0.5843924767534819,
+          "ms": 9684.455700000039,
+          "why": null
+        },
+        "N8.keeperInBand": {
+          "value": 0.24966916457954197,
+          "ms": 4137.476200000014,
+          "why": null
+        },
+        "N1b.coverEmpty": {
+          "value": 0.12839441136123136,
+          "ms": 2127.7310000004513,
+          "why": null
+        },
+        "N4b.reusable": {
+          "value": 0.008056723953623118,
+          "ms": 133.51469999998994,
+          "why": null
+        },
+        "N4b.afterIncomplete": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4b.afterIncomplete absent"
+        },
+        "N4.reuse": {
+          "value": null,
+          "ms": null,
+          "why": "timer N4.reuse absent"
+        },
+        "N5.searchRecorded": {
+          "value": 0.06498492170600846,
+          "ms": 1076.9193999998906,
+          "why": null
+        },
+        "N5.searchOnly": {
+          "value": 0.05549240020793361,
+          "ms": 919.6108999998414,
+          "why": null
+        },
+        "N5.sum": {
+          "value": 0.11386072815713665,
+          "ms": 1886.8811999999225,
+          "why": null
+        },
+        "N5.sumRecorded": {
+          "value": 0.1233532496552115,
+          "ms": 2044.1896999999717,
+          "why": null
+        },
+        "K2": {
+          "value": 0.0027468285958676163,
+          "ms": 45.519990263999816,
+          "why": null
+        },
+        "S5a": {
+          "value": null,
+          "ms": null,
+          "why": "the result is not exact"
+        }
+      },
+      "context": {
+        "steps": {
+          "configure": 0.00004263257508899923,
+          "buildModel": 0.00007895927035237685,
+          "fullGrid": 0.00017887578533098085,
+          "extraStructure": 0.000013040197419373925,
+          "dig": 0.9851301078003736,
+          "rate": 0.01416104492954441,
+          "tune": 0.00003837836908217561
+        },
+        "finders": [
+          {
+            "id": "alsXz",
+            "calls": 2038,
+            "ms": 3390.7264000000123,
+            "share": 0.20460778181776565
+          },
+          {
+            "id": "nishioDeep",
+            "calls": 671,
+            "ms": 2753.7416999999996,
+            "share": 0.16616999264112875
+          },
+          {
+            "id": "finnedSwordfish",
+            "calls": 5854,
+            "ms": 1803.1314999999631,
+            "share": 0.1088069908975055
+          },
+          {
+            "id": "forcingChain",
+            "calls": 3232,
+            "ms": 1278.8625999999872,
+            "share": 0.07717085042181432
+          },
+          {
+            "id": "finnedXWing",
+            "calls": 6127,
+            "ms": 1041.7728000000707,
+            "share": 0.06286405820478365
+          },
+          {
+            "id": "forcingChainLong",
+            "calls": 1699,
+            "ms": 781.4834999999729,
+            "share": 0.04715733049478063
+          },
+          {
+            "id": "wxyzWing",
+            "calls": 5000,
+            "ms": 718.1802000000046,
+            "share": 0.043337397457795385
+          },
+          {
+            "id": "sueDeCoq",
+            "calls": 1703,
+            "ms": 361.2957999999979,
+            "share": 0.021801798050728717
+          },
+          {
+            "id": "simpleColouring",
+            "calls": 6373,
+            "ms": 244.8326999999733,
+            "share": 0.01477402472327134
+          },
+          {
+            "id": "emptyRectangle",
+            "calls": 6279,
+            "ms": 227.3718000000489,
+            "share": 0.013720375564929829
+          }
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "N5",
+      "name": "N5 (occurrence reuse, BFS scratch, key representation)",
+      "anchor": "tech-chain.js: wrap constructGraph (N5.construction), searchAdjacency (N5.adjacency), scanGrouped (N5.search)",
+      "share": "N5.sum",
+      "estimate": false,
+      "verdict": "pilot needed",
+      "missing": [],
+      "rows": [
+        {
+          "cell": "mega16/nightmare",
+          "status": "fails",
+          "request": "mega16/nightmare:2386849625",
+          "wallMs": 49164.60890000001,
+          "budget": 30000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.18798580944269697,
+          "ms": 9242.248800000125,
+          "bound": 1.202,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "sohei/nightmare",
+          "status": "fails",
+          "request": "sohei/nightmare:3775304032",
+          "wallMs": 51102.4322,
+          "budget": 30000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.07905770481116078,
+          "ms": 4040.0409999999583,
+          "bound": 1.063,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "jigsaw9/nightmare",
+          "status": "fails",
+          "request": "jigsaw9/nightmare:3420997876",
+          "wallMs": 10845.833200000001,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.17622036636152832,
+          "ms": 1911.2567000000272,
+          "bound": 1.185,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/nightmare",
+          "status": "fails",
+          "request": "greaterThan/nightmare:2873727455",
+          "wallMs": 42130.7788,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.2449785642225004,
+          "ms": 10321.137699999757,
+          "bound": 1.29,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "killer/hell2",
+          "status": "fails",
+          "request": "killer/hell2:2039473621",
+          "wallMs": 18919.427799999998,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.4344584882212719,
+          "ms": 8219.705999999504,
+          "bound": 1.708,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "samurai/hell2",
+          "status": "passes",
+          "request": "samurai/hell2:231936877",
+          "wallMs": 26242.023,
+          "budget": 30000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/normal",
+          "status": "passes",
+          "request": "greaterThan/normal:2999932227",
+          "wallMs": 3406.8174000000145,
+          "budget": 10000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/expert",
+          "status": "passes",
+          "request": "greaterThan/expert:222669478",
+          "wallMs": 6535.389999999999,
+          "budget": 10000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "diagonalX/expert",
+          "status": "fails",
+          "request": "diagonalX/expert:179454741",
+          "wallMs": 11947.529199999999,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.18059577540100036,
+          "ms": 2157.673300000093,
+          "bound": 1.191,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "killer/master",
+          "status": "fails",
+          "request": "killer/master:398248222",
+          "wallMs": 41002.361,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.2768852164391211,
+          "ms": 11352.947599999978,
+          "bound": 1.346,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "killer/nightmare",
+          "status": "fails",
+          "request": "killer/nightmare:667646504",
+          "wallMs": 30868.434900000007,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.23074102146977832,
+          "ms": 7122.614199999356,
+          "bound": 1.267,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "classic9/hell1",
+          "status": "fails",
+          "request": "classic9/hell1:3844151618",
+          "wallMs": 16571.835,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.11386072815713665,
+          "ms": 1886.8811999999225,
+          "bound": 1.104,
+          "reaches": false,
+          "why": null
+        }
+      ],
+      "parts": [
+        {
+          "share": "N5.construction",
+          "rows": [
+            {
+              "cell": "mega16/nightmare",
+              "status": "fails",
+              "request": "mega16/nightmare:2386849625",
+              "wallMs": 49164.60890000001,
+              "budget": 30000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.11528730171593339,
+              "ms": 5668.055100000165,
+              "bound": 1.105,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "sohei/nightmare",
+              "status": "fails",
+              "request": "sohei/nightmare:3775304032",
+              "wallMs": 51102.4322,
+              "budget": 30000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.05590025908786539,
+              "ms": 2856.639200000075,
+              "bound": 1.037,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "jigsaw9/nightmare",
+              "status": "fails",
+              "request": "jigsaw9/nightmare:3420997876",
+              "wallMs": 10845.833200000001,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.10516701473888444,
+              "ms": 1140.6238999998823,
+              "bound": 1.093,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "greaterThan/nightmare",
+              "status": "fails",
+              "request": "greaterThan/nightmare:2873727455",
+              "wallMs": 42130.7788,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.13404965587771028,
+              "ms": 5647.616399999932,
+              "bound": 1.129,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "killer/hell2",
+              "status": "fails",
+              "request": "killer/hell2:2039473621",
+              "wallMs": 18919.427799999998,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.39487371811529476,
+              "ms": 7470.78479999987,
+              "bound": 1.6,
+              "reaches": true,
+              "why": null
+            },
+            {
+              "cell": "samurai/hell2",
+              "status": "passes",
+              "request": "samurai/hell2:231936877",
+              "wallMs": 26242.023,
+              "budget": 30000,
+              "evaluated": false,
+              "measured": null,
+              "f": null,
+              "ms": null,
+              "bound": null,
+              "reaches": null,
+              "why": null
+            },
+            {
+              "cell": "greaterThan/normal",
+              "status": "passes",
+              "request": "greaterThan/normal:2999932227",
+              "wallMs": 3406.8174000000145,
+              "budget": 10000,
+              "evaluated": false,
+              "measured": null,
+              "f": null,
+              "ms": null,
+              "bound": null,
+              "reaches": null,
+              "why": null
+            },
+            {
+              "cell": "greaterThan/expert",
+              "status": "passes",
+              "request": "greaterThan/expert:222669478",
+              "wallMs": 6535.389999999999,
+              "budget": 10000,
+              "evaluated": false,
+              "measured": null,
+              "f": null,
+              "ms": null,
+              "bound": null,
+              "reaches": null,
+              "why": null
+            },
+            {
+              "cell": "diagonalX/expert",
+              "status": "fails",
+              "request": "diagonalX/expert:179454741",
+              "wallMs": 11947.529199999999,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.10580519024803617,
+              "ms": 1264.1105999999672,
+              "bound": 1.094,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "killer/master",
+              "status": "fails",
+              "request": "killer/master:398248222",
+              "wallMs": 41002.361,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.24975450803917756,
+              "ms": 10240.52449999976,
+              "bound": 1.298,
+              "reaches": true,
+              "why": null
+            },
+            {
+              "cell": "killer/nightmare",
+              "status": "fails",
+              "request": "killer/nightmare:667646504",
+              "wallMs": 30868.434900000007,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.2049485346598877,
+              "ms": 6326.440499999138,
+              "bound": 1.227,
+              "reaches": true,
+              "why": null
+            },
+            {
+              "cell": "classic9/hell1",
+              "status": "fails",
+              "request": "classic9/hell1:3844151618",
+              "wallMs": 16571.835,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.04887580645112819,
+              "ms": 809.9618000000319,
+              "bound": 1.03,
+              "reaches": false,
+              "why": null
+            }
+          ]
+        },
+        {
+          "share": "N5.adjacency",
+          "rows": [
+            {
+              "cell": "mega16/nightmare",
+              "status": "fails",
+              "request": "mega16/nightmare:2386849625",
+              "wallMs": 49164.60890000001,
+              "budget": 30000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.01517544869557613,
+              "ms": 746.0950000000157,
+              "bound": 0.995,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "sohei/nightmare",
+              "status": "fails",
+              "request": "sohei/nightmare:3775304032",
+              "wallMs": 51102.4322,
+              "budget": 30000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.006090076080568453,
+              "ms": 311.2177000000911,
+              "bound": 0.986,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "jigsaw9/nightmare",
+              "status": "fails",
+              "request": "jigsaw9/nightmare:3420997876",
+              "wallMs": 10845.833200000001,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.015486030155785164,
+              "ms": 167.9588999998159,
+              "bound": 0.996,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "greaterThan/nightmare",
+              "status": "fails",
+              "request": "greaterThan/nightmare:2873727455",
+              "wallMs": 42130.7788,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.018477849737734232,
+              "ms": 778.486200000119,
+              "bound": 0.998,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "killer/hell2",
+              "status": "fails",
+              "request": "killer/hell2:2039473621",
+              "wallMs": 18919.427799999998,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.03228904734635767,
+              "ms": 610.8903000001956,
+              "bound": 1.012,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "samurai/hell2",
+              "status": "passes",
+              "request": "samurai/hell2:231936877",
+              "wallMs": 26242.023,
+              "budget": 30000,
+              "evaluated": false,
+              "measured": null,
+              "f": null,
+              "ms": null,
+              "bound": null,
+              "reaches": null,
+              "why": null
+            },
+            {
+              "cell": "greaterThan/normal",
+              "status": "passes",
+              "request": "greaterThan/normal:2999932227",
+              "wallMs": 3406.8174000000145,
+              "budget": 10000,
+              "evaluated": false,
+              "measured": null,
+              "f": null,
+              "ms": null,
+              "bound": null,
+              "reaches": null,
+              "why": null
+            },
+            {
+              "cell": "greaterThan/expert",
+              "status": "passes",
+              "request": "greaterThan/expert:222669478",
+              "wallMs": 6535.389999999999,
+              "budget": 10000,
+              "evaluated": false,
+              "measured": null,
+              "f": null,
+              "ms": null,
+              "bound": null,
+              "reaches": null,
+              "why": null
+            },
+            {
+              "cell": "diagonalX/expert",
+              "status": "fails",
+              "request": "diagonalX/expert:179454741",
+              "wallMs": 11947.529199999999,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.014142028629648619,
+              "ms": 168.96229999996285,
+              "bound": 0.994,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "killer/master",
+              "status": "fails",
+              "request": "killer/master:398248222",
+              "wallMs": 41002.361,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.020323451617830574,
+              "ms": 833.3095000003232,
+              "bound": 1,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "killer/nightmare",
+              "status": "fails",
+              "request": "killer/nightmare:667646504",
+              "wallMs": 30868.434900000007,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.016835463206459015,
+              "ms": 519.6843999999255,
+              "bound": 0.997,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "classic9/hell1",
+              "status": "fails",
+              "request": "classic9/hell1:3844151618",
+              "wallMs": 16571.835,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.009492521498074852,
+              "ms": 157.30850000004926,
+              "bound": 0.99,
+              "reaches": false,
+              "why": null
+            }
+          ]
+        },
+        {
+          "share": "N5.searchOnly",
+          "rows": [
+            {
+              "cell": "mega16/nightmare",
+              "status": "fails",
+              "request": "mega16/nightmare:2386849625",
+              "wallMs": 49164.60890000001,
+              "budget": 30000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.05752305903118744,
+              "ms": 2828.098699999944,
+              "bound": 1.039,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "sohei/nightmare",
+              "status": "fails",
+              "request": "sohei/nightmare:3775304032",
+              "wallMs": 51102.4322,
+              "budget": 30000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.017067369642726943,
+              "ms": 872.1840999997919,
+              "bound": 0.997,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "jigsaw9/nightmare",
+              "status": "fails",
+              "request": "jigsaw9/nightmare:3420997876",
+              "wallMs": 10845.833200000001,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.055567321466858714,
+              "ms": 602.673900000329,
+              "bound": 1.037,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "greaterThan/nightmare",
+              "status": "fails",
+              "request": "greaterThan/nightmare:2873727455",
+              "wallMs": 42130.7788,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.09245105860705587,
+              "ms": 3895.0350999997067,
+              "bound": 1.078,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "killer/hell2",
+              "status": "fails",
+              "request": "killer/hell2:2039473621",
+              "wallMs": 18919.427799999998,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.00729572275961949,
+              "ms": 138.03089999943768,
+              "bound": 0.987,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "samurai/hell2",
+              "status": "passes",
+              "request": "samurai/hell2:231936877",
+              "wallMs": 26242.023,
+              "budget": 30000,
+              "evaluated": false,
+              "measured": null,
+              "f": null,
+              "ms": null,
+              "bound": null,
+              "reaches": null,
+              "why": null
+            },
+            {
+              "cell": "greaterThan/normal",
+              "status": "passes",
+              "request": "greaterThan/normal:2999932227",
+              "wallMs": 3406.8174000000145,
+              "budget": 10000,
+              "evaluated": false,
+              "measured": null,
+              "f": null,
+              "ms": null,
+              "bound": null,
+              "reaches": null,
+              "why": null
+            },
+            {
+              "cell": "greaterThan/expert",
+              "status": "passes",
+              "request": "greaterThan/expert:222669478",
+              "wallMs": 6535.389999999999,
+              "budget": 10000,
+              "evaluated": false,
+              "measured": null,
+              "f": null,
+              "ms": null,
+              "bound": null,
+              "reaches": null,
+              "why": null
+            },
+            {
+              "cell": "diagonalX/expert",
+              "status": "fails",
+              "request": "diagonalX/expert:179454741",
+              "wallMs": 11947.529199999999,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.06064855652331556,
+              "ms": 724.6004000001631,
+              "bound": 1.042,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "killer/master",
+              "status": "fails",
+              "request": "killer/master:398248222",
+              "wallMs": 41002.361,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.006807256782112988,
+              "ms": 279.1135999998951,
+              "bound": 0.987,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "killer/nightmare",
+              "status": "fails",
+              "request": "killer/nightmare:667646504",
+              "wallMs": 30868.434900000007,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.00895702360343161,
+              "ms": 276.48930000029213,
+              "bound": 0.989,
+              "reaches": false,
+              "why": null
+            },
+            {
+              "cell": "classic9/hell1",
+              "status": "fails",
+              "request": "classic9/hell1:3844151618",
+              "wallMs": 16571.835,
+              "budget": 10000,
+              "evaluated": true,
+              "measured": true,
+              "f": 0.05549240020793361,
+              "ms": 919.6108999998414,
+              "bound": 1.037,
+              "reaches": false,
+              "why": null
+            }
+          ]
+        }
+      ],
+      "readings": [
+        {
+          "id": "search-as-recorded",
+          "text": "N5.search as recorded (the profile hook already leaves N5.adjacency out of it), so that the sum is N5.construction + N5.adjacency + N5.search",
+          "verdict": "pilot needed"
+        }
+      ]
+    },
+    {
+      "id": "N5a",
+      "name": "N5a (cap prediction)",
+      "anchor": "tech-chain.js: N5a.capped, a constructGraph call that threw WORK_CAP or GROUP_CAP",
+      "share": "N5a.capped",
+      "estimate": false,
+      "verdict": "not built: insufficient admission evidence",
+      "missing": [
+        "jigsaw9/nightmare (jigsaw9/nightmare:3420997876): unmeasured (timer N5a.capped absent)",
+        "greaterThan/nightmare (greaterThan/nightmare:2873727455): unmeasured (timer N5a.capped absent)",
+        "diagonalX/expert (diagonalX/expert:179454741): unmeasured (timer N5a.capped absent)",
+        "classic9/hell1 (classic9/hell1:3844151618): unmeasured (timer N5a.capped absent)"
+      ],
+      "rows": [
+        {
+          "cell": "mega16/nightmare",
+          "status": "fails",
+          "request": "mega16/nightmare:2386849625",
+          "wallMs": 49164.60890000001,
+          "budget": 30000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.0011179037366452016,
+          "ms": 54.96130000000994,
+          "bound": 0.981,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "sohei/nightmare",
+          "status": "fails",
+          "request": "sohei/nightmare:3775304032",
+          "wallMs": 51102.4322,
+          "budget": 30000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.00826492559780752,
+          "ms": 422.3578000000033,
+          "bound": 0.988,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "jigsaw9/nightmare",
+          "status": "fails",
+          "request": "jigsaw9/nightmare:3420997876",
+          "wallMs": 10845.833200000001,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": false,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": "timer N5a.capped absent"
+        },
+        {
+          "cell": "greaterThan/nightmare",
+          "status": "fails",
+          "request": "greaterThan/nightmare:2873727455",
+          "wallMs": 42130.7788,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": false,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": "timer N5a.capped absent"
+        },
+        {
+          "cell": "killer/hell2",
+          "status": "fails",
+          "request": "killer/hell2:2039473621",
+          "wallMs": 18919.427799999998,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.0037015707208670687,
+          "ms": 70.03160000003845,
+          "bound": 0.984,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "samurai/hell2",
+          "status": "passes",
+          "request": "samurai/hell2:231936877",
+          "wallMs": 26242.023,
+          "budget": 30000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/normal",
+          "status": "passes",
+          "request": "greaterThan/normal:2999932227",
+          "wallMs": 3406.8174000000145,
+          "budget": 10000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/expert",
+          "status": "passes",
+          "request": "greaterThan/expert:222669478",
+          "wallMs": 6535.389999999999,
+          "budget": 10000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "diagonalX/expert",
+          "status": "fails",
+          "request": "diagonalX/expert:179454741",
+          "wallMs": 11947.529199999999,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": false,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": "timer N5a.capped absent"
+        },
+        {
+          "cell": "killer/master",
+          "status": "fails",
+          "request": "killer/master:398248222",
+          "wallMs": 41002.361,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.00868564861423474,
+          "ms": 356.13210000000254,
+          "bound": 0.989,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "killer/nightmare",
+          "status": "fails",
+          "request": "killer/nightmare:667646504",
+          "wallMs": 30868.434900000007,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.011962197020874562,
+          "ms": 369.25429999984044,
+          "bound": 0.992,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "classic9/hell1",
+          "status": "fails",
+          "request": "classic9/hell1:3844151618",
+          "wallMs": 16571.835,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": false,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": "timer N5a.capped absent"
+        }
+      ],
+      "parts": null,
+      "readings": [
+        {
+          "id": "zero-where-anchor-ran",
+          "text": "timer N5a.capped absent but the anchor timer N5.construction ran, counted as share 0, on: jigsaw9/nightmare, greaterThan/nightmare, diagonalX/expert, classic9/hell1",
+          "verdict": "not built: cannot reach the gate"
+        }
+      ]
+    },
+    {
+      "id": "N7",
+      "name": "N7 (ordered guided-batch evaluator)",
+      "anchor": "digger.js: N7.pool, the pool evaluations (objective) of digGuidedSteps",
+      "share": "N7.pool",
+      "estimate": false,
+      "verdict": "pilot needed",
+      "missing": [
+        "greaterThan/nightmare (greaterThan/nightmare:2873727455): unmeasured (timer N7.pool absent)"
+      ],
+      "rows": [
+        {
+          "cell": "mega16/nightmare",
+          "status": "fails",
+          "request": "mega16/nightmare:2386849625",
+          "wallMs": 49164.60890000001,
+          "budget": 30000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.813267390803958,
+          "ms": 39983.97320000006,
+          "bound": 4.837,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "sohei/nightmare",
+          "status": "fails",
+          "request": "sohei/nightmare:3775304032",
+          "wallMs": 51102.4322,
+          "budget": 30000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.5166908220074871,
+          "ms": 26404.15769999988,
+          "bound": 1.987,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "jigsaw9/nightmare",
+          "status": "fails",
+          "request": "jigsaw9/nightmare:3420997876",
+          "wallMs": 10845.833200000001,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.635463073505483,
+          "ms": 6892.126499999809,
+          "bound": 2.601,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/nightmare",
+          "status": "fails",
+          "request": "greaterThan/nightmare:2873727455",
+          "wallMs": 42130.7788,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": false,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": "timer N7.pool absent"
+        },
+        {
+          "cell": "killer/hell2",
+          "status": "fails",
+          "request": "killer/hell2:2039473621",
+          "wallMs": 18919.427799999998,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.0024220235666963952,
+          "ms": 45.82330000001093,
+          "bound": 0.983,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "samurai/hell2",
+          "status": "passes",
+          "request": "samurai/hell2:231936877",
+          "wallMs": 26242.023,
+          "budget": 30000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/normal",
+          "status": "passes",
+          "request": "greaterThan/normal:2999932227",
+          "wallMs": 3406.8174000000145,
+          "budget": 10000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/expert",
+          "status": "passes",
+          "request": "greaterThan/expert:222669478",
+          "wallMs": 6535.389999999999,
+          "budget": 10000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "diagonalX/expert",
+          "status": "fails",
+          "request": "diagonalX/expert:179454741",
+          "wallMs": 11947.529199999999,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.11144091616867471,
+          "ms": 1331.4435999999932,
+          "bound": 1.101,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "killer/master",
+          "status": "fails",
+          "request": "killer/master:398248222",
+          "wallMs": 41002.361,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.07277523604065914,
+          "ms": 2983.9564999993163,
+          "bound": 1.056,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "killer/nightmare",
+          "status": "fails",
+          "request": "killer/nightmare:667646504",
+          "wallMs": 30868.434900000007,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.32241623626989113,
+          "ms": 9952.484600000156,
+          "bound": 1.434,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "classic9/hell1",
+          "status": "fails",
+          "request": "classic9/hell1:3844151618",
+          "wallMs": 16571.835,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.5843924767534819,
+          "ms": 9684.455700000039,
+          "bound": 2.296,
+          "reaches": true,
+          "why": null
+        }
+      ],
+      "parts": null,
+      "readings": []
+    },
+    {
+      "id": "S5a",
+      "name": "S5a (attempt pool)",
+      "anchor": "emit events: the time from the first fullGrid start to the start of the final attempt, exact result only",
+      "share": "S5a",
+      "estimate": false,
+      "verdict": "pilot needed",
+      "missing": [
+        "sohei/nightmare (sohei/nightmare:3775304032): unmeasured (the result is not exact)",
+        "diagonalX/expert (diagonalX/expert:179454741): unmeasured (the result is not exact)",
+        "classic9/hell1 (classic9/hell1:3844151618): unmeasured (the result is not exact)"
+      ],
+      "rows": [
+        {
+          "cell": "mega16/nightmare",
+          "status": "fails",
+          "request": "mega16/nightmare:2386849625",
+          "wallMs": 49164.60890000001,
+          "budget": 30000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0,
+          "ms": 0,
+          "bound": 0.98,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "sohei/nightmare",
+          "status": "fails",
+          "request": "sohei/nightmare:3775304032",
+          "wallMs": 51102.4322,
+          "budget": 30000,
+          "evaluated": true,
+          "measured": false,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": "the result is not exact"
+        },
+        {
+          "cell": "jigsaw9/nightmare",
+          "status": "fails",
+          "request": "jigsaw9/nightmare:3420997876",
+          "wallMs": 10845.833200000001,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.8315525265500117,
+          "ms": 9018.88,
+          "bound": 5.307,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/nightmare",
+          "status": "fails",
+          "request": "greaterThan/nightmare:2873727455",
+          "wallMs": 42130.7788,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.7586394296608635,
+          "ms": 31962.07,
+          "bound": 3.826,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "killer/hell2",
+          "status": "fails",
+          "request": "killer/hell2:2039473621",
+          "wallMs": 18919.427799999998,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0,
+          "ms": 0,
+          "bound": 0.98,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "samurai/hell2",
+          "status": "passes",
+          "request": "samurai/hell2:231936877",
+          "wallMs": 26242.023,
+          "budget": 30000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/normal",
+          "status": "passes",
+          "request": "greaterThan/normal:2999932227",
+          "wallMs": 3406.8174000000145,
+          "budget": 10000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/expert",
+          "status": "passes",
+          "request": "greaterThan/expert:222669478",
+          "wallMs": 6535.389999999999,
+          "budget": 10000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "diagonalX/expert",
+          "status": "fails",
+          "request": "diagonalX/expert:179454741",
+          "wallMs": 11947.529199999999,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": false,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": "the result is not exact"
+        },
+        {
+          "cell": "killer/master",
+          "status": "fails",
+          "request": "killer/master:398248222",
+          "wallMs": 41002.361,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.9880518831586308,
+          "ms": 40512.46,
+          "bound": 31.301,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "killer/nightmare",
+          "status": "fails",
+          "request": "killer/nightmare:667646504",
+          "wallMs": 30868.434900000007,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.5939079859212426,
+          "ms": 18333.01,
+          "bound": 2.347,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "classic9/hell1",
+          "status": "fails",
+          "request": "classic9/hell1:3844151618",
+          "wallMs": 16571.835,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": false,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": "the result is not exact"
+        }
+      ],
+      "parts": null,
+      "readings": []
+    },
+    {
+      "id": "N8",
+      "name": "N8 (local-search abort)",
+      "anchor": "digger.js: N8.keeperInBand, rateCounted with caps.local and the shared keeper in band (distance < 1000) at entry",
+      "share": "N8.keeperInBand",
+      "estimate": false,
+      "verdict": "pilot needed",
+      "missing": [
+        "mega16/nightmare (mega16/nightmare:2386849625): unmeasured (timer N8.keeperInBand absent)",
+        "killer/hell2 (killer/hell2:2039473621): unmeasured (timer N8.keeperInBand absent)"
+      ],
+      "rows": [
+        {
+          "cell": "mega16/nightmare",
+          "status": "fails",
+          "request": "mega16/nightmare:2386849625",
+          "wallMs": 49164.60890000001,
+          "budget": 30000,
+          "evaluated": true,
+          "measured": false,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": "timer N8.keeperInBand absent"
+        },
+        {
+          "cell": "sohei/nightmare",
+          "status": "fails",
+          "request": "sohei/nightmare:3775304032",
+          "wallMs": 51102.4322,
+          "budget": 30000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.3256374204435604,
+          "ms": 16640.86419999994,
+          "bound": 1.44,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "jigsaw9/nightmare",
+          "status": "fails",
+          "request": "jigsaw9/nightmare:3420997876",
+          "wallMs": 10845.833200000001,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.19181169963041192,
+          "ms": 2080.3576999999495,
+          "bound": 1.207,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/nightmare",
+          "status": "fails",
+          "request": "greaterThan/nightmare:2873727455",
+          "wallMs": 42130.7788,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.000045983009457199865,
+          "ms": 1.9372999999995955,
+          "bound": 0.98,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "killer/hell2",
+          "status": "fails",
+          "request": "killer/hell2:2039473621",
+          "wallMs": 18919.427799999998,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": false,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": "timer N8.keeperInBand absent"
+        },
+        {
+          "cell": "samurai/hell2",
+          "status": "passes",
+          "request": "samurai/hell2:231936877",
+          "wallMs": 26242.023,
+          "budget": 30000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/normal",
+          "status": "passes",
+          "request": "greaterThan/normal:2999932227",
+          "wallMs": 3406.8174000000145,
+          "budget": 10000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/expert",
+          "status": "passes",
+          "request": "greaterThan/expert:222669478",
+          "wallMs": 6535.389999999999,
+          "budget": 10000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "diagonalX/expert",
+          "status": "fails",
+          "request": "diagonalX/expert:179454741",
+          "wallMs": 11947.529199999999,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.7378818124169149,
+          "ms": 8815.864500000012,
+          "bound": 3.545,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "killer/master",
+          "status": "fails",
+          "request": "killer/master:398248222",
+          "wallMs": 41002.361,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.5777908033149659,
+          "ms": 23690.787100000227,
+          "bound": 2.261,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "killer/nightmare",
+          "status": "fails",
+          "request": "killer/nightmare:667646504",
+          "wallMs": 30868.434900000007,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.09784063266517543,
+          "ms": 3020.187199999782,
+          "bound": 1.084,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "classic9/hell1",
+          "status": "fails",
+          "request": "classic9/hell1:3844151618",
+          "wallMs": 16571.835,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.24966916457954197,
+          "ms": 4137.476200000014,
+          "bound": 1.298,
+          "reaches": true,
+          "why": null
+        }
+      ],
+      "parts": null,
+      "readings": [
+        {
+          "id": "zero-where-anchor-ran",
+          "text": "timer N8.keeperInBand absent but the anchor timer N8.rate ran, counted as share 0, on: mega16/nightmare, killer/hell2",
+          "verdict": "pilot needed"
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "name": "K2 (trail and undo)",
+      "anchor": "dfs-solver.js K2.dfsCopy and cloneState K2.clone counters x the micro-benchmark k2UnitMs (an estimate)",
+      "share": "K2",
+      "estimate": true,
+      "verdict": "not built: cannot reach the gate (estimate only)",
+      "missing": [],
+      "rows": [
+        {
+          "cell": "mega16/nightmare",
+          "status": "fails",
+          "request": "mega16/nightmare:2386849625",
+          "wallMs": 49164.60890000001,
+          "budget": 30000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.00046581458427914096,
+          "ms": 22.901591856000056,
+          "bound": 0.981,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "sohei/nightmare",
+          "status": "fails",
+          "request": "sohei/nightmare:3775304032",
+          "wallMs": 51102.4322,
+          "budget": 30000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.00011872824675456515,
+          "ms": 6.067302180000036,
+          "bound": 0.981,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "jigsaw9/nightmare",
+          "status": "fails",
+          "request": "jigsaw9/nightmare:3420997876",
+          "wallMs": 10845.833200000001,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.00028390926129967823,
+          "ms": 3.0792324919915255,
+          "bound": 0.981,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/nightmare",
+          "status": "fails",
+          "request": "greaterThan/nightmare:2873727455",
+          "wallMs": 42130.7788,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.00047199242830042466,
+          "ms": 19.88540859200005,
+          "bound": 0.981,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "killer/hell2",
+          "status": "fails",
+          "request": "killer/hell2:2039473621",
+          "wallMs": 18919.427799999998,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.00045019688692699385,
+          "ms": 8.517467498000023,
+          "bound": 0.981,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "samurai/hell2",
+          "status": "passes",
+          "request": "samurai/hell2:231936877",
+          "wallMs": 26242.023,
+          "budget": 30000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/normal",
+          "status": "passes",
+          "request": "greaterThan/normal:2999932227",
+          "wallMs": 3406.8174000000145,
+          "budget": 10000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/expert",
+          "status": "passes",
+          "request": "greaterThan/expert:222669478",
+          "wallMs": 6535.389999999999,
+          "budget": 10000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "diagonalX/expert",
+          "status": "fails",
+          "request": "diagonalX/expert:179454741",
+          "wallMs": 11947.529199999999,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.00012150167768579274,
+          "ms": 1.451644841999997,
+          "bound": 0.981,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "killer/master",
+          "status": "fails",
+          "request": "killer/master:398248222",
+          "wallMs": 41002.361,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.0018311977931709795,
+          "ms": 75.08343297799983,
+          "bound": 0.982,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "killer/nightmare",
+          "status": "fails",
+          "request": "killer/nightmare:667646504",
+          "wallMs": 30868.434900000007,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.0021822159930758207,
+          "ms": 67.36159231999984,
+          "bound": 0.982,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "classic9/hell1",
+          "status": "fails",
+          "request": "classic9/hell1:3844151618",
+          "wallMs": 16571.835,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.0027468285958676163,
+          "ms": 45.519990263999816,
+          "bound": 0.983,
+          "reaches": false,
+          "why": null
+        }
+      ],
+      "parts": null,
+      "readings": []
+    },
+    {
+      "id": "N1b",
+      "name": "N1b (base-subtree pruning)",
+      "anchor": "tech-fish.js: N1b.coverEmpty, finnedOf calls that returned null",
+      "share": "N1b.coverEmpty",
+      "estimate": false,
+      "verdict": "pilot needed",
+      "missing": [],
+      "rows": [
+        {
+          "cell": "mega16/nightmare",
+          "status": "fails",
+          "request": "mega16/nightmare:2386849625",
+          "wallMs": 49164.60890000001,
+          "budget": 30000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.2857721705582968,
+          "ms": 14049.877000002758,
+          "bound": 1.362,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "sohei/nightmare",
+          "status": "fails",
+          "request": "sohei/nightmare:3775304032",
+          "wallMs": 51102.4322,
+          "budget": 30000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.39853344005810387,
+          "ms": 20366.02810000202,
+          "bound": 1.609,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "jigsaw9/nightmare",
+          "status": "fails",
+          "request": "jigsaw9/nightmare:3420997876",
+          "wallMs": 10845.833200000001,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.29291472046558403,
+          "ms": 3176.904199994351,
+          "bound": 1.375,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/nightmare",
+          "status": "fails",
+          "request": "greaterThan/nightmare:2873727455",
+          "wallMs": 42130.7788,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.2075552659853873,
+          "ms": 8744.465000005515,
+          "bound": 1.231,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "killer/hell2",
+          "status": "fails",
+          "request": "killer/hell2:2039473621",
+          "wallMs": 18919.427799999998,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.3018370989003165,
+          "ms": 5710.585200005997,
+          "bound": 1.392,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "samurai/hell2",
+          "status": "passes",
+          "request": "samurai/hell2:231936877",
+          "wallMs": 26242.023,
+          "budget": 30000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/normal",
+          "status": "passes",
+          "request": "greaterThan/normal:2999932227",
+          "wallMs": 3406.8174000000145,
+          "budget": 10000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/expert",
+          "status": "passes",
+          "request": "greaterThan/expert:222669478",
+          "wallMs": 6535.389999999999,
+          "budget": 10000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "diagonalX/expert",
+          "status": "fails",
+          "request": "diagonalX/expert:179454741",
+          "wallMs": 11947.529199999999,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.2132899076741331,
+          "ms": 2548.2874000020092,
+          "bound": 1.24,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "killer/master",
+          "status": "fails",
+          "request": "killer/master:398248222",
+          "wallMs": 41002.361,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.21079975857965244,
+          "ms": 8643.287799995756,
+          "bound": 1.236,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "killer/nightmare",
+          "status": "fails",
+          "request": "killer/nightmare:667646504",
+          "wallMs": 30868.434900000007,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.20818062596361242,
+          "ms": 6426.210099999022,
+          "bound": 1.232,
+          "reaches": true,
+          "why": null
+        },
+        {
+          "cell": "classic9/hell1",
+          "status": "fails",
+          "request": "classic9/hell1:3844151618",
+          "wallMs": 16571.835,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.12839441136123136,
+          "ms": 2127.7310000004513,
+          "bound": 1.122,
+          "reaches": false,
+          "why": null
+        }
+      ],
+      "parts": null,
+      "readings": []
+    },
+    {
+      "id": "N4b",
+      "name": "N4b (alsXz to sueDeCoq reuse)",
+      "anchor": "tech-als.js: N4b.reusable, a sueDeCoq enumeration after a complete alsXz one on the same state",
+      "share": "N4b.reusable",
+      "estimate": false,
+      "verdict": "not built: cannot reach the gate",
+      "missing": [],
+      "rows": [
+        {
+          "cell": "mega16/nightmare",
+          "status": "fails",
+          "request": "mega16/nightmare:2386849625",
+          "wallMs": 49164.60890000001,
+          "budget": 30000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.011390366211172195,
+          "ms": 560.0029000000559,
+          "bound": 0.991,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "sohei/nightmare",
+          "status": "fails",
+          "request": "sohei/nightmare:3775304032",
+          "wallMs": 51102.4322,
+          "budget": 30000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.005359476803922535,
+          "ms": 273.88229999992404,
+          "bound": 0.986,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "jigsaw9/nightmare",
+          "status": "fails",
+          "request": "jigsaw9/nightmare:3420997876",
+          "wallMs": 10845.833200000001,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.0063485855563386534,
+          "ms": 68.85569999997824,
+          "bound": 0.987,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/nightmare",
+          "status": "fails",
+          "request": "greaterThan/nightmare:2873727455",
+          "wallMs": 42130.7788,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.010923935258465172,
+          "ms": 460.233899999917,
+          "bound": 0.991,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "killer/hell2",
+          "status": "fails",
+          "request": "killer/hell2:2039473621",
+          "wallMs": 18919.427799999998,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.003911022087040185,
+          "ms": 73.9942999999621,
+          "bound": 0.984,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "samurai/hell2",
+          "status": "passes",
+          "request": "samurai/hell2:231936877",
+          "wallMs": 26242.023,
+          "budget": 30000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/normal",
+          "status": "passes",
+          "request": "greaterThan/normal:2999932227",
+          "wallMs": 3406.8174000000145,
+          "budget": 10000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "greaterThan/expert",
+          "status": "passes",
+          "request": "greaterThan/expert:222669478",
+          "wallMs": 6535.389999999999,
+          "budget": 10000,
+          "evaluated": false,
+          "measured": null,
+          "f": null,
+          "ms": null,
+          "bound": null,
+          "reaches": null,
+          "why": null
+        },
+        {
+          "cell": "diagonalX/expert",
+          "status": "fails",
+          "request": "diagonalX/expert:179454741",
+          "wallMs": 11947.529199999999,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.005940039887069978,
+          "ms": 70.96879999993325,
+          "bound": 0.986,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "killer/master",
+          "status": "fails",
+          "request": "killer/master:398248222",
+          "wallMs": 41002.361,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.0025551870049576476,
+          "ms": 104.76869999978226,
+          "bound": 0.983,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "killer/nightmare",
+          "status": "fails",
+          "request": "killer/nightmare:667646504",
+          "wallMs": 30868.434900000007,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.002781161412237316,
+          "ms": 85.85010000003967,
+          "bound": 0.983,
+          "reaches": false,
+          "why": null
+        },
+        {
+          "cell": "classic9/hell1",
+          "status": "fails",
+          "request": "classic9/hell1:3844151618",
+          "wallMs": 16571.835,
+          "budget": 10000,
+          "evaluated": true,
+          "measured": true,
+          "f": 0.008056723953623118,
+          "ms": 133.51469999998994,
+          "bound": 0.988,
+          "reaches": false,
+          "why": null
+        }
+      ],
+      "parts": null,
+      "readings": []
+    }
+  ]
+}

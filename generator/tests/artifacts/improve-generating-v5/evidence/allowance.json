@@ -1252,20 +1252,20 @@
         },
         "SELFTEST-T14c": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.15,
+          "runs": 1,
           "locked": false
         },
         "REPORT-T14c": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.11,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T14c-SELFTEST-T14c": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.15,
+          "runs": 1,
           "locked": false
         },
         "QUICK-G-T15": {
@@ -1943,5 +1943,5 @@
       ]
     }
   },
-  "updated": "2026-11-28, T14b"
+  "updated": "2026-11-28, T14c"
 }

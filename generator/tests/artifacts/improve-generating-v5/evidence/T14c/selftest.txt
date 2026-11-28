@@ -1,0 +1,7 @@
+ok: bound: f 0.5 gives 1.923, f 0.1 gives 1.087 (reaches false)
+ok: verdict classes: pilot needed, cannot reach the gate (and its K2 form), no cell still fails, never admitted
+ok: missing p95 row: the cell is unknown; insufficient admission evidence, never cannot reach or no cell fails
+ok: unmeasured timer: insufficient admission evidence, f null (never 0); S5a and N5 follow their definitions
+ok: invalid profile: two identities, a duplicate key, a foreign key, a foreign patchSha and bad JSON: PROFILE INVALID, exit 1
+ok: failing cell: a p95 request at its budget does not fail, one above does
+selftest h ok

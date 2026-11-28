@@ -8,6 +8,7 @@
  *   node selftest.cjs --part=d   boundary case files, positions, writer, injector, case runner (T03a)
  *   node selftest.cjs --part=e   the N4 admission candidate, the admission rule, plain --pilot (T13a)
  *   node selftest.cjs --part=g   the admission profile: list, patches, hooks, blocks (T14b)
+ *   node selftest.cjs --part=h   the admission report: bound, verdict classes, evidence rules (T14c)
  * It generates no puzzle and runs no request on the real engine. Prints one `ok: <case>` line per case and
  * `selftest <part> ok` when every case has its verdict; the first failing case stops it with exit 1.
  */
@@ -1913,6 +1914,175 @@ function mainG() {
   process.stdout.write('selftest g ok\n');
 }
 
+// ---- part h: the admission report (T14c) ----
+
+let reportTool;
+
+const H_PATCH_SHA = 'c'.repeat(64);
+const H_REQUESTS = [
+  { key: 'a/x:1', variant: 'a', level: 'x', seed: 1, rank: 'p50', budget: 1000, ms: 1 },
+  { key: 'a/x:2', variant: 'a', level: 'x', seed: 2, rank: 'p95', budget: 1000, ms: 2 },
+  { key: 'b/y:3', variant: 'b', level: 'y', seed: 3, rank: 'p50', budget: 1000, ms: 1 },
+  { key: 'b/y:4', variant: 'b', level: 'y', seed: 4, rank: 'p95', budget: 1000, ms: 2 }
+];
+
+function hLine(key, wallMs, extra) {
+  return Object.assign({
+    key, identity: { commit: 'tree', combined: H64, patchSha: H_PATCH_SHA }, optional: { 'N4.reuse': false },
+    wallMs, outcome: 'ok', error: null, exact: true, attempts: 1, level: 'x', cellCount: 100,
+    timings: { dig: wallMs / 2 }, timers: {}, counters: {}, finders: { alsXz: { calls: 1, ms: wallMs / 4 } },
+    attemptStarts: [{ attempt: 1, t: 1 }], doneT: wallMs, k2UnitMs: 1000
+  }, extra);
+}
+
+// A line whose N7.pool and K2 estimate both take the share `f` of `wallMs`.
+function hShared(key, wallMs, f) {
+  const ms = wallMs * f;
+  const cells = ms * 1e5 * 100 / 1000 / 2;
+  return hLine(key, wallMs, { timers: { 'N7.pool': { ms, calls: 3 } },
+    counters: { 'K2.dfsCopy.cells': cells / 2, 'K2.clone.cells': cells / 2 } });
+}
+
+function hRun(lines, requests, patchSha) {
+  const text = lines.map((line) => JSON.stringify(line)).join('\r\n') + '\r\n';
+  return reportTool.build({ requests: requests === undefined ? H_REQUESTS : requests,
+    rows: [{ where: 'profile-1.jsonl', text }], patchSha: patchSha === undefined ? H_PATCH_SHA : patchSha });
+}
+
+function hItem(result, id) {
+  return result.model.items.find((item) => item.id === id);
+}
+
+function caseReportBound() {
+  const half = reportTool.boundOf(0.5);
+  const tenth = reportTool.boundOf(0.1);
+  assert(half.bound === 1.923 && half.reaches === true, 'f 0.5 gives 1.923 and reaches');
+  assert(tenth.bound === 1.087 && tenth.reaches === false, 'f 0.1 gives 1.087 and does not reach');
+  assert(reportTool.boundOf(0.14).bound === 1.136 && reportTool.boundOf(0.2).reaches === true, 'f 0.2 reaches 1.15');
+  pass('bound: f 0.5 gives 1.923, f 0.1 gives 1.087 (reaches false)');
+}
+
+function caseReportVerdicts() {
+  const verdicts = [];
+  const take = (result) => result.model.items.forEach((item) => verdicts.push(item.verdict));
+  const pilot = hRun([hLine('a/x:1', 500), hShared('a/x:2', 2000, 0.5), hLine('b/y:3', 400),
+    hLine('b/y:4', 500)]);
+  take(pilot);
+  const row = hItem(pilot, 'N7').rows.find((r) => r.cell === 'a/x');
+  assert(hItem(pilot, 'N7').verdict === reportTool.PILOT && row.bound === 1.923 && row.reaches === true,
+    'bound 1.923 on one measured failing cell: pilot needed');
+  assert(pilot.files['report.md'].indexOf('SAs: rule each item `not built`, `pilot needed` or `admitted`') !== -1 &&
+    JSON.parse(pilot.files['report.json']).items.length === 8, 'the report names the eight items and the request');
+  const low = hRun([hLine('a/x:1', 500), hShared('a/x:2', 2000, 0.1), hLine('b/y:3', 400),
+    hShared('b/y:4', 3000, 0.1)]);
+  take(low);
+  assert(hItem(low, 'N7').verdict === reportTool.CANNOT && hItem(low, 'N7').rows[1].bound === 1.087,
+    'bound 1.087 on every failing cell, all cells known: cannot reach the gate');
+  assert(hItem(low, 'K2').verdict === reportTool.CANNOT_ESTIMATE, 'K2: cannot reach the gate (estimate only)');
+  assert(Math.abs(hItem(low, 'K2').rows[0].f - 0.1) < 1e-9, 'the K2 estimate follows its formula');
+  const calm = hRun([hLine('a/x:1', 500), hShared('a/x:2', 900, 0.5), hLine('b/y:3', 400), hShared('b/y:4', 1000, 0.5)]);
+  take(calm);
+  assert(hItem(calm, 'N7').verdict === reportTool.NO_FAIL && hItem(calm, 'K2').verdict === reportTool.NO_FAIL,
+    'every cell passing (a wall equal to the budget passes): no cell still fails');
+  assert(verdicts.length === 24 && verdicts.every((v) => v === reportTool.PILOT || /^not built: /.test(v)),
+    'no line gives admitted');
+  pass('verdict classes: pilot needed, cannot reach the gate (and its K2 form), no cell still fails, never admitted');
+}
+
+function caseReportMissingP95() {
+  const lines = [hLine('a/x:1', 500), hShared('a/x:2', 2000, 0.1), hLine('b/y:3', 400)];
+  const lost = hRun(lines);
+  const cell = lost.model.cells.find((c) => c.cell === 'b/y');
+  assert(cell.status === 'unknown' && lost.model.requests.find((r) => r.key === 'b/y:4').state === 'missing',
+    'the cell without its p95 line is unknown');
+  assert(hItem(lost, 'N7').verdict === reportTool.INSUFFICIENT && hItem(lost, 'K2').verdict ===
+    reportTool.INSUFFICIENT, 'no reaching cell and an unknown cell: insufficient admission evidence');
+  assert(hItem(lost, 'N7').missing.some((text) => /b\/y: cell unknown/.test(text)), 'the report names the cell');
+  const quiet = hRun([hLine('a/x:1', 500), hShared('a/x:2', 900, 0.5), hLine('b/y:3', 400)]);
+  assert(hItem(quiet, 'N7').verdict === reportTool.INSUFFICIENT, 'one cell passing and one unknown is not "no cell ' +
+    'still fails"');
+  const failed = hRun([hLine('a/x:1', 500), hShared('a/x:2', 2000, 0.1), hLine('b/y:3', 400),
+    hLine('b/y:4', 100, { outcome: 'error', error: { code: 'Error', message: 'boom' } })]);
+  assert(failed.model.cells.find((c) => c.cell === 'b/y').status === 'unknown' &&
+    hItem(failed, 'N7').verdict === reportTool.INSUFFICIENT, 'a p95 request in error makes its cell unknown');
+  const reaching = hRun([hLine('a/x:1', 500), hShared('a/x:2', 2000, 0.5), hLine('b/y:3', 400)]);
+  assert(hItem(reaching, 'N7').verdict === reportTool.PILOT, 'a reaching cell still gives pilot needed');
+  pass('missing p95 row: the cell is unknown; insufficient admission evidence, never cannot reach or no cell fails');
+}
+
+function caseReportUnmeasured() {
+  const bare = hRun([hLine('a/x:1', 500), hLine('a/x:2', 2000), hLine('b/y:3', 400), hShared('b/y:4', 3000, 0.1)]);
+  const item = hItem(bare, 'N7');
+  const row = item.rows.find((r) => r.cell === 'a/x');
+  assert(item.verdict === reportTool.INSUFFICIENT && row.measured === false && row.f === null && row.bound === null,
+    'a failing cell whose line lacks the timer: insufficient, no share of 0');
+  assert(JSON.parse(bare.files['report.json']).items[2].rows[0].f === null, 'report.json holds null, not 0');
+  assert(bare.files['report.md'].indexOf('unmeasured') !== -1, 'report.md says unmeasured');
+  const ran = hRun([hLine('a/x:1', 500), hLine('a/x:2', 2000, { timers: { 'N5.construction': { ms: 100, calls: 2 } } }),
+    hLine('b/y:3', 400), hLine('b/y:4', 100)]);
+  const n5a = hItem(ran, 'N5a');
+  assert(n5a.verdict === reportTool.INSUFFICIENT && n5a.readings.length === 1 &&
+    n5a.readings[0].verdict === reportTool.CANNOT, 'an absent N5a.capped with N5.construction present stays ' +
+    'unmeasured; the zero reading is only reported next to it');
+  const noExact = hRun([hLine('a/x:1', 500), hLine('a/x:2', 2000, { exact: false }), hLine('b/y:3', 400),
+    hLine('b/y:4', 100)]);
+  assert(hItem(noExact, 'S5a').rows[0].measured === false, 'S5a is unmeasured for a result that is not exact');
+  const shared = hRun([hLine('a/x:1', 500), hLine('a/x:2', 2000, { attempts: 3, attemptStarts: [
+    { attempt: 1, t: 10 }, { attempt: 2, t: 400 }, { attempt: 3, t: 1010 }] }), hLine('b/y:3', 400),
+  hLine('b/y:4', 100)]);
+  assert(Math.abs(hItem(shared, 'S5a').rows[0].f - 0.5) < 1e-9, 'S5a is the time to the final attempt over wallMs');
+  const split = hRun([hLine('a/x:1', 500), hLine('a/x:2', 2000, { timers: { 'N5.construction': { ms: 200, calls: 1 },
+    'N5.adjacency': { ms: 100, calls: 1 }, 'N5.search': { ms: 500, calls: 1 } } }), hLine('b/y:3', 400),
+  hLine('b/y:4', 100)]);
+  const sum = hItem(split, 'N5').rows[0];
+  assert(Math.abs(sum.f - 0.35) < 1e-9 && Math.abs(hItem(split, 'N5').readings[0].rows[0].f - 0.4) < 1e-9,
+    'the N5 sum takes N5.search - N5.adjacency (0.35); the recorded reading takes N5.search (0.4)');
+  pass('unmeasured timer: insufficient admission evidence, f null (never 0); S5a and N5 follow their definitions');
+}
+
+function caseReportInvalid() {
+  const good = [hLine('a/x:1', 500), hLine('a/x:2', 2000)];
+  const other = hRun([good[0], hLine('a/x:2', 2000, { identity: { commit: 'tree', combined: 'd'.repeat(64),
+    patchSha: H_PATCH_SHA } })]);
+  assert(other.exitCode === 1 && other.files === null && /^PROFILE INVALID .*identity differs/.test(other.stdout),
+    'two lines with different combined: PROFILE INVALID, exit 1, no report');
+  const twice = hRun([good[0], good[1], good[0]]);
+  assert(twice.exitCode === 1 && /^PROFILE INVALID .*a\/x:1 twice/.test(twice.stdout), 'a duplicate key');
+  const stray = hRun([hLine('z/z:9', 10)]);
+  assert(stray.exitCode === 1 && /^PROFILE INVALID .*not in profile\.json/.test(stray.stdout), 'a foreign key');
+  const patch = hRun(good, undefined, 'e'.repeat(64));
+  assert(patch.exitCode === 1 && /^PROFILE INVALID .*patchSha/.test(patch.stdout), 'a foreign patchSha');
+  const none = reportTool.build({ requests: H_REQUESTS, rows: [{ where: 'profile-1.jsonl', text: '{not json\r\n' }],
+    patchSha: H_PATCH_SHA });
+  assert(none.exitCode === 1 && /^PROFILE INVALID profile-1\.jsonl:1: not JSON/.test(none.stdout), 'not JSON');
+  assert(/^[0-9a-f]{64}$/.test(reportTool.patchShaOf()), 'patchShaOf reads profile-patches.cjs');
+  pass('invalid profile: two identities, a duplicate key, a foreign key, a foreign patchSha and bad JSON: ' +
+    'PROFILE INVALID, exit 1');
+}
+
+function caseReportFailingCell() {
+  assert(reportTool.failsBudget(1000, 1000) === false && reportTool.failsBudget(1001, 1000) === true,
+    'equal to the budget does not fail, above it fails');
+  const equal = hRun([hLine('a/x:1', 500), hLine('a/x:2', 1000), hLine('b/y:3', 400), hLine('b/y:4', 1001)]);
+  const status = (cell) => equal.model.cells.find((c) => c.cell === cell).status;
+  assert(status('a/x') === 'passes' && status('b/y') === 'fails', 'cells: wallMs equal to the budget passes, one ' +
+    'above fails');
+  const slowP50 = hRun([hLine('a/x:1', 5000), hLine('a/x:2', 900), hLine('b/y:3', 400), hLine('b/y:4', 100)]);
+  assert(slowP50.model.cells[0].status === 'passes', 'only the p95-rank request decides');
+  pass('failing cell: a p95 request at its budget does not fail, one above does');
+}
+
+function mainH() {
+  reportTool = require('./tools/admission-report.cjs');
+  caseReportBound();
+  caseReportVerdicts();
+  caseReportMissingP95();
+  caseReportUnmeasured();
+  caseReportInvalid();
+  caseReportFailingCell();
+  process.stdout.write('selftest h ok\n');
+}
+
 function mainA() {
   caseFileList();
   caseProbeTable();
@@ -1930,14 +2100,15 @@ function mainA() {
 
 function main(argv) {
   const part = argv.map((a) => /^--part=(.*)$/.exec(a)).filter(Boolean).map((m) => m[1]);
-  if (part.length !== 1 || ['a', 'b', 'c', 'd', 'e', 'g'].indexOf(part[0]) === -1 || argv.length !== 1) {
-    throw new Error('usage: node selftest.cjs --part=a|b|c|d|e|g');
+  if (part.length !== 1 || ['a', 'b', 'c', 'd', 'e', 'g', 'h'].indexOf(part[0]) === -1 || argv.length !== 1) {
+    throw new Error('usage: node selftest.cjs --part=a|b|c|d|e|g|h');
   }
   if (part[0] === 'a') mainA();
   else if (part[0] === 'b') mainB();
   else if (part[0] === 'c') mainC();
   else if (part[0] === 'e') mainE();
   else if (part[0] === 'g') mainG();
+  else if (part[0] === 'h') mainH();
   else mainD();
 }
 
@@ -1945,7 +2116,7 @@ if (require.main === module) {
   try {
     main(process.argv.slice(2));
   } catch (err) {
-    const part = /^--part=([abcdeg])$/.exec(process.argv[2] || '');
+    const part = /^--part=([abcdegh])$/.exec(process.argv[2] || '');
     process.stderr.write('selftest ' + (part === null ? '' : part[1] + ' ') + 'FAILED: ' +
       (err && err.message ? err.message : String(err)) + '\n');
     process.exitCode = 1;

@@ -23,11 +23,11 @@ The harness root is `generator/tests/artifacts/improve-generating-v5/` (`H` belo
 
 | Path | Content |
 |---|---|
-| `H/tools/` | file-only tools: `check-format.cjs`, `check-scope.cjs`, `normalize.cjs`, `derive-seeds.cjs`, `build-corpus.cjs`, `build-campaign.cjs`, `validate-manifests.cjs`, `check-pinned.cjs`, `admission.cjs` (T13a), `build-profile-list.cjs` (T14b) |
+| `H/tools/` | file-only tools: `check-format.cjs`, `check-scope.cjs`, `normalize.cjs`, `derive-seeds.cjs`, `build-corpus.cjs`, `build-campaign.cjs`, `validate-manifests.cjs`, `check-pinned.cjs`, `admission.cjs` (T13a), `build-profile-list.cjs` (T14b), `admission-report.cjs` (T14c) |
 | `H/manifests/` | `kernels.json`, `confirm-seeds.json`, `diagnostic-seeds.json`, `corpus.json`, `foundation.json`, `boundary-positions.json`, `boundary-cases.json`, `campaign.json` (draft, T03b; later `qualification.json`), `profile.json` (T14b) |
 | `H/lib/` | `load.cjs` (loader), `probes.cjs` (the probe table), `instrument.cjs` (instrumentation, request records, record schema), `compare.cjs` (comparison, descriptor and window schemas), `plain-child.cjs` (one timed request in a fresh process), `census-child.cjs` (one census arm), `positions.cjs` (boundary positions: schema, validator, model and state), `boundary-child.cjs` (one boundary shard), `candidate-child.cjs` (applies a candidate patch to a source, T13a), `profile-patches.cjs`, `profile-hooks.cjs`, `profile-child.cjs` (the admission profile, T14b) |
 | `H/candidates/` | test-side candidate patches: `n4-journal.cjs` (T13a) |
-| `H/record.cjs`, `H/compare.cjs`, `H/plain.cjs`, `H/stats.cjs`, `H/census.cjs`, `H/boundary.cjs`, `H/profile.cjs`, `H/selftest.cjs` | the recorder (with the window mode), the comparator, the timing mode and its statistics, the census, the boundary mode, the profile runner (T14b) and the self-test (parts `a`, `b`, `c`, `d`, `e` and `g`) |
+| `H/record.cjs`, `H/compare.cjs`, `H/plain.cjs`, `H/stats.cjs`, `H/census.cjs`, `H/boundary.cjs`, `H/profile.cjs`, `H/selftest.cjs` | the recorder (with the window mode), the comparator, the timing mode and its statistics, the census, the boundary mode, the profile runner (T14b) and the self-test (parts `a`, `b`, `c`, `d`, `e`, `g` and `h`) |
 | `H/known-bad/` | the frozen withdrawn count-only N4 replay: `sa-opus-patches-607edac9.cjs` and `n4-count-only.cjs` (T03a) |
 | `H/evidence/<task>/` | the gate outputs and `report.md` of each task |
 | `H/baseline/` | the frozen e0 baseline (T02b): `e0/e0-1.json` to `e0-6.json` |
@@ -665,6 +665,41 @@ otherwise. The manifest family `PROFILE-T14b` runs five blocks, through the lock
 the 540-second ceiling. `node H/selftest.cjs --part=g` (file-only, no generation) checks the list, the block
 arguments, the anchors and the loading with the patches, nesting, the construction paths, the capped ALS predecessor
 and the pre-existing shallow keeper.
+
+## Admission report
+
+`node H/tools/admission-report.cjs --in=<dir> --out=<dir>` (T14c, file-only: it generates nothing and never takes
+the lock) turns the profile of T14b into one table per conditional item, so that the SAs rule on numbers. It reads
+every `profile-*.jsonl` of `--in` and `manifests/profile.json`, writes `report.md` and `report.json` to `--out` and
+prints `report.md and report.json written`.
+
+**Validation.** Before any report the lines must carry one `identity` (`commit`, `combined`, `patchSha`) shared by
+all of them, with `patchSha` equal to the SHA-256 of `JSON.stringify(PATCHES)` of `lib/profile-patches.cjs`, no
+request key twice and none outside `profile.json`. A failure prints `PROFILE INVALID <reason>`, writes nothing and
+exits 1; an unreadable input or bad arguments exit 2. A request of `profile.json` without a line, or whose
+`outcome` is not `ok`, is listed with its error and gives no share.
+
+**The shares** (fractions of the request's `wallMs`, from one instrumented run): `N5.construction`, `N5.adjacency`,
+`N5.searchOnly` (`N5.search` - `N5.adjacency`, as T14c defines it) and their sum; `N5a.capped`; `N7.pool`;
+`N8.keeperInBand`; `N1b.coverEmpty`; `N4b.reusable` (`N4b.afterIncomplete` and `N4.reuse` as context); `K2`, the
+micro-benchmark estimate `2 x (K2.dfsCopy.cells + K2.clone.cells) x k2UnitMs / 100,000 / cellCount / wallMs`; `S5a`,
+the time from the first `attemptStarts.t` to the start of attempt `attempts`, for an exact result only. A share
+whose timer or counter is absent is unmeasured (`null`), never 0. The ten largest finders by `ms` and the stage
+shares of `timings` are context and never the share of an item.
+
+**The rule.** A cell of `profile.json` fails when the `wallMs` of its p95-rank request is above its `budget` (equal
+passes), passes otherwise, and is unknown when that request is missing or not `ok`. For each failing cell,
+`f` is the item's share on that request, `bound = 1 / (1 - f + 0.02)` to three decimals and `reaches` when the
+bound is at least 1.15. The assumptions are `s = Infinity` and `u = 0.02`: the bound only nominates a separately
+priced pilot and is never an achieved gain. The proposed verdict is one of `pilot needed` (the bound reaches on at
+least one failing cell where the item is measured); `not built: insufficient admission evidence` (no reaching cell,
+and some cell is unknown or the item is unmeasured on some failing cell); `not built: cannot reach the gate` (all
+cells known, at least one failing, the item measured on every failing cell and the bound below 1.15 on each; K2 reads
+`not built: cannot reach the gate (estimate only)`); `not built: no cell still fails`. `admitted` needs a pilot's
+measured gain and overhead and is never proposed. Where the rule does not settle a reading (an absent timer whose
+anchor timer ran; `N5.search` as recorded), `report.md` shows the verdict of that reading next to the rule's, never
+in its place. `node H/selftest.cjs --part=h` (file-only) checks the bound, the verdict classes, a missing p95 row, an
+unmeasured timer, an invalid profile and the failing-cell test.
 
 ## Campaign
 
