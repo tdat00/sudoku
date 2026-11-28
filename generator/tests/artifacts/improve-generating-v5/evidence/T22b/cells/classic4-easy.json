@@ -1,0 +1,43 @@
+{
+  "protocol": "docs/difficulty-rating/report-detailed.md section 6",
+  "seedBase": 20260601,
+  "machine": {"cpu":"AMD EPYC 7763 64-Core Processor","logicalProcessors":16,"memoryGb":64,"platform":"win32 10.0.26300","node":"v26.13.0","jobs":4},
+  "engine": {"sources":"4400c6feff29f8f7","commit":"c60f806e","dirty":true},
+  "qualifierHash": "c0ef0d25f28518692bdccbde547814daf74f5834d35f9e117108d6321876fd77",
+  "acceptance": "canonical-required-tier",
+  "ratingVersion": 3,
+  "probe": 0,
+  "earlyStop": true,
+  "guardMs": 120000,
+  "attemptPolicy": {"function":"SG.digger.defaultMaxAttempts","explicitMaxAttempts":false,"sources":{"js/engine/digger.js":"fb72b3fe072d183dc0e81b956fccb7711a4b64537c1496d1d65c8cae958813ee","js/engine/pipeline.js":"a996cb9532b682878320311031332a7265735a7e9d94a3d7e934e60431fec355","js/variants/registry.js":"967402f0e9e2a8e6a5b9743eae93f8304798ac9a96d24c62e6093cdf1f3f241c"}},
+  "started": "2026-11-28T10:48:48.687Z",
+  "finished": "2026-11-28T10:48:49.773Z",
+  "seconds": 1,
+  "cells": [
+    {
+      "variant": "classic4",
+      "level": "easy",
+      "cellCount": 16,
+      "budget": 2000,
+      "attempts": 8,
+      "summary": {"n":14,"hits":0,"rate":0,"p50":142.3947,"p95":235.6824,"max":235.6824,"verdict":"hidden","stopped":"misses","errors":0,"approximate":14,"invalid":0},
+      "requests": [
+        {"key":"classic4/easy","index":0,"seed":3716313332,"hit":false,"ms":202.5011,"achieved":"veryEasy","score":18,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"classic4/easy","index":1,"seed":3733090951,"hit":false,"ms":235.6824,"achieved":"veryEasy","score":18,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"classic4/easy","index":2,"seed":3749868570,"hit":false,"ms":215.0713,"achieved":"veryEasy","score":18,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"classic4/easy","index":3,"seed":3766646189,"hit":false,"ms":202.9454,"achieved":"veryEasy","score":18,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"classic4/easy","index":4,"seed":3649202856,"hit":false,"ms":155.6159,"achieved":"veryEasy","score":18,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"classic4/easy","index":5,"seed":3665980475,"hit":false,"ms":146.4519,"achieved":"veryEasy","score":18,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"classic4/easy","index":6,"seed":3682758094,"hit":false,"ms":142.3947,"achieved":"veryEasy","score":18,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"classic4/easy","index":7,"seed":3699535713,"hit":false,"ms":131.0766,"achieved":"veryEasy","score":18,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"classic4/easy","index":8,"seed":3582092380,"hit":false,"ms":142.9956,"achieved":"veryEasy","score":18,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"classic4/easy","index":9,"seed":3598869999,"hit":false,"ms":131.9183,"achieved":"veryEasy","score":18,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"classic4/easy","index":10,"seed":4267349525,"hit":false,"ms":127.5028,"achieved":"veryEasy","score":18,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"classic4/easy","index":11,"seed":4250571906,"hit":false,"ms":137.3493,"achieved":"veryEasy","score":18,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"classic4/easy","index":12,"seed":4233794287,"hit":false,"ms":115.9689,"achieved":"veryEasy","score":18,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"classic4/easy","index":13,"seed":4217016668,"hit":false,"ms":119.1164,"achieved":"veryEasy","score":18,"solved":true,"approximate":true,"exact":false,"valid":true}
+      ]
+    }
+  ],
+  "support": {"classic4":[]}
+}

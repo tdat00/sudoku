@@ -1,0 +1,51 @@
+{
+  "protocol": "docs/difficulty-rating/report-detailed.md section 6",
+  "seedBase": 20260601,
+  "machine": {"cpu":"AMD EPYC 7763 64-Core Processor","logicalProcessors":16,"memoryGb":64,"platform":"win32 10.0.26300","node":"v26.13.0","jobs":4},
+  "engine": {"sources":"4400c6feff29f8f7","commit":"709fe3f9","dirty":true},
+  "qualifierHash": "c0ef0d25f28518692bdccbde547814daf74f5834d35f9e117108d6321876fd77",
+  "acceptance": "canonical-required-tier",
+  "ratingVersion": 3,
+  "probe": 0,
+  "earlyStop": true,
+  "guardMs": 120000,
+  "attemptPolicy": {"function":"SG.digger.defaultMaxAttempts","explicitMaxAttempts":false,"sources":{"js/engine/digger.js":"fb72b3fe072d183dc0e81b956fccb7711a4b64537c1496d1d65c8cae958813ee","js/engine/pipeline.js":"a996cb9532b682878320311031332a7265735a7e9d94a3d7e934e60431fec355","js/variants/registry.js":"967402f0e9e2a8e6a5b9743eae93f8304798ac9a96d24c62e6093cdf1f3f241c"}},
+  "started": "2026-11-28T11:35:58.374Z",
+  "finished": "2026-11-28T11:36:03.784Z",
+  "seconds": 5,
+  "cells": [
+    {
+      "variant": "samurai",
+      "level": "easy",
+      "cellCount": 369,
+      "budget": 30000,
+      "attempts": 2,
+      "summary": {"n":22,"hits":10,"rate":0.45454545454545453,"p50":1036.9529,"p95":1240.4618,"max":1242.7518,"verdict":"hidden","stopped":"misses","errors":0,"approximate":12,"invalid":0},
+      "requests": [
+        {"key":"samurai/easy","index":0,"seed":215031010,"hit":false,"ms":1242.7518,"achieved":"easy","score":70,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/easy","index":1,"seed":231808629,"hit":true,"ms":828.9161,"achieved":"easy","score":138,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"samurai/easy","index":2,"seed":181475772,"hit":false,"ms":1225.5098,"achieved":"easy","score":71,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/easy","index":3,"seed":198253391,"hit":true,"ms":64.0323,"achieved":"easy","score":149,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"samurai/easy","index":4,"seed":147920534,"hit":false,"ms":1186.0791,"achieved":"easy","score":71,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/easy","index":5,"seed":164698153,"hit":false,"ms":1181.8156,"achieved":"easy","score":71,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/easy","index":6,"seed":114365296,"hit":false,"ms":1211.3463,"achieved":"easy","score":71,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/easy","index":7,"seed":131142915,"hit":true,"ms":716.791,"achieved":"easy","score":136,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"samurai/easy","index":8,"seed":349251962,"hit":true,"ms":131.9268,"achieved":"easy","score":136,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"samurai/easy","index":9,"seed":366029581,"hit":false,"ms":1113.6994,"achieved":"easy","score":71,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/easy","index":10,"seed":87205535,"hit":false,"ms":1240.4618,"achieved":"easy","score":70,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/easy","index":11,"seed":70427916,"hit":true,"ms":128.6064,"achieved":"easy","score":137,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"samurai/easy","index":12,"seed":120760773,"hit":false,"ms":1097.1779,"achieved":"easy","score":71,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/easy","index":13,"seed":103983154,"hit":true,"ms":799.124,"achieved":"easy","score":135,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"samurai/easy","index":14,"seed":20095059,"hit":false,"ms":1115.8473,"achieved":"easy","score":70,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/easy","index":15,"seed":3317440,"hit":false,"ms":1068.6428,"achieved":"easy","score":71,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/easy","index":16,"seed":53650297,"hit":false,"ms":1051.4578,"achieved":"easy","score":70,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/easy","index":17,"seed":36872678,"hit":true,"ms":125.2184,"achieved":"easy","score":136,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"samurai/easy","index":18,"seed":221426487,"hit":false,"ms":1036.9529,"achieved":"easy","score":71,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/easy","index":19,"seed":204648868,"hit":true,"ms":79.7121,"achieved":"easy","score":136,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"samurai/easy","index":20,"seed":2469082980,"hit":true,"ms":611.2576,"achieved":"easy","score":135,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"samurai/easy","index":21,"seed":2485860599,"hit":true,"ms":689.9978,"achieved":"easy","score":136,"solved":true,"approximate":false,"exact":true,"valid":true}
+      ]
+    }
+  ],
+  "support": {"samurai":[]}
+}

@@ -1,0 +1,44 @@
+{
+  "protocol": "docs/difficulty-rating/report-detailed.md section 6",
+  "seedBase": 20260601,
+  "machine": {"cpu":"AMD EPYC 7763 64-Core Processor","logicalProcessors":16,"memoryGb":64,"platform":"win32 10.0.26300","node":"v26.13.0","jobs":4},
+  "engine": {"sources":"4400c6feff29f8f7","commit":"709fe3f9","dirty":true},
+  "qualifierHash": "c0ef0d25f28518692bdccbde547814daf74f5834d35f9e117108d6321876fd77",
+  "acceptance": "canonical-required-tier",
+  "ratingVersion": 3,
+  "probe": 0,
+  "earlyStop": true,
+  "guardMs": 120000,
+  "attemptPolicy": {"function":"SG.digger.defaultMaxAttempts","explicitMaxAttempts":false,"sources":{"js/engine/digger.js":"fb72b3fe072d183dc0e81b956fccb7711a4b64537c1496d1d65c8cae958813ee","js/engine/pipeline.js":"a996cb9532b682878320311031332a7265735a7e9d94a3d7e934e60431fec355","js/variants/registry.js":"967402f0e9e2a8e6a5b9743eae93f8304798ac9a96d24c62e6093cdf1f3f241c"}},
+  "started": "2026-11-28T11:52:05.939Z",
+  "finished": "2026-11-28T11:52:10.784Z",
+  "seconds": 5,
+  "cells": [
+    {
+      "variant": "butterfly",
+      "level": "easy",
+      "cellCount": 144,
+      "budget": 30000,
+      "attempts": 4,
+      "summary": {"n":15,"hits":1,"rate":0.06666666666666667,"p50":1058.8783,"p95":1236.5025,"max":1236.5025,"verdict":"hidden","stopped":"misses","errors":0,"approximate":14,"invalid":0},
+      "requests": [
+        {"key":"butterfly/easy","index":0,"seed":2295253841,"hit":true,"ms":943.9028,"achieved":"easy","score":115,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"butterfly/easy","index":1,"seed":2278476222,"hit":false,"ms":1236.5025,"achieved":"easy","score":57,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"butterfly/easy","index":2,"seed":2261698603,"hit":false,"ms":1206.1692,"achieved":"easy","score":57,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"butterfly/easy","index":3,"seed":2244920984,"hit":false,"ms":1063.1486,"achieved":"easy","score":57,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"butterfly/easy","index":4,"seed":2362364317,"hit":false,"ms":893.3297,"achieved":"easy","score":57,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"butterfly/easy","index":5,"seed":2345586698,"hit":false,"ms":1127.0984,"achieved":"easy","score":57,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"butterfly/easy","index":6,"seed":2328809079,"hit":false,"ms":1101.4278,"achieved":"easy","score":57,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"butterfly/easy","index":7,"seed":2312031460,"hit":false,"ms":1058.7448,"achieved":"easy","score":57,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"butterfly/easy","index":8,"seed":2161032889,"hit":false,"ms":1111.5245,"achieved":"easy","score":57,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"butterfly/easy","index":9,"seed":2144255270,"hit":false,"ms":913.3361,"achieved":"easy","score":57,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"butterfly/easy","index":10,"seed":1485261450,"hit":false,"ms":1075.6858,"achieved":"easy","score":57,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"butterfly/easy","index":11,"seed":1502039069,"hit":false,"ms":1044.0288,"achieved":"easy","score":57,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"butterfly/easy","index":12,"seed":1451706212,"hit":false,"ms":1058.8783,"achieved":"easy","score":57,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"butterfly/easy","index":13,"seed":1468483831,"hit":false,"ms":1044.5442,"achieved":"easy","score":57,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"butterfly/easy","index":14,"seed":1418150974,"hit":false,"ms":1049.7756,"achieved":"easy","score":57,"solved":true,"approximate":true,"exact":false,"valid":true}
+      ]
+    }
+  ],
+  "support": {"butterfly":[]}
+}

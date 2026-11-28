@@ -1,0 +1,50 @@
+{
+  "protocol": "docs/difficulty-rating/report-detailed.md section 6",
+  "seedBase": 20260601,
+  "machine": {"cpu":"AMD EPYC 7763 64-Core Processor","logicalProcessors":16,"memoryGb":64,"platform":"win32 10.0.26300","node":"v26.13.0","jobs":4},
+  "engine": {"sources":"4400c6feff29f8f7","commit":"709fe3f9","dirty":true},
+  "qualifierHash": "c0ef0d25f28518692bdccbde547814daf74f5834d35f9e117108d6321876fd77",
+  "acceptance": "canonical-required-tier",
+  "ratingVersion": 3,
+  "probe": 0,
+  "earlyStop": true,
+  "guardMs": 120000,
+  "attemptPolicy": {"function":"SG.digger.defaultMaxAttempts","explicitMaxAttempts":false,"sources":{"js/engine/digger.js":"fb72b3fe072d183dc0e81b956fccb7711a4b64537c1496d1d65c8cae958813ee","js/engine/pipeline.js":"a996cb9532b682878320311031332a7265735a7e9d94a3d7e934e60431fec355","js/variants/registry.js":"967402f0e9e2a8e6a5b9743eae93f8304798ac9a96d24c62e6093cdf1f3f241c"}},
+  "started": "2026-11-28T11:24:09.872Z",
+  "finished": "2026-11-28T11:25:22.670Z",
+  "seconds": 73,
+  "cells": [
+    {
+      "variant": "killer",
+      "level": "nightmare",
+      "cellCount": 81,
+      "budget": 10000,
+      "attempts": 8,
+      "summary": {"n":21,"hits":17,"rate":0.8095238095238095,"p50":5752.3705,"p95":26614.8022,"max":57481.5736,"verdict":"hidden","stopped":"time","errors":0,"approximate":4,"invalid":0},
+      "requests": [
+        {"key":"killer/nightmare","index":0,"seed":3691353210,"hit":true,"ms":3779.7001,"achieved":"nightmare","score":2342,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"killer/nightmare","index":1,"seed":3708130829,"hit":true,"ms":1863.8601,"achieved":"nightmare","score":2194,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"killer/nightmare","index":2,"seed":3657797972,"hit":true,"ms":2180.6235,"achieved":"nightmare","score":2061,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"killer/nightmare","index":3,"seed":3674575591,"hit":true,"ms":4981.3473,"achieved":"nightmare","score":2370,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"killer/nightmare","index":4,"seed":3624242734,"hit":false,"ms":23177.4942,"achieved":"nightmare","score":1540,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"killer/nightmare","index":5,"seed":3641020353,"hit":true,"ms":545.1685,"achieved":"nightmare","score":2210,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"killer/nightmare","index":6,"seed":3590687496,"hit":true,"ms":10360.3572,"achieved":"nightmare","score":2299,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"killer/nightmare","index":7,"seed":3607465115,"hit":true,"ms":2990.9026,"achieved":"nightmare","score":2252,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"killer/nightmare","index":8,"seed":3557132258,"hit":true,"ms":2421.4499,"achieved":"nightmare","score":2286,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"killer/nightmare","index":9,"seed":3573909877,"hit":true,"ms":7036.164,"achieved":"nightmare","score":2271,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"killer/nightmare","index":10,"seed":751534599,"hit":false,"ms":18912.0203,"achieved":"nightmare","score":1579,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"killer/nightmare","index":11,"seed":734756980,"hit":false,"ms":19611.3767,"achieved":"nightmare","score":2034,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"killer/nightmare","index":12,"seed":785089837,"hit":true,"ms":1044.4317,"achieved":"nightmare","score":2269,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"killer/nightmare","index":13,"seed":768312218,"hit":false,"ms":57481.5736,"achieved":"nightmare","score":1896,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"killer/nightmare","index":14,"seed":684424123,"hit":true,"ms":21654.3006,"achieved":"nightmare","score":2092,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"killer/nightmare","index":15,"seed":667646504,"hit":true,"ms":26614.8022,"achieved":"nightmare","score":2319,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"killer/nightmare","index":16,"seed":717979361,"hit":true,"ms":7455.3899,"achieved":"nightmare","score":2369,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"killer/nightmare","index":17,"seed":701201742,"hit":true,"ms":3481.7563,"achieved":"nightmare","score":2304,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"killer/nightmare","index":18,"seed":617313647,"hit":true,"ms":5752.3705,"achieved":"nightmare","score":2109,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"killer/nightmare","index":19,"seed":600536028,"hit":true,"ms":11084.5154,"achieved":"nightmare","score":2303,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"killer/nightmare","index":20,"seed":2596528236,"hit":true,"ms":5538.22,"achieved":"nightmare","score":2231,"solved":true,"approximate":false,"exact":true,"valid":true}
+      ]
+    }
+  ],
+  "support": {"killer":[]}
+}

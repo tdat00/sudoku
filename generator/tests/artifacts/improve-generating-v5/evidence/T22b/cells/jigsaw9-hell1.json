@@ -1,0 +1,38 @@
+{
+  "protocol": "docs/difficulty-rating/report-detailed.md section 6",
+  "seedBase": 20260601,
+  "machine": {"cpu":"AMD EPYC 7763 64-Core Processor","logicalProcessors":16,"memoryGb":64,"platform":"win32 10.0.26300","node":"v26.13.0","jobs":4},
+  "engine": {"sources":"4400c6feff29f8f7","commit":"709fe3f9","dirty":true},
+  "qualifierHash": "c0ef0d25f28518692bdccbde547814daf74f5834d35f9e117108d6321876fd77",
+  "acceptance": "canonical-required-tier",
+  "ratingVersion": 3,
+  "probe": 0,
+  "earlyStop": true,
+  "guardMs": 120000,
+  "attemptPolicy": {"function":"SG.digger.defaultMaxAttempts","explicitMaxAttempts":false,"sources":{"js/engine/digger.js":"fb72b3fe072d183dc0e81b956fccb7711a4b64537c1496d1d65c8cae958813ee","js/engine/pipeline.js":"a996cb9532b682878320311031332a7265735a7e9d94a3d7e934e60431fec355","js/variants/registry.js":"967402f0e9e2a8e6a5b9743eae93f8304798ac9a96d24c62e6093cdf1f3f241c"}},
+  "started": "2026-11-28T11:19:46.516Z",
+  "finished": "2026-11-28T11:21:15.121Z",
+  "seconds": 89,
+  "cells": [
+    {
+      "variant": "jigsaw9",
+      "level": "hell1",
+      "cellCount": 81,
+      "budget": 10000,
+      "attempts": 8,
+      "summary": {"n":9,"hits":0,"rate":0,"p50":35789.4426,"p95":43051.267,"max":43051.267,"verdict":"hidden","stopped":"time","errors":0,"approximate":9,"invalid":0},
+      "requests": [
+        {"key":"jigsaw9/hell1","index":0,"seed":3066296848,"hit":false,"ms":43051.267,"achieved":"hell1","score":3500,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"jigsaw9/hell1","index":1,"seed":3083074467,"hit":false,"ms":27828.5358,"achieved":"hell1","score":2565,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"jigsaw9/hell1","index":2,"seed":3099852086,"hit":false,"ms":39991.3332,"achieved":"hell1","score":2416,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"jigsaw9/hell1","index":3,"seed":3116629705,"hit":false,"ms":30542.8777,"achieved":"hell1","score":3054,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"jigsaw9/hell1","index":4,"seed":3133407324,"hit":false,"ms":40383.3003,"achieved":"hell1","score":3539,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"jigsaw9/hell1","index":5,"seed":3150184943,"hit":false,"ms":16776.0825,"achieved":"hell1","score":2515,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"jigsaw9/hell1","index":6,"seed":3166962562,"hit":false,"ms":21165.2616,"achieved":"hell1","score":3596,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"jigsaw9/hell1","index":7,"seed":3183740181,"hit":false,"ms":35789.4426,"achieved":"hell1","score":2543,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"jigsaw9/hell1","index":8,"seed":3200517800,"hit":false,"ms":40801.5492,"achieved":"hell1","score":3069,"solved":true,"approximate":true,"exact":false,"valid":true}
+      ]
+    }
+  ],
+  "support": {"jigsaw9":[]}
+}

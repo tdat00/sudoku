@@ -1,0 +1,47 @@
+{
+  "protocol": "docs/difficulty-rating/report-detailed.md section 6",
+  "seedBase": 20260601,
+  "machine": {"cpu":"AMD EPYC 7763 64-Core Processor","logicalProcessors":16,"memoryGb":64,"platform":"win32 10.0.26300","node":"v26.13.0","jobs":4},
+  "engine": {"sources":"4400c6feff29f8f7","commit":"709fe3f9","dirty":true},
+  "qualifierHash": "c0ef0d25f28518692bdccbde547814daf74f5834d35f9e117108d6321876fd77",
+  "acceptance": "canonical-required-tier",
+  "ratingVersion": 3,
+  "probe": 0,
+  "earlyStop": true,
+  "guardMs": 120000,
+  "attemptPolicy": {"function":"SG.digger.defaultMaxAttempts","explicitMaxAttempts":false,"sources":{"js/engine/digger.js":"fb72b3fe072d183dc0e81b956fccb7711a4b64537c1496d1d65c8cae958813ee","js/engine/pipeline.js":"a996cb9532b682878320311031332a7265735a7e9d94a3d7e934e60431fec355","js/variants/registry.js":"967402f0e9e2a8e6a5b9743eae93f8304798ac9a96d24c62e6093cdf1f3f241c"}},
+  "started": "2026-11-28T11:45:14.945Z",
+  "finished": "2026-11-28T11:45:19.133Z",
+  "seconds": 4,
+  "cells": [
+    {
+      "variant": "sohei",
+      "level": "easy",
+      "cellCount": 288,
+      "budget": 30000,
+      "attempts": 2,
+      "summary": {"n":18,"hits":4,"rate":0.2222222222222222,"p50":891.3708,"p95":1017.8256,"max":1017.8256,"verdict":"hidden","stopped":"misses","errors":0,"approximate":14,"invalid":0},
+      "requests": [
+        {"key":"sohei/easy","index":0,"seed":3895240776,"hit":false,"ms":1000.0527,"achieved":"easy","score":67,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/easy","index":1,"seed":3912018395,"hit":true,"ms":722.6503,"achieved":"easy","score":131,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"sohei/easy","index":2,"seed":3928796014,"hit":false,"ms":1011.0589,"achieved":"easy","score":68,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/easy","index":3,"seed":3945573633,"hit":false,"ms":1017.8256,"achieved":"easy","score":67,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/easy","index":4,"seed":3962351252,"hit":false,"ms":968.846,"achieved":"easy","score":68,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/easy","index":5,"seed":3979128871,"hit":true,"ms":227.3951,"achieved":"easy","score":133,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"sohei/easy","index":6,"seed":3995906490,"hit":false,"ms":970.2271,"achieved":"easy","score":68,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/easy","index":7,"seed":4012684109,"hit":false,"ms":967.8266,"achieved":"easy","score":68,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/easy","index":8,"seed":3761019824,"hit":false,"ms":957.8605,"achieved":"easy","score":68,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/easy","index":9,"seed":3777797443,"hit":false,"ms":908.5349,"achieved":"easy","score":68,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/easy","index":10,"seed":4233067761,"hit":false,"ms":907.6105,"achieved":"easy","score":69,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/easy","index":11,"seed":4216290142,"hit":false,"ms":891.3708,"achieved":"easy","score":68,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/easy","index":12,"seed":4199512523,"hit":false,"ms":867.8199,"achieved":"easy","score":67,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/easy","index":13,"seed":4182734904,"hit":true,"ms":188.1924,"achieved":"easy","score":130,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"sohei/easy","index":14,"seed":5210941,"hit":true,"ms":53.1138,"achieved":"easy","score":131,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"sohei/easy","index":15,"seed":4283400618,"hit":false,"ms":832.8933,"achieved":"easy","score":67,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/easy","index":16,"seed":4266622999,"hit":false,"ms":671.9003,"achieved":"easy","score":68,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/easy","index":17,"seed":4249845380,"hit":false,"ms":845.3432,"achieved":"easy","score":67,"solved":true,"approximate":true,"exact":false,"valid":true}
+      ]
+    }
+  ],
+  "support": {"sohei":[]}
+}

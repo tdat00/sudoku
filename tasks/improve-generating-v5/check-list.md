@@ -58,7 +58,7 @@ named dependency or approval is in place.
 - [x] T20b Time-limited results in history, cache and export (depends on: T20a): [`T20b-timed-results-storage.md`](T20b-timed-results-storage.md)
 - [x] T21 Hell 1 bounded diagnosis (depends on: T20b): [`T21-hell1-diagnosis.md`](T21-hell1-diagnosis.md)
 - [x] T22a Qualification manifest (depends on: T21; ends with a stop for the owner's approval): [`T22a-qualification-manifest.md`](T22a-qualification-manifest.md)
-- [ ] T22b Requalification run and merge (depends on: T22a and the owner's approval of `H/manifests/qualification.json`): [`T22b-requalification.md`](T22b-requalification.md)
+- [x] T22b Requalification run and merge (depends on: T22a and the owner's approval of `H/manifests/qualification.json`): [`T22b-requalification.md`](T22b-requalification.md)
 - [ ] T23 Publication of what passes (depends on: T22b, the pack author's `tasks/improve-generating-v5/T23-publication-table.md` and the owner's acceptance of the offers): [`T23-publication.md`](T23-publication.md)
 
 ## 3. Traceability matrix
@@ -459,5 +459,5 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 | T20b | 16:06 | 16:32 | 26 min | 56.16 | see git log (improve-generating-v5 T20b) |
 | T21 | 16:33 | 17:03 | 30 min | 219.16 | see git log (improve-generating-v5 T21) |
 | T22a | 17:05 | 17:43 | 38 min | 194.25 | see git log (improve-generating-v5 T22a) |
-| T22b | | | | | |
+| T22b | 17:48 | 19:25 | 1 h 37 min | 163.73 | see git log (improve-generating-v5 T22b) |
 | T23 | | | | | |

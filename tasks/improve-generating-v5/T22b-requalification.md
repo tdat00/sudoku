@@ -139,13 +139,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 17:48 +07:00 → 19:25 +07:00, 1 h 37 min (developer reported 17:46:47–19:16:36; cells 17:48:47–about 19:12) |
+| Waiting for rulings | none |
+| Agent id, model | `b37f24ac-0c2a-4a2d-a560-d6cfc2fadcaa`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 76 calls; 7,627,751 input, 48,736 output, 7,466,413 cache-read |
+| AI credits | 163.73 |
+| Questions and rulings | none |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `Q-verify` (orchestrator, deadline 60 s, Start-Process wrapper) `IDENTITY MATCH sources=4400c6feff29f8f7 commit=709fe3f9`, exit 0, 0.585 s; merged totals 135 cells, 4,425 requests, 85 offered, 50 hidden, 49 stopped (9 request errors counted by the qualifier); SCOPE: only allowance.json outside the allowlist (charged per step 2); FMT ok |
+| Commit | the commit "improve-generating-v5 T22b: Requalification run and merge" |
+| Issues and named items | Allowance: 4,770.1 s of 11,558 (cells 4,768.1; identity 1.1; merge 0.3; verify 0.6); gate never refused (smallest remainder 6,789 s). Overruns kept under Q-IG5-12 a: mega16/expert 378 s of 210, flower/nightmare 326 s of 285. Six cells hidden to offered (mega16 N, sohei N 29.5/30 s, jigsaw9 N, samurai H2, greaterThan Normal, greaterThan Expert 38/40); none offered to hidden; Hell 1 hidden in all 15. Plan 3.1 cells still missing: greaterThan Nightmare 39.2 s of 10, Killer Hell 2 17.4 of 10, diagonalX Expert 11.5 of 10. Offers go to T23 (owner) |
