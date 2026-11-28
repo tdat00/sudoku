@@ -38,7 +38,7 @@ generated again by the current generator.
   `DEVELOPERGUIDE.md`, `DEVELOPERGUIDE.vn.md`, `USERGUIDE.md`, `USERGUIDE.vn.md`, `generator/design.md` (step 6).
 - **Create:** `H/tools/rebaseline.cjs`, `H/baseline/e0-v2/` (step 4), `H/evidence/T18a/` (`change-report.md` and the
   gate outputs).
-- **Allowlist** (`SCOPE`): `generator/js/engine/pipeline.js,generator/js/engine/digger.js,generator/js/ui/history.js,generator/tests/suites/pipeline.test.js,generator/tests/suites/cache.test.js,generator/tests/suites/digger.test.js,generator/tests/suites/history.test.js,generator/tests/suites/export.test.js,DEVELOPERGUIDE.md,DEVELOPERGUIDE.vn.md,USERGUIDE.md,USERGUIDE.vn.md,generator/design.md,generator/tests/artifacts/improve-generating-v5/tools/rebaseline.cjs,generator/tests/artifacts/improve-generating-v5/baseline/e0-v2/,generator/tests/artifacts/improve-generating-v5/evidence/T18a/`.
+- **Allowlist** (`SCOPE`): `generator/js/engine/pipeline.js,generator/js/engine/digger.js,generator/js/ui/history.js,generator/tests/suites/pipeline.test.js,generator/tests/suites/cache.test.js,generator/tests/suites/digger.test.js,generator/tests/suites/digger-target.test.js,generator/tests/suites/history.test.js,generator/tests/suites/export.test.js,DEVELOPERGUIDE.md,DEVELOPERGUIDE.vn.md,USERGUIDE.md,USERGUIDE.vn.md,generator/design.md,generator/tests/artifacts/improve-generating-v5/tools/rebaseline.cjs,generator/tests/artifacts/improve-generating-v5/baseline/e0-v2/,generator/tests/artifacts/improve-generating-v5/evidence/T18a/`.
 - **Frozen** (`GUARD-HEAD`): `generator/tests/fixtures player core tasks generator/tests/artifacts/improve-generating-v5/manifests generator/tests/artifacts/improve-generating-v5/baseline/e0 generator/tests/artifacts/improve-generating-v5/lib`
   → empty.
 
@@ -48,6 +48,11 @@ generated again by the current generator.
 2. Run `QS-G` and `QS-P`. The only failures allowed before step 5 are the assertions step 5 lists. A quick failure
    caused by a changed artifact that a quick suite reads (for example a replay golden read by
    `generator/tests/suites/replay.test.js:658-675`) is not fixed here: stop with a `QUESTION:` (check-list 4.9).
+   Ruling of 2026-11-28 on the first run: `digger-target.test.js` failed because its reference oracle predates B1
+   (no artifact changed); step 5 now lists it. That `QS-G` (`qs-g.txt`) is reported as superseded, because
+   `QUICK-G-T18a` has no complete run left (check-list 4.5). After the step-5 update the developer runs
+   `QT-G digger-target,digger` as development checks and no second complete set. The orchestrator's `VERIFY-G-T18a`
+   and `VERIFY-P-T18a` on the final tree are the quick-set evidence. `NORM` both step-2 files before the final report.
 3. `H520 T18a` (check-only, never `--update-hashes`): the 26 locked records, then the file-only merge-check
    `node tests/perf.js "--hash-merge=<dir>" --check-hashes` run directly (exit 0 or 1, recorded with its output);
    record which keys and seeds differ.
@@ -91,6 +96,48 @@ generated again by the current generator.
      `E1 T16`); `no hook without a finite upper edge` stays.
    - `digger.test.js` (T17b): `version 1 never passes the tail` becomes `the digger always passes the tail` (the stub
      throwing for nothing, the request without `generatorVersion`; every call has `tail: 'luby'`).
+   - `digger-target.test.js` (MS06c2): `SG.digger.digStage` now always sets the B1 hooks, so the reference oracle
+     `boundedOf` (its doc comment and function, lines 30-44) takes them as `removalObjective` does
+     (`digger.js:787`, `:806-817`), and solves every B1 stop again without the hooks. Replace those lines with the
+     block below. No assertion of the replay (`every candidate, winner and end of 29 passes …` and the cases that
+     share it) changes. A failure of the new `expect` is a `QUESTION:` (it would mean that B1 hid a puzzle of the
+     band).
+
+     ```js
+       /**
+        * The contract of the typed objective of a score-targeted removal, worked out apart from the digger's
+        * own objective: the restricted solve of the level's techniques, with the B1 hooks of
+        * `SG.digger.b1Guard` when the band has an upper edge (the digger always sets them since generator
+        * version 2), then refused 'tooHard' (the hooks stopped the solve, or the score reaches the maximum) or
+        * 'techniques' (not solved), else the score and whether the solve used a technique of the level's tier.
+        * A stopped solve is solved again without the hooks: it must not finish below the maximum (B1 changes
+        * only the reason of a refusal).
+        */
+       function boundedOf(model, spec, givens) {
+         function solve(hooked) {
+           var options = {
+             allowedTechniques: spec.allowedTechniques, collectSteps: false, assumeUniqueness: false, budget: null
+           };
+           if (hooked) {
+             var guard = Z.b1Guard(givens, spec.max, spec.allowedTechniques);
+             options.onStep = guard.onStep;
+             options.stopBefore = guard.stopBefore;
+           }
+           return SG.logicalSolver.solve(model, givens, options);
+         }
+         var report = solve(spec.max !== Infinity);
+         if (report.status === 'aborted') {
+           var plain = solve(false);
+           expect(plain.solved && D.classify(plain, model).score < spec.max).toBe(false);
+           return refused('tooHard');
+         }
+         if (!report.solved) return refused('techniques');
+         var score = D.classify(report, model).score;
+         if (score >= spec.max) return refused('tooHard');
+         var used = spec.tierTechniques.some(function (id) { return report.techniqueCounts[id] > 0; });
+         return bounded(score, D.levelIndex(spec.level) === 0 || spec.tierTechniques.length === 0 || used);
+       }
+     ```
    - `history.test.js`: in `describe('history: the panel says which entries were made by an earlier version
      (MS17a)')` and the MS17b case, every recipe now shows the note and the explanation title (`notes(panel)` all
      true; titles `EN_TITLE`); in `describe('history: stored puzzles (T10b)')` the expected `generatorVersion` 1 of
@@ -131,6 +178,7 @@ generated again by the current generator.
 |---|---|---|---|
 | the assertions of step 5 | as listed | as listed | green with the new expectations |
 | `cache.test.js` | `a stored entry of generator version 1 is never served` | as step 5 | refused; the default key never ends with `'\|g1\|r3'` |
+| `digger-target.test.js` | `every candidate, winner and end of 29 passes …` (the replay, with `boundedOf` of step 5) | the 29 seeded passes | green; every B1 stop is also refused by the solve without the hooks |
 | `QS-G`, `QS-P` | every quick test | version 2 current | `0 failed` |
 
 ## Documentation
