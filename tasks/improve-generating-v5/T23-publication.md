@@ -56,7 +56,14 @@ targets and the documents in step, while Killer Hard and Expert stay withheld an
 3. The current-population assertions the table names: update their expected lists to the new offers, nothing else.
 4. Documents: `generator/design.md` §9.1 (the offered cells and targets as the table); `USERGUIDE.md` and
    `USERGUIDE.vn.md` (each variant's levels; the `help` suites check them against the registry);
-   `DEVELOPERGUIDE.md` and `DEVELOPERGUIDE.vn.md` where they name offered levels or targets.
+   `DEVELOPERGUIDE.md` and `DEVELOPERGUIDE.vn.md` where they name offered levels or targets. Also the test counts the
+   developer guide states, stale since T04 (named item N-12): the Generator quick set's suites and tests
+   (`DEVELOPERGUIDE.md` "55 suites, 4,807 tests" at `:1277`, `:1289`, `:1346`; `DEVELOPERGUIDE.vn.md` "55 suite,
+   4.807 bài" at `:1035`, `:1046`, `:1102`) and the Player's (`DEVELOPERGUIDE.md` "(32, 2,981 tests)" at `:1788`;
+   `DEVELOPERGUIDE.vn.md` "(32 bộ, 2.981 bài)" at `:1534`) become the totals of this task's own runs: for the
+   Generator the number of quick suites and the sum of the tests of the eight `QS-G` shards, for the Player those of
+   `QS-P`; English with a comma, Vietnamese with a dot as the thousands separator, as today. Line numbers are those
+   of T12's tree; they move, so find each sentence by its text.
 5. `identity.md`: the measured identity, read from the approved `H/manifests/qualification.json` (`identity`:
    `sourceBaseCommit`, `engine.sources`, `qualifierHash`, `attemptPolicy`, `ratingVersion`) and from the merged record
    `H/evidence/T22b/qualification.json` (`engine.sources`, `engine.commits`); and the publication's actual source

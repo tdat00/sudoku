@@ -47,8 +47,10 @@ block open exactly as before, and the Player shows nothing new.
    `{ generatorVersion: p.generatorVersion, ratingVersion: p.ratingVersion, exact: p.exact, timed: p.timed }`.
 2. `buildPuzzle`: `info.provenance = readProvenance(data.provenance)` (after `difficulty`), so `puzzle.info` carries
    it.
-3. `storedDocument`: after `seed`, `if (info.provenance !== null) doc.provenance = Object.assign({},
-   info.provenance);`. The re-share (`player/js/ui/app.js:844`, `SG.exchange.encode(current.document)`) and the
+3. `storedDocument`: after the object literal (before the `wordoku` and `model` tests),
+   `if (info.provenance !== null) doc.provenance = Object.assign({}, info.provenance);` (ruling on T12: a statement
+   cannot sit inside the literal, and no reader of this document depends on its key order: N-12). The re-share
+   (`player/js/ui/app.js:844`, `SG.exchange.encode(current.document)`) and the
    saved games (`saved.savePuzzle(puzzle.id, puzzle.document)`) then keep it without any change there.
 4. Header comment of `importer.js`: the `info` list gains "provenance: `{ generatorVersion, ratingVersion, exact,
    timed }` as the document states it, or null".
