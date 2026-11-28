@@ -1292,7 +1292,7 @@ refusals; the Player passes neither.
 Everything runs in Node 18+ with no installation (no npm packages are used):
 
 ```bash
-node tests/node-runner.js # the quick set (55 suites, 4,807 tests), whole or in disjoint shards
+node tests/node-runner.js # the quick set (55 suites, 4,948 tests), whole or in disjoint shards
 node tests/node-runner.js --manual                 # only the heavy suites of tests/manual (8 suites)
 node tests/node-runner.js --all                    # quick + manual (63 suites)
 node tests/node-runner.js --suite=killer,variants  # only these suites, quick or manual (file name without .test.js)
@@ -1304,7 +1304,7 @@ node tests/node-runner.js --bail                   # stop at the first failure
 ```
 
 **Two sets of suites, so that development stays fast.** The **quick set** is what runs by default: 55 suites,
-4,807 tests — the 37 suites of `tests/suites/` and the 18 of `../core/tests/suites/` that the
+4,948 tests — the 37 suites of `tests/suites/` and the 18 of `../core/tests/suites/` that the
 player runs too (the engine, the technique ladder, the exchange format, the board view, the harness itself). It includes `smoke.test.js`, which generates one puzzle
 per variant and checks its uniqueness, level and determinism and a sample of the regression hashes.
 `tests/manual/` holds the 8 **heavy** suites — `variants`, `killer`, `greater-than`, `perf`, `difficulty`,
@@ -1361,7 +1361,7 @@ engine, every variant, the solving techniques, the pipeline and its events, the 
 pure parts of every UI module (they run without a DOM). `tests/suites/help.test.js` also checks the guides
 against the code: the variants table and the URL parameters of the user guide; the script names, commands and
 flags, the `SG.…` names and the two worked examples of this guide; and the links of all four guides. At the tip
-of this repository the runner counts 63 suites, 55 of them quick (4,807 tests), all green; the counts of the combined project at its final review (before the split) are in
+of this repository the runner counts 63 suites, 55 of them quick (4,948 tests), all green; the counts of the combined project at its final review (before the split) are in
 [docs/qa/final-review-v1.md](docs/qa/final-review-v1.md).
 
 **Exact selection, inventory and results.** `--filter` keeps its meaning (a case-insensitive part of the full name,
@@ -1454,14 +1454,16 @@ budgets themselves). These retained budgets (`BUDGET_MS` in each manual suite, a
 `mega.test.js`) are the rating v2 values of the table of [design.md](generator/design.md) §9.1; `node tests/perf.js`
 compares with the current table, `PERF_TARGETS` in `tests/fixtures/perf-helper.js`, strictly (`p95 < target`) and
 without the factor. The recalibration of 17 of those targets by MS18d changed no retained budget, statistic, factor
-or title, so a CV6 title "design.md 9.1 budget of N" means the retained N. Eleven retained base values (ms, before
+or title, so a CV6 title "design.md 9.1 budget of N" means the retained N. Fourteen retained base values (ms, before
 the factor) now differ from the §9.1 target of an offered level. Manual suites, p95 (CV6): Killer Normal 700 → 5,425;
 Jigsaw 9 Easy 350 → 1,905 and Hell 2 5,000 → 10,000; Wordoku Easy 250 → 2,921; `extra-regions`, one table for both
 boards (the larger of the Diagonal X and Hyper rows), Normal 200 → 1,573 and Nightmare 3,000 → 10,000. Manual
 suite, median (not a p95): `difficulty.test.js` classic9 Easy 150 → 2,342, Normal 150 → 2,627, Expert 600 → 1,323
 and Nightmare 2,500 → 8,377. Deep only, not a manual suite: the p95 of 20 seeds of mega12 Nightmare in the
-`SG_DEEP` branch of `mega.test.js`, 3,000 → 18,842 (neither the quick set nor CI runs it). Greater-Than has no
-differing row. A failure of one of these checks is a failed numerical result to report (an S-OD4 item), not a
+`SG_DEEP` branch of `mega.test.js`, 3,000 → 18,842 (neither the quick set nor CI runs it). Since
+improve-generating-v5, three further contrasts are Greater-Than Normal 700 → 10,000 and Jigsaw Nightmare 5,000 →
+10,000 (manual CV6), and mega16 Nightmare 10,000 → 30,000 (deep only); retained budgets are unchanged. A failure of
+one of these checks is a failed numerical result to report (an S-OD4 item), not a
 reason to align a retained value, to skip or rename the test, or to call it a pass. The budgets as such are
 enforced by `node tests/qualify.js` on the reference machine and measured by `node tests/perf.js`.
 
@@ -1707,7 +1709,10 @@ enforced by `node tests/qualify.js` on the reference machine and measured by `no
   shared-slot, CLI-host-active policy, with 35 extra cold process starts, not a Chrome measurement on the reference
   machine. The report with all rows, the misses and the evidence is
   [docs/difficulty-v3/performance-v3.md](docs/difficulty-v3/performance-v3.md); the stock `perf.js` examples above
-  stay valid commands, but their stdout is not the source of that campaign.
+  stay valid commands, but their stdout is not the source of that campaign. The six cells that
+  improve-generating-v5 offers again (Greater-Than normal and expert, Jigsaw nightmare, Monster 16×16 nightmare,
+  Samurai hell 2, Sohei nightmare) take their targets from the rule of `generator/design.md` §9.1 and have no GP
+  measurement.
 - **Deep statistical runs** in the mega, multigrid and variants suites are off by default; enable them with the
   environment variable `SG_DEEP=1` (`SG_DEEP=1 node tests/node-runner.js --suite=mega,multigrid,variants`; in
   PowerShell `$env:SG_DEEP = 1`). The per-level deep tests of the mega and multigrid suites are registered only for
@@ -1810,7 +1815,7 @@ static server, for example `python -m http.server` or `npx serve`, and open `htt
 ## Player tests
 
 ```
-node tests/node-runner.js          # every suite (32, 2,981 tests); no packages (run on Node 24)
+node tests/node-runner.js          # every suite (32, 3,014 tests); no packages (run on Node 24)
 node tests/node-runner.js --suite=play,importer
 ```
 

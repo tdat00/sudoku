@@ -1888,38 +1888,38 @@
         },
         "QUICK-G-T23": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 490,
+          "runs": 8,
           "locked": false
         },
         "QUICK-P-T23": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 111,
+          "runs": 1,
           "locked": false
         },
         "IDENTITY-T23": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.5,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T23-IDENTITY-T23": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.58,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-G-T23": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 494.6,
+          "runs": 8,
           "locked": false
         },
         "VERIFY-P-T23": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 112,
+          "runs": 1,
           "locked": false
         }
       }
@@ -2780,5 +2780,5 @@
       }
     }
   },
-  "updated": "2026-11-28, Q-IG5-12 approval"
+  "updated": "2026-11-28, T23"
 }

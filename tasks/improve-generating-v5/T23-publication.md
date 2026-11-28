@@ -158,13 +158,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 20:24 +07:00 → 20:55 +07:00, 31 min (developer reported 20:23:03–20:42:07; fix round about 20:47) |
+| Waiting for rulings | about 4 min (SA-Opus ruling on the design.md contrast count) |
+| Agent id, model | `f5a529d4-b84e-489f-8ebe-36ceec21d48b`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 71 calls; 8,445,530 input, 63,525 output, 8,259,236 cache-read |
+| AI credits | 192.68 |
+| Questions and rulings | No QUESTION. Named item (design.md 15.1 "Eleven contrasts" next to the three new ones) ruled by SA-Opus: fix now with exact text, table 5.2 amended in f8aa31e1. Other deviations accepted |
+| Fix rounds | 1 (design.md contrast count, document only; FMT and SCOPE) |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 24 paths` (26 after the fix round and my VERIFY outputs); `GUARD-HEAD` Frozen empty; `VERIFY-T23-IDENTITY-T23` one JSON line, publication engine.sources e31bac4a361a6dfe (measured 4400c6feff29f8f7; differ by the four support lists), qualifierHash c0ef0d25…fd77, ratingVersion 3; `VERIFY-G-T23` 8 shards 0 failed (2444, 59, 159, 108, 1864, 75, 169, 70), 494.6 s; `VERIFY-P-T23` 3014 passed, 112 s; FMT ok |
+| Commit | the commit "improve-generating-v5 T23: Publication of what passes" |
+| Issues and named items | Six cells published (greaterThan normal and expert, jigsaw9 nightmare, mega16 nightmare, samurai hell2, sohei nightmare): registry offers 85; none removed; Killer hard/expert and every hell1 out. Manual-suite PUBLISHED lists edited, never run (N-18). classic6 hard and diagonalX normal targets kept below the record p95 (N-17). Guide and design.md test counts set (N-12) |

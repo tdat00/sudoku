@@ -91,7 +91,7 @@
       expect(values(field(model('?v=classic9'), 'difficulty'))).toEqual(SG.difficulty.LEVELS.slice(0, 7));
       expect(values(field(model('?v=killer'), 'difficulty'))).toEqual(SG.difficulty.LEVELS.slice(0, 3));
       expect(values(field(model('?v=samurai'), 'difficulty')))
-        .toEqual(['veryEasy', 'normal', 'hard', 'expert', 'master']);
+        .toEqual(['veryEasy', 'normal', 'hard', 'expert', 'master', 'hell2']);
       variantIds().forEach(function (id) {
         var f = field(model('?v=' + id), 'difficulty');
         expect(values(f).indexOf(f.value)).not.toBe(-1);

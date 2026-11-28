@@ -5,7 +5,8 @@
 // nothing. Run from the repository root:
 //   node generator/tests/artifacts/improve-generating-v5/tools/check-identity.cjs --manifest=<path>
 // Prints `IDENTITY MATCH sources=<16 hex> commit=<short HEAD>` (exit 0), or every differing field (exit 1);
-// exit 2 for a command-level failure.
+// exit 2 for a command-level failure. With `--print` (T23) it compares nothing: it prints the identity of the
+// tree as one JSON line and exits 0.
 
 const fs = require('fs');
 const path = require('path');
@@ -41,9 +42,13 @@ function differences(approved, actual) {
 }
 
 function main(argv) {
+  if (argv.indexOf('--print') !== -1) {
+    console.log(JSON.stringify(builder.identityOfTree()));
+    return 0;
+  }
   const arg = argv.find(function (a) { return a.indexOf('--manifest=') === 0; });
   if (!arg) {
-    console.error('usage: node check-identity.cjs --manifest=<path of qualification.json>');
+    console.error('usage: node check-identity.cjs --manifest=<path of qualification.json> | --print');
     return 2;
   }
   const file = path.resolve(ROOT, arg.slice('--manifest='.length));

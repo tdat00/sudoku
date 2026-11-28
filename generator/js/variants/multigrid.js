@@ -318,8 +318,8 @@
   }
 
   const DEFINITIONS = [
-    definition('samurai', ['veryEasy', 'normal', 'hard', 'expert', 'master']),
-    definition('sohei', ['veryEasy', 'normal', 'hard', 'expert', 'master', 'hell2']),
+    definition('samurai', ['veryEasy', 'normal', 'hard', 'expert', 'master', 'hell2']),
+    definition('sohei', ['veryEasy', 'normal', 'hard', 'expert', 'master', 'nightmare', 'hell2']),
     definition('butterfly', ['veryEasy', 'normal', 'hard', 'expert', 'master', 'nightmare', 'hell2']),
     definition('flower', ['veryEasy', 'normal', 'hard', 'master', 'hell2'],
       { clueFloorScale: FLOWER_CLUE_FLOOR_SCALE })

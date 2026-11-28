@@ -58,6 +58,11 @@
    * docs/difficulty-v3/evidence/MS18c/merge/qualification-v3.json; the other 62 targets are kept (q at most
    * the target), without a cascade; the table is in docs/difficulty-v3/evidence/MS18d/gp-preflight.json. It
    * is a rule applied to qualification data, not a measurement of this script.
+   * improve-generating-v5 (T23): the six cells that the requalification of the final source offers again
+   * (greaterThan normal and expert, jigsaw9 nightmare, mega16 nightmare, samurai hell2, sohei nightmare) take
+   * min(budget, max(the target already selected for the level before, 0 when it has none, ceil(3 q))) from the
+   * raw q of generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json, which is the
+   * budget in all six cases; the other 79 targets are kept, without a refit or a cascade.
    */
   var PERF_TARGETS = {
     classic4: row(31, null, null, null, null, null, null, null, null),
@@ -65,16 +70,16 @@
     classic9: row(60, 2342, 2627, 400, 1323, 900, 8377, null, null),
     diagonalX: row(80, null, 200, 500, null, 1200, 10000, null, 3000),
     hyper: row(80, null, 1573, 500, null, 1200, 10000, null, 5000),
-    jigsaw9: row(150, 1905, 350, 900, null, 2000, null, null, 10000),
+    jigsaw9: row(150, 1905, 350, 900, null, 2000, 10000, null, 10000),
     wordoku: row(100, 2921, null, 600, 600, 1500, 1500, null, null),
     killer: row(300, 700, 5425, null, null, null, null, null, null),
-    greaterThan: row(300, 700, null, 6000, null, 10000, null, null, 10000),
+    greaterThan: row(300, 700, 10000, 6000, 10000, 10000, null, null, 10000),
     mega12: row(400, 1000, 1000, 3000, 3000, 3000, 18842, null, 16000),
-    mega16: row(1500, 4000, 4000, 10000, null, 10000, null, null, 30000),
+    mega16: row(1500, 4000, 4000, 10000, null, 10000, 30000, null, 30000),
     butterfly: row(1000, null, 3000, 8000, 8000, 8000, 30000, null, 15000),
-    samurai: row(3000, null, 8000, 20000, 20000, 20000, null, null, null),
+    samurai: row(3000, null, 8000, 20000, 20000, 20000, null, null, 30000),
     flower: row(3000, null, 8000, 20000, null, 20000, null, null, 20000),
-    sohei: row(3000, null, 8000, 20000, 20000, 20000, null, null, 30000)
+    sohei: row(3000, null, 8000, 20000, 20000, 20000, 30000, null, 30000)
   };
 
   /**

@@ -431,7 +431,7 @@
     i18nKey: 'variant.greaterThan',
     group: 'inequality',
     digits: SIZE,
-    difficultySupport: ['veryEasy', 'easy', 'hard', 'master', 'hell2'],
+    difficultySupport: ['veryEasy', 'easy', 'normal', 'hard', 'expert', 'master', 'hell2'],
     // The signs do part of the work of the clues, so the classic9 floors (29 / 25 / 22) kept the dig from
     // reaching the level; 83 % / 80 % / 80 % of them fit better (js/engine/difficulty.js, "Calibration log").
     // expert takes the factor of hard.

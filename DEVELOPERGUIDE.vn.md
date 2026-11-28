@@ -1050,7 +1050,7 @@ chúng cho các lần từ chối có giới hạn; Trình chơi không truyền
 Mọi thứ chạy trong Node 18+ mà không cần cài đặt gì (không dùng gói npm nào):
 
 ```bash
-node tests/node-runner.js                          # bộ nhanh (55 suite, 4.807 bài), chạy nguyên bộ hoặc theo các đợt rời nhau
+node tests/node-runner.js                          # bộ nhanh (55 suite, 4.948 bài), chạy nguyên bộ hoặc theo các đợt rời nhau
 node tests/node-runner.js --manual                 # chỉ các suite nặng ở tests/manual (8 suite)
 node tests/node-runner.js --all                    # nhanh + thủ công (63 suite)
 node tests/node-runner.js --suite=killer,variants  # chỉ các suite này, nhanh hay thủ công (tên tệp bỏ .test.js)
@@ -1061,7 +1061,7 @@ node tests/node-runner.js --suite=help --results=<tệp.json>    # chạy, và g
 node tests/node-runner.js --bail                   # dừng ở lỗi đầu tiên
 ```
 
-**Hai nhóm suite, để việc phát triển luôn nhanh.** **Bộ nhanh** là thứ chạy mặc định: 55 suite, 4.807 bài —
+**Hai nhóm suite, để việc phát triển luôn nhanh.** **Bộ nhanh** là thứ chạy mặc định: 55 suite, 4.948 bài —
 37 suite ở `tests/suites/` và 18 suite ở `../core/tests/suites/` mà trình chơi cũng chạy (bộ máy giải,
 bậc thang kỹ thuật, định dạng trao đổi, hiển thị bàn cờ, bản thân harness). Trong đó có `smoke.test.js`: tạo một đề cho mỗi biến thể, kiểm tra
 tính duy nhất, mức độ, tính tất định và một mẫu các mã băm hồi quy. `tests/manual/` chứa 8 suite **nặng** —
@@ -1117,7 +1117,7 @@ giải, pipeline cùng các sự kiện của nó, worker và client của nó, 
 (chạy không cần DOM). `tests/suites/help.test.js` còn đối chiếu các hướng dẫn với mã nguồn: bảng biến thể và tham
 số URL của hướng dẫn sử dụng; tên các script, lệnh và cờ, các tên `SG.…` và hai ví dụ chạy được của bản tiếng Anh
 của hướng dẫn này; và liên kết của cả bốn hướng dẫn. Ở đầu nhánh hiện tại của kho
-mã này, bộ chạy đếm 63 suite, trong đó 55 suite nhanh (4.807 bài), tất cả đều xanh; số liệu của dự án gộp ở lần rà soát cuối (trước
+mã này, bộ chạy đếm 63 suite, trong đó 55 suite nhanh (4.948 bài), tất cả đều xanh; số liệu của dự án gộp ở lần rà soát cuối (trước
 khi tách) nằm trong [docs/qa/final-review-v1.md](docs/qa/final-review-v1.md).
 
 **Chọn chính xác, bản kiểm kê và kết quả.** `--filter` giữ nguyên nghĩa (một đoạn của tên đầy đủ
@@ -1209,14 +1209,16 @@ ngân sách giữ lại này (`BUDGET_MS` trong từng suite thủ công, và b�
 trị theo bản xếp hạng v2 của bảng ở [design.md](generator/design.md) §9.1; `node tests/perf.js` so với bảng hiện tại,
 `PERF_TARGETS` trong `tests/fixtures/perf-helper.js`, theo đúng `p95 < mục tiêu` và không nhân hệ số. Việc MS18d hiệu
 chỉnh lại 17 mục tiêu đó không đổi ngân sách giữ lại, thống kê, hệ số hay tiêu đề nào, nên tiêu đề CV6 "design.md 9.1
-budget of N" nghĩa là giá trị N giữ lại. Mười một giá trị gốc giữ lại (ms, trước khi nhân hệ số) hiện khác mục tiêu
+budget of N" nghĩa là giá trị N giữ lại. Mười bốn giá trị gốc giữ lại (ms, trước khi nhân hệ số) hiện khác mục tiêu
 §9.1 của một mức được cung cấp. Các suite thủ công, p95 (CV6): Killer Normal 700 → 5.425; Jigsaw 9 Easy 350 → 1.905 và
 Hell 2 5.000 → 10.000; Wordoku Easy 250 → 2.921; `extra-regions`, một bảng chung cho hai bàn (lấy giá trị lớn hơn của
 hàng Diagonal X và Hyper), Normal 200 → 1.573 và Nightmare 3.000 → 10.000. Suite thủ công, trung vị (không phải
 p95): `difficulty.test.js` classic9 Easy 150 → 2.342, Normal 150 → 2.627, Expert 600 → 1.323 và
 Nightmare 2.500 → 8.377. Chỉ ở lần chạy sâu, không phải suite thủ công: p95 của 20 seed của mega12 Nightmare trong
-nhánh `SG_DEEP` của `mega.test.js`, 3.000 → 18.842 (bộ kiểm thử nhanh và CI không chạy nó). Greater-Than không có
-hàng nào khác. Một kiểm tra thất bại là một kết quả số thất bại phải báo cáo (một mục S-OD4), không phải lý do để
+nhánh `SG_DEEP` của `mega.test.js`, 3.000 → 18.842 (bộ kiểm thử nhanh và CI không chạy nó). Từ
+improve-generating-v5 có thêm ba đối chiếu: Greater-Than Normal 700 → 10.000 và Jigsaw Nightmare 5.000 → 10.000 (CV6
+thủ công), cùng mega16 Nightmare 10.000 → 30.000 (chỉ ở lần chạy sâu); các ngân sách giữ lại không đổi. Một kiểm tra
+thất bại là một kết quả số thất bại phải báo cáo (một mục S-OD4), không phải lý do để
 chỉnh một giá trị giữ lại, bỏ qua hay đổi tên bài kiểm tra, hay coi là đã đạt. Bản thân các ngân sách do
 `node tests/qualify.js` bảo đảm trên máy tham chiếu và do `node tests/perf.js` đo.
 
@@ -1455,7 +1457,9 @@ chỉnh một giá trị giữ lại, bỏ qua hay đổi tên bài kiểm tra, 
   nguyên. Đây là số đo Node theo chính sách shared-slot, CLI-host-active, với 35 lần khởi động tiến trình lạnh bổ
   sung, không phải số đo Chrome trên máy tham chiếu. Báo cáo đầy đủ với mọi hàng, các ô trượt và bằng chứng nằm ở
   [docs/difficulty-v3/performance-v3.md](docs/difficulty-v3/performance-v3.md); các ví dụ `perf.js` có sẵn ở trên vẫn
-  là lệnh hợp lệ, nhưng stdout của chúng không phải nguồn của chiến dịch đó.
+  là lệnh hợp lệ, nhưng stdout của chúng không phải nguồn của chiến dịch đó. Sáu ô mà improve-generating-v5 cung cấp
+  lại (So sánh trung bình và chuyên gia, Ghép hình ác mộng, Quái vật 16×16 ác mộng, Samurai địa ngục 2, Sohei ác
+  mộng) lấy mục tiêu theo quy tắc của `generator/design.md` §9.1 và chưa có số đo GP.
 - **Các lần chạy thống kê sâu** trong các suite mega, multigrid và variants mặc định tắt; bật bằng biến môi
   trường `SG_DEEP=1` (`SG_DEEP=1 node tests/node-runner.js --suite=mega,multigrid,variants`; trong PowerShell dùng
   `$env:SG_DEEP = 1`). Các bài kiểm thử sâu theo từng mức của suite mega và multigrid chỉ được đăng ký cho những mức
@@ -1556,7 +1560,7 @@ chủ tĩnh nào, ví dụ `python -m http.server` hay `npx serve`, rồi mở `
 ## Kiểm thử trình chơi
 
 ```
-node tests/node-runner.js          # mọi bộ kiểm thử (32 bộ, 2.981 bài); không cần gói nào (đã chạy trên Node 24)
+node tests/node-runner.js          # mọi bộ kiểm thử (32 bộ, 3.014 bài); không cần gói nào (đã chạy trên Node 24)
 node tests/node-runner.js --suite=play,importer
 ```
 

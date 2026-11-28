@@ -319,8 +319,8 @@
       expect(jigsaw.variantOptions.compactness).toBe(0.85);
       var gt = S.parseUrl('?v=greaterThan&o.futoshiki=1');
       expect(gt.variantOptions.futoshiki).toBe(true);
-      // Greater-Than no longer offers Normal (MS18c): its corrected default is Easy, which the URL then names
-      expect(S.toSearchString(gt)).toBe('?v=greaterThan&d=easy&o.futoshiki=1');
+      // Greater-Than offers Normal again (improve-generating-v5): the default level, which the URL does not name
+      expect(S.toSearchString(gt)).toBe('?v=greaterThan&o.futoshiki=1');
       expect(S.parseUrl('?v=diagonalX&o.withHyper=true').variantOptions.withHyper).toBe(true);
       expect(S.parseUrl('?v=jigsaw9&o.compactness=huge').variantOptions.compactness).toBe(0.6);
     });
