@@ -1941,7 +1941,844 @@
           "outputs": "evidence/T10c/verify-qs-g.txt, verify-qs-p.txt (earlier: verify-qs-prefix1-*)"
         }
       ]
+    },
+    "qualification": {
+      "file": "manifests/qualification.json",
+      "approval": "Q-IG5-12 a (owner, 2026-11-28 17:45, Discord message 1576187196677816361)",
+      "totalAdmitted": 11558,
+      "rule": "qualification gate (T22b step 2, check-list 4.5 exception): allowances pooled within the approved total; before each cell the remainder covers 540 s plus the remaining file-only bounds; every actual second charged",
+      "used": 0,
+      "families": {
+        "Q-classic4-veryEasy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic4-easy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic4-normal": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic4-hard": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic4-expert": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic4-master": {
+          "admitted": 32,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic4-nightmare": {
+          "admitted": 32,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic4-hell1": {
+          "admitted": 32,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic4-hell2": {
+          "admitted": 32,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic6-veryEasy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic6-easy": {
+          "admitted": 32,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic6-normal": {
+          "admitted": 32,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic6-hard": {
+          "admitted": 32,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic6-expert": {
+          "admitted": 33,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic6-master": {
+          "admitted": 34,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic6-nightmare": {
+          "admitted": 35,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic6-hell1": {
+          "admitted": 35,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic6-hell2": {
+          "admitted": 35,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic9-veryEasy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic9-easy": {
+          "admitted": 36,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic9-normal": {
+          "admitted": 36,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic9-hard": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic9-expert": {
+          "admitted": 32,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic9-master": {
+          "admitted": 33,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic9-nightmare": {
+          "admitted": 47,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic9-hell1": {
+          "admitted": 75,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-classic9-hell2": {
+          "admitted": 91,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega12-veryEasy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega12-easy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega12-normal": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega12-hard": {
+          "admitted": 32,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega12-expert": {
+          "admitted": 40,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega12-master": {
+          "admitted": 35,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega12-nightmare": {
+          "admitted": 73,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega12-hell1": {
+          "admitted": 348,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega12-hell2": {
+          "admitted": 102,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega16-veryEasy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega16-easy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega16-normal": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega16-hard": {
+          "admitted": 38,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega16-expert": {
+          "admitted": 210,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega16-master": {
+          "admitted": 62,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega16-nightmare": {
+          "admitted": 243,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega16-hell1": {
+          "admitted": 436,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-mega16-hell2": {
+          "admitted": 92,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-diagonalX-veryEasy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-diagonalX-easy": {
+          "admitted": 42,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-diagonalX-normal": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-diagonalX-hard": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-diagonalX-expert": {
+          "admitted": 94,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-diagonalX-master": {
+          "admitted": 34,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-diagonalX-nightmare": {
+          "admitted": 62,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-diagonalX-hell1": {
+          "admitted": 335,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-diagonalX-hell2": {
+          "admitted": 47,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-hyper-veryEasy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-hyper-easy": {
+          "admitted": 43,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-hyper-normal": {
+          "admitted": 34,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-hyper-hard": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-hyper-expert": {
+          "admitted": 69,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-hyper-master": {
+          "admitted": 34,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-hyper-nightmare": {
+          "admitted": 71,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-hyper-hell1": {
+          "admitted": 171,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-hyper-hell2": {
+          "admitted": 60,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-jigsaw9-veryEasy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-jigsaw9-easy": {
+          "admitted": 33,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-jigsaw9-normal": {
+          "admitted": 32,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-jigsaw9-hard": {
+          "admitted": 32,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-jigsaw9-expert": {
+          "admitted": 96,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-jigsaw9-master": {
+          "admitted": 41,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-jigsaw9-nightmare": {
+          "admitted": 105,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-jigsaw9-hell1": {
+          "admitted": 237,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-jigsaw9-hell2": {
+          "admitted": 80,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-killer-veryEasy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-killer-easy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-killer-normal": {
+          "admitted": 39,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-killer-hard": {
+          "admitted": 61,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-killer-expert": {
+          "admitted": 98,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-killer-master": {
+          "admitted": 119,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-killer-nightmare": {
+          "admitted": 130,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-killer-hell1": {
+          "admitted": 198,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-killer-hell2": {
+          "admitted": 125,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-greaterThan-veryEasy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-greaterThan-easy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-greaterThan-normal": {
+          "admitted": 72,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-greaterThan-hard": {
+          "admitted": 41,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-greaterThan-expert": {
+          "admitted": 110,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-greaterThan-master": {
+          "admitted": 60,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-greaterThan-nightmare": {
+          "admitted": 124,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-greaterThan-hell1": {
+          "admitted": 405,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-greaterThan-hell2": {
+          "admitted": 98,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-samurai-veryEasy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-samurai-easy": {
+          "admitted": 36,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-samurai-normal": {
+          "admitted": 36,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-samurai-hard": {
+          "admitted": 34,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-samurai-expert": {
+          "admitted": 47,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-samurai-master": {
+          "admitted": 92,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-samurai-nightmare": {
+          "admitted": 303,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-samurai-hell1": {
+          "admitted": 436,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-samurai-hell2": {
+          "admitted": 304,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-sohei-veryEasy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-sohei-easy": {
+          "admitted": 35,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-sohei-normal": {
+          "admitted": 41,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-sohei-hard": {
+          "admitted": 34,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-sohei-expert": {
+          "admitted": 47,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-sohei-master": {
+          "admitted": 54,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-sohei-nightmare": {
+          "admitted": 298,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-sohei-hell1": {
+          "admitted": 421,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-sohei-hell2": {
+          "admitted": 176,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-butterfly-veryEasy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-butterfly-easy": {
+          "admitted": 36,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-butterfly-normal": {
+          "admitted": 33,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-butterfly-hard": {
+          "admitted": 32,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-butterfly-expert": {
+          "admitted": 50,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-butterfly-master": {
+          "admitted": 35,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-butterfly-nightmare": {
+          "admitted": 122,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-butterfly-hell1": {
+          "admitted": 313,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-butterfly-hell2": {
+          "admitted": 98,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-flower-veryEasy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-flower-easy": {
+          "admitted": 34,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-flower-normal": {
+          "admitted": 35,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-flower-hard": {
+          "admitted": 35,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-flower-expert": {
+          "admitted": 65,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-flower-master": {
+          "admitted": 38,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-flower-nightmare": {
+          "admitted": 285,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-flower-hell1": {
+          "admitted": 232,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-flower-hell2": {
+          "admitted": 80,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-wordoku-veryEasy": {
+          "admitted": 31,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-wordoku-easy": {
+          "admitted": 36,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-wordoku-normal": {
+          "admitted": 37,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-wordoku-hard": {
+          "admitted": 32,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-wordoku-expert": {
+          "admitted": 33,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-wordoku-master": {
+          "admitted": 33,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-wordoku-nightmare": {
+          "admitted": 41,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-wordoku-hell1": {
+          "admitted": 74,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-wordoku-hell2": {
+          "admitted": 87,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "Q-merge": {
+          "admitted": 300,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "Q-identity": {
+          "admitted": 120,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "Q-verify": {
+          "admitted": 60,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        }
+      }
     }
   },
-  "updated": "2026-11-28, T22a"
+  "updated": "2026-11-28, Q-IG5-12 approval"
 }
