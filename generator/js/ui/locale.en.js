@@ -660,6 +660,7 @@
       'cleared.',
     'fullGrid.restart_other': 'Too many dead ends ({backtracks} of {limit}): restart {restart}, {count} ' +
       'cells cleared.',
+    'fullGrid.limit': 'Work limit reached after {backtracks} dead ends.',
     'fullGrid.end': 'The full grid is complete.',
 
     'extraStructure.start': 'Building the extra structure: {variantId}.',
@@ -777,6 +778,8 @@
       'address.',
     'error.fullGrid.invalidFixedCells': 'The fixed cells of the board contradict each other.',
     'error.fullGrid.unsatisfiable': 'No solution exists for the board of {variantId}.',
+    'error.fullGrid.workLimit': 'The search for a complete grid of {variantId} reached its work limit. ' +
+      'Try another seed.',
     'error.killer.sliceExpired': 'The cage search ran out of its time slice.',
     'error.model.invalidSpec': 'The definition of the board is not valid.',
     'error.pipeline.invalidOption': 'The option "{option}" is not valid.',

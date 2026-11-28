@@ -479,6 +479,134 @@
     });
   });
 
+  describe('full grid: the bounded tail (tail: luby)', function () {
+    var TAIL_SEEDS = 20;
+    var small = { fastSeed: false, restartThreshold: 1, maxRestarts: 1, workCeiling: 5, tail: 'luby' };
+    var board16 = SG.fixtures.models.boxGrid('tail16', 4, 4);
+
+    function outcome(model, seed, options) {
+      try {
+        return { grid: generate(model, seed, null, options) };
+      } catch (e) {
+        if (!(e instanceof SG.errors.GenerationError)) throw e;
+        return { code: e.code };
+      }
+    }
+
+    it('luby gives the standard schedule', function () {
+      var seq = [];
+      for (var k = 1; k <= 15; k++) seq.push(SG.fullGrid.luby(k));
+      expect(seq).toEqual([1, 1, 2, 1, 1, 2, 4, 1, 1, 2, 1, 1, 2, 4, 8]);
+      expect(SG.fullGrid.luby(Math.pow(2, 32) - 1)).toBe(Math.pow(2, 31));
+    });
+
+    it('luby refuses what is not a positive safe integer', function () {
+      [0, 1.5, Math.pow(2, 53)].forEach(function (bad) {
+        expectCode(function () { SG.fullGrid.luby(bad); }, 'digger.invalidOption');
+      });
+    });
+
+    it('the tail leaves a grid found within its restarts unchanged', function () {
+      ['classic9', 'jigsaw9', 'samurai'].forEach(function (id) {
+        if (!SG.variants.has(id)) SG.test.skip('the variant ' + id + ' is not loaded');
+        var model = SG.variants.get(id).build({}, SG.rng.create(1));
+        for (var s = 1; s <= 5; s++) {
+          var plainStats = {};
+          var tailStats = {};
+          var plain = generate(model, s, null, { stats: plainStats });
+          var tailed = generate(model, s, null, { stats: tailStats, tail: 'luby' });
+          expect(tailed).toEqual(plain);
+          expect(tailStats).toEqual(plainStats);
+        }
+      });
+    });
+
+    it('a small ceiling ends with workLimit, never more than C', function () {
+      for (var s = 1; s <= TAIL_SEEDS; s++) {
+        var stats = {};
+        var result = outcome(board16, s, Object.assign({ stats: stats }, small));
+        if (result.code === undefined) expect(SG.model.isSolution(board16, result.grid)).toBe(true);
+        else expect(result.code).toBe('fullGrid.workLimit');
+        expect(stats.backtracks).toBeLessThanOrEqual(5);
+      }
+    });
+
+    it('the ceiling is exact for a search that never finds a grid', function () {
+      var original = SG.dfs.searchFrom;
+      var limits = [];
+      var stats = {};
+      SG.dfs.searchFrom = function (m, state, options) {
+        limits.push(options.maxBacktracks);
+        return { found: 0, solution: null, backtracks: options.maxBacktracks + 1, aborted: true };
+      };
+      try {
+        expectCode(function () {
+          generate(SG.classicModel.build(4), 1, null, Object.assign({ stats: stats }, small));
+        }, 'fullGrid.workLimit');
+      } finally {
+        SG.dfs.searchFrom = original;
+      }
+      expect(limits).toEqual([1, 1, 0]);
+      expect(stats.backtracks).toBe(5);
+    });
+
+    it('a completed search without a grid stays unsatisfiable', function () {
+      var model = SG.model.create({
+        variantId: 'k4-two-digits',
+        digits: 2,
+        units: [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2]],
+        layout: { rows: 2, cols: 2, cellRow: [0, 0, 1, 1], cellCol: [0, 1, 0, 1], cellRegion: [0, 0, 0, 0] }
+      });
+      expectCode(function () { generate(model, 1, null, { tail: 'luby' }); }, 'fullGrid.unsatisfiable');
+    });
+
+    it('the tail with a trace gives the same outcome', function () {
+      for (var s = 1; s <= TAIL_SEEDS; s++) {
+        var out = [];
+        var emitter = SG.events.createEmitter('full', function (e) { out.push(e); });
+        var plain = outcome(board16, s, Object.assign({}, small));
+        var traced = outcome(board16, s, Object.assign({ emit: emitter }, small));
+        expect(traced.code).toBe(plain.code);
+        if (plain.grid !== undefined) expect(traced.grid).toEqual(plain.grid);
+        var keys = out.map(function (e) { return e.i18nKey; });
+        if (plain.code === 'fullGrid.workLimit') {
+          expect(keys.indexOf('fullGrid.limit')).toBeGreaterThan(-1);
+        } else {
+          expect(keys.indexOf('fullGrid.limit')).toBe(-1);
+        }
+        out.filter(function (e) { return e.i18nKey === 'fullGrid.restart'; }).forEach(function (e) {
+          expect(e.i18nArgs.limit).toBeLessThanOrEqual(4);
+        });
+      }
+    });
+
+    it('the limit step is emitted before workLimit is thrown', function () {
+      var original = SG.dfs.searchFrom;
+      var out = [];
+      var emitter = SG.events.createEmitter('summary', function (e) { out.push(e); });
+      SG.dfs.searchFrom = function (m, state, options) {
+        return { found: 0, solution: null, backtracks: options.maxBacktracks + 1, aborted: true };
+      };
+      try {
+        expectCode(function () {
+          generate(SG.classicModel.build(4), 1, null, Object.assign({ emit: emitter }, small));
+        }, 'fullGrid.workLimit');
+      } finally {
+        SG.dfs.searchFrom = original;
+      }
+      var limits = out.filter(function (e) { return e.i18nKey === 'fullGrid.limit'; });
+      expect(limits).toHaveLength(1);
+      expect(limits[0].i18nArgs.backtracks).toBe(5);
+    });
+
+    it('bounded-mode inputs are checked', function () {
+      [{ restartThreshold: 0 }, { maxRestarts: -1 }, { workCeiling: 1.5 }, { tail: 'x' }].forEach(function (bad) {
+        expectCode(function () { generate(model9, 1, null, Object.assign({}, small, bad)); },
+          'digger.invalidOption');
+      });
+    });
+  });
+
   describe('full grid: larger boards (12 and 16 digits)', function () {
     [['mega12-like', 3, 4], ['mega16-like', 4, 4]].forEach(function (spec) {
       var model = SG.fixtures.models.boxGrid(spec[0], spec[1], spec[2]);

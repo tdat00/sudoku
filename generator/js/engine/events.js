@@ -800,7 +800,7 @@
    * `args`). Per step:
    *  - 1 configure: start, config, end.
    *  - 2 buildModel: start, model, spec, traceDowngraded, end.
-   *  - 3 fullGrid: start, clear, fixed, seed, place, conflict, backtrack, restart, end.
+   *  - 3 fullGrid: start, clear, fixed, seed, place, conflict, backtrack, restart, limit, end.
    *  - 4 extraStructure: start, none, built, end.
    *  - 5 dig: start, restore, pass.start, skip, try, accept, reject, keep, pass.end, verify, unsound, end,
    *    and `metric` events.
@@ -838,6 +838,7 @@
       ['cell', 'value', 'depth', 'cleared'], ['cells']),
     entry('micro', 'fullGrid', 'progress', 'fullGrid.restart', 'full',
       ['restart', 'backtracks', 'limit', 'count'], ['cells']),
+    entry('step', 'fullGrid', 'progress', 'fullGrid.limit', 'summary', ['backtracks']),
     entry('step', 'fullGrid', 'end', 'fullGrid.end', 'off'),
 
     entry('step', 'extraStructure', 'start', 'extraStructure.start', 'off', ['attempt', 'variantId']),

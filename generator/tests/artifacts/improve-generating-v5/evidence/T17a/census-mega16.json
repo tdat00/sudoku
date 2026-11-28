@@ -1,0 +1,14 @@
+{
+  "variant": "mega16",
+  "sources": {
+    "a": "372112c8",
+    "b": "tree"
+  },
+  "forks": 628,
+  "models": 314,
+  "equal": true,
+  "firstDifferences": [],
+  "maxRestarts": 1,
+  "maxBacktracks": 402,
+  "tailForks": 0
+}

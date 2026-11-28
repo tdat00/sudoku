@@ -19,8 +19,8 @@ const instrumentation = require('./instrument.cjs');
 
 const QUALIFICATION = path.join(loader.REPO, 'docs', 'difficulty-v3', 'evidence', 'MS18c', 'merge',
   'qualification-v3.json');
-// The tail option of SG.fullGrid.generate exists from T17a on; T17a sets this to true with the option.
-const TAIL_SUPPORTED = false;
+// The tail option of SG.fullGrid.generate exists from T17a on.
+const TAIL_SUPPORTED = true;
 const USAGE = 'usage: node census-child.cjs --source=tree|<commit> --variant=<id> [--tail=luby]';
 
 function sha(text) {

@@ -167,13 +167,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 11:06 +07:00 → 11:47 +07:00, 41 min (developer reported 11:05–11:36) |
+| Waiting for rulings | about 28 min (Q1, Q2 sent to SA-Opus 11:12, ruling relayed about 11:40) |
+| Agent id, model | `02797bb3-b2ff-4f25-ba22-04b7254585b3`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 76 calls; 9,197,034 input, 44,382 output, 8,882,230 cache-read |
+| AI credits | 211.90 |
+| Questions and rulings | Q1 (FMT on pre-existing over-length locale lines): (c), implemented in the tool — the length limit applies only to lines the feature added or changed (against 372112c8) and to new files; check-list 4.2 amended. Q2 (stale selftest case c): (b) — selftest.cjs added to the allowlist, step 7 uses --tail=bogus and /--tail must be luby/. Deviation (fullGrid.limit emitted whatever stepEvents is; extra mocked test) accepted. Pack amendment 0c722cce |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 54 paths`; `VERIFY-T17a-H520-T17a-merge` all 520 unchanged; `selftest.cjs --part=c` `selftest c ok`; `VERIFY-G-T17a` 8 shards 0 failed (2444, 59, 159, 108, 1826, 75, 160, 70), 479.4 s; `VERIFY-P-T17a` 3014 passed, 109.7 s; FMT `format ok: 1053 files` |
+| Commit | the commit "improve-generating-v5 T17a: S7-tail: the bounded full-grid tail" |
+| Issues and named items | None new. Developer gaps: every census variant shows tailForks 0 (no MS18c fork reaches restart 50; grid identity proven by absence, past-50 behaviour by unit tests); the census-child.cjs "reserved for T17a" refusal is now unreachable; T17b decides who shows fullGrid.limit in the pipeline. Unnamed additions accepted: MIN_WORK_CEILING constant and checkSafeInteger helper (they carry the task formula). Allowance: CENSUS-T17a 64.9 s of 580; H520-T17a 274.3 of 750 |

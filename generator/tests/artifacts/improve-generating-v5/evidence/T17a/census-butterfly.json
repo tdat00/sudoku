@@ -1,0 +1,14 @@
+{
+  "variant": "butterfly",
+  "sources": {
+    "a": "372112c8",
+    "b": "tree"
+  },
+  "forks": 1216,
+  "models": 304,
+  "equal": true,
+  "firstDifferences": [],
+  "maxRestarts": 0,
+  "maxBacktracks": 344,
+  "tailForks": 0
+}

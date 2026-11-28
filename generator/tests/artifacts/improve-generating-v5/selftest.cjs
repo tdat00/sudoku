@@ -1045,9 +1045,9 @@ function caseTimingArguments() {
     ['--kernel=SMOKE', '--block=classic9/nightmare:1-2', '--reference=r', '--out=x']), null);
   assert(smoke.length === 2 && smoke[0].seed === 1 && smoke[1].seed === 3781267577, 'the two smoke seeds');
   const refused = childProcess.spawnSync(process.execPath,
-    [path.join(__dirname, 'lib', 'census-child.cjs'), '--source=tree', '--variant=jigsaw9', '--tail=luby'],
+    [path.join(__dirname, 'lib', 'census-child.cjs'), '--source=tree', '--variant=jigsaw9', '--tail=bogus'],
     { cwd: loader.REPO, encoding: 'utf8' });
-  assert(refused.status === 1 && /reserved for T17a/.test(refused.stderr), 'the tail option is refused before T17a');
+  assert(refused.status === 1 && /--tail must be luby/.test(refused.stderr), 'an unknown tail is refused');
   pass('timing arguments: block size, seeds, kernel names, smoke seeds, the tail option');
 }
 

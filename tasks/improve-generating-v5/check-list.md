@@ -48,7 +48,7 @@ named dependency or approval is in place.
 - [x] T14c Admission report (depends on: T14b; ends with a stop for the SAs' admission rulings): [`T14c-admission-report.md`](T14c-admission-report.md)
 - [x] T15 Solver hooks `onStep`, `stopBefore`, status `'aborted'` (depends on: T14c): [`T15-solver-hooks.md`](T15-solver-hooks.md)
 - [x] T16 B1 on the version-2 path (depends on: T15): [`T16-b1-bounded-gate.md`](T16-b1-bounded-gate.md)
-- [ ] T17a S7-tail: the bounded full-grid tail (depends on: T16): [`T17a-s7-tail-full-grid.md`](T17a-s7-tail-full-grid.md)
+- [x] T17a S7-tail: the bounded full-grid tail (depends on: T16): [`T17a-s7-tail-full-grid.md`](T17a-s7-tail-full-grid.md)
 - [ ] T17b S7-tail: grid retries and skipped attempts on the version-2 path (depends on: T17a): [`T17b-s7-tail-digger.md`](T17b-s7-tail-digger.md)
 - [ ] T18a Version-2 activation and the change report (depends on: T17b; ends with a stop for the pack author's artifact list): [`T18a-version2-activation.md`](T18a-version2-activation.md)
 - [ ] T18b Artifact refresh as listed (depends on: T18a and the pack author's list `tasks/improve-generating-v5/T18-artifact-list.md`): [`T18b-artifact-refresh.md`](T18b-artifact-refresh.md)
@@ -438,7 +438,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 | T14c | 2026-11-28 09:07 | 2026-11-28 09:30 | 23 min | 141.61 | see git log (improve-generating-v5 T14c) |
 | T15 | 2026-11-28 09:33 | 2026-11-28 10:22 | 49 min | 88.20 | see git log (improve-generating-v5 T15) |
 | T16 | 2026-11-28 10:24 | 2026-11-28 11:13 | 49 min | 351.26 | see git log (improve-generating-v5 T16) |
-| T17a | | | | | |
+| T17a | 11:06 | 11:47 | 41 min | 211.90 | see git log (improve-generating-v5 T17a) |
 | T17b | | | | | |
 | T18a | | | | | |
 | T18b | | | | | |

@@ -1,0 +1,14 @@
+{
+  "variant": "flower",
+  "sources": {
+    "a": "372112c8",
+    "b": "tree"
+  },
+  "forks": 616,
+  "models": 308,
+  "equal": true,
+  "firstDifferences": [],
+  "maxRestarts": 0,
+  "maxBacktracks": 682,
+  "tailForks": 0
+}

@@ -1,0 +1,14 @@
+{
+  "variant": "classic9",
+  "sources": {
+    "a": "372112c8",
+    "b": "tree"
+  },
+  "forks": 2448,
+  "models": 306,
+  "equal": true,
+  "firstDifferences": [],
+  "maxRestarts": 0,
+  "maxBacktracks": 7,
+  "tailForks": 0
+}

@@ -640,6 +640,7 @@
     'fullGrid.restart_one': 'Quá nhiều ngõ cụt ({backtracks}/{limit}): làm lại lần {restart}, xóa {count} ô.',
     'fullGrid.restart_other': 'Quá nhiều ngõ cụt ({backtracks}/{limit}): làm lại lần {restart}, xóa ' +
       '{count} ô.',
+    'fullGrid.limit': 'Đã chạm giới hạn công việc sau {backtracks} ngõ cụt.',
     'fullGrid.end': 'Lưới đầy đủ đã hoàn tất.',
 
     'extraStructure.start': 'Đang dựng cấu trúc phụ: {variantId}.',
@@ -758,6 +759,8 @@
     'error.exchange.invalidUrl': 'Địa chỉ của trình chơi không hợp lệ. Cần một địa chỉ http hoặc https.',
     'error.fullGrid.invalidFixedCells': 'Các ô cố định của bàn cờ mâu thuẫn với nhau.',
     'error.fullGrid.unsatisfiable': 'Bàn cờ {variantId} không có lời giải nào.',
+    'error.fullGrid.workLimit': 'Việc tìm lưới đầy đủ cho {variantId} đã chạm giới hạn công việc. ' +
+      'Hãy thử seed khác.',
     'error.killer.sliceExpired': 'Việc tìm lồng đã hết khoảng thời gian được cấp.',
     'error.model.invalidSpec': 'Định nghĩa của bàn cờ không hợp lệ.',
     'error.pipeline.invalidOption': 'Tùy chọn “{option}” không hợp lệ.',
