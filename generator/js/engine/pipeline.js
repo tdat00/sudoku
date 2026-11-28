@@ -170,7 +170,10 @@
   // To keep the time between slices out of the run, pass `budget` and `now` from an active clock
   // (`SG.budget.createClock`) that the scheduler resumes before and pauses after each slice. options: now
   // (clock of event times, step timings and elapsed time; default performance.now), cooperative (default
-  // true; false = never yield), metricIntervalMs (throttle of `metric` events, default 50 ms of `now`).
+  // true; false = never yield), metricIntervalMs (throttle of `metric` events, default 50 ms of `now`),
+  // onCheckpoint (a function, else 'pipeline.invalidOption': it gets `{ quality, origin, result }` for every
+  // completely rated, unique candidate of the run, `result` an owned PuzzleResult-shaped copy without
+  // timings and work; see `SG.digger.generate` and `compareCheckpoints`; it changes nothing of the run).
   function* runSteps(config, emit, budget, options) {
     options = options || {};
     const clock = typeof options.now === 'function' ? options.now : now;
@@ -186,14 +189,18 @@
     const limit = budget || null;
     const stage = SG.digger.createStageSteps(em, { budget: limit, now: clock, cooperative: coop });
     try {
-      return yield* executeSteps(config, em, owned, limit, stage, startedAt, clock, coop);
+      const onCheckpoint = options.onCheckpoint;
+      if (onCheckpoint !== undefined && typeof onCheckpoint !== 'function') {
+        throw fail('pipeline.invalidOption', { option: 'onCheckpoint', value: String(onCheckpoint) });
+      }
+      return yield* executeSteps(config, em, owned, limit, stage, startedAt, clock, coop, onCheckpoint);
     } catch (err) {
       em.error(stage.current || 'pipeline', err);
       throw err;
     }
   }
 
-  function* executeSteps(config, em, owned, budget, stage, startedAt, clock, coop) {
+  function* executeSteps(config, em, owned, budget, stage, startedAt, clock, coop, onCheckpoint) {
     const warnings = [];
     let cfg = null;
     let def = null;
@@ -254,7 +261,7 @@
       scope.metrics = { cells: model.cellCount, units: model.units.length };
     });
 
-    const puzzle = yield* SG.digger.generateSteps(model, cfg.difficulty, rng, {
+    const digOptions = {
       symmetry: cfg.symmetry,
       order: cfg.digOrder,
       maxAttempts: cfg.maxAttempts,
@@ -266,7 +273,33 @@
       strategy: strategy,
       strategyId: def.digStrategy || 'cells',
       generatorVersion: cfg.generatorVersion
-    });
+    };
+    if (onCheckpoint !== undefined) {
+      digOptions.onCheckpoint = function (cp) {
+        onCheckpoint({
+          quality: cp.quality,
+          origin: { attempt: cp.attempt, sourceRank: cp.sourceRank, ordinal: cp.ordinal },
+          result: {
+            model: cp.puzzle.model,
+            givens: cp.puzzle.givens,
+            solution: cp.puzzle.solution,
+            rating: cp.puzzle.rating,
+            exact: cp.puzzle.exact,
+            generatorVersion: cfg.generatorVersion,
+            timed: false,
+            seed: cfg.seed,
+            config: JSON.parse(JSON.stringify(cfg)),
+            timings: undefined,
+            attempts: cp.attempt,
+            warnings: warnings.concat(cp.puzzle.warnings),
+            digLog: cp.puzzle.log,
+            work: undefined,
+            target: cp.puzzle.target
+          }
+        });
+      };
+    }
+    const puzzle = yield* SG.digger.generateSteps(model, cfg.difficulty, rng, digOptions);
 
     const elapsedMs = clock() - startedAt;
     const result = {
@@ -419,6 +452,15 @@
     };
   }
 
+  // Orders two checkpoints (`{ quality, origin: { attempt, sourceRank, ordinal } }`): a negative number when
+  // `a` is better (lower quality first, then attempt, source rank and ordinal), 0 when equal.
+  function compareCheckpoints(a, b) {
+    if (a.quality !== b.quality) return a.quality - b.quality;
+    if (a.origin.attempt !== b.origin.attempt) return a.origin.attempt - b.origin.attempt;
+    if (a.origin.sourceRank !== b.origin.sourceRank) return a.origin.sourceRank - b.origin.sourceRank;
+    return a.origin.ordinal - b.origin.ordinal;
+  }
+
   const pipeline = {
     STEPS: STEPS,
     DEFAULT_MAX_ATTEMPTS: DEFAULT_MAX_ATTEMPTS,
@@ -430,6 +472,7 @@
     normalizeConfig: normalizeConfig,
     run: run,
     runSteps: runSteps,
+    compareCheckpoints: compareCheckpoints,
     toWire: toWire,
     fromWire: fromWire
   };

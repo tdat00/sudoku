@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "regression-hashes",
+  "sourceHash": "44c4c4cd314de6102810522c6059a52ec3dbcc5b4fb59084b43e5745188fc421",
+  "manifestHash": "b022818aa3fb6736595d5280e80e9e3320e0fca83c1658e18ea8fcacef094304",
+  "node": "v26.13.0",
+  "commit": "8d5780fa15a3e7e237852cd33b20dc0b48ca406a",
+  "dirty": true,
+  "generatedAt": "2026-11-28T07:13:48.037Z",
+  "argv": ["--hash-key=killer/hard","--hash-record=tests/artifacts/improve-generating-v5/evidence/T19a/h520/killer-hard.json"],
+  "records": [
+    {"key":"killer/hard#1","variant":"killer","level":"hard","seed":1,"hash":"3ebeef31b34a35cd","ms":7036,"overrides":["killer:hard"]},
+    {"key":"killer/hard#2","variant":"killer","level":"hard","seed":2,"hash":"6ba5d6665fa90f42","ms":6296,"overrides":["killer:hard"]},
+    {"key":"killer/hard#3","variant":"killer","level":"hard","seed":3,"hash":"c48225dfed2eccdb","ms":5406,"overrides":["killer:hard"]},
+    {"key":"killer/hard#5","variant":"killer","level":"hard","seed":5,"hash":"f29839e4029eb9c8","ms":6480,"overrides":["killer:hard"]},
+    {"key":"killer/hard#8","variant":"killer","level":"hard","seed":8,"hash":"45e0878d343f0811","ms":7593,"overrides":["killer:hard"]},
+    {"key":"killer/hard#13","variant":"killer","level":"hard","seed":13,"hash":"25197193440b59df","ms":6044,"overrides":["killer:hard"]},
+    {"key":"killer/hard#21","variant":"killer","level":"hard","seed":21,"hash":"910dd7a96f77fe35","ms":6298,"overrides":["killer:hard"]},
+    {"key":"killer/hard#34","variant":"killer","level":"hard","seed":34,"hash":"79aeeefba7f3d077","ms":7352,"overrides":["killer:hard"]},
+    {"key":"killer/hard#55","variant":"killer","level":"hard","seed":55,"hash":"6bdea7abf96ae5f7","ms":7829,"overrides":["killer:hard"]},
+    {"key":"killer/hard#89","variant":"killer","level":"hard","seed":89,"hash":"6acbbdd97936928d","ms":7188,"overrides":["killer:hard"]},
+    {"key":"killer/hard#144","variant":"killer","level":"hard","seed":144,"hash":"3f4c9bcd90045409","ms":7139,"overrides":["killer:hard"]},
+    {"key":"killer/hard#233","variant":"killer","level":"hard","seed":233,"hash":"8125d02969965045","ms":5861,"overrides":["killer:hard"]},
+    {"key":"killer/hard#377","variant":"killer","level":"hard","seed":377,"hash":"aba201f7e7b2ffcb","ms":7473,"overrides":["killer:hard"]},
+    {"key":"killer/hard#610","variant":"killer","level":"hard","seed":610,"hash":"9fab0bacd7a2fee8","ms":6192,"overrides":["killer:hard"]},
+    {"key":"killer/hard#987","variant":"killer","level":"hard","seed":987,"hash":"0e4c9ada552b858e","ms":6897,"overrides":["killer:hard"]},
+    {"key":"killer/hard#1597","variant":"killer","level":"hard","seed":1597,"hash":"e4a84af6314fd34a","ms":7467,"overrides":["killer:hard"]},
+    {"key":"killer/hard#2584","variant":"killer","level":"hard","seed":2584,"hash":"bfefdca26b175dd6","ms":6651,"overrides":["killer:hard"]},
+    {"key":"killer/hard#4181","variant":"killer","level":"hard","seed":4181,"hash":"30fde1e1bc69becd","ms":6243,"overrides":["killer:hard"]},
+    {"key":"killer/hard#6765","variant":"killer","level":"hard","seed":6765,"hash":"744737bca394c788","ms":5789,"overrides":["killer:hard"]},
+    {"key":"killer/hard#10946","variant":"killer","level":"hard","seed":10946,"hash":"47d25178effcb3a4","ms":6830,"overrides":["killer:hard"]}
+  ]
+}

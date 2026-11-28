@@ -185,13 +185,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 13:48 +07:00 → 14:32 +07:00, 44 min (developer reported 13:48:05–14:20:04) |
+| Waiting for rulings | none |
+| Agent id, model | `a37f0a87-a046-4b30-8ff1-fc3aaa92f1ac`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 72 calls; 8,887,952 input, 42,763 output, 8,711,390 cache-read |
+| AI credits | 174.01 |
+| Questions and rulings | none |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 49 paths`; `VERIFY-T19a-SELFTEST-T19a` `selftest j ok`; `VERIFY-T19a-E0-T19a-cmp` `E0 EQUAL 55 keys`; `VERIFY-T19a-H520-T19a-merge` all 520 unchanged; `VERIFY-G-T19a` 8 shards 0 failed (2444, 59, 159, 108, 1836, 75, 167, 70), 486 s; `VERIFY-P-T19a` 3014 passed, 109.9 s; FMT ok |
+| Commit | the commit "improve-generating-v5 T19a: Validated checkpoints: the producer" |
+| Issues and named items | None new. 1,559 checkpoints over 55 E0 requests with listeners, E0 EQUAL. Developer notes: diagnostics.checkpoints is never compared (compare.cjs untouched); H520 runs without listeners, so the listener evidence is E0; the rank-0 ordinal check held on classic9/hard seed 7 only. Allowance: E0-T19a 494.4 s of 1,470; H520-T19a 291.7 of 870 |

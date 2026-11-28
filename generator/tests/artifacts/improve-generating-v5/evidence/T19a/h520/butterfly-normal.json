@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "regression-hashes",
+  "sourceHash": "44c4c4cd314de6102810522c6059a52ec3dbcc5b4fb59084b43e5745188fc421",
+  "manifestHash": "b022818aa3fb6736595d5280e80e9e3320e0fca83c1658e18ea8fcacef094304",
+  "node": "v26.13.0",
+  "commit": "8d5780fa15a3e7e237852cd33b20dc0b48ca406a",
+  "dirty": true,
+  "generatedAt": "2026-11-28T07:16:48.602Z",
+  "argv": ["--hash-key=butterfly/normal","--hash-record=tests/artifacts/improve-generating-v5/evidence/T19a/h520/butterfly-normal.json"],
+  "records": [
+    {"key":"butterfly/normal#1","variant":"butterfly","level":"normal","seed":1,"hash":"d90cdd3552337f59","ms":76,"overrides":[]},
+    {"key":"butterfly/normal#2","variant":"butterfly","level":"normal","seed":2,"hash":"7a94e011a87fdc5d","ms":39,"overrides":[]},
+    {"key":"butterfly/normal#3","variant":"butterfly","level":"normal","seed":3,"hash":"a968f74fca20834b","ms":1068,"overrides":[]},
+    {"key":"butterfly/normal#5","variant":"butterfly","level":"normal","seed":5,"hash":"69efd16ff1dd2d8b","ms":91,"overrides":[]},
+    {"key":"butterfly/normal#8","variant":"butterfly","level":"normal","seed":8,"hash":"906a5592a83a0d36","ms":170,"overrides":[]},
+    {"key":"butterfly/normal#13","variant":"butterfly","level":"normal","seed":13,"hash":"b45089011ed8de0d","ms":181,"overrides":[]},
+    {"key":"butterfly/normal#21","variant":"butterfly","level":"normal","seed":21,"hash":"3ba9f2026059a496","ms":66,"overrides":[]},
+    {"key":"butterfly/normal#34","variant":"butterfly","level":"normal","seed":34,"hash":"3c2344ed83a6fb51","ms":221,"overrides":[]},
+    {"key":"butterfly/normal#55","variant":"butterfly","level":"normal","seed":55,"hash":"5952f46a00628fde","ms":36,"overrides":[]},
+    {"key":"butterfly/normal#89","variant":"butterfly","level":"normal","seed":89,"hash":"a91195c46f34c300","ms":207,"overrides":[]},
+    {"key":"butterfly/normal#144","variant":"butterfly","level":"normal","seed":144,"hash":"6d3d197dddd10e11","ms":712,"overrides":[]},
+    {"key":"butterfly/normal#233","variant":"butterfly","level":"normal","seed":233,"hash":"6abd8b19b72a3e35","ms":245,"overrides":[]},
+    {"key":"butterfly/normal#377","variant":"butterfly","level":"normal","seed":377,"hash":"5b5c80220693f996","ms":58,"overrides":[]},
+    {"key":"butterfly/normal#610","variant":"butterfly","level":"normal","seed":610,"hash":"4cb84b28fd608b3c","ms":409,"overrides":[]},
+    {"key":"butterfly/normal#987","variant":"butterfly","level":"normal","seed":987,"hash":"06fd8974a3e39bb0","ms":50,"overrides":[]},
+    {"key":"butterfly/normal#1597","variant":"butterfly","level":"normal","seed":1597,"hash":"1bf06aee594aaaca","ms":456,"overrides":[]},
+    {"key":"butterfly/normal#2584","variant":"butterfly","level":"normal","seed":2584,"hash":"81465f298bc85355","ms":90,"overrides":[]},
+    {"key":"butterfly/normal#4181","variant":"butterfly","level":"normal","seed":4181,"hash":"2726b974691b9950","ms":271,"overrides":[]},
+    {"key":"butterfly/normal#6765","variant":"butterfly","level":"normal","seed":6765,"hash":"09bc863295882686","ms":32,"overrides":[]},
+    {"key":"butterfly/normal#10946","variant":"butterfly","level":"normal","seed":10946,"hash":"30c22595f31fc269","ms":1773,"overrides":[]}
+  ]
+}

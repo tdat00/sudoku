@@ -10,6 +10,7 @@
  *   node selftest.cjs --part=g   the admission profile: list, patches, hooks, blocks (T14b)
  *   node selftest.cjs --part=h   the admission report: bound, verdict classes, evidence rules (T14c)
  *   node selftest.cjs --part=i   the B1 soundness counter and its check (T16)
+ *   node selftest.cjs --part=j   the checkpoint diagnostics of a record (T19a)
  * It generates no puzzle and runs no request on the real engine. Prints one `ok: <case>` line per case and
  * `selftest <part> ok` when every case has its verdict; the first failing case stops it with exit 1.
  */
@@ -2232,6 +2233,51 @@ function mainI() {
   process.stdout.write('selftest i ok\n');
 }
 
+// ---- part j: the checkpoint diagnostics of a record (T19a, file-only) ----
+
+function jFile(edit) {
+  const file = JSON.parse(bArm([])[0].text);
+  file.recorder = { generatorVersion: null, soundness: false, checkpoints: true };
+  file.requests = KEYS.map((key) => bOk(key, 2, (request) => {
+    request.diagnostics.checkpoints = { count: 3, best: { quality: 0.5, origin: { attempt: 1, sourceRank: 0, ordinal: 2 } } };
+  }));
+  if (edit !== undefined) edit(file);
+  return file;
+}
+
+function caseCheckpointDiagnostics() {
+  assert(instrumentation.validateRecordFile(jFile()) === true, 'a record with diagnostics.checkpoints validates');
+  const none = jFile((file) => { file.requests[0].diagnostics.checkpoints = { count: 0, best: null }; });
+  assert(instrumentation.validateRecordFile(none) === true, 'a request without a checkpoint validates');
+  const outside = jFile();
+  outside.requests[0].checkpoints = outside.requests[0].diagnostics.checkpoints;
+  delete outside.requests[0].diagnostics.checkpoints;
+  expectThrows(() => instrumentation.validateRecordFile(outside), /^requests\[0\]\.checkpoints: /,
+    'the field beside diagnostics');
+  const inResult = jFile();
+  inResult.requests[1].result.checkpoints = inResult.requests[1].diagnostics.checkpoints;
+  expectThrows(() => instrumentation.validateRecordFile(inResult), /^requests\[1\]\.result\.checkpoints: /,
+    'the field inside result');
+  expectThrows(() => instrumentation.validateRecordFile(jFile((file) => { file.recorder.checkpoints = false; })),
+    /^requests\[0\]\.diagnostics\.checkpoints: needs recorder\.checkpoints true$/, 'the data without the flag');
+  expectThrows(() => instrumentation.validateRecordFile(jFile((file) => {
+    file.requests[2].diagnostics.checkpoints.extra = 1;
+  })), /^requests\[2\]\.diagnostics\.checkpoints\.extra: /, 'a field the schema does not have');
+  expectThrows(() => instrumentation.validateRecordFile(jFile((file) => {
+    file.requests[0].diagnostics.checkpoints.best.origin.sourceRank = 1.5;
+  })), /^requests\[0\]\.diagnostics\.checkpoints\.best\.origin\.sourceRank: /, 'a source rank that is not whole');
+  expectThrows(() => instrumentation.validateRecordFile(jFile((file) => {
+    file.requests[0].diagnostics.checkpoints.best = null;
+  })), /^requests\[0\]\.diagnostics\.checkpoints\.best: /, 'a count without a best');
+  pass('checkpoint diagnostics: a record with diagnostics.checkpoints validates; the field outside diagnostics, ' +
+    'without recorder.checkpoints or with another shape is rejected');
+}
+
+function mainJ() {
+  caseCheckpointDiagnostics();
+  process.stdout.write('selftest j ok\n');
+}
+
 function mainA() {
   caseFileList();
   caseProbeTable();
@@ -2249,8 +2295,8 @@ function mainA() {
 
 function main(argv) {
   const part = argv.map((a) => /^--part=(.*)$/.exec(a)).filter(Boolean).map((m) => m[1]);
-  if (part.length !== 1 || ['a', 'b', 'c', 'd', 'e', 'g', 'h', 'i'].indexOf(part[0]) === -1 || argv.length !== 1) {
-    throw new Error('usage: node selftest.cjs --part=a|b|c|d|e|g|h|i');
+  if (part.length !== 1 || ['a', 'b', 'c', 'd', 'e', 'g', 'h', 'i', 'j'].indexOf(part[0]) === -1 || argv.length !== 1) {
+    throw new Error('usage: node selftest.cjs --part=a|b|c|d|e|g|h|i|j');
   }
   if (part[0] === 'a') mainA();
   else if (part[0] === 'b') mainB();
@@ -2259,6 +2305,7 @@ function main(argv) {
   else if (part[0] === 'g') mainG();
   else if (part[0] === 'h') mainH();
   else if (part[0] === 'i') mainI();
+  else if (part[0] === 'j') mainJ();
   else mainD();
 }
 
@@ -2266,7 +2313,7 @@ if (require.main === module) {
   try {
     main(process.argv.slice(2));
   } catch (err) {
-    const part = /^--part=([abcdeghi])$/.exec(process.argv[2] || '');
+    const part = /^--part=([abcdeghij])$/.exec(process.argv[2] || '');
     process.stderr.write('selftest ' + (part === null ? '' : part[1] + ' ') + 'FAILED: ' +
       (err && err.message ? err.message : String(err)) + '\n');
     process.exitCode = 1;

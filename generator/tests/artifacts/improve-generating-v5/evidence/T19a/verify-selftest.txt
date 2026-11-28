@@ -1,0 +1,2 @@
+ok: checkpoint diagnostics: a record with diagnostics.checkpoints validates; the field outside diagnostics, without recorder.checkpoints or with another shape is rejected
+selftest j ok

@@ -1648,32 +1648,32 @@
         },
         "SELFTEST-T19a": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.1,
+          "runs": 1,
           "locked": false
         },
         "QUICK-G-T19a": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 487.1,
+          "runs": 8,
           "locked": false
         },
         "QUICK-P-T19a": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 110.7,
+          "runs": 1,
           "locked": false
         },
         "E0-T19a": {
           "admitted": 1470,
-          "used": 0,
-          "runs": 0,
+          "used": 494.365,
+          "runs": 6,
           "locked": true
         },
         "E0-T19a-cmp": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.6,
+          "runs": 1,
           "locked": false
         },
         "WINDOW-T19a": {
@@ -1684,44 +1684,44 @@
         },
         "H520-T19a": {
           "admitted": 870,
-          "used": 0,
-          "runs": 0,
+          "used": 291.717,
+          "runs": 26,
           "locked": true
         },
         "H520-T19a-merge": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.6,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T19a-SELFTEST-T19a": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.1,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T19a-E0-T19a-cmp": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.58,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T19a-H520-T19a-merge": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.58,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-G-T19a": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 486,
+          "runs": 8,
           "locked": false
         },
         "VERIFY-P-T19a": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 109.9,
+          "runs": 1,
           "locked": false
         },
         "QUICK-G-T19b": {
@@ -1943,5 +1943,5 @@
       ]
     }
   },
-  "updated": "2026-11-28, T18b"
+  "updated": "2026-11-28, T19a"
 }

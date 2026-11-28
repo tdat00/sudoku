@@ -980,4 +980,42 @@
       expect(endKeyOf('fullGrid.skipped')).toBe('fullGrid.skipped');
     });
   });
+
+  describe('digger: checkpoints (T19a)', function () {
+    function collect() {
+      var seen = [];
+      var listener = function (cp) { seen.push(cp); };
+      listener.seen = seen;
+      return listener;
+    }
+
+    it('a refused offer still counts in the keeper ordinal', function () {
+      var listener = collect();
+      function hook(h) {
+        var r = SG.difficulty.rate(h.model, Int32Array.from(h.solution));
+        function candidate(givens) {
+          return { model: h.model, givens: givens, solution: h.solution, rating: r,
+            logOf: function () { return []; } };
+        }
+        h.keeper.offer(candidate(new Int32Array(16)));
+        h.keeper.offer(candidate(Int32Array.from(h.solution)));
+      }
+      SG.digger.generate(SG.classicModel.build(4), 'veryEasy', SG.rng.create(1),
+        { maxAttempts: 1, postGenerate: hook, onCheckpoint: listener });
+      var keepers = listener.seen.filter(function (cp) { return cp.sourceRank === 1; });
+      expect(keepers.some(function (cp) { return cp.ordinal === 1; })).toBe(false);
+      expect(keepers.filter(function (cp) { return cp.ordinal === 2; }).length).toBe(1);
+    });
+
+    it('a listener that is not a function is refused', function () {
+      expectCode(function () {
+        SG.digger.generate(model4, 'veryEasy', SG.rng.create(1), { maxAttempts: 1, onCheckpoint: 1 });
+      }, 'digger.invalidOption');
+    });
+
+    it('digTriesFor is the default rule', function () {
+      expect(SG.digger.digTriesFor(SG.classicModel.build(9), 'rotational180')).toBe(12);
+      expect(SG.digger.digTriesFor(SG.classicModel.build(9), 'rotational90')).toBe(30);
+    });
+  });
 })();

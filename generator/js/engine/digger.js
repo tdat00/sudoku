@@ -705,6 +705,12 @@
   /** Symmetries with groups of more than two cells dig in coarser steps and miss a level more often. */
   const DEFAULT_DIG_TRIES_COARSE = 30;
 
+  /** The default dig samples per grid of a symmetry on a model (`generate` uses it without `digTries`). */
+  function digTriesFor(model, symmetry) {
+    return SG.symmetry.groups(model, symmetry).some(function (g) { return g.length > 2; })
+      ? DEFAULT_DIG_TRIES_COARSE : DEFAULT_DIG_TRIES;
+  }
+
   // Deterministic work caps per full-grid attempt: full ratings (all go through `rateCounted`: the sample
   // ratings, the downward refinement, the local search, a variant's structure search or tuning) and proposed
   // moves of the searches, rejected ones included. Counts, not milliseconds, so a seed never depends on the
@@ -2070,6 +2076,10 @@
   // once per attempt after the full grid with `{ model, solution, rng, level, spec, attempt, budget, emit,
   // variantId, caps, symmetry, keeper }`; `keeper` is where to offer the completely rated candidates the hook
   // meets).
+  // `onCheckpoint` (a function, else 'digger.invalidOption') is called with `{ quality, attempt, sourceRank,
+  // ordinal, puzzle }` for every completely rated, unique candidate: a dig sample (rank 0, ordinal the sample
+  // index), a candidate the keeper keeps (rank 1, ordinal the offer count of the attempt, refused offers
+  // included) and the result of the local search (rank 2, ordinal 1); `puzzle` is owned data.
   // Models are immutable, so a hook that adds structure (cages, signs) returns the new model, which replaces
   // `model` for that attempt; returning nothing keeps it. A long hook can be sliced by giving the function a
   // resumable twin `hook.steps`, a generator function with the same argument and result, used instead of the
@@ -2111,15 +2121,16 @@
     const maxAttempts = options.maxAttempts !== undefined ? options.maxAttempts
       : defaultMaxAttempts(model.cellCount);
     let digTries = options.digTries;
-    if (digTries === undefined) {
-      const coarse = SG.symmetry.groups(model, symmetry).some(function (g) { return g.length > 2; });
-      digTries = coarse ? DEFAULT_DIG_TRIES_COARSE : DEFAULT_DIG_TRIES;
-    }
+    if (digTries === undefined) digTries = digTriesFor(model, symmetry);
     if (!(Number.isInteger(maxAttempts) && maxAttempts >= 1)) {
       throw fail('digger.invalidOption', { option: 'maxAttempts', value: String(maxAttempts) });
     }
     if (!(Number.isInteger(digTries) && digTries >= 1)) {
       throw fail('digger.invalidOption', { option: 'digTries', value: String(digTries) });
+    }
+    const onCheckpoint = options.onCheckpoint;
+    if (onCheckpoint !== undefined && typeof onCheckpoint !== 'function') {
+      throw fail('digger.invalidOption', { option: 'onCheckpoint', value: String(onCheckpoint) });
     }
     const budget = options.budget || null;
     const em = SG.events.toEmitter(options.emit);
@@ -2127,6 +2138,42 @@
     const postGenerate = typeof options.postGenerate === 'function' ? options.postGenerate : null;
     // The closest completely rated candidate met besides the dig samples.
     const keeper = createKeeper(spec, level, budget);
+    let offers = 0;
+    let checkpointAttempt = 0;
+    const keeperOffer = keeper.offer;
+    keeper.offer = function (candidate) {
+      offers++;
+      const ordinal = offers;
+      const kept = keeperOffer(candidate);
+      if (kept) checkpoint(1, ordinal, keptPuzzle(keeper.best, level));
+      return kept;
+    };
+    // Hands a fully checked candidate to the listener as owned data (nothing is shared but the model).
+    function checkpoint(sourceRank, ordinal, puzzle) {
+      if (onCheckpoint === undefined || puzzle.rating.solved !== true) return;
+      const warnings = [];
+      if (!puzzle.exact) {
+        warnings.push('difficulty.approximate');
+        if (isComplete(puzzle.rating, level)) warnings.push('difficulty.shallow');
+      }
+      if (unsound || keeper.unsound) warnings.push('digger.unsoundTechnique');
+      onCheckpoint({
+        quality: qualityOf(puzzle.rating, spec, level, puzzle.model),
+        attempt: checkpointAttempt,
+        sourceRank: sourceRank,
+        ordinal: ordinal,
+        puzzle: {
+          model: puzzle.model,
+          givens: Int32Array.from(puzzle.givens),
+          solution: Int32Array.from(puzzle.solution),
+          rating: JSON.parse(JSON.stringify(puzzle.rating)),
+          exact: puzzle.exact === true,
+          log: puzzle.log ? JSON.parse(JSON.stringify(puzzle.log)) : undefined,
+          target: nullableTarget(puzzle.target),
+          warnings: warnings
+        }
+      });
+    }
     const digOptions = Object.assign({}, options, {
       spec: spec, emit: em, stage: stage, cooperative: coop, keeper: keeper
     });
@@ -2139,6 +2186,8 @@
     let unsound = false;
 
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      checkpointAttempt = attempt;
+      offers = 0;
       const caps = newCaps(options);
       work.push(caps);
       const solution = yield* stage('fullGrid', { attempt: attempt, maxAttempts: maxAttempts },
@@ -2227,6 +2276,7 @@
         samples++;
         lastSample = t;
         unsound = unsound || puzzle.unsound;
+        checkpoint(0, t, puzzle);
         const distance = qualityOf(puzzle.rating, spec, level, puzzle.model);
         if (best === null || distance < bestDistance) {
           best = puzzle;
@@ -2252,6 +2302,7 @@
           }));
         unsound = unsound || puzzle.unsound;
         searched = puzzle;
+        checkpoint(2, 1, searched);
       }
       // The closest completely rated candidate wins: a dig sample, or a candidate the searches, the
       // refinement, a variant's tuning or its structure search met on the way. The keeper meets the
@@ -2330,6 +2381,7 @@
     SHALLOW_SEARCH_RATINGS: SHALLOW_SEARCH_DEFAULT,
     SMALL_BOARD_CELLS: SMALL_BOARD_CELLS,
     defaultMaxAttempts: defaultMaxAttempts,
+    digTriesFor: digTriesFor,
     dig: dig,
     digSteps: digSteps,
     digStage: digStage,

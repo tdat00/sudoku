@@ -6,7 +6,8 @@
  * check transcript (with the work position that the probes of probes.cjs report), the Findings, the observer
  * records and a call digest; `'native'` wraps nothing. `runRequest` runs one request and returns its record;
  * `validateRecordFile` checks the closed schema `ig5-record-2` of a record file. With the `soundness` option
- * (T16) the request's `diagnostics.soundness` counts the B1 stops and their verification solves.
+ * (T16) the request's `diagnostics.soundness` counts the B1 stops and their verification solves; with the
+ * `checkpoints` request flag (T19a) its `diagnostics.checkpoints` counts the checkpoints and names the best.
  */
 
 const crypto = require('crypto');
@@ -254,7 +255,31 @@ function errorOf(err) {
   return { code, message: err && err.message !== undefined ? String(err.message) : String(err) };
 }
 
-// Runs { variant, level, seed, options } on the instrumented engine and returns its request record.
+// The listener of a request recorded with checkpoints (T19a): counts them and keeps the best by the comparator of
+// the engine; its summary is `diagnostics.checkpoints`, which is never compared.
+function collectCheckpoints(SG) {
+  let count = 0;
+  let best = null;
+  return {
+    collect(checkpoint) {
+      count++;
+      if (best === null || SG.pipeline.compareCheckpoints(checkpoint, best) < 0) best = checkpoint;
+    },
+    summary() {
+      return {
+        count,
+        best: best === null ? null : {
+          quality: best.quality,
+          origin: {
+            attempt: best.origin.attempt, sourceRank: best.origin.sourceRank, ordinal: best.origin.ordinal
+          }
+        }
+      };
+    }
+  };
+}
+
+// Runs { variant, level, seed, options, checkpoints? } on the instrumented engine and returns its request record.
 function runRequest(SG, request) {
   const controller = SG.__ig5Controller;
   if (!controller) throw new Error('instrument(SG, mode) first');
@@ -264,10 +289,14 @@ function runRequest(SG, request) {
   if (requested.generatorVersion !== undefined) config.generatorVersion = requested.generatorVersion;
   const key = { variant: request.variant, level: request.level, seed: request.seed, options: requested };
   const started = performance.now();
+  let collector = null;
   try {
     const measured = controller.measure(function (budget) {
       return SG.fixtures.toolRecords.withRequestedLevel(request.variant, request.level, function () {
-        return SG.pipeline.run(config, null, budget);
+        if (request.checkpoints !== true) return SG.pipeline.run(config, null, budget);
+        collector = collectCheckpoints(SG);
+        return SG.budget.drive(SG.pipeline.runSteps(config, null, budget,
+          { cooperative: false, onCheckpoint: collector.collect }));
       });
     });
     const done = measured.value;
@@ -290,6 +319,7 @@ function runRequest(SG, request) {
     if (measured.stats !== null) Object.assign(result, measured.stats);
     const diagnostics = { wallMs: performance.now() - started };
     if (measured.soundness !== null) diagnostics.soundness = measured.soundness;
+    if (collector !== null) diagnostics.checkpoints = collector.summary();
     return {
       key,
       effective: { generatorVersion: Number.isInteger(configured) ? configured : 1 },
@@ -414,6 +444,25 @@ function validateSoundness(soundness, where) {
   }
 }
 
+function validateCheckpoints(checkpoints, where) {
+  const at = where + '.diagnostics.checkpoints';
+  closed(checkpoints, at, ['count', 'best']);
+  int(checkpoints.count, at + '.count', 0);
+  if (checkpoints.best === null) {
+    if (checkpoints.count !== 0) reject(at + '.best', 'is required when count is above 0');
+    return;
+  }
+  if (checkpoints.count === 0) reject(at + '.best', 'must be null when count is 0');
+  closed(checkpoints.best, at + '.best', ['quality', 'origin']);
+  if (!Number.isFinite(checkpoints.best.quality) || checkpoints.best.quality < 0) {
+    reject(at + '.best.quality', 'must be a number of at least 0');
+  }
+  closed(checkpoints.best.origin, at + '.best.origin', ['attempt', 'sourceRank', 'ordinal']);
+  int(checkpoints.best.origin.attempt, at + '.best.origin.attempt', 1);
+  int(checkpoints.best.origin.sourceRank, at + '.best.origin.sourceRank', 0);
+  int(checkpoints.best.origin.ordinal, at + '.best.origin.ordinal', 1);
+}
+
 function validateRequest(request, where, instrumentMode) {
   closed(request, where, ['key', 'effective', 'outcome', 'error', 'overridden', 'result', 'diagnostics']);
   closed(request.key, where + '.key', ['variant', 'level', 'seed', 'options']);
@@ -433,6 +482,7 @@ function validateRequest(request, where, instrumentMode) {
     reject(where + '.diagnostics.wallMs', 'must be a number');
   }
   if (request.diagnostics.soundness !== undefined) validateSoundness(request.diagnostics.soundness, where);
+  if (request.diagnostics.checkpoints !== undefined) validateCheckpoints(request.diagnostics.checkpoints, where);
   if (request.outcome === 'ok') {
     if (request.error !== null) reject(where + '.error', 'must be null for an ok request');
     if (request.result === null || request.result === undefined) {
@@ -492,6 +542,9 @@ function validateRecordFile(file) {
   file.requests.forEach((request, i) => {
     if (request.diagnostics.soundness !== undefined && file.recorder.soundness !== true) {
       reject('requests[' + i + '].diagnostics.soundness', 'needs recorder.soundness true');
+    }
+    if (request.diagnostics.checkpoints !== undefined && file.recorder.checkpoints !== true) {
+      reject('requests[' + i + '].diagnostics.checkpoints', 'needs recorder.checkpoints true');
     }
   });
   if (file.rebasedFrom !== undefined) validateRebasedFrom(file);

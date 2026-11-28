@@ -3273,4 +3273,155 @@
         expect(attempts('classic9', { maxAttempts: 3 }).attempts).toBe(3);
       });
   });
+
+  describe('pipeline: validated checkpoints (T19a)', function () {
+    function drive(c, opts) {
+      opts = opts || {};
+      return SG.budget.drive(P.runSteps(c, opts.emit || null, opts.budget || null,
+        Object.assign({ cooperative: false }, opts.options)));
+    }
+
+    function listen() {
+      var seen = [];
+      var listener = function (cp) { seen.push(cp); };
+      listener.seen = seen;
+      return listener;
+    }
+
+    function hard7() {
+      return { variantId: 'classic9', difficulty: 'hard', seed: 7, trace: 'off' };
+    }
+
+    function observed(c, options) {
+      var sink = [];
+      var budget = SG.budget.create({});
+      var result = drive(c, { emit: E.createEmitter('full', function (e) { sink.push(e); }), budget: budget,
+        options: options });
+      return { result: result, keys: keysOf(sink), nodes: budget.nodes };
+    }
+
+    var shared = null;
+    function plainRun() {
+      if (shared === null) {
+        var listener = listen();
+        shared = { listener: listener, run: observed(hard7(), { onCheckpoint: listener }) };
+      }
+      return shared;
+    }
+
+    it('a listener changes nothing', function () {
+      var with_ = plainRun().run;
+      var without = observed(hard7());
+      ['givens', 'solution', 'rating', 'digLog', 'work', 'warnings', 'attempts'].forEach(function (name) {
+        expect(with_.result[name]).toEqual(without.result[name]);
+      });
+      expect(with_.keys).toEqual(without.keys);
+      expect(with_.nodes).toBe(without.nodes);
+      expect(plainRun().listener.seen.length).toBeGreaterThan(0);
+    });
+
+    it('every checkpoint is complete and valid', function () {
+      var seen = plainRun().listener.seen;
+      expect(seen.length).toBeGreaterThan(0);
+      var samples = {};
+      seen.forEach(function (cp) {
+        var r = cp.result;
+        expect(r.rating.solved).toBe(true);
+        expect(SG.model.isSolution(r.model, r.solution)).toBe(true);
+        for (var i = 0; i < r.givens.length; i++) {
+          if (r.givens[i] !== 0) expect(r.givens[i]).toBe(r.solution[i]);
+        }
+        expect(Number.isInteger(cp.origin.attempt) && cp.origin.attempt >= 1).toBe(true);
+        expect([0, 1, 2]).toContain(cp.origin.sourceRank);
+        expect(Number.isInteger(cp.origin.ordinal) && cp.origin.ordinal >= 1).toBe(true);
+        expect(r.timed).toBe(false);
+        expect(r.timings).toBe(undefined);
+        expect(r.work).toBe(undefined);
+        if (cp.origin.sourceRank === 0) {
+          (samples[cp.origin.attempt] = samples[cp.origin.attempt] || []).push(cp.origin.ordinal);
+        }
+      });
+      Object.keys(samples).forEach(function (attempt) {
+        expect(samples[attempt]).toEqual(samples[attempt].map(function (_, i) { return i + 1; }));
+      });
+    });
+
+    it('a structure keeper\'s checkpoint carries its own model', function () {
+      var killer = listen();
+      drive({ variantId: 'killer', difficulty: 'easy', seed: 3, trace: 'off' }, { options: { onCheckpoint: killer } });
+      var signs = listen();
+      drive({ variantId: 'greaterThan', difficulty: 'hard', seed: 13, trace: 'off' },
+        { options: { onCheckpoint: signs } });
+      expect(killer.seen.length).toBeGreaterThan(0);
+      expect(signs.seen.length).toBeGreaterThan(0);
+      killer.seen.forEach(function (cp) {
+        expect(cp.result.model.cages.length).toBeGreaterThan(0);
+        expect(P.fromWire(P.toWire(cp.result))).toBeTruthy();
+      });
+      signs.seen.forEach(function (cp) {
+        expect(cp.result.model.inequalities.length).toBeGreaterThan(0);
+        expect(P.fromWire(P.toWire(cp.result))).toBeTruthy();
+      });
+    });
+
+    it('a delivered checkpoint is owned', function () {
+      function trimmed(cps) {
+        return cps.map(function (cp) {
+          return JSON.stringify([cp.quality, cp.origin, Array.from(cp.result.givens), cp.result.rating,
+            cp.result.digLog, cp.result.warnings]);
+        });
+      }
+      var clean = listen();
+      var cleanResult = drive(hard7(), { options: { onCheckpoint: clean } });
+      var mutated = [];
+      var mutatedResult = drive(hard7(), { options: { onCheckpoint: function (cp) {
+        if (mutated.length === 0) {
+          cp.result.givens[0] = 0;
+          cp.result.rating.score = -1;
+          if (cp.result.digLog) cp.result.digLog.push({});
+          cp.result.warnings.push('x');
+        }
+        mutated.push(cp);
+      } } });
+      expect(mutated.length).toBe(clean.seen.length);
+      expect(trimmed(mutated.slice(1))).toEqual(trimmed(clean.seen.slice(1)));
+      ['givens', 'solution', 'rating', 'digLog', 'work', 'warnings', 'attempts'].forEach(function (name) {
+        expect(mutatedResult[name]).toEqual(cleanResult[name]);
+      });
+    });
+
+    it('a nested variant option of a checkpoint is owned', function () {
+      var values = [];
+      var c = Object.assign(hard7(), { variantOptions: { nested: { value: 1 } } });
+      var result = drive(c, { options: { onCheckpoint: function (cp) {
+        values.push(cp.result.config.variantOptions.nested.value);
+        cp.result.config.variantOptions.nested.value = 2;
+      } } });
+      expect(values.length).toBeGreaterThan(0);
+      values.forEach(function (v) { expect(v).toBe(1); });
+      expect(result.config.variantOptions.nested.value).toBe(1);
+    });
+
+    it('an invalid listener takes the usual error path', function () {
+      var sink = [];
+      var em = E.createEmitter('off', function (e) { sink.push(e); });
+      expectCode(function () {
+        drive({ variantId: 'classic4', difficulty: 'veryEasy', seed: 3, trace: 'off' },
+          { emit: em, options: { onCheckpoint: 1 } });
+      }, 'pipeline.invalidOption');
+      expect(sink.length).toBe(1);
+      expect(sink[0].type).toBe('error');
+    });
+
+    it('the comparator', function () {
+      function cp(quality, attempt, sourceRank, ordinal) {
+        return { quality: quality, origin: { attempt: attempt, sourceRank: sourceRank, ordinal: ordinal } };
+      }
+      expect(P.compareCheckpoints(cp(2, 1, 0, 5), cp(1, 2, 2, 1))).toBeGreaterThan(0);
+      expect(P.compareCheckpoints(cp(1, 2, 2, 1), cp(2, 1, 0, 5))).toBeLessThan(0);
+      expect(P.compareCheckpoints(cp(1, 1, 0, 4), cp(1, 1, 1, 3))).toBeLessThan(0);
+      expect(P.compareCheckpoints(cp(1, 1, 1, 3), cp(1, 1, 0, 4))).toBeGreaterThan(0);
+      expect(P.compareCheckpoints(cp(1, 1, 1, 3), cp(1, 1, 1, 3))).toBe(0);
+    });
+  });
 })();

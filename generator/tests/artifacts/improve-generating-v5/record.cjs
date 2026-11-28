@@ -10,8 +10,9 @@
  *
  * The second form runs the one request of a difference descriptor on the source of one arm and writes the
  * calls of the descriptor's finder window (ig5-window-1). --soundness (full instrument only) re-solves every
- * solve that a B1 stop ended and counts it per request in diagnostics.soundness (T16). --checkpoints is
- * reserved for a later task.
+ * solve that a B1 stop ended and counts it per request in diagnostics.soundness (T16). --checkpoints runs every
+ * request with a checkpoint listener (T19a), which counts the checkpoints and keeps the best in
+ * diagnostics.checkpoints; the record is otherwise the same.
  */
 
 const fs = require('fs');
@@ -21,26 +22,23 @@ const instrumentation = require('./lib/instrument.cjs');
 const comparison = require('./lib/compare.cjs');
 
 const DEFAULT_CORPUS = 'generator/tests/artifacts/improve-generating-v5/manifests/corpus.json';
-const RESERVED = { checkpoints: 'T19a' };
 const WINDOW_ONLY = ['window-from', 'arm'];
-const FLAGS = ['soundness'];
+const FLAGS = ['soundness', 'checkpoints'];
 
 function usage(problem) {
   throw new Error(problem + '\nusage: node record.cjs --mode=e0|e1 --source=tree|<commit> --shard=<k>/<n> ' +
-    '--out=<file> [--instrument=full|native] [--generator-version=<n>] [--soundness] [--corpus=<path>]\n' +
+    '--out=<file> [--instrument=full|native] [--generator-version=<n>] [--soundness] [--checkpoints] ' +
+    '[--corpus=<path>]\n' +
     '       node record.cjs --window-from=<descriptor.json> --arm=a|b --out=<file>');
 }
 
 function parseArgs(argv) {
-  const opts = { instrument: 'full', corpus: DEFAULT_CORPUS, soundness: false };
+  const opts = { instrument: 'full', corpus: DEFAULT_CORPUS, soundness: false, checkpoints: false };
   const known = ['mode', 'source', 'instrument', 'generator-version', 'shard', 'corpus', 'out'].concat(WINDOW_ONLY);
   const given = [];
   for (const arg of argv) {
     const m = /^--([a-z-]+)(?:=(.*))?$/.exec(arg);
     if (m === null) usage('unknown argument: ' + arg);
-    if (Object.prototype.hasOwnProperty.call(RESERVED, m[1])) {
-      throw new Error('--' + m[1] + ' is reserved for ' + RESERVED[m[1]]);
-    }
     if (FLAGS.indexOf(m[1]) !== -1) {
       if (m[2] !== undefined) usage('--' + m[1] + ' takes no value');
       given.push(m[1]);
@@ -97,7 +95,6 @@ function runWindow(opts) {
   }
   const corpusText = fs.readFileSync(manifest, 'utf8');
   const plan = comparison.windowPlan(descriptor, corpusText, opts.arm);
-  if (plan.recorder.checkpoints) throw new Error('recorder.checkpoints is reserved for T19a');
   if (plan.identity.patchSha !== null) throw new Error('window source changed: the arm was recorded with patches');
   loader.checkFileList();
 
@@ -125,7 +122,8 @@ function runWindow(opts) {
   instrumentation.instrument(SG, 'full');
   const capture = comparison.attachWindowCapture(SG, plan.finder, plan.first, plan.count);
   const record = instrumentation.runRequest(SG, {
-    variant: plan.request.variant, level: plan.request.level, seed: plan.request.seed, options: plan.options
+    variant: plan.request.variant, level: plan.request.level, seed: plan.request.seed, options: plan.options,
+    checkpoints: plan.recorder.checkpoints === true
   });
 
   const file = {
@@ -181,7 +179,7 @@ function main(argv) {
   for (const request of requests) {
     const options = opts.generatorVersion === undefined ? {} : { generatorVersion: opts.generatorVersion };
     const record = instrumentation.runRequest(SG, {
-      variant: request.variant, level: request.level, seed: request.seed, options
+      variant: request.variant, level: request.level, seed: request.seed, options, checkpoints: opts.checkpoints
     });
     if (record.outcome !== 'ok') errors++;
     recorded.push(record);
@@ -199,7 +197,7 @@ function main(argv) {
     recorder: {
       generatorVersion: opts.generatorVersion === undefined ? null : opts.generatorVersion,
       soundness: opts.soundness,
-      checkpoints: false
+      checkpoints: opts.checkpoints
     },
     identity: loaded.identity,
     population: {
