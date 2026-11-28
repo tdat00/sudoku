@@ -56,7 +56,7 @@ named dependency or approval is in place.
 - [x] T19b Validated checkpoints: worker and client (depends on: T19a): [`T19b-checkpoints-worker-client.md`](T19b-checkpoints-worker-client.md)
 - [x] T20a Request-wall deadline and the time-limited result (depends on: T19b): [`T20a-request-wall-deadline.md`](T20a-request-wall-deadline.md)
 - [x] T20b Time-limited results in history, cache and export (depends on: T20a): [`T20b-timed-results-storage.md`](T20b-timed-results-storage.md)
-- [ ] T21 Hell 1 bounded diagnosis (depends on: T20b): [`T21-hell1-diagnosis.md`](T21-hell1-diagnosis.md)
+- [x] T21 Hell 1 bounded diagnosis (depends on: T20b): [`T21-hell1-diagnosis.md`](T21-hell1-diagnosis.md)
 - [ ] T22a Qualification manifest (depends on: T21; ends with a stop for the owner's approval): [`T22a-qualification-manifest.md`](T22a-qualification-manifest.md)
 - [ ] T22b Requalification run and merge (depends on: T22a and the owner's approval of `H/manifests/qualification.json`): [`T22b-requalification.md`](T22b-requalification.md)
 - [ ] T23 Publication of what passes (depends on: T22b, the pack author's `tasks/improve-generating-v5/T23-publication-table.md` and the owner's acceptance of the offers): [`T23-publication.md`](T23-publication.md)
@@ -450,7 +450,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 | T19b | 14:33 | 15:27 | 54 min | 225.51 | see git log (improve-generating-v5 T19b) |
 | T20a | 15:28 | 16:05 | 37 min | 212.85 | see git log (improve-generating-v5 T20a) |
 | T20b | 16:06 | 16:32 | 26 min | 56.16 | see git log (improve-generating-v5 T20b) |
-| T21 | | | | | |
+| T21 | 16:33 | 17:03 | 30 min | 219.16 | see git log (improve-generating-v5 T21) |
 | T22a | | | | | |
 | T22b | | | | | |
 | T23 | | | | | |

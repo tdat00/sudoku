@@ -771,3 +771,55 @@ Its `--selftest` rejects a placeholder in an `argv`, a missing family, a conditi
 `QUICK-G` family with seven shards, a `WINDOW` family with a third invocation, a verification family holding a locked
 invocation, an empty verification family, a verification family whose `cwd` differs from its source's and an `argv`
 naming no script.
+
+## Hell 1 diagnosis
+
+`node H/hell1-diag.cjs --slots=<from>-<to> --out=<file.jsonl> [--analysis-ms=<n>] [--floor-ms=<n>]` (T21; locked: it
+runs requests, so it goes through the lock helper and the approved family `DIAG-T21`) runs one block of the bounded
+Hell 1 diagnosis on the working tree and writes its lines to `--out` (CRLF). The slots are 1-based over the 15 Hell 1
+slots of `manifests/diagnostic-seeds.json` in file order (classic9, diagonalX, samurai, slots 1 to 5 each); the
+defaults are 140,000 ms of analysis per block and 10,000 ms per floor check. It exits 0 when the file is complete (it
+ends with the `block` line), 1 otherwise, 2 for an invalid argument. The parent loads no engine: it runs
+`lib/hell1-child.cjs` with the same arguments and writes each line as the child prints it.
+
+**Generation.** Per request in slot order the child wraps `SG.logicalSolver.solve`: a canonical call
+(`allowedTechniques` null, `assumeUniqueness` not false) is kept as `{ model, givens (an owned copy taken at entry),
+report, caps, failed }`, where `caps` holds the observer records with a non-null `capHit` of that call (an
+`onPatternWork` is added to the call's options and passed on to the caller's own) and a call that throws keeps
+`report: null` and `failed: <code>` and rethrows. The request is `SG.pipeline.run` with `trace: 'off'` and a budget of
+120,000 ms inside `withRequestedLevel(variant, 'hell1', ...)`, which restores the support list when it returns; its
+outcome is `exact`, `approximate`, `timeout` (`budget.exceeded` with reason `time`) or `error:<code>`.
+
+**Analysis.** After the requests, `analyse(captures, options)` of `lib/hell1-child.cjs` (exported; the child runs its
+main part only when it is the entry point) classifies each candidate with one clock for the block and never throws for
+one candidate. The band edges come from `SG.difficulty.spec('hell1', null)`; `classify` and `certifyFloor` use the
+candidate's own model. A failed call is handled first (`band: 'call-failed'`, `floorOutcome: 'not-run:call-failed'`,
+the measurements null). The others get `E`, `V`, `P`, `W`, `unrounded` and `score` from `SG.difficulty.breakdown`,
+`nishio` and `nishioDeep`, `otherWeight = W - 2600 * nishioDeep` and, for `nishioDeep` 1, `xMax = 2600 * (2 **
+((spec.max - 0.5 - V - 2600) / 650) - 2)` and `fits = otherWeight < xMax`; `band` is `unsolved`, `below` (`score <
+spec.min`), `inside` (`unrounded < spec.max - 0.5`) or `overshoot`. The floor (`certifyFloor(model, givens, 'hell1',
+budget)`, the budget the smaller of `--floor-ms` and the analysis time left) is checked only for `inside` candidates
+while the block's analysis time is below `--analysis-ms`: `floorOutcome` is `required`, `not-required` or
+`error:<code>`; an `inside` candidate not reached has `not-run:analysis-budget` and one outside the band
+`not-run:out-of-band` (not examined on purpose, no verdict). `certifyFloor` assumes that the givens have one solution:
+every line has `uniquenessPremise: 'assumed'`, and no floor result is a uniqueness certificate. A candidate whose
+analysis throws gets `band: 'analysis-error'` and `not-run:analysis-error`.
+
+**Lines** (JSON, one per line, in this order). `{ kind: 'request', request (the slot), outcome, ms, candidates,
+variant, seed }` for each request, as soon as it ends; then `{ kind: 'candidate', request, call, failed, E, V, P, W,
+unrounded, score, level, nishio, nishioDeep, otherWeight, xMax, fits, band, floorOutcome, uniquenessPremise, caps }`
+for each candidate in recorded order (request, then call order; `xMax` and `fits` are null unless there is one deep
+step; a failed call has the other measurements null); then `{ kind: 'block', analysisMs, floorChecks, notRun, source
+(the loader's `combined` digest), generatorVersion }` (`floorChecks` the floor checks started, `notRun` the `inside`
+candidates the analysis budget did not reach).
+
+**Summary.** `node H/tools/hell1-summary.cjs --in=<dir> --out=<file.md>` (file-only) reads every `diag-<n>.jsonl` of
+`--in` (each must end with its `block` line, its request lines must match the diagnostic seeds and its candidate counts
+must match) and writes, per cell and in total, the counts of the classes `unsolved`, `below`, `inside: tier required`,
+`inside: tier not required`, `inside: floor error`, `inside: floor not run`, `overshoot`, `call failed` (and `analysis
+error`) with their denominators, the request outcomes, the counts of `fits` true and false among the candidates with
+one deep step, the candidates with a cap record, and the minimum, median and maximum of `nishio`, `nishioDeep` and
+`otherWeight` per class over the non-null values only, each with its own count `n`.
+`node H/selftest.cjs --part=k` (file-only: it loads the tree and runs no solve) checks the classes and distributions,
+the X bound (V = 40 on classic9: `xMax` between 2,033 and 2,034), the analysis budget, a failed call and the hidden
+level. The diagnosis itself is in [hell1-diagnosis.md](hell1-diagnosis.md).

@@ -11,6 +11,7 @@
  *   node selftest.cjs --part=h   the admission report: bound, verdict classes, evidence rules (T14c)
  *   node selftest.cjs --part=i   the B1 soundness counter and its check (T16)
  *   node selftest.cjs --part=j   the checkpoint diagnostics of a record (T19a)
+ *   node selftest.cjs --part=k   the Hell 1 diagnosis: analysis, classes, X bound (T21)
  * It generates no puzzle and runs no request on the real engine. Prints one `ok: <case>` line per case and
  * `selftest <part> ok` when every case has its verdict; the first failing case stops it with exit 1.
  */
@@ -2278,6 +2279,157 @@ function mainJ() {
   process.stdout.write('selftest j ok\n');
 }
 
+// ---- part k: the Hell 1 diagnosis (T21, file-only: built-in captures, no solve) ----
+
+// The modules of this part are required by mainK, so that a moved anchor never breaks the other parts.
+function kReport(SG, counts, empties) {
+  const solverScoring = SG.logicalSolver.SCORING;
+  let score = empties * solverScoring.emptyCellBonus;
+  Object.keys(counts).forEach((id) => {
+    score += SG.techniques.get(id).baseCost * (counts[id] - 1 + solverScoring.firstUseMultiplier);
+  });
+  return { solved: true, status: 'solved', techniqueCounts: counts, score };
+}
+
+function kCapture(SG, report) {
+  return { model: SG.classicModel.build(9), givens: new Int32Array(81), report, caps: [], failed: null };
+}
+
+function kBudgetCapture(SG) {
+  const s = SG.techniques.get('nishioDeep').baseCost * SG.logicalSolver.SCORING.firstUseMultiplier +
+    40 * SG.logicalSolver.SCORING.emptyCellBonus;
+  return kCapture(SG, { solved: true, status: 'solved', techniqueCounts: { nishioDeep: 1 }, score: s });
+}
+
+function kCandidate(request, cls, extra) {
+  const line = {
+    kind: 'candidate', request, call: 1, failed: null, E: 40, V: 40, P: 1700, W: 1700, unrounded: 2165, score: 2165,
+    level: 'nightmare', nishio: 1, nishioDeep: 0, otherWeight: 1700, xMax: null, fits: null, band: 'below',
+    floorOutcome: 'not-run:out-of-band', uniquenessPremise: 'assumed', caps: []
+  };
+  const edits = {
+    'unsolved': { band: 'unsolved', level: null },
+    'below': {},
+    'inside: tier required': { band: 'inside', floorOutcome: 'required' },
+    'inside: tier not required': { band: 'inside', floorOutcome: 'not-required' },
+    'inside: floor error': { band: 'inside', floorOutcome: 'error:budget.exceeded' },
+    'inside: floor not run': { band: 'inside', floorOutcome: 'not-run:analysis-budget' },
+    'overshoot': { band: 'overshoot' },
+    'call failed': {
+      failed: 'budget.exceeded', band: 'call-failed', floorOutcome: 'not-run:call-failed', E: null, V: null, P: null,
+      W: null, unrounded: null, score: null, level: null, nishio: null, nishioDeep: null, otherWeight: null
+    },
+    'analysis error': {
+      band: 'analysis-error', floorOutcome: 'not-run:analysis-error', E: null, V: null, P: null, W: null,
+      unrounded: null, score: null, level: null, nishio: null, nishioDeep: null, otherWeight: null
+    }
+  };
+  return Object.assign(line, edits[cls], extra);
+}
+
+function caseHell1Classes(SG, hell1, summary) {
+  const nothing = { analysisMs: 0, floorMs: 1 };
+  const captures = [
+    kCapture(SG, Object.assign(kReport(SG, { nishio: 1 }, 40), { solved: false, status: 'stuck' })),
+    kCapture(SG, kReport(SG, { nishio: 1 }, 40)),
+    kCapture(SG, kReport(SG, { nishioDeep: 1 }, 40)),
+    kCapture(SG, kReport(SG, { nishioDeep: 3 }, 40)),
+    { model: SG.classicModel.build(9), givens: new Int32Array(81), report: null, caps: [], failed: 'budget.exceeded' }
+  ];
+  const lines = hell1.analyse(captures, Object.assign({ SG }, nothing));
+  assert(lines.length === 6 && lines[5].kind === 'block', 'five candidate lines then the block line');
+  const got = lines.slice(0, 5).map((l) => l.band + '|' + l.floorOutcome);
+  const want = ['unsolved|not-run:out-of-band', 'below|not-run:out-of-band', 'inside|not-run:analysis-budget',
+    'overshoot|not-run:out-of-band', 'call-failed|not-run:call-failed'];
+  assert(JSON.stringify(got) === JSON.stringify(want), 'bands of the five captures: ' + got.join(', '));
+  assert(lines.every((l, i) => i === 5 || (l.request === 1 && l.call === i + 1 && l.uniquenessPremise === 'assumed')),
+    'request 1, call order, the uniqueness premise on every line');
+
+  const classes = summary.CLASSES;
+  assert(classes.length === 9, 'eight classes and the analysis error');
+  const built = classes.map((cls, i) => kCandidate(1, cls, i < 7 ? { nishio: i, otherWeight: 10 * i } : {}));
+  assert(built.every((l, i) => summary.classOf(l) === classes[i]), 'every built-in line has its class');
+  const counted = summary.summarise(built, () => 'classic9');
+  assert(counted.total.candidates === 9 && counted.byCell.classic9.candidates === 9, 'nine candidates, one cell');
+  assert(classes.every((cls) => counted.total.classes[cls] === 1 && counted.byCell.classic9.classes[cls] === 1),
+    'each class is counted once');
+  const dist = counted.distributions;
+  assert(dist['inside: tier required'].nishio.n === 1 && dist['inside: tier required'].nishio.min === 2 &&
+    dist['inside: tier required'].otherWeight.max === 20, 'a class with one line: n 1, min and max its value');
+  assert(dist['call failed'].nishio.n === 0 && dist['call failed'].nishio.min === null &&
+    dist['call failed'].otherWeight.median === null, 'a failed call adds no value: n 0 and no min or median');
+
+  const more = [kCandidate(1, 'below', { otherWeight: 5 }), kCandidate(2, 'below', { otherWeight: 9 }),
+    kCandidate(2, 'below', { otherWeight: null }), kCandidate(2, 'below', { otherWeight: 6 })];
+  const spread = summary.summarise(more, (r) => (r === 1 ? 'classic9' : 'diagonalX'));
+  const w = spread.distributions.below.otherWeight;
+  assert(w.n === 3 && w.min === 5 && w.median === 6 && w.max === 9, 'null left out of n, min, median and max');
+  assert(spread.byCell.classic9.classes.below === 1 && spread.byCell.diagonalX.classes.below === 3 &&
+    spread.total.classes.below === 4, 'counts per cell and in total');
+  const text = summary.render(counted, { files: [{ name: 'diag-1.jsonl', block: { analysisMs: 1, floorChecks: 0, notRun: 0 } }] });
+  assert(text.indexOf('| call failed | 1 / 9 |') >= 0 && text.endsWith('\r\n') && !/[^\r]\n/.test(text),
+    'the table shows n / N with CRLF line ends');
+  pass('classes: one line per class counted once, per cell and in total; distributions over the non-null ' +
+    'values with their n');
+}
+
+function caseHell1XBound(SG, hell1) {
+  const lines = [2033, 2034].map((other) => hell1.analyse(
+    [kCapture(SG, kReport(SG, { nishioDeep: 1, nakedSingle: other }, 40))], { SG, analysisMs: 0, floorMs: 1 })[0]);
+  assert(lines[0].V === 40 && lines[0].E === 40, 'E 40 gives V 40');
+  assert(lines[0].xMax > 2033 && lines[0].xMax < 2034 && lines[0].xMax === lines[1].xMax,
+    'xMax between 2033 and 2034 for V 40: ' + lines[0].xMax);
+  assert(lines[0].otherWeight === 2033 && lines[0].fits === true && lines[0].band === 'inside', '2033 fits, inside');
+  assert(lines[1].otherWeight === 2034 && lines[1].fits === false && lines[1].band === 'overshoot',
+    '2034 does not fit, overshoot');
+  const spec = SG.difficulty.spec('hell1', null);
+  assert(spec.min === 2400 && spec.max === 3600, 'the band edges are those of the global Hell 1 spec');
+  pass('x bound: V = 40 on classic9, xMax between 2,033 and 2,034; otherWeight 2,033 fits and 2,034 does not');
+}
+
+function caseHell1Budget(SG, hell1) {
+  const lines = hell1.analyse([kBudgetCapture(SG)], { SG, analysisMs: 0, floorMs: 10000 });
+  const line = lines[0];
+  assert(line.E === 40 && line.score === 3290 && line.band === 'inside', 'E 40, score 3290, inside');
+  assert(line.floorOutcome === 'not-run:analysis-budget', 'floorOutcome ' + line.floorOutcome);
+  assert(lines[1].kind === 'block' && lines[1].floorChecks === 0 && lines[1].notRun === 1, 'the block counts it');
+  pass('budget: an inside capture with an analysis budget of 0 has floorOutcome not-run:analysis-budget');
+}
+
+function caseHell1Failed(SG, hell1) {
+  const model = SG.classicModel.build(9);
+  const failed = { model, givens: new Int32Array(81), report: null, caps: [], failed: 'budget.exceeded' };
+  const lines = hell1.analyse([failed], { SG, analysisMs: 0, floorMs: 1 });
+  assert(lines.length === 2 && lines[0].kind === 'candidate' && lines[1].kind === 'block', 'one line and the block');
+  assert(lines[0].band === 'call-failed' && lines[0].floorOutcome === 'not-run:call-failed' &&
+    lines[0].failed === 'budget.exceeded' && lines[0].score === null && lines[0].xMax === null, 'a failed call');
+  pass('failed call: band call-failed, floorOutcome not-run:call-failed, nulls, and the block line still written');
+}
+
+function caseHell1Hidden(SG, hell1) {
+  const support = SG.variants.get('classic9').difficultySupport;
+  const before = JSON.stringify(support);
+  assert(support.indexOf('hell1') === -1, 'Hell 1 is hidden for classic9');
+  const lines = hell1.analyse([kBudgetCapture(SG)], { SG, analysisMs: 0, floorMs: 1 });
+  assert(lines.length === 2 && lines[0].band === 'inside', 'analyse completes on a model whose Hell 1 is hidden');
+  const after = SG.variants.get('classic9').difficultySupport;
+  assert(after === support && JSON.stringify(after) === before, 'the support list is the same array, unchanged');
+  pass('hidden level: analyse completes for classic9 with Hell 1 hidden; difficultySupport unchanged');
+}
+
+function mainK() {
+  const hell1 = require('./lib/hell1-child.cjs');
+  const summary = require('./tools/hell1-summary.cjs');
+  loader.checkFileList();
+  const SG = loader.loadEngine({ source: 'tree' }).SG;
+  caseHell1Classes(SG, hell1, summary);
+  caseHell1XBound(SG, hell1);
+  caseHell1Budget(SG, hell1);
+  caseHell1Failed(SG, hell1);
+  caseHell1Hidden(SG, hell1);
+  process.stdout.write('selftest k ok\n');
+}
+
 function mainA() {
   caseFileList();
   caseProbeTable();
@@ -2295,8 +2447,9 @@ function mainA() {
 
 function main(argv) {
   const part = argv.map((a) => /^--part=(.*)$/.exec(a)).filter(Boolean).map((m) => m[1]);
-  if (part.length !== 1 || ['a', 'b', 'c', 'd', 'e', 'g', 'h', 'i', 'j'].indexOf(part[0]) === -1 || argv.length !== 1) {
-    throw new Error('usage: node selftest.cjs --part=a|b|c|d|e|g|h|i|j');
+  if (part.length !== 1 || ['a', 'b', 'c', 'd', 'e', 'g', 'h', 'i', 'j', 'k'].indexOf(part[0]) === -1 ||
+      argv.length !== 1) {
+    throw new Error('usage: node selftest.cjs --part=a|b|c|d|e|g|h|i|j|k');
   }
   if (part[0] === 'a') mainA();
   else if (part[0] === 'b') mainB();
@@ -2306,6 +2459,7 @@ function main(argv) {
   else if (part[0] === 'h') mainH();
   else if (part[0] === 'i') mainI();
   else if (part[0] === 'j') mainJ();
+  else if (part[0] === 'k') mainK();
   else mainD();
 }
 
@@ -2313,7 +2467,7 @@ if (require.main === module) {
   try {
     main(process.argv.slice(2));
   } catch (err) {
-    const part = /^--part=([abcdeghij])$/.exec(process.argv[2] || '');
+    const part = /^--part=([abcdeghijk])$/.exec(process.argv[2] || '');
     process.stderr.write('selftest ' + (part === null ? '' : part[1] + ' ') + 'FAILED: ' +
       (err && err.message ? err.message : String(err)) + '\n');
     process.exitCode = 1;

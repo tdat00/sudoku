@@ -1840,14 +1840,14 @@
         },
         "SELFTEST-T21": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.29,
+          "runs": 1,
           "locked": false
         },
         "DIAG-T21": {
           "admitted": 2700,
-          "used": 0,
-          "runs": 0,
+          "used": 1186.903,
+          "runs": 5,
           "locked": true
         },
         "DIAG-T21-summary": {
@@ -1858,8 +1858,8 @@
         },
         "VERIFY-T21-SELFTEST-T21": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.25,
+          "runs": 1,
           "locked": false
         },
         "SELFTEST-T22a": {
@@ -1943,5 +1943,5 @@
       ]
     }
   },
-  "updated": "2026-11-28, T20b"
+  "updated": "2026-11-28, T21"
 }

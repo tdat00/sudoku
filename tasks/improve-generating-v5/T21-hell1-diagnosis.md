@@ -187,13 +187,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 16:33 +07:00 → 17:03 +07:00, 30 min (developer reported 16:32:50–17:01:47) |
+| Waiting for rulings | none |
+| Agent id, model | `ab922258-ed29-4ec4-8f9f-5be43c6dbf18`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 66 calls; 9,580,736 input, 72,895 output, 9,370,457 cache-read |
+| AI credits | 219.16 |
+| Questions and rulings | none |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 14 paths`; `VERIFY-T21-SELFTEST-T21` `selftest k ok`; `hell1-summary.cjs` re-derived from the five block files: identical to summary.md (but for the final blank line NORM removes); FMT ok |
+| Commit | the commit "improve-generating-v5 T21: Hell 1 bounded diagnosis" |
+| Issues and named items | Owner gate O-2 (Hell 1 route) opened with docs/improve-generating/hell1-diagnosis.md. Results: 15 of 15 requests approximate; 18,554 candidates (13,041 below, 4,747 inside, 766 overshoot); 4,747 of 4,747 inside-band candidates not-required for the Hell 1 tier (assuming uniqueness); 9 single nishioDeep steps, none fits. Accepted unnamed changes: request/block identity fields, analysis-error class (0), cap-record and timing tables, exit 2 for bad arguments, streamed lines. Gaps: one source, 15 requests; floor results are not uniqueness certificates. Allowance: DIAG-T21 1,186.9 s of 2,700 |
