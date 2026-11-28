@@ -237,7 +237,11 @@ generator that yields at natural boundaries (what the worker and the main-thread
 version of the search that made it (`SG.pipeline.GENERATOR_VERSION`, 1 today; only tests and the harness ask for
 another value of `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`, never the page or the address), and `timed`, false unless
 the result was returned at the time limit. Version 2 (current from improve-generating-v5 T18a) refuses a bounded
-removal as too hard as soon as its score is bound to reach the band's upper edge (B1). `result.exact` is a boolean, the digger's
+removal as too hard as soon as its score is bound to reach the band's upper edge (B1). It also bounds the full-grid
+search after its 50 restarts (a Luby schedule under a total ceiling; the outcome `fullGrid.workLimit` means
+unknown): the digger then tries two more grids (`fullGrid.retry`) and skips the attempt (`fullGrid.skipped`) when
+all three end so; a request whose every attempt is skipped fails with `fullGrid.workLimit`. `result.exact` is a
+boolean, the digger's
 verdict for the returned puzzle and the `exact` of the `done` event: a complete proof whose level is the requested
 one **and** that needs a technique of that level's tier (`SG.difficulty.requiredOf`; nothing is required of Very
 Easy). It crosses the wire as a strict flag (wire version 2 requires it, with `generatorVersion` and `timed`; a

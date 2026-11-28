@@ -222,7 +222,10 @@ của thuật toán tìm kiếm đã tạo ra nó (`SG.pipeline.GENERATOR_VERSIO
 mới yêu cầu một giá trị khác trong `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`, không bao giờ là trang hay thanh địa
 chỉ), và `timed`, là false trừ khi kết quả được trả về khi hết thời gian. Phiên bản 2 (là bản hiện tại từ
 improve-generating-v5 T18a) từ chối một lần bỏ ô có giới hạn là quá khó ngay khi điểm của nó chắc chắn chạm cận
-trên của dải (B1). `result.exact` là một giá trị
+trên của dải (B1). Nó cũng giới hạn việc tìm lưới đầy đủ sau 50 lần khởi động lại (lịch Luby dưới một trần tổng;
+kết quả `fullGrid.workLimit` nghĩa là chưa biết): khi đó bộ đào đề thử thêm hai lưới nữa (`fullGrid.retry`) và bỏ
+qua lần thử (`fullGrid.skipped`) khi cả ba đều kết thúc như vậy; một yêu cầu mà mọi lần thử đều bị bỏ qua sẽ thất
+bại với `fullGrid.workLimit`. `result.exact` là một giá trị
 boolean, kết luận của bộ đào cho đề được trả về và cũng là `exact` của sự kiện `done`: đề có lời giải logic trọn
 vẹn, mức độ đúng bằng mức yêu cầu **và** cần một kỹ thuật thuộc tầng của mức đó (`SG.difficulty.requiredOf`; mức
 rất dễ không đòi gì). Nó đi qua wire như một cờ

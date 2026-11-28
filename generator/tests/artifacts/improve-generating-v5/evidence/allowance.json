@@ -1474,50 +1474,50 @@
         },
         "QUICK-G-T17b": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 477.7,
+          "runs": 8,
           "locked": false
         },
         "QUICK-P-T17b": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 110,
+          "runs": 1,
           "locked": false
         },
         "SAV11-T17b": {
           "admitted": 540,
-          "used": 0,
-          "runs": 0,
+          "used": 3.718,
+          "runs": 2,
           "locked": true
         },
         "H520-T17b": {
           "admitted": 750,
-          "used": 0,
-          "runs": 0,
+          "used": 272.724,
+          "runs": 26,
           "locked": true
         },
         "H520-T17b-merge": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.6,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T17b-H520-T17b-merge": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.58,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-G-T17b": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 479.9,
+          "runs": 8,
           "locked": false
         },
         "VERIFY-P-T17b": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 110.2,
+          "runs": 1,
           "locked": false
         },
         "QUICK-G-T18a": {
@@ -1943,5 +1943,5 @@
       ]
     }
   },
-  "updated": "2026-11-28, T17a"
+  "updated": "2026-11-28, T17b"
 }

@@ -641,6 +641,9 @@
     'fullGrid.restart_other': 'Quá nhiều ngõ cụt ({backtracks}/{limit}): làm lại lần {restart}, xóa ' +
       '{count} ô.',
     'fullGrid.limit': 'Đã chạm giới hạn công việc sau {backtracks} ngõ cụt.',
+    'fullGrid.retry': 'Lần thử {attempt}: thử lại lưới lần {retry} trong 2 lần.',
+    'fullGrid.skipped': 'Lần thử {attempt}: cả ba lần tìm lưới đầy đủ đều chạm giới hạn công việc; ' +
+      'bỏ qua lần thử này.',
     'fullGrid.end': 'Lưới đầy đủ đã hoàn tất.',
 
     'extraStructure.start': 'Đang dựng cấu trúc phụ: {variantId}.',

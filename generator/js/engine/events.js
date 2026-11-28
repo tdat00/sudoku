@@ -600,9 +600,9 @@
       try {
         emitter.step(stepId, 'start', stepId + '.start', args);
         if (budget !== null) budget.check();
-        const scope = { args: undefined, metrics: undefined };
+        const scope = { args: undefined, metrics: undefined, endKey: undefined };
         const result = fn(scope);
-        emitter.step(stepId, 'end', stepId + '.end', scope.args, scope.metrics);
+        emitter.step(stepId, 'end', scope.endKey || stepId + '.end', scope.args, scope.metrics);
         stage.current = null;
         return result;
       } finally {
@@ -800,7 +800,8 @@
    * `args`). Per step:
    *  - 1 configure: start, config, end.
    *  - 2 buildModel: start, model, spec, traceDowngraded, end.
-   *  - 3 fullGrid: start, clear, fixed, seed, place, conflict, backtrack, restart, limit, end.
+   *  - 3 fullGrid: start, clear, fixed, seed, place, conflict, backtrack, restart, limit, end; under
+   *    generator version 2 also retry (a `retry` event) and skipped (the end of a skipped attempt).
    *  - 4 extraStructure: start, none, built, end.
    *  - 5 dig: start, restore, pass.start, skip, try, accept, reject, keep, pass.end, verify, unsound, end,
    *    and `metric` events.
@@ -840,6 +841,8 @@
       ['restart', 'backtracks', 'limit', 'count'], ['cells']),
     entry('step', 'fullGrid', 'progress', 'fullGrid.limit', 'summary', ['backtracks']),
     entry('step', 'fullGrid', 'end', 'fullGrid.end', 'off'),
+    entry('retry', 'fullGrid', 'progress', 'fullGrid.retry', 'summary', ['attempt', 'retry']),
+    entry('step', 'fullGrid', 'end', 'fullGrid.skipped', 'off', ['attempt']),
 
     entry('step', 'extraStructure', 'start', 'extraStructure.start', 'off', ['attempt', 'variantId']),
     entry('step', 'extraStructure', 'progress', 'extraStructure.none', 'summary', ['variantId']),

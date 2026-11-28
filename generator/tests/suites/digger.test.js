@@ -869,4 +869,138 @@
       expect(changed).toBeGreaterThan(0);
     });
   });
+
+  describe('digger: grid retries under version 2 (T17b)', function () {
+    function S(tag) { return SG.rng.create(1).fork(tag).seed; }
+
+    /** Runs a request with `SG.fullGrid.generate` replaced: it throws workLimit for the seeds given. */
+    function request(version, failing) {
+      var original = SG.fullGrid.generate;
+      var calls = [];
+      var events = [];
+      SG.fullGrid.generate = function (model, rng, budget, options) {
+        calls.push({ seed: rng.seed, options: options });
+        if (failing === 'all' || failing.indexOf(rng.seed) !== -1) {
+          throw new SG.errors.GenerationError('fullGrid.workLimit', { variantId: model.variantId });
+        }
+        return original.apply(this, arguments);
+      };
+      var out = { calls: calls, events: events, result: null, error: null };
+      try {
+        out.result = SG.digger.generate(SG.classicModel.build(4), 'veryEasy', SG.rng.create(1), {
+          maxAttempts: 2,
+          generatorVersion: version,
+          emit: SG.events.createEmitter('summary', function (e) { events.push(e); })
+        });
+      } catch (err) {
+        out.error = err;
+      } finally {
+        SG.fullGrid.generate = original;
+      }
+      return out;
+    }
+
+    function gridEvents(events, attempt) {
+      var mine = null;
+      var out = [];
+      events.forEach(function (e) {
+        if (e.i18nKey === 'fullGrid.start') mine = e.i18nArgs.attempt === attempt;
+        if (mine && e.stepId === 'fullGrid') out.push({ key: e.i18nKey, args: e.i18nArgs });
+        if (mine && (e.i18nKey === 'fullGrid.end' || e.i18nKey === 'fullGrid.skipped')) mine = false;
+      });
+      return out;
+    }
+
+    function keys(list) { return list.map(function (e) { return e.key; }); }
+
+    it('a grid that reaches its ceiling is retried twice, then the attempt is skipped', function () {
+      var out = request(2, [S('grid#1'), S('grid#1.1'), S('grid#1.2')]);
+      expect(out.error).toBe(null);
+      expect(out.calls.map(function (c) { return c.seed; }))
+        .toEqual([S('grid#1'), S('grid#1.1'), S('grid#1.2'), S('grid#2')]);
+      out.calls.forEach(function (c) { expect(c.options.tail).toBe('luby'); });
+      expect(out.result.attempts).toBe(2);
+    });
+
+    it('the events say retry and skipped, never complete', function () {
+      var out = request(2, [S('grid#1'), S('grid#1.1'), S('grid#1.2')]);
+      var first = gridEvents(out.events, 1);
+      expect(keys(first)).toEqual(['fullGrid.start', 'fullGrid.retry', 'fullGrid.retry', 'fullGrid.skipped']);
+      expect(first[1].args).toEqual({ attempt: 1, retry: 1 });
+      expect(first[2].args).toEqual({ attempt: 1, retry: 2 });
+      expect(first[3].args).toEqual({ attempt: 1 });
+      var second = gridEvents(out.events, 2);
+      expect(second[0].key).toBe('fullGrid.start');
+      expect(second[second.length - 1].key).toBe('fullGrid.end');
+    });
+
+    it('a retry that finds a grid ends as complete', function () {
+      var out = request(2, [S('grid#1')]);
+      expect(out.error).toBe(null);
+      expect(out.calls.slice(0, 2).map(function (c) { return c.seed; })).toEqual([S('grid#1'), S('grid#1.1')]);
+      var first = gridEvents(out.events, 1);
+      expect(keys(first)).toEqual(['fullGrid.start', 'fullGrid.retry', 'fullGrid.end']);
+      expect(first[1].args).toEqual({ attempt: 1, retry: 1 });
+    });
+
+    it('a request whose every attempt reaches the ceiling fails with workLimit', function () {
+      var out = request(2, 'all');
+      expect(out.result).toBe(null);
+      expect(out.error instanceof SG.errors.GenerationError).toBe(true);
+      expect(out.error.code).toBe('fullGrid.workLimit');
+      expect(out.calls).toHaveLength(6);
+    });
+
+    it('version 1 never passes the tail', function () {
+      var out = request(1, []);
+      expect(out.error).toBe(null);
+      expect(out.calls.length).toBe(out.result.attempts);
+      out.calls.forEach(function (c) { expect('tail' in c.options).toBe(false); });
+    });
+
+    it('the Jigsaw layout check keeps its own node budget and no tail', function () {
+      var originalGenerate = SG.fullGrid.generate;
+      var originalCreate = SG.budget.create;
+      var calls = [];
+      var layoutBudgets = [];
+      SG.budget.create = function (spec) {
+        var made = originalCreate.apply(this, arguments);
+        if (spec && spec.nodes === 4000) layoutBudgets.push(made);
+        return made;
+      };
+      SG.fullGrid.generate = function (model, rng, budget, options) {
+        calls.push({ budget: budget, options: options });
+        return originalGenerate.apply(this, arguments);
+      };
+      try {
+        SG.pipeline.run({ variantId: 'jigsaw9', difficulty: 'normal', seed: 1, trace: 'off', generatorVersion: 2 },
+          null);
+      } finally {
+        SG.fullGrid.generate = originalGenerate;
+        SG.budget.create = originalCreate;
+      }
+      var layout = calls.filter(function (c) { return c.options.restartThreshold && !c.options.stats; });
+      var digger = calls.filter(function (c) { return c.options.stats; });
+      expect(layout.length).toBeGreaterThan(0);
+      expect(digger.length).toBeGreaterThan(0);
+      layout.forEach(function (c) {
+        expect(layoutBudgets).toContain(c.budget);
+        expect('tail' in c.options).toBe(false);
+        expect('workCeiling' in c.options).toBe(false);
+      });
+      digger.forEach(function (c) { expect(c.options.tail).toBe('luby'); });
+    });
+
+    it('the default end event is unchanged', function () {
+      function endKeyOf(setKey) {
+        var events = [];
+        var stage = SG.events.createStageRunner(
+          SG.events.createEmitter('summary', function (e) { events.push(e); }));
+        stage('fullGrid', { attempt: 1 }, function (scope) { if (setKey) scope.endKey = setKey; });
+        return events[events.length - 1].i18nKey;
+      }
+      expect(endKeyOf(null)).toBe('fullGrid.end');
+      expect(endKeyOf('fullGrid.skipped')).toBe('fullGrid.skipped');
+    });
+  });
 })();

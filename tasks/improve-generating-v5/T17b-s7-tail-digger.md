@@ -171,13 +171,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 11:49 +07:00 → 12:21 +07:00, 32 min (developer reported 11:47–12:09) |
+| Waiting for rulings | none |
+| Agent id, model | `97f7eddd-0d38-451b-88ce-95409bdd993d`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 48 calls; 4,681,636 input, 28,152 output, 4,542,324 cache-read |
+| AI credits | 108.40 |
+| Questions and rulings | none |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 41 paths`; `VERIFY-T17b-H520-T17b-merge` all 520 unchanged; `VERIFY-G-T17b` 8 shards 0 failed (2444, 59, 159, 108, 1833, 75, 160, 70), 479.9 s; `VERIFY-P-T17b` 3014 passed, 110.2 s; FMT `format ok: 1090 files` |
+| Commit | the commit "improve-generating-v5 T17b: S7-tail: grid retries and skipped attempts on the version-2 path" |
+| Issues and named items | None new. SAV11 setup failure (exit 2 after 0.083 s, wrong digest path, nothing written) re-run once under 4.4: MATCH 3,405 ms. Unnamed changes accepted: fork loop in the grid step (same events and order), guide B1 line broken after "(B1)." (whitespace only), test helpers and stub "all", sav11.cjs exit-2 handling, NORM on console captures. Gaps: skip path seen only with a stub; no H520 request reached the ceiling; fullGrid.limit already shows at summary level, nothing changed. Allowance: SAV11-T17b 3.7 s of 540; H520-T17b 272.7 of 750 |

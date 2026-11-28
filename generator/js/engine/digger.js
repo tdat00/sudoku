@@ -118,10 +118,10 @@
       try {
         emitter.step(stepId, 'start', stepId + '.start', args);
         if (budget !== null) budget.check();
-        const scope = { args: undefined, metrics: undefined };
+        const scope = { args: undefined, metrics: undefined, endKey: undefined };
         let result = body(scope);
         if (SG.budget.isSteps(result)) result = yield* result;
-        emitter.step(stepId, 'end', stepId + '.end', scope.args, scope.metrics);
+        emitter.step(stepId, 'end', scope.endKey || stepId + '.end', scope.args, scope.metrics);
         stage.current = null;
         if (coop) yield;
         return result;
@@ -2133,6 +2133,7 @@
     let best = null;
     let bestDistance = Infinity;
     let attempts = 0;
+    let skipped = 0;
     let samples = 0;
     let unsound = false;
 
@@ -2141,19 +2142,36 @@
       work.push(caps);
       const solution = yield* stage('fullGrid', { attempt: attempt, maxAttempts: maxAttempts },
         function gridStep(scope) {
-          const gridStats = {};
-          // fullGrid reads the variant's own fastSeed and restartThreshold from its definition.
-          const grid = SG.fullGrid.generate(model, rng.fork('grid#' + attempt), budget, {
-            emit: em,
-            stepEvents: false,
-            stats: gridStats
-          });
-          scope.metrics = {
-            placed: model.cellCount, backtracks: gridStats.backtracks, restarts: gridStats.restarts
-          };
-          return grid;
+          const v2 = options.generatorVersion === 2;
+          const forks = ['grid#' + attempt];
+          if (v2) forks.push('grid#' + attempt + '.1', 'grid#' + attempt + '.2');
+          for (let r = 0; r < forks.length; r++) {
+            if (r > 0) em.retry('fullGrid', 'fullGrid.retry', { attempt: attempt, retry: r });
+            const gridStats = {};
+            // fullGrid reads the variant's own fastSeed and restartThreshold from its definition.
+            const gridOptions = { emit: em, stepEvents: false, stats: gridStats };
+            if (v2) gridOptions.tail = 'luby';
+            let grid;
+            try {
+              grid = SG.fullGrid.generate(model, rng.fork(forks[r]), budget, gridOptions);
+            } catch (err) {
+              if (err && err.code === 'fullGrid.workLimit') continue;
+              throw err;
+            }
+            scope.metrics = {
+              placed: model.cellCount, backtracks: gridStats.backtracks, restarts: gridStats.restarts
+            };
+            return grid;
+          }
+          scope.endKey = 'fullGrid.skipped';
+          scope.args = { attempt: attempt };
+          return null;
         });
       attempts++;
+      if (solution === null) {
+        skipped++;
+        continue;
+      }
 
       const attemptModel = yield* stage('extraStructure', { attempt: attempt, variantId: model.variantId },
         function* extraStep(scope) {
@@ -2263,6 +2281,9 @@
       }, best !== null ? ratingMetrics(best.clues, best.rating) : undefined);
     }
 
+    if (best === null && skipped === attempts && attempts > 0) {
+      throw fail('fullGrid.workLimit', { variantId: model.variantId });
+    }
     if (best === null || best.rating.solved !== true) {
       // Not one completely rated puzzle in every attempt: nothing may be published.
       throw fail('digger.noRatedPuzzle', { variantId: model.variantId, level: level });

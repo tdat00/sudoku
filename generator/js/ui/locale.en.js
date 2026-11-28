@@ -661,6 +661,9 @@
     'fullGrid.restart_other': 'Too many dead ends ({backtracks} of {limit}): restart {restart}, {count} ' +
       'cells cleared.',
     'fullGrid.limit': 'Work limit reached after {backtracks} dead ends.',
+    'fullGrid.retry': 'Attempt {attempt}: trying grid retry {retry} of 2.',
+    'fullGrid.skipped': 'Attempt {attempt}: all three complete-grid searches reached their work limit; ' +
+      'skipping this attempt.',
     'fullGrid.end': 'The full grid is complete.',
 
     'extraStructure.start': 'Building the extra structure: {variantId}.',
