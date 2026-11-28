@@ -1766,6 +1766,9 @@ this part is about its code.
   scores and never as a certificate that a level was required. Older documents and texts still open, but the
   previous level ids are not mapped to the new ones. Changing rating metadata does not change a puzzle's
   saved-progress identity.
+- A document with a valid `provenance` block (`{ generatorVersion, ratingVersion, exact, timed }`, positive integers
+  and booleans) keeps it through import, saved games and the Share link, as the document's claim; an invalid block
+  is dropped and the puzzle still opens; the block is not part of the saved-progress identity.
 - The token of a puzzle link is compressed and URL-safe: the text of the puzzles of the generator's Play button
   (`t.…`), or the document of one puzzle (`z.…`).
 

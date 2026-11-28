@@ -156,13 +156,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 07:09 to 07:55 +07:00, 46 min (developer's own: 07:08:40 to 07:37) |
+| Waiting for rulings | about 5 min (pack author's ruling on two reported deviations, 07:39 to 07:44) |
+| Agent id, model | `c3fa3114-6afa-4069-963d-4f4e5d9a880e`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 50 calls; 4,830,931 input, 22,100 output, 4,728,429 cache-read |
+| AI credits | 95.00 |
+| Questions and rulings | No `QUESTION:` (the developer should have asked about the key order, which contradicted the task). SA-Opus accepted the stored document's `provenance` placement after the literal (the Player identifies puzzles by `puzzleId`, key order has no meaning; T12 step 3 amended) and deferred the stale guide test counts to T23 step 4 (N-12), in `98b40bc1` |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 48 paths`; `VERIFY-T12-E0-T12-cmp` `E0 EQUAL 55 keys`; `VERIFY-T12-H520-T12-merge` all 520 unchanged; `VERIFY-G-T12` 8 shards 0 failed (2439, 59, 159, 108, 1808, 75, 160, 70), 480.4 s; `VERIFY-P-T12` 3009 passed, 110.5 s; FMT ok |
+| Commit | the commit "improve-generating-v5 T12: Player: provenance through import, storage and re-share" |
+| Issues and named items | N-12 (guide test counts set once by T23). Allowance: E0-T12 554.4 s of 1,280; H520-T12 273.4 of 750 |

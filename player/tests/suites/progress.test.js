@@ -88,6 +88,28 @@
       expect(p.loadProgress(reopened.puzzle.id).state).toEqual(saved.state);
     });
 
+    it('a saved game keeps the provenance block of its document', async function () {
+      ready();
+      var doc = SG.testkit.document('classic9');
+      if (doc === null) SG.test.skip('the puzzle fixtures cannot be read here (a browser on file://)');
+      var block = { generatorVersion: 2, ratingVersion: 3, exact: true, timed: true };
+      doc.provenance = Object.assign({}, block);
+      var outcome = SG.importer.openDocument(doc);
+      expect(outcome.ok).toBe(true);
+      var m = make();
+      expect(m.progress.savePuzzle(outcome.puzzle.id, outcome.puzzle.document)).toBe('ok');
+      var second = PG.createProgress(SG.store.createStorage(m.backend), function () { return 5000; });
+      var reopened = SG.importer.openDocument(second.loadPuzzle(outcome.puzzle.id).doc);
+      expect(reopened.ok).toBe(true);
+      expect(reopened.puzzle.info.provenance).toEqual(block);
+      expect(reopened.puzzle.id).toBe(outcome.puzzle.id);
+      var token = await SG.exchange.encode(reopened.puzzle.document);
+      var shared = SG.importer.openDocument(await SG.exchange.decode(token));
+      expect(shared.ok).toBe(true);
+      expect(shared.puzzle.info.provenance).toEqual(block);
+      expect(shared.puzzle.id).toBe(outcome.puzzle.id);
+    });
+
     it('keeps the state, percentage and symbol mode of a puzzle, and says when it is not there', function () {
       ready();
       var p = make().progress;

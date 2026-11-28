@@ -1512,6 +1512,9 @@ Trình sinh đề Sudoku tạo ra và cho bạn chơi. Ứng dụng làm gì và
   điểm và không bao giờ coi nó là chứng nhận rằng một mức là bắt buộc. Tài liệu và văn bản cũ vẫn mở được, nhưng
   các mã mức cũ không
   được ánh xạ sang mã mới. Đổi thông tin chấm điểm không làm thay đổi định danh đề dùng để lưu tiến độ.
+- Một tài liệu có khối `provenance` hợp lệ (`{ generatorVersion, ratingVersion, exact, timed }`, các số nguyên dương
+  và giá trị boolean) giữ nguyên khối đó qua lần nhập, các ván đã lưu và liên kết Chia sẻ, như một tuyên bố của tài
+  liệu; một khối không hợp lệ bị bỏ đi và đề vẫn mở được; khối này không thuộc định danh dùng để lưu tiến độ.
 - Mã (token) của một liên kết đề đã nén và an toàn cho URL: văn bản các đề của nút Chơi ở trình sinh đề (`t.…`),
   hoặc tài liệu của một đề (`z.…`).
 

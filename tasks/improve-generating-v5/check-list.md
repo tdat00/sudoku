@@ -40,7 +40,7 @@ named dependency or approval is in place.
 - [x] T10b History v2: stored snapshots, validation and restore (depends on: T10a): [`T10b-history-v2-snapshots.md`](T10b-history-v2-snapshots.md)
 - [x] T10c History v2: restore without regeneration, notes and guides (depends on: T10b): [`T10c-history-v2-restore.md`](T10c-history-v2-restore.md)
 - [x] T11 History-backed print and export; export provenance (depends on: T10c): [`T11-print-export-provenance.md`](T11-print-export-provenance.md)
-- [ ] T12 Player: provenance through import, storage and re-share (depends on: T11): [`T12-player-provenance.md`](T12-player-provenance.md)
+- [x] T12 Player: provenance through import, storage and re-share (depends on: T11): [`T12-player-provenance.md`](T12-player-provenance.md)
 - [ ] T13a N4: admission measurement (depends on: T12; ends with a stop for the pack author's admission ruling): [`T13a-n4-admission.md`](T13a-n4-admission.md)
 - [ ] T13b N4: journal replay (depends on: T13a and the ruling "admitted"; recorded and skipped when "not built"): [`T13b-n4-journal-replay.md`](T13b-n4-journal-replay.md)
 - [ ] T14a Phase-1 closure (depends on: T13b, or T13a when N4 is not built): [`T14a-phase1-closure.md`](T14a-phase1-closure.md)
@@ -422,7 +422,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 | T10b | 2026-11-27 23:37 | 2026-11-28 00:26 | 49 min | 207.76 | see git log (improve-generating-v5 T10b) |
 | T10c | 2026-11-28 00:27 | 2026-11-28 06:20 | 5 h 53 min (4 h 50 min waiting) | 208.03 | see git log (improve-generating-v5 T10c) |
 | T11 | 2026-11-28 06:21 | 2026-11-28 07:08 | 47 min | 169.30 | see git log (improve-generating-v5 T11) |
-| T12 | | | | | |
+| T12 | 2026-11-28 07:09 | 2026-11-28 07:55 | 46 min | 95.00 | see git log (improve-generating-v5 T12) |
 | T13a | | | | | |
 | T13b | | | | | |
 | T14a | | | | | |
