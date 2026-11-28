@@ -547,25 +547,19 @@
       return panel.rows().map(function (row) { return panel.noteOf(row) !== null; });
     }
 
-    it('MS17a-T02: an entry without a version or below the current one shows the note and the explanation; ' +
-      'an equal or a future one shows neither', function () {
+    it('MS17a-T02: every recipe shows the note and the explanation, whatever its version', function () {
       ready();
       var saved = [legacy('1'), marked(legacy('2'), 1), marked(legacy('3'), 2), marked(legacy('4'), 3),
         marked(legacy('5'), 4), marked(legacy('6'), 99)];
       withPanel({ current: 3, saved: saved }, function (panel) {
         var rows = panel.rows();
         expect(rows.length).toBe(6);
-        expect(notes(panel)).toEqual([true, true, true, false, false, false]);
+        expect(notes(panel)).toEqual([true, true, true, true, true, true]);
         expect(rows[0].textContent).toContain(': score 1500, seed 1');
-        rows.forEach(function (row, i) {
-          if (i < 3) {
-            expect(panel.noteOf(row).textContent).toBe(EN_NOTE);
-            expect(panel.openOf(row).attrs.title).toBe(EN_TITLE);
-            expect(row.textContent).toContain(EN_NOTE);
-          } else {
-            expect(panel.openOf(row).attrs.title).toBe('Generate this puzzle again');
-            expect(row.textContent).not.toContain('earlier');
-          }
+        rows.forEach(function (row) {
+          expect(panel.noteOf(row).textContent).toBe(EN_NOTE);
+          expect(panel.openOf(row).attrs.title).toBe(EN_TITLE);
+          expect(row.textContent).toContain(EN_NOTE);
         });
       });
     });
@@ -580,45 +574,43 @@
           var rows = panel.rows();
           expect(panel.noteOf(rows[0]).textContent).toBe(VI_NOTE);
           expect(panel.openOf(rows[0]).attrs.title).toBe(VI_TITLE);
-          expect(panel.noteOf(rows[1])).toBeNull();
-          expect(panel.openOf(rows[1]).attrs.title).toBe('Tạo lại đề này');
+          expect(panel.noteOf(rows[1]).textContent).toBe(VI_NOTE);
+          expect(panel.openOf(rows[1]).attrs.title).toBe(VI_TITLE);
           SG.i18n.setLocale('en');
           panel.handlers.locale();
           expect(panel.noteOf(panel.rows()[0]).textContent).toBe(EN_NOTE);
         });
       });
 
-    it('MS17a-T02: the current version is validated: an unusable one gives a marked entry no note, a ' +
-      'missing marker still gets it', function () {
+    it('MS17a-T02: the current version does not matter: every recipe shows the note', function () {
       ready();
       var saved = [legacy('1'), marked(legacy('2'), 1), marked(legacy('3'), 2)];
       function shown(options) {
         return withPanel(Object.assign({ saved: saved }, options), notes);
       }
-      expect(shown({ current: 2 })).toEqual([true, true, false]);
+      expect(shown({ current: 2 })).toEqual([true, true, true]);
       expect(shown({ current: 3 })).toEqual([true, true, true]);
-      expect(shown({ current: 1 })).toEqual([true, false, false]);
+      expect(shown({ current: 1 })).toEqual([true, true, true]);
       ['3', 2.5, 0, -1, NaN, Infinity, null, undefined].forEach(function (bad) {
-        expect(shown({ current: bad })).toEqual([true, false, false]);
+        expect(shown({ current: bad })).toEqual([true, true, true]);
       });
-      expect(shown({ noDifficulty: true })).toEqual([true, false, false]);
+      expect(shown({ noDifficulty: true })).toEqual([true, true, true]);
     });
 
-    it('MS17b-T01: with the real producer version an older or missing marker shows the note; the current ' +
-      'one and a future one do not', function () {
+    it('MS17b-T01: with the real producer version every recipe shows the note', function () {
       ready();
       var current = SG.difficulty.RATING_VERSION;
       expect(current).toBe(3);
       var saved = [legacy('1'), marked(legacy('2'), 1), marked(legacy('3'), 2), marked(legacy('4'), 3),
         marked(legacy('5'), 4), marked(legacy('6'), 99)];
       withPanel({ current: current, saved: saved }, function (panel) {
-        expect(notes(panel)).toEqual([true, true, true, false, false, false]);
+        expect(notes(panel)).toEqual([true, true, true, true, true, true]);
       });
-      // the entry of a result of today states version 3, so it never shows the note
+      // the entry of a result of today states version 3; a recipe still shows the note
       withPanel({ current: current, saved: [legacy('9')] }, function (panel) {
         panel.handlers.result({ result: resultWith(current, 500) });
         expect(versionsOf(panel.stored())).toEqual([3, undefined]);
-        expect(notes(panel)).toEqual([false, true]);
+        expect(notes(panel)).toEqual([true, true]);
       });
     });
 
@@ -634,7 +626,7 @@
           panel.handlers.result({ result: resultWith(2, 71) });
           expect(seeds(panel.stored())).toEqual(['9', '71', '8']);
           expect(versionsOf(panel.stored())).toEqual([undefined, 2, undefined]);
-          expect(notes(panel)).toEqual([true, false, true]);
+          expect(notes(panel)).toEqual([true, true, true]);
           // a result that states no version does not inherit the old marker either
           panel.openOf(panel.rows()[1]).click();
           expect(panel.generated.length).toBe(2);
@@ -653,14 +645,14 @@
           panel.handlers.result({ result: resultWith(2, 500) });
           expect(seeds(panel.stored())).toEqual(['500', '1']);
           expect(versionsOf(panel.stored())).toEqual([2, undefined]);
-          expect(notes(panel)).toEqual([false, true]);
+          expect(notes(panel)).toEqual([true, true]);
           expect(panel.openOf(panel.rows()[0]).attrs['aria-current']).toBe('true');
           panel.handlers.result({ result: resultWith(2, 600), imported: true });
           expect(seeds(panel.stored())).toEqual(['500', '1']);
           expect(panel.rows().length).toBe(2);
           panel.handlers.result({ result: resultWith(undefined, 700) });
           expect(versionsOf(panel.stored())).toEqual([undefined, 2, undefined]);
-          expect(notes(panel)).toEqual([true, false, true]);
+          expect(notes(panel)).toEqual([true, true, true]);
         });
       });
 
@@ -668,10 +660,10 @@
       ready();
       var saved = [legacy('1'), marked(legacy('2'), 2), legacy('3')];
       withPanel({ current: 2, saved: saved }, function (panel) {
-        expect(notes(panel)).toEqual([true, false, true]);
+        expect(notes(panel)).toEqual([true, true, true]);
         panel.removeOf(panel.rows()[0]).click();
         expect(seeds(panel.stored())).toEqual(['2', '3']);
-        expect(notes(panel)).toEqual([false, true]);
+        expect(notes(panel)).toEqual([true, true]);
       });
     });
 
@@ -1068,11 +1060,11 @@
       var r = realResult('classic9', 'easy', 3);
       var e = H.entryOf(r);
       expect(e.kind).toBe('stored');
-      expect(e.generatorVersion).toBe(1);
+      expect(e.generatorVersion).toBe(2);
       expect(e.ratingVersion).toBe(3);
       expect(e.mode).toBe('canonical');
       expect(/^[0-9a-f]{16}$/.test(e.digest)).toBe(true);
-      expect(e.id).toBe(['stored', H.keyOf(r.config, r.seed), 'g1', 'r3', 'canonical', e.digest].join('|'));
+      expect(e.id).toBe(['stored', H.keyOf(r.config, r.seed), 'g2', 'r3', 'canonical', e.digest].join('|'));
     });
 
     it('a stored entry restores the puzzle without generating', function () {
@@ -1085,7 +1077,7 @@
       expect(back.rating).toEqual(r.rating);
       expect(back.exact).toBe(r.exact);
       expect(back.seed).toBe(r.seed);
-      expect(back.generatorVersion).toBe(1);
+      expect(back.generatorVersion).toBe(2);
       expect(back.timed).toBe(false);
       expect(back.digLog).toBeUndefined();
       expect(back.timings).toBeUndefined();

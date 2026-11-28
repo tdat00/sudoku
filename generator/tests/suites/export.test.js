@@ -908,7 +908,7 @@
     it('a document of a generated puzzle states its provenance', function () {
       ready();
       var r = realResult('classic4', 'veryEasy', 1);
-      expect(E.toJson(r, CTX).provenance).toEqual({ generatorVersion: 1, ratingVersion: 3,
+      expect(E.toJson(r, CTX).provenance).toEqual({ generatorVersion: 2, ratingVersion: 3,
         exact: r.exact === true, timed: false });
     });
 

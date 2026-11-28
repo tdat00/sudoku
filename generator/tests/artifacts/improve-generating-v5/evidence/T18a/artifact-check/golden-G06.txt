@@ -1,0 +1,4 @@
+G06 jigsaw9 nightmare 42: 0.7 s (level offered for this request only: jigsaw9:nightmare)
+G06: matches replay-goldens.js
+replay-goldens.js: 1 of 14 records checked (G06), all match; a partial check is no check of the complete fixture
+IG5-T18a-golden-G06 exit=0 seconds=0.865

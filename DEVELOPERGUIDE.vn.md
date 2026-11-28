@@ -218,10 +218,9 @@ dưới). Các mức cao nhất
 về kèm thông báo thay vì báo lỗi (chỉ đề có lời giải logic trọn vẹn mới được trả về). `SG.pipeline.runSteps` là
 cùng thuật toán đó dưới dạng generator, nhường quyền ở những ranh giới tự nhiên (là cái worker và chế độ luồng
 chính chạy), còn `SG.pipeline.toWire` / `fromWire` chuyển kết quả qua `postMessage`. Mọi kết quả đều mang `generatorVersion`, phiên bản
-của thuật toán tìm kiếm đã tạo ra nó (`SG.pipeline.GENERATOR_VERSION`, hiện là 1; chỉ các bài kiểm thử và bộ harness
-mới yêu cầu một giá trị khác trong `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`, không bao giờ là trang hay thanh địa
-chỉ), và `timed`, là false trừ khi kết quả được trả về khi hết thời gian. Phiên bản 2 (là bản hiện tại từ
-improve-generating-v5 T18a) từ chối một lần bỏ ô có giới hạn là quá khó ngay khi điểm của nó chắc chắn chạm cận
+của thuật toán tìm kiếm đã tạo ra nó (`SG.pipeline.GENERATOR_VERSION`, là 2 kể từ improve-generating-v5 T18a; đó là giá trị
+duy nhất của `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`), và `timed`, là false trừ khi kết quả được trả về khi hết thời gian. Phiên bản 2
+từ chối một lần bỏ ô có giới hạn là quá khó ngay khi điểm của nó chắc chắn chạm cận
 trên của dải (B1). Nó cũng giới hạn việc tìm lưới đầy đủ sau 50 lần khởi động lại (lịch Luby dưới một trần tổng;
 kết quả `fullGrid.workLimit` nghĩa là chưa biết): khi đó bộ đào đề thử thêm hai lưới nữa (`fullGrid.retry`) và bỏ
 qua lần thử (`fullGrid.skipped`) khi cả ba đều kết thúc như vậy; một yêu cầu mà mọi lần thử đều bị bỏ qua sẽ thất
@@ -444,12 +443,10 @@ danh sách; chọn một đề đã lưu sẽ hiện nó qua `SG.app.showResult`
 bao giờ lấy từ hay ghi vào bộ nhớ đệm) với phần phát lại của `SG.app.markTraceUnavailable()` (lời giải, cấu trúc và
 đề hoàn chỉnh); chọn một công thức sẽ ghi cấu hình của nó vào biểu mẫu và tạo lại đề bằng trình sinh đề và mô hình
 tính điểm hiện tại (bộ nhớ đệm trả ngay một kết quả phù hợp nếu có), và kết quả mới thay công thức tại chỗ. Một công
-thức không lưu đề, nên có thể cho ra một đề khác, và mức cùng điểm đã lưu của nó không được tính lại. Mục không có
-`ratingVersion`, hoặc có số nhỏ hơn `SG.difficulty.RATING_VERSION` hiện tại, hiện thêm một dòng "Do phiên bản cũ hơn
+thức không lưu đề, nên có thể cho ra một đề khác, và mức cùng điểm đã lưu của nó không được tính lại. Mọi công thức
+(một mục của danh sách cũ hơn) hiện thêm một dòng "Do phiên bản cũ hơn
 tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại." và phần giải thích làm tiêu đề
-(title) của nút; một đề đã lưu không có dòng đó và nút của nó ghi "Mở đề đã lưu này"; phiên bản bằng hoặc lớn hơn
-(không bao giờ gọi là cũ hơn), hay phiên bản hiện tại không phải số nguyên dương, thì không hiện gì, và mục không có
-dấu không bị khẳng định là của phiên bản nào. Mỗi mục có thể xóa, và
+(title) của nút; một đề đã lưu không có dòng đó và nút của nó ghi "Mở đề đã lưu này". Mỗi mục có thể xóa, và
 nút **Xóa hết** làm trống danh sách. Từ improve-generating-v5, kho lưu là phiên bản 2 (`SG.history.STORAGE_KEY`,
 `sg.history.v2`). Danh sách phiên bản 1 (`SG.history.LEGACY_STORAGE_KEY`, `sg.history.v1`) được đọc một lần khi chưa
 có danh sách phiên bản 2, được ghi thành phiên bản 2 và không bao giờ bị ghi ngược lại hay bị xóa, nên một lần ghi

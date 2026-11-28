@@ -1,0 +1,4 @@
+G04 classic9 hell1 2400651925: 9.5 s (level offered for this request only: classic9:hell1)
+G04: matches replay-goldens.js
+replay-goldens.js: 1 of 14 records checked (G04), all match; a partial check is no check of the complete fixture
+IG5-T18a-golden-G04 exit=0 seconds=9.695

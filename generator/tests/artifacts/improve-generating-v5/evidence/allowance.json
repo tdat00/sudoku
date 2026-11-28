@@ -1522,38 +1522,38 @@
         },
         "QUICK-G-T18a": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 487,
+          "runs": 8,
           "locked": false
         },
         "QUICK-P-T18a": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 110,
+          "runs": 1,
           "locked": false
         },
         "H520-T18a": {
           "admitted": 870,
-          "used": 0,
-          "runs": 0,
+          "used": 292.68,
+          "runs": 26,
           "locked": true
         },
         "H520-T18a-merge": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.6,
+          "runs": 1,
           "locked": false
         },
         "E1-T18a": {
           "admitted": 1470,
-          "used": 0,
-          "runs": 0,
+          "used": 491.412,
+          "runs": 6,
           "locked": true
         },
         "E1-T18a-cmp": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.6,
+          "runs": 1,
           "locked": false
         },
         "WINDOW-T18a": {
@@ -1564,50 +1564,50 @@
         },
         "SAV11-T18a": {
           "admitted": 540,
-          "used": 0,
-          "runs": 0,
+          "used": 3.633,
+          "runs": 1,
           "locked": true
         },
         "REBASE-T18a": {
           "admitted": 180,
-          "used": 0,
-          "runs": 0,
+          "used": 1.2,
+          "runs": 2,
           "locked": false
         },
         "ARTIFACT-CHECK-T18a": {
           "admitted": 560,
-          "used": 0,
-          "runs": 0,
+          "used": 147.244,
+          "runs": 19,
           "locked": true
         },
         "VERIFY-T18a-H520-T18a-merge": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.58,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T18a-E1-T18a-cmp": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.57,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T18a-REBASE-T18a": {
           "admitted": 90,
-          "used": 0,
-          "runs": 0,
+          "used": 0.59,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-G-T18a": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 489.6,
+          "runs": 8,
           "locked": false
         },
         "VERIFY-P-T18a": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 110.8,
+          "runs": 1,
           "locked": false
         },
         "QUICK-G-T18b": {
@@ -1943,5 +1943,5 @@
       ]
     }
   },
-  "updated": "2026-11-28, T17b"
+  "updated": "2026-11-28, T18a"
 }

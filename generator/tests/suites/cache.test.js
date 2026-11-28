@@ -1512,9 +1512,17 @@
         const base = { variantId: 'classic4', difficulty: 'veryEasy', seed: 5 };
         const first = C.configKey(base);
         const second = C.configKey(Object.assign({ generatorVersion: 2 }, base));
-        expect(first.endsWith('|g1|r3')).toBe(true);
-        expect(second.endsWith('|g2|r3')).toBe(true);
-        expect(first).not.toBe(second);
+        expect(first.endsWith('|g2|r3')).toBe(true);
+        expect(second).toBe(first);
+        expect(C.configKey(Object.assign({ generatorVersion: 1 }, base))).toBe(null);
+      });
+
+      it('a stored entry of generator version 1 is never served', function () {
+        const wire = wireOf(runOnce(EASY));
+        wire.generatorVersion = 1;
+        wire.config.generatorVersion = 1;
+        refuses(wire);
+        expect(C.configKey(EASY).endsWith('|g1|r3')).toBe(false);
       });
 
       it('a schema-3 list is purged, not served', function () {

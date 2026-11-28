@@ -1,0 +1,4 @@
+G10 killer nightmare 42: 9.9 s (level offered for this request only: killer:nightmare)
+G10: matches replay-goldens.js
+replay-goldens.js: 1 of 14 records checked (G10), all match; a partial check is no check of the complete fixture
+IG5-T18a-golden-G10 exit=0 seconds=10.072

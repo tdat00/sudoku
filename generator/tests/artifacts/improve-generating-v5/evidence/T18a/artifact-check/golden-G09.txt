@@ -1,0 +1,4 @@
+G09 killer expert 3514204290: 27.5 s (level offered for this request only: killer:expert)
+G09: matches replay-goldens.js
+replay-goldens.js: 1 of 14 records checked (G09), all match; a partial check is no check of the complete fixture
+IG5-T18a-golden-G09 exit=0 seconds=27.667

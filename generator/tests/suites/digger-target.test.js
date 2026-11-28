@@ -28,14 +28,32 @@
   function rated(score) { return { solved: true, score: score }; }
 
   /**
-   * The contract of the typed objective of a score-targeted removal, worked out apart from the digger: the
-   * restricted solve of the level's techniques, then refused 'techniques' (not solved) or 'tooHard' (the score
-   * reaches the maximum), else the score and whether the solve used a technique of the level's tier.
+   * The contract of the typed objective of a score-targeted removal, worked out apart from the digger's
+   * own objective: the restricted solve of the level's techniques, with the B1 hooks of
+   * `SG.digger.b1Guard` when the band has an upper edge (the digger always sets them since generator
+   * version 2), then refused 'tooHard' (the hooks stopped the solve, or the score reaches the maximum) or
+   * 'techniques' (not solved), else the score and whether the solve used a technique of the level's tier.
+   * A stopped solve is solved again without the hooks: it must not finish below the maximum (B1 changes
+   * only the reason of a refusal).
    */
   function boundedOf(model, spec, givens) {
-    var report = SG.logicalSolver.solve(model, givens, {
-      allowedTechniques: spec.allowedTechniques, collectSteps: false, assumeUniqueness: false, budget: null
-    });
+    function solve(hooked) {
+      var options = {
+        allowedTechniques: spec.allowedTechniques, collectSteps: false, assumeUniqueness: false, budget: null
+      };
+      if (hooked) {
+        var guard = Z.b1Guard(givens, spec.max, spec.allowedTechniques);
+        options.onStep = guard.onStep;
+        options.stopBefore = guard.stopBefore;
+      }
+      return SG.logicalSolver.solve(model, givens, options);
+    }
+    var report = solve(spec.max !== Infinity);
+    if (report.status === 'aborted') {
+      var plain = solve(false);
+      expect(plain.solved && D.classify(plain, model).score < spec.max).toBe(false);
+      return refused('tooHard');
+    }
     if (!report.solved) return refused('techniques');
     var score = D.classify(report, model).score;
     if (score >= spec.max) return refused('tooHard');

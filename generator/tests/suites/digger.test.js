@@ -840,33 +840,10 @@
       }).value;
     }
 
-    it('version 1 never passes the hooks', function () {
-      var calls = hooksOfCalls(function () { run('hard', 5, 1); });
+    it('the default request passes the hooks', function () {
+      var calls = hooksOfCalls(function () { run('hard', 5); });
       expect(calls.length).toBeGreaterThan(0);
-      calls.forEach(function (call) { expect(call.stop).toBe(false); });
-    });
-
-    it('version 2 refuses as too hard where version 1 said techniques, nothing else', function () {
-      var one;
-      var two;
-      var callsOne = hooksOfCalls(function () { one = run('nightmare', 1, 1); });
-      var callsTwo = hooksOfCalls(function () { two = run('nightmare', 1, 2); });
-      expect(callsOne.some(function (call) { return call.stop; })).toBe(false);
-      expect(callsTwo.some(function (call) { return call.stop; })).toBe(true);
-      expect(Array.from(two.givens)).toEqual(Array.from(one.givens));
-      expect(two.rating).toEqual(one.rating);
-      expect(two.digLog.length).toBe(one.digLog.length);
-      var changed = 0;
-      one.digLog.forEach(function (entry, i) {
-        var other = two.digLog[i];
-        if (entry.reason === 'techniques' && other.reason === 'tooHard') {
-          changed++;
-          expect(Object.assign({}, other, { reason: 'techniques' })).toEqual(entry);
-        } else {
-          expect(other).toEqual(entry);
-        }
-      });
-      expect(changed).toBeGreaterThan(0);
+      expect(calls.some(function (call) { return call.stop; })).toBe(true);
     });
   });
 
@@ -951,11 +928,11 @@
       expect(out.calls).toHaveLength(6);
     });
 
-    it('version 1 never passes the tail', function () {
-      var out = request(1, []);
+    it('the digger always passes the tail', function () {
+      var out = request(undefined, []);
       expect(out.error).toBe(null);
       expect(out.calls.length).toBe(out.result.attempts);
-      out.calls.forEach(function (c) { expect('tail' in c.options).toBe(false); });
+      out.calls.forEach(function (c) { expect(c.options.tail).toBe('luby'); });
     });
 
     it('the Jigsaw layout check keeps its own node budget and no tail', function () {

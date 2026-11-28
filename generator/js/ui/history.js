@@ -7,12 +7,12 @@
  * and the configuration that rebuilds the puzzle; its `id` is derived from its fields when the list is read,
  * not stored. An entry may also hold `ratingVersion`, the `rating.ratingVersion` of the result it was made
  * from (a positive integer, never the current version; it is display data, not part of the recipe). The panel
- * says "made by an earlier version" for a recipe without it or with a smaller one than the current
- * `SG.difficulty.RATING_VERSION`, never for a stored puzzle. Picking a recipe regenerates it from its
- * settings with the current generator and rating model (the result cache serves it at once when it holds a
- * compatible one); it may give another puzzle, and a result that comes back as a stored puzzle replaces the
- * recipe in place. Picking a stored puzzle shows `restore(entry)` through `app.showResult` (never generated,
- * never cached) with `app.markTraceUnavailable()`; an entry that cannot be restored is removed.
+ * says "made by an earlier version" for every recipe, never for a stored puzzle. Picking a recipe
+ * regenerates it from its settings with the current generator and rating model (the result cache serves it
+ * at once when it holds a compatible one); it may give another puzzle, and a result that comes back as a
+ * stored puzzle replaces the recipe in place. Picking a stored puzzle shows `restore(entry)` through
+ * `app.showResult` (never generated, never cached) with `app.markTraceUnavailable()`; an entry that cannot
+ * be restored is removed.
  * There are two kinds of entry. A recipe has no `kind` (every entry of the version-1 list becomes one): its
  * `id` is `keyOf`. A stored puzzle (`kind: 'stored'`, made by `entryOf` from every result that records its
  * generator version) adds `generatorVersion`, `mode` (`canonical`, or `timed` for a result returned at the
@@ -527,13 +527,10 @@
       ];
     }
 
-    // Only the recipe is stored: an entry without a version, or with one below the current model's, was made
-    // by an earlier version. An equal or higher version, or one that cannot be compared, gets no note.
+    // Only the recipe is stored: it is generated again by the current generator, which may give another
+    // puzzle, so every recipe entry gets the note.
     function madeEarlier(entry) {
-      if (entry.kind === STORED) return false;
-      if (entry.ratingVersion === undefined) return true;
-      const current = SG.difficulty ? SG.difficulty.RATING_VERSION : undefined;
-      return isVersion(current) && entry.ratingVersion < current;
+      return entry.kind !== STORED;
     }
 
     function open(entry) {

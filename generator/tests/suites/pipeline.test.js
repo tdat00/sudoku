@@ -1248,9 +1248,9 @@
     }
 
     it('the configuration carries the current generator version by default', function () {
-      expect(P.normalizeConfig(base()).generatorVersion).toBe(1);
-      expect(P.GENERATOR_VERSION).toBe(1);
-      expect(P.SUPPORTED_GENERATOR_VERSIONS).toEqual([1, 2]);
+      expect(P.normalizeConfig(base()).generatorVersion).toBe(2);
+      expect(P.GENERATOR_VERSION).toBe(2);
+      expect(P.SUPPORTED_GENERATOR_VERSIONS).toEqual([2]);
       expect(P.WIRE_VERSION).toBe(2);
     });
 
@@ -1259,7 +1259,7 @@
     });
 
     it('an unsupported version is refused', function () {
-      [0, 3, '1', 1.5, null].forEach(function (value) {
+      [0, 1, 3, '1', 1.5, null].forEach(function (value) {
         var err = expectCode(function () {
           P.normalizeConfig(base({ generatorVersion: value }));
         }, 'pipeline.invalidOption');
@@ -1268,19 +1268,19 @@
     });
 
     it('a result carries its generator version and is not timed', function () {
-      expect(result().generatorVersion).toBe(1);
+      expect(result().generatorVersion).toBe(2);
       expect(result().timed).toBe(false);
-      expect(result().config.generatorVersion).toBe(1);
+      expect(result().config.generatorVersion).toBe(2);
     });
 
     it('wire v2 carries the provenance and reads it back', function () {
       var wire = wireV2();
       expect(wire.v).toBe(2);
-      expect(wire.generatorVersion).toBe(1);
+      expect(wire.generatorVersion).toBe(2);
       expect(wire.timed).toBe(false);
       expect(typeof wire.exact).toBe('boolean');
       var back = P.fromWire(wire);
-      expect(back.generatorVersion).toBe(1);
+      expect(back.generatorVersion).toBe(2);
       expect(back.timed).toBe(false);
       expect(back.exact).toBe(wire.exact);
     });

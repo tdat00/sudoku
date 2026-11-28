@@ -250,13 +250,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 12:22 +07:00 → 13:21 +07:00, 59 min (developer reported 12:22:32–13:08:37) |
+| Waiting for rulings | about 9 min (Q1, Q2 sent to SA-Opus about 12:38, ruling relayed about 12:47) |
+| Agent id, model | `8e2a05dd-053e-4317-9d95-212d56b6da34`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 106 calls; 16,076,144 input, 67,298 output, 15,663,633 cache-read |
+| AI credits | 327.05 |
+| Questions and rulings | Q1 (digger-target.test.js reference oracle without B1, 1 of 75 failed): A accepted with an added check — file allowlisted, step-5 block (boundedOf takes the b1Guard hooks; each stopped solve re-solved without hooks must not finish below the band maximum). Q2: continue steps 3-7, no second complete QS-G; the orchestrator VERIFY-G/P are the evidence. Changes beyond the task text (history.test.js renames, loop, remove-entry, g1->g2; guides; design.md; digger.js v2 variable) ruled legitimate. Pack amendment 944d46a9; artifact list 087c20d7 |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 82 paths`; `VERIFY-T18a-H520-T18a-merge` all 520 unchanged; `VERIFY-T18a-E1-T18a-cmp` `E1 EQUAL 55 keys (255 refusal-reason changes)`; `VERIFY-T18a-REBASE-T18a` `E0 EQUAL 55 keys`; `VERIFY-G-T18a` 8 shards 0 failed (2444, 59, 159, 108, 1833, 75, 160, 70), 489.6 s; `VERIFY-P-T18a` 3014 passed, 110.8 s; FMT ok |
+| Commit | the commit "improve-generating-v5 T18a: Version-2 activation and the change report" |
+| Issues and named items | QUICK-G-T18a superseded (digger-target 1 failed before the ruling; 4.5). ARTIFACT-CHECK: wire fixtures G09-G13 differ (provenance v2; G09 five reasons techniques->tooHard), goldens G01-G14 match -> T18-artifact-list.md (087c20d7). N-9 extended, N-15 added (unreachable history.open.title branch; digger.js no longer reads options.generatorVersion). Gap: S7 tail unchanged by inference only. Allowance: E1-T18a 491.4 of 1,470; H520-T18a 292.7 of 870; ARTIFACT-CHECK-T18a 147.2 of 560 |

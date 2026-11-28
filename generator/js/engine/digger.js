@@ -343,8 +343,9 @@
   // answers both "still unique" and "still inside the band": every technique is sound, so a puzzle that a
   // sequence of sound deductions solves entirely has exactly one solution. Techniques that rely on uniqueness
   // are switched off (`assumeUniqueness: false`), otherwise the reasoning would be circular. The reason of
-  // the last refusal is left in `oracle.reason` ('techniques' or 'tooHard'). With `b1` (generator version 2)
-  // and a finite `maxScore`, the solve stops as soon as its score can no longer stay below it (`b1Guard`).
+  // the last refusal is left in `oracle.reason` ('techniques' or 'tooHard'). With `b1` (the stages always set
+  // it since generator version 2) and a finite `maxScore`, the solve stops as soon as its score can no longer
+  // stay below it (`b1Guard`).
   function techniqueOracle(allowed, maxScore, b1) {
     const options = {
       allowedTechniques: allowed,
@@ -961,8 +962,8 @@
   // `digGuidedSteps`; a number or null, absent: null. This direct entry draws none: `digLevelSteps` does),
   // spec, budget, emit, log, cooperative (the caller can run the strategy in slices, see `digStageSteps`: the
   // function then returns the generator instead of the result, and a strategy that wraps `digStage` (Killer)
-  // and forwards its options gets the same treatment without knowing it), generatorVersion (2: the bounded
-  // oracles use B1, `b1Guard`; the pipeline passes it).
+  // and forwards its options gets the same treatment without knowing it), generatorVersion (the bounded
+  // oracles always use B1, `b1Guard`, whatever it says; the pipeline passes it).
   function digStage(model, solution, level, rng, options) {
     const steps = digStageSteps(model, solution, level, rng, options);
     return options && options.cooperative === true ? steps : drive(steps);
@@ -1000,7 +1001,7 @@
       minCluesPerUnit: minPerUnit,
       allowedTechniques: techniques,
       maxScore: techniques === null ? Infinity : spec.max,
-      b1: options.generatorVersion === 2,
+      b1: true,
       budget: budget,
       emit: em,
       stepEvents: false,
@@ -1026,7 +1027,7 @@
           stats: stats,
           cooperative: coop,
           proposal: proposal,
-          b1: options.generatorVersion === 2,
+          b1: true,
           target: nullableTarget(options.target),
           log: log
         });
@@ -2142,15 +2143,12 @@
       work.push(caps);
       const solution = yield* stage('fullGrid', { attempt: attempt, maxAttempts: maxAttempts },
         function gridStep(scope) {
-          const v2 = options.generatorVersion === 2;
-          const forks = ['grid#' + attempt];
-          if (v2) forks.push('grid#' + attempt + '.1', 'grid#' + attempt + '.2');
+          const forks = ['grid#' + attempt, 'grid#' + attempt + '.1', 'grid#' + attempt + '.2'];
           for (let r = 0; r < forks.length; r++) {
             if (r > 0) em.retry('fullGrid', 'fullGrid.retry', { attempt: attempt, retry: r });
             const gridStats = {};
             // fullGrid reads the variant's own fastSeed and restartThreshold from its definition.
-            const gridOptions = { emit: em, stepEvents: false, stats: gridStats };
-            if (v2) gridOptions.tail = 'luby';
+            const gridOptions = { emit: em, stepEvents: false, stats: gridStats, tail: 'luby' };
             let grid;
             try {
               grid = SG.fullGrid.generate(model, rng.fork(forks[r]), budget, gridOptions);

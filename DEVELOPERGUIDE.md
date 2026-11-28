@@ -234,9 +234,9 @@ every machine. If every attempt is used, the best puzzle is returned with a noti
 a puzzle with a complete logical proof is ever returned). `SG.pipeline.runSteps` is the same algorithm as a
 generator that yields at natural boundaries (what the worker and the main-thread mode run), and
 `SG.pipeline.toWire` / `fromWire` carry a result across `postMessage`. Every result carries `generatorVersion`, the
-version of the search that made it (`SG.pipeline.GENERATOR_VERSION`, 1 today; only tests and the harness ask for
-another value of `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`, never the page or the address), and `timed`, false unless
-the result was returned at the time limit. Version 2 (current from improve-generating-v5 T18a) refuses a bounded
+version of the search that made it (`SG.pipeline.GENERATOR_VERSION`, 2 since improve-generating-v5 T18a; it is the only
+value of `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`), and `timed`, false unless
+the result was returned at the time limit. Version 2 refuses a bounded
 removal as too hard as soon as its score is bound to reach the band's upper edge (B1). It also bounds the full-grid
 search after its 50 restarts (a Luby schedule under a total ceiling; the outcome `fullGrid.workLimit` means
 unknown): the digger then tries two more grids (`fullGrid.retry`) and skips the attempt (`fullGrid.skipped`) when
@@ -460,12 +460,10 @@ generated, never served from or written to the cache) with the replay of `SG.app
 structure and finished puzzle); picking a recipe writes its configuration to the form and generates it again with
 the current generator and rating model (the cache serves a compatible result at once), and the new result replaces
 the recipe in place. A recipe stores no puzzle, so it may give another puzzle, and its stored level and score are
-not re-rated. An entry without `ratingVersion`, or with a smaller one than the current
-`SG.difficulty.RATING_VERSION`, shows a second line "Made by an earlier version; selecting this entry generates the
-puzzle again with the current generator and rating model." and the explanation as the title of its button; a stored
-puzzle shows no such line and its button says "Open this saved puzzle"; an equal or a larger version (never called
-earlier), or a current version that is not a positive integer, shows neither, and an entry without a marker is not
-claimed to be of any version. Each entry can be removed, and **Remove all** empties the list. Since improve-generating-v5 the
+not re-rated. Every recipe (an entry of an older list) shows a second line "Made by an earlier version; selecting
+this entry generates the puzzle again with the current generator and rating model." and the explanation as the
+title of its button; a stored puzzle shows no such line and its button says "Open this saved puzzle". Each entry
+can be removed, and **Remove all** empties the list. Since improve-generating-v5 the
 store is version 2 (`SG.history.STORAGE_KEY`, `sg.history.v2`). The version-1 list (`SG.history.LEGACY_STORAGE_KEY`,
 `sg.history.v1`) is read once, when no version-2 list exists, written as version 2 and never written back or removed,
 so a failed write leaves it as it was; an empty version-2 list stays empty. Entries that enter or leave the list are

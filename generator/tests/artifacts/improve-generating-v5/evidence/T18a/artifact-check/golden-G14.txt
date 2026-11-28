@@ -1,0 +1,4 @@
+G14 mega16 hell2 12: 5.6 s
+G14: matches replay-goldens.js
+replay-goldens.js: 1 of 14 records checked (G14), all match; a partial check is no check of the complete fixture
+IG5-T18a-golden-G14 exit=0 seconds=5.832

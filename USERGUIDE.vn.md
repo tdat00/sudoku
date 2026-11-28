@@ -102,11 +102,12 @@ sinh đề. Phiên bản này đổi ý nghĩa của một mức và cách tạo
 phiên bản cũ tạo ra có thể tạo lại thành một đề khác, các đề mà phiên bản cũ đã lưu trong bộ nhớ đệm bị bỏ một lần,
 và điểm đã lưu trong lịch sử không được tính lại (những gì
 thay đổi trong dữ liệu đã lưu nằm trong [hướng dẫn cho lập trình viên](DEVELOPERGUIDE.vn.md#bộ-nhớ-đệm-và-tạo-sẵn-đề)).
+Phiên bản này cũng đổi cách trình sinh đề tìm kiếm (trình sinh đề phiên bản 2), nên một liên kết tới một seed tạo
+trước nó có thể cho ra đề khác; các đề đã lưu trong lịch sử từ phiên bản trước vẫn mở đúng như khi lưu.
 Giờ đây lịch sử giữ chính các đề: một mục được lưu từ phiên bản này mở đúng đề nó đã lưu mà không tạo lại; phần phát
 lại của nó cho thấy lời giải, cấu trúc và đề hoàn chỉnh, nhưng không có bản ghi từng bước của lần tạo đề ban đầu. Một
-mục do phiên bản cũ hơn lưu chỉ giữ công thức (seed và tùy chọn): nếu nó không ghi phiên bản tính điểm nào đã tạo ra
-nó, hoặc do một phiên bản cũ hơn tạo, nó có ghi chú "Do phiên bản cũ hơn tạo", vì chọn nó sẽ tạo lại đề bằng trình
-sinh đề và mô hình tính điểm hiện tại.
+mục do phiên bản cũ hơn lưu chỉ giữ công thức (seed và tùy chọn): nó có ghi chú "Do phiên bản cũ hơn tạo", vì chọn nó
+sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.
 
 ## Tính năng của trình sinh đề
 

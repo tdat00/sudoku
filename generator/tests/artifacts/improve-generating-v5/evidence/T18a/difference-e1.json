@@ -1,0 +1,16 @@
+{
+  "schema": "ig5-difference-1",
+  "mode": "e1",
+  "eligible": false,
+  "reason": "equal",
+  "population": {
+    "manifest": "generator/tests/artifacts/improve-generating-v5/manifests/corpus.json",
+    "sha256": "f19fd38ecaa63b625c3399518543f34fcd1d7f84e5528f8f3b4612a60c8a6555"
+  },
+  "request": null,
+  "arms": null,
+  "finder": null,
+  "chunk": null,
+  "first": null,
+  "count": null
+}

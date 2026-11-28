@@ -1,0 +1,8 @@
+G12 greaterThan hard 3115968914: 0.3 s
+G12: 4 fields differ from replay-wire.js
+  v: saved 1, fresh 2
+  config.generatorVersion: saved undefined, fresh 2
+  generatorVersion: saved undefined, fresh 2
+  timed: saved undefined, fresh false
+replay-wire.js differs; regenerate it with node tests/replay-fixtures.js --write only if the generator changed on purpose
+IG5-T18a-wire-G12 exit=1 seconds=0.471

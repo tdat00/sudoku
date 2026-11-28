@@ -102,12 +102,14 @@ proof. The same seed with the same options always gives the same puzzle.
 This version changes what a level means and the generation (rating v3), so a link or a history entry made by an older
 version may regenerate a different puzzle, the puzzles an older version cached are dropped once, and the scores already
 stored in the history are not re-rated (what
-changed in the stored data is in the [developer guide](DEVELOPERGUIDE.md#cache-and-pre-generation)). The history
+changed in the stored data is in the [developer guide](DEVELOPERGUIDE.md#cache-and-pre-generation)). This version
+also changes how the generator searches (generator version 2), so a link to a seed made before it may give another
+puzzle; puzzles saved in the history since the previous version keep opening as they were saved. The history
 now keeps the puzzles themselves: an entry saved since this version opens exactly the puzzle it saved, without
 generating it again; its replay shows the solution, the structure and the finished puzzle, but not the original
-step-by-step generation record. An entry saved by an older version keeps only its recipe (seed and settings): if it
-does not say which rating version made it, or was made by an earlier one, it carries the note "Made by an earlier
-version", because selecting it generates the puzzle again with the current generator and rating model.
+step-by-step generation record. An entry saved by an older version keeps only its recipe (seed and settings): it
+carries the note "Made by an earlier version", because selecting it generates the puzzle again with the current
+generator and rating model.
 
 ## Generator features
 

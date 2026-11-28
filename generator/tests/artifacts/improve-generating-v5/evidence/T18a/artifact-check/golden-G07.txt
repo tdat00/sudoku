@@ -1,0 +1,4 @@
+G07 jigsaw9 nightmare 3962167687: 0.6 s (level offered for this request only: jigsaw9:nightmare)
+G07: matches replay-goldens.js
+replay-goldens.js: 1 of 14 records checked (G07), all match; a partial check is no check of the complete fixture
+IG5-T18a-golden-G07 exit=0 seconds=0.802
