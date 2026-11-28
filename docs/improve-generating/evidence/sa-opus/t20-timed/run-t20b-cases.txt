@@ -1,0 +1,15 @@
+Command (from Q:\git\sudoku\generator, 2026-11-28 about 16:30 +07:00; HEAD 5acd4f54 plus the uncommitted T20a tree of
+agent 361019fa):
+  node ../docs/improve-generating/evidence/sa-opus/t20-timed/run-t20b-cases.cjs
+Untimed, unlocked (three quick cases, in memory; the js blocks are read from T20b step 5).
+
+Output (colours removed):
+worker: 36 lines inserted before line 3254; longest 110 characters
+result-view: 24 lines inserted before line 468; longest 109 characters
+export: 15 lines inserted before line 1006; longest 110 characters
+  ok   export-sa > export: a time-limited result (T20b) > without timings or work, keeps its puzzle, claims no seed and has no timing statistics (10 ms)
+  ok   result-view-sa > result view: a time-limited result (T20b) > lists the time warning, translated, and needs no timings or work (834 ms)
+  ok   worker-sa > js/worker/gen.worker.js > the real worker file and pipeline give their best checkpoint at the request deadline (T20b) (2.32 s)
+Suites: 3
+Tests:  3 total, 3 passed, 0 failed, 0 skipped
+Time:   3.16 s running tests, 3.27 s total

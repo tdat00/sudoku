@@ -28,10 +28,11 @@ never claims its seed in a text, a link or a print. The guides gain the wording 
 ## Scope
 
 - **Change:** `generator/js/ui/history.js` (`item`, the locale fragment); `generator/tests/suites/history.test.js`
-  (new cases); `USERGUIDE.md`, `USERGUIDE.vn.md`, `DEVELOPERGUIDE.md`, `DEVELOPERGUIDE.vn.md` (the note's wording,
-  step 4).
+  (new cases); `generator/tests/suites/worker.test.js`, `generator/tests/suites/result-view.test.js`,
+  `generator/tests/suites/export.test.js` (one new case each, step 5); `USERGUIDE.md`, `USERGUIDE.vn.md`,
+  `DEVELOPERGUIDE.md`, `DEVELOPERGUIDE.vn.md` (the note's wording and the two cross-references, step 4).
 - **Create:** `H/evidence/T20b/`.
-- **Allowlist** (`SCOPE`): `generator/js/ui/history.js,generator/tests/suites/history.test.js,USERGUIDE.md,USERGUIDE.vn.md,DEVELOPERGUIDE.md,DEVELOPERGUIDE.vn.md,generator/tests/artifacts/improve-generating-v5/evidence/T20b/`.
+- **Allowlist** (`SCOPE`): `generator/js/ui/history.js,generator/tests/suites/history.test.js,generator/tests/suites/worker.test.js,generator/tests/suites/result-view.test.js,generator/tests/suites/export.test.js,USERGUIDE.md,USERGUIDE.vn.md,DEVELOPERGUIDE.md,DEVELOPERGUIDE.vn.md,generator/tests/artifacts/improve-generating-v5/evidence/T20b/`.
 - **Frozen** (`GUARD-HEAD`): `generator/js/engine generator/js/worker generator/js/ui/cache.js generator/js/ui/export.js core player/js generator/tests/fixtures`
   → empty.
 
@@ -52,7 +53,106 @@ never claims its seed in a text, a link or a print. The guides gain the wording 
    own entry (`mode: 'timed'`)" becomes "A timed result is saved in the history as its own entry (`mode: 'timed'`,
    shown with the note `history.item.timed`)"; `DEVELOPERGUIDE.vn.md`, "Worker và phương án dự phòng": "được lưu vào
    lịch sử thành một mục riêng (`mode: 'timed'`)" becomes "được lưu vào lịch sử thành một mục riêng (`mode: 'timed'`,
-   hiện kèm ghi chú `history.item.timed`)".
+   hiện kèm ghi chú `history.item.timed`)". Also (ruling on T20a's named items, 2026-11-28): in `USERGUIDE.md` the
+   two sentences that end "the page stops a generation after 120 seconds." (bullets **Large boards stop sooner** and
+   **The hardest levels are the slowest**) end "the page stops a generation after 120 seconds (see **Time limit**
+   above)."; in `USERGUIDE.vn.md` the two that end "trang dừng một lần tạo đề sau 120 giây." (bullets **Bàn lớn dừng
+   sớm hơn** and **Các mức khó nhất chậm nhất**) end "trang dừng một lần tạo đề sau 120 giây (xem **Giới hạn thời
+   gian** ở trên).". Nothing else in those bullets changes.
+5. Three cases that take a result as T20a returns it at the time limit (ruling on T20a's named items and gaps,
+   2026-11-28; each passed on the T20a tree, `docs/improve-generating/evidence/sa-opus/t20-timed/`). In
+   `worker.test.js`, inside `describe('js/worker/gen.worker.js', ...)`, right before the case `cancel through the
+   client in worker mode: rejected at once, the worker stops within a slice`; it runs the real worker file and the
+   real pipeline, keeps the client's default timers (armed and cleared through `setTimeout` / `clearTimeout`) and
+   moves only the client's clock, so the next message after the first checkpoint meets the deadline:
+
+   ```js
+       it('the real worker file and pipeline give their best checkpoint at the request deadline (T20b)',
+         function () {
+           var clock = 0;
+           var client = loopClient({ manual: true, chunkMs: 0, batchMs: 0, now: function () { return clock; } });
+           var loop = client.loop;
+           var settled = null;
+           var before = 0;
+           client.generate(cfg({ variantId: 'classic9', difficulty: 'master', seed: 15, trace: 'off' }), null)
+             .then(function (r) { settled = { ok: true, value: r }; },
+               function (e) { settled = { ok: false, value: e }; });
+           return until(function () {
+             loop.run(1);
+             return loop.ofType('checkpoint').length > 0;
+           }, 30000).then(function () {
+             before = loop.ofType('checkpoint').length;
+             clock = 120000;
+             return until(function () {
+               loop.run(1);
+               return settled !== null;
+             }, 30000);
+           }).then(function () {
+             expect(settled.ok).toBe(true);
+             var r = settled.value;
+             var best = P.fromWire(loop.ofType('checkpoint')[before - 1].result);
+             expect(r.timed).toBe(true);
+             expect(r.warnings[0]).toBe('generation.timed');
+             expect(r.exact).toBe(best.exact);
+             expect(Array.from(r.givens)).toEqual(Array.from(best.givens));
+             expect(r.rating.score).toBe(best.rating.score);
+             expect(loop.toWorker.some(function (m) { return m.type === 'cancel'; })).toBe(true);
+             loop.run();
+             expect(loop.ofType('cancelled')).toHaveLength(1);
+             expect(loop.ofType('done')).toHaveLength(0);
+             client.dispose();
+           });
+         }, SLOW);
+   ```
+
+   In `result-view.test.js`, a new `describe` at the end of the file, before its last line `})();`:
+
+   ```js
+     describe('result view: a time-limited result (T20b)', function () {
+       it('lists the time warning, translated, and needs no timings or work', function () {
+         ready();
+         var real = realResult('classic9', 'easy', 3);
+         var timed = Object.assign(withWarnings(real, ['generation.timed'], null, null, true),
+           { timed: true, timings: undefined, work: undefined });
+         var texts = ['en', 'vi'].map(function (code) {
+           return inLocale(code, function () {
+             var vm = R.viewModel(timed);
+             expect(vm.warningKeys).toEqual(['generation.timed']);
+             expect(vm.warnings[0].kind).toBe('other');
+             expect(vm.warnings[0].retry).toBe(false);
+             expect(vm.retryAvailable).toBe(false);
+             expect(vm.exact).toBe(true);
+             expect(vm.warnings[0].text).toBe(SG.i18n.t('generation.timed'));
+             return vm.warnings[0].text;
+           });
+         });
+         expect(texts[0]).toBe('The time limit was reached, so this is the best checked puzzle found so far. ' +
+           'Its seed may not give this puzzle again.');
+         expect(texts[1]).toBe('Đã hết thời gian nên đây là đề tốt nhất đã được kiểm tra tìm được ' +
+           'đến lúc này. Seed của đề có thể không tạo lại đúng đề này.');
+       });
+     });
+   ```
+
+   In `export.test.js`, a new `describe` at the end of the file, before its last line `})();`:
+
+   ```js
+     describe('export: a time-limited result (T20b)', function () {
+       it('without timings or work, keeps its puzzle, claims no seed and has no timing statistics', function () {
+         ready();
+         var r = realResult('classic4', 'veryEasy', 1);
+         var t = Object.assign({}, r, { timed: true, timings: undefined, work: undefined,
+           warnings: ['generation.timed'].concat(r.warnings) });
+         var doc = E.toJson(t, { generatedAt: '2026-11-28T00:00:00.000Z', locale: 'en' });
+         var clues = Array.from(r.givens).filter(function (v) { return v > 0; }).length;
+         expect(doc.provenance.timed).toBe(true);
+         expect(doc.givens).toEqual(Array.from(r.givens));
+         expect(doc.stats).toEqual({ clues: clues, attempts: r.attempts });
+         expect(doc.warnings[0]).toBe('generation.timed');
+         expect(E.summarize(t).seed).toBe('');
+       });
+     });
+   ```
 
 ## Tests
 
@@ -62,16 +162,19 @@ never claims its seed in a text, a link or a print. The guides gain the wording 
 | same | `a timed entry opens as saved, still timed` | click its button | `shown[0].timed` true and its `warnings[0]` `'generation.timed'` |
 | same | `the canonical and the timed copy of one puzzle are two rows` | both entries stored | 2 rows; only the timed one has the note |
 | same | `a timed result is never cached` | `SG.cache.put(Object.assign({}, r, { timed: true }))` | false; `SG.cache.stats().count` unchanged |
+| `generator/tests/suites/worker.test.js` | `the real worker file and pipeline give their best checkpoint at the request deadline (T20b)` | step 5: the loopback worker, classic9 master seed 15, the client's clock moved to 120,000 ms after the first checkpoint | resolves timed with that checkpoint's puzzle, `exact` and score, `warnings[0]` `'generation.timed'`; the worker gets `'cancel'` and answers `'cancelled'`; no `'done'` |
+| `generator/tests/suites/result-view.test.js` | `lists the time warning, translated, and needs no timings or work` | step 5: a real result with `timed: true`, `timings` and `work` undefined, warnings `['generation.timed']` | the warning listed (kind `other`, no Retry) with the exact text in both languages |
+| `generator/tests/suites/export.test.js` | `without timings or work, keeps its puzzle, claims no seed and has no timing statistics` | step 5 | `provenance.timed` true; the givens kept; `stats` only `clues` and `attempts`; no seed in the summary |
 
 ## Documentation
 
-Step 4 (both guides in both languages).
+Step 4 (both guides in both languages: the note's wording and the two cross-references to **Time limit**).
 
 ## Commands and gates
 
 | Command | Where | Expected | Time limit |
 |---|---|---|---|
-| `QT-G history,export,cache,worker,i18n,help,ui-contract` | generator | `0 failed` | 20 min |
+| `QT-G history,export,cache,worker,result-view,i18n,help,ui-contract` | generator | `0 failed` | 20 min |
 | `QT-P importer,help` | player | `0 failed` | 10 min |
 | `QS-G`, `QS-P` | generator, player | `0 failed` | 20 min, 10 min |
 | `FMT`; `SCOPE` with the Allowlist; `GUARD-HEAD` of Frozen | `Q:\git\sudoku` | ok; `scope ok`; empty | 1 min |
