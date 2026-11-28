@@ -151,7 +151,8 @@ version", because selecting it generates the puzzle again with the current gener
 - **Guaranteed result** — exactly one solution (checked by a separate solver), the requested level (a score in its
   band and a technique of that level's tier) or, when it cannot be reached, the best puzzle with a clear notice.
 - **Print / PDF** — the Print dialog prints the puzzles you tick in the saved list (the one on screen is ticked at
-  first), 1, 2 or 4 to a page (4 at first), optionally with their solutions on pages of their own; choose "Save as PDF" in the print dialog to get a PDF file (vector graphics, so the lines stay sharp).
+  first), 1, 2 or 4 to a page (4 at first),   optionally with their solutions on pages of their own; choose "Save as PDF" in the print dialog to get a PDF file (vector graphics, so the lines stay sharp). A puzzle of the saved list is printed or exported as it
+  was saved; only an entry saved by an older version is generated again first.
 - **Text export** — the **Export** button next to **Print** shows the puzzles you tick in the saved list as readable text (`#1,Classic Sudoku 9x9,Hard,<seed>` then one grid row per line, `.` for empty cells) with a Copy
   button, to copy into a file or another tool.
 - **Play in Sudoku Player** — the **Play** button next to **Print** hands every puzzle of the saved list, with the
@@ -258,7 +259,8 @@ variants, English / Vietnamese, themes and accessibility.
 readable text of the **Export** box, packs that text into one token and opens the player (next to the generator
 on the same site) in a new tab, at `…/player/index.html#puzzle=<token>&active=<n>`. `active` is the number of the
 puzzle that was on screen: the player puts exactly that one on its board and lists all the others. Puzzles that
-are not at hand are generated again from their seed first (a small dialog shows the progress and ends with an
+are not at hand are taken from the history as they were saved, and only an entry saved by an older version is
+generated again from its seed first (a small dialog shows the progress and ends with an
 **Open the player** button). The token is in the URL **fragment** (after the `#`), which a browser never sends to
 a server, so nothing is uploaded. Because it is compressed text, a hundred puzzles fit in a link of a few tens of
 kB; when the link is longer than about 100 kB a toast warns that some apps and servers cut long links.

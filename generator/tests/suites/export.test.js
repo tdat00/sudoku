@@ -168,9 +168,9 @@
       expect(d.stats.attempts).toBe(r.attempts);
       expect(typeof d.stats.elapsedMs).toBe('number');
       expect(Array.isArray(d.warnings)).toBe(true);
-      expect(Object.keys(d).slice(0, 15)).toEqual(['format', 'generatedAt', 'variantId', 'variantOptions',
-        'difficulty', 'seed', 'symmetry', 'symbolMode', 'digits', 'cellCount', 'layout', 'givens', 'solution',
-        'cages', 'inequalities']);
+      expect(Object.keys(d).slice(0, 16)).toEqual(['format', 'generatedAt', 'variantId', 'variantOptions',
+        'difficulty', 'seed', 'provenance', 'symmetry', 'symbolMode', 'digits', 'cellCount', 'layout', 'givens',
+        'solution', 'cages', 'inequalities']);
     });
 
     it('MS17b-T01: states the rating version the rating states (3 for a current result), never a made-up one',
@@ -896,5 +896,111 @@
           E.init({ on: function () {}, getResult: function () { return null; }, toast: function () {} });
         }
       });
+  });
+
+  describe('export: saved puzzles and provenance (T11)', function () {
+    var CTX = { generatedAt: '2026-11-27T00:00:00.000Z', locale: 'en' };
+
+    function headerOf(result) {
+      return E.buildExportText([{ result: result }]).split('\n')[0];
+    }
+
+    it('a document of a generated puzzle states its provenance', function () {
+      ready();
+      var r = realResult('classic4', 'veryEasy', 1);
+      expect(E.toJson(r, CTX).provenance).toEqual({ generatorVersion: 1, ratingVersion: 3,
+        exact: r.exact === true, timed: false });
+    });
+
+    it('a result without a recorded generator version has no block', function () {
+      ready();
+      var r = realResult('classic4', 'veryEasy', 1);
+      var doc = E.toJson(Object.assign({}, r, { generatorVersion: null }), CTX);
+      expect('provenance' in doc).toBe(false);
+      expect(Object.keys(doc).slice(0, 15)).toEqual(['format', 'generatedAt', 'variantId', 'variantOptions',
+        'difficulty', 'seed', 'symmetry', 'symbolMode', 'digits', 'cellCount', 'layout', 'givens', 'solution',
+        'cages', 'inequalities']);
+      var full = E.toJson(r, CTX);
+      delete full.provenance;
+      expect(doc).toEqual(full);
+    });
+
+    it('a time-limited puzzle keeps its puzzle but drops the seed claim', function () {
+      ready();
+      var r = realResult('classic4', 'veryEasy', 1);
+      var t = Object.assign({}, r, { timed: true });
+      var doc = E.toJson(t, CTX);
+      expect(doc.provenance.timed).toBe(true);
+      expect(doc.seed).toBe(1);
+      expect(E.summarize(t).seed).toBe('');
+      expect(headerOf(t).slice(-1)).toBe(',');
+    });
+
+    it('a timed saved puzzle prints and exports its own puzzle without a seed', function () {
+      ready();
+      var r = realResult('classic4', 'veryEasy', 1);
+      var t = Object.assign({}, r, { timed: true });
+      var back = SG.history.restore(SG.history.entryOf(t));
+      expect(E.toJson(back, CTX).givens).toEqual(E.toJson(t, CTX).givens);
+      expect(E.toJson(back, CTX).provenance.timed).toBe(true);
+      expect(E.summarize(back).seed).toBe('');
+      expect(headerOf(back).slice(-1)).toBe(',');
+    });
+
+    it('a canonical saved puzzle keeps its seed', function () {
+      ready();
+      var r = realResult('classic4', 'veryEasy', 1);
+      var back = SG.history.restore(SG.history.entryOf(r));
+      var doc = E.toJson(back, CTX);
+      expect(E.summarize(back).seed).toBe('1');
+      expect(doc.seed).toBe(1);
+      expect(doc.provenance.timed).toBe(false);
+    });
+
+    it('a restored saved puzzle has no made-up timings', function () {
+      ready();
+      var r = realResult('classic4', 'veryEasy', 1);
+      var stats = E.toJson(SG.history.restore(SG.history.entryOf(r)), CTX).stats;
+      expect(typeof stats.clues).toBe('number');
+      expect(typeof stats.attempts).toBe('number');
+      expect('elapsedMs' in stats).toBe(false);
+      expect('timings' in stats).toBe(false);
+    });
+
+    it('the Play bundle takes saved puzzles from the history without generating', async function () {
+      ready();
+      var first = realResult('classic4', 'veryEasy', 2);
+      var second = realResult('classic6', 'veryEasy', 3);
+      var entries = [first, second].map(function (r) { return SG.history.entryOf(r); });
+      expect(entries.map(function (e) { return e.kind; })).toEqual(['stored', 'stored']);
+      var savedList = SG.history.list;
+      var savedCreate = SG.workerClient.create;
+      var savedRun = SG.pipeline.run;
+      var savedOpen = root.open;
+      SG.history.list = function () { return entries; };
+      SG.workerClient.create = function () { throw new Error('generated: worker client'); };
+      SG.pipeline.run = function () { throw new Error('generated: pipeline'); };
+      root.open = function () { return null; };
+      try {
+        E.init({
+          on: function () { return function () {}; },
+          getResult: function () { return null; },
+          toast: function () {}
+        });
+        var info = await E.playOnline();
+        expect(info.count).toBe(2);
+        var text = await SG.exchange.decodeText(info.token);
+        expect(text).toBe(E.buildExportText([first, second].map(function (result) {
+          return { result: result };
+        })));
+      } finally {
+        SG.history.list = savedList;
+        SG.workerClient.create = savedCreate;
+        SG.pipeline.run = savedRun;
+        if (savedOpen === undefined) delete root.open;
+        else root.open = savedOpen;
+        E.init({ on: function () {}, getResult: function () { return null; }, toast: function () {} });
+      }
+    });
   });
 })();

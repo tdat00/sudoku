@@ -1,0 +1,121 @@
+=== shard core-shared exit=0 seconds=98.7
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   bits: 32 passed  (62 ms)
+ok   board-view: 37 passed  (56 ms)
+ok   constraints: 43 passed  (74 ms)
+ok   exchange: 20 passed  (212 ms)
+ok   harness: 25 passed  (1.89 s)
+ok   logical-solver: 100 passed  (333 ms)
+ok   model: 55 passed  (39 ms)
+ok   solver: 53 passed  (2.67 s)
+ok   symbols: 12 passed  (2 ms)
+ok   tech-als: 174 passed  (16.46 s)
+ok   tech-basic: 167 passed  (1.87 s)
+ok   tech-cage: 33 passed  (27 ms)
+ok   tech-chain: 239 passed  (25.86 s)
+ok   tech-fish: 488 passed  (21.72 s)
+ok   tech-subset: 172 passed  (8.77 s)
+ok   tech-wing: 496 passed  (11.37 s)
+ok   techniques: 286 passed  (6.85 s)
+ok   wordbook: 7 passed  (10 ms)
+
+Suites: 18
+Tests:  2439 total, 2439 passed, 0 failed, 0 skipped
+Time:   98.29 s running tests, 98.55 s total
+=== shard steps exit=0 seconds=36.4
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   steps: 59 passed  (36.16 s)
+
+Suites: 1
+Tests:  59 total, 59 passed, 0 failed, 0 skipped
+Time:   36.16 s running tests, 36.27 s total
+=== shard replay exit=0 seconds=35.2
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   replay: 159 passed  (35.06 s)
+
+Suites: 1
+Tests:  159 total, 159 passed, 0 failed, 0 skipped
+Time:   35.06 s running tests, 35.16 s total
+=== shard mega exit=0 seconds=26.9
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   mega: 108 passed  (26.69 s)
+
+Suites: 1
+Tests:  108 total, 108 passed, 0 failed, 0 skipped
+Time:   26.69 s running tests, 26.78 s total
+=== shard own-fast exit=0 seconds=188.3
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   a11y: 31 passed  (72 ms)
+ok   cache: 128 passed  (15.07 s)
+(node:16516) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok   controls: 52 passed  (160 ms)
+ok   difficulty-diagnostics: 94 passed  (14.38 s)
+ok   difficulty-floor: 48 passed  (17.23 s)
+ok   digger: 64 passed  (963 ms)
+ok   events: 68 passed  (557 ms)
+ok   export: 86 passed  (6.91 s)
+ok   format: 18 passed  (169 ms)
+ok   full-grid: 42 passed  (2.45 s)
+ok   help: 30 passed  (5.49 s)
+ok   history: 55 passed  (2.92 s)
+ok   i18n: 97 passed  (1.37 s)
+ok   manual-corpus: 53 passed  (2.50 s)
+ok   mega-contract: 44 passed  (2.07 s)
+ok   multigrid: 184 passed  (24.71 s)
+ok   pattern-cost-tools: 44 passed  (4.55 s)
+ok   perf-tooling: 31 passed  (12.75 s)
+ok   purity: 42 passed  (25 ms)
+ok   qualification-records: 46 passed  (2.01 s)
+ok   recovery-profile: 28 passed  (634 ms)
+ok   replay-recorders: 39 passed  (12.16 s)
+ok   result-view: 22 passed  (2.81 s)
+ok   rng: 28 passed  (27 ms)
+ok   smoke: 44 passed  (3.09 s)
+ok   store: 91 passed  (102 ms)
+ok   technique-weights: 18 passed  (6 ms)
+ok   theme: 57 passed  (31 ms)
+ok   ui-contract: 68 passed  (326 ms)
+ok   variants-registry: 12 passed  (10 ms)
+ok   worker: 144 passed  (52.33 s)
+
+Suites: 31
+Tests:  1808 total, 1808 passed, 0 failed, 0 skipped
+Time:   187.88 s running tests, 188.17 s total
+=== shard digger-target exit=0 seconds=2.2
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   digger-target: 75 passed  (2.02 s)
+
+Suites: 1
+Tests:  75 total, 75 passed, 0 failed, 0 skipped
+Time:   2.02 s running tests, 2.13 s total
+=== shard pipeline exit=0 seconds=39.1
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   pipeline: 160 passed  (38.88 s)
+
+Suites: 1
+Tests:  160 total, 160 passed, 0 failed, 0 skipped
+Time:   38.89 s running tests, 39.00 s total
+=== shard player exit=0 seconds=50
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   player: 70 passed  (49.81 s)
+
+Suites: 1
+Tests:  70 total, 70 passed, 0 failed, 0 skipped
+Time:   49.81 s running tests, 49.91 s total

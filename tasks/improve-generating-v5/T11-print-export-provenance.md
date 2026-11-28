@@ -178,13 +178,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 06:21 to 07:08 +07:00, 47 min (developer's own: 06:20:23 to 06:55) |
+| Waiting for rulings | about 5 min (06:25 to 06:30) |
+| Agent id, model | `0828f1b3-7836-47a8-89f7-75dd3ce8c4fa`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 71 calls; 8,459,200 input, 43,548 output, 8,287,662 cache-read (developer). Browser-check helper `431dc86a-c3c7-4c19-89d8-6ab64e8285a7`: 37 calls; 3,006,618 input, 37,419 output, 2,922,696 cache-read, 87.62 AI credits |
+| AI credits | 169.30 |
+| Questions and rulings | `QUESTION:` 1, position of `provenance` in the document: SA-Opus ruled (a), right after `seed` when present, else today's order; `export.test.js:171-173` becomes the 16-key list; the no-block test pins the old 15 keys; `export.playOnline.intro` updated in EN and VN (plan §4.10), `a6f8c0b6`. 12 pre-existing over-length lines in `export.js` re-wrapped (4.2). Browser observations ruled: Player language from the Play link is existing behaviour (N-11); native print preview and the Play dialog acceptable, no owner needed |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 48 paths`; `VERIFY-T11-E0-T11-cmp` `E0 EQUAL 55 keys`; `VERIFY-T11-H520-T11-merge` all 520 unchanged; `VERIFY-G-T11` 8 shards 0 failed (2439, 59, 159, 108, 1808, 75, 160, 70), 485.9 s; `VERIFY-P-T11` 3002 passed, 110.3 s; browser check 12 of 12 pass (headless Edge, EN and VN, `file://` and server; `manual-check.md`, `browser-check.txt`, `shots/`), no page errors; FMT ok |
+| Commit | the commit "improve-generating-v5 T11: History-backed print and export; export provenance" |
+| Issues and named items | N-11 (the Player opens in its own language from the Play link). The developer wrote the six E0 lock lines of `runs.txt` by hand from the printed output (first capture empty). Allowance: E0-T11 555.3 s of 1,280; H520-T11 272.9 of 750 |

@@ -646,6 +646,12 @@ The exchange format is the only coupling between the two apps, implemented by `c
   `SG.model.create(spec)` accepts. With it the player rebuilds the board **without any variant code**. Its token
   is `z.` + base64url(deflate-raw(JSON)) — or `j.` + base64url(JSON); `SG.exchange.encode(doc)` and
   `SG.exchange.decode(token)` are asynchronous.
+- A document of a result that records its generator version carries the additive block **`provenance`**:
+  `{ generatorVersion, ratingVersion, exact, timed }`, as the result states them (never inferred). A document of a
+  result that never recorded a generator version has no block. A time-limited result (`timed: true`) keeps its seed
+  in the document, whose block says that it is timed, but the bundle, the text export and the print leave the seed
+  out, because they cannot say so. A puzzle restored from the history has no timings: its `stats` has no
+  `elapsedMs` and no `timings`.
 - `SG.exchange.playerUrl(base, token)` refuses a base that is not `http(s)` or a relative
   path. Failures carry the codes `exchange.invalidToken`, `exchange.tooLarge`, `exchange.unsupportedEncoding`,
   `exchange.invalidJson` and `exchange.invalidUrl`, translated in both languages (`error.exchange.*`).

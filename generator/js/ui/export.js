@@ -105,7 +105,7 @@
       variantName: nameOf('variant.', variantId),
       level: level,
       levelName: level === '' ? '' : nameOf('difficulty.', level),
-      seed: seedText(result.seed),
+      seed: result.timed === true ? '' : seedText(result.seed),
       clues: countClues(result.givens),
       cells: model ? model.cellCount : result.givens.length
     };
@@ -140,6 +140,28 @@
     return out;
   }
 
+  function isVersion(value) {
+    return Number.isInteger(value) && value >= 1;
+  }
+
+  /** The block `provenance` as the result states it, or null when it never recorded a generator version. */
+  function provenanceOf(result) {
+    const rating = result.rating || {};
+    if (!isVersion(result.generatorVersion) || !isVersion(rating.ratingVersion)) return null;
+    return { generatorVersion: result.generatorVersion, ratingVersion: rating.ratingVersion,
+      exact: result.exact === true, timed: result.timed === true };
+  }
+
+  /** The document with `provenance` right after `seed`. */
+  function withProvenance(data, provenance) {
+    const out = {};
+    Object.keys(data).forEach(function (key) {
+      out[key] = data[key];
+      if (key === 'seed') out.provenance = provenance;
+    });
+    return out;
+  }
+
   function toJson(result, ctx) {
     const c = ctx || {};
     const model = result.model;
@@ -147,11 +169,16 @@
     const layout = model.layout;
     const rating = result.rating || {};
     const s = summarize(result);
-    const timings = result.timings && typeof result.timings === 'object' ? clone(result.timings) : {};
+    const hasTimings = result.timings !== null && typeof result.timings === 'object';
+    const timings = hasTimings ? clone(result.timings) : {};
     let elapsed = 0;
     Object.keys(timings).forEach(function (key) {
       if (typeof timings[key] === 'number' && isFinite(timings[key])) elapsed += timings[key];
     });
+    const stats = { clues: countClues(result.givens) };
+    if (hasTimings) stats.elapsedMs = Math.round(elapsed * 1000) / 1000;
+    stats.attempts = typeof result.attempts === 'number' ? result.attempts : 1;
+    if (hasTimings) stats.timings = timings;
     const data = {
       format: FORMAT,
       generatedAt: typeof c.generatedAt === 'string' ? c.generatedAt : new Date().toISOString(),
@@ -177,8 +204,7 @@
         return { cells: numbers(cage.cells), sum: cage.sum, distinct: cage.distinct !== false };
       }),
       inequalities: Array.from(model.inequalities, function (q) { return { a: q.a, b: q.b }; }),
-      stats: { clues: countClues(result.givens), elapsedMs: Math.round(elapsed * 1000) / 1000,
-        attempts: typeof result.attempts === 'number' ? result.attempts : 1, timings: timings },
+      stats: stats,
       symbols: { mode: model.symbols.mode, labels: Array.from(model.symbols.labels) },
       digOrder: config.digOrder === undefined ? null : config.digOrder,
       maxAttempts: config.maxAttempts === undefined ? null : config.maxAttempts,
@@ -207,7 +233,8 @@
       if (info !== null) data.wordoku = { word: info.word, placement: info.placement, line: info.line };
     }
     data.model = SG.exchange.plain(SG.pipeline.toWire(result).model);
-    return data;
+    const provenance = provenanceOf(result);
+    return provenance === null ? data : withProvenance(data, provenance);
   }
 
   function playerBase(content) {
@@ -265,7 +292,9 @@
     const layout = model.layout;
     const canvas = [];
     for (let r = 0; r < layout.rows; r++) canvas.push(new Array(layout.cols).fill(OFF_BOARD));
-    for (let i = 0; i < model.cellCount; i++) canvas[layout.cellRow[i]][layout.cellCol[i]] = cellChar(result.givens[i]);
+    for (let i = 0; i < model.cellCount; i++) {
+      canvas[layout.cellRow[i]][layout.cellCol[i]] = cellChar(result.givens[i]);
+    }
     return canvas.map(function (row) { return row.join(''); });
   }
 
@@ -292,13 +321,17 @@
       const groups = [];
       for (let r = 0; r < layout.rows; r++) {
         let group = '';
-        for (let cell = r * layout.cols; cell < (r + 1) * layout.cols; cell++) group += String(layout.cellRegion[cell] + 1);
+        for (let cell = r * layout.cols; cell < (r + 1) * layout.cols; cell++) {
+          group += String(layout.cellRegion[cell] + 1);
+        }
         groups.push(group);
       }
       lines.push('regions: ' + groups.join(' '));
     } else if (model.variantId === 'killer' && model.cages.length > 0) {
       lines.push('cages: ' + model.cages.map(function (cage) {
-        return cage.sum + '=' + Array.from(cage.cells).map(function (cell) { return cellToken(layout, cell); }).join(',');
+        return cage.sum + '=' + Array.from(cage.cells).map(function (cell) {
+          return cellToken(layout, cell);
+        }).join(',');
       }).join('; '));
     } else if (model.variantId === 'greaterThan' && model.inequalities.length > 0) {
       lines.push('signs: ' + model.inequalities.map(function (q) {
@@ -308,7 +341,8 @@
       const word = SG.wordoku.describe(model);
       if (word !== null) {
         lines.push('letters: ' + model.symbols.labels.join(' '));
-        lines.push('word-line: ' + (word.placement === 'diagonal' ? 'diagonal' : word.placement + ' ' + word.line));
+        lines.push('word-line: ' +
+          (word.placement === 'diagonal' ? 'diagonal' : word.placement + ' ' + word.line));
       }
     }
     return lines;
@@ -807,6 +841,15 @@
     function one(choice, k) {
       if (choice.result !== null) return Promise.resolve(choice.result);
       if (resultCache.has(choice.id)) return Promise.resolve(resultCache.get(choice.id));
+      if (choice.entry.kind === 'stored') {
+        let restored;
+        try {
+          restored = SG.history.restore(choice.entry);
+        } catch (err) {
+          return Promise.reject(err);
+        }
+        if (restored !== null) return Promise.resolve(restored);
+      }
       if (typeof h.progress === 'function') h.progress(k, picks.length);
       return generate(choice).then(function (result) {
         resultCache.set(choice.id, result);
@@ -868,7 +911,8 @@
 
   function failureToast(err) {
     logError(err);
-    appRef.toast('danger', 'export.toast.failed', { message: err && err.message ? err.message : String(err) });
+    appRef.toast('danger', 'export.toast.failed',
+      { message: err && err.message ? err.message : String(err) });
   }
 
   function createDialog(container) {
@@ -1165,7 +1209,9 @@
         return;
       }
       job = startFetch(choices, {
-        progress: function (done, total) { setKey(refs.status, 'export.pick.preparing', { done: done, total: total }); }
+        progress: function (done, total) {
+          setKey(refs.status, 'export.pick.preparing', { done: done, total: total });
+        }
       });
       job.promise.then(function (results) {
         return buildPlayBundle(results, { active: active });
@@ -1282,8 +1328,8 @@
       'export.pick.empty': 'No puzzles yet. Generate one first.',
       'export.pick.preparing': 'Preparing puzzle {done} of {total}\u2026',
       'export.print.perPage': 'Puzzles per page',
-      'export.print.hint': 'Opens the print dialog of your browser. To make a PDF file, choose \u201cSave as ' +
-        'PDF\u201d there. Lines stay sharp because the puzzle is printed as vector graphics.',
+      'export.print.hint': 'Opens the print dialog of your browser. To make a PDF file, choose ' +
+        '\u201cSave as PDF\u201d there. Lines stay sharp because the puzzle is printed as vector graphics.',
       'export.print.solutionPage': 'Add the solutions on separate pages',
       'export.print.button': 'Print\u2026',
       'export.print.heading': '{variant} \u00b7 {level}',
@@ -1297,16 +1343,19 @@
       'export.playOnline.opened': 'Opening the player in a new tab with all your saved puzzles; the one on ' +
         'screen opens first. If nothing happens, allow pop-ups for this page.',
       'export.playOnline.long': 'This link is very long (about {size} kB), and some apps and servers cut ' +
-        'long links. If the player does not open every puzzle, remove some puzzles from the list and try again.',
+        'long links. If the player does not open every puzzle, remove some puzzles from the list and ' +
+        'try again.',
       'export.playOnline.error': 'The link could not be made: {message}',
       'export.playOnline.title': 'Play in Sudoku Player',
-      'export.playOnline.intro': 'The player gets every puzzle of the list. Puzzles that are not at hand are ' +
-        'generated again first; it can take a moment.',
-      'export.playOnline.ready': 'Everything is ready. Puzzles to send: {count}. The one on screen opens first.',
+      'export.playOnline.intro': 'The player gets every puzzle of the list, as it was saved; only an entry ' +
+        'saved by an older version is generated again first, which can take a moment.',
+      'export.playOnline.ready': 'Everything is ready. Puzzles to send: {count}. The one on screen opens ' +
+        'first.',
       'export.playOnline.open': 'Open the player',
       'export.text.title': 'Export puzzles as text',
-      'export.text.intro': 'Choose the puzzles to export. Each one starts with a line \u201c#number,variant,' +
-        'level,seed\u201d, and its grid follows, one row per line: a digit is a clue and \u201c.\u201d an ' +
+      'export.text.intro': 'Choose the puzzles to export. Each one starts with a line ' +
+        '\u201c#number,variant,level,seed\u201d, and its grid follows, one row per line: a digit is a ' +
+        'clue and \u201c.\u201d an ' +
         'empty cell. Jigsaw, Killer, Greater-Than and Wordoku puzzles add lines under the grid (regions, ' +
         'cages, signs, letters) so that Sudoku Player can rebuild the board.',
       'export.text.label': 'Text of the chosen puzzles',
@@ -1342,11 +1391,12 @@
       'export.playOnline.opened': 'Đang mở trình chơi trong tab mới cùng tất cả đề đã lưu; đề đang xem sẽ ' +
         'được mở trước. Nếu không thấy gì, hãy cho phép cửa sổ bật lên của trang này.',
       'export.playOnline.long': 'Liên kết này rất dài (khoảng {size} kB), và một số ứng dụng, máy chủ sẽ ' +
-        'cắt bớt liên kết dài. Nếu trình chơi không mở hết các đề, hãy xóa bớt đề khỏi danh sách rồi thử lại.',
+        'cắt bớt liên kết dài. Nếu trình chơi không mở hết các đề, hãy xóa bớt đề khỏi danh sách rồi ' +
+        'thử lại.',
       'export.playOnline.error': 'Không tạo được liên kết: {message}',
       'export.playOnline.title': 'Chơi trong Trình chơi Sudoku',
-      'export.playOnline.intro': 'Trình chơi nhận mọi đề trong danh sách. Đề nào chưa có sẵn sẽ được tạo ' +
-        'lại trước, việc này có thể mất một lúc.',
+      'export.playOnline.intro': 'Trình chơi nhận mọi đề trong danh sách, đúng như khi lưu; chỉ mục do ' +
+        'phiên bản cũ hơn lưu mới được tạo lại trước, việc này có thể mất một lúc.',
       'export.playOnline.ready': 'Đã sẵn sàng. Số đề sẽ gửi: {count}. Đề đang xem sẽ được mở trước.',
       'export.playOnline.open': 'Mở trình chơi',
       'export.text.title': 'Xuất các đề dạng văn bản',

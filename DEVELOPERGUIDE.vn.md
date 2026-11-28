@@ -565,6 +565,12 @@ tệp duy nhất mà cả hai cùng nạp, kèm bộ kiểm thử `core/tests/su
   `SG.model.create(spec)` nhận được. Nhờ nó, trình chơi dựng lại bàn cờ **mà không cần mã của biến thể nào**. Mã của
   nó là `z.` + base64url(deflate-raw(JSON)) — hoặc `j.` + base64url(JSON); `SG.exchange.encode(doc)` và
   `SG.exchange.decode(token)` là hàm bất đồng bộ.
+- Tài liệu của một kết quả có ghi phiên bản trình sinh đề mang khối bổ sung **`provenance`**:
+  `{ generatorVersion, ratingVersion, exact, timed }`, đúng như kết quả ghi (không bao giờ suy ra). Tài liệu của một
+  kết quả chưa từng ghi phiên bản trình sinh đề thì không có khối này. Một kết quả trả về khi hết thời gian
+  (`timed: true`) vẫn giữ seed trong tài liệu, vì khối của nó nói rằng nó được trả về khi hết thời gian, nhưng gói
+  đề, văn bản xuất và bản in bỏ seed đi vì chúng không nói được điều đó. Một đề lấy lại từ lịch sử không có số liệu
+  thời gian: `stats` của nó không có `elapsedMs` và `timings`.
 - `SG.exchange.playerUrl(base, token)` từ chối địa chỉ gốc không phải `http(s)` hay đường dẫn
   tương đối. Lỗi mang các mã `exchange.invalidToken`, `exchange.tooLarge`, `exchange.unsupportedEncoding`,
   `exchange.invalidJson` và `exchange.invalidUrl`, đã dịch ở cả hai ngôn ngữ (`error.exchange.*`).

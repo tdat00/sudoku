@@ -152,7 +152,8 @@ sinh đề và mô hình tính điểm hiện tại.
   rõ ràng.
 - **In / PDF** — hộp thoại In đề in các đề bạn tick trong danh sách đã lưu (lúc đầu là đề đang hiển thị), 1, 2
   hoặc 4 đề mỗi trang (mặc định 4), có thể kèm lời giải ở các trang riêng; chọn "Lưu dưới
-  dạng PDF" trong hộp thoại in để có tệp PDF (đồ họa vector nên nét kẻ luôn sắc).
+  dạng PDF" trong hộp thoại in để có tệp PDF (đồ họa vector nên nét kẻ luôn sắc). Một đề trong danh sách đã lưu được
+  in hay xuất đúng như khi lưu; chỉ mục do phiên bản cũ hơn lưu mới được tạo lại trước.
 - **Xuất văn bản** — nút **Xuất văn bản** cạnh nút **In đề** hiện các đề bạn tick trong danh sách đã tạo dưới dạng văn bản dễ đọc (`#1,Classic Sudoku 9x9,Hard,<seed>` rồi mỗi hàng lưới một dòng, `.` là ô trống), kèm nút Sao chép.
   Dán vào tệp hoặc công cụ khác.
 - **Chơi trong Trình chơi Sudoku** — nút **Chơi** cạnh nút **In đề** chuyển mọi đề trong danh sách đã tạo, đề
@@ -256,7 +257,8 @@ danh sách đã tạo** (và đề đang hiển thị nếu nó không có trong
 hộp **Xuất văn bản**, nén văn bản đó thành một mã (token) rồi mở trình chơi (nằm cạnh trình sinh đề trên cùng một
 trang web) trong thẻ mới, ở địa chỉ `…/player/index.html#puzzle=<token>&active=<n>`. `active` là số thứ tự của đề
 đang hiển thị: trình chơi đặt đúng đề đó lên bàn cờ và liệt kê tất cả các đề còn lại. Đề nào chưa có sẵn sẽ được
-tạo lại từ seed trước (một hộp thoại nhỏ báo tiến độ và kết thúc bằng nút **Mở trình chơi**). Mã nằm ở **phần
+lấy từ lịch sử đúng như khi lưu, và chỉ mục do phiên bản cũ hơn lưu mới được tạo lại từ seed trước (một hộp thoại
+nhỏ báo tiến độ và kết thúc bằng nút **Mở trình chơi**). Mã nằm ở **phần
 fragment** của URL (sau dấu `#`) — trình duyệt không bao giờ gửi phần này lên máy chủ — nên không có gì bị tải lên.
 Vì là văn bản đã nén, một trăm đề vẫn vừa trong liên kết dài vài chục kB; khi liên kết dài hơn khoảng 100 kB, một
 thông báo cảnh báo rằng một số ứng dụng và máy chủ cắt bớt liên kết dài.

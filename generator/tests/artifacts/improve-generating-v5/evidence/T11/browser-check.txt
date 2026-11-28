@@ -1,0 +1,233 @@
+##### T11 browser check, 2026-11-28T00:02:19.972Z #####
+=== en, file:///Q:/git/sudoku/generator/index.html ===
+  page language: en, url: file:///Q:/git/sudoku/generator/index.html
+  fresh profile, history empty before: true
+  generated classic9 easy seed 101, givens 200043600004800902600900300059030107020000030103080240006004001902005400001690003
+  generated classic9 easy seed 202, givens 090040300010600580000098470082006003160000027700800950041360000073009010009070030
+  history list (newest first): [{"id":"stored|classic9|easy|202|rotational180|random|8||g1|r3|canonical|e4ac1b070440d978","text":"Classic Sudoku 9×9Easy: score 100, seed 202","current":"true"},{"id":"stored|classic9|easy|101|rotational180|random|8||g1|r3|canonical|39525a9413e68723","text":"Classic Sudoku 9×9Easy: score 110, seed 101","current":null}]
+  screenshot: shots/file-en-setup.png
+  [item 1] Print dialog opened; {"count":"2 of 2 selected","picks":[{"checked":true,"text":"Classic Sudoku 9×9 · Easy · 34 clues · seed 202"},{"checked":true,"text":"Classic Sudoku 9×9 · Easy · 34 clues · seed 101"}]}
+  screenshot: shots/file-en-item1-print-dialog.png
+  [item 1] window.print (intercepted by a stub, no native dialog) called 1x 39 ms after the click; print root at that moment: {"puzzles":2,"solutions":2,"titles":["Puzzle 1 · Classic Sudoku 9×9 · Easy / Seed 202 · 34 clues","Puzzle 2 · Classic Sudoku 9×9 · Easy / Seed 101 · 34 clues"],"pages":2,"statusNow":[""]}
+  [item 1] progress texts seen anywhere: [], non-empty status texts: [], generate:start 0, generate:progress 0
+  screenshot: shots/file-en-item1-print-media.png
+  [item 2] Export dialog opened; {"count":"2 of 2 selected","picks":[{"checked":true,"text":"Classic Sudoku 9×9 · Easy · 34 clues · seed 202"},{"checked":true,"text":"Classic Sudoku 9×9 · Easy · 34 clues · seed 101"}]}
+  [item 2] headers: ["#1,Classic Sudoku 9x9,Easy,202","#2,Classic Sudoku 9x9,Easy,101"]
+  [item 2] text:
+      | #1,Classic Sudoku 9x9,Easy,202
+      | .9..4.3..
+      | .1.6..58.
+      | ....9847.
+      | .82..6..3
+      | 16.....27
+      | 7..8..95.
+      | .4136....
+      | .73..9.1.
+      | ..9.7..3.
+      |
+      | #2,Classic Sudoku 9x9,Easy,101
+      | 2...436..
+      | ..48..9.2
+      | 6..9..3..
+      | .59.3.1.7
+      | .2.....3.
+      | 1.3.8.24.
+      | ..6..4..1
+      | 9.2..54..
+      | ..169...3
+      |
+  screenshot: shots/file-en-item2-export.png
+  [item 3] intro text of the Play dialog (SG.i18n.t, this language): "The player gets every puzzle of the list, as it was saved; only an entry saved by an older version is generated again first, which can take a moment."
+  [item 3] intro equals the text of manual-check.md exactly: true
+  [item 3] Play dialog: {"intro":"The player gets every puzzle of the list, as it was saved; only an entry saved by an older version is generated again first, which can take a moment.","status":"Everything is ready. Puzzles to send: 2. The one on screen opens first.","openDisabled":false,"openLabel":"Open the player"}
+  [item 3] Play dialog when ready: {"status":"Everything is ready. Puzzles to send: 2. The one on screen opens first.","openDisabled":false}
+  screenshot: shots/file-en-item3-play-dialog.png
+  [item 3] intro read from the open dialog equals the text of manual-check.md exactly: true
+  [item 3] opened URL: ../player/index.html#puzzle=t.dY4xCgJBEATzfoVgehTO7N7uTiy-wBccmoiCwSHo72XO2Gigp6u...(cut)&active=1
+  [item 3] active= in the address: 1
+  [item 3] generator side: dialogs appeared 1, dialog open now false, progress texts [], status texts ["Everything is ready. Puzzles to send: 2. The one on screen opens first."], generate:start 0
+  screenshot: shots/file-en-item3-generator.png
+  [item 3] new targets: [{"type":"page","url":"file:///Q:/git/sudoku/player/index.html"}]
+  [item 3] player: {"href":"file:///Q:/git/sudoku/player/index.html","lang":"en","title":"Classic Sudoku 9×9 · Easy – Sudoku Player","heading":"Classic Sudoku 9×9 - Easy (Seed: 202)","sub":"The standard 9×9 grid with 3×3 boxes. Each row, column and box holds the digits 1 to 9 once.","givens":"090040300010600580000098470082006003160000027700800950041360000073009010009070030","recent":[{"text":"Classic Sudoku 9×9Easy: 34 clues, Not started","current":true},{"text":"Classic Sudoku 9×9Easy: 34 clues, Not started","current":false}]}
+  screenshot: shots/file-en-item3-player.png
+  [item 3] player page errors: []
+  generator page errors: []
+  generator console logs: []
+  RESULT item1 true | item2 true | item3 true
+    item1Detail: print called 1x after 39 ms, print root: 2 puzzle articles ["Puzzle 1 · Classic Sudoku 9×9 · Easy / Seed 202 · 34 clues","Puzzle 2 · Classic Sudoku 9×9 · Easy / Seed 101 · 34 clues"], progress texts 0, non-empty status texts 0
+    item2Detail: headers ["#1,Classic Sudoku 9x9,Easy,202","#2,Classic Sudoku 9x9,Easy,101"], seeds in order true, English header exact true
+    item3Detail: opened URL has active=1, player shows the on-screen puzzle (givens equal) true, player list entries 2, Play dialog status texts ["Everything is ready. Puzzles to send: 2. The one on screen opens first."], progress texts 0, intro exact (i18n true, dialog true)
+=== vi, file:///Q:/git/sudoku/generator/index.html ===
+  page language: vi, url: file:///Q:/git/sudoku/generator/index.html?lang=vi
+  fresh profile, history empty before: true
+  generated classic9 easy seed 101, givens 200043600004800902600900300059030107020000030103080240006004001902005400001690003
+  generated classic9 easy seed 202, givens 090040300010600580000098470082006003160000027700800950041360000073009010009070030
+  history list (newest first): [{"id":"stored|classic9|easy|202|rotational180|random|8||g1|r3|canonical|e4ac1b070440d978","text":"Sudoku Cổ điển 9×9Dễ: điểm 100, seed 202","current":"true"},{"id":"stored|classic9|easy|101|rotational180|random|8||g1|r3|canonical|39525a9413e68723","text":"Sudoku Cổ điển 9×9Dễ: điểm 110, seed 101","current":null}]
+  screenshot: shots/file-vi-setup.png
+  [item 1] Print dialog opened; {"count":"Đã chọn 2/2 đề","picks":[{"checked":true,"text":"Sudoku Cổ điển 9×9 · mức Dễ · 34 số cho sẵn · seed 202"},{"checked":true,"text":"Sudoku Cổ điển 9×9 · mức Dễ · 34 số cho sẵn · seed 101"}]}
+  screenshot: shots/file-vi-item1-print-dialog.png
+  [item 1] window.print (intercepted by a stub, no native dialog) called 1x 33 ms after the click; print root at that moment: {"puzzles":2,"solutions":2,"titles":["Đề 1 · Sudoku Cổ điển 9×9 · mức Dễ / Seed: 202 · 34 số cho sẵn","Đề 2 · Sudoku Cổ điển 9×9 · mức Dễ / Seed: 101 · 34 số cho sẵn"],"pages":2,"statusNow":[""]}
+  [item 1] progress texts seen anywhere: [], non-empty status texts: [], generate:start 0, generate:progress 0
+  screenshot: shots/file-vi-item1-print-media.png
+  [item 2] Export dialog opened; {"count":"Đã chọn 2/2 đề","picks":[{"checked":true,"text":"Sudoku Cổ điển 9×9 · mức Dễ · 34 số cho sẵn · seed 202"},{"checked":true,"text":"Sudoku Cổ điển 9×9 · mức Dễ · 34 số cho sẵn · seed 101"}]}
+  [item 2] headers: ["#1,Sudoku Cổ điển 9x9,Dễ,202","#2,Sudoku Cổ điển 9x9,Dễ,101"]
+  [item 2] text:
+      | #1,Sudoku Cổ điển 9x9,Dễ,202
+      | .9..4.3..
+      | .1.6..58.
+      | ....9847.
+      | .82..6..3
+      | 16.....27
+      | 7..8..95.
+      | .4136....
+      | .73..9.1.
+      | ..9.7..3.
+      |
+      | #2,Sudoku Cổ điển 9x9,Dễ,101
+      | 2...436..
+      | ..48..9.2
+      | 6..9..3..
+      | .59.3.1.7
+      | .2.....3.
+      | 1.3.8.24.
+      | ..6..4..1
+      | 9.2..54..
+      | ..169...3
+      |
+  screenshot: shots/file-vi-item2-export.png
+  [item 3] intro text of the Play dialog (SG.i18n.t, this language): "Trình chơi nhận mọi đề trong danh sách, đúng như khi lưu; chỉ mục do phiên bản cũ hơn lưu mới được tạo lại trước, việc này có thể mất một lúc."
+  [item 3] intro equals the text of manual-check.md exactly: true
+  [item 3] Play dialog: {"intro":"Trình chơi nhận mọi đề trong danh sách, đúng như khi lưu; chỉ mục do phiên bản cũ hơn lưu mới được tạo lại trước, việc này có thể mất một lúc.","status":"Đã sẵn sàng. Số đề sẽ gửi: 2. Đề đang xem sẽ được mở trước.","openDisabled":false,"openLabel":"Mở trình chơi"}
+  [item 3] Play dialog when ready: {"status":"Đã sẵn sàng. Số đề sẽ gửi: 2. Đề đang xem sẽ được mở trước.","openDisabled":false}
+  screenshot: shots/file-vi-item3-play-dialog.png
+  [item 3] intro read from the open dialog equals the text of manual-check.md exactly: true
+  [item 3] opened URL: ../player/index.html#puzzle=t.fY6xbQNBDATzreIBpY-ByLu_O8ZyB2pBiSDAjgQ4F1SAA1XzqRr...(cut)&active=1
+  [item 3] active= in the address: 1
+  [item 3] generator side: dialogs appeared 1, dialog open now false, progress texts [], status texts ["Đã sẵn sàng. Số đề sẽ gửi: 2. Đề đang xem sẽ được mở trước."], generate:start 0
+  screenshot: shots/file-vi-item3-generator.png
+  [item 3] new targets: [{"type":"page","url":"file:///Q:/git/sudoku/player/index.html"}]
+  [item 3] player: {"href":"file:///Q:/git/sudoku/player/index.html","lang":"en","title":"Classic Sudoku 9×9 · Easy – Sudoku Player","heading":"Classic Sudoku 9×9 - Easy (Seed: 202)","sub":"The standard 9×9 grid with 3×3 boxes. Each row, column and box holds the digits 1 to 9 once.","givens":"090040300010600580000098470082006003160000027700800950041360000073009010009070030","recent":[{"text":"Classic Sudoku 9×9Easy: 34 clues, Not started","current":true},{"text":"Classic Sudoku 9×9Easy: 34 clues, Not started","current":false}]}
+  screenshot: shots/file-vi-item3-player.png
+  [item 3] player page errors: []
+  generator page errors: []
+  generator console logs: []
+  RESULT item1 true | item2 true | item3 true
+    item1Detail: print called 1x after 33 ms, print root: 2 puzzle articles ["Đề 1 · Sudoku Cổ điển 9×9 · mức Dễ / Seed: 202 · 34 số cho sẵn","Đề 2 · Sudoku Cổ điển 9×9 · mức Dễ / Seed: 101 · 34 số cho sẵn"], progress texts 0, non-empty status texts 0
+    item2Detail: headers ["#1,Sudoku Cổ điển 9x9,Dễ,202","#2,Sudoku Cổ điển 9x9,Dễ,101"], seeds in order true, Vietnamese names (no English names) true
+    item3Detail: opened URL has active=1, player shows the on-screen puzzle (givens equal) true, player list entries 2, Play dialog status texts ["Đã sẵn sàng. Số đề sẽ gửi: 2. Đề đang xem sẽ được mở trước."], progress texts 0, intro exact (i18n true, dialog true)
+=== en, http://localhost:8080/generator/index.html ===
+  page language: en, url: http://localhost:8080/generator/index.html
+  fresh profile, history empty before: true
+  generated classic9 easy seed 101, givens 200043600004800902600900300059030107020000030103080240006004001902005400001690003
+  generated classic9 easy seed 202, givens 090040300010600580000098470082006003160000027700800950041360000073009010009070030
+  history list (newest first): [{"id":"stored|classic9|easy|202|rotational180|random|8||g1|r3|canonical|e4ac1b070440d978","text":"Classic Sudoku 9×9Easy: score 100, seed 202","current":"true"},{"id":"stored|classic9|easy|101|rotational180|random|8||g1|r3|canonical|39525a9413e68723","text":"Classic Sudoku 9×9Easy: score 110, seed 101","current":null}]
+  screenshot: shots/http-en-setup.png
+  [item 1] Print dialog opened; {"count":"2 of 2 selected","picks":[{"checked":true,"text":"Classic Sudoku 9×9 · Easy · 34 clues · seed 202"},{"checked":true,"text":"Classic Sudoku 9×9 · Easy · 34 clues · seed 101"}]}
+  screenshot: shots/http-en-item1-print-dialog.png
+  [item 1] window.print (intercepted by a stub, no native dialog) called 1x 28 ms after the click; print root at that moment: {"puzzles":2,"solutions":2,"titles":["Puzzle 1 · Classic Sudoku 9×9 · Easy / Seed 202 · 34 clues","Puzzle 2 · Classic Sudoku 9×9 · Easy / Seed 101 · 34 clues"],"pages":2,"statusNow":[""]}
+  [item 1] progress texts seen anywhere: [], non-empty status texts: [], generate:start 0, generate:progress 0
+  screenshot: shots/http-en-item1-print-media.png
+  [item 2] Export dialog opened; {"count":"2 of 2 selected","picks":[{"checked":true,"text":"Classic Sudoku 9×9 · Easy · 34 clues · seed 202"},{"checked":true,"text":"Classic Sudoku 9×9 · Easy · 34 clues · seed 101"}]}
+  [item 2] headers: ["#1,Classic Sudoku 9x9,Easy,202","#2,Classic Sudoku 9x9,Easy,101"]
+  [item 2] text:
+      | #1,Classic Sudoku 9x9,Easy,202
+      | .9..4.3..
+      | .1.6..58.
+      | ....9847.
+      | .82..6..3
+      | 16.....27
+      | 7..8..95.
+      | .4136....
+      | .73..9.1.
+      | ..9.7..3.
+      |
+      | #2,Classic Sudoku 9x9,Easy,101
+      | 2...436..
+      | ..48..9.2
+      | 6..9..3..
+      | .59.3.1.7
+      | .2.....3.
+      | 1.3.8.24.
+      | ..6..4..1
+      | 9.2..54..
+      | ..169...3
+      |
+  screenshot: shots/http-en-item2-export.png
+  [item 3] intro text of the Play dialog (SG.i18n.t, this language): "The player gets every puzzle of the list, as it was saved; only an entry saved by an older version is generated again first, which can take a moment."
+  [item 3] intro equals the text of manual-check.md exactly: true
+  [item 3] Play dialog: {"intro":"The player gets every puzzle of the list, as it was saved; only an entry saved by an older version is generated again first, which can take a moment.","status":"Everything is ready. Puzzles to send: 2. The one on screen opens first.","openDisabled":false,"openLabel":"Open the player"}
+  [item 3] Play dialog when ready: {"status":"Everything is ready. Puzzles to send: 2. The one on screen opens first.","openDisabled":false}
+  screenshot: shots/http-en-item3-play-dialog.png
+  [item 3] intro read from the open dialog equals the text of manual-check.md exactly: true
+  [item 3] opened URL: ../player/index.html#puzzle=t.dY4xCgJBEATzfoVgehTO7N7uTiy-wBccmoiCwSHo72XO2Gigp6u...(cut)&active=1
+  [item 3] active= in the address: 1
+  [item 3] generator side: dialogs appeared 1, dialog open now false, progress texts [], status texts ["Everything is ready. Puzzles to send: 2. The one on screen opens first."], generate:start 0
+  screenshot: shots/http-en-item3-generator.png
+  [item 3] new targets: [{"type":"page","url":"http://localhost:8080/player/index.html"}]
+  [item 3] player: {"href":"http://localhost:8080/player/index.html","lang":"en","title":"Classic Sudoku 9×9 · Easy – Sudoku Player","heading":"Classic Sudoku 9×9 - Easy (Seed: 202)","sub":"The standard 9×9 grid with 3×3 boxes. Each row, column and box holds the digits 1 to 9 once.","givens":"090040300010600580000098470082006003160000027700800950041360000073009010009070030","recent":[{"text":"Classic Sudoku 9×9Easy: 34 clues, Not started","current":true},{"text":"Classic Sudoku 9×9Easy: 34 clues, Not started","current":false}]}
+  screenshot: shots/http-en-item3-player.png
+  [item 3] player page errors: []
+  generator page errors: []
+  generator console logs: []
+  RESULT item1 true | item2 true | item3 true
+    item1Detail: print called 1x after 28 ms, print root: 2 puzzle articles ["Puzzle 1 · Classic Sudoku 9×9 · Easy / Seed 202 · 34 clues","Puzzle 2 · Classic Sudoku 9×9 · Easy / Seed 101 · 34 clues"], progress texts 0, non-empty status texts 0
+    item2Detail: headers ["#1,Classic Sudoku 9x9,Easy,202","#2,Classic Sudoku 9x9,Easy,101"], seeds in order true, English header exact true
+    item3Detail: opened URL has active=1, player shows the on-screen puzzle (givens equal) true, player list entries 2, Play dialog status texts ["Everything is ready. Puzzles to send: 2. The one on screen opens first."], progress texts 0, intro exact (i18n true, dialog true)
+=== vi, http://localhost:8080/generator/index.html ===
+  page language: vi, url: http://localhost:8080/generator/index.html?lang=vi
+  fresh profile, history empty before: true
+  generated classic9 easy seed 101, givens 200043600004800902600900300059030107020000030103080240006004001902005400001690003
+  generated classic9 easy seed 202, givens 090040300010600580000098470082006003160000027700800950041360000073009010009070030
+  history list (newest first): [{"id":"stored|classic9|easy|202|rotational180|random|8||g1|r3|canonical|e4ac1b070440d978","text":"Sudoku Cổ điển 9×9Dễ: điểm 100, seed 202","current":"true"},{"id":"stored|classic9|easy|101|rotational180|random|8||g1|r3|canonical|39525a9413e68723","text":"Sudoku Cổ điển 9×9Dễ: điểm 110, seed 101","current":null}]
+  screenshot: shots/http-vi-setup.png
+  [item 1] Print dialog opened; {"count":"Đã chọn 2/2 đề","picks":[{"checked":true,"text":"Sudoku Cổ điển 9×9 · mức Dễ · 34 số cho sẵn · seed 202"},{"checked":true,"text":"Sudoku Cổ điển 9×9 · mức Dễ · 34 số cho sẵn · seed 101"}]}
+  screenshot: shots/http-vi-item1-print-dialog.png
+  [item 1] window.print (intercepted by a stub, no native dialog) called 1x 28 ms after the click; print root at that moment: {"puzzles":2,"solutions":2,"titles":["Đề 1 · Sudoku Cổ điển 9×9 · mức Dễ / Seed: 202 · 34 số cho sẵn","Đề 2 · Sudoku Cổ điển 9×9 · mức Dễ / Seed: 101 · 34 số cho sẵn"],"pages":2,"statusNow":[""]}
+  [item 1] progress texts seen anywhere: [], non-empty status texts: [], generate:start 0, generate:progress 0
+  screenshot: shots/http-vi-item1-print-media.png
+  [item 2] Export dialog opened; {"count":"Đã chọn 2/2 đề","picks":[{"checked":true,"text":"Sudoku Cổ điển 9×9 · mức Dễ · 34 số cho sẵn · seed 202"},{"checked":true,"text":"Sudoku Cổ điển 9×9 · mức Dễ · 34 số cho sẵn · seed 101"}]}
+  [item 2] headers: ["#1,Sudoku Cổ điển 9x9,Dễ,202","#2,Sudoku Cổ điển 9x9,Dễ,101"]
+  [item 2] text:
+      | #1,Sudoku Cổ điển 9x9,Dễ,202
+      | .9..4.3..
+      | .1.6..58.
+      | ....9847.
+      | .82..6..3
+      | 16.....27
+      | 7..8..95.
+      | .4136....
+      | .73..9.1.
+      | ..9.7..3.
+      |
+      | #2,Sudoku Cổ điển 9x9,Dễ,101
+      | 2...436..
+      | ..48..9.2
+      | 6..9..3..
+      | .59.3.1.7
+      | .2.....3.
+      | 1.3.8.24.
+      | ..6..4..1
+      | 9.2..54..
+      | ..169...3
+      |
+  screenshot: shots/http-vi-item2-export.png
+  [item 3] intro text of the Play dialog (SG.i18n.t, this language): "Trình chơi nhận mọi đề trong danh sách, đúng như khi lưu; chỉ mục do phiên bản cũ hơn lưu mới được tạo lại trước, việc này có thể mất một lúc."
+  [item 3] intro equals the text of manual-check.md exactly: true
+  [item 3] Play dialog: {"intro":"Trình chơi nhận mọi đề trong danh sách, đúng như khi lưu; chỉ mục do phiên bản cũ hơn lưu mới được tạo lại trước, việc này có thể mất một lúc.","status":"Đã sẵn sàng. Số đề sẽ gửi: 2. Đề đang xem sẽ được mở trước.","openDisabled":false,"openLabel":"Mở trình chơi"}
+  [item 3] Play dialog when ready: {"status":"Đã sẵn sàng. Số đề sẽ gửi: 2. Đề đang xem sẽ được mở trước.","openDisabled":false}
+  screenshot: shots/http-vi-item3-play-dialog.png
+  [item 3] intro read from the open dialog equals the text of manual-check.md exactly: true
+  [item 3] opened URL: ../player/index.html#puzzle=t.fY6xbQNBDATzreIBpY-ByLu_O8ZyB2pBiSDAjgQ4F1SAA1XzqRr...(cut)&active=1
+  [item 3] active= in the address: 1
+  [item 3] generator side: dialogs appeared 1, dialog open now false, progress texts [], status texts ["Đã sẵn sàng. Số đề sẽ gửi: 2. Đề đang xem sẽ được mở trước."], generate:start 0
+  screenshot: shots/http-vi-item3-generator.png
+  [item 3] new targets: [{"type":"page","url":"http://localhost:8080/player/index.html"}]
+  [item 3] player: {"href":"http://localhost:8080/player/index.html","lang":"en","title":"Classic Sudoku 9×9 · Easy – Sudoku Player","heading":"Classic Sudoku 9×9 - Easy (Seed: 202)","sub":"The standard 9×9 grid with 3×3 boxes. Each row, column and box holds the digits 1 to 9 once.","givens":"090040300010600580000098470082006003160000027700800950041360000073009010009070030","recent":[{"text":"Classic Sudoku 9×9Easy: 34 clues, Not started","current":true},{"text":"Classic Sudoku 9×9Easy: 34 clues, Not started","current":false}]}
+  screenshot: shots/http-vi-item3-player.png
+  [item 3] player page errors: []
+  generator page errors: []
+  generator console logs: []
+  RESULT item1 true | item2 true | item3 true
+    item1Detail: print called 1x after 28 ms, print root: 2 puzzle articles ["Đề 1 · Sudoku Cổ điển 9×9 · mức Dễ / Seed: 202 · 34 số cho sẵn","Đề 2 · Sudoku Cổ điển 9×9 · mức Dễ / Seed: 101 · 34 số cho sẵn"], progress texts 0, non-empty status texts 0
+    item2Detail: headers ["#1,Sudoku Cổ điển 9x9,Dễ,202","#2,Sudoku Cổ điển 9x9,Dễ,101"], seeds in order true, Vietnamese names (no English names) true
+    item3Detail: opened URL has active=1, player shows the on-screen puzzle (givens equal) true, player list entries 2, Play dialog status texts ["Đã sẵn sàng. Số đề sẽ gửi: 2. Đề đang xem sẽ được mở trước."], progress texts 0, intro exact (i18n true, dialog true)
