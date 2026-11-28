@@ -23,6 +23,8 @@ targets and the documents in step, while Killer Hard and Expert stay withheld an
   measurement); removed offers leave the active population, their historical records unchanged; the measured source
   identity and the publication identity recorded separately, with the support, target and document-only diff; the
   pack author supplies the table; the developer does not select target values.
+- Q-IG5-11 (c): the Hell 1 route is a request to the rating feature (plan O-6), recorded only; nothing changes for
+  Hell 1 here: every `hell1` cell stays out whatever T22b measures.
 - The table `tasks/improve-generating-v5/T23-publication-table.md` (cells added or removed, each new target value with
   its `q`, its previous target and its board budget) is the whole scope of the edits.
 - Must not change: puzzle fixtures, regression hashes, historical GQ or GP ledgers, test semantics, the generator's

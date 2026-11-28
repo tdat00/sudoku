@@ -12,7 +12,9 @@
   identical to `main` at `1cfc810c` (rating-v3, post-MS18e, frozen difficulty-v3 catalogue).
 - **Owner decisions:** Q-IG5-1 to Q-IG5-4 are decided; Q-IG5-7 (b) merges N1 as a one-time exception to the kernel
   gate (4.3) and Q-IG5-8 (a) keeps that gate for N3, which is not merged; Q-IG5-10 (b) runs no pilot of the T14
-  nominations in this feature; see Decisions (5.1). The later owner gates are named open items (section 9).
+  nominations in this feature; Q-IG5-11 (c) routes Hell 1 to the rating feature as a request (Hell 1 stays
+  unoffered); Q-IG5-12 (a) approves the qualification manifest; see Decisions (5.1). The later owner gates are named
+  open items (section 9).
 - **Labels:** **V** verified (code at the base, a frozen record or a kept measurement); **A** assumption, projection or
   recommendation. A factor `2.0x` is reference time divided by new time.
 
@@ -518,16 +520,21 @@ whether the floor is reached (`difficulty.certifyFloor`,
 `difficulty.js:412-435`, with the frozen floor techniques and canonical uniqueness assumptions), the nishioDeep and
 nishio steps, the other points against the window of its E (strict unrounded score below 3,599.5), overshoot to Hell 2,
 caps, budget exits and timeouts. Output: counts per outcome class in `docs/improve-generating/hell1-diagnosis.md`. No
-production filter; Hell 1 stays unoffered; the route is an owner gate after it (O-2).
+production filter; Hell 1 stays unoffered; the route is an owner gate after it (O-2). Outcome (T21; Q-IG5-11 (c)):
+15 of 15 requests approximate, 4,747 in-band candidates of 18,554 and none needing the Hell 1 tier, every use of the
+deep step in Hell 2; the owner routed Hell 1 to the rating feature as a request (O-6), recorded only: an investigation,
+not authorization or proof of a rating change. Hell 1 stays unoffered in this feature.
 
 ### 4.9 Requalification and publication (T22, T23; decided by Q-IG5-4 (a))
 
 One complete current-source run of the unchanged protocol (`qualify.js`, 135 cells, `--jobs=4`, the 120 s guard,
 complete cohorts), after the closure of every approved change (T18 and T20), planned in supported
 per-cell invocations under its separately priced and approved manifest (8.3) and merged with the existing merger without
-changing its protocol. MS18c's approximately 2.8 hours is historical context, not this run's bound or its price. T23
-publishes only cells that pass, after the owner accepts them: `difficultySupport`, `generator/design.md` 9.1, both
-guides in both languages. S-OD7 and Hell 1's status are kept.
+changing its protocol. MS18c's approximately 2.8 hours is historical context, not this run's bound or its price. The
+approved manifest (Q-IG5-12 (a)) totals 11,558 s; its cells pool their allowances under the gate of T22b step 2
+(before each cell its full 540 s ceiling plus the remaining file-only bounds are reserved), so the run never uses
+more. T23 publishes only cells that pass, after the owner accepts them: `difficultySupport`, `generator/design.md`
+9.1, both guides in both languages. S-OD7 and Hell 1's status are kept.
 
 Publication also aligns `generator/tests/fixtures/perf-helper.js`'s active `PERF_TARGETS` data and the corresponding
 current-population assertions with the accepted offers and design 9.1. This is an explicit T23 fixture-data edit, not
@@ -611,6 +618,8 @@ Only the owner can amend these; the last column says how plan v5 applies them.
 | Q-IG5-8 | (a): N3 not merged (mega16 Nightmare 1.084 < 1.10 on its full 20-slot cohort); the code is kept as `evidence/T08/candidate.patch` | owner (Discord ai-ws-2) | 2026-11-27 | `fab92987` (full question and answer text in `clarifications.md` there) | In force: T08 closes with its evidence only (`H/evidence/T08/stats.txt`); the pass rule of 4.3 applies unchanged |
 | Q-IG5-9 | (a): a reserve of five quick sets for fix rounds, 5 x (Generator 910 s + Player 190 s) = 5,500 s, each use logged in `allowance.json` with its task and reason | owner (Discord ai-ws-2) | 2026-11-28 | `ae8f7ff2` | In force: a priced amendment of the campaign (8.3) for quick sets only; first use T10c; check-list 4.5 states the rule |
 | Q-IG5-10 | (b): no pilots in this feature for the five items the T14 screen nominates (N5, N1b, N8, N7, S5a); T22 requalifies the planned bundle; the nominations stay as named items for a later feature or version | owner (Discord ai-ws-2) | 2026-11-28 | `61c9f699` (full question in `clarifications.md` there; the SAs' rulings in `tasks/improve-generating-v5/T14c-admission-rulings.md`) | In force: no item is admitted from T14 (N5a, K2 and N4b cannot reach the gate); phase 4 is empty in this feature; T22 follows T18 and T20 only; O-1 not triggered |
+| Q-IG5-11 | (c): the Hell 1 route after T21 is a request to the rating feature (its Hell 1 calibration, O-6), recorded only: an investigation, not authorization or proof of a rating change; Hell 1 stays unoffered in this feature, and later changes require separate approval and qualification | owner (Discord ai-ws-2) | 2026-11-28 | `f0094bf6` (full question in `clarifications.md` there; evidence `hell1-diagnosis.md`) | In force: closes O-2; O-6 carries the request; no code in this feature |
+| Q-IG5-12 | (a): `qualification.json` approved as priced (11,558 s; 138 families, 139 invocations), with the pooled gate: before each cell its full 540 s ceiling plus the remaining file-only bounds are reserved, file-only deadlines are enforced and every actual second is charged; an overrun that ends before 540 s keeps its result | owner (Discord ai-ws-2) | 2026-11-28 | `f0094bf6` (full question in `clarifications.md` there); approval recorded in the manifest and `allowance.json` at `c60f806e` | In force: T22b (step 2 and its stop point); check-list 4.5 |
 | OD-S1 (plan v4) | A new generator-algorithm version for the changed search | owner | 2026-11-27 | `a9a013da` | **Decided by Q-IG5-2 (a)** |
 | OD-S2 (plan v4) | At the time guard, return the best validated puzzle with a warning (S6) | owner | 2026-11-27 | `a9a013da` | **Decided by Q-IG5-3 (a)** |
 | S-OD7 (difficulty-v3) | Killer Hard and Expert withheld until a later calibration; no weight change inside v3 | owner | recorded in difficulty-v3 | — | Kept: speed re-offers nothing |
@@ -642,10 +651,11 @@ Decided by SA-Opus and SA-Astra on 2026-11-27 (round-1 documents at `607edac9`; 
 
 ### 5.4 Later owner gates
 
-No owner question is open: Q-IG5-1 to Q-IG5-4 and Q-IG5-7 to Q-IG5-10 are decided (5.1). The later owner gates are named
-open items (section 9): the priced manifests of 8.3 (the foundation self-checks, the validation campaign after T03, the
-qualification before T22; O-8), the pool's enablement only if T14 admits a pool item (O-1), and the Hell 1 route after
-T21 (O-2).
+No owner question is open: Q-IG5-1 to Q-IG5-4 and Q-IG5-7 to Q-IG5-12 are decided (5.1). The later owner gates are
+named open items (section 9): the priced manifests of 8.3 (the foundation self-checks, the validation campaign after
+T03 and the qualification before T22, all approved; O-8) and the pool's enablement only if T14 admits a pool item
+(O-1, not triggered). The Hell 1 route after T21 (O-2) is decided by Q-IG5-11 (c). T23 also waits for the owner's
+acceptance of the offers (Q-IG5-4 (a)).
 
 ## 6. Acceptance criteria
 
@@ -793,13 +803,13 @@ truncated, retried, relabelled as complete or granted an overrun.
 | ID | Item | Trigger |
 |---|---|---|
 | O-1 | Pool enablement (IG-S-D1, OD-S5) with F2 and F5b, CPU, cold-wall, ready-wall and phone-class gates | Only if T14 admits S5a or N7; the admission is rechecked on the source used for the implementation (never a pre-B1 profile standing for the final bundle), and F2, F5b and the CPU, cold, ready and phone gates stay mandatory for any default or mobile enablement |
-| O-2 | Hell 1 route (OD-S3): a named live-search hypothesis, a priced bank plan, or a request to the rating feature | Owner, after T21 |
+| O-2 | Hell 1 route (OD-S3): a named live-search hypothesis, a priced bank plan, or a request to the rating feature. **Closed** by Q-IG5-11 (c): a request to the rating feature (O-6), recorded only, with `hell1-diagnosis.md` as its input; Hell 1 stays unoffered in this feature | Decided by the owner after T21 (2026-11-28) |
 | O-3 | Admission candidates: N5, N5a, N7, S5a, N4b, N8, K2, N1b, S10, K1, S5b. T14 (Q-IG5-10 (b)): N5 (construction representation and key handling), N1b, N8 (a later generator version), N7 and S5a (pools, O-1) nominated for pilots; N5a, K2 and N4b cannot reach the gate | A later feature or version: a screen on its current source, then a pilot per item |
 | O-4 | Other unbounded pieces (`secureUniqueness`, Greater-Than per-sign solves, Jigsaw layout build) | A measured pathology; a later generator version |
 | O-5 | Greater-Than look-ahead or a `solveWithin` bound | A measured share and a design that keeps its reveal semantics |
-| O-6 | Killer Hard and Expert (S-OD7), Hell 1 calibration | The rating feature |
+| O-6 | Killer Hard and Expert (S-OD7), Hell 1 calibration. Request of this feature (Q-IG5-11 (c)): investigate Hell 1 with `docs/improve-generating/hell1-diagnosis.md` as input (in T21's bounded sample the band [2,400, 3,600) and the required tier, `nishioDeep`, never coincided); an investigation only, not authorization or proof of the necessity of a rating change; any change needs its own approval and qualification | The rating feature |
 | O-7 | S8, S9; reopening S1 or S2 (plan v4 3.8 conditions) | Owner |
-| O-8 | The priced validation manifests of 8.3: the foundation self-checks, the validation campaign and the qualification | Owner approval before T02 and T03 run their self-checks, after T03 (before any kernel confirmation or 520 run), and before T22 |
+| O-8 | The priced validation manifests of 8.3: the foundation self-checks, the validation campaign and the qualification. **All three approved**: `foundation.json` (Q-IG5-5 (a)), `campaign.json` (Q-IG5-6 (a), with the quick-set reserve of Q-IG5-9 (a)) and `qualification.json` (Q-IG5-12 (a)), each recorded in its `approval` field and in `allowance.json` | Owner approval before T02 and T03 run their self-checks, after T03 (before any kernel confirmation or 520 run), and before T22 |
 
 ## 10. References
 
