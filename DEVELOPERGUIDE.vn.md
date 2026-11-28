@@ -1635,7 +1635,9 @@ Chọn **Settings → Pages → Build and deployment → Source → GitHub Actio
 [Workflow triển khai](.github/workflows/pages.yml) của kho mã chạy các kiểm thử nhanh Node 24 của cả hai ứng dụng (của trình sinh đề chạy
 theo các nhóm đã được kiểm tra của `.github/scripts/generator-quick.json`; không gồm các suite nặng và các script trình
 duyệt) và xuất bản trình chơi, trình sinh đề và phần mã dùng chung sau mỗi
-lần đẩy lên `main`; bạn cũng có thể chạy thủ công từ thẻ **Actions**. Chỉ các tệp ứng dụng và giấy phép được
+lần đẩy lên `main`; bạn cũng có thể chạy thủ công từ thẻ **Actions**. Nếu bước triển khai thất bại, hãy chạy lại
+workflow từ thẻ đó thay vì chạy lại các job: chạy lại job sẽ tải lên artifact thứ hai của trang trong cùng lần chạy, và
+bước triển khai từ chối khi có hai artifact. Chỉ các tệp ứng dụng và giấy phép được
 xuất bản, không gồm kiểm thử hay ghi chú làm việc. Ứng dụng trực tuyến tại
 **[tdat00.github.io/sudoku/player](https://tdat00.github.io/sudoku/player/)**. Nút “Chơi” của Trình
 sinh đề mở trình chơi nằm cạnh nó (`../player/index.html`); trang tìm trình sinh đề theo cách tương tự, từ
