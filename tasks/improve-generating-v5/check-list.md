@@ -210,7 +210,13 @@ an artifact check with listed differences) is run with `-AllowExit1`; no locked 
 command exits 2 for a command-level failure (invalid input, an exception), so `-AllowExit1` never hides one; an
 existing script run with `-AllowExit1` whose crash would also exit 1 (the replay checks of T18a) counts as its
 documented outcome only when its output shows the documented difference lines. Record every
-such line in the task's evidence (`H/evidence/<ID>/runs.txt`). A command that reaches 540 s, or a run that would
+such line in the task's evidence (`H/evidence/<ID>/runs.txt`). The helper prints that line with `Write-Host` (the
+information stream, 6) and the command's own output goes straight to the console, so capture it from
+`Q:\git\sudoku` with `Invoke-Dv3Node ... 6>&1 | Tee-Object -Append -FilePath
+generator\tests\artifacts\improve-generating-v5\evidence\<ID>\runs.txt`
+(PowerShell 7: UTF-8 without BOM, CRLF; the line is written even when the helper then throws; plain
+`Tee-Object` without `6>&1` captures nothing). A throw that prints no line (the 540 s kill, no timing slot) is added
+to `runs.txt` by hand with its message. A command that reaches 540 s, or a run that would
 exceed its approved manifest allowance, is not retried, shortened or relabelled: stop and report. A locked invocation
 that exits non-zero during its setup (loading its source, applying patches or probes, reading its inputs), before
 its first request, position, fork or slot starts, and writes no output file, is a **setup failure**, not a run: its
@@ -398,6 +404,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 | N-10 | History v2 bytes (T10b): a stored samurai entry takes 21,222 bytes, so 100 take 2,122,200, 1.2 % over the plan's 2 MB stop; accepted by the pack author (no change to the snapshot or the 100 entries; plan §4.5 records it). The other six: 4,880 to 10,997 bytes. A version-1 entry with an unexpected `kind` is skipped by the migration (its bytes stay under `sg.history.v1`) | max 21,222; x100 2,122,200 | accepted (T10b ruling) |
 | N-11 | The Play link carries no language: `SG.exchange.playerUrl` (`core/js/ui/exchange.js`) adds only the token and the active puzzle, and the Player takes `?lang=`, then its own stored choice (`sg.player.prefs.v1`), then the browser languages (`player/js/ui/i18n.js:57`). A Vietnamese Generator can therefore open an English Player in a fresh profile (T11 browser check). Pre-existing: each app keeps its own language (USERGUIDE, stored settings); not a T11 defect | 4 Vietnamese runs | a later plan only (it would change `exchange.js` and both guides) |
 | N-12 | The developer guide's test counts are stale (Generator quick set "55 suites, 4,807 tests"; Player "32, 2,981 tests"; both languages): every task that adds a test moves them, so they are updated once, from T23's own quick runs. T12's `storedDocument` puts `provenance` after the literal (before `wordoku` and `model`), not right after `seed`: accepted, because the Player's stored document is its own key set, read only as JSON and identified by `puzzleId(model, givens)` (`importer.js:612`); T12 step 3 now says so | Generator 4,878 tests, Player 3,009 at T12 | T23 step 4 (counts); accepted (T12 order) |
+| N-13 | N4 not built: T13a's admission (`H/evidence/T13a/admission.md`) gave wall 1.049, CPU 1.007 over the five Killer Hell 2 pilot slots (needs 1.15 and 1.0; every puzzle unchanged). T13b and its campaign families (`SELFTEST-T13b`, `ADOPTED-T13b`, the quick, `E0`, `BND`, `H520` and `KGATE-N4` families of T13b and their verification copies) are skipped; T14a follows T13a; T14b's optional `N4.reuse` timer is absent (reported `false`). Like N1's, Killer Hell 2's N4 target rested on the one slow analysis seed 2090100668 | wall 1.049, CPU 1.007; per slot wall 1.017 to 1.105 | decided by the admission rule (T13a ruling) |
 | | | | |
 | | | | |
 

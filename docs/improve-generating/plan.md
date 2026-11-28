@@ -38,7 +38,7 @@ of `docs/difficulty-v3/limits-v3.md` do not change. Every returned canonical puz
 |---|---|---|
 | Harness | A test-side differential, boundary and timing harness on the current source | 4.2; T01 to T03 |
 | N1, N2, N3, N6 | Equal-result kernels: finned-fish pruning, Leftovers geometry plan, ALS-XZ pair phase (not merged: Q-IG5-8 (a)), Greater-Than geometry sharing | 4.4; T04 to T08 |
-| N4 (conditional) | forcingChain to forcingChainLong graph and adjacency reuse, completed-only with a guard-prefix journal, if admitted | 4.4; T13 |
+| N4 (conditional) | forcingChain to forcingChainLong graph and adjacency reuse, completed-only with a guard-prefix journal, if admitted (not built: T13a admission, wall 1.049) | 4.4; T13 |
 | Provenance | `generatorVersion`, wire v2, cache schema 4, history v2 with stored puzzles, print and export restore, Player provenance | 4.5; T09 to T12 |
 | Admission profile | The profile of the faster engine that admits or refuses every conditional item | 4.3; T14 |
 | Version 2 (Q-IG5-2 (a)) | B1 (predictive refusal in the ordinary bounded oracles) and S7-tail (bounded full-grid tail, total ceiling, unknown outcome), activated once | 4.6; T15 to T18 |
@@ -335,7 +335,9 @@ built once per sign model.
   data, tech-ineq analyses, combo tables and anything that reads signs or cages. Killer does not derive (its cage units
   change incidence).
 
-**N4, graph and adjacency reuse (T13, conditional; `tech-chain.js:1272-1287, 1664-1680, 1706-1755`).**
+**N4, graph and adjacency reuse (T13, conditional; `tech-chain.js:1272-1287, 1664-1680, 1706-1755`).** Not built:
+T13a's admission gave wall 1.049 and CPU 1.007 over the five Killer Hell 2 pilot slots (it needed 1.15 and 1.0; every
+puzzle unchanged), so T13b and its families are skipped and T14a follows T13a. The design below stays as the record.
 
 1. *Admission first:* admission runs on the source at T13 entry, after T12 and including T08's commit (which has no
    N3 code: Q-IG5-8 (a)), against a test-side
@@ -623,7 +625,7 @@ Decided by SA-Opus and SA-Astra on 2026-11-27 (round-1 documents at `607edac9`; 
 | ID | Decision |
 |---|---|
 | TD-1 | S7-tail replaces B2: restarts 0 to 49 unchanged, then threshold x Luby, a total ceiling and an explicit unknown outcome |
-| TD-2 | N4 only as completed-only reuse with a guard-prefix journal, conditional on its admission measurement |
+| TD-2 | N4 only as completed-only reuse with a guard-prefix journal, conditional on its admission measurement (not built: T13a, wall 1.049, CPU 1.007) |
 | TD-3 | N5, N5a, N7, N8, K2, S5a, N1b and N4b only through the admission profile of T14 |
 | TD-4 | Kernel targets, controls, thresholds, cohorts and the extension rule of 4.3 |
 | TD-5 | B1 applies to the ordinary bounded oracles (Stage A and Stage B) only |
@@ -721,7 +723,7 @@ conditional task, T13, is recorded and skipped if its admission fails.
 | T10 | History v2: stored entries, conversion, restore on selection, notes and texts (4.10), byte measurement, user guides | M | T09 | T-4, T-5, T-8, T-13, B-2 |
 | T11 | History-backed print and export restore; provenance in Generator exports | S/M | T10 | T-5, T-8, T-13, B-2 |
 | T12 | Player: provenance kept through import, storage and re-share | S/M | T11 | T-5 (Player complete set), T-8, T-13 |
-| T13 | N4 (conditional): admission measurement on the source at T13 entry with the complete journal candidate, then the journal replay | M | T08, T12 | Admission record; then T-2, T-3 (forcingChain family, every ordinal), T-4, T-5, T-6 (N4), T-7 |
+| T13 | N4 (conditional): admission measurement on the source at T13 entry with the complete journal candidate, then the journal replay (not built: the admission failed; the replay is skipped) | M | T08, T12 | Admission record; then T-2, T-3 (forcingChain family, every ordinal), T-4, T-5, T-6 (N4), T-7 |
 | T14 | Phase-1 closure: complete quick sets, complete 520 check, full `e0` corpus against `1cfc810c`, admission profile and report, design notes | S + machine | T13 | T-2, T-4, T-5, T-13; report in the task evidence |
 | T15 | Solver hooks `onStep`, `stopBefore`, status `'aborted'` | S | T14 | T-2 (default path), T-4, T-5 |
 | T16 | B1 on the version-2 path, soundness tests | S/M | T15 | T-4 (version 1 unchanged), T-5, T-9 |
