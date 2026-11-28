@@ -114,7 +114,8 @@ generated again by the current generator.
    opening as they were saved." `USERGUIDE.vn.md`: "Phiên bản này cũng đổi cách trình sinh đề tìm kiếm (trình sinh
    đề phiên bản 2), nên một liên kết tới một seed tạo trước nó có thể cho ra đề khác; các đề đã lưu trong lịch sử
    từ phiên bản trước vẫn mở đúng như khi lưu." `generator/design.md` §13.9: `GENERATOR_VERSION (2)`,
-   `SUPPORTED_GENERATOR_VERSIONS ([2])`.
+   `SUPPORTED_GENERATOR_VERSIONS ([2])`; §13.13, the list of internal `SG.digger` seams gains "`b1Guard(givens, max,
+   allowed)` (T16: the B1 hooks of the bounded oracles)" (named item of T16).
 7. Change report (`H/evidence/T18a/change-report.md`): run the family `ARTIFACT-CHECK-T18a` (19 locked invocations
    from `Q:\git\sudoku\generator`, each with `-AllowExit1`: `Invoke-Dv3Node -Task 'IG5-T18a-wire-<id>' -AllowExit1
    -NodeArgs @('tests/replay-fixtures.js', '--ids=<id>', '--check')` for G09 to G13, and `Invoke-Dv3Node -Task

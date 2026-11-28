@@ -67,6 +67,9 @@ levels spend less time. Version 1, still current, does not change.
 4. `digSteps`: `const b1 = options.b1 === true;` and `techniqueOracle(allowed, maxScore, b1)`. `digStageSteps`: the
    `digSteps` options gain `b1: options.generatorVersion === 2`; the `digGuidedSteps` context gains `b1:
    options.generatorVersion === 2`. `digGuidedSteps`: `removalObjective(model, spec, proposal, ctx.b1 === true)`.
+   `digLevelSteps` builds the options it hands to `digStageSteps` from a fixed list: that list gains
+   `generatorVersion: options.generatorVersion` (ruling on T16: without it version 2 never reaches the dig; the
+   Killer path forwards the same options, so it gets B1 under version 2 too, as plan §4.6 intends).
 5. `removalObjective(model, spec, proposal, b1)`: in `boundedObjective`, when `b1 === true` and `spec.max !==
    Infinity`, the same hooks on `options` before the solve (`allowed` = `spec.allowedTechniques`, `max` =
    `spec.max`); after it, `if (report.status === 'aborted') return REFUSED_TOO_HARD;` before `!report.solved`. The
