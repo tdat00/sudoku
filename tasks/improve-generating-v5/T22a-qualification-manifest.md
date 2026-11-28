@@ -70,6 +70,15 @@ cell, so the owner approves a known cost and every command fits the machine's li
      '--manifest=generator/tests/artifacts/improve-generating-v5/manifests/qualification.json']`. `totalBoundSeconds`
      is the sum. Every cell whose `ceil(measuredUnitSeconds * 1.5 + 30)` exceeds 450 is listed in
      `H/evidence/T22a/over-450.txt`.
+   - Ruling of 2026-11-28 (pack-author review): every `out` is the repository path of its file, as in every manifest
+     (`docs/improve-generating/harness.md`, the family shape: "`out` as a repository path"), while the `argv` stay
+     relative to `cwd`. A cell's `out` is
+     `generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/<variant>-<level>.json`; the `out` of `Q-merge`
+     is `generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json;
+     generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.md` (one string, joined by `; `). Fix
+     the builder, run it once more (the file is not approved yet), then `validate-manifests.cjs`, `selftest.cjs
+     --part=l`, `FMT`, `SCOPE` and `GUARD-HEAD`; the bounds and the total stay as they are. In `harness.md`,
+     "Qualification", the table says "(`argv` paths relative to `generator/`; `out` as a repository path)".
 2. `validate-manifests.cjs` gains `qualification.json` (when it exists): the manifest rules of T01 step 5, an
    `identity` with the fields of step 1, and: 135 cell families, `Q-merge`, `Q-identity` and `Q-verify` (138
    families); every `argv` whose first element is `tests/qualify.js` uses only options of the header of `qualify.js`

@@ -74,7 +74,11 @@ evidence.
 ## Stop points and questions
 
 - Stop before the first command if the manifest is not approved or `check-identity.cjs` does not print `IDENTITY MATCH`.
-- Stop and report on any cell that fails, exceeds its bound or 540 s: no retry, no shortening, no relabelling.
+- Stop and report on any cell that fails (an exit other than 0) or reaches the 540 s kill, and before any cell whose
+  bound the remaining allowance does not cover (check-list 4.5): no retry, no shortening, no relabelling. A cell that
+  runs past its own bound but ends before 540 s: with the owner's answer Q-IG5-12 (a), it keeps its result, its whole
+  time counts as used (check-list 4.5) and `report.md` lists it with its seconds and bound; with answer (b), stop and
+  report at it.
 - Stop at the end: the pack author derives `tasks/improve-generating-v5/T23-publication-table.md` and the owner
   accepts the offers before T23.
 
