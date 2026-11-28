@@ -1060,6 +1060,73 @@
     });
   });
 
+  describe('logical solver: the step hooks (T15)', function () {
+    it('onStep sees every applied step in order', function () {
+      registerSingles();
+      var ids = [];
+      var report = solveSingles(model9, puzzle('classic-easy'), {
+        collectSteps: true,
+        onStep: function (id) { ids.push(id); }
+      });
+      expect(report.solved).toBe(true);
+      expect(ids.length).toBeGreaterThan(0);
+      expect(ids).toEqual(report.steps.map(function (s) { return s.technique; }));
+    });
+
+    it('stopBefore that never stops changes nothing', function () {
+      registerSingles();
+      var plain = solveSingles(model9, puzzle('classic-easy'), { collectSteps: true });
+      var hooked = solveSingles(model9, puzzle('classic-easy'), {
+        collectSteps: true,
+        stopBefore: function () { return false; }
+      });
+      expect(hooked.status).toBe(plain.status);
+      expect(hooked.steps).toEqual(plain.steps);
+      expect(hooked.techniqueCounts).toEqual(plain.techniqueCounts);
+      expect(hooked.score).toBe(plain.score);
+    });
+
+    it('stopBefore ends the solve as aborted', function () {
+      registerSingles();
+      var asked = [];
+      var report = solveSingles(model9, puzzle('classic-easy'), {
+        stopBefore: function (id) { asked.push(id); return true; }
+      });
+      expect(asked).toEqual(['stubNakedSingle']);
+      expect(report.status).toBe('aborted');
+      expect(report.solved).toBe(false);
+      expect(report.solution).toBeNull();
+      expect(report.steps).toEqual([]);
+    });
+
+    it('an aborted solve is never completed by DFS', function () {
+      registerSingles();
+      var report = solveSingles(model9, puzzle('classic-easy'), {
+        stopOnStuck: false,
+        stopBefore: function () { return true; }
+      });
+      expect(report.status).toBe('aborted');
+      expect(report.solution).toBeNull();
+    });
+
+    it('the hooks must be functions', function () {
+      registerSingles();
+      ['onStep', 'stopBefore'].forEach(function (name) {
+        [1, 'x', {}].forEach(function (bad) {
+          var options = {};
+          options[name] = bad;
+          expectCode(function () { solveSingles(model9, puzzle('classic-easy'), options); },
+            'solver.invalidOption', name);
+        });
+        [null, undefined].forEach(function (empty) {
+          var options = {};
+          options[name] = empty;
+          expect(solveSingles(model9, puzzle('classic-easy'), options).solved).toBe(true);
+        });
+      });
+    });
+  });
+
   describe('solve: collectSteps:false is faster (>= 15%)', function () {
     var puzzles = EASY.map(puzzle);
 

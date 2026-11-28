@@ -1027,6 +1027,12 @@ của `../core/js/engine/techniques.js`; ví dụ hoàn chỉnh *Full House* (m�
    các nguồn đề thật cho kỹ thuật mới rồi ghi danh mục bằng công cụ ví dụ trợ giúp có giới hạn của trình chơi, không bao
    giờ sửa tay và không bao giờ dùng ví dụ tổng hợp: xem [các ví dụ của trang Trợ giúp](#help-examples).
 
+`SG.logicalSolver.solve(model, givens, options)` còn nhận hai hàm móc tùy chọn: `onStep(id)`, được gọi sau mỗi bước
+được áp dụng, và `stopBefore(id)`, được gọi trước `find` của mỗi kỹ thuật; khi `stopBefore` trả về true, lần giải
+kết thúc với trạng thái `'aborted'` (chưa giải xong, không bao giờ được bộ giải DFS hoàn tất, kể cả khi
+`stopOnStuck: false`). Một giá trị không phải hàm gây lỗi `solver.invalidOption`. Bộ đào đề của Trình sinh đề dùng
+chúng cho các lần từ chối có giới hạn; Trình chơi không truyền hàm nào.
+
 ## Chạy kiểm thử
 
 Mọi thứ chạy trong Node 18+ mà không cần cài đặt gì (không dùng gói npm nào):

@@ -1,0 +1,13 @@
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty-floor: 48 passed  (17.37 s)
+ok   digger: 64 passed  (944 ms)
+ok   help: 30 passed  (5.55 s)
+ok   logical-solver: 105 passed  (248 ms)
+ok   solver: 53 passed  (2.06 s)
+ok   techniques: 286 passed  (5.90 s)
+
+Suites: 6
+Tests:  586 total, 586 passed, 0 failed, 0 skipped
+Time:   32.06 s running tests, 32.37 s total

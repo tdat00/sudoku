@@ -1756,9 +1756,11 @@ SG.dfs.searchFrom(model, state, { rng, budget, limit, maxBacktracks }): { found,
 ```js
 SG.logicalSolver.solve(model, givens, options): SolveReport
 options = { allowedTechniques: string[]|null, collectSteps: boolean, budget, stopOnStuck: boolean,
-            assumeUniqueness: boolean }          // false: skip techniques with assumesUniqueness (uniqueRectangle)
+            assumeUniqueness: boolean,           // false: skip techniques with assumesUniqueness (uniqueRectangle)
+            onStep?: (id) => void,               // after each applied step
+            stopBefore?: (id) => boolean }       // before each find; true ends the solve as 'aborted', never completed by DFS
 SolveReport = {
-  solved: boolean, status: 'solved'|'stuck'|'contradiction', state: SolveState,
+  solved: boolean, status: 'solved'|'stuck'|'contradiction'|'aborted', state: SolveState,
   steps: Array<{ technique, i18nKey, i18nArgs, cells:number[], eliminations:Array<[cell,value]>, placements:Array<[cell,value]> }>,
   techniqueCounts: Object<string, number>, hardestTechnique: string, score: number /* uncalibrated, see §6.6 */,
   solution?: Int32Array                          // a DFS solution when stopOnStuck is false and the loop got stuck

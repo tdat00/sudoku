@@ -137,13 +137,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 09:33 to 10:22 +07:00, 49 min (developer's own: 09:34:55 to 10:02) |
+| Waiting for rulings | about 2 min (pack author on the propagation gap) |
+| Agent id, model | `e70739c5-b447-402f-8e07-7a5ccae578a0`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | see AI credits; developer calls recorded in the session store |
+| AI credits | 0 |
+| Questions and rulings | none. Gap ruled by SA-Opus: a throwing hook propagates, which is the right contract (finder and budget errors do too); T16's hooks only throw where the rating would already fail; T16 unchanged |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 46 paths`; `VERIFY-T15-E0-T15-cmp` `E0 EQUAL 55 keys`; `VERIFY-T15-H520-T15-merge` all 520 unchanged; `VERIFY-G-T15` 8 shards 0 failed (2444, 59, 159, 108, 1808, 75, 160, 70), 477.7 s; `VERIFY-P-T15` 3014 passed, 109.9 s; FMT ok |
+| Commit | the commit "improve-generating-v5 T15: Solver hooks onStep, stopBefore, status aborted" |
+| Issues and named items | None. Allowance: E0-T15 555.3 s of 1,280; H520-T15 272.3 of 750 |

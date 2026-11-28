@@ -46,7 +46,7 @@ named dependency or approval is in place.
 - [x] T14a Phase-1 closure (depends on: T13b, or T13a when N4 is not built): [`T14a-phase1-closure.md`](T14a-phase1-closure.md)
 - [x] T14b Admission profile: instrumentation and runs (depends on: T14a): [`T14b-admission-profile.md`](T14b-admission-profile.md)
 - [x] T14c Admission report (depends on: T14b; ends with a stop for the SAs' admission rulings): [`T14c-admission-report.md`](T14c-admission-report.md)
-- [ ] T15 Solver hooks `onStep`, `stopBefore`, status `'aborted'` (depends on: T14c): [`T15-solver-hooks.md`](T15-solver-hooks.md)
+- [x] T15 Solver hooks `onStep`, `stopBefore`, status `'aborted'` (depends on: T14c): [`T15-solver-hooks.md`](T15-solver-hooks.md)
 - [ ] T16 B1 on the version-2 path (depends on: T15): [`T16-b1-bounded-gate.md`](T16-b1-bounded-gate.md)
 - [ ] T17a S7-tail: the bounded full-grid tail (depends on: T16): [`T17a-s7-tail-full-grid.md`](T17a-s7-tail-full-grid.md)
 - [ ] T17b S7-tail: grid retries and skipped attempts on the version-2 path (depends on: T17a): [`T17b-s7-tail-digger.md`](T17b-s7-tail-digger.md)
@@ -435,7 +435,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 | T14a | 2026-11-28 08:09 | 2026-11-28 08:47 | 38 min | 72.52 | see git log (improve-generating-v5 T14a) |
 | T14b | 2026-11-28 08:48 | 2026-11-28 09:06 | 18 min | 232.75 | see git log (improve-generating-v5 T14b) |
 | T14c | 2026-11-28 09:07 | 2026-11-28 09:30 | 23 min | 141.61 | see git log (improve-generating-v5 T14c) |
-| T15 | | | | | |
+| T15 | 2026-11-28 09:33 | 2026-11-28 10:22 | 49 min | 0 | see git log (improve-generating-v5 T15) |
 | T16 | | | | | |
 | T17a | | | | | |
 | T17b | | | | | |

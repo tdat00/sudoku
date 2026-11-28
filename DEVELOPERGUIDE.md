@@ -1269,6 +1269,12 @@ header of `../core/js/engine/techniques.js`. A complete example — *Full House*
    Record real puzzle sources for the new technique and write the catalogue with the bounded help-example tool of the
    player, never by hand and never with a synthetic example: see [the help examples](#help-examples).
 
+`SG.logicalSolver.solve(model, givens, options)` also takes two optional hooks: `onStep(id)`, called after each
+applied step, and `stopBefore(id)`, called before each technique's `find`; when `stopBefore` returns true the solve
+ends with the status `'aborted'` (not solved, never completed by the DFS solver, even with `stopOnStuck: false`). A
+value that is not a function raises `solver.invalidOption`. The Generator's digger uses them for its bounded
+refusals; the Player passes neither.
+
 ## Running the tests
 
 Everything runs in Node 18+ with no installation (no npm packages are used):
