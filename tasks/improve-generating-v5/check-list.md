@@ -435,7 +435,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 | T14a | 2026-11-28 08:09 | 2026-11-28 08:47 | 38 min | 72.52 | see git log (improve-generating-v5 T14a) |
 | T14b | 2026-11-28 08:48 | 2026-11-28 09:06 | 18 min | 232.75 | see git log (improve-generating-v5 T14b) |
 | T14c | 2026-11-28 09:07 | 2026-11-28 09:30 | 23 min | 141.61 | see git log (improve-generating-v5 T14c) |
-| T15 | 2026-11-28 09:33 | 2026-11-28 10:22 | 49 min | 0 | see git log (improve-generating-v5 T15) |
+| T15 | 2026-11-28 09:33 | 2026-11-28 10:22 | 49 min | 88.20 | see git log (improve-generating-v5 T15) |
 | T16 | | | | | |
 | T17a | | | | | |
 | T17b | | | | | |
