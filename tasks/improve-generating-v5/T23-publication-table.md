@@ -240,7 +240,11 @@ butterfly nightmare 11,456.1 and hell2 10,960.9, mega12 hell2 8,718.3, flower he
   offered cells, 62 unchanged, 17 recalibrated by MS18d and 6 added by improve-generating-v5, each checked against
   the old table and explicit lists of the 17 and the 6 written out in the test, never read from the table under
   test; 33 removed, 17 never offered;`.
-- §15.1, the paragraph "Retained budgets and the GP targets (MS18d)": its sentence that begins "`greater-than.test.js`
+- §15.1, the paragraph "Retained budgets and the GP targets (MS18d)": "**Eleven contrasts** (retained base ms, before
+  the factor → §9.1 GP target ms), offered levels only." becomes "**Eleven contrasts in MS18d** (retained base ms,
+  before the factor → §9.1 GP target ms), offered levels only; fourteen since improve-generating-v5, with the three
+  at the end of this paragraph." (added after T23's first report, so that the count matches the developer guides'
+  "Fourteen"); its sentence that begins "`greater-than.test.js`
   has no differing row" begins "In MS18d `greater-than.test.js` had no differing row" instead, and the paragraph
   ends with: "Since improve-generating-v5 (T23) six cells are offered again with the board budget as their §9.1
   target, and no retained budget, title, threshold, statistic, time factor, seed, population or tier changed with
