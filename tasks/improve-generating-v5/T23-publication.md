@@ -25,10 +25,9 @@ targets and the documents in step, while Killer Hard and Expert stay withheld an
   pack author supplies the table; the developer does not select target values.
 - Q-IG5-11 (c): the Hell 1 route is a request to the rating feature (plan O-6), recorded only; nothing changes for
   Hell 1 here: every `hell1` cell stays out whatever T22b measures.
-- Q-IG5-13 is the owner's acceptance. With answer (a) the table of 2026-11-28 applies as written. With any answer
-  other than (a), the pack author re-issues both T23 and its publication table before implementation. For (c), the
-  re-issued task limits document edits to the quick-test counts and explicitly specifies the permitted
-  evidence-helper work, commands and allowlist; the developer does not infer a harness-edit exception.
+- Q-IG5-13 (a) is the owner's acceptance of all six offers (Discord, 2026-11-28 20:18 +07:00, message
+  1576225687646376109; the question at `65904934`), recorded by the orchestrator in `docs/improve-generating/plan.md`
+  Decisions (5.1) and in the register of `check-list.md` §5: the table of 2026-11-28 applies as written.
 - The table `tasks/improve-generating-v5/T23-publication-table.md` (cells added or removed, each new target value with
   its `q`, its previous target and its board budget) is the whole scope of the edits.
 - Must not change: puzzle fixtures, regression hashes, historical GQ or GP ledgers, test semantics, the generator's

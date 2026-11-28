@@ -105,6 +105,7 @@ named dependency or approval is in place.
 | §5.1 Q-IG5-8 (N3 not merged under the gate of §4.3) | T08 (T08-B02; evidence and `candidate.patch` only) |
 | §5.1 Q-IG5-10 (no pilots of the T14 nominations in this feature) | T14c (`T14c-admission-rulings.md`); T22a, T22b; N-14 |
 | §5.1 Q-IG5-11 (the Hell 1 route: a request to the rating feature) / Q-IG5-12 (the qualification manifest, pooled gate) | T21 (`hell1-diagnosis.md`); N-16; T23 (Hell 1 kept out) / T22a, T22b (step 2 and its stop point); 4.5 |
+| §5.1 Q-IG5-13 (the six new offers accepted) | T23 (`T23-publication-table.md` as written) |
 | §5.1 S-OD7 | T23 keeps Killer Hard and Expert hidden |
 | §5.3 TD-1 / TD-2 / TD-3 / TD-4 / TD-5 | T17a, T17b / T03a (known-bad), T13a, T13b / T14b, T14c / T01, T04 to T08, T13b / T16 |
 | §5.3 TD-6 / TD-7 / TD-8 / TD-9 / TD-10 | T15 to T18a / T10b, T10c / T02b / T01 / T19a, T19b, T20a |
@@ -373,6 +374,7 @@ Copied from `docs/improve-generating/plan.md` §5 (sources there); plan §§5.2 
 | Q-IG5-10 (b) | No pilots in this feature for the five items the T14 screen nominates (N5, N1b, N8, N7, S5a); T22 requalifies the planned bundle | owner (Discord) | 2026-11-28 | `61c9f699` | T14c rulings; T22a and T22b (no addition precedes them); N-14 |
 | Q-IG5-11 (c) | The Hell 1 route after T21 is a request to the rating feature (its Hell 1 calibration, plan O-6), recorded only: an investigation, not authorization or proof of a rating change; Hell 1 stays unoffered in this feature | owner (Discord) | 2026-11-28 | `f0094bf6` | T21 (`docs/improve-generating/hell1-diagnosis.md`); N-16; T23 keeps every Hell 1 cell out |
 | Q-IG5-12 (a) | `qualification.json` approved as priced (11,558 s), with the pooled gate (540 s plus the remaining file-only bounds reserved before each cell, file-only deadlines enforced, every actual second charged); an overrun that ends before 540 s keeps its result | owner (Discord) | 2026-11-28 | `f0094bf6`; approval recorded at `c60f806e` | T22b (step 2 and its stop point); 4.5 |
+| Q-IG5-13 (a) | All six new offers accepted (Greater-Than Normal and Expert, Jigsaw 9 Nightmare, mega16 Nightmare, Samurai Hell 2, Sohei Nightmare; 85 of the 135 cells offered): T23 applies `T23-publication-table.md` (2026-11-28) as written, the two heavy-suite `PUBLISHED` lists included (edit only, never run) | owner (Discord, message 1576225687646376109) | 2026-11-28 | `65904934` | T23 |
 | S-OD7 (difficulty-v3) | Killer Hard and Expert withheld until a later calibration | owner | recorded there | — | T23 |
 
 Plan-author answers in force (plan §5.2, copied): IG-S-Q03 to IG-S-Q27 as listed in plan v4 section 7 (`7761da17`;

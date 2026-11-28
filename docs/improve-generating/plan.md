@@ -13,8 +13,8 @@
 - **Owner decisions:** Q-IG5-1 to Q-IG5-4 are decided; Q-IG5-7 (b) merges N1 as a one-time exception to the kernel
   gate (4.3) and Q-IG5-8 (a) keeps that gate for N3, which is not merged; Q-IG5-10 (b) runs no pilot of the T14
   nominations in this feature; Q-IG5-11 (c) routes Hell 1 to the rating feature as a request (Hell 1 stays
-  unoffered); Q-IG5-12 (a) approves the qualification manifest; see Decisions (5.1). The later owner gates are named
-  open items (section 9).
+  unoffered); Q-IG5-12 (a) approves the qualification manifest; Q-IG5-13 (a) accepts the six new offers of the
+  requalification (85 cells offered); see Decisions (5.1). The later owner gates are named open items (section 9).
 - **Labels:** **V** verified (code at the base, a frozen record or a kept measurement); **A** assumption, projection or
   recommendation. A factor `2.0x` is reference time divided by new time.
 
@@ -534,7 +534,9 @@ changing its protocol. MS18c's approximately 2.8 hours is historical context, no
 approved manifest (Q-IG5-12 (a)) totals 11,558 s; its cells pool their allowances under the gate of T22b step 2
 (before each cell its full 540 s ceiling plus the remaining file-only bounds are reserved), so the run never uses
 more. T23 publishes only cells that pass, after the owner accepts them: `difficultySupport`, `generator/design.md`
-9.1, both guides in both languages. S-OD7 and Hell 1's status are kept.
+9.1, both guides in both languages. S-OD7 and Hell 1's status are kept. The owner accepted all six cells that the
+requalification offers again (Q-IG5-13 (a)); the publication table is
+`tasks/improve-generating-v5/T23-publication-table.md`.
 
 Publication also aligns `generator/tests/fixtures/perf-helper.js`'s active `PERF_TARGETS` data and the corresponding
 current-population assertions with the accepted offers and design 9.1. This is an explicit T23 fixture-data edit, not
@@ -620,6 +622,7 @@ Only the owner can amend these; the last column says how plan v5 applies them.
 | Q-IG5-10 | (b): no pilots in this feature for the five items the T14 screen nominates (N5, N1b, N8, N7, S5a); T22 requalifies the planned bundle; the nominations stay as named items for a later feature or version | owner (Discord ai-ws-2) | 2026-11-28 | `61c9f699` (full question in `clarifications.md` there; the SAs' rulings in `tasks/improve-generating-v5/T14c-admission-rulings.md`) | In force: no item is admitted from T14 (N5a, K2 and N4b cannot reach the gate); phase 4 is empty in this feature; T22 follows T18 and T20 only; O-1 not triggered |
 | Q-IG5-11 | (c): the Hell 1 route after T21 is a request to the rating feature (its Hell 1 calibration, O-6), recorded only: an investigation, not authorization or proof of a rating change; Hell 1 stays unoffered in this feature, and later changes require separate approval and qualification | owner (Discord ai-ws-2) | 2026-11-28 | `f0094bf6` (full question in `clarifications.md` there; evidence `hell1-diagnosis.md`) | In force: closes O-2; O-6 carries the request; no code in this feature |
 | Q-IG5-12 | (a): `qualification.json` approved as priced (11,558 s; 138 families, 139 invocations), with the pooled gate: before each cell its full 540 s ceiling plus the remaining file-only bounds are reserved, file-only deadlines are enforced and every actual second is charged; an overrun that ends before 540 s keeps its result | owner (Discord ai-ws-2) | 2026-11-28 | `f0094bf6` (full question in `clarifications.md` there); approval recorded in the manifest and `allowance.json` at `c60f806e` | In force: T22b (step 2 and its stop point); check-list 4.5 |
+| Q-IG5-13 | (a): all six cells that the requalification offers again are accepted for publication (Greater-Than Normal and Expert, Jigsaw 9 Nightmare, mega16 Nightmare, Samurai Hell 2, Sohei Nightmare), so 85 of the 135 cells are offered; T23 applies `tasks/improve-generating-v5/T23-publication-table.md` (2026-11-28) as written, the two heavy-suite `PUBLISHED` lists included (edit only, never run; this answer is the owner's request that AGENTS.md requires) | owner (Discord, 20:18 +07:00, message 1576225687646376109) | 2026-11-28 | `65904934` (full question in `clarifications.md` there) | In force: T23 |
 | OD-S1 (plan v4) | A new generator-algorithm version for the changed search | owner | 2026-11-27 | `a9a013da` | **Decided by Q-IG5-2 (a)** |
 | OD-S2 (plan v4) | At the time guard, return the best validated puzzle with a warning (S6) | owner | 2026-11-27 | `a9a013da` | **Decided by Q-IG5-3 (a)** |
 | S-OD7 (difficulty-v3) | Killer Hard and Expert withheld until a later calibration; no weight change inside v3 | owner | recorded in difficulty-v3 | — | Kept: speed re-offers nothing |
@@ -651,11 +654,11 @@ Decided by SA-Opus and SA-Astra on 2026-11-27 (round-1 documents at `607edac9`; 
 
 ### 5.4 Later owner gates
 
-No owner question is open: Q-IG5-1 to Q-IG5-4 and Q-IG5-7 to Q-IG5-12 are decided (5.1). The later owner gates are
+No owner question is open: Q-IG5-1 to Q-IG5-4 and Q-IG5-7 to Q-IG5-13 are decided (5.1). The later owner gates are
 named open items (section 9): the priced manifests of 8.3 (the foundation self-checks, the validation campaign after
 T03 and the qualification before T22, all approved; O-8) and the pool's enablement only if T14 admits a pool item
-(O-1, not triggered). The Hell 1 route after T21 (O-2) is decided by Q-IG5-11 (c). T23 also waits for the owner's
-acceptance of the offers (Q-IG5-4 (a)).
+(O-1, not triggered). The Hell 1 route after T21 (O-2) is decided by Q-IG5-11 (c). The owner accepted the offers
+for T23 (Q-IG5-13 (a)).
 
 ## 6. Acceptance criteria
 
@@ -716,7 +719,7 @@ acceptance of the offers (Q-IG5-4 (a)).
 | 0. Foundation | T01 to T03 | none | The plan final (Q-IG5-1 (a)); the foundation self-check manifest approved (8.3) before T02 and T03 run their self-checks; T-1 |
 | 1. Equal results and provenance | T04 to T14 | 1 | The validation campaign manifest approved (8.3) before any kernel confirmation or 520 run; every task: T-2 to T-8 as listed; T14: both complete quick sets, the complete 520 check, the admission report |
 | 2. Version 2 and anytime result | T15 to T20 | 2 from T18 | Decided (Q-IG5-2 (a) for T15 to T18, Q-IG5-3 (a) for T19 and T20); T-9 to T-12 |
-| 3. Diagnosis, requalification, publication | T21 to T23 | 2 | Q-IG5-4 (a); the approved qualification manifest for T22; the owner's acceptance of offers for T23 |
+| 3. Diagnosis, requalification, publication | T21 to T23 | 2 | Q-IG5-4 (a); the approved qualification manifest for T22; the owner's acceptance of offers for T23 (Q-IG5-13 (a)) |
 | 4. Admitted items | from T14's report | per item | Their own costed tasks and owner gates (none in this feature: T14 admitted no item, and Q-IG5-10 (b) runs no pilot) |
 
 ### 8.2 Task outline
