@@ -1,0 +1,33 @@
+Command (from Q:\git\sudoku\generator, 2026-11-28 about 19:50 +07:00; HEAD 6b492699; untimed, unlocked; the eight shards of
+.github/scripts/generator-quick.json run in parallel, each with every edit of T23-publication-table.md applied in memory):
+  node ../docs/improve-generating/evidence/sa-opus/t23-table/sim-table.cjs --suite=<the shard's suites>
+
+shard 1:
+  Tests:  2444 total, 2444 passed, 0 failed, 0 skipped
+shard 2:
+  Tests:  59 total, 59 passed, 0 failed, 0 skipped
+shard 3:
+  Tests:  159 total, 159 passed, 0 failed, 0 skipped
+shard 4:
+  Tests:  108 total, 108 passed, 0 failed, 0 skipped
+shard 5:
+  FAIL pattern-cost-tools: 43 passed, 1 failed  (4.56 s)
+  FAIL qualification-records: 45 passed, 1 failed  (1.44 s)
+  Failures:
+  FAIL pattern-cost-tools > pattern cost: tests/pattern-cost.js (Node only) > writes one complete scoped record on the board of its own region map, and its identity covers the scoped fixtures and the helper
+  AssertionError: expected "b6b64da898adfb34b9450c8281db2132cdbbb71da15e2998af4155ef8d12c237" to be "8b223deb18afbc3e15bc555bffdbe69ee78349d6a27d22342fcda1f31e781d5d"
+  FAIL qualification-records > qualification records: node tests/qualify.js --merge as a real process (Node only) > exits 0 with CRLF files for a valid matrix, 1 and untouched files for a bad one, 2 for a usage error
+  AssertionError: expected Array(2)[1, "qualify: the merge is rejected, nothing was written (15 problems):\n  - 01-classic4.json: engine.sources c52b94f62cb21..."] to equal Array(2)[0, ""]
+  Tests:  1864 total, 1862 passed, 2 failed, 0 skipped
+shard 6:
+  Tests:  75 total, 75 passed, 0 failed, 0 skipped
+shard 7:
+  Tests:  169 total, 169 passed, 0 failed, 0 skipped
+shard 8:
+  Tests:  70 total, 70 passed, 0 failed, 0 skipped
+
+Reading: every shard is green except two cases that spawn a child process (qualification-records: `qualify.js
+--merge`; pattern-cost-tools: `tests/pattern-cost.js`). The child reads the unedited files from disk while the
+parent reads the edited ones through the hook, so their source and fixture hashes differ: an artifact of the
+simulation. Both passed in the first simulation (support lists and targets patched through the runner only), and
+after the real edits the disk and the memory are the same files.

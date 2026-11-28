@@ -25,6 +25,10 @@ targets and the documents in step, while Killer Hard and Expert stay withheld an
   pack author supplies the table; the developer does not select target values.
 - Q-IG5-11 (c): the Hell 1 route is a request to the rating feature (plan O-6), recorded only; nothing changes for
   Hell 1 here: every `hell1` cell stays out whatever T22b measures.
+- Q-IG5-13 is the owner's acceptance. With answer (a) the table of 2026-11-28 applies as written. With any answer
+  other than (a), the pack author re-issues both T23 and its publication table before implementation. For (c), the
+  re-issued task limits document edits to the quick-test counts and explicitly specifies the permitted
+  evidence-helper work, commands and allowlist; the developer does not infer a harness-edit exception.
 - The table `tasks/improve-generating-v5/T23-publication-table.md` (cells added or removed, each new target value with
   its `q`, its previous target and its board budget) is the whole scope of the edits.
 - Must not change: puzzle fixtures, regression hashes, historical GQ or GP ledgers, test semantics, the generator's
@@ -35,15 +39,17 @@ targets and the documents in step, while Killer Hard and Expert stay withheld an
 - **Change:** the `difficultySupport` lists of the variants the table names (`generator/js/variants/*.js`);
   `generator/tests/fixtures/perf-helper.js` (`PERF_TARGETS` `:62-78` and its comment `:50-61`: exactly the rows the
   table adds and removes);
-  the current-population assertions the table names (by test file and test name); `generator/design.md` §9.1;
-  `USERGUIDE.md`, `USERGUIDE.vn.md` (the levels of each variant), `DEVELOPERGUIDE.md`, `DEVELOPERGUIDE.vn.md`
-  (where they list offered levels or targets).
+  the current-population assertions the table names (by test file and test name); the published-level lists of the
+  two manual suites the table names (§4: edit only, never run; the owner's answer to Q-IG5-13 is the request that
+  AGENTS.md requires for a heavy suite); `generator/design.md` (the places of the table's §5.2);
+  `USERGUIDE.md`, `USERGUIDE.vn.md` (the levels of each variant and the two bullets of the table's §5.1),
+  `DEVELOPERGUIDE.md`, `DEVELOPERGUIDE.vn.md` (where they list offered levels or targets, and §5.3 of the table);
+  `docs/difficulty-rating/qualification.md` (the published qualification page, §5.4 of the table).
 - **Create:** `H/evidence/T23/` (`identity.md`, `diff.txt`, `report.md`).
 - **Change (harness):** `H/tools/check-identity.cjs` gains `--print` (prints the tree's identity by the rules of
   T22a step 1 as one JSON line, no comparison, exit 0).
-- **Allowlist** (`SCOPE`): the variant files the table names (`generator/js/variants/<variant>.js`, written out),
-  then `generator/tests/fixtures/perf-helper.js`, the test files the table names (written out),
-  `generator/design.md,USERGUIDE.md,USERGUIDE.vn.md,DEVELOPERGUIDE.md,DEVELOPERGUIDE.vn.md,generator/tests/artifacts/improve-generating-v5/tools/check-identity.cjs,generator/tests/artifacts/improve-generating-v5/evidence/T23/`.
+- **Allowlist** (`SCOPE`), with the table of 2026-11-28 (answer (a) of Q-IG5-13):
+  `generator/js/variants/greater-than.js,generator/js/variants/jigsaw.js,generator/js/variants/mega.js,generator/js/variants/multigrid.js,generator/tests/fixtures/perf-helper.js,generator/tests/suites/mega.test.js,generator/tests/suites/multigrid.test.js,generator/tests/suites/controls.test.js,generator/tests/suites/store.test.js,generator/tests/suites/manual-corpus.test.js,generator/tests/manual/greater-than.test.js,generator/tests/manual/jigsaw.test.js,generator/design.md,USERGUIDE.md,USERGUIDE.vn.md,DEVELOPERGUIDE.md,DEVELOPERGUIDE.vn.md,docs/difficulty-rating/qualification.md,generator/tests/artifacts/improve-generating-v5/tools/check-identity.cjs,generator/tests/artifacts/improve-generating-v5/evidence/T23/`.
 - **Frozen** (`GUARD-HEAD`): `core generator/js/engine generator/js/ui generator/js/worker generator/tests/fixtures/regression.js generator/tests/fixtures/replay-wire.js generator/tests/fixtures/replay-goldens.js docs/difficulty-v3 player/js generator/tests/artifacts/improve-generating-v5/manifests generator/tests/artifacts/improve-generating-v5/evidence/T22b`
   → empty.
 
@@ -55,17 +61,23 @@ targets and the documents in step, while Killer Hard and Expert stay withheld an
    table (never computed here), each removed cell's row deleted, no other row touched; the comment gains one
    sentence naming improve-generating-v5, the record
    `generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json` and the rule.
-3. The current-population assertions the table names: update their expected lists to the new offers, nothing else.
-4. Documents: `generator/design.md` §9.1 (the offered cells and targets as the table); `USERGUIDE.md` and
-   `USERGUIDE.vn.md` (each variant's levels; the `help` suites check them against the registry);
-   `DEVELOPERGUIDE.md` and `DEVELOPERGUIDE.vn.md` where they name offered levels or targets. Also the test counts the
-   developer guide states, stale since T04 (named item N-12): the Generator quick set's suites and tests
-   (`DEVELOPERGUIDE.md` "55 suites, 4,807 tests" at `:1277`, `:1289`, `:1346`; `DEVELOPERGUIDE.vn.md` "55 suite,
-   4.807 bài" at `:1035`, `:1046`, `:1102`) and the Player's (`DEVELOPERGUIDE.md` "(32, 2,981 tests)" at `:1788`;
+3. The current-population assertions the table names: apply the edits of the table's §3 exactly (the lists, and in
+   `manual-corpus.test.js` also the `ADDED` map, the counts and the name of the performance-table test and the hidden
+   level of the unguarded-build test), and the two `PUBLISHED` lists of its §4; nothing else.
+4. Documents: `generator/design.md` (the table's §5.2); `USERGUIDE.md` and
+   `USERGUIDE.vn.md` (each variant's levels, which the `help` suites check against the registry, and the two bullets
+   of the table's §5.1); `DEVELOPERGUIDE.md` and `DEVELOPERGUIDE.vn.md` where they name offered levels or targets
+   (the table's §5.3); `docs/difficulty-rating/qualification.md` (the table's §5.4). Also the test counts the
+   developer guides and `generator/design.md` state, stale since T04 (named item N-12): the Generator quick set's
+   suites and tests (`DEVELOPERGUIDE.md` "55 suites, 4,807 tests" at `:1277`, `:1289`, `:1346`; `DEVELOPERGUIDE.vn.md`
+   "55 suite, 4.807 bài" at `:1035`, `:1046`, `:1102`; `generator/design.md` §15.1 "55 suites, 4,807 tests" and §18,
+   the row "Tests (§15)", "55 quick ones (the default run, 4,807 tests"; where a sentence also says 63 suites, that is
+   the quick suites plus the 8 heavy ones) and the Player's (`DEVELOPERGUIDE.md` "(32, 2,981 tests)" at `:1788`;
    `DEVELOPERGUIDE.vn.md` "(32 bộ, 2.981 bài)" at `:1534`) become the totals of this task's own runs: for the
    Generator the number of quick suites and the sum of the tests of the eight `QS-G` shards, for the Player those of
-   `QS-P`; English with a comma, Vietnamese with a dot as the thousands separator, as today. Line numbers are those
-   of T12's tree; they move, so find each sentence by its text.
+   `QS-P`; English with a comma, Vietnamese with a dot as the thousands separator, as today. The heavy suites' test
+   counts of `generator/design.md` are removed, not updated (the table's §5.2). Line numbers are those of T12's
+   tree; they move, so find each sentence by its text.
 5. `identity.md`: the measured identity, read from the approved `H/manifests/qualification.json` (`identity`:
    `sourceBaseCommit`, `engine.sources`, `qualifierHash`, `attemptPolicy`, `ratingVersion`) and from the merged record
    `H/evidence/T22b/qualification.json` (`engine.sources`, `engine.commits`); and the publication's actual source
@@ -74,9 +86,9 @@ targets and the documents in step, while Killer Hard and Expert stay withheld an
    support lists are engine files; it is equal otherwise). `diff.txt`:
    `git --no-pager diff --stat <identity.sourceBaseCommit>` and `git --no-pager diff --name-only
    <identity.sourceBaseCommit>`, every path of which is a support list, `perf-helper.js`, a test the table names, a
-   document, or under `generator/tests/artifacts/improve-generating-v5/` or `docs/improve-generating/` (any other
-   path: stop). The publication commit does not exist yet: the orchestrator records it in this task's execution log
-   after committing.
+   document, or under `generator/tests/artifacts/improve-generating-v5/`, `docs/improve-generating/` or
+   `tasks/improve-generating-v5/` (any other path: stop). The publication commit does not exist yet: the
+   orchestrator records it in this task's execution log after committing.
 
 ## Tests
 
@@ -93,7 +105,7 @@ Step 4 (both guides in both languages, design); `identity.md`.
 
 | Command | Where | Expected | Time limit |
 |---|---|---|---|
-| `QT-G help,variants-registry,perf-tooling,qualification-records,difficulty-floor,ui-contract` | generator | `0 failed` | 20 min |
+| `QT-G mega,multigrid,controls,store,manual-corpus,help,variants-registry,perf-tooling,qualification-records,difficulty-floor,ui-contract` | generator | `0 failed` | 20 min |
 | `QT-P help` | player | `0 failed` | 10 min |
 | `QS-G`, `QS-P` | generator, player | `0 failed` | 20 min, 10 min |
 | `node generator/tests/artifacts/improve-generating-v5/tools/check-identity.cjs --print` (family `IDENTITY-T23`, file-only) | `Q:\git\sudoku` | one JSON line, exit 0 | 1 min |

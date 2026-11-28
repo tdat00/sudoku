@@ -126,7 +126,7 @@ for (const name of names) {
   if (/^review-\d+\.md$/.test(name)) continue;
   checkTables(name, lines);
   checkVague(name, lines);
-  if (/^T\d\d[a-z]?-/.test(name) && !/-(rulings|artifact-list)\.md$/.test(name)) {
+  if (/^T\d\d[a-z]?-/.test(name) && !/-(rulings|artifact-list|publication-table)\.md$/.test(name)) {
     const t = checkTask(name, lines, raw);
     if (t) tasks[t.id] = Object.assign(t, { file: name });
   }

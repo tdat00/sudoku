@@ -227,3 +227,68 @@ Q-IG5-10 was answered (b) on 2026-11-28 (Discord, 11:46 +07:00); its full text i
 Q-IG5-11 was answered (c) on 2026-11-28 (Discord, 17:45 +07:00); its full text is in this file at commit `f0094bf6`.
 
 Q-IG5-12 was answered (a) on 2026-11-28 (Discord, 17:45 +07:00); its full text is in this file at commit `f0094bf6`.
+
+### Q-IG5-13 — Accept the six new offers of the requalification for T23?
+
+- **Addressee:** owner. **Raised by:** SA-Opus and SA-Astra, from T22b's record and report. **Date:** 2026-11-28.
+- **Decision needed:** which of the six cells that the requalification offers again does T23 publish to users?
+- **Context and current state:** Q-IG5-4 (a) decided one complete run of the unchanged protocol after the approved
+  changes, and plan §4.9 publishes only the cells that pass, after your acceptance. T22b ran it under the approved
+  manifest (Q-IG5-12 (a)): 135 cells, all exit 0, none killed, the source identity matched (`engine.sources`
+  `4400c6feff29f8f7`). 79 of the 135 cells are offered today. Killer Hard and Expert stay withheld (S-OD7; hidden in
+  the record as well, 0 of 14 and 2 of 12 hits) and every Hell 1 cell stays hidden (0 hits in all 15; Q-IG5-11 (c)).
+- **Evidence:** the record `generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json` (its
+  table `qualification.md` and `report.md` in the same folder), the report
+  [qualification-v5.md](qualification-v5.md) and the publication table
+  `tasks/improve-generating-v5/T23-publication-table.md` (its code and test edits checked in memory on the quick
+  suites).
+  - Totals: 4,425 requests, 3,869 hits, 547 approximate, 9 errors; 85 cells pass (79 before), 50 are hidden (49 of
+    them stopped early). No offered cell became hidden. The nine errors are all mega16 Hell 1 requests stopped by
+    the 120 s guard (`budget.exceeded`), a hidden cell; no offer depends on them.
+  - The rule (unchanged): at least 36 hits of 40 and a 95th percentile (p95) of the generation time within the
+    board's budget. The six cells, with the MS18c record before them:
+
+    | Cell | Hits | p50 | p95 | Slowest | Budget | MS18c: hits, p95 |
+    |---|---:|---:|---:|---:|---:|---|
+    | Greater-Than Normal | 40 / 40 | 0.73 s | 3.34 s | 4.04 s | 10 s | 40 / 40, 10.2 s |
+    | Greater-Than Expert | 38 / 40 | 1.66 s | 5.91 s | 8.93 s | 10 s | 38 / 40, 14.3 s |
+    | Jigsaw Nightmare | 40 / 40 | 1.85 s | 7.41 s | 8.06 s | 10 s | 27 / 27, 18.1 s (stopped early) |
+    | Monster 16×16 Nightmare | 40 / 40 | 3.35 s | 16.5 s | 17.4 s | 30 s | 25 / 25, 60.8 s (stopped early) |
+    | Samurai Hell 2 | 40 / 40 | 7.60 s | 22.0 s | 24.5 s | 30 s | 40 / 40, 43.6 s |
+    | Sohei Nightmare | 39 / 40 | 7.23 s | 29.5 s | 36.5 s | 30 s | 29 / 30, 78.8 s (stopped early) |
+
+  - Two are thin. Sohei Nightmare: p95 29.53 s, 0.47 s (1.6 %) inside its budget, the closest to its budget of any
+    offered cell in MS18c or now (the closest before: Sohei Hell 2 at 90.5 % of its budget in MS18c). Greater-Than
+    Expert: 38 of 40 hits, two above the minimum. The rule has no margin: it already offers Classic 9×9 Normal at
+    exactly 36 of 40 (in MS18c and now) and Killer Normal at 38 of 40.
+  - It is one run of 40 requests per cell on one machine. No host-load screen was recorded for this qualification;
+    these are not strict-quiet timing evidence or guarantees for another run or device, and a re-run can land on
+    the other side of the line for the thin cells. No request of the six came near the qualifier's 120 s guard (the
+    slowest, 36.5 s).
+- **What T23 publishes for an accepted cell:** the variant's level list; its `PERF_TARGETS` target, which the rule
+  of plan §4.9 sets to the board budget for all six (10 s or 30 s; no new performance measurement; the 79 other
+  targets are kept); the quick-suite assertions of the offered levels; both guides in both languages,
+  `generator/design.md` and the published qualification page `docs/difficulty-rating/qualification.md`, whose table
+  becomes T22b's record. Two heavy suites list the published levels (`generator/tests/manual/greater-than.test.js`
+  and `jigsaw.test.js`): T23 edits those lists and runs neither; AGENTS.md asks for your request to edit a heavy
+  suite, and your answer is that request. Users see the new levels in the level lists, and a Greater-Than link
+  without a level opens Normal again (Easy today). The level lists are engine files, so the published source's
+  fingerprint differs from the measured one; T23 records both.
+- **Options:**
+  - **(a) Accept all six:** the table as written; 85 cells offered.
+  - **(b) Accept all but the two thin ones:** Greater-Than Normal, Jigsaw Nightmare, Monster 16×16 Nightmare and
+    Samurai Hell 2; 83 cells offered. The pack author re-issues the table before T23 starts (Greater-Than gains
+    Normal only, Sohei is unchanged); Sohei Nightmare and Greater-Than Expert stay hidden until a later
+    qualification although they passed this one.
+  - **(c) Accept none:** the offers stay at 79 and the record stays as evidence; T23 then only synchronizes the
+    documented quick-test counts in both developer guides and `generator/design.md` (§15.1 and §18; named item
+    N-12), with no production, test or target edit.
+  - **(d) A named subset:** reply with the cells; the pack author re-issues the table for them.
+- **SAs' recommendation:** (a). All six passed the unchanged rule in the complete run you approved, and the rule
+  decided every current offer the same way, with no margin. If a later qualification hides a cell, the page moves a
+  stored setting or a link to the nearest offered level and says so (the existing correction). Holding back the two
+  thin cells (b) is the cautious choice if you prefer a margin; it costs a short re-issue of the table.
+- **What is blocked meanwhile:** T23, the last task of the pack.
+- **How to answer:** reply `Q-IG5-13 a`, `b`, `c`, or `d` followed by the cells.
+
+**Answer (owner, <date>):**
