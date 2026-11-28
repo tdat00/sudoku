@@ -1,0 +1,8 @@
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   mega: 108 passed  (21.04 s)
+
+Suites: 1
+Tests:  108 total, 108 passed, 0 failed, 0 skipped
+Time:   21.04 s running tests, 21.15 s total

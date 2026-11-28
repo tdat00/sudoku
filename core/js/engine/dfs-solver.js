@@ -2,8 +2,9 @@
  * Depth-first solver that finds and counts solutions. Branches on the cell with the fewest candidates (MRV)
  * and propagates after every guess with `SG.constraints`, so it works for every variant and constraint
  * extension. Search positions live in a pool of preallocated states, one per depth, owned by the model; a
- * branch copies its parent with `TypedArray.set`. The pool is shared by all calls for one model, so the
- * functions are not re-entrant for the same model (nothing here calls back into user code).
+ * branch copies its parent with `TypedArray.set`. The pool belongs to the model's geometry
+ * (`SG.model.geometryOf`), so the sign models of one board share it; every public call leases it, and a
+ * nested or concurrent call on the same geometry gets a workspace of its own.
  *
  * `search` and `stillUnique` allocate nothing per node: depth states are created once (`ensureDepth`), the
  * value order is a per-depth `Int32Array`, the MRV loop uses `bits.popcount`, and the search path has no
@@ -23,40 +24,53 @@
     return { candidates: new Int32Array(n), value: new Int32Array(n), unsolvedCount: 0 };
   }
 
-  function getWorkspace(model) {
-    let ws = workspaces.get(model);
-    if (ws === undefined) {
-      const n = model.cellCount;
-      const unitFull = new Uint8Array(model.units.length);
-      for (let u = 0; u < unitFull.length; u++) {
-        const meta = model.unitMeta[u];
-        unitFull[u] = model.units[u].length === model.digits && !(meta && meta.partial) ? 1 : 0;
-      }
-      ws = {
-        model: model,
-        n: n,
-        digits: model.digits,
-        fullMask: bits.full(model.digits),
-        unitFull: unitFull,
-        baseMask: new Int32Array(model.units.length),
-        baseCand: new Int32Array(n),
-        baseVal: new Int32Array(n),
-        states: [createState(n)],
-        orders: [new Int32Array(model.digits)],
-        altValues: new Int32Array(model.digits),
-        altScores: new Int32Array(model.digits),
-        solution: new Int32Array(n),
-        rng: null,
-        budget: NO_BUDGET,
-        limit: 1,
-        found: 0,
-        wantSolution: false,
-        backtracks: 0,
-        maxBacktracks: Infinity,
-        aborted: false
-      };
-      workspaces.set(model, ws);
+  function createWorkspace(model) {
+    const n = model.cellCount;
+    const unitFull = new Uint8Array(model.units.length);
+    for (let u = 0; u < unitFull.length; u++) {
+      const meta = model.unitMeta[u];
+      unitFull[u] = model.units[u].length === model.digits && !(meta && meta.partial) ? 1 : 0;
     }
+    return {
+      model: model,
+      inUse: false,
+      n: n,
+      digits: model.digits,
+      fullMask: bits.full(model.digits),
+      unitFull: unitFull,
+      baseMask: new Int32Array(model.units.length),
+      baseCand: new Int32Array(n),
+      baseVal: new Int32Array(n),
+      states: [createState(n)],
+      orders: [new Int32Array(model.digits)],
+      altValues: new Int32Array(model.digits),
+      altScores: new Int32Array(model.digits),
+      solution: new Int32Array(n),
+      rng: null,
+      budget: NO_BUDGET,
+      limit: 1,
+      found: 0,
+      wantSolution: false,
+      backtracks: 0,
+      maxBacktracks: Infinity,
+      aborted: false
+    };
+  }
+
+  // The workspace of the model's geometry, leased to one call at a time: a call that finds it in use (a
+  // nested or concurrent one) gets a workspace of its own, which is not kept. Every caller releases it in
+  // `finally`.
+  function acquireWorkspace(model) {
+    const key = SG.model.geometryOf(model) || model;
+    let ws = workspaces.get(key);
+    if (ws === undefined) {
+      ws = createWorkspace(model);
+      workspaces.set(key, ws);
+    } else if (ws.inUse) {
+      ws = createWorkspace(model);
+    }
+    ws.inUse = true;
+    ws.model = model;
     return ws;
   }
 
@@ -175,11 +189,15 @@
    * none. Throws 'dfs.invalidGivens' for a wrong length or value outside 1..D, and the budget's errors.
    */
   function solve(model, givens, rng, budget) {
-    const ws = getWorkspace(model);
-    begin(ws, 1, rng, budget, true);
-    if (!load(ws, givens)) return null;
-    search(ws, 0);
-    return ws.found > 0 ? ws.solution.slice() : null;
+    const ws = acquireWorkspace(model);
+    try {
+      begin(ws, 1, rng, budget, true);
+      if (!load(ws, givens)) return null;
+      search(ws, 0);
+      return ws.found > 0 ? ws.solution.slice() : null;
+    } finally {
+      ws.inUse = false;
+    }
   }
 
   /** Counts solutions, stopping at `limit` (default 2, i.e. "two or more"). */
@@ -188,11 +206,15 @@
     if (!(Number.isInteger(cap) && cap >= 1)) {
       throw new SG.errors.GenerationError('dfs.invalidLimit', { limit: String(limit) });
     }
-    const ws = getWorkspace(model);
-    begin(ws, cap, null, budget, false);
-    if (!load(ws, givens)) return 0;
-    search(ws, 0);
-    return ws.found;
+    const ws = acquireWorkspace(model);
+    try {
+      begin(ws, cap, null, budget, false);
+      if (!load(ws, givens)) return 0;
+      search(ws, 0);
+      return ws.found;
+    } finally {
+      ws.inUse = false;
+    }
   }
 
   function checkGivens(ws, givens) {
@@ -283,73 +305,77 @@
    * `cell`.
    */
   function stillUnique(model, givens, cell, trueValue, budget) {
-    const ws = getWorkspace(model);
-    begin(ws, 1, null, budget, false);
-    checkGivens(ws, givens);
+    const ws = acquireWorkspace(model);
+    try {
+      begin(ws, 1, null, budget, false);
+      checkGivens(ws, givens);
 
-    const trueBit = 1 << (trueValue - 1);
-    const peers = model.peers[cell];
-    let used = 0;
-    for (let i = 0; i < peers.length; i++) {
-      const g = givens[peers[i]];
-      if (g !== 0) used |= 1 << (g - 1);
-    }
-    const nakedMask = ws.fullMask & ~used;
-    if ((nakedMask & trueBit) === 0) return false;
-    if (nakedMask === trueBit) return true;
-
-    if (!buildMasks(ws, givens, cell)) return false;
-    if (isHiddenSingle(ws, cell, trueBit)) return true;
-    if (!completeBase(ws)) return false;
-
-    ensureDepth(ws, 1);
-    const root0 = ws.states[0];
-    root0.candidates.set(ws.baseCand);
-    root0.value.set(ws.baseVal);
-    let open = 0;
-    for (let c = 0; c < ws.n; c++) if (ws.baseVal[c] === 0) open++;
-    root0.unsolvedCount = open;
-    const searchBudget = ws.budget === NO_BUDGET ? null : ws.budget;
-    // Propagation may stop early once the cell is known: one candidate left means the clue was redundant.
-    if (!SG.constraints.propagateSwept(model, root0, searchBudget, cell)) return false;
-
-    const cm = root0.candidates[cell];
-    if ((cm & trueBit) === 0) return false;
-    if (cm === trueBit) return true;
-    // Order the alternatives by support: how many peers could still take the value (fewest first).
-    const values = ws.altValues;
-    const scores = ws.altScores;
-    let count = 0;
-    let rest = cm & ~trueBit;
-    while (rest !== 0) {
-      const low = rest & -rest;
-      const w = 32 - Math.clz32(low);
-      let support = 0;
+      const trueBit = 1 << (trueValue - 1);
+      const peers = model.peers[cell];
+      let used = 0;
       for (let i = 0; i < peers.length; i++) {
-        if ((root0.candidates[peers[i]] & low) !== 0) support++;
+        const g = givens[peers[i]];
+        if (g !== 0) used |= 1 << (g - 1);
       }
-      let slot = count++;
-      while (slot > 0 && scores[slot - 1] > support) {
-        scores[slot] = scores[slot - 1];
-        values[slot] = values[slot - 1];
-        slot--;
-      }
-      scores[slot] = support;
-      values[slot] = w;
-      rest ^= low;
-    }
+      const nakedMask = ws.fullMask & ~used;
+      if ((nakedMask & trueBit) === 0) return false;
+      if (nakedMask === trueBit) return true;
 
-    const branch = ws.states[1];
-    for (let i = 0; i < count; i++) {
-      branch.candidates.set(root0.candidates);
-      branch.value.set(root0.value);
-      branch.unsolvedCount = root0.unsolvedCount;
-      if (SG.constraints.place(model, branch, cell, values[i], searchBudget)) {
-        search(ws, 1);
-        if (ws.found > 0) return false;
+      if (!buildMasks(ws, givens, cell)) return false;
+      if (isHiddenSingle(ws, cell, trueBit)) return true;
+      if (!completeBase(ws)) return false;
+
+      ensureDepth(ws, 1);
+      const root0 = ws.states[0];
+      root0.candidates.set(ws.baseCand);
+      root0.value.set(ws.baseVal);
+      let open = 0;
+      for (let c = 0; c < ws.n; c++) if (ws.baseVal[c] === 0) open++;
+      root0.unsolvedCount = open;
+      const searchBudget = ws.budget === NO_BUDGET ? null : ws.budget;
+      // Propagation may stop early once the cell is known: one candidate left means the clue was redundant.
+      if (!SG.constraints.propagateSwept(model, root0, searchBudget, cell)) return false;
+
+      const cm = root0.candidates[cell];
+      if ((cm & trueBit) === 0) return false;
+      if (cm === trueBit) return true;
+      // Order the alternatives by support: how many peers could still take the value (fewest first).
+      const values = ws.altValues;
+      const scores = ws.altScores;
+      let count = 0;
+      let rest = cm & ~trueBit;
+      while (rest !== 0) {
+        const low = rest & -rest;
+        const w = 32 - Math.clz32(low);
+        let support = 0;
+        for (let i = 0; i < peers.length; i++) {
+          if ((root0.candidates[peers[i]] & low) !== 0) support++;
+        }
+        let slot = count++;
+        while (slot > 0 && scores[slot - 1] > support) {
+          scores[slot] = scores[slot - 1];
+          values[slot] = values[slot - 1];
+          slot--;
+        }
+        scores[slot] = support;
+        values[slot] = w;
+        rest ^= low;
       }
+
+      const branch = ws.states[1];
+      for (let i = 0; i < count; i++) {
+        branch.candidates.set(root0.candidates);
+        branch.value.set(root0.value);
+        branch.unsolvedCount = root0.unsolvedCount;
+        if (SG.constraints.place(model, branch, cell, values[i], searchBudget)) {
+          search(ws, 1);
+          if (ws.found > 0) return false;
+        }
+      }
+      return true;
+    } finally {
+      ws.inUse = false;
     }
-    return true;
   }
 
   /**
@@ -358,20 +384,24 @@
    */
   function searchFrom(model, state, options) {
     options = options || {};
-    const ws = getWorkspace(model);
-    begin(ws, options.limit === undefined ? 1 : options.limit, options.rng, options.budget, true);
-    if (options.maxBacktracks !== undefined) ws.maxBacktracks = options.maxBacktracks;
-    const st = ws.states[0];
-    st.candidates.set(state.candidates);
-    st.value.set(state.value);
-    st.unsolvedCount = state.unsolvedCount;
-    search(ws, 0);
-    return {
-      found: ws.found,
-      solution: ws.found > 0 ? ws.solution.slice() : null,
-      backtracks: ws.backtracks,
-      aborted: ws.aborted
-    };
+    const ws = acquireWorkspace(model);
+    try {
+      begin(ws, options.limit === undefined ? 1 : options.limit, options.rng, options.budget, true);
+      if (options.maxBacktracks !== undefined) ws.maxBacktracks = options.maxBacktracks;
+      const st = ws.states[0];
+      st.candidates.set(state.candidates);
+      st.value.set(state.value);
+      st.unsolvedCount = state.unsolvedCount;
+      search(ws, 0);
+      return {
+        found: ws.found,
+        solution: ws.found > 0 ? ws.solution.slice() : null,
+        backtracks: ws.backtracks,
+        aborted: ws.aborted
+      };
+    } finally {
+      ws.inUse = false;
+    }
   }
 
   SG.dfs = {

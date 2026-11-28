@@ -1,0 +1,14 @@
+{
+  "variant": "greaterThan",
+  "sources": {
+    "a": "372112c8",
+    "b": "tree"
+  },
+  "forks": 2416,
+  "models": 302,
+  "equal": true,
+  "firstDifferences": [],
+  "maxRestarts": 0,
+  "maxBacktracks": 3,
+  "tailForks": 0
+}

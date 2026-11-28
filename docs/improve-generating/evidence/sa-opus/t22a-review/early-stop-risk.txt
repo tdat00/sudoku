@@ -1,0 +1,42 @@
+Command (from Q:\git\sudoku, 2026-11-28; HEAD 9630c03c with the rebuilt, uncommitted T22a manifest; file-only):
+  node docs/improve-generating/evidence/sa-opus/t22a-review/early-stop-risk.cjs
+
+early-stopped cells: 54 of 135; stop reasons {"misses":26,"time":28}
+a complete first round (40): 19 cells above their bound, extra 2668 s (capped at 540 s each); 9 above 540 s: mega12/hell1, mega16/hell1, diagonalX/hell1, jigsaw9/hell1, greaterThan/hell1, samurai/hell1, sohei/hell1, butterfly/hell1, flower/hell1
+a second round (100): 31 cells above their bound, extra 5665 s (capped at 540 s each); 14 above 540 s
+early-stopped cells with at least one hit in MS18c: 26
+the ten largest projected first rounds:
+  samurai/hell1: n 9, hits 0, stopped time, mean 120.02 s, bound 436 s, at 40 1200 s, at 100 3000 s
+  mega16/hell1: n 9, hits 0, stopped time, mean 120.01 s, bound 436 s, at 40 1200 s, at 100 3000 s
+  sohei/hell1: n 9, hits 0, stopped time, mean 115.84 s, bound 421 s, at 40 1158 s, at 100 2896 s
+  greaterThan/hell1: n 9, hits 0, stopped time, mean 110.90 s, bound 405 s, at 40 1109 s, at 100 2772 s
+  mega12/hell1: n 9, hits 0, stopped time, mean 93.95 s, bound 348 s, at 40 939 s, at 100 2349 s
+  diagonalX/hell1: n 9, hits 0, stopped time, mean 90.31 s, bound 335 s, at 40 903 s, at 100 2258 s
+  butterfly/hell1: n 9, hits 0, stopped time, mean 83.61 s, bound 313 s, at 40 836 s, at 100 2090 s
+  jigsaw9/hell1: n 9, hits 0, stopped time, mean 61.31 s, bound 237 s, at 40 613 s, at 100 1533 s
+  flower/hell1: n 9, hits 0, stopped time, mean 59.84 s, bound 232 s, at 40 598 s, at 100 1496 s
+  killer/hell1: n 9, hits 0, stopped time, mean 49.63 s, bound 198 s, at 40 496 s, at 100 1241 s
+hell1 cells: 15; at 14 requests: 0 above their bound, extra 0 s; largest 420 s; above 540 s: 0
+other early-stopped cells: 39 (24 on misses, 15 on time)
+  at 40: 6 above their bound, extra 318 s; above 540 s:
+  at 100: 18 above their bound, extra 2757 s; above 540 s: samurai/nightmare 1070 s, sohei/nightmare 594 s, mega16/nightmare 566 s
+  the eight largest at 40:
+    samurai/nightmare: n 17, hits 14, stopped time, mean 42.79 s, bound 303 s, at 40 428 s, at 100 1070 s
+    sohei/nightmare: n 30, hits 29, stopped time, mean 23.75 s, bound 298 s, at 40 238 s, at 100 594 s
+    mega16/nightmare: n 25, hits 25, stopped time, mean 22.66 s, bound 243 s, at 40 227 s, at 100 566 s
+    greaterThan/nightmare: n 13, hits 13, stopped time, mean 19.16 s, bound 124 s, at 40 192 s, at 100 479 s
+    samurai/hell2: n 40, hits 40, stopped time, mean 18.22 s, bound 304 s, at 40 182 s, at 100 456 s
+    killer/master: n 14, hits 11, stopped time, mean 16.87 s, bound 119 s, at 40 169 s, at 100 422 s
+    killer/expert: n 12, hits 2, stopped time, mean 15.01 s, bound 98 s, at 40 150 s, at 100 375 s
+    flower/nightmare: n 50, hits 42, stopped time, mean 13.59 s, bound 285 s, at 40 136 s, at 100 340 s
+scenario A (MS18c times): cells use 4637 s of the 11078 s of cell bounds; cells above their own bound 0; first refusal for want of allowance: none
+scenario B (early-stopped cells run further): cells use 6883 s of the 11078 s of cell bounds; cells above their own bound 6; first refusal for want of allowance: none
+MS18c wall per cell: sum 5759 s against measured units 4637 s (ratio 1.24; largest ratio of a cell above 5 s: 2.12); cells whose MS18c wall time is above their bound: none
+largest MS18c wall times: Q-mega16-hell1 361/436 s, Q-samurai-hell1 361/436 s, Q-sohei-hell1 338/421 s, Q-greaterThan-hell1 320/405 s, Q-flower-nightmare 280/285 s, Q-diagonalX-hell1 259/335 s
+scenario A in MS18c wall time: cells use 5759 s of the 11078 s of cell bounds; cells above their own bound 0; first refusal for want of allowance: none
+scenario B in wall time: cells use 8477 s of the 11078 s of cell bounds; cells above their own bound 20; first refusal for want of allowance: none
+scenario C (wall; other early-stopped cells complete 40): cells use 6975 s of the 11078 s of cell bounds; cells above their own bound 9; first refusal for want of allowance: none
+scenario C: at or above 540 s: none; above their bound: Q-classic9-hell2 106/91, Q-mega16-nightmare 275/243, Q-killer-hard 69/61, Q-killer-expert 160/98, Q-killer-master 203/119, Q-killer-nightmare 147/130, Q-greaterThan-nightmare 249/124, Q-samurai-nightmare 475/303, Q-wordoku-hell2 123/87
+option (c): the 39 cells re-priced on a first round of 40 add 1414 s to the total (12972 s); bounds at the 540 s ceiling: 1
+pooled gate, scenario A (MS18c wall): cells and the first identity check use 5761 s; smallest slack before a cell 4880 s (before Q-wordoku-hell2); first stop for an amendment: none
+pooled gate, scenario C: cells and the first identity check use 6977 s; smallest slack before a cell 3744 s (before Q-wordoku-hell2); first stop for an amendment: none

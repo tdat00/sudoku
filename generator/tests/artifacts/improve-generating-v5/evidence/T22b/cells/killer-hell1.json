@@ -1,0 +1,38 @@
+{
+  "protocol": "docs/difficulty-rating/report-detailed.md section 6",
+  "seedBase": 20260601,
+  "machine": {"cpu":"AMD EPYC 7763 64-Core Processor","logicalProcessors":16,"memoryGb":64,"platform":"win32 10.0.26300","node":"v26.13.0","jobs":4},
+  "engine": {"sources":"4400c6feff29f8f7","commit":"709fe3f9","dirty":true},
+  "qualifierHash": "c0ef0d25f28518692bdccbde547814daf74f5834d35f9e117108d6321876fd77",
+  "acceptance": "canonical-required-tier",
+  "ratingVersion": 3,
+  "probe": 0,
+  "earlyStop": true,
+  "guardMs": 120000,
+  "attemptPolicy": {"function":"SG.digger.defaultMaxAttempts","explicitMaxAttempts":false,"sources":{"js/engine/digger.js":"fb72b3fe072d183dc0e81b956fccb7711a4b64537c1496d1d65c8cae958813ee","js/engine/pipeline.js":"a996cb9532b682878320311031332a7265735a7e9d94a3d7e934e60431fec355","js/variants/registry.js":"967402f0e9e2a8e6a5b9743eae93f8304798ac9a96d24c62e6093cdf1f3f241c"}},
+  "started": "2026-11-28T11:25:22.899Z",
+  "finished": "2026-11-28T11:27:32.747Z",
+  "seconds": 130,
+  "cells": [
+    {
+      "variant": "killer",
+      "level": "hell1",
+      "cellCount": 81,
+      "budget": 10000,
+      "attempts": 8,
+      "summary": {"n":9,"hits":0,"rate":0,"p50":38009.3459,"p95":86629.5439,"max":86629.5439,"verdict":"hidden","stopped":"time","errors":0,"approximate":9,"invalid":0},
+      "requests": [
+        {"key":"killer/hell1","index":0,"seed":1406177033,"hit":false,"ms":39578.1669,"achieved":"hell1","score":2859,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"killer/hell1","index":1,"seed":1389399414,"hit":false,"ms":34936.6199,"achieved":"hell1","score":3408,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"killer/hell1","index":2,"seed":1372621795,"hit":false,"ms":38009.3459,"achieved":"hell1","score":2887,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"killer/hell1","index":3,"seed":1355844176,"hit":false,"ms":51436.275,"achieved":"hell1","score":3591,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"killer/hell1","index":4,"seed":1473287509,"hit":false,"ms":29483.5823,"achieved":"hell1","score":3501,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"killer/hell1","index":5,"seed":1456509890,"hit":false,"ms":86629.5439,"achieved":"hell1","score":3319,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"killer/hell1","index":6,"seed":1439732271,"hit":false,"ms":24831.0606,"achieved":"hell1","score":3053,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"killer/hell1","index":7,"seed":1422954652,"hit":false,"ms":32395.4377,"achieved":"hell1","score":2664,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"killer/hell1","index":8,"seed":1540397985,"hit":false,"ms":64932.1201,"achieved":"hell1","score":3163,"solved":true,"approximate":true,"exact":false,"valid":true}
+      ]
+    }
+  ],
+  "support": {"killer":[]}
+}

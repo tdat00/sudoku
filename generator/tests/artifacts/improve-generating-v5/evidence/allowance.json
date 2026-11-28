@@ -1,0 +1,2784 @@
+{
+  "schema": "ig5-allowance-1",
+  "note": "Kept by the orchestrator (check-list 4.5). used = sum of lock-line seconds for locked families, of recorded seconds for file-only ones; runs.txt of each task is the raw record.",
+  "manifests": {
+    "foundation": {
+      "file": "manifests/foundation.json",
+      "approval": "Q-IG5-5 a (owner, 2026-11-27)",
+      "totalAdmitted": 10020,
+      "families": {
+        "F1a": {
+          "admitted": 120,
+          "used": 2.05,
+          "runs": 2,
+          "locked": false
+        },
+        "F1b": {
+          "admitted": 120,
+          "used": 0.28,
+          "runs": 2,
+          "locked": false
+        },
+        "F1c": {
+          "admitted": 120,
+          "used": 0.18,
+          "runs": 1,
+          "locked": false
+        },
+        "F2": {
+          "admitted": 2700,
+          "used": 725.968,
+          "runs": 6,
+          "locked": true
+        },
+        "F3": {
+          "admitted": 2700,
+          "used": 458.532,
+          "runs": 6,
+          "locked": true
+        },
+        "F3v": {
+          "admitted": 240,
+          "used": 0.66,
+          "runs": 2,
+          "locked": false
+        },
+        "F4": {
+          "admitted": 300,
+          "used": 20.246,
+          "runs": 1,
+          "locked": true
+        },
+        "F4v": {
+          "admitted": 60,
+          "used": 0.5,
+          "runs": 1,
+          "locked": false
+        },
+        "F5": {
+          "admitted": 1080,
+          "used": 15.803,
+          "runs": 2,
+          "locked": true
+        },
+        "F6": {
+          "admitted": 1620,
+          "used": 31.981,
+          "runs": 3,
+          "locked": true
+        },
+        "F7": {
+          "admitted": 120,
+          "used": 0.399,
+          "runs": 2,
+          "locked": false
+        },
+        "FV": {
+          "admitted": 840,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        }
+      }
+    },
+    "campaign": {
+      "file": "manifests/campaign.json",
+      "approval": "Q-IG5-6 a (owner, 2026-11-27)",
+      "totalAdmitted": 150490,
+      "families": {
+        "PIN-T04": {
+          "admitted": 60,
+          "used": 3.703,
+          "runs": 1,
+          "locked": true
+        },
+        "QUICK-G-T04": {
+          "admitted": 910,
+          "used": 500,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T04": {
+          "admitted": 190,
+          "used": 112,
+          "runs": 1,
+          "locked": false
+        },
+        "E0-T04": {
+          "admitted": 1280,
+          "used": 596.807,
+          "runs": 6,
+          "locked": true
+        },
+        "E0-T04-cmp": {
+          "admitted": 60,
+          "used": 1,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T04": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "BND-T04": {
+          "admitted": 60,
+          "used": 5.35,
+          "runs": 1,
+          "locked": true
+        },
+        "H520-T04": {
+          "admitted": 750,
+          "used": 316.987,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T04-merge": {
+          "admitted": 120,
+          "used": 1,
+          "runs": 1,
+          "locked": false
+        },
+        "KGATE-N1": {
+          "admitted": 4280,
+          "used": 2286.386,
+          "runs": 26,
+          "locked": true
+        },
+        "KGATE-N1-ext": {
+          "admitted": 3960,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "KGATE-N1-stats": {
+          "admitted": 120,
+          "used": 0.2,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T04-E0-T04-cmp": {
+          "admitted": 60,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T04-H520-T04-merge": {
+          "admitted": 120,
+          "used": 0.61,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T04-KGATE-N1-stats": {
+          "admitted": 120,
+          "used": 0.1,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T04": {
+          "admitted": 910,
+          "used": 507.6,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T04": {
+          "admitted": 190,
+          "used": 112,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T05": {
+          "admitted": 910,
+          "used": 499.5,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T05": {
+          "admitted": 190,
+          "used": 111.4,
+          "runs": 1,
+          "locked": false
+        },
+        "E0-T05": {
+          "admitted": 1280,
+          "used": 594.087,
+          "runs": 7,
+          "locked": true
+        },
+        "E0-T05-cmp": {
+          "admitted": 60,
+          "used": 1,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T05": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "BND-T05": {
+          "admitted": 60,
+          "used": 4.158,
+          "runs": 1,
+          "locked": true
+        },
+        "H520-T05": {
+          "admitted": 750,
+          "used": 312.22,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T05-merge": {
+          "admitted": 120,
+          "used": 1,
+          "runs": 1,
+          "locked": false
+        },
+        "KGATE-N2": {
+          "admitted": 1350,
+          "used": 464.004,
+          "runs": 4,
+          "locked": true
+        },
+        "KGATE-N2-ext": {
+          "admitted": 1080,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "KGATE-N2-stats": {
+          "admitted": 120,
+          "used": 0.1,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T05-E0-T05-cmp": {
+          "admitted": 60,
+          "used": 0.61,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T05-H520-T05-merge": {
+          "admitted": 120,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T05-KGATE-N2-stats": {
+          "admitted": 120,
+          "used": 0.16,
+          "runs": 2,
+          "locked": false
+        },
+        "VERIFY-G-T05": {
+          "admitted": 910,
+          "used": 504.1,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T05": {
+          "admitted": 190,
+          "used": 112.2,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T06": {
+          "admitted": 910,
+          "used": 499,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T06": {
+          "admitted": 190,
+          "used": 110.8,
+          "runs": 1,
+          "locked": false
+        },
+        "E0-T06": {
+          "admitted": 1280,
+          "used": 595.61,
+          "runs": 6,
+          "locked": true
+        },
+        "E0-T06-cmp": {
+          "admitted": 60,
+          "used": 1,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T06": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "H520-T06": {
+          "admitted": 750,
+          "used": 312.673,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T06-merge": {
+          "admitted": 120,
+          "used": 1,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T06-E0-T06-cmp": {
+          "admitted": 60,
+          "used": 0.59,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T06-H520-T06-merge": {
+          "admitted": 120,
+          "used": 0.62,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T06": {
+          "admitted": 910,
+          "used": 500.6,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T06": {
+          "admitted": 190,
+          "used": 111,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T07": {
+          "admitted": 910,
+          "used": 481.9,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T07": {
+          "admitted": 190,
+          "used": 111.5,
+          "runs": 1,
+          "locked": false
+        },
+        "E0-T07": {
+          "admitted": 1280,
+          "used": 563.522,
+          "runs": 6,
+          "locked": true
+        },
+        "E0-T07-cmp": {
+          "admitted": 60,
+          "used": 1,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T07": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "H520-T07": {
+          "admitted": 750,
+          "used": 276.845,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T07-merge": {
+          "admitted": 120,
+          "used": 1,
+          "runs": 1,
+          "locked": false
+        },
+        "KGATE-N6": {
+          "admitted": 1900,
+          "used": 748.971,
+          "runs": 8,
+          "locked": true
+        },
+        "KGATE-N6-ext": {
+          "admitted": 1260,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "KGATE-N6-stats": {
+          "admitted": 120,
+          "used": 0.1,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T07-E0-T07-cmp": {
+          "admitted": 60,
+          "used": 0.59,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T07-H520-T07-merge": {
+          "admitted": 120,
+          "used": 0.61,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T07-KGATE-N6-stats": {
+          "admitted": 120,
+          "used": 0.08,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T07": {
+          "admitted": 910,
+          "used": 481.5,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T07": {
+          "admitted": 190,
+          "used": 110.2,
+          "runs": 1,
+          "locked": false
+        },
+        "PIN-T08": {
+          "admitted": 60,
+          "used": 3.79,
+          "runs": 1,
+          "locked": true
+        },
+        "QUICK-G-T08": {
+          "admitted": 910,
+          "used": 500,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T08": {
+          "admitted": 190,
+          "used": 111,
+          "runs": 1,
+          "locked": false
+        },
+        "E0-T08": {
+          "admitted": 1280,
+          "used": 530.671,
+          "runs": 6,
+          "locked": true
+        },
+        "E0-T08-cmp": {
+          "admitted": 60,
+          "used": 1,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T08": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "BND-T08": {
+          "admitted": 60,
+          "used": 6.737,
+          "runs": 1,
+          "locked": true
+        },
+        "H520-T08": {
+          "admitted": 750,
+          "used": 265.976,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T08-merge": {
+          "admitted": 120,
+          "used": 1,
+          "runs": 1,
+          "locked": false
+        },
+        "KGATE-N3": {
+          "admitted": 3780,
+          "used": 1925.903,
+          "runs": 20,
+          "locked": true
+        },
+        "KGATE-N3-ext": {
+          "admitted": 3160,
+          "used": 735.688,
+          "runs": 10,
+          "locked": true
+        },
+        "KGATE-N3-stats": {
+          "admitted": 120,
+          "used": 0.2,
+          "runs": 2,
+          "locked": false
+        },
+        "VERIFY-T08-E0-T08-cmp": {
+          "admitted": 60,
+          "used": 0.58,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T08-H520-T08-merge": {
+          "admitted": 120,
+          "used": 0.62,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T08-KGATE-N3-stats": {
+          "admitted": 120,
+          "used": 0.18,
+          "runs": 2,
+          "locked": false
+        },
+        "VERIFY-G-T08": {
+          "admitted": 910,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "VERIFY-P-T08": {
+          "admitted": 190,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "QUICK-G-T09a": {
+          "admitted": 910,
+          "used": 478,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T09a": {
+          "admitted": 190,
+          "used": 110.9,
+          "runs": 1,
+          "locked": false
+        },
+        "E0-T09a": {
+          "admitted": 1280,
+          "used": 563.363,
+          "runs": 6,
+          "locked": true
+        },
+        "E0-T09a-cmp": {
+          "admitted": 60,
+          "used": 1,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T09a": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "H520-T09a": {
+          "admitted": 750,
+          "used": 274.271,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T09a-merge": {
+          "admitted": 120,
+          "used": 1,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T09a-E0-T09a-cmp": {
+          "admitted": 60,
+          "used": 0.59,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T09a-H520-T09a-merge": {
+          "admitted": 120,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T09a": {
+          "admitted": 910,
+          "used": 481.7,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T09a": {
+          "admitted": 190,
+          "used": 111.1,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T09b": {
+          "admitted": 910,
+          "used": 476.2,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T09b": {
+          "admitted": 190,
+          "used": 110.2,
+          "runs": 1,
+          "locked": false
+        },
+        "E0-T09b": {
+          "admitted": 1280,
+          "used": 556.758,
+          "runs": 6,
+          "locked": true
+        },
+        "E0-T09b-cmp": {
+          "admitted": 60,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T09b": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "H520-T09b": {
+          "admitted": 750,
+          "used": 276.236,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T09b-merge": {
+          "admitted": 120,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T09b-E0-T09b-cmp": {
+          "admitted": 60,
+          "used": 0.58,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T09b-H520-T09b-merge": {
+          "admitted": 120,
+          "used": 0.58,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T09b": {
+          "admitted": 910,
+          "used": 479.2,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T09b": {
+          "admitted": 190,
+          "used": 111.1,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T10a": {
+          "admitted": 910,
+          "used": 479.9,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T10a": {
+          "admitted": 190,
+          "used": 111.5,
+          "runs": 1,
+          "locked": false
+        },
+        "E0-T10a": {
+          "admitted": 1280,
+          "used": 559.337,
+          "runs": 6,
+          "locked": true
+        },
+        "E0-T10a-cmp": {
+          "admitted": 60,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T10a": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "H520-T10a": {
+          "admitted": 750,
+          "used": 275.105,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T10a-merge": {
+          "admitted": 120,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T10a-E0-T10a-cmp": {
+          "admitted": 60,
+          "used": 0.62,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T10a-H520-T10a-merge": {
+          "admitted": 120,
+          "used": 0.66,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T10a": {
+          "admitted": 910,
+          "used": 479.1,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T10a": {
+          "admitted": 190,
+          "used": 111.2,
+          "runs": 1,
+          "locked": false
+        },
+        "BYTES-T10b": {
+          "admitted": 60,
+          "used": 0.352,
+          "runs": 2,
+          "locked": true
+        },
+        "QUICK-G-T10b": {
+          "admitted": 910,
+          "used": 479.8,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T10b": {
+          "admitted": 190,
+          "used": 111,
+          "runs": 1,
+          "locked": false
+        },
+        "E0-T10b": {
+          "admitted": 1280,
+          "used": 560.307,
+          "runs": 6,
+          "locked": true
+        },
+        "E0-T10b-cmp": {
+          "admitted": 60,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T10b": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "H520-T10b": {
+          "admitted": 750,
+          "used": 275.65,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T10b-merge": {
+          "admitted": 120,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T10b-E0-T10b-cmp": {
+          "admitted": 60,
+          "used": 0.59,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T10b-H520-T10b-merge": {
+          "admitted": 120,
+          "used": 0.63,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T10b": {
+          "admitted": 910,
+          "used": 480,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T10b": {
+          "admitted": 190,
+          "used": 110.9,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T10c": {
+          "admitted": 910,
+          "used": 481.2,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T10c": {
+          "admitted": 190,
+          "used": 110.1,
+          "runs": 1,
+          "locked": false
+        },
+        "E0-T10c": {
+          "admitted": 1280,
+          "used": 555.228,
+          "runs": 6,
+          "locked": true
+        },
+        "E0-T10c-cmp": {
+          "admitted": 60,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T10c": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "H520-T10c": {
+          "admitted": 750,
+          "used": 276.084,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T10c-merge": {
+          "admitted": 120,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T10c-E0-T10c-cmp": {
+          "admitted": 60,
+          "used": 0.59,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T10c-H520-T10c-merge": {
+          "admitted": 120,
+          "used": 0.63,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T10c": {
+          "admitted": 910,
+          "used": 503.5,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T10c": {
+          "admitted": 190,
+          "used": 110.5,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T11": {
+          "admitted": 910,
+          "used": 476.8,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T11": {
+          "admitted": 190,
+          "used": 111,
+          "runs": 1,
+          "locked": false
+        },
+        "E0-T11": {
+          "admitted": 1280,
+          "used": 555.329,
+          "runs": 6,
+          "locked": true
+        },
+        "E0-T11-cmp": {
+          "admitted": 60,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T11": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "H520-T11": {
+          "admitted": 750,
+          "used": 272.885,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T11-merge": {
+          "admitted": 120,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T11-E0-T11-cmp": {
+          "admitted": 60,
+          "used": 0.59,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T11-H520-T11-merge": {
+          "admitted": 120,
+          "used": 0.58,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T11": {
+          "admitted": 910,
+          "used": 485.9,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T11": {
+          "admitted": 190,
+          "used": 110.3,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T12": {
+          "admitted": 910,
+          "used": 478.5,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T12": {
+          "admitted": 190,
+          "used": 109.9,
+          "runs": 1,
+          "locked": false
+        },
+        "E0-T12": {
+          "admitted": 1280,
+          "used": 554.356,
+          "runs": 6,
+          "locked": true
+        },
+        "E0-T12-cmp": {
+          "admitted": 60,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T12": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "H520-T12": {
+          "admitted": 750,
+          "used": 273.353,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T12-merge": {
+          "admitted": 120,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T12-E0-T12-cmp": {
+          "admitted": 60,
+          "used": 0.58,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T12-H520-T12-merge": {
+          "admitted": 120,
+          "used": 0.59,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T12": {
+          "admitted": 910,
+          "used": 480.4,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T12": {
+          "admitted": 190,
+          "used": 110.5,
+          "runs": 1,
+          "locked": false
+        },
+        "SELFTEST-T13a": {
+          "admitted": 120,
+          "used": 3.765,
+          "runs": 1,
+          "locked": false
+        },
+        "ADMIT-T13a": {
+          "admitted": 950,
+          "used": 141.811,
+          "runs": 2,
+          "locked": true
+        },
+        "ADMIT-T13a-stat": {
+          "admitted": 60,
+          "used": 0.092,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T13a-SELFTEST-T13a": {
+          "admitted": 120,
+          "used": 3.78,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T13a-ADMIT-T13a-stat": {
+          "admitted": 60,
+          "used": 0.08,
+          "runs": 1,
+          "locked": false
+        },
+        "SELFTEST-T13b": {
+          "admitted": 120,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "ADOPTED-T13b": {
+          "admitted": 60,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "QUICK-G-T13b": {
+          "admitted": 910,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "QUICK-P-T13b": {
+          "admitted": 190,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "E0-T13b": {
+          "admitted": 1280,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "E0-T13b-cmp": {
+          "admitted": 60,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "WINDOW-T13b": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "BND-T13b": {
+          "admitted": 60,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "H520-T13b": {
+          "admitted": 750,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "H520-T13b-merge": {
+          "admitted": 120,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "KGATE-N4": {
+          "admitted": 2490,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "KGATE-N4-ext": {
+          "admitted": 1170,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "KGATE-N4-stats": {
+          "admitted": 120,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "VERIFY-T13b-SELFTEST-T13b": {
+          "admitted": 120,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "VERIFY-T13b-ADOPTED-T13b": {
+          "admitted": 60,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "VERIFY-T13b-E0-T13b-cmp": {
+          "admitted": 60,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "VERIFY-T13b-H520-T13b-merge": {
+          "admitted": 120,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "VERIFY-T13b-KGATE-N4-stats": {
+          "admitted": 120,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "VERIFY-G-T13b": {
+          "admitted": 910,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "VERIFY-P-T13b": {
+          "admitted": 190,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "QUICK-G-T14a": {
+          "admitted": 910,
+          "used": 479.6,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T14a": {
+          "admitted": 190,
+          "used": 110.5,
+          "runs": 1,
+          "locked": false
+        },
+        "E0-T14a": {
+          "admitted": 1280,
+          "used": 555.795,
+          "runs": 6,
+          "locked": true
+        },
+        "E0-T14a-cmp": {
+          "admitted": 60,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T14a": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "H520-T14a": {
+          "admitted": 750,
+          "used": 272.803,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T14a-merge": {
+          "admitted": 120,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T14a-E0-T14a-cmp": {
+          "admitted": 60,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T14a-H520-T14a-merge": {
+          "admitted": 120,
+          "used": 0.61,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T14a": {
+          "admitted": 910,
+          "used": 478.4,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T14a": {
+          "admitted": 190,
+          "used": 110.6,
+          "runs": 1,
+          "locked": false
+        },
+        "SELFTEST-T14b": {
+          "admitted": 120,
+          "used": 0.31,
+          "runs": 1,
+          "locked": false
+        },
+        "PROFILE-LIST-T14b": {
+          "admitted": 60,
+          "used": 0.08,
+          "runs": 1,
+          "locked": false
+        },
+        "PROFILE-T14b": {
+          "admitted": 1570,
+          "used": 406.034,
+          "runs": 5,
+          "locked": true
+        },
+        "VERIFY-T14b-SELFTEST-T14b": {
+          "admitted": 120,
+          "used": 0.31,
+          "runs": 1,
+          "locked": false
+        },
+        "SELFTEST-T14c": {
+          "admitted": 120,
+          "used": 0.15,
+          "runs": 1,
+          "locked": false
+        },
+        "REPORT-T14c": {
+          "admitted": 120,
+          "used": 0.11,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T14c-SELFTEST-T14c": {
+          "admitted": 120,
+          "used": 0.15,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T15": {
+          "admitted": 910,
+          "used": 477.4,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T15": {
+          "admitted": 190,
+          "used": 109.8,
+          "runs": 1,
+          "locked": false
+        },
+        "E0-T15": {
+          "admitted": 1280,
+          "used": 555.257,
+          "runs": 6,
+          "locked": true
+        },
+        "E0-T15-cmp": {
+          "admitted": 60,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T15": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "H520-T15": {
+          "admitted": 750,
+          "used": 272.32,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T15-merge": {
+          "admitted": 120,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T15-E0-T15-cmp": {
+          "admitted": 60,
+          "used": 0.58,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T15-H520-T15-merge": {
+          "admitted": 120,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T15": {
+          "admitted": 910,
+          "used": 477.7,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T15": {
+          "admitted": 190,
+          "used": 109.9,
+          "runs": 1,
+          "locked": false
+        },
+        "SELFTEST-T16": {
+          "admitted": 120,
+          "used": 0.12,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T16": {
+          "admitted": 910,
+          "used": 478,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T16": {
+          "admitted": 190,
+          "used": 111,
+          "runs": 1,
+          "locked": false
+        },
+        "E1-T16": {
+          "admitted": 1710,
+          "used": 581.197,
+          "runs": 6,
+          "locked": true
+        },
+        "E1-T16-cmp": {
+          "admitted": 60,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "E1-T16-soundness": {
+          "admitted": 60,
+          "used": 0.3,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T16": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "H520-T16": {
+          "admitted": 750,
+          "used": 272.453,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T16-merge": {
+          "admitted": 120,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T16-SELFTEST-T16": {
+          "admitted": 120,
+          "used": 0.12,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T16-E1-T16-cmp": {
+          "admitted": 60,
+          "used": 0.58,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T16-E1-T16-soundness": {
+          "admitted": 60,
+          "used": 0.29,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T16-H520-T16-merge": {
+          "admitted": 120,
+          "used": 0.58,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T16": {
+          "admitted": 910,
+          "used": 479.5,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T16": {
+          "admitted": 190,
+          "used": 110,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T17a": {
+          "admitted": 910,
+          "used": 479.1,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T17a": {
+          "admitted": 190,
+          "used": 110.6,
+          "runs": 1,
+          "locked": false
+        },
+        "CENSUS-T17a": {
+          "admitted": 580,
+          "used": 64.911,
+          "runs": 13,
+          "locked": true
+        },
+        "H520-T17a": {
+          "admitted": 750,
+          "used": 274.342,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T17a-merge": {
+          "admitted": 120,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T17a-H520-T17a-merge": {
+          "admitted": 120,
+          "used": 0.59,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T17a": {
+          "admitted": 910,
+          "used": 479.4,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T17a": {
+          "admitted": 190,
+          "used": 109.7,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T17b": {
+          "admitted": 910,
+          "used": 477.7,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T17b": {
+          "admitted": 190,
+          "used": 110,
+          "runs": 1,
+          "locked": false
+        },
+        "SAV11-T17b": {
+          "admitted": 540,
+          "used": 3.718,
+          "runs": 2,
+          "locked": true
+        },
+        "H520-T17b": {
+          "admitted": 750,
+          "used": 272.724,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T17b-merge": {
+          "admitted": 120,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T17b-H520-T17b-merge": {
+          "admitted": 120,
+          "used": 0.58,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T17b": {
+          "admitted": 910,
+          "used": 479.9,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T17b": {
+          "admitted": 190,
+          "used": 110.2,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T18a": {
+          "admitted": 910,
+          "used": 487,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T18a": {
+          "admitted": 190,
+          "used": 110,
+          "runs": 1,
+          "locked": false
+        },
+        "H520-T18a": {
+          "admitted": 870,
+          "used": 292.68,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T18a-merge": {
+          "admitted": 120,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "E1-T18a": {
+          "admitted": 1470,
+          "used": 491.412,
+          "runs": 6,
+          "locked": true
+        },
+        "E1-T18a-cmp": {
+          "admitted": 60,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T18a": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "SAV11-T18a": {
+          "admitted": 540,
+          "used": 3.633,
+          "runs": 1,
+          "locked": true
+        },
+        "REBASE-T18a": {
+          "admitted": 180,
+          "used": 1.2,
+          "runs": 2,
+          "locked": false
+        },
+        "ARTIFACT-CHECK-T18a": {
+          "admitted": 560,
+          "used": 147.244,
+          "runs": 19,
+          "locked": true
+        },
+        "VERIFY-T18a-H520-T18a-merge": {
+          "admitted": 120,
+          "used": 0.58,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T18a-E1-T18a-cmp": {
+          "admitted": 60,
+          "used": 0.57,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T18a-REBASE-T18a": {
+          "admitted": 90,
+          "used": 0.59,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T18a": {
+          "admitted": 910,
+          "used": 489.6,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T18a": {
+          "admitted": 190,
+          "used": 110.8,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T18b": {
+          "admitted": 910,
+          "used": 488,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T18b": {
+          "admitted": 190,
+          "used": 111,
+          "runs": 1,
+          "locked": false
+        },
+        "REFRESH-T18b": {
+          "admitted": 560,
+          "used": 59.264,
+          "runs": 5,
+          "locked": true
+        },
+        "REFRESH-T18b-merge": {
+          "admitted": 480,
+          "used": 1.2,
+          "runs": 2,
+          "locked": false
+        },
+        "VERIFY-G-T18b": {
+          "admitted": 910,
+          "used": 485.5,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T18b": {
+          "admitted": 190,
+          "used": 110.2,
+          "runs": 1,
+          "locked": false
+        },
+        "SELFTEST-T19a": {
+          "admitted": 120,
+          "used": 0.1,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T19a": {
+          "admitted": 910,
+          "used": 487.1,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T19a": {
+          "admitted": 190,
+          "used": 110.7,
+          "runs": 1,
+          "locked": false
+        },
+        "E0-T19a": {
+          "admitted": 1470,
+          "used": 494.365,
+          "runs": 6,
+          "locked": true
+        },
+        "E0-T19a-cmp": {
+          "admitted": 60,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T19a": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "H520-T19a": {
+          "admitted": 870,
+          "used": 291.717,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T19a-merge": {
+          "admitted": 120,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T19a-SELFTEST-T19a": {
+          "admitted": 120,
+          "used": 0.1,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T19a-E0-T19a-cmp": {
+          "admitted": 60,
+          "used": 0.58,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T19a-H520-T19a-merge": {
+          "admitted": 120,
+          "used": 0.58,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T19a": {
+          "admitted": 910,
+          "used": 486,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T19a": {
+          "admitted": 190,
+          "used": 109.9,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T19b": {
+          "admitted": 910,
+          "used": 487,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T19b": {
+          "admitted": 190,
+          "used": 111,
+          "runs": 1,
+          "locked": false
+        },
+        "E0-T19b": {
+          "admitted": 1470,
+          "used": 492.527,
+          "runs": 6,
+          "locked": true
+        },
+        "E0-T19b-cmp": {
+          "admitted": 60,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "WINDOW-T19b": {
+          "admitted": 480,
+          "used": 0,
+          "runs": 0,
+          "locked": true
+        },
+        "H520-T19b": {
+          "admitted": 870,
+          "used": 296.002,
+          "runs": 26,
+          "locked": true
+        },
+        "H520-T19b-merge": {
+          "admitted": 120,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T19b-E0-T19b-cmp": {
+          "admitted": 60,
+          "used": 0.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T19b-H520-T19b-merge": {
+          "admitted": 120,
+          "used": 0.59,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T19b": {
+          "admitted": 910,
+          "used": 490.5,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T19b": {
+          "admitted": 190,
+          "used": 110.1,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T20a": {
+          "admitted": 910,
+          "used": 487.6,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T20a": {
+          "admitted": 190,
+          "used": 110.6,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T20a": {
+          "admitted": 910,
+          "used": 491.1,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T20a": {
+          "admitted": 190,
+          "used": 110.7,
+          "runs": 1,
+          "locked": false
+        },
+        "QUICK-G-T20b": {
+          "admitted": 910,
+          "used": 490.4,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T20b": {
+          "admitted": 190,
+          "used": 110,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T20b": {
+          "admitted": 910,
+          "used": 490.8,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T20b": {
+          "admitted": 190,
+          "used": 110.5,
+          "runs": 1,
+          "locked": false
+        },
+        "SELFTEST-T21": {
+          "admitted": 120,
+          "used": 0.29,
+          "runs": 1,
+          "locked": false
+        },
+        "DIAG-T21": {
+          "admitted": 2700,
+          "used": 1186.903,
+          "runs": 5,
+          "locked": true
+        },
+        "DIAG-T21-summary": {
+          "admitted": 60,
+          "used": 0,
+          "runs": 0,
+          "locked": false
+        },
+        "VERIFY-T21-SELFTEST-T21": {
+          "admitted": 120,
+          "used": 0.25,
+          "runs": 1,
+          "locked": false
+        },
+        "SELFTEST-T22a": {
+          "admitted": 120,
+          "used": 0.13,
+          "runs": 2,
+          "locked": false
+        },
+        "BUILD-T22a": {
+          "admitted": 120,
+          "used": 0.55,
+          "runs": 2,
+          "locked": false
+        },
+        "VERIFY-T22a-SELFTEST-T22a": {
+          "admitted": 120,
+          "used": 0.22,
+          "runs": 2,
+          "locked": false
+        },
+        "VERIFY-T22a-BUILD-T22a": {
+          "admitted": 60,
+          "used": 0.54,
+          "runs": 2,
+          "locked": false
+        },
+        "QUICK-G-T23": {
+          "admitted": 910,
+          "used": 490,
+          "runs": 8,
+          "locked": false
+        },
+        "QUICK-P-T23": {
+          "admitted": 190,
+          "used": 111,
+          "runs": 1,
+          "locked": false
+        },
+        "IDENTITY-T23": {
+          "admitted": 60,
+          "used": 0.5,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-T23-IDENTITY-T23": {
+          "admitted": 60,
+          "used": 0.58,
+          "runs": 1,
+          "locked": false
+        },
+        "VERIFY-G-T23": {
+          "admitted": 910,
+          "used": 494.6,
+          "runs": 8,
+          "locked": false
+        },
+        "VERIFY-P-T23": {
+          "admitted": 190,
+          "used": 112,
+          "runs": 1,
+          "locked": false
+        }
+      }
+    },
+    "quickSetReserve": {
+      "approval": "Q-IG5-9 a (owner, 2026-11-28 06:07, Discord message 1576011675738316925)",
+      "rule": "complete Generator and Player quick sets (the argv of the task's VERIFY-G/VERIFY-P families) after a fix round changed code that a task's approved quick sets already ran on",
+      "unitSeconds": 1100,
+      "units": 5,
+      "totalAdmitted": 5500,
+      "used": 590,
+      "uses": [
+        {
+          "n": 1,
+          "task": "T10c",
+          "date": "2026-11-28",
+          "reason": "fix round 1 (item-4 in-place replacement) changed generator/js/ui/history.js after both T10c quick sets",
+          "seconds": 590,
+          "outputs": "evidence/T10c/verify-qs-g.txt, verify-qs-p.txt (earlier: verify-qs-prefix1-*)"
+        }
+      ]
+    },
+    "qualification": {
+      "file": "manifests/qualification.json",
+      "approval": "Q-IG5-12 a (owner, 2026-11-28 17:45, Discord message 1576187196677816361)",
+      "totalAdmitted": 11558,
+      "rule": "qualification gate (T22b step 2, check-list 4.5 exception): allowances pooled within the approved total; before each cell the remainder covers 540 s plus the remaining file-only bounds; every actual second charged",
+      "used": 4770.1,
+      "families": {
+        "Q-classic4-veryEasy": {
+          "admitted": 31,
+          "used": 0.646,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic4-easy": {
+          "admitted": 31,
+          "used": 1.24,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic4-normal": {
+          "admitted": 31,
+          "used": 1.298,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic4-hard": {
+          "admitted": 31,
+          "used": 1.337,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic4-expert": {
+          "admitted": 31,
+          "used": 1.5,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic4-master": {
+          "admitted": 32,
+          "used": 1.468,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic4-nightmare": {
+          "admitted": 32,
+          "used": 1.666,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic4-hell1": {
+          "admitted": 32,
+          "used": 1.506,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic4-hell2": {
+          "admitted": 32,
+          "used": 1.485,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic6-veryEasy": {
+          "admitted": 31,
+          "used": 0.637,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic6-easy": {
+          "admitted": 32,
+          "used": 1.82,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic6-normal": {
+          "admitted": 32,
+          "used": 2.096,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic6-hard": {
+          "admitted": 32,
+          "used": 1.861,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic6-expert": {
+          "admitted": 33,
+          "used": 2.844,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic6-master": {
+          "admitted": 34,
+          "used": 3.375,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic6-nightmare": {
+          "admitted": 35,
+          "used": 3.659,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic6-hell1": {
+          "admitted": 35,
+          "used": 4.052,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic6-hell2": {
+          "admitted": 35,
+          "used": 3.881,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic9-veryEasy": {
+          "admitted": 31,
+          "used": 0.633,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic9-easy": {
+          "admitted": 36,
+          "used": 4.449,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic9-normal": {
+          "admitted": 36,
+          "used": 5.775,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic9-hard": {
+          "admitted": 31,
+          "used": 1.438,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic9-expert": {
+          "admitted": 32,
+          "used": 1.99,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic9-master": {
+          "admitted": 33,
+          "used": 1.812,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic9-nightmare": {
+          "admitted": 47,
+          "used": 8.5,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic9-hell1": {
+          "admitted": 75,
+          "used": 33.402,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-classic9-hell2": {
+          "admitted": 91,
+          "used": 45.275,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega12-veryEasy": {
+          "admitted": 31,
+          "used": 0.724,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega12-easy": {
+          "admitted": 31,
+          "used": 0.843,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega12-normal": {
+          "admitted": 31,
+          "used": 1.031,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega12-hard": {
+          "admitted": 32,
+          "used": 1.362,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega12-expert": {
+          "admitted": 40,
+          "used": 10.428,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega12-master": {
+          "admitted": 35,
+          "used": 2.738,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega12-nightmare": {
+          "admitted": 73,
+          "used": 15.791,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega12-hell1": {
+          "admitted": 348,
+          "used": 180.552,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega12-hell2": {
+          "admitted": 102,
+          "used": 49.18,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega16-veryEasy": {
+          "admitted": 31,
+          "used": 0.719,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega16-easy": {
+          "admitted": 31,
+          "used": 0.854,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega16-normal": {
+          "admitted": 31,
+          "used": 1.091,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega16-hard": {
+          "admitted": 38,
+          "used": 2.201,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega16-expert": {
+          "admitted": 210,
+          "used": 378.072,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega16-master": {
+          "admitted": 62,
+          "used": 7.384,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega16-nightmare": {
+          "admitted": 243,
+          "used": 60.15,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega16-hell1": {
+          "admitted": 436,
+          "used": 360.619,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-mega16-hell2": {
+          "admitted": 92,
+          "used": 33.731,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-diagonalX-veryEasy": {
+          "admitted": 31,
+          "used": 0.694,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-diagonalX-easy": {
+          "admitted": 42,
+          "used": 9.669,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-diagonalX-normal": {
+          "admitted": 31,
+          "used": 1.27,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-diagonalX-hard": {
+          "admitted": 31,
+          "used": 0.922,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-diagonalX-expert": {
+          "admitted": 94,
+          "used": 43.229,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-diagonalX-master": {
+          "admitted": 34,
+          "used": 2.074,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-diagonalX-nightmare": {
+          "admitted": 62,
+          "used": 14.203,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-diagonalX-hell1": {
+          "admitted": 335,
+          "used": 187.429,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-diagonalX-hell2": {
+          "admitted": 47,
+          "used": 11.373,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-hyper-veryEasy": {
+          "admitted": 31,
+          "used": 0.648,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-hyper-easy": {
+          "admitted": 43,
+          "used": 9.607,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-hyper-normal": {
+          "admitted": 34,
+          "used": 3.169,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-hyper-hard": {
+          "admitted": 31,
+          "used": 0.978,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-hyper-expert": {
+          "admitted": 69,
+          "used": 55.055,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-hyper-master": {
+          "admitted": 34,
+          "used": 2.09,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-hyper-nightmare": {
+          "admitted": 71,
+          "used": 20.866,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-hyper-hell1": {
+          "admitted": 171,
+          "used": 92.314,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-hyper-hell2": {
+          "admitted": 60,
+          "used": 18.987,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-jigsaw9-veryEasy": {
+          "admitted": 31,
+          "used": 0.861,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-jigsaw9-easy": {
+          "admitted": 33,
+          "used": 3.072,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-jigsaw9-normal": {
+          "admitted": 32,
+          "used": 1.18,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-jigsaw9-hard": {
+          "admitted": 32,
+          "used": 1.106,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-jigsaw9-expert": {
+          "admitted": 96,
+          "used": 91.115,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-jigsaw9-master": {
+          "admitted": 41,
+          "used": 3.577,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-jigsaw9-nightmare": {
+          "admitted": 105,
+          "used": 29.699,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-jigsaw9-hell1": {
+          "admitted": 237,
+          "used": 88.754,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-jigsaw9-hell2": {
+          "admitted": 80,
+          "used": 23.381,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-killer-veryEasy": {
+          "admitted": 31,
+          "used": 0.679,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-killer-easy": {
+          "admitted": 31,
+          "used": 0.787,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-killer-normal": {
+          "admitted": 39,
+          "used": 8.293,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-killer-hard": {
+          "admitted": 61,
+          "used": 28.518,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-killer-expert": {
+          "admitted": 98,
+          "used": 47.656,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-killer-master": {
+          "admitted": 119,
+          "used": 64.543,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-killer-nightmare": {
+          "admitted": 130,
+          "used": 72.966,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-killer-hell1": {
+          "admitted": 198,
+          "used": 129.99,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-killer-hell2": {
+          "admitted": 125,
+          "used": 58.68,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-greaterThan-veryEasy": {
+          "admitted": 31,
+          "used": 0.762,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-greaterThan-easy": {
+          "admitted": 31,
+          "used": 0.828,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-greaterThan-normal": {
+          "admitted": 72,
+          "used": 11.776,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-greaterThan-hard": {
+          "admitted": 41,
+          "used": 4.554,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-greaterThan-expert": {
+          "admitted": 110,
+          "used": 24.902,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-greaterThan-master": {
+          "admitted": 60,
+          "used": 15.773,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-greaterThan-nightmare": {
+          "admitted": 124,
+          "used": 70.334,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-greaterThan-hell1": {
+          "admitted": 405,
+          "used": 273.822,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-greaterThan-hell2": {
+          "admitted": 98,
+          "used": 42.269,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-samurai-veryEasy": {
+          "admitted": 31,
+          "used": 0.753,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-samurai-easy": {
+          "admitted": 36,
+          "used": 5.556,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-samurai-normal": {
+          "admitted": 36,
+          "used": 6.153,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-samurai-hard": {
+          "admitted": 34,
+          "used": 3.91,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-samurai-expert": {
+          "admitted": 47,
+          "used": 13.386,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-samurai-master": {
+          "admitted": 92,
+          "used": 28.19,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-samurai-nightmare": {
+          "admitted": 303,
+          "used": 144.832,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-samurai-hell1": {
+          "admitted": 436,
+          "used": 250.727,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-samurai-hell2": {
+          "admitted": 304,
+          "used": 101.819,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-sohei-veryEasy": {
+          "admitted": 31,
+          "used": 0.667,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-sohei-easy": {
+          "admitted": 35,
+          "used": 4.332,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-sohei-normal": {
+          "admitted": 41,
+          "used": 9.897,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-sohei-hard": {
+          "admitted": 34,
+          "used": 3.33,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-sohei-expert": {
+          "admitted": 47,
+          "used": 11.232,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-sohei-master": {
+          "admitted": 54,
+          "used": 8.402,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-sohei-nightmare": {
+          "admitted": 298,
+          "used": 125.173,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-sohei-hell1": {
+          "admitted": 421,
+          "used": 189.036,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-sohei-hell2": {
+          "admitted": 176,
+          "used": 58.132,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-butterfly-veryEasy": {
+          "admitted": 31,
+          "used": 0.67,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-butterfly-easy": {
+          "admitted": 36,
+          "used": 4.985,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-butterfly-normal": {
+          "admitted": 33,
+          "used": 3.277,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-butterfly-hard": {
+          "admitted": 32,
+          "used": 2.032,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-butterfly-expert": {
+          "admitted": 50,
+          "used": 17.925,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-butterfly-master": {
+          "admitted": 35,
+          "used": 4.149,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-butterfly-nightmare": {
+          "admitted": 122,
+          "used": 41.668,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-butterfly-hell1": {
+          "admitted": 313,
+          "used": 201.311,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-butterfly-hell2": {
+          "admitted": 98,
+          "used": 50.627,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-flower-veryEasy": {
+          "admitted": 31,
+          "used": 0.691,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-flower-easy": {
+          "admitted": 34,
+          "used": 4.164,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-flower-normal": {
+          "admitted": 35,
+          "used": 5.242,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-flower-hard": {
+          "admitted": 35,
+          "used": 5.364,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-flower-expert": {
+          "admitted": 65,
+          "used": 27.899,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-flower-master": {
+          "admitted": 38,
+          "used": 7.677,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-flower-nightmare": {
+          "admitted": 285,
+          "used": 326.41,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-flower-hell1": {
+          "admitted": 232,
+          "used": 139.177,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-flower-hell2": {
+          "admitted": 80,
+          "used": 32.992,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-wordoku-veryEasy": {
+          "admitted": 31,
+          "used": 0.668,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-wordoku-easy": {
+          "admitted": 36,
+          "used": 4.234,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-wordoku-normal": {
+          "admitted": 37,
+          "used": 8.487,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-wordoku-hard": {
+          "admitted": 32,
+          "used": 1.799,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-wordoku-expert": {
+          "admitted": 33,
+          "used": 2.447,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-wordoku-master": {
+          "admitted": 33,
+          "used": 2.085,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-wordoku-nightmare": {
+          "admitted": 41,
+          "used": 5.621,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-wordoku-hell1": {
+          "admitted": 74,
+          "used": 37.744,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-wordoku-hell2": {
+          "admitted": 87,
+          "used": 41.63,
+          "runs": 1,
+          "locked": true
+        },
+        "Q-merge": {
+          "admitted": 300,
+          "used": 0.337,
+          "runs": 1,
+          "locked": false
+        },
+        "Q-identity": {
+          "admitted": 120,
+          "used": 1.107,
+          "runs": 2,
+          "locked": false
+        },
+        "Q-verify": {
+          "admitted": 60,
+          "used": 0.585,
+          "runs": 1,
+          "locked": false
+        }
+      }
+    }
+  },
+  "updated": "2026-11-28, T23"
+}

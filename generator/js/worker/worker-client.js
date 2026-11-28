@@ -21,14 +21,34 @@
  *   create(options): an independent client with `dispose()` (the cache's background client). Options:
  *       forceMode ('auto' | 'worker' | 'main'; 'worker' does not fall back, not even when a worker that was
  *       running cannot be replaced), workerUrl, workerFactory(url),
- *       chunkMs (12; 0 = one step per slice), batchMs (30), maxBatch (400), now, budgetMs (120000, ACTIVE
- *       ms), readyTimeoutMs (5000), killAfterMs (150), yieldFn() and paintFn() (main mode).
+ *       chunkMs (12; 0 = one step per slice), batchMs (30), maxBatch (400), now, budgetMs (120000: the
+ *       request's wall time from the accepted call (the client's deadline, improve-generating-v5; the worker
+ *       and the main lane keep it as their own active budget)), readyTimeoutMs (5000), killAfterMs (150),
+ *       yieldFn() and paintFn() (main mode), setTimer(fn, ms) and clearTimer(id) (the deadline timer;
+ *       `setTimeout` and `clearTimeout` by default).
  *
  * Every worker message after the handshake carries the `session` of its run (generation or replay: one
  * counter); messages of another run are ignored. A cancel is a 'cancel' message first; a worker that has not
- * answered after `killAfterMs` is terminated. Time a slice gives away is not charged to the run (active
- * clock, both modes). The worker has one job at a time: a generation or a replay waits for the answer to a
- * cancel.
+ * answered after `killAfterMs` is terminated. Time a slice gives away is not charged to the worker's or the
+ * main lane's own budget (active clock). The worker has one job at a time: a generation or a replay waits for
+ * the answer to a cancel.
+ *
+ * The deadline: a generation starts at the accepted `generate` call (readiness and startup included) and its
+ * timer fires `budgetMs` later. The request then latches once: the work is stopped without the public
+ * `cancel()` (the iterator is closed in main mode; a job sent to the worker gets a 'cancel' message and the
+ * kill timer; a job not yet sent is never sent), and the best checkpoint kept (by `compareCheckpoints`)
+ * is returned as the result with `timed: true` and the warning 'generation.timed' first, `exact` unchanged;
+ * without a checkpoint the request fails with 'budget.exceeded' (`reason: 'time'`). Nothing that arrives
+ * after the latch replaces the answer. Messages of the current run are handled in this order: (a) a latched
+ * or settled run: only the bookkeeping (a terminal message of the busy session frees the worker); (b) an
+ * 'error' that is not a time 'budget.exceeded' rejects with it, as always; (c) once the clock is at the
+ * deadline (the timer has not fired yet) the deadline is applied and the message is ignored, so a time
+ * 'budget.exceeded' at or after the deadline is the deadline, never a failure of its own; (d) otherwise the
+ * message takes effect ('done' resolves, 'checkpoint' is considered, 'events' are delivered, a time
+ * 'budget.exceeded' before the deadline rejects). The main lane checks the clock before each slice and after
+ * each step loop. Limitation: a piece of work that cannot be cut (one full grid, one rating) sees the
+ * deadline only at the next slice boundary.
+ *
  * Loads in Node without a DOM; the DOM and `Worker` are touched only inside functions.
  */
 (function (root) {
@@ -98,6 +118,133 @@
 
   function nonNegative(value, fallback) {
     return typeof value === 'number' && isFinite(value) && value >= 0 ? value : fallback;
+  }
+
+  function safely(fn, fallback) {
+    try {
+      return fn();
+    } catch (err) {
+      return fallback;
+    }
+  }
+
+  const UINT32_MAX = 4294967295;
+
+  function isObject(x) {
+    return x !== null && typeof x === 'object';
+  }
+
+  function rejected(problem) {
+    return { problem: problem, checkpoint: null };
+  }
+
+  function hasOwn(object, key) {
+    return Object.prototype.hasOwnProperty.call(object, key);
+  }
+
+  function isInt32Array(x) {
+    return Object.prototype.toString.call(x) === '[object Int32Array]';
+  }
+
+  // The same configuration for the purpose of a checkpoint: equal keys, equal canonical values, except the
+  // seed (checked apart) and a 'full' trace that the pipeline downgraded to 'summary'.
+  function sameConfig(actual, expected) {
+    if (!isObject(actual)) return false;
+    const keys = Object.keys(expected).sort();
+    if (JSON.stringify(Object.keys(actual).sort()) !== JSON.stringify(keys)) return false;
+    return keys.every(function (key) {
+      if (key === 'seed') return true;
+      if (key === 'trace') {
+        return actual.trace === expected.trace || (expected.trace === 'full' && actual.trace === 'summary');
+      }
+      const identity = SG.pipeline.requestIdentity(actual[key]);
+      return identity !== null && identity === SG.pipeline.requestIdentity(expected[key]);
+    });
+  }
+
+  /**
+   * Checks a checkpoint message (a worker's or the main lane's) against the run `s` before it may be kept:
+   * request, versions, origin, quality, flags, arrays, rating, complete configuration, seed, model, lengths,
+   * solution and givens. Never throws; decodes the wire once. Returns `{ problem, checkpoint }`: `problem`
+   * names the first failing check (null when valid) and `checkpoint` is `{ quality, origin, result }`.
+   */
+  function readCheckpoint(m, s) {
+    try {
+      const expected = s.expected;
+      if (s.request === null || expected === null || m.request !== s.request) return rejected('request');
+      if (m.generatorVersion !== expected.generatorVersion) return rejected('generatorVersion');
+      if (m.wireVersion !== SG.pipeline.WIRE_VERSION || !isObject(m.result) ||
+          m.result.v !== SG.pipeline.WIRE_VERSION) {
+        return rejected('wireVersion');
+      }
+      const origin = m.origin;
+      if (!isObject(origin) || !Number.isSafeInteger(origin.attempt) || origin.attempt < 1 ||
+          origin.attempt > expected.maxAttempts || (origin.sourceRank !== 0 && origin.sourceRank !== 1 &&
+          origin.sourceRank !== 2) || !Number.isSafeInteger(origin.ordinal) || origin.ordinal < 1 ||
+          (origin.sourceRank === 2 && origin.ordinal !== 1)) {
+        return rejected('origin');
+      }
+      if (typeof m.quality !== 'number' || !Number.isFinite(m.quality) || m.quality < 0) {
+        return rejected('quality');
+      }
+      if (!hasOwn(m.result, 'exact') || typeof m.result.exact !== 'boolean' ||
+          !hasOwn(m.result, 'timed') || m.result.timed !== false) {
+        return rejected('flags');
+      }
+      if (!isInt32Array(m.result.givens) || !isInt32Array(m.result.solution)) return rejected('arrays');
+      const result = SG.pipeline.fromWire(m.result);
+      if (result.generatorVersion !== m.generatorVersion ||
+          result.config.generatorVersion !== m.generatorVersion) {
+        return rejected('innerVersion');
+      }
+      const rating = result.rating;
+      if (!isObject(rating) || rating.solved !== true ||
+          rating.ratingVersion !== SG.difficulty.RATING_VERSION || typeof rating.level !== 'string' ||
+          typeof rating.score !== 'number' || !Number.isFinite(rating.score)) {
+        return rejected('rating');
+      }
+      if (!sameConfig(result.config, expected)) return rejected('config');
+      const seed = result.seed;
+      if (seed !== result.config.seed) return rejected('seed');
+      if (s.seedSupplied) {
+        if (seed !== expected.seed) return rejected('seed');
+      } else if (!Number.isInteger(seed) || seed < 0 || seed > UINT32_MAX) {
+        return rejected('seed');
+      }
+      if (result.model.variantId !== expected.variantId) return rejected('model');
+      if (result.givens.length !== result.model.cellCount ||
+          result.solution.length !== result.model.cellCount) {
+        return rejected('lengths');
+      }
+      if (origin.sourceRank === 0 &&
+          origin.ordinal > SG.digger.digTriesFor(result.model, expected.symmetry)) {
+        return rejected('origin');
+      }
+      if (!SG.model.isSolution(result.model, result.solution)) return rejected('solution');
+      for (let i = 0; i < result.givens.length; i++) {
+        if (result.givens[i] !== 0 && result.givens[i] !== result.solution[i]) return rejected('givens');
+      }
+      return {
+        problem: null,
+        checkpoint: {
+          quality: m.quality,
+          origin: { attempt: origin.attempt, sourceRank: origin.sourceRank, ordinal: origin.ordinal },
+          result: result
+        }
+      };
+    } catch (err) {
+      return rejected('exception');
+    }
+  }
+
+  // Keeps the checkpoint of message `m` as the best of run `s` when it is valid and strictly better than the
+  // one kept; anything else changes nothing.
+  function consider(s, m) {
+    const read = readCheckpoint(m, s);
+    if (read.problem !== null) return;
+    if (s.checkpoint === null || SG.pipeline.compareCheckpoints(read.checkpoint, s.checkpoint) < 0) {
+      s.checkpoint = read.checkpoint;
+    }
   }
 
   function defaultWorkerUrl() {
@@ -199,6 +346,12 @@
       readyTimeoutMs: positive(o.readyTimeoutMs, DEFAULT_READY_TIMEOUT_MS),
       killAfterMs: nonNegative(o.killAfterMs, DEFAULT_KILL_AFTER_MS),
       now: typeof o.now === 'function' ? o.now : nowMs,
+      setTimer: typeof o.setTimer === 'function' ? o.setTimer : function (fn, ms) {
+        return root.setTimeout(fn, ms);
+      },
+      clearTimer: typeof o.clearTimer === 'function' ? o.clearTimer : function (id) {
+        root.clearTimeout(id);
+      },
       yieldFn: typeof o.yieldFn === 'function' ? o.yieldFn : null,
       paintFn: typeof o.paintFn === 'function' ? o.paintFn : waitForPaint
     };
@@ -222,6 +375,10 @@
       if (s.state !== 'running') return false;
       s.state = ok ? 'done' : 'failed';
       if (current === s) current = null;
+      if (s.timer !== null) {
+        opt.clearTimer(s.timer);
+        s.timer = null;
+      }
       if (!ok && s.abort !== null) s.abort();
       if (ok) s.resolve(value);
       else s.reject(value);
@@ -316,13 +473,75 @@
       }, opt.killAfterMs);
     }
 
+    /** A time 'budget.exceeded' (an error or the wire form of one): the budget of the work ran out. */
+    function isTimeBudget(err) {
+      return isObject(err) && err.code === 'budget.exceeded' && isObject(err.i18nArgs) &&
+        err.i18nArgs.reason === 'time';
+    }
+
+    /**
+     * The request-wall deadline: latches the run once, stops its work without the public `cancel()`, then
+     * returns the best kept checkpoint as a timed result, or fails with a time 'budget.exceeded'.
+     */
+    function onDeadline(s) {
+      if (s.state !== 'running' || s.latched) return;
+      s.latched = true;
+      if (s.abort !== null) s.abort();
+      if (s.sent && worker !== null) {
+        try {
+          worker.postMessage({ type: 'cancel', session: s.id });
+        } catch (err) {
+          dropWorker();
+        }
+        if (workerBusy === s.id) armKill();
+      }
+      if (s.checkpoint !== null) {
+        const kept = s.checkpoint.result;
+        settle(s, true, Object.assign({}, kept, {
+          timed: true,
+          warnings: ['generation.timed'].concat(kept.warnings)
+        }));
+      } else {
+        settle(s, false, new SG.errors.GenerationError('budget.exceeded', { reason: 'time' }));
+      }
+    }
+
+    /** A message of the current generation `s` (not a replay's): see the order in the header comment. */
+    function onRunMessage(s, m) {
+      if (s.latched || s.state !== 'running') return;
+      if (m.type === 'error' && !isTimeBudget(m.error)) {
+        settle(s, false, errorFromWire(m.error));
+        return;
+      }
+      if (opt.now() >= s.deadline) {
+        onDeadline(s);
+        return;
+      }
+      if (m.type === 'checkpoint') {
+        consider(s, m);
+      } else if (m.type === 'events') {
+        if (Array.isArray(m.events)) deliver(s, m.events);
+      } else if (m.type === 'done') {
+        let result;
+        try {
+          result = SG.pipeline.fromWire(m.result);
+        } catch (err) {
+          settle(s, false, err);
+          return;
+        }
+        settle(s, true, result);
+      } else {
+        settle(s, false, errorFromWire(m.error));
+      }
+    }
+
     function onWorkerMessage(event) {
       const m = event && event.data;
       if (m === null || typeof m !== 'object') return;
       const mine = current !== null && m.session === current.id;
       const mineReplay = currentReplay !== null && m.session === currentReplay.id;
-      if (m.type === 'events') {
-        if (mine && Array.isArray(m.events)) deliver(current, m.events);
+      if (m.type === 'checkpoint' || m.type === 'events') {
+        if (mine) onRunMessage(current, m);
         return;
       }
       if (m.type === 'replayProgress') {
@@ -332,17 +551,8 @@
       if (m.type !== 'done' && m.type !== 'error' && m.type !== 'cancelled' &&
           m.type !== 'replayDone' && m.type !== 'replayError') return;
       const own = m.session === workerBusy;
-      if (mine && m.type === 'done') {
-        let result;
-        try {
-          result = SG.pipeline.fromWire(m.result);
-        } catch (err) {
-          settle(current, false, err);
-          result = null;
-        }
-        if (result !== null) settle(current, true, result);
-      } else if (mine && m.type === 'error') {
-        settle(current, false, errorFromWire(m.error));
+      if (mine && (m.type === 'done' || m.type === 'error')) {
+        onRunMessage(current, m);
       } else if (mineReplay && m.type === 'replayDone') {
         const analysis = m.analysis;
         if (analysis !== null && typeof analysis === 'object') settleReplay(currentReplay, true, analysis);
@@ -469,7 +679,19 @@
       let pending = [];
       const steps = SG.pipeline.runSteps(s.config, function (event) { pending.push(event); }, budget, {
         now: clock.now,
-        cooperative: true
+        cooperative: true,
+        onCheckpoint: function (cp) {
+          consider(s, {
+            type: 'checkpoint',
+            session: s.id,
+            request: s.request,
+            generatorVersion: cp.result.generatorVersion,
+            wireVersion: SG.pipeline.WIRE_VERSION,
+            origin: cp.origin,
+            quality: cp.quality,
+            result: SG.pipeline.toWire(cp.result)
+          });
+        }
       });
       s.abort = function abort() {
         try {
@@ -482,6 +704,10 @@
 
       function slice() {
         if (s.state !== 'running') return;
+        if (opt.now() >= s.deadline) {
+          onDeadline(s);
+          return;
+        }
         const began = opt.now();
         let step;
         clock.resume();
@@ -491,6 +717,10 @@
           } while (!step.done && opt.now() - began < opt.chunkMs);
         } catch (err) {
           clock.pause();
+          if (isTimeBudget(err) && opt.now() >= s.deadline) {
+            onDeadline(s);
+            return;
+          }
           const events = pending;
           pending = [];
           deliver(s, events);
@@ -498,6 +728,10 @@
           return;
         }
         clock.pause();
+        if (opt.now() >= s.deadline) {
+          onDeadline(s);
+          return;
+        }
         const events = pending;
         pending = [];
         deliver(s, events);
@@ -721,17 +955,34 @@
         resolve = res;
         reject = rej;
       });
+      const seedSupplied = safely(function () {
+        return config !== null && typeof config === 'object' && config.seed !== undefined &&
+          config.seed !== null;
+      }, false);
+      const startedAt = opt.now();
       const s = {
         id: ++lastSession,
         config: config,
+        request: safely(function () { return SG.pipeline.requestIdentity(config); }, null),
+        seedSupplied: seedSupplied,
+        expected: safely(function () {
+          return SG.pipeline.normalizeConfig(
+            Object.assign({}, config, { seed: seedSupplied ? config.seed : 0 }));
+        }, null),
+        checkpoint: null,
         onEvent: onEvent,
         state: 'running',
         sent: false,
         abort: null,
+        startedAt: startedAt,
+        deadline: startedAt + opt.budgetMs,
+        latched: false,
+        timer: null,
         resolve: resolve,
         reject: reject
       };
       current = s;
+      s.timer = opt.setTimer(function () { onDeadline(s); }, opt.budgetMs);
       start(s);
       return promise;
     }

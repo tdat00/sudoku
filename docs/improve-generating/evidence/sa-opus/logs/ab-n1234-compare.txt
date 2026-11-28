@@ -1,0 +1,14 @@
+EQUAL  classic9/nightmare:3781267577 A 874.3 ms, B 714.3 ms, A/B 1.22 checks 276270
+EQUAL  classic9/nightmare:462826589 A 2072.6 ms, B 1669.9 ms, A/B 1.24 checks 648064
+EQUAL  jigsaw9/nightmare:3236444067 A 5102.8 ms, B 2286.3 ms, A/B 2.23 checks 1166462
+EQUAL  killer/hell2:2090100668 A 12212.7 ms, B 6371.4 ms, A/B 1.92 checks 2435367
+EQUAL  mega16/nightmare:2403627244 A 14771.5 ms, B 8911.4 ms, A/B 1.66 checks 2718612
+EQUAL  sohei/nightmare:4010337793 A 18296.6 ms, B 8195.2 ms, A/B 2.23 checks 3834437
+EQUAL  greaterThan/nightmare:743661144 A 12752.7 ms, B 8688.9 ms, A/B 1.47 checks 3550604
+EQUAL  classic9/nightmare:1 A 253.9 ms, B 184.6 ms, A/B 1.38 checks 79802
+EQUAL  diagonalX/nightmare:2 A 2129.4 ms, B 1478.6 ms, A/B 1.44 checks 775908
+EQUAL  killer/hard:3 A 5739 ms, B 5658.4 ms, A/B 1.01 checks 2526341
+EQUAL  greaterThan/hard:13 A 2195.9 ms, B 2243.3 ms, A/B 0.98 checks 368256
+EQUAL  jigsaw9/master:21 A 483.6 ms, B 223.8 ms, A/B 2.16 checks 134145
+EQUAL  samurai/easy:5 A 160.9 ms, B 160.1 ms, A/B 1.00 checks 121421
+equal 13 of 13; total A 77046 ms, B 46786 ms, ratio of totals 1.65, geometric mean of ratios 1.47

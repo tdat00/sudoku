@@ -1,0 +1,14 @@
+{
+  "variant": "killer",
+  "sources": {
+    "a": "372112c8",
+    "b": "tree"
+  },
+  "forks": 1848,
+  "models": 231,
+  "equal": true,
+  "firstDifferences": [],
+  "maxRestarts": 0,
+  "maxBacktracks": 15,
+  "tailForks": 0
+}

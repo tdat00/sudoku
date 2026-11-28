@@ -1,0 +1,14 @@
+{
+  "variant": "hyper",
+  "sources": {
+    "a": "372112c8",
+    "b": "tree"
+  },
+  "forks": 2736,
+  "models": 342,
+  "equal": true,
+  "firstDifferences": [],
+  "maxRestarts": 0,
+  "maxBacktracks": 2032,
+  "tailForks": 0
+}

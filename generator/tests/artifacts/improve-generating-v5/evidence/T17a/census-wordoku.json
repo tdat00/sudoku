@@ -1,0 +1,14 @@
+{
+  "variant": "wordoku",
+  "sources": {
+    "a": "372112c8",
+    "b": "tree"
+  },
+  "forks": 2472,
+  "models": 309,
+  "equal": true,
+  "firstDifferences": [],
+  "maxRestarts": 0,
+  "maxBacktracks": 11,
+  "tailForks": 0
+}

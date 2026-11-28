@@ -218,7 +218,8 @@ The document is the generator's puzzle JSON (`format: 'sudoku-generator/v1'`, de
 generator) plus the additive block `model = SG.exchange.plain(SG.pipeline.toWire(result).model)`: `variantId`,
 `digits`, `units`, `unitMeta`, `cages`, `inequalities`, `layout`, `symbols`, `fixedCells`. What the player reads:
 `variantId`, `givens`, `solution`, `model`, `seed`, `symbolMode`, `difficulty {requested, achieved, score,
-hardestTechnique, ratingVersion?}`, `generatedAt`, `locale`, `stats.clues`, `wordoku {placement, line}`.
+hardestTechnique, ratingVersion?}`, `provenance {generatorVersion, ratingVersion, exact, timed}?`, `generatedAt`,
+`locale`, `stats.clues`, `wordoku {placement, line}`.
 Everything else is ignored, so the generator may add fields.
 
 Difficulty IDs, easiest first, are `veryEasy`, `easy`, `normal`, `hard`, `expert`, `master`, `nightmare`,
@@ -230,6 +231,11 @@ a certificate that a level was required (old v2 claims stay v2, a current v3 cla
 or unreadable optional metadata is non-fatal.
 The player does not re-score imported puzzles, infer a version from a text header, or change legacy scores.
 Difficulty and rating version are not part of puzzle identity, so they cannot reset saved progress.
+Since improve-generating-v5 a document may carry the additive block `provenance` (`{ generatorVersion,
+ratingVersion, exact, timed }`). The player keeps a valid block, as the document's claim, in
+`puzzle.info.provenance` and in the compact stored document, so it survives `SG.progress` (saved games) and the
+Share link; a block that misses or mistypes one of the four fields is dropped without a message (unknown extra
+fields are discarded); the block is not part of the saved-progress identity; the page shows nothing new.
 Ids from before rating v2 (`medium`, `veryHard`, `evil`, `nightmare1`, `nightmare2`) are not translated: in a
 document an unknown id is dropped, and a puzzle whose requested and achieved levels are both unknown has no
 difficulty (its heading shows no level). In an export header the level is matched by name, in either language, so

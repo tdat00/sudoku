@@ -1,0 +1,1 @@
+seeds written: 270 (largest collision step j = 0)

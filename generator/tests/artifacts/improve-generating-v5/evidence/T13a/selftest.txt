@@ -1,0 +1,4 @@
+ok: candidate applies at the entry commit 6d039e5a (every search exactly once)
+ok: admission rule: ADMITTED at 1.20, NOT BUILT at 1.10 and with CPU 0.90, INCOMPLETE for a missing execution, a duplicate position, an unpatched B arm and a foreign reference
+ok: plain arguments: --pilot reads the pilot seeds, --patch-b is kept, a repeated flag and SMOKE are refused
+selftest e ok

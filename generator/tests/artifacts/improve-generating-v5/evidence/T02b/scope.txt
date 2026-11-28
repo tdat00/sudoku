@@ -1,0 +1,5 @@
+scope ok: 28 paths
+With the allowlist of the task alone:
+outside scope: generator/tests/artifacts/improve-generating-v5/evidence/allowance.json
+outside scope: tasks/improve-generating-v5/check-list.md
+(allowance.json and check-list.md are the orchestrator's and the pack author's edits, not the developer's)

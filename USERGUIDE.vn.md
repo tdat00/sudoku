@@ -102,9 +102,12 @@ sinh đề. Phiên bản này đổi ý nghĩa của một mức và cách tạo
 phiên bản cũ tạo ra có thể tạo lại thành một đề khác, các đề mà phiên bản cũ đã lưu trong bộ nhớ đệm bị bỏ một lần,
 và điểm đã lưu trong lịch sử không được tính lại (những gì
 thay đổi trong dữ liệu đã lưu nằm trong [hướng dẫn cho lập trình viên](DEVELOPERGUIDE.vn.md#bộ-nhớ-đệm-và-tạo-sẵn-đề)).
-Lịch sử chỉ giữ công thức (seed và tùy chọn), không giữ đề: mục không ghi phiên bản tính điểm nào đã tạo ra nó, hoặc do
-một phiên bản cũ hơn tạo, có ghi chú "Do phiên bản cũ hơn tạo", vì chọn nó sẽ tạo lại công thức bằng mô hình tính điểm
-hiện tại.
+Phiên bản này cũng đổi cách trình sinh đề tìm kiếm (trình sinh đề phiên bản 2), nên một liên kết tới một seed tạo
+trước nó có thể cho ra đề khác; các đề đã lưu trong lịch sử từ phiên bản trước vẫn mở đúng như khi lưu.
+Giờ đây lịch sử giữ chính các đề: một mục được lưu từ phiên bản này mở đúng đề nó đã lưu mà không tạo lại; phần phát
+lại của nó cho thấy lời giải, cấu trúc và đề hoàn chỉnh, nhưng không có bản ghi từng bước của lần tạo đề ban đầu. Một
+mục do phiên bản cũ hơn lưu chỉ giữ công thức (seed và tùy chọn): nó có ghi chú "Do phiên bản cũ hơn tạo", vì chọn nó
+sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại.
 
 ## Tính năng của trình sinh đề
 
@@ -139,9 +142,16 @@ hiện tại.
   được phân bổ cho nó, rồi các ô trống, và dòng Tổng bằng đúng điểm của đề; thẻ Các bước tạo đề cho bảng tương tự
   ở mọi bước, nên ở bước cuối dòng Tổng của nó là điểm của thẻ Tóm tắt.
 - **Danh sách các đề đã tạo** — mỗi đề bạn tạo được lưu trong trình duyệt (tối đa 100, mới nhất ở trên) và hiện
-  ở bên trái dưới dạng "biến thể" và "mức: điểm, seed"; bấm vào một đề để mở lại (đề được tạo lại từ seed và tùy
-  chọn của nó bằng mô hình tính điểm hiện tại; mục do một phiên bản cũ hơn tạo, hoặc không ghi lại phiên bản đã tạo
-  ra nó, ghi "Do phiên bản cũ hơn tạo" và có thể cho ra một đề khác), xóa từng đề, hoặc xóa cả danh sách.
+  ở bên trái dưới dạng "biến thể" và "mức: điểm, seed";   bấm vào một đề để mở lại (đề do phiên bản này lưu được mở
+    đúng như khi lưu, không tạo lại; mục do phiên bản cũ hơn lưu được tạo lại từ seed và tùy chọn của nó bằng trình
+    sinh đề và mô hình tính điểm hiện tại, ghi "Do phiên bản cũ hơn tạo" và có thể cho ra một đề khác), xóa từng đề,
+    hoặc xóa cả danh sách.
+- **Giới hạn thời gian** — mỗi lần tạo đề có 120 giây, tính từ lúc bạn bấm Tạo đề (kể cả thời gian chờ, cả khi
+  trang chạy không có worker). Khi hết thời gian mà đã tìm được một đề được kiểm tra đầy đủ, đề tốt nhất sẽ hiện
+  ra kèm cảnh báo "Đã hết thời gian nên đây là đề tốt nhất đã được kiểm tra tìm được đến lúc này. Seed của đề có
+  thể không tạo lại đúng đề này."; đề đó được lưu vào danh sách với ghi chú "Được trả về khi hết thời gian; seed
+  của đề có thể không tạo lại đúng đề này.", không bao giờ được lưu vào bộ nhớ đệm, và seed của nó bị bỏ khỏi văn
+  bản xuất, liên kết Chơi và bản in. Nếu chưa có đề nào như vậy thì lần tạo đề thất bại như trước.
 - **Giao diện song ngữ** (Anh / Việt), đổi ngay không cần tải lại trang; mọi chuỗi chữ, kể cả tên kỹ thuật giải
   và luật của từng biến thể, đều có cả hai ngôn ngữ.
 - **Kết quả được đảm bảo** — đúng một lời giải (do một bộ giải riêng kiểm tra), đúng mức độ yêu cầu (điểm nằm
@@ -149,7 +159,8 @@ hiện tại.
   rõ ràng.
 - **In / PDF** — hộp thoại In đề in các đề bạn tick trong danh sách đã lưu (lúc đầu là đề đang hiển thị), 1, 2
   hoặc 4 đề mỗi trang (mặc định 4), có thể kèm lời giải ở các trang riêng; chọn "Lưu dưới
-  dạng PDF" trong hộp thoại in để có tệp PDF (đồ họa vector nên nét kẻ luôn sắc).
+  dạng PDF" trong hộp thoại in để có tệp PDF (đồ họa vector nên nét kẻ luôn sắc). Một đề trong danh sách đã lưu được
+  in hay xuất đúng như khi lưu; chỉ mục do phiên bản cũ hơn lưu mới được tạo lại trước.
 - **Xuất văn bản** — nút **Xuất văn bản** cạnh nút **In đề** hiện các đề bạn tick trong danh sách đã tạo dưới dạng văn bản dễ đọc (`#1,Classic Sudoku 9x9,Hard,<seed>` rồi mỗi hàng lưới một dòng, `.` là ô trống), kèm nút Sao chép.
   Dán vào tệp hoặc công cụ khác.
 - **Chơi trong Trình chơi Sudoku** — nút **Chơi** cạnh nút **In đề** chuyển mọi đề trong danh sách đã tạo, đề
@@ -171,14 +182,14 @@ Các biến thể (cột `id` là giá trị của tham số URL `v`):
 | `classic6` | Sudoku Cổ điển 6×6 | 6 | 36 | veryEasy, hard |
 | `classic9` | Sudoku Cổ điển 9×9 | 9 | 81 | veryEasy–nightmare |
 | `mega12` | Sudoku Khổng lồ 12×12 | 12 | 144 | veryEasy–nightmare, hell2 |
-| `mega16` | Sudoku Quái vật 16×16 | 16 | 256 | veryEasy–hard, master, hell2 |
+| `mega16` | Sudoku Quái vật 16×16 | 16 | 256 | veryEasy–hard, master–nightmare, hell2 |
 | `diagonalX` | Sudoku Đường chéo (X) | 9 | 81 | veryEasy, normal–hard, master–nightmare, hell2 |
 | `hyper` | Sudoku Siêu vùng (Windoku) | 9 | 81 | veryEasy, normal–hard, master–nightmare, hell2 |
-| `jigsaw9` | Sudoku Ghép hình | 9 | 81 | veryEasy–hard, master, hell2 |
+| `jigsaw9` | Sudoku Ghép hình | 9 | 81 | veryEasy–hard, master–nightmare, hell2 |
 | `killer` | Sudoku Sát thủ | 9 | 81 | veryEasy–normal |
-| `greaterThan` | Sudoku So sánh | 9 | 81 | veryEasy–easy, hard, master, hell2 |
-| `samurai` | Sudoku Samurai | 9 | 369 | veryEasy, normal–master |
-| `sohei` | Sudoku Sohei | 9 | 288 | veryEasy, normal–master, hell2 |
+| `greaterThan` | Sudoku So sánh | 9 | 81 | veryEasy–master, hell2 |
+| `samurai` | Sudoku Samurai | 9 | 369 | veryEasy, normal–master, hell2 |
+| `sohei` | Sudoku Sohei | 9 | 288 | veryEasy, normal–nightmare, hell2 |
 | `butterfly` | Sudoku Cánh bướm | 9 | 144 | veryEasy, normal–nightmare, hell2 |
 | `flower` | Sudoku Bông hoa | 9 | 189 | veryEasy, normal–hard, master, hell2 |
 | `wordoku` | Sudoku Chữ (Wordoku) | 9 | 81 | veryEasy–easy, hard–nightmare |
@@ -228,14 +239,15 @@ Thanh địa chỉ luôn giữ trạng thái của trang, nên một liên kết
 
 `?v=classic9&d=master&seed=42&lang=vi&auto=1` luôn cho ra cùng một đề. Tùy chọn **Số lần thử tối đa** (Tùy chọn nâng
 cao) chính là số `attempts`. Khi bạn chưa nhập số, nó theo bàn cờ bạn chọn; số bạn nhập được giữ cho mọi bàn, trên
-thanh địa chỉ và sau khi tải lại, còn xóa trống ô thì nó lại theo bàn cờ. Một đề được mở lại từ danh sách lịch sử,
-dựng lại từ bản sao trong cache hoặc xuất lại sẽ được tạo với đúng số lần thử lúc nó được làm ra, nên một đề cũ của
+thanh địa chỉ và sau khi tải lại, còn xóa trống ô thì nó lại theo bàn cờ. Một đề được tạo lại từ một mục lịch sử cũ (để
+mở, in hay xuất) hoặc dựng lại từ bản sao trong cache sẽ được tạo với đúng số lần thử lúc nó được làm ra, nên một đề cũ của
 bàn lớn đã làm với 8 lần thử sẽ lại được làm với 8, và ô khi đó hiện số ấy như số do bạn chọn. Các thiết lập do phiên
 bản cũ lưu mà giữ số 8 được hiểu là dùng mặc định vì không thể phân biệt với số 8 do người dùng chủ động chọn; nhập
 lại 8 sẽ giữ số đó như một lựa chọn tường minh, cho mọi bàn. Các thiết lập còn được lưu trong
 `localStorage` của trình duyệt, không bao giờ gửi đi đâu: `sg.prefs.v1` (ngôn ngữ, giao diện, cỡ chữ, giảm chuyển
 động, ký hiệu hỗ trợ người mù màu), `sg.lastConfig.v1` (các tùy chọn gần nhất), `sg.cache.v1` (tối đa 20 đề vừa
-tạo, để cùng một đề mở ra ngay), `sg.history.v1` (danh sách các đề đã tạo ở bên trái, tối đa 100). Liên kết có nêu
+tạo, để cùng một đề mở ra ngay), `sg.history.v2` (danh sách các đề đã tạo ở bên trái, tối đa 100; danh sách do
+phiên bản cũ hơn giữ trong `sg.history.v1` được đọc một lần và để nguyên). Liên kết có nêu
 tham số của đề thì được ưu tiên hơn các tùy chọn đã lưu. Nếu bị chặn lưu trữ, trang giữ mọi thứ trong bộ nhớ trong
 suốt phiên.
 
@@ -252,7 +264,8 @@ danh sách đã tạo** (và đề đang hiển thị nếu nó không có trong
 hộp **Xuất văn bản**, nén văn bản đó thành một mã (token) rồi mở trình chơi (nằm cạnh trình sinh đề trên cùng một
 trang web) trong thẻ mới, ở địa chỉ `…/player/index.html#puzzle=<token>&active=<n>`. `active` là số thứ tự của đề
 đang hiển thị: trình chơi đặt đúng đề đó lên bàn cờ và liệt kê tất cả các đề còn lại. Đề nào chưa có sẵn sẽ được
-tạo lại từ seed trước (một hộp thoại nhỏ báo tiến độ và kết thúc bằng nút **Mở trình chơi**). Mã nằm ở **phần
+lấy từ lịch sử đúng như khi lưu, và chỉ mục do phiên bản cũ hơn lưu mới được tạo lại từ seed trước (một hộp thoại
+nhỏ báo tiến độ và kết thúc bằng nút **Mở trình chơi**). Mã nằm ở **phần
 fragment** của URL (sau dấu `#`) — trình duyệt không bao giờ gửi phần này lên máy chủ — nên không có gì bị tải lên.
 Vì là văn bản đã nén, một trăm đề vẫn vừa trong liên kết dài vài chục kB; khi liên kết dài hơn khoảng 100 kB, một
 thông báo cảnh báo rằng một số ứng dụng và máy chủ cắt bớt liên kết dài.
@@ -270,6 +283,9 @@ thông báo cảnh báo rằng một số ứng dụng và máy chủ cắt bớ
   Các bảng điểm của thẻ **Các bước tạo đề** cũng được tính ngay trên trang tại đó: thẻ chờ bạn nhấn **Chuẩn bị
   bảng điểm** (trước đó không tính gì, và các nút phát lại vẫn tắt cho đến khi các bảng điểm sẵn sàng), và trang có
   thể ngừng phản hồi trong chốc lát khi nó làm việc; đề hoàn chỉnh và thẻ Tóm tắt dùng được trước đó.
+- **Giới hạn thời gian khi không có worker** (trang mở từ tệp): một phần việc dài, như một lưới đầy đủ hay một lần
+  chấm điểm, không cắt được, nên giới hạn có hiệu lực sau 120 giây, ở ranh giới an toàn kế tiếp, khi phần việc
+  đó xong.
 - **Chưa chạy thử với trình đọc màn hình thật.** Thao tác bằng bàn phím, vai trò ARIA và thông báo trực tiếp đã
   được cài đặt và kiểm tra trong trình duyệt không giao diện, nhưng chưa ai nghe thử bằng trình đọc màn hình.
 - **Độ khó là một ước lượng**: trọng số của các kỹ thuật và khoảng điểm của các mức được chọn từ các phép đo trên
@@ -277,24 +293,26 @@ thông báo cảnh báo rằng một số ứng dụng và máy chủ cắt bớ
   Tổ hợp khó đạt (đối xứng chặt kèm mức rất cao) sẽ trả về đề gần nhất kèm thông báo thay vì đúng mức.
 - **Bàn lớn dừng sớm hơn**: một yêu cầu cho bàn lớn mặc định chỉ thử ít lưới hơn (4 cho Sudoku Khổng lồ 12×12 và Cánh
   bướm, 2 cho Bông hoa, Sohei, Samurai và Quái vật 16×16, so với 8 của các bàn còn lại), vì một lần thử trên bàn như
-  vậy có thể mất từ vài giây đến khoảng một phút còn trang dừng một lần tạo đề sau 120 giây. Khi không lưới nào trong
+  vậy có thể mất từ vài giây đến khoảng một phút còn trang dừng một lần tạo đề sau 120 giây (xem **Giới hạn thời gian** ở trên). Khi không lưới nào trong
   số đó đạt đúng mức yêu cầu, bạn nhận được đề gần nhất kèm thông báo: đề vẫn hợp lệ và có một lời giải duy nhất,
   nhưng mức của nó có thể khác, thường gặp nhất ở các mức khó nhất. Mức nào được cung cấp trên bàn lớn do bước kiểm
   định quyết định, không phải do mặc định này; bạn có thể tăng số lần thử trong tùy chọn nâng cao, đổi lại phải chờ
   lâu hơn.
-- **Không phải mức nào cũng có ở mọi nơi**: chỉ có các mức trong bảng trên, 79 trong 135 tổ hợp biến thể và mức.
+- **Không phải mức nào cũng có ở mọi nơi**: chỉ có các mức trong bảng trên, 85 trong 135 tổ hợp biến thể và mức.
   Sudoku Cổ điển 4×4 chỉ có mức rất dễ và Cổ điển 6×6 có rất dễ và khó; Sát thủ có từ rất dễ đến trung bình, và
   không biến thể nào có đủ chín mức. Một mức chỉ được cung cấp khi nó vượt qua bước kiểm định
   ([docs/difficulty-rating/qualification.md](docs/difficulty-rating/qualification.md)); mức khó và chuyên gia của
   Sát thủ còn bị giữ lại có chủ ý (quyết định S-OD7) cho đến khi hiệu chuẩn lại, bất kể kết quả của một lần kiểm
   định sau. Một thiết lập đã lưu hoặc một liên kết nêu một mức mà biến thể không còn cung cấp sẽ được chuyển sang
   mức gần nhất mà nó có (mức dễ hơn nếu hai mức cách đều) và trang có thông báo.
-- **Các mức khó nhất chậm nhất**: trong 79 mức được cung cấp, 49 mức có phân vị 95 dưới một giây. Chậm nhất là các
-  mức địa ngục và ác mộng của bàn cờ lớn: Sohei địa ngục 2 (phân vị 95 là 27 giây), Quái vật 16×16 địa ngục 2
-  (25 giây), Cánh bướm ác mộng (16 giây) và địa ngục 2 (11 giây), rồi Khổng lồ 12×12 địa ngục 2, Bông hoa địa
-  ngục 2, So sánh địa ngục 2 và Siêu vùng ác mộng (8,5 đến 9,5 giây). Có yêu cầu đơn lẻ mất đến 67 giây (Samurai
-  bậc thầy); trang dừng một lần tạo đề sau 120 giây. Các thời gian này lấy từ lần kiểm định cuối cùng, chạy trên
-  máy đang bận (không phải máy hoàn toàn yên tĩnh); qualification.md liệt kê đủ.
+- **Các mức khó nhất chậm nhất**: trong 85 mức được cung cấp, 49 mức có phân vị 95 dưới một giây. Chậm nhất là các
+  mức địa ngục và ác mộng của bàn cờ lớn: Sohei ác mộng (phân vị 95 là 29,5 giây), Samurai địa ngục 2 (22,0 giây),
+  Quái vật 16×16 địa ngục 2 (21,6 giây) và ác mộng (16,5 giây), Sohei địa ngục 2 (15,1 giây), Cánh bướm ác mộng
+  (11,5 giây) và địa ngục 2 (11,0 giây), rồi Khổng lồ 12×12 địa ngục 2, Bông hoa địa ngục 2 và So sánh địa ngục 2
+  (8,1 đến 8,7 giây). Có yêu cầu đơn lẻ mất đến 36,5 giây (Sohei ác mộng); trang dừng một lần tạo đề sau 120 giây
+  (xem **Giới hạn thời gian** ở trên). Các thời gian này lấy từ lần kiểm định gần nhất, và qualification.md liệt kê
+  đủ. Lần kiểm định này không ghi lại số đo tải nền của máy; đây không phải bằng chứng về thời gian trên máy hoàn
+  toàn yên tĩnh hay bảo đảm cho lần chạy hoặc thiết bị khác.
 - **Sudoku Chữ tiếng Việt**: từ chín chữ cái khác nhau rất hiếm trong tiếng Việt nên danh sách ngắn; khi quá ngắn
   thì dùng danh sách tiếng Anh và có thông báo.
 - **Cài đặt**: công tắc tắt việc tạo sẵn đề ở nền không được nhớ giữa các lần truy cập.

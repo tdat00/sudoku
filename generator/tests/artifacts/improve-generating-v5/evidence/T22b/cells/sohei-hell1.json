@@ -1,0 +1,38 @@
+{
+  "protocol": "docs/difficulty-rating/report-detailed.md section 6",
+  "seedBase": 20260601,
+  "machine": {"cpu":"AMD EPYC 7763 64-Core Processor","logicalProcessors":16,"memoryGb":64,"platform":"win32 10.0.26300","node":"v26.13.0","jobs":4},
+  "engine": {"sources":"4400c6feff29f8f7","commit":"709fe3f9","dirty":true},
+  "qualifierHash": "c0ef0d25f28518692bdccbde547814daf74f5834d35f9e117108d6321876fd77",
+  "acceptance": "canonical-required-tier",
+  "ratingVersion": 3,
+  "probe": 0,
+  "earlyStop": true,
+  "guardMs": 120000,
+  "attemptPolicy": {"function":"SG.digger.defaultMaxAttempts","explicitMaxAttempts":false,"sources":{"js/engine/digger.js":"fb72b3fe072d183dc0e81b956fccb7711a4b64537c1496d1d65c8cae958813ee","js/engine/pipeline.js":"a996cb9532b682878320311031332a7265735a7e9d94a3d7e934e60431fec355","js/variants/registry.js":"967402f0e9e2a8e6a5b9743eae93f8304798ac9a96d24c62e6093cdf1f3f241c"}},
+  "started": "2026-11-28T11:47:57.844Z",
+  "finished": "2026-11-28T11:51:06.736Z",
+  "seconds": 189,
+  "cells": [
+    {
+      "variant": "sohei",
+      "level": "hell1",
+      "cellCount": 288,
+      "budget": 30000,
+      "attempts": 2,
+      "summary": {"n":9,"hits":0,"rate":0,"p50":64335.9501,"p95":91673.6906,"max":91673.6906,"verdict":"hidden","stopped":"time","errors":0,"approximate":9,"invalid":0},
+      "requests": [
+        {"key":"sohei/hell1","index":0,"seed":3898108038,"hit":false,"ms":55579.2997,"achieved":"hell1","score":3428,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/hell1","index":1,"seed":3914885657,"hit":false,"ms":91673.6906,"achieved":"hell1","score":3382,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/hell1","index":2,"seed":3864552800,"hit":false,"ms":64335.9501,"achieved":"hell1","score":2637,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/hell1","index":3,"seed":3881330419,"hit":false,"ms":56173.8169,"achieved":"hell1","score":3121,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/hell1","index":4,"seed":3965218514,"hit":false,"ms":83848.2273,"achieved":"hell1","score":3353,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/hell1","index":5,"seed":3981996133,"hit":false,"ms":78749.1724,"achieved":"hell1","score":3166,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/hell1","index":6,"seed":3931663276,"hit":false,"ms":53304.4103,"achieved":"hell1","score":3466,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/hell1","index":7,"seed":3948440895,"hit":false,"ms":48801.3925,"achieved":"hell1","score":3540,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"sohei/hell1","index":8,"seed":4032328990,"hit":false,"ms":70779.2958,"achieved":"hell1","score":3371,"solved":true,"approximate":true,"exact":false,"valid":true}
+      ]
+    }
+  ],
+  "support": {"sohei":[]}
+}

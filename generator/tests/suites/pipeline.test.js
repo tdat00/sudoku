@@ -787,7 +787,8 @@
       var cfg = P.normalizeConfig({ variantId: 'classic9', seed: 5 });
       expect(cfg).toEqual({
         variantId: 'classic9', difficulty: 'normal', seed: 5, symbolMode: 'digits', symmetry: 'rotational180',
-        digOrder: 'random', maxAttempts: 8, trace: 'summary', variantOptions: {}
+        digOrder: 'random', maxAttempts: 8, trace: 'summary', variantOptions: {},
+        generatorVersion: P.GENERATOR_VERSION
       });
       expect(P.normalizeConfig({ variantId: 'classic9', seed: -1 }).seed).toBe(4294967295);
       expect(P.normalizeConfig({ variantId: 'classic9', seed: 2 * 4294967296 + 7 }).seed).toBe(7);
@@ -802,7 +803,7 @@
       };
       var before = JSON.parse(JSON.stringify(given));
       var cfg = P.normalizeConfig(given);
-      expect(cfg).toEqual(before);
+      expect(cfg).toEqual(Object.assign({}, before, { generatorVersion: P.GENERATOR_VERSION }));
       expect(cfg.variantOptions).not.toBe(given.variantOptions);
       run(Object.assign({}, given, { trace: 'summary' }));
       expect(given).toEqual(before);
@@ -865,8 +866,8 @@
   describe('pipeline: the PuzzleResult (design.md 13.9)', function () {
     it('has exactly the fields of the contract', function () {
       var out = run({ difficulty: 'easy', seed: 4 });
-      expect(Object.keys(out.result).sort()).toEqual(['attempts', 'config', 'digLog', 'exact', 'givens',
-        'model', 'rating', 'seed', 'solution', 'target', 'timings', 'warnings', 'work']);
+      expect(Object.keys(out.result).sort()).toEqual(['attempts', 'config', 'digLog', 'exact', 'generatorVersion',
+        'givens', 'model', 'rating', 'seed', 'solution', 'target', 'timed', 'timings', 'warnings', 'work']);
     });
 
     it('MS06c2: the result carries the target of the sample it comes from, and the verdict of that sample ' +
@@ -1205,7 +1206,7 @@
       expect(done.i18nArgs.exact).toBe(exact);
       var wire = P.toWire(out.result);
       expect(wire.exact).toBe(exact);
-      expect(wire.v).toBe(1);
+      expect(wire.v).toBe(2);
       var back = P.fromWire(wire);
       expect(back.exact).toBe(exact);
       if (SG.resultView) expect(SG.resultView.viewModel(back).exact).toBe(exact);
@@ -1224,6 +1225,107 @@
         expectAgreement(out, false);
       });
     }, 60000);
+  });
+
+  describe('pipeline: generator version and wire v2 (T09a)', function () {
+    var made = null;
+    function result() {
+      if (made === null) {
+        made = P.run({ variantId: 'classic4', difficulty: 'veryEasy', seed: 1, trace: 'off' }, null);
+      }
+      return made;
+    }
+    function base(extra) {
+      return Object.assign({ variantId: 'classic4', difficulty: 'veryEasy', seed: 1 }, extra);
+    }
+    function wireV2() { return structuredClone(P.toWire(result())); }
+    function wireV1() {
+      var wire = wireV2();
+      wire.v = 1;
+      delete wire.generatorVersion;
+      delete wire.timed;
+      return wire;
+    }
+
+    it('the configuration carries the current generator version by default', function () {
+      expect(P.normalizeConfig(base()).generatorVersion).toBe(2);
+      expect(P.GENERATOR_VERSION).toBe(2);
+      expect(P.SUPPORTED_GENERATOR_VERSIONS).toEqual([2]);
+      expect(P.WIRE_VERSION).toBe(2);
+    });
+
+    it('tests may ask for version 2', function () {
+      expect(P.normalizeConfig(base({ generatorVersion: 2 })).generatorVersion).toBe(2);
+    });
+
+    it('an unsupported version is refused', function () {
+      [0, 1, 3, '1', 1.5, null].forEach(function (value) {
+        var err = expectCode(function () {
+          P.normalizeConfig(base({ generatorVersion: value }));
+        }, 'pipeline.invalidOption');
+        expect(err.i18nArgs.option).toBe('generatorVersion');
+      });
+    });
+
+    it('a result carries its generator version and is not timed', function () {
+      expect(result().generatorVersion).toBe(2);
+      expect(result().timed).toBe(false);
+      expect(result().config.generatorVersion).toBe(2);
+    });
+
+    it('wire v2 carries the provenance and reads it back', function () {
+      var wire = wireV2();
+      expect(wire.v).toBe(2);
+      expect(wire.generatorVersion).toBe(2);
+      expect(wire.timed).toBe(false);
+      expect(typeof wire.exact).toBe('boolean');
+      var back = P.fromWire(wire);
+      expect(back.generatorVersion).toBe(2);
+      expect(back.timed).toBe(false);
+      expect(back.exact).toBe(wire.exact);
+    });
+
+    it('wire v2 refuses a missing or mistyped field', function () {
+      var cases = [
+        function (w) { delete w.generatorVersion; },
+        function (w) { w.generatorVersion = 0; },
+        function (w) { w.generatorVersion = '1'; },
+        function (w) { w.generatorVersion = 1.5; },
+        function (w) { delete w.timed; },
+        function (w) { w.timed = 'false'; },
+        function (w) { delete w.exact; },
+        function (w) { w.exact = 1; }
+      ];
+      cases.forEach(function (mutate, k) {
+        var wire = wireV2();
+        mutate(wire);
+        var err = expectCode(function () { P.fromWire(wire); }, 'unexpected');
+        expect([k, err.i18nArgs.message.indexOf('invalid result wire: ')]).toEqual([k, 0]);
+      });
+    });
+
+    it('a version-1 wire is read by the legacy branch', function () {
+      var wire = wireV1();
+      delete wire.exact;
+      var back = P.fromWire(wire);
+      expect(back.exact).toBe(false);
+      expect(back.timed).toBe(false);
+      expect(back.generatorVersion).toBe(null);
+    });
+
+    it('a legacy result is written back as its version-1 wire', function () {
+      var v1 = wireV1();
+      v1.exact = true;
+      expect(P.toWire(P.fromWire(v1))).toEqual(v1);
+    });
+
+    it('another wire version is refused', function () {
+      [0, 3, '2'].forEach(function (v) {
+        var wire = wireV2();
+        wire.v = v;
+        expectCode(function () { P.fromWire(wire); }, 'unexpected');
+      });
+    });
   });
 
   describe('pipeline: variant hooks', function () {
@@ -3170,5 +3272,185 @@
         expect(attempts('mega16', { maxAttempts: 8 }).attempts).toBe(8);
         expect(attempts('classic9', { maxAttempts: 3 }).attempts).toBe(3);
       });
+  });
+
+  describe('pipeline: validated checkpoints (T19a)', function () {
+    function drive(c, opts) {
+      opts = opts || {};
+      return SG.budget.drive(P.runSteps(c, opts.emit || null, opts.budget || null,
+        Object.assign({ cooperative: false }, opts.options)));
+    }
+
+    function listen() {
+      var seen = [];
+      var listener = function (cp) { seen.push(cp); };
+      listener.seen = seen;
+      return listener;
+    }
+
+    function hard7() {
+      return { variantId: 'classic9', difficulty: 'hard', seed: 7, trace: 'off' };
+    }
+
+    function observed(c, options) {
+      var sink = [];
+      var budget = SG.budget.create({});
+      var result = drive(c, { emit: E.createEmitter('full', function (e) { sink.push(e); }), budget: budget,
+        options: options });
+      return { result: result, keys: keysOf(sink), nodes: budget.nodes };
+    }
+
+    var shared = null;
+    function plainRun() {
+      if (shared === null) {
+        var listener = listen();
+        shared = { listener: listener, run: observed(hard7(), { onCheckpoint: listener }) };
+      }
+      return shared;
+    }
+
+    it('a listener changes nothing', function () {
+      var with_ = plainRun().run;
+      var without = observed(hard7());
+      ['givens', 'solution', 'rating', 'digLog', 'work', 'warnings', 'attempts'].forEach(function (name) {
+        expect(with_.result[name]).toEqual(without.result[name]);
+      });
+      expect(with_.keys).toEqual(without.keys);
+      expect(with_.nodes).toBe(without.nodes);
+      expect(plainRun().listener.seen.length).toBeGreaterThan(0);
+    });
+
+    it('every checkpoint is complete and valid', function () {
+      var seen = plainRun().listener.seen;
+      expect(seen.length).toBeGreaterThan(0);
+      var samples = {};
+      seen.forEach(function (cp) {
+        var r = cp.result;
+        expect(r.rating.solved).toBe(true);
+        expect(SG.model.isSolution(r.model, r.solution)).toBe(true);
+        for (var i = 0; i < r.givens.length; i++) {
+          if (r.givens[i] !== 0) expect(r.givens[i]).toBe(r.solution[i]);
+        }
+        expect(Number.isInteger(cp.origin.attempt) && cp.origin.attempt >= 1).toBe(true);
+        expect([0, 1, 2]).toContain(cp.origin.sourceRank);
+        expect(Number.isInteger(cp.origin.ordinal) && cp.origin.ordinal >= 1).toBe(true);
+        expect(r.timed).toBe(false);
+        expect(r.timings).toBe(undefined);
+        expect(r.work).toBe(undefined);
+        if (cp.origin.sourceRank === 0) {
+          (samples[cp.origin.attempt] = samples[cp.origin.attempt] || []).push(cp.origin.ordinal);
+        }
+      });
+      Object.keys(samples).forEach(function (attempt) {
+        expect(samples[attempt]).toEqual(samples[attempt].map(function (_, i) { return i + 1; }));
+      });
+    });
+
+    it('a structure keeper\'s checkpoint carries its own model', function () {
+      var killer = listen();
+      drive({ variantId: 'killer', difficulty: 'easy', seed: 3, trace: 'off' }, { options: { onCheckpoint: killer } });
+      var signs = listen();
+      drive({ variantId: 'greaterThan', difficulty: 'hard', seed: 13, trace: 'off' },
+        { options: { onCheckpoint: signs } });
+      expect(killer.seen.length).toBeGreaterThan(0);
+      expect(signs.seen.length).toBeGreaterThan(0);
+      killer.seen.forEach(function (cp) {
+        expect(cp.result.model.cages.length).toBeGreaterThan(0);
+        expect(P.fromWire(P.toWire(cp.result))).toBeTruthy();
+      });
+      signs.seen.forEach(function (cp) {
+        expect(cp.result.model.inequalities.length).toBeGreaterThan(0);
+        expect(P.fromWire(P.toWire(cp.result))).toBeTruthy();
+      });
+    });
+
+    it('a delivered checkpoint is owned', function () {
+      function trimmed(cps) {
+        return cps.map(function (cp) {
+          return JSON.stringify([cp.quality, cp.origin, Array.from(cp.result.givens), cp.result.rating,
+            cp.result.digLog, cp.result.warnings]);
+        });
+      }
+      var clean = listen();
+      var cleanResult = drive(hard7(), { options: { onCheckpoint: clean } });
+      var mutated = [];
+      var mutatedResult = drive(hard7(), { options: { onCheckpoint: function (cp) {
+        if (mutated.length === 0) {
+          cp.result.givens[0] = 0;
+          cp.result.rating.score = -1;
+          if (cp.result.digLog) cp.result.digLog.push({});
+          cp.result.warnings.push('x');
+        }
+        mutated.push(cp);
+      } } });
+      expect(mutated.length).toBe(clean.seen.length);
+      expect(trimmed(mutated.slice(1))).toEqual(trimmed(clean.seen.slice(1)));
+      ['givens', 'solution', 'rating', 'digLog', 'work', 'warnings', 'attempts'].forEach(function (name) {
+        expect(mutatedResult[name]).toEqual(cleanResult[name]);
+      });
+    });
+
+    it('a nested variant option of a checkpoint is owned', function () {
+      var values = [];
+      var c = Object.assign(hard7(), { variantOptions: { nested: { value: 1 } } });
+      var result = drive(c, { options: { onCheckpoint: function (cp) {
+        values.push(cp.result.config.variantOptions.nested.value);
+        cp.result.config.variantOptions.nested.value = 2;
+      } } });
+      expect(values.length).toBeGreaterThan(0);
+      values.forEach(function (v) { expect(v).toBe(1); });
+      expect(result.config.variantOptions.nested.value).toBe(1);
+    });
+
+    it('an invalid listener takes the usual error path', function () {
+      var sink = [];
+      var em = E.createEmitter('off', function (e) { sink.push(e); });
+      expectCode(function () {
+        drive({ variantId: 'classic4', difficulty: 'veryEasy', seed: 3, trace: 'off' },
+          { emit: em, options: { onCheckpoint: 1 } });
+      }, 'pipeline.invalidOption');
+      expect(sink.length).toBe(1);
+      expect(sink[0].type).toBe('error');
+    });
+
+    it('the comparator', function () {
+      function cp(quality, attempt, sourceRank, ordinal) {
+        return { quality: quality, origin: { attempt: attempt, sourceRank: sourceRank, ordinal: ordinal } };
+      }
+      expect(P.compareCheckpoints(cp(2, 1, 0, 5), cp(1, 2, 2, 1))).toBeGreaterThan(0);
+      expect(P.compareCheckpoints(cp(1, 2, 2, 1), cp(2, 1, 0, 5))).toBeLessThan(0);
+      expect(P.compareCheckpoints(cp(1, 1, 0, 4), cp(1, 1, 1, 3))).toBeLessThan(0);
+      expect(P.compareCheckpoints(cp(1, 1, 1, 3), cp(1, 1, 0, 4))).toBeGreaterThan(0);
+      expect(P.compareCheckpoints(cp(1, 1, 1, 3), cp(1, 1, 1, 3))).toBe(0);
+    });
+  });
+
+  describe('pipeline: the request identity (T19b)', function () {
+    it('the request identity is canonical and draws nothing', function () {
+      var original = SG.rng.create;
+      var draws = 0;
+      SG.rng.create = function () {
+        draws++;
+        return original.apply(SG.rng, arguments);
+      };
+      try {
+        var a = P.requestIdentity({ seed: 5, variantId: 'classic4' });
+        var b = P.requestIdentity({ variantId: 'classic4', seed: 5 });
+        var c = P.requestIdentity({ variantId: 'classic4' });
+        expect(typeof a).toBe('string');
+        expect(a).toBe(b);
+        expect(c).not.toBe(a);
+        expect(draws).toBe(0);
+      } finally {
+        SG.rng.create = original;
+      }
+    });
+
+    it('the request identity never throws', function () {
+      var x = { variantId: 'classic4' };
+      x.self = x;
+      expect(P.requestIdentity(x)).toBeNull();
+      expect(P.requestIdentity({ variantId: 'classic4', f: function () {} })).toBeNull();
+    });
   });
 })();

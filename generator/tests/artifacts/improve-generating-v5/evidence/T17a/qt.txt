@@ -1,0 +1,12 @@
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   events: 68 passed  (644 ms)
+ok   full-grid: 51 passed  (2.07 s)
+ok   help: 30 passed  (5.68 s)
+ok   i18n: 97 passed  (301 ms)
+ok   ui-contract: 68 passed  (359 ms)
+
+Suites: 5
+Tests:  314 total, 314 passed, 0 failed, 0 skipped
+Time:   9.06 s running tests, 9.21 s total

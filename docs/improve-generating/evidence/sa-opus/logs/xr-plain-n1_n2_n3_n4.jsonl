@@ -1,0 +1,4 @@
+{"key":"killer/hell2","seed":2090100668,"patch":"n1+n2+n3+n4","ms":[6378.9],"attempts":1,"exact":true,"timings":{"configure":1,"buildModel":1,"fullGrid":2,"extraStructure":6164,"dig":209,"rate":0,"tune":0},"puzzle":"9cab5781ad84642c"}
+{"key":"killer/hell2","seed":2039473621,"patch":"n1+n2+n3+n4","ms":[11332.8],"attempts":1,"exact":true,"timings":{"configure":0,"buildModel":0,"fullGrid":0,"extraStructure":11208,"dig":123,"rate":0,"tune":0},"puzzle":"8ce441df3b6a6258"}
+{"key":"greaterThan/nightmare","seed":743661144,"patch":"n1+n2+n3+n4","ms":[8472.1],"attempts":1,"exact":true,"timings":{"configure":0,"buildModel":1,"fullGrid":0,"extraStructure":0,"dig":8470,"rate":0,"tune":0},"puzzle":"b8a9b60aa3f7e1a4"}
+{"key":"mega16/nightmare","seed":2403627244,"patch":"n1+n2+n3+n4","ms":[8825.9],"attempts":1,"exact":true,"timings":{"configure":0,"buildModel":1,"fullGrid":1,"extraStructure":0,"dig":8783,"rate":40,"tune":0},"puzzle":"b7e1f2e5d85df4a1"}

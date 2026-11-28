@@ -1,0 +1,745 @@
+{
+  "identity": {
+    "head": "5608985e4e07cb5592518756f086dd2007522cfa",
+    "node": "v26.13.0",
+    "platform": "win32",
+    "cpus": 16,
+    "cpu": "AMD EPYC 7763 64-Core Processor                ",
+    "sourceFiles": [
+      {
+        "file": "core\\js\\engine\\ns.js",
+        "sha256": "f8b0fd1f2689428bd497cbdcfd0b9ee3547083208910676d162458dc21c2bd59"
+      },
+      {
+        "file": "core\\js\\engine\\errors.js",
+        "sha256": "6c0b4524e18f5a19bda541201c27e506060d6e41d687be8e5a34f1e4eefd692b"
+      },
+      {
+        "file": "core\\js\\engine\\bits.js",
+        "sha256": "68189ed81616b4e441963206b91977c660d0473feb9e761201a0b81308b2adff"
+      },
+      {
+        "file": "core\\js\\engine\\budget.js",
+        "sha256": "001d758dddcd50dd7f856f70e0c95bcf0750cdde86946bb70bf2c10e75c46fce"
+      },
+      {
+        "file": "generator\\js\\engine\\rng.js",
+        "sha256": "7dd703f01eb5cb749c9da9126dc92337fe743519c12ca646cfe3cc638a13fff1"
+      },
+      {
+        "file": "core\\js\\engine\\model.js",
+        "sha256": "61830928f27d27c325cc957744391a883e3a0de5619d13e88a1df096ccf0fa7a"
+      },
+      {
+        "file": "core\\js\\engine\\constraints.js",
+        "sha256": "0ee620864b6f7574eaf631434ad656bc6eaf18325ff7e167bf1f1c19062e0aff"
+      },
+      {
+        "file": "core\\js\\engine\\combo-table.js",
+        "sha256": "77f0555b6086fbed3a9fdaf6c424d955313627522d4329b17d0a45838b4f7510"
+      },
+      {
+        "file": "core\\js\\engine\\dfs-solver.js",
+        "sha256": "e88ba794722fa1d4919ce9c92006d64551387cd6417426c5c2803ec6f1c7d2ff"
+      },
+      {
+        "file": "core\\js\\engine\\techniques.js",
+        "sha256": "10b9e5a8ca06e2dd4fc1b401a8c8f20b682606fc5499ee1f9d7c587e7d40b9c0"
+      },
+      {
+        "file": "core\\js\\engine\\logical-solver.js",
+        "sha256": "655bec72cfde8842f977a48101bee35e0146c5382b7f6f64ff6c603b5253e66c"
+      },
+      {
+        "file": "core\\js\\engine\\tech-basic.js",
+        "sha256": "d8ddd33b5cfb007bc6035435bb6056d62da99944f01a10cc4bf9b08a2db66c71"
+      },
+      {
+        "file": "core\\js\\engine\\tech-subset.js",
+        "sha256": "b29fb10f27e98a4c0293c91192fa47b7988238795510e0591721192d5322dfca"
+      },
+      {
+        "file": "core\\js\\engine\\tech-fish.js",
+        "sha256": "80ad325cc501b452ffd9e5ed365539e9dc6fc9bc6b9e23de7960074dc22fea4a"
+      },
+      {
+        "file": "core\\js\\engine\\tech-wing.js",
+        "sha256": "a2c1f72375a373735d84afd2f859b1d0e71355c630400a2d8a15f51de386d507"
+      },
+      {
+        "file": "core\\js\\engine\\tech-chain.js",
+        "sha256": "1a9b23c44944e912ecd291de1feb6c202f9798f05e139e9774c23f5a0d7b393b"
+      },
+      {
+        "file": "core\\js\\engine\\tech-als.js",
+        "sha256": "46ae2a6ef8ee38e0e36d3f49cddb8ce3bbcf381b50a79fbcc633244471451891"
+      },
+      {
+        "file": "core\\js\\engine\\tech-cage.js",
+        "sha256": "8db3d6962ab8f53a8edb90a2cbfb8a8e922679dd43251759f75d7178d876b939"
+      },
+      {
+        "file": "core\\js\\engine\\tech-ineq.js",
+        "sha256": "3a5879bb6ac98a9708510f18c0e44febe8e3c1a0481a980d123650793763bc53"
+      },
+      {
+        "file": "core\\js\\engine\\classic-model.js",
+        "sha256": "cf7417d686bbaf011783e2c8fa8b2dd49612dc035ba7a2a53e22a4aa34588238"
+      },
+      {
+        "file": "core\\js\\engine\\model-aids.js",
+        "sha256": "92a9497025f4d4a88d3455b5156deb8aabd6270ff6fa3fc49547795273254d2e"
+      },
+      {
+        "file": "generator\\js\\engine\\difficulty.js",
+        "sha256": "b208310e8cc8a36a471db454a7402ac00818219b2a384e52ca72c82a151f11a4"
+      },
+      {
+        "file": "generator\\js\\engine\\full-grid.js",
+        "sha256": "7d47fdc53912d7c66ecd52f970ea60931afa0b041c7ee3f693c956aae088ce12"
+      },
+      {
+        "file": "generator\\js\\engine\\symmetry.js",
+        "sha256": "29930ffe0b6a6f8ee547b9470a98d5f3798426a0896b41d27e992c9b48ab821b"
+      },
+      {
+        "file": "generator\\js\\engine\\digger.js",
+        "sha256": "5aea38ecd342a5b4c485b33f9164544467f7e37032c763401d687ed94fcdfc2c"
+      },
+      {
+        "file": "generator\\js\\engine\\events.js",
+        "sha256": "a660df708552e6e30f3f7ef9b61e122c407c84564704b9afe9f7ac9db5a9dbb2"
+      },
+      {
+        "file": "generator\\js\\engine\\explain-data.js",
+        "sha256": "97b97d37fcb7debdf02dc7baebd322392b4df3a3667e125ee5ad5c4d4a1dda3a"
+      },
+      {
+        "file": "generator\\js\\engine\\pipeline.js",
+        "sha256": "bb1363cf5c2cd2ca8fa89bdf46a6282ad2d799f5bcb1ff2b228fba639670ac5a"
+      },
+      {
+        "file": "generator\\js\\engine\\replay.js",
+        "sha256": "0f7f5874ae80f86f6179bc28ccb14e74b21e84900f0f36b9e2f57d40a5e6ab7f"
+      },
+      {
+        "file": "generator\\js\\variants\\registry.js",
+        "sha256": "4b9da2ff73d0f22b194d8525192cd2cdd395c1df7b72bb41263f3c32e610ba85"
+      },
+      {
+        "file": "generator\\js\\variants\\classic.js",
+        "sha256": "23893d16b24708d443bbb2aceec2dd3591861633e95609dcd4f6e032a4b32603"
+      },
+      {
+        "file": "generator\\js\\variants\\mega.js",
+        "sha256": "daca6b8d8fa40db2c30bb8b637668b35bb4c538602c3f52dc98c9c0fb7981371"
+      },
+      {
+        "file": "generator\\js\\variants\\extra-regions.js",
+        "sha256": "5240549f7146e1bad9ec76f865ec439a285457d29fa68637b6416a7c614d397d"
+      },
+      {
+        "file": "generator\\js\\variants\\jigsaw.js",
+        "sha256": "16ed29574e4ef05b2bc1a8decacfe17f8ef6da641fa0900669030d0360dbb873"
+      },
+      {
+        "file": "generator\\js\\variants\\killer.js",
+        "sha256": "a31f24c88c85833fe1e38b61d70e950e882540cda609ccf8e4289fc905ee02ef"
+      },
+      {
+        "file": "generator\\js\\variants\\greater-than.js",
+        "sha256": "4c2915709d41437393b7067b16c20b2f9f82eee90cff662984bbc0d7cd2ae0ac"
+      },
+      {
+        "file": "generator\\js\\variants\\multigrid.js",
+        "sha256": "a4e05d367c5d84bf4e9c1f36ed561c62243d4a8b88cd24c82d17f8627ed05edc"
+      },
+      {
+        "file": "generator\\js\\variants\\wordoku.js",
+        "sha256": "d957c5c50601da51aa89a57655af8509851385efde7dfd6a468562347e05ecce"
+      },
+      {
+        "file": "generator\\assets\\wordlists\\isograms.en.js",
+        "sha256": "6fc0d60474d20dc83494a53a790e82bea19916a3bb05a3e03eeb05a4c16767e6"
+      },
+      {
+        "file": "generator\\assets\\wordlists\\isograms.vi.js",
+        "sha256": "44c5e35fc594547ab0c79f0ac8de0ad6805fb4b42fa7f5c607e1ed337eb68938"
+      }
+    ]
+  },
+  "command": [
+    "C:\\Program Files\\nodejs\\node.exe",
+    "Q:\\git\\sudoku\\docs\\improve-generating\\evidence\\sa-astra\\record-and-bound.cjs"
+  ],
+  "qualificationSha256": "b8e546fc0ba5bd1f79f408984bf3bf8f82559305ea6bd63cbe6dc53beff0df04",
+  "qualificationIdentity": {
+    "engine": {
+      "sources": "0ca29eaeebc295b6",
+      "commit": "ed2fe50c",
+      "commits": [
+        "ed2fe50c"
+      ],
+      "dirty": true
+    },
+    "machine": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "logicalProcessors": 16,
+      "memoryGb": 64,
+      "platform": "win32 10.0.26300",
+      "node": "v26.13.0",
+      "jobs": 4
+    },
+    "totals": {
+      "cells": 135,
+      "requests": 4313,
+      "hits": 3783,
+      "errors": 27,
+      "approximate": 503,
+      "invalid": 0,
+      "offered": 79,
+      "hidden": 56,
+      "stopped": 54
+    }
+  },
+  "cells": [
+    {
+      "key": "classic9/nightmare",
+      "attempts": 8,
+      "budget": 10000,
+      "summary": {
+        "n": 40,
+        "hits": 40,
+        "rate": 1,
+        "p50": 941.8817,
+        "p95": 2792.0346,
+        "max": 3228.1024,
+        "verdict": "offered",
+        "stopped": null,
+        "errors": 0,
+        "approximate": 0,
+        "invalid": 0
+      },
+      "minimumObservedTimeFactor": 0.27920346
+    },
+    {
+      "key": "mega16/nightmare",
+      "attempts": 2,
+      "budget": 30000,
+      "summary": {
+        "n": 25,
+        "hits": 25,
+        "rate": 1,
+        "p50": 15095.6048,
+        "p95": 60754.8719,
+        "max": 65876.8116,
+        "verdict": "hidden",
+        "stopped": "time",
+        "errors": 0,
+        "approximate": 0,
+        "invalid": 0
+      },
+      "minimumObservedTimeFactor": 2.0251623966666665
+    },
+    {
+      "key": "diagonalX/expert",
+      "attempts": 8,
+      "budget": 10000,
+      "summary": {
+        "n": 40,
+        "hits": 37,
+        "rate": 0.925,
+        "p50": 2224.4697,
+        "p95": 11795.9214,
+        "max": 16196.7923,
+        "verdict": "hidden",
+        "stopped": null,
+        "errors": 0,
+        "approximate": 3,
+        "invalid": 0
+      },
+      "minimumObservedTimeFactor": 1.17959214
+    },
+    {
+      "key": "hyper/nightmare",
+      "attempts": 8,
+      "budget": 10000,
+      "summary": {
+        "n": 40,
+        "hits": 40,
+        "rate": 1,
+        "p50": 1830.6205,
+        "p95": 8503.0273,
+        "max": 11272.8636,
+        "verdict": "offered",
+        "stopped": null,
+        "errors": 0,
+        "approximate": 0,
+        "invalid": 0
+      },
+      "minimumObservedTimeFactor": 0.85030273
+    },
+    {
+      "key": "jigsaw9/nightmare",
+      "attempts": 8,
+      "budget": 10000,
+      "summary": {
+        "n": 27,
+        "hits": 27,
+        "rate": 1,
+        "p50": 4862.2124,
+        "p95": 18067.4613,
+        "max": 20371.7295,
+        "verdict": "hidden",
+        "stopped": "time",
+        "errors": 0,
+        "approximate": 0,
+        "invalid": 0
+      },
+      "minimumObservedTimeFactor": 1.8067461299999998
+    },
+    {
+      "key": "killer/hell2",
+      "attempts": 8,
+      "budget": 10000,
+      "summary": {
+        "n": 40,
+        "hits": 40,
+        "rate": 1,
+        "p50": 2951.2471,
+        "p95": 21188.5029,
+        "max": 40496.0819,
+        "verdict": "hidden",
+        "stopped": "time",
+        "errors": 0,
+        "approximate": 0,
+        "invalid": 0
+      },
+      "minimumObservedTimeFactor": 2.11885029
+    },
+    {
+      "key": "greaterThan/normal",
+      "attempts": 8,
+      "budget": 10000,
+      "summary": {
+        "n": 40,
+        "hits": 40,
+        "rate": 1,
+        "p50": 1999.4735,
+        "p95": 10192.4051,
+        "max": 10639.4935,
+        "verdict": "hidden",
+        "stopped": null,
+        "errors": 0,
+        "approximate": 0,
+        "invalid": 0
+      },
+      "minimumObservedTimeFactor": 1.01924051
+    },
+    {
+      "key": "greaterThan/expert",
+      "attempts": 8,
+      "budget": 10000,
+      "summary": {
+        "n": 40,
+        "hits": 38,
+        "rate": 0.95,
+        "p50": 4351.2143,
+        "p95": 14280.3533,
+        "max": 19919.1883,
+        "verdict": "hidden",
+        "stopped": "time",
+        "errors": 0,
+        "approximate": 2,
+        "invalid": 0
+      },
+      "minimumObservedTimeFactor": 1.4280353300000002
+    },
+    {
+      "key": "greaterThan/master",
+      "attempts": 8,
+      "budget": 10000,
+      "summary": {
+        "n": 40,
+        "hits": 40,
+        "rate": 1,
+        "p50": 979.105,
+        "p95": 5952.2994,
+        "max": 7828.2704,
+        "verdict": "offered",
+        "stopped": null,
+        "errors": 0,
+        "approximate": 0,
+        "invalid": 0
+      },
+      "minimumObservedTimeFactor": 0.59522994
+    },
+    {
+      "key": "greaterThan/nightmare",
+      "attempts": 8,
+      "budget": 10000,
+      "summary": {
+        "n": 13,
+        "hits": 13,
+        "rate": 1,
+        "p50": 12895.1397,
+        "p95": 46079.9964,
+        "max": 46079.9964,
+        "verdict": "hidden",
+        "stopped": "time",
+        "errors": 0,
+        "approximate": 0,
+        "invalid": 0
+      },
+      "minimumObservedTimeFactor": 4.60799964
+    },
+    {
+      "key": "samurai/nightmare",
+      "attempts": 2,
+      "budget": 30000,
+      "summary": {
+        "n": 17,
+        "hits": 14,
+        "rate": 0.8235294117647058,
+        "p50": 32277.2602,
+        "p95": 120011.5779,
+        "max": 120011.5779,
+        "verdict": "hidden",
+        "stopped": "time",
+        "errors": 1,
+        "approximate": 2,
+        "invalid": 0
+      },
+      "minimumObservedTimeFactor": 4.00038593
+    },
+    {
+      "key": "samurai/hell2",
+      "attempts": 2,
+      "budget": 30000,
+      "summary": {
+        "n": 40,
+        "hits": 40,
+        "rate": 1,
+        "p50": 16248.1443,
+        "p95": 43626.5168,
+        "max": 47840.0687,
+        "verdict": "hidden",
+        "stopped": "time",
+        "errors": 0,
+        "approximate": 0,
+        "invalid": 0
+      },
+      "minimumObservedTimeFactor": 1.4542172266666666
+    },
+    {
+      "key": "sohei/nightmare",
+      "attempts": 2,
+      "budget": 30000,
+      "summary": {
+        "n": 30,
+        "hits": 29,
+        "rate": 0.9666666666666667,
+        "p50": 17202.6191,
+        "p95": 78814.875,
+        "max": 100181.106,
+        "verdict": "hidden",
+        "stopped": "time",
+        "errors": 0,
+        "approximate": 1,
+        "invalid": 0
+      },
+      "minimumObservedTimeFactor": 2.6271625
+    },
+    {
+      "key": "butterfly/nightmare",
+      "attempts": 4,
+      "budget": 30000,
+      "summary": {
+        "n": 40,
+        "hits": 40,
+        "rate": 1,
+        "p50": 3935.7604,
+        "p95": 16120.4641,
+        "max": 21241.2245,
+        "verdict": "offered",
+        "stopped": null,
+        "errors": 0,
+        "approximate": 0,
+        "invalid": 0
+      },
+      "minimumObservedTimeFactor": 0.5373488033333333
+    }
+  ],
+  "highRateTimeHidden": [
+    {
+      "key": "mega16/nightmare",
+      "hits": 25,
+      "n": 25,
+      "p95": 60754.8719
+    },
+    {
+      "key": "diagonalX/expert",
+      "hits": 37,
+      "n": 40,
+      "p95": 11795.9214
+    },
+    {
+      "key": "jigsaw9/nightmare",
+      "hits": 27,
+      "n": 27,
+      "p95": 18067.4613
+    },
+    {
+      "key": "killer/hell2",
+      "hits": 40,
+      "n": 40,
+      "p95": 21188.5029
+    },
+    {
+      "key": "greaterThan/normal",
+      "hits": 40,
+      "n": 40,
+      "p95": 10192.4051
+    },
+    {
+      "key": "greaterThan/expert",
+      "hits": 38,
+      "n": 40,
+      "p95": 14280.3533
+    },
+    {
+      "key": "greaterThan/nightmare",
+      "hits": 13,
+      "n": 13,
+      "p95": 46079.9964
+    },
+    {
+      "key": "samurai/hell2",
+      "hits": 40,
+      "n": 40,
+      "p95": 43626.5168
+    },
+    {
+      "key": "sohei/nightmare",
+      "hits": 29,
+      "n": 30,
+      "p95": 78814.875
+    }
+  ],
+  "realBoardHell1": {
+    "cells": 13,
+    "requests": 117,
+    "hits": 0,
+    "errors": 26,
+    "approximate": 91
+  },
+  "bounds": [
+    {
+      "e": 55,
+      "emptyTerm": 46.31578947368421,
+      "alone": 3296,
+      "strictOtherWeightUpperBound": 1984.8043457542876,
+      "maxWhole": 1984,
+      "maxQuarter": 1984.75,
+      "atWhole": {
+        "rows": [
+          {
+            "id": "nakedSingle",
+            "uses": 1984,
+            "weight": 1,
+            "work": 1984,
+            "share": 412.50200203183806,
+            "hardest": false
+          },
+          {
+            "id": "nishioDeep",
+            "uses": 1,
+            "weight": 2600,
+            "work": 2600,
+            "share": 3140.5772204046266,
+            "hardest": true
+          }
+        ],
+        "empties": 55,
+        "empty": 46.31578947368421,
+        "peak": 2600,
+        "work": 4584,
+        "workTerm": 953.0792224364645,
+        "hardest": "nishioDeep",
+        "unrounded": 3599.3950119101487,
+        "score": 3599
+      },
+      "afterWhole": {
+        "rows": [
+          {
+            "id": "nakedSingle",
+            "uses": 1985,
+            "weight": 1,
+            "work": 1985,
+            "share": 412.67641161540126,
+            "hardest": false
+          },
+          {
+            "id": "nishioDeep",
+            "uses": 1,
+            "weight": 2600,
+            "work": 2600,
+            "share": 3140.533335113372,
+            "hardest": true
+          }
+        ],
+        "empties": 55,
+        "empty": 46.31578947368421,
+        "peak": 2600,
+        "work": 4585,
+        "workTerm": 953.2097467287732,
+        "hardest": "nishioDeep",
+        "unrounded": 3599.5255362024573,
+        "score": 3600
+      },
+      "twoDeep": 3677,
+      "deepNishio300": 3601
+    },
+    {
+      "e": 180,
+      "emptyTerm": 65.45454545454545,
+      "alone": 3315,
+      "strictOtherWeightUpperBound": 1839.6545284957633,
+      "maxWhole": 1839,
+      "maxQuarter": 1839.5,
+      "atWhole": {
+        "rows": [
+          {
+            "id": "nakedSingle",
+            "uses": 1839,
+            "weight": 1,
+            "work": 1839,
+            "share": 386.9225595008173,
+            "hardest": false
+          },
+          {
+            "id": "nishioDeep",
+            "uses": 1,
+            "weight": 2600,
+            "work": 2600,
+            "share": 3147.0357013062126,
+            "hardest": true
+          }
+        ],
+        "empties": 180,
+        "empty": 65.45454545454545,
+        "peak": 2600,
+        "work": 4439,
+        "workTerm": 933.9582608070298,
+        "hardest": "nishioDeep",
+        "unrounded": 3599.4128062615755,
+        "score": 3599
+      },
+      "afterWhole": {
+        "rows": [
+          {
+            "id": "nakedSingle",
+            "uses": 1840,
+            "weight": 1,
+            "work": 1840,
+            "share": 387.10097106039996,
+            "hardest": false
+          },
+          {
+            "id": "nishioDeep",
+            "uses": 1,
+            "weight": 2600,
+            "work": 2600,
+            "share": 3146.9905025853477,
+            "hardest": true
+          }
+        ],
+        "empties": 180,
+        "empty": 65.45454545454545,
+        "peak": 2600,
+        "work": 4440,
+        "workTerm": 934.0914736457478,
+        "hardest": "nishioDeep",
+        "unrounded": 3599.546019100293,
+        "score": 3600
+      },
+      "twoDeep": 3696,
+      "deepNishio300": 3621
+    },
+    {
+      "e": 250,
+      "emptyTerm": 68.96551724137932,
+      "alone": 3319,
+      "strictOtherWeightUpperBound": 1813.3471218285492,
+      "maxWhole": 1813,
+      "maxQuarter": 1813.25,
+      "atWhole": {
+        "rows": [
+          {
+            "id": "nakedSingle",
+            "uses": 1813,
+            "weight": 1,
+            "work": 1813,
+            "share": 382.273933254279,
+            "hardest": false
+          },
+          {
+            "id": "nishioDeep",
+            "uses": 1,
+            "weight": 2600,
+            "work": 2600,
+            "share": 3148.214134837907,
+            "hardest": true
+          }
+        ],
+        "empties": 250,
+        "empty": 68.96551724137932,
+        "peak": 2600,
+        "work": 4413,
+        "workTerm": 930.488068092186,
+        "hardest": "nishioDeep",
+        "unrounded": 3599.4535853335656,
+        "score": 3599
+      },
+      "afterWhole": {
+        "rows": [
+          {
+            "id": "nakedSingle",
+            "uses": 1814,
+            "weight": 1,
+            "work": 1814,
+            "share": 382.45308097667686,
+            "hardest": false
+          },
+          {
+            "id": "nishioDeep",
+            "uses": 1,
+            "weight": 2600,
+            "work": 2600,
+            "share": 3148.1686937923705,
+            "hardest": true
+          }
+        ],
+        "empties": 250,
+        "empty": 68.96551724137932,
+        "peak": 2600,
+        "work": 4414,
+        "workTerm": 930.6217747690472,
+        "hardest": "nishioDeep",
+        "unrounded": 3599.5872920104266,
+        "score": 3600
+      },
+      "twoDeep": 3699,
+      "deepNishio300": 3624
+    }
+  ],
+  "tier": [
+    "nishioDeep"
+  ],
+  "twoDeepAtZeroEmpties": 3630,
+  "notes": [
+    "Formula-only counts demonstrate a necessary bound, not a realizable puzzle or sufficient condition.",
+    "The weight sum may have quarter-point increments; maximum integer points is not the continuous bound.",
+    "Qualification source identity and concurrency are retained; these are file-only recomputations."
+  ]
+}

@@ -1,0 +1,17 @@
+ok: identical arms: e0, e1 and noop are equal
+ok: keys: a key missing in both arms, an extra key and a duplicate key each fail
+ok: options and versions: different options and versions fail e0; e1 passes only with the declared versions
+ok: errors: equal error rows pass e0 and noop and fail e1; different errors fail
+ok: observer-only change fails e0; a moved check with equal work and checks fails e0 and passes e1
+ok: refusal reasons: techniques to tooHard passes e1 only, the reverse fails; checks may fall
+ok: headers: another population digest, wrong metadata and another schema are each rejected
+ok: descriptor written: second key, nakedPair, chunk 2, first 129; equal and no-chunk-difference are ineligible
+ok: --difference with --mode=noop is refused
+ok: descriptor schema: finder null, a wrong first and a missing identity.combined are each rejected
+ok: windowPlan: an ineligible descriptor, another population digest and a foreign request are each refused
+ok: window schema: a file without calls, one with a gap and one with too many calls are each rejected
+ok: window source: the blob list for a tree arm whose file changed, the tree when all files match
+ok: window capture: the captured call has the data of the chunk digest (stub world)
+ok: window not reproduced: a differing chunk gives reproduced false (stub engine)
+ok: pinned check: 26 pairs match, a wrong hash, an error row and fewer than 26 pairs each fail
+selftest b ok

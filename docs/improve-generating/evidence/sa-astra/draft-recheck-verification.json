@@ -1,0 +1,27 @@
+{
+  "fileOnly": true,
+  "verdict": "accept",
+  "originalFindingsClosed": 10,
+  "remainingBlocking": 0,
+  "draftsUnchanged": true,
+  "originalReviewBodyUnchanged": true,
+  "initialConfirmationExecutions": 640,
+  "questionsComplete": true,
+  "manifest": [
+    {
+      "file": "docs\\improve-generating\\sa-astra\\round-1-draft-review.md",
+      "bytes": 40805,
+      "sha256": "f54b5078f326ca3a6995c7d646c5e9d84d1dde29641694b01e6dc7736adb4bca"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\draft-recheck.cjs",
+      "bytes": 4748,
+      "sha256": "6639deebb952cbb57d2b9eeff8979b7c59cbc08cde9b53f288fc2574bfd173f4"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\draft-recheck-inputs.json",
+      "bytes": 1772,
+      "sha256": "15c1a2e20e10df4fb3051704f93b0a8672ace5e67d6dc47582863ef5d9375d6b"
+    }
+  ]
+}

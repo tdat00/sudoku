@@ -74,7 +74,8 @@
       id: 'mega16',
       boxRows: 4,
       boxCols: 4,
-      difficultySupport: Object.freeze(['veryEasy', 'easy', 'normal', 'hard', 'master', 'hell2']),
+      difficultySupport: Object.freeze(['veryEasy', 'easy', 'normal', 'hard', 'master', 'nightmare',
+        'hell2']),
       restartThreshold: 400,
       symbolSets: Object.freeze([
         Object.freeze({ value: 'hex', make: hexadecimal }),

@@ -120,10 +120,11 @@
   }
 
   function geometryOf(model) {
-    let geometry = geometries.get(model);
+    const key = SG.model.geometryOf(model) || model;
+    let geometry = geometries.get(key);
     if (geometry === undefined) {
       geometry = buildGeometry(model);
-      geometries.set(model, geometry);
+      geometries.set(key, geometry);
     }
     return geometry;
   }

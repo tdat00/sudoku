@@ -1,0 +1,43 @@
+{
+  "protocol": "docs/difficulty-rating/report-detailed.md section 6",
+  "seedBase": 20260601,
+  "machine": {"cpu":"AMD EPYC 7763 64-Core Processor","logicalProcessors":16,"memoryGb":64,"platform":"win32 10.0.26300","node":"v26.13.0","jobs":4},
+  "engine": {"sources":"4400c6feff29f8f7","commit":"709fe3f9","dirty":true},
+  "qualifierHash": "c0ef0d25f28518692bdccbde547814daf74f5834d35f9e117108d6321876fd77",
+  "acceptance": "canonical-required-tier",
+  "ratingVersion": 3,
+  "probe": 0,
+  "earlyStop": true,
+  "guardMs": 120000,
+  "attemptPolicy": {"function":"SG.digger.defaultMaxAttempts","explicitMaxAttempts":false,"sources":{"js/engine/digger.js":"fb72b3fe072d183dc0e81b956fccb7711a4b64537c1496d1d65c8cae958813ee","js/engine/pipeline.js":"a996cb9532b682878320311031332a7265735a7e9d94a3d7e934e60431fec355","js/variants/registry.js":"967402f0e9e2a8e6a5b9743eae93f8304798ac9a96d24c62e6093cdf1f3f241c"}},
+  "started": "2026-11-28T12:07:47.326Z",
+  "finished": "2026-11-28T12:08:28.812Z",
+  "seconds": 41,
+  "cells": [
+    {
+      "variant": "wordoku",
+      "level": "hell2",
+      "cellCount": 81,
+      "budget": 10000,
+      "attempts": 8,
+      "summary": {"n":14,"hits":1,"rate":0.07142857142857142,"p50":9952.7164,"p95":13282.0154,"max":13282.0154,"verdict":"hidden","stopped":"time","errors":0,"approximate":13,"invalid":0},
+      "requests": [
+        {"key":"wordoku/hell2","index":0,"seed":1829662094,"hit":false,"ms":11149.8964,"achieved":"hell1","score":3554,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"wordoku/hell2","index":1,"seed":1846439713,"hit":false,"ms":10866.941,"achieved":"hell1","score":3565,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"wordoku/hell2","index":2,"seed":1796106856,"hit":false,"ms":13282.0154,"achieved":"hell1","score":3562,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"wordoku/hell2","index":3,"seed":1812884475,"hit":false,"ms":10139.7082,"achieved":"hell1","score":3455,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"wordoku/hell2","index":4,"seed":1896772570,"hit":false,"ms":11359.4563,"achieved":"hell1","score":3568,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"wordoku/hell2","index":5,"seed":1913550189,"hit":false,"ms":8853.0027,"achieved":"hell1","score":3287,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"wordoku/hell2","index":6,"seed":1863217332,"hit":false,"ms":7601.8974,"achieved":"hell1","score":3335,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"wordoku/hell2","index":7,"seed":1879994951,"hit":false,"ms":9074.9232,"achieved":"hell1","score":3445,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"wordoku/hell2","index":8,"seed":1695441142,"hit":false,"ms":12941.6721,"achieved":"hell1","score":3466,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"wordoku/hell2","index":9,"seed":1712218761,"hit":true,"ms":9791.6232,"achieved":"hell2","score":3613,"solved":true,"approximate":false,"exact":true,"valid":true},
+        {"key":"wordoku/hell2","index":10,"seed":1371068355,"hit":false,"ms":9539.6011,"achieved":"hell1","score":3332,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"wordoku/hell2","index":11,"seed":1354290736,"hit":false,"ms":9952.7164,"achieved":"hell1","score":3308,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"wordoku/hell2","index":12,"seed":1404623593,"hit":false,"ms":9721.1542,"achieved":"hell1","score":3465,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"wordoku/hell2","index":13,"seed":1387845974,"hit":false,"ms":9983.074,"achieved":"hell1","score":3533,"solved":true,"approximate":true,"exact":false,"valid":true}
+      ]
+    }
+  ],
+  "support": {"wordoku":[]}
+}

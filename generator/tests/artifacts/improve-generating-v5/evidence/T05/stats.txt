@@ -1,0 +1,6 @@
+jigsaw9/nightmare target slots=10 wall=1.586 cpu=1.433 PASS
+jigsaw9/normal control slots=5 wall=1.241 cpu=1.153 PASS
+jigsaw9/expert control slots=5 wall=2.106 cpu=1.694 PASS
+arm A cold-wall=341.212 s cpu=218.852 s (reported, not judged)
+arm B cold-wall=118.173 s cpu=138.346 s (reported, not judged)
+PASS

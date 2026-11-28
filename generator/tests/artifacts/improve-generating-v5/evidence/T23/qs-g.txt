@@ -1,0 +1,10 @@
+start 2026-11-28T20:30:16.5781766+07:00
+shard core-shared exit=0 seconds=98 Suites: 18 | Tests:  2444 total, 2444 passed, 0 failed, 0 skipped | Time:   97.61 s running tests, 97.87 s total
+shard steps exit=0 seconds=33 Suites: 1 | Tests:  59 total, 59 passed, 0 failed, 0 skipped | Time:   32.66 s running tests, 32.76 s total
+shard replay exit=0 seconds=31 Suites: 1 | Tests:  159 total, 159 passed, 0 failed, 0 skipped | Time:   30.95 s running tests, 31.05 s total
+shard mega exit=0 seconds=21 Suites: 1 | Tests:  108 total, 108 passed, 0 failed, 0 skipped | Time:   21.00 s running tests, 21.09 s total
+shard own-fast exit=0 seconds=220 Suites: 31 | Tests:  1864 total, 1864 passed, 0 failed, 0 skipped | Time:   219.60 s running tests, 219.89 s total
+shard digger-target exit=0 seconds=2 Suites: 1 | Tests:  75 total, 75 passed, 0 failed, 0 skipped | Time:   2.15 s running tests, 2.27 s total
+shard pipeline exit=0 seconds=41 Suites: 1 | Tests:  169 total, 169 passed, 0 failed, 0 skipped | Time:   40.48 s running tests, 40.60 s total
+shard player exit=0 seconds=44 Suites: 1 | Tests:  70 total, 70 passed, 0 failed, 0 skipped | Time:   43.45 s running tests, 43.55 s total
+end 2026-11-28T20:38:26.6797669+07:00

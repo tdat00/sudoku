@@ -1,0 +1,1639 @@
+[
+ {
+  "key": "greaterThan/normal",
+  "seed": 2999932227,
+  "patch": "n6",
+  "wallMs": 3923.1,
+  "regressionHash": "d6c736d1547e196d",
+  "timings": {
+   "configure": 0.7,
+   "buildModel": 1.3,
+   "fullGrid": 3.8,
+   "extraStructure": 0.8,
+   "dig": 3910.8,
+   "rate": 0.5,
+   "tune": 0.4
+  },
+  "same": {
+   "puzzle": "3567ce116756ecb4",
+   "exact": true,
+   "attempts": 6,
+   "rating": {
+    "level": "normal",
+    "score": 286,
+    "counts": {
+     "nakedSingle": 46,
+     "hiddenSingleBox": 6,
+     "hiddenSingleLine": 5,
+     "pointing": 6,
+     "ineqChain": 7,
+     "hiddenPair": 1
+    }
+   },
+   "work": [
+    {
+     "ratings": 14,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 2,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 12,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 0,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 12,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 0,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 13,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 1,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 12,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 0,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 10,
+     "proposals": 0,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": []
+    }
+   ],
+   "digLog": "7f5ebb4733ee65ba",
+   "warnings": [],
+   "target": 195.4135871026665,
+   "checks": 1248403,
+   "findings": {
+    "boxLine": "c51d94c3c743568f",
+    "finnedXWing": "d2d50aba2e6a5d3d",
+    "forcingChain": "3297924aff874627",
+    "forcingChainLong": "9e693aefcb779723",
+    "hiddenPair": "79e264b0108f17a6",
+    "hiddenSingleBox": "35bc02e7a2935d1c",
+    "hiddenSingleLine": "9ff15b8e7fb6e1e3",
+    "ineqChain": "4b800749b1504714",
+    "minMaxForcing": "20103a447772b73c",
+    "nakedPair": "988379fd8fa451ef",
+    "nakedSingle": "ca6d23171fbf8cc2",
+    "nakedTriple": "7326b3dd1b9f8205",
+    "pointing": "869fe416d7e63792",
+    "twoStringKite": "4b219bd7548c6d39",
+    "wxyzWing": "60f0690f6c462ffc",
+    "xWing": "604bbbda3ef8013d",
+    "xyChain": "bc66536c93c962ab",
+    "xyWing": "bcf7403779ab8df2"
+   },
+   "nulls": {
+    "nakedSingle": 221067,
+    "hiddenSingleBox": 133145,
+    "hiddenSingleLine": 115100,
+    "pointing": 82089,
+    "ineqChain": 720,
+    "boxLine": 552,
+    "nakedPair": 337,
+    "hiddenPair": 182,
+    "nakedTriple": 173,
+    "minMaxForcing": 139,
+    "hiddenTriple": 139,
+    "nakedQuad": 139,
+    "hiddenQuad": 139,
+    "xWing": 9,
+    "skyscraper": 9,
+    "twoStringKite": 7,
+    "remotePairs": 7,
+    "simpleColouring": 7,
+    "emptyRectangle": 7,
+    "finnedXWing": 6,
+    "swordfish": 6,
+    "finnedSwordfish": 6,
+    "jellyfish": 6,
+    "xyWing": 4,
+    "xyzWing": 4,
+    "wxyzWing": 3,
+    "wWing": 3,
+    "uniqueRectangle": 3,
+    "bugPlusOne": 3,
+    "xyChain": 2,
+    "forcingChain": 1,
+    "alsXz": 1,
+    "sueDeCoq": 1
+   },
+   "records": {
+    "alsXz": "857591ecae133a46",
+    "bugPlusOne": "68d3e928a6bd9e14",
+    "emptyRectangle": "a86f4ccc46d325fa",
+    "finnedSwordfish": "3879bc315e66ec67",
+    "finnedXWing": "ac21e7148b454325",
+    "forcingChain": "da7a5405fcd54bc0",
+    "forcingChainLong": "6dc4df4b6077c1fc",
+    "remotePairs": "b98d5ca2e9379c8d",
+    "skyscraper": "edb35abbcf5476ae",
+    "sueDeCoq": "d6715bd6816f1f4f",
+    "twoStringKite": "5c837e17492713ae",
+    "uniqueRectangle": "9209b9a7d88473a8",
+    "wxyzWing": "fb8a6637982c34ce",
+    "xyChain": "40023b6f339be796"
+   },
+   "recordCount": {
+    "skyscraper": 9,
+    "twoStringKite": 9,
+    "remotePairs": 7,
+    "emptyRectangle": 7,
+    "finnedXWing": 7,
+    "finnedSwordfish": 6,
+    "wxyzWing": 4,
+    "uniqueRectangle": 6,
+    "bugPlusOne": 3,
+    "xyChain": 3,
+    "forcingChain": 2,
+    "alsXz": 1,
+    "sueDeCoq": 1,
+    "forcingChainLong": 1
+   },
+   "workSum": {
+    "skyscraper": 275,
+    "twoStringKite": 368,
+    "remotePairs": 22,
+    "emptyRectangle": 478,
+    "finnedXWing": 932,
+    "finnedSwordfish": 1080,
+    "wxyzWing": 23828,
+    "uniqueRectangle": 0,
+    "bugPlusOne": 0,
+    "xyChain": 1864,
+    "forcingChain": 27847,
+    "alsXz": 24587,
+    "sueDeCoq": 1665,
+    "forcingChainLong": 17161
+   }
+  }
+ },
+ {
+  "key": "greaterThan/expert",
+  "seed": 222669478,
+  "patch": "n6",
+  "wallMs": 6514,
+  "regressionHash": "c49700686f21ee14",
+  "timings": {
+   "configure": 0.6,
+   "buildModel": 0.8,
+   "fullGrid": 1.1,
+   "extraStructure": 0.5,
+   "dig": 6506.7,
+   "rate": 0.3,
+   "tune": 0.3
+  },
+  "same": {
+   "puzzle": "4a1afd1d00278095",
+   "exact": true,
+   "attempts": 7,
+   "rating": {
+    "level": "expert",
+    "score": 925,
+    "counts": {
+     "nakedSingle": 31,
+     "hiddenSingleBox": 22,
+     "hiddenSingleLine": 2,
+     "pointing": 5,
+     "ineqChain": 4,
+     "xyWing": 1
+    }
+   },
+   "work": [
+    {
+     "ratings": 12,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 0,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 16,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 3,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 14,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 0,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 17,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 0,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 12,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 0,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 13,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 0,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 11,
+     "proposals": 0,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": []
+    }
+   ],
+   "digLog": "4497926b832986b3",
+   "warnings": [],
+   "target": 824.4174183579162,
+   "checks": 2558343,
+   "findings": {
+    "boxLine": "41cb0c806c3d92cc",
+    "emptyRectangle": "715bdf1dfa7698c7",
+    "finnedSwordfish": "790ec212f19d0257",
+    "finnedXWing": "1bed0231987a4994",
+    "forcingChain": "fdb118aafce5980d",
+    "hiddenPair": "e16b6b2ffb87ddb2",
+    "hiddenSingleBox": "e5d7ae1b145042a0",
+    "hiddenSingleLine": "21080e53ecfd7ab3",
+    "hiddenTriple": "e7ab5214d0cd6a01",
+    "ineqChain": "bf0801a5be496bbd",
+    "minMaxForcing": "bd4243a4e66bf077",
+    "nakedPair": "9db43ab7860729ba",
+    "nakedSingle": "72a6029fde9dfbc8",
+    "nakedTriple": "c1578505f5a3c50f",
+    "pointing": "55b08426ba8d7da8",
+    "remotePairs": "81a46fcd37c7aa1e",
+    "simpleColouring": "cd7dadc19a5740ea",
+    "skyscraper": "7b1952df1a198fa1",
+    "swordfish": "0d91772dfd9434a4",
+    "twoStringKite": "011f9623faa1486b",
+    "wWing": "ce7e754ebefec48c",
+    "xWing": "c2284ef5e8f92023",
+    "xyWing": "fda7a415d82b47fb",
+    "xyzWing": "5c7b5462726d9b87"
+   },
+   "nulls": {
+    "nakedSingle": 366521,
+    "hiddenSingleBox": 241331,
+    "hiddenSingleLine": 214443,
+    "pointing": 167624,
+    "ineqChain": 4565,
+    "boxLine": 3458,
+    "nakedPair": 2602,
+    "hiddenPair": 2133,
+    "nakedTriple": 2025,
+    "minMaxForcing": 1612,
+    "hiddenTriple": 1605,
+    "nakedQuad": 1605,
+    "hiddenQuad": 1605,
+    "xWing": 1557,
+    "skyscraper": 1106,
+    "twoStringKite": 874,
+    "remotePairs": 857,
+    "simpleColouring": 849,
+    "emptyRectangle": 802,
+    "finnedXWing": 674,
+    "swordfish": 666,
+    "finnedSwordfish": 613,
+    "jellyfish": 613,
+    "xyWing": 269,
+    "xyzWing": 220,
+    "wxyzWing": 2,
+    "wWing": 1,
+    "uniqueRectangle": 1,
+    "bugPlusOne": 1,
+    "xyChain": 1
+   },
+   "records": {
+    "bugPlusOne": "21beedcbaae75498",
+    "emptyRectangle": "13659273f86cf68a",
+    "finnedSwordfish": "805d3b83c077f62f",
+    "finnedXWing": "5473dd1627ec45df",
+    "forcingChain": "2ef6a9fba8ded4b3",
+    "remotePairs": "f301d5339db39ce4",
+    "skyscraper": "a8b12012b6f4c834",
+    "twoStringKite": "32e3489a91251900",
+    "uniqueRectangle": "577037eeaff1b7a6",
+    "wxyzWing": "5f6d0362e48c1dff",
+    "xyChain": "4e94b149c32a11f9"
+   },
+   "recordCount": {
+    "skyscraper": 1557,
+    "twoStringKite": 1106,
+    "remotePairs": 874,
+    "emptyRectangle": 849,
+    "finnedXWing": 802,
+    "finnedSwordfish": 666,
+    "wxyzWing": 2,
+    "uniqueRectangle": 2,
+    "bugPlusOne": 1,
+    "xyChain": 1,
+    "forcingChain": 1
+   },
+   "workSum": {
+    "skyscraper": 43839,
+    "twoStringKite": 44116,
+    "remotePairs": 2506,
+    "emptyRectangle": 35416,
+    "finnedXWing": 113772,
+    "finnedSwordfish": 126839,
+    "wxyzWing": 13899,
+    "uniqueRectangle": 0,
+    "bugPlusOne": 0,
+    "xyChain": 663,
+    "forcingChain": 14061
+   }
+  }
+ },
+ {
+  "key": "greaterThan/nightmare",
+  "seed": 743661144,
+  "patch": "n6",
+  "wallMs": 12856.5,
+  "regressionHash": "b2d1d8ca1124afc6",
+  "timings": {
+   "configure": 0.5,
+   "buildModel": 0.7,
+   "fullGrid": 0.2,
+   "extraStructure": 0,
+   "dig": 12854.2,
+   "rate": 0,
+   "tune": 0
+  },
+  "same": {
+   "puzzle": "b8a9b60aa3f7e1a4",
+   "exact": true,
+   "attempts": 1,
+   "rating": {
+    "level": "nightmare",
+    "score": 2080,
+    "counts": {
+     "nakedSingle": 44,
+     "hiddenSingleBox": 6,
+     "hiddenSingleLine": 3,
+     "pointing": 5,
+     "ineqChain": 6,
+     "twoStringKite": 1,
+     "finnedSwordfish": 1,
+     "wxyzWing": 1,
+     "forcingChainLong": 1
+    }
+   },
+   "work": [
+    {
+     "ratings": 30,
+     "proposals": 0,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": []
+    }
+   ],
+   "digLog": "ccf259ea685b0c9a",
+   "warnings": [],
+   "target": 2365.751758427359,
+   "checks": 3550604,
+   "findings": {
+    "alsXz": "d709bfe1d5515de9",
+    "boxLine": "adc74816f5cdc8c3",
+    "emptyRectangle": "089b9bcac6681693",
+    "finnedSwordfish": "ee1fbffeceba769e",
+    "finnedXWing": "40429e4b2894cd76",
+    "forcingChain": "142f48ca17c20246",
+    "forcingChainLong": "4888c8d7b8a74fbe",
+    "hiddenPair": "9d0f9a28ac679e72",
+    "hiddenSingleBox": "f068a361c0c705e8",
+    "hiddenSingleLine": "9a7caf680e10abd7",
+    "hiddenTriple": "64f1b13a0ec0b471",
+    "ineqChain": "25b377828925162d",
+    "minMaxForcing": "354e351f60ee2f64",
+    "nakedPair": "b00bf41b0d023631",
+    "nakedQuad": "8b3e5e7a62aee7a7",
+    "nakedSingle": "d9819ef7518c8ea4",
+    "nakedTriple": "e407a9bd4bd5e9af",
+    "nishio": "d5c8c635b203a642",
+    "pointing": "0b879c35b5b18432",
+    "simpleColouring": "a1c8cc8f8a880859",
+    "skyscraper": "cb60501b5ee64da2",
+    "swordfish": "5629d19d436fdb6f",
+    "twoStringKite": "b2049e243a3f41a7",
+    "wWing": "a292bf37a9ed9371",
+    "wxyzWing": "9beb3e5ee6db62c9",
+    "xWing": "7d87937e82ad7387",
+    "xyChain": "d058d5389a0fa125",
+    "xyWing": "f010e10bccbf748e",
+    "xyzWing": "c5b04f9dcdcfb24c"
+   },
+   "nulls": {
+    "nakedSingle": 54180,
+    "hiddenSingleBox": 42501,
+    "hiddenSingleLine": 40028,
+    "pointing": 33588,
+    "ineqChain": 5656,
+    "boxLine": 5011,
+    "nakedPair": 4684,
+    "hiddenPair": 4508,
+    "nakedTriple": 4432,
+    "minMaxForcing": 4083,
+    "hiddenTriple": 4040,
+    "nakedQuad": 4016,
+    "hiddenQuad": 4016,
+    "xWing": 4006,
+    "skyscraper": 3953,
+    "twoStringKite": 3821,
+    "remotePairs": 3821,
+    "simpleColouring": 3799,
+    "emptyRectangle": 3754,
+    "finnedXWing": 3638,
+    "swordfish": 3633,
+    "finnedSwordfish": 3545,
+    "jellyfish": 3545,
+    "xyWing": 3465,
+    "xyzWing": 3443,
+    "wxyzWing": 3297,
+    "wWing": 3214,
+    "xyChain": 3139,
+    "forcingChain": 2507,
+    "alsXz": 2141,
+    "sueDeCoq": 2141,
+    "forcingChainLong": 1285,
+    "uniqueRectangle": 287,
+    "bugPlusOne": 287,
+    "nishio": 1
+   },
+   "records": {
+    "alsXz": "19906b4b73b9756d",
+    "bugPlusOne": "f7826f0bb1ead49d",
+    "emptyRectangle": "a933a60c0429c2ae",
+    "finnedSwordfish": "b27ce0c9f25b747b",
+    "finnedXWing": "510a5233ed84b4e8",
+    "forcingChain": "2c31a95dbaad749d",
+    "forcingChainLong": "bfc5480b24593bf2",
+    "nishio": "fc1220a3187fc4d6",
+    "remotePairs": "1b60996ec54db263",
+    "skyscraper": "f9a38af4f1d27120",
+    "sueDeCoq": "eed97d4934495a35",
+    "twoStringKite": "11cf7e0d089f04c3",
+    "uniqueRectangle": "643c49a5ff4b7944",
+    "wxyzWing": "e5eff849b02f176a",
+    "xyChain": "2313ab1bb0b02d51"
+   },
+   "recordCount": {
+    "skyscraper": 4006,
+    "twoStringKite": 3953,
+    "remotePairs": 3821,
+    "emptyRectangle": 3799,
+    "finnedXWing": 3754,
+    "finnedSwordfish": 3633,
+    "wxyzWing": 3443,
+    "xyChain": 3214,
+    "forcingChain": 3139,
+    "alsXz": 2507,
+    "sueDeCoq": 2141,
+    "forcingChainLong": 2141,
+    "nishio": 1285,
+    "uniqueRectangle": 574,
+    "bugPlusOne": 287
+   },
+   "workSum": {
+    "skyscraper": 102722,
+    "twoStringKite": 146024,
+    "remotePairs": 4408,
+    "emptyRectangle": 117722,
+    "finnedXWing": 960689,
+    "finnedSwordfish": 1439485,
+    "wxyzWing": 26087848,
+    "xyChain": 1697634,
+    "forcingChain": 63315193,
+    "alsXz": 33388879,
+    "sueDeCoq": 5141527,
+    "forcingChainLong": 63980648,
+    "nishio": 23208,
+    "uniqueRectangle": 0,
+    "bugPlusOne": 0
+   }
+  }
+ },
+ {
+  "key": "greaterThan/hard",
+  "seed": 13,
+  "patch": "n6",
+  "wallMs": 981,
+  "regressionHash": "472a41ba1d224cde",
+  "timings": {
+   "configure": 0.1,
+   "buildModel": 0.4,
+   "fullGrid": 0.3,
+   "extraStructure": 0.1,
+   "dig": 979,
+   "rate": 0,
+   "tune": 0.1
+  },
+  "same": {
+   "puzzle": "e7224302593ca60d",
+   "exact": true,
+   "attempts": 2,
+   "rating": {
+    "level": "hard",
+    "score": 529,
+    "counts": {
+     "nakedSingle": 34,
+     "hiddenSingleBox": 15,
+     "hiddenSingleLine": 4,
+     "pointing": 3,
+     "ineqChain": 9,
+     "skyscraper": 1
+    }
+   },
+   "work": [
+    {
+     "ratings": 12,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 0,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 3,
+     "proposals": 0,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": []
+    }
+   ],
+   "digLog": "582591fbcd93b67c",
+   "warnings": [],
+   "target": 572.3503980319947,
+   "checks": 368256,
+   "findings": {
+    "boxLine": "3e66dba7395743f5",
+    "emptyRectangle": "cce64c1beb2fcd70",
+    "finnedSwordfish": "e9fa34e46e2213b7",
+    "finnedXWing": "62c3157024701325",
+    "hiddenPair": "bf34730a5790a51c",
+    "hiddenSingleBox": "28132e11e61273e7",
+    "hiddenSingleLine": "3c4c8cf805fb2038",
+    "ineqChain": "d58e5835dab3381f",
+    "minMaxForcing": "4186a9947de26caa",
+    "nakedPair": "ab5818bbb9ff2d77",
+    "nakedSingle": "915b51d34c2470b6",
+    "nakedTriple": "a3261825d4b72230",
+    "pointing": "68b26edbf0dd4170",
+    "skyscraper": "8631739ed7ce00a8",
+    "twoStringKite": "0df1cb315e23cb27",
+    "xWing": "36bd200ef8e13d54"
+   },
+   "nulls": {
+    "nakedSingle": 61412,
+    "hiddenSingleBox": 40721,
+    "hiddenSingleLine": 36211,
+    "pointing": 27241,
+    "ineqChain": 331,
+    "boxLine": 264,
+    "nakedPair": 210,
+    "hiddenPair": 186,
+    "nakedTriple": 169,
+    "minMaxForcing": 105,
+    "hiddenTriple": 105,
+    "nakedQuad": 105,
+    "hiddenQuad": 105,
+    "xWing": 103,
+    "skyscraper": 73,
+    "twoStringKite": 57,
+    "remotePairs": 57,
+    "simpleColouring": 57,
+    "emptyRectangle": 55,
+    "finnedXWing": 47,
+    "swordfish": 47,
+    "finnedSwordfish": 41,
+    "jellyfish": 41
+   },
+   "records": {
+    "emptyRectangle": "0da592fc63c4fdc1",
+    "finnedSwordfish": "c23fdafe4d45b633",
+    "finnedXWing": "3c033e90a0fa997d",
+    "remotePairs": "be5b92492b5a9418",
+    "skyscraper": "7f39edf643268836",
+    "twoStringKite": "fbb6f49a101a5e74"
+   },
+   "recordCount": {
+    "skyscraper": 103,
+    "twoStringKite": 73,
+    "remotePairs": 57,
+    "emptyRectangle": 57,
+    "finnedXWing": 55,
+    "finnedSwordfish": 47
+   },
+   "workSum": {
+    "skyscraper": 1862,
+    "twoStringKite": 2275,
+    "remotePairs": 226,
+    "emptyRectangle": 1961,
+    "finnedXWing": 7467,
+    "finnedSwordfish": 8798
+   }
+  }
+ },
+ {
+  "key": "greaterThan/normal",
+  "seed": 1,
+  "patch": "n6",
+  "wallMs": 1173.8,
+  "regressionHash": "451f70324dc8cfde",
+  "timings": {
+   "configure": 0.1,
+   "buildModel": 0.4,
+   "fullGrid": 0.3,
+   "extraStructure": 0.1,
+   "dig": 1171.7,
+   "rate": 0.1,
+   "tune": 0.1
+  },
+  "same": {
+   "puzzle": "26847ba1af7ca209",
+   "exact": true,
+   "attempts": 2,
+   "rating": {
+    "level": "normal",
+    "score": 310,
+    "counts": {
+     "nakedSingle": 37,
+     "hiddenSingleBox": 15,
+     "hiddenSingleLine": 4,
+     "pointing": 8,
+     "ineqChain": 11,
+     "boxLine": 1,
+     "nakedPair": 2,
+     "hiddenPair": 1
+    }
+   },
+   "work": [
+    {
+     "ratings": 14,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 2,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 2,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 13,
+     "proposals": 2,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 1,
+       "proposals": 2,
+       "firstShallowAt": 0,
+       "shallowRatings": 1,
+       "shallowLimit": 256,
+       "capHit": null
+      }
+     ]
+    }
+   ],
+   "digLog": "992485f74131c104",
+   "warnings": [],
+   "target": 265.3188315220177,
+   "checks": 384445,
+   "findings": {
+    "boxLine": "9e01d97642e0c176",
+    "hiddenPair": "1261d725137145fc",
+    "hiddenSingleBox": "be4fec59a15c8490",
+    "hiddenSingleLine": "ab59f3a484ae2d66",
+    "ineqChain": "c5b1799cbadd3836",
+    "minMaxForcing": "3ca7cd605b5ee4cb",
+    "nakedPair": "e8c0293422d47896",
+    "nakedSingle": "19257b398f5f6ed6",
+    "nakedTriple": "8e20bb90642bc083",
+    "pointing": "6515a5f518fd7cfd"
+   },
+   "nulls": {
+    "nakedSingle": 80914,
+    "hiddenSingleBox": 47883,
+    "hiddenSingleLine": 41191,
+    "pointing": 28100,
+    "ineqChain": 127,
+    "boxLine": 95,
+    "nakedPair": 53,
+    "hiddenPair": 47,
+    "nakedTriple": 41,
+    "minMaxForcing": 40,
+    "hiddenTriple": 40,
+    "nakedQuad": 40,
+    "hiddenQuad": 40
+   },
+   "records": {},
+   "recordCount": {},
+   "workSum": {}
+  }
+ },
+ {
+  "key": "greaterThan/normal",
+  "seed": 2,
+  "patch": "n6",
+  "wallMs": 4042.1,
+  "regressionHash": "6178ebe3355d8de7",
+  "timings": {
+   "configure": 0.1,
+   "buildModel": 0.2,
+   "fullGrid": 0.8,
+   "extraStructure": 0.2,
+   "dig": 4038.2,
+   "rate": 0.2,
+   "tune": 0.2
+  },
+  "same": {
+   "puzzle": "e40a938c8695d46e",
+   "exact": true,
+   "attempts": 6,
+   "rating": {
+    "level": "normal",
+    "score": 350,
+    "counts": {
+     "nakedSingle": 46,
+     "hiddenSingleBox": 5,
+     "hiddenSingleLine": 5,
+     "pointing": 4,
+     "ineqChain": 9,
+     "nakedPair": 1,
+     "hiddenPair": 1,
+     "nakedTriple": 1
+    }
+   },
+   "work": [
+    {
+     "ratings": 16,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 4,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 4,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 12,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 0,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 13,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 1,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 12,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 0,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 15,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 3,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 3,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 4,
+     "proposals": 0,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": []
+    }
+   ],
+   "digLog": "78867ff89ba66b4f",
+   "warnings": [],
+   "target": 278.0645005684346,
+   "checks": 1347265,
+   "findings": {
+    "alsXz": "5b65987091706390",
+    "boxLine": "a6442caf03a432b2",
+    "forcingChain": "5165898629986bed",
+    "hiddenPair": "00942dd485d3dcb2",
+    "hiddenSingleBox": "a08157944d91f21c",
+    "hiddenSingleLine": "f9f381d142ec62ea",
+    "hiddenTriple": "1a935ce67c0f0cd8",
+    "ineqChain": "0333b56a30a7f39c",
+    "nakedPair": "1ef4ac579a8c793b",
+    "nakedSingle": "1ee69af7d10a942a",
+    "nakedTriple": "f42eb5a44cb49049",
+    "pointing": "9937f3630ff7e3ae",
+    "skyscraper": "ab2daca990199bf1",
+    "twoStringKite": "ccbd123864715a7e",
+    "wxyzWing": "8bf6fabdc9fefc07",
+    "xWing": "d2c70b65ecce524a",
+    "xyChain": "cda5a63071f1da7d",
+    "xyWing": "0044332687bce45c"
+   },
+   "nulls": {
+    "nakedSingle": 196384,
+    "hiddenSingleBox": 114145,
+    "hiddenSingleLine": 100201,
+    "pointing": 71302,
+    "ineqChain": 421,
+    "boxLine": 297,
+    "nakedPair": 150,
+    "hiddenPair": 120,
+    "nakedTriple": 108,
+    "minMaxForcing": 108,
+    "hiddenTriple": 104,
+    "nakedQuad": 104,
+    "hiddenQuad": 104,
+    "xWing": 14,
+    "skyscraper": 12,
+    "twoStringKite": 11,
+    "remotePairs": 11,
+    "simpleColouring": 11,
+    "emptyRectangle": 11,
+    "finnedXWing": 11,
+    "swordfish": 11,
+    "finnedSwordfish": 11,
+    "jellyfish": 11,
+    "xyWing": 9,
+    "xyzWing": 9,
+    "wxyzWing": 7,
+    "wWing": 7,
+    "uniqueRectangle": 7,
+    "bugPlusOne": 7,
+    "xyChain": 6,
+    "forcingChain": 1
+   },
+   "records": {
+    "alsXz": "8ab2ed46cabae20c",
+    "bugPlusOne": "f253b1f42cf95219",
+    "emptyRectangle": "e659358615ec39e1",
+    "finnedSwordfish": "b7af954a54520eed",
+    "finnedXWing": "530777f3313d4d6a",
+    "forcingChain": "59499266cae6503b",
+    "remotePairs": "ea3a896b56e900ac",
+    "skyscraper": "7210b2a2a450bc38",
+    "twoStringKite": "09bc7d262543ff2e",
+    "uniqueRectangle": "7c142a7d4446bf1d",
+    "wxyzWing": "c180eb9baea3ca01",
+    "xyChain": "c78180d4077098e7"
+   },
+   "recordCount": {
+    "skyscraper": 14,
+    "twoStringKite": 12,
+    "remotePairs": 11,
+    "emptyRectangle": 11,
+    "finnedXWing": 11,
+    "finnedSwordfish": 11,
+    "wxyzWing": 9,
+    "uniqueRectangle": 14,
+    "bugPlusOne": 7,
+    "xyChain": 7,
+    "forcingChain": 6,
+    "alsXz": 1
+   },
+   "workSum": {
+    "skyscraper": 481,
+    "twoStringKite": 643,
+    "remotePairs": 44,
+    "emptyRectangle": 261,
+    "finnedXWing": 1868,
+    "finnedSwordfish": 2214,
+    "wxyzWing": 59369,
+    "uniqueRectangle": 0,
+    "bugPlusOne": 0,
+    "xyChain": 4054,
+    "forcingChain": 68176,
+    "alsXz": 10446
+   }
+  }
+ },
+ {
+  "key": "killer/hard",
+  "seed": 3,
+  "patch": "n6",
+  "wallMs": 5708.4,
+  "regressionHash": "c48225dfed2eccdb",
+  "timings": {
+   "configure": 0.5,
+   "buildModel": 0.8,
+   "fullGrid": 1,
+   "extraStructure": 1085,
+   "dig": 4558.4,
+   "rate": 57.6,
+   "tune": 0.3
+  },
+  "same": {
+   "puzzle": "9248025e34c25efd",
+   "exact": false,
+   "attempts": 8,
+   "rating": {
+    "level": "hard",
+    "score": 570,
+    "counts": {
+     "nakedSingle": 49,
+     "hiddenSingleBox": 16,
+     "hiddenSingleLine": 8,
+     "pointing": 8,
+     "cageCombo": 42,
+     "boxLine": 2,
+     "ruleOf45": 6
+    }
+   },
+   "work": [
+    {
+     "ratings": 53,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 41,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 41,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 78,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 66,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 66,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 53,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 41,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 41,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 51,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 39,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 51,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 39,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 52,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 40,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 53,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 41,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 52,
+     "proposals": 32768,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": [
+      {
+       "ratings": 40,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "shallowLimit": 256,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ],
+   "digLog": "627af6a1556ae3e9",
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "target": 657.826988468878,
+   "checks": 2526341,
+   "findings": {
+    "boxLine": "51438205cb4ee9da",
+    "cageCombo": "f6689c28a88f12ba",
+    "cageSplit": "2b14d7422d54a85c",
+    "emptyRectangle": "606efe6f9730bd39",
+    "hiddenPair": "9398192df53589a2",
+    "hiddenSingleBox": "67aa649add7f4f08",
+    "hiddenSingleLine": "a904732c4d325eb9",
+    "hiddenTriple": "36559a93d7a7b13d",
+    "nakedPair": "18157c1d301a7879",
+    "nakedQuad": "bd733b36707d5632",
+    "nakedSingle": "815efe77a562b0dc",
+    "nakedTriple": "0aadebe5037ea715",
+    "pointing": "3109ebd7a414b7bc",
+    "ruleOf45": "a856a3f1dbc79766",
+    "simpleColouring": "0efa038552e38e50",
+    "skyscraper": "9c99ec22b44a233f",
+    "twoStringKite": "88c2a53664ce2b0c"
+   },
+   "nulls": {
+    "nakedSingle": 523860,
+    "hiddenSingleBox": 372551,
+    "hiddenSingleLine": 346256,
+    "pointing": 233021,
+    "cageCombo": 3432,
+    "boxLine": 2382,
+    "nakedPair": 2264,
+    "hiddenPair": 2186,
+    "nakedTriple": 2145,
+    "hiddenTriple": 2120,
+    "ruleOf45": 134,
+    "nakedQuad": 127,
+    "hiddenQuad": 127,
+    "xWing": 127,
+    "skyscraper": 126,
+    "twoStringKite": 123,
+    "remotePairs": 123,
+    "simpleColouring": 103,
+    "emptyRectangle": 101,
+    "finnedXWing": 101,
+    "swordfish": 101,
+    "finnedSwordfish": 101,
+    "cageSplit": 93,
+    "jellyfish": 93
+   },
+   "records": {
+    "emptyRectangle": "1c7f4d5a6545c30e",
+    "finnedSwordfish": "577aba9aa1f4336e",
+    "finnedXWing": "3085ca1ec937a557",
+    "remotePairs": "3ac7299114952347",
+    "skyscraper": "b18dc9ee8da20a9e",
+    "twoStringKite": "e951eda1fb7776dc"
+   },
+   "recordCount": {
+    "skyscraper": 127,
+    "twoStringKite": 126,
+    "remotePairs": 123,
+    "emptyRectangle": 103,
+    "finnedXWing": 101,
+    "finnedSwordfish": 101
+   },
+   "workSum": {
+    "skyscraper": 652,
+    "twoStringKite": 1127,
+    "remotePairs": 606,
+    "emptyRectangle": 48,
+    "finnedXWing": 15110,
+    "finnedSwordfish": 31240
+   }
+  }
+ },
+ {
+  "key": "classic9/nightmare",
+  "seed": 1,
+  "patch": "n6",
+  "wallMs": 279.6,
+  "regressionHash": "af8cc1903dae114c",
+  "timings": {
+   "configure": 0.1,
+   "buildModel": 0.5,
+   "fullGrid": 0.2,
+   "extraStructure": 0,
+   "dig": 264.3,
+   "rate": 14.1,
+   "tune": 0
+  },
+  "same": {
+   "puzzle": "b37bea0931b3b672",
+   "exact": true,
+   "attempts": 1,
+   "rating": {
+    "level": "nightmare",
+    "score": 2202,
+    "counts": {
+     "nakedSingle": 48,
+     "hiddenSingleBox": 4,
+     "hiddenSingleLine": 1,
+     "pointing": 3,
+     "boxLine": 3,
+     "nakedPair": 2,
+     "xWing": 1,
+     "twoStringKite": 1,
+     "wxyzWing": 2,
+     "uniqueRectangle": 1,
+     "xyChain": 2,
+     "forcingChain": 1,
+     "alsXz": 1
+    }
+   },
+   "work": [
+    {
+     "ratings": 4,
+     "proposals": 0,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": []
+    }
+   ],
+   "digLog": "e9e4a60a4288b53f",
+   "warnings": [],
+   "target": 1701.6963243484497,
+   "checks": 79802,
+   "findings": {
+    "alsXz": "0b744cc6657ee8a0",
+    "boxLine": "362938d4b4eee09d",
+    "emptyRectangle": "89e1ba1ef436d029",
+    "finnedXWing": "f2daf5810bdc3a8c",
+    "forcingChain": "8134ccee0d8bf809",
+    "forcingChainLong": "e25d80bf83ff48bb",
+    "hiddenPair": "4a6d83ff035e70fa",
+    "hiddenSingleBox": "ffe0e65c6230dcb4",
+    "hiddenSingleLine": "29ae6a99287ca282",
+    "nakedPair": "dcc6bbdf073891c8",
+    "nakedSingle": "ab53e14be6361fc2",
+    "nakedTriple": "ba8f21e1dc555260",
+    "nishio": "e41361716941b550",
+    "pointing": "b22d4d449b5231a1",
+    "simpleColouring": "22d37886745bf1c7",
+    "skyscraper": "8e3d541b00b10050",
+    "twoStringKite": "e96c36c1113d2343",
+    "uniqueRectangle": "b5b7289a6c2a4868",
+    "wWing": "d24ff330fc952b9d",
+    "wxyzWing": "3f237462e5b9212a",
+    "xWing": "589867055923afb7",
+    "xyChain": "4fe27680f760ee15",
+    "xyWing": "c7a4fb1806cb9ae0",
+    "xyzWing": "df4aace79459fa01"
+   },
+   "nulls": {
+    "nakedSingle": 649,
+    "hiddenSingleBox": 279,
+    "hiddenSingleLine": 225,
+    "pointing": 177,
+    "boxLine": 167,
+    "nakedPair": 144,
+    "hiddenPair": 133,
+    "nakedTriple": 132,
+    "hiddenTriple": 132,
+    "nakedQuad": 132,
+    "hiddenQuad": 132,
+    "xWing": 125,
+    "skyscraper": 122,
+    "twoStringKite": 113,
+    "remotePairs": 113,
+    "simpleColouring": 111,
+    "emptyRectangle": 110,
+    "finnedXWing": 106,
+    "swordfish": 106,
+    "finnedSwordfish": 106,
+    "jellyfish": 106,
+    "xyWing": 104,
+    "xyzWing": 100,
+    "wxyzWing": 89,
+    "wWing": 85,
+    "xyChain": 77,
+    "forcingChain": 61,
+    "alsXz": 55,
+    "sueDeCoq": 55,
+    "forcingChainLong": 44,
+    "nishio": 27,
+    "uniqueRectangle": 4,
+    "bugPlusOne": 4
+   },
+   "records": {
+    "alsXz": "e7343326546ed0d6",
+    "bugPlusOne": "daabc21e5a5bcdf0",
+    "emptyRectangle": "b5daf53f9172a920",
+    "finnedSwordfish": "972a9835c47062b2",
+    "finnedXWing": "a514700e5fb8e3cd",
+    "forcingChain": "8dae830f3741dd23",
+    "forcingChainLong": "88c31aa43e469c9e",
+    "nishio": "bfd2cb96add0113b",
+    "remotePairs": "189a4c19760a3bdf",
+    "skyscraper": "4f932a7f666a2be4",
+    "sueDeCoq": "59b111c328ee3bb9",
+    "twoStringKite": "f368373114c20eca",
+    "uniqueRectangle": "fcc8f342246afe35",
+    "wxyzWing": "d2577e467ce5a3d4",
+    "xyChain": "4bf3b9361234522c"
+   },
+   "recordCount": {
+    "skyscraper": 125,
+    "twoStringKite": 122,
+    "remotePairs": 113,
+    "emptyRectangle": 111,
+    "finnedXWing": 110,
+    "finnedSwordfish": 106,
+    "wxyzWing": 100,
+    "xyChain": 84,
+    "forcingChain": 77,
+    "alsXz": 61,
+    "sueDeCoq": 55,
+    "forcingChainLong": 55,
+    "nishio": 44,
+    "uniqueRectangle": 9,
+    "bugPlusOne": 4
+   },
+   "workSum": {
+    "skyscraper": 5141,
+    "twoStringKite": 7180,
+    "remotePairs": 382,
+    "emptyRectangle": 6344,
+    "finnedXWing": 13006,
+    "finnedSwordfish": 14240,
+    "wxyzWing": 797159,
+    "xyChain": 104469,
+    "forcingChain": 728158,
+    "alsXz": 1367436,
+    "sueDeCoq": 84718,
+    "forcingChainLong": 1019382,
+    "nishio": 2278,
+    "uniqueRectangle": 52,
+    "bugPlusOne": 0
+   }
+  }
+ },
+ {
+  "key": "jigsaw9/master",
+  "seed": 21,
+  "patch": "n6",
+  "wallMs": 492.5,
+  "regressionHash": "693948643a17b428",
+  "timings": {
+   "configure": 0.1,
+   "buildModel": 10.9,
+   "fullGrid": 0.7,
+   "extraStructure": 0,
+   "dig": 459.3,
+   "rate": 21,
+   "tune": 0
+  },
+  "same": {
+   "puzzle": "9d0f4a062eed6df7",
+   "exact": true,
+   "attempts": 1,
+   "rating": {
+    "level": "master",
+    "score": 1267,
+    "counts": {
+     "nakedSingle": 38,
+     "hiddenSingleBox": 12,
+     "hiddenSingleLine": 5,
+     "pointing": 8,
+     "boxLine": 6,
+     "hiddenPair": 2,
+     "nakedTriple": 1,
+     "wWing": 1
+    }
+   },
+   "work": [
+    {
+     "ratings": 5,
+     "proposals": 0,
+     "maxRatings": 1024,
+     "maxProposals": 32768,
+     "localSearches": []
+    }
+   ],
+   "digLog": "0f37f198c7e99dc0",
+   "warnings": [],
+   "target": 1080.7752994587645,
+   "checks": 134145,
+   "findings": {
+    "boxLine": "f7def4bf7fac8265",
+    "emptyRectangle": "b22c862aefdbf6d9",
+    "finnedSwordfish": "21a47e75f36b2d0d",
+    "finnedXWing": "e85d1d2bbc011764",
+    "forcingChain": "bcbc75ec2caaed72",
+    "hiddenPair": "36eecba74eb8e7ed",
+    "hiddenSingleBox": "d020b9d9beecc4b8",
+    "hiddenSingleLine": "f99cd06a07477cea",
+    "hiddenTriple": "b787ad5cfadfb281",
+    "lawOfLeftovers": "8fa0ff535f215dc1",
+    "nakedPair": "f5deb4d0914af144",
+    "nakedQuad": "d6865120b640b688",
+    "nakedSingle": "48df802e3b615474",
+    "nakedTriple": "f286bab31963c2be",
+    "pointing": "20f1ef089d7a1d6f",
+    "remotePairs": "522ab09f55fe183c",
+    "simpleColouring": "827746702d56784d",
+    "skyscraper": "d5f502a9c52f0739",
+    "twoStringKite": "809808d99d6804fe",
+    "wWing": "0b24d1067bcb4d84",
+    "wxyzWing": "954a3e76678feae8",
+    "xWing": "ba6ea44638386b02",
+    "xyChain": "8a25d4f9a2d1aefa",
+    "xyWing": "549768ded7286a23",
+    "xyzWing": "dcf258f3350dcc7b"
+   },
+   "nulls": {
+    "nakedSingle": 4927,
+    "hiddenSingleBox": 2446,
+    "hiddenSingleLine": 1691,
+    "pointing": 847,
+    "boxLine": 498,
+    "nakedPair": 445,
+    "hiddenPair": 399,
+    "nakedTriple": 381,
+    "lawOfLeftovers": 331,
+    "hiddenTriple": 327,
+    "nakedQuad": 326,
+    "hiddenQuad": 326,
+    "xWing": 322,
+    "skyscraper": 296,
+    "twoStringKite": 237,
+    "remotePairs": 229,
+    "simpleColouring": 180,
+    "emptyRectangle": 166,
+    "finnedXWing": 154,
+    "swordfish": 154,
+    "finnedSwordfish": 136,
+    "jellyfish": 136,
+    "xyWing": 124,
+    "xyzWing": 119,
+    "wxyzWing": 112,
+    "wWing": 102,
+    "xyChain": 89,
+    "forcingChain": 46
+   },
+   "records": {
+    "emptyRectangle": "556c56aeb63a6444",
+    "finnedSwordfish": "4d40537cbb91c8b9",
+    "finnedXWing": "59b5094c38bb7b1c",
+    "forcingChain": "eb1cb7ab9cb7a3ea",
+    "lawOfLeftovers": "d57d9192be164eac",
+    "remotePairs": "1a75ff983847f7a7",
+    "skyscraper": "10efc0a339f27e0b",
+    "twoStringKite": "6e2aed58741407dc",
+    "wxyzWing": "7970a061fd299ce5",
+    "xyChain": "08dc78a40d461bd7"
+   },
+   "recordCount": {
+    "lawOfLeftovers": 381,
+    "skyscraper": 322,
+    "twoStringKite": 296,
+    "remotePairs": 237,
+    "emptyRectangle": 180,
+    "finnedXWing": 166,
+    "finnedSwordfish": 154,
+    "wxyzWing": 119,
+    "xyChain": 102,
+    "forcingChain": 89
+   },
+   "workSum": {
+    "lawOfLeftovers": 1337635,
+    "skyscraper": 9977,
+    "twoStringKite": 12856,
+    "remotePairs": 972,
+    "emptyRectangle": 6350,
+    "finnedXWing": 25974,
+    "finnedSwordfish": 30666,
+    "wxyzWing": 653013,
+    "xyChain": 84060,
+    "forcingChain": 739354
+   }
+  }
+ }
+]

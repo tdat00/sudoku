@@ -621,7 +621,7 @@
         function wireOf(result) { return structuredClone(P.toWire(result)); }
         [true, false].forEach(function (flag) {
           var wire = wireOf(Object.assign({}, made, { exact: flag }));
-          expect(wire.v).toBe(1);
+          expect(wire.v).toBe(2);
           expect(wire.exact).toBe(flag);
           expect(P.fromWire(wire).exact).toBe(flag);
         });
@@ -630,9 +630,11 @@
         delete bare.exact;
         expect(wireOf(bare).exact).toBe(false);
         expect(P.fromWire(wireOf(bare)).exact).toBe(false);
-        // A wire written before the flag (a cached entry) decodes as false, even when the level names match.
-        var old = wireOf(Object.assign({}, made, { exact: true }));
+        // A version-1 wire written before the flag (a cached entry) decodes as false, even when the level names match.
+        var old = Object.assign(wireOf(Object.assign({}, made, { exact: true })), { v: 1 });
         delete old.exact;
+        delete old.generatorVersion;
+        delete old.timed;
         var rebuilt = P.fromWire(old);
         expect(rebuilt.rating.level).toBe(rebuilt.config.difficulty);
         expect(rebuilt.exact).toBe(false);
@@ -728,7 +730,7 @@
         [812.5, 0, -3, null].forEach(function (value) {
           var source = Object.assign({}, made, { target: value });
           var wire = wireOf(source);
-          expect(wire.v).toBe(1);
+          expect(wire.v).toBe(2);
           expect(wire.target).toBe(value);
           expect(P.fromWire(wire).target).toBe(value);
           // a number is a copy: a later change of the source or of a rebuilt result reaches no other
@@ -1242,6 +1244,669 @@
     });
   });
 
+  describe('SG.workerClient: checkpoints (T19b)', function () {
+    var CONFIG = { variantId: 'classic4', difficulty: 'veryEasy', seed: 5, trace: 'off' };
+
+    function at(attempt, sourceRank, ordinal) {
+      return { attempt: attempt, sourceRank: sourceRank, ordinal: ordinal };
+    }
+
+    function valid(session, config, quality, origin, wire) {
+      return {
+        type: 'checkpoint',
+        session: session,
+        request: P.requestIdentity(config),
+        generatorVersion: P.GENERATOR_VERSION,
+        wireVersion: P.WIRE_VERSION,
+        origin: origin,
+        quality: quality,
+        result: structuredClone(wire || classic4Wire())
+      };
+    }
+
+    /** A running generation of `config` on a fake worker that answered the handshake. */
+    function begin(config) {
+      var client = makeClient();
+      var run = { client: client, outcome: null };
+      run.promise = client.generate(config, null).then(function (r) {
+        run.outcome = { ok: true, value: r };
+      }, function (err) {
+        run.outcome = { ok: false, value: err };
+      });
+      return until(function () { return client.factory.made[0].ofType('generate').length === 1; })
+        .then(function () {
+          run.session = client.factory.made[0].ofType('generate')[0].session;
+          run.say = client.factory.made[0].say;
+          return run;
+        });
+    }
+
+    /** Runs `body(calls)` with `P.compareCheckpoints` spied; `calls` lists `{ a, b }`, the arguments. */
+    function spied(body) {
+      var original = P.compareCheckpoints;
+      var calls = [];
+      P.compareCheckpoints = function (a, b) {
+        calls.push({ a: a, b: b });
+        return original(a, b);
+      };
+      return Promise.resolve().then(function () { return body(calls); }).then(function (value) {
+        P.compareCheckpoints = original;
+        return value;
+      }, function (err) {
+        P.compareCheckpoints = original;
+        throw err;
+      });
+    }
+
+    function sentinelOf(run, config, calls) {
+      var before = calls.length;
+      run.say(valid(run.session, config, 9, at(1, 0, 3)));
+      expect(calls).toHaveLength(before + 1);
+      return calls[before];
+    }
+
+    function finish(run) {
+      expect(run.outcome).toBeNull();
+      expect(run.client.cancel()).toBe(true);
+      return run.promise.then(function () {
+        expectCode(run.outcome.value, 'budget.cancelled');
+        run.client.dispose();
+      });
+    }
+
+    it('the client keeps the best valid checkpoint', function () {
+      return spied(function (calls) {
+        return begin(CONFIG).then(function (run) {
+          run.say(valid(run.session, CONFIG, 5, at(1, 0, 1)));
+          run.say(valid(run.session, CONFIG, 3, at(1, 0, 2)));
+          expect(calls).toHaveLength(1);
+          expect(calls[0].a.quality).toBe(3);
+          expect(calls[0].b.quality).toBe(5);
+          var last = sentinelOf(run, CONFIG, calls);
+          expect(last.a.quality).toBe(9);
+          expect(last.b.quality).toBe(3);
+          return finish(run);
+        });
+      });
+    });
+
+    it('arrival order does not matter', function () {
+      var orders = [[[5, 1], [3, 2]], [[3, 2], [5, 1]]];
+      return orders.reduce(function (chain, order) {
+        return chain.then(function () {
+          return spied(function (calls) {
+            return begin(CONFIG).then(function (run) {
+              order.forEach(function (pair) {
+                run.say(valid(run.session, CONFIG, pair[0], at(1, 0, pair[1])));
+              });
+              expect(sentinelOf(run, CONFIG, calls).b.quality).toBe(3);
+              return finish(run);
+            });
+          });
+        });
+      }, Promise.resolve());
+    });
+
+    var BAD = [
+      ['another session', function (m) { m.session += 1; }],
+      ['another request', function (m) { m.request = P.requestIdentity(Object.assign({}, CONFIG, { seed: 6 })); }],
+      ['generatorVersion 1', function (m) { m.generatorVersion = 1; }],
+      ['inner generatorVersion 1', function (m) { m.result.generatorVersion = 1; }],
+      ['timed result', function (m) { m.result.timed = true; }],
+      ['exact deleted', function (m) { delete m.result.exact; }],
+      ['model deleted', function (m) { delete m.result.model; }],
+      ['givens cut', function (m) { m.result.givens = m.result.givens.slice(0, 15); }],
+      ['sourceRank 3', function (m) { m.origin.sourceRank = 3; }],
+      ['attempt 0', function (m) { m.origin.attempt = 0; }],
+      ['quality NaN', function (m) { m.quality = NaN; }]
+    ];
+
+    var BAD_WITH_SAME_REQUEST = [
+      ['config difficulty', function (m) { m.result.config.difficulty = 'easy'; }],
+      ['config maxAttempts', function (m) { m.result.config.maxAttempts = 3; }],
+      ['config deleted', function (m) { delete m.result.config; }],
+      ['givens deleted', function (m) { delete m.result.givens; }],
+      ['givens as a plain array', function (m) { m.result.givens = Array.from(m.result.givens); }],
+      ['ordinal above the sample tries', function (m) { m.origin.ordinal = 13; }],
+      ['ordinal of the structure source', function (m) { m.origin.sourceRank = 2; m.origin.ordinal = 2; }],
+      ['origin null', function (m) { m.origin = null; }],
+      ['result deleted', function (m) { delete m.result; }],
+      ['wireVersion 1', function (m) { m.wireVersion = 1; }],
+      ['seed of another request', function (m) { m.result.seed = 6; m.result.config.seed = 6; }],
+      ['solution damaged', function (m) { m.result.solution[0] = m.result.solution[0] % 4 + 1; }],
+      ['a given that differs', function (m) {
+        var i = m.result.givens.findIndex(function (v) { return v !== 0; });
+        m.result.givens[i] = m.result.solution[i] % 4 + 1;
+      }],
+      ['rating without a level', function (m) { delete m.result.rating.level; }]
+    ];
+
+    function ignoresEach(list) {
+      return spied(function (calls) {
+        return begin(CONFIG).then(function (run) {
+          run.say(valid(run.session, CONFIG, 3, at(1, 0, 2)));
+          list.forEach(function (bad) {
+            var message = valid(run.session, CONFIG, 1, at(1, 0, 1));
+            bad[1](message);
+            run.say(message);
+          });
+          expect(calls).toHaveLength(0);
+          expect(sentinelOf(run, CONFIG, calls).b.quality).toBe(3);
+          return finish(run);
+        });
+      });
+    }
+
+    it('a bad checkpoint is ignored and keeps the good one', function () {
+      return ignoresEach(BAD);
+    });
+
+    it('a matching request string does not admit another configuration or damaged data', function () {
+      return ignoresEach(BAD_WITH_SAME_REQUEST);
+    });
+
+    it('numeric seeds are compared after normalization', function () {
+      var seeds = [-1, 4294967303];
+      return seeds.reduce(function (chain, seed) {
+        return chain.then(function () {
+          var config = Object.assign({}, CONFIG, { seed: seed });
+          var wire = P.toWire(P.run(config, null));
+          return spied(function (calls) {
+            return begin(config).then(function (run) {
+              run.say(valid(run.session, config, 4, at(1, 0, 1), wire));
+              run.say(valid(run.session, config, 9, at(1, 0, 2), wire));
+              expect(calls).toHaveLength(1);
+              expect(calls[0].b.quality).toBe(4);
+              return finish(run);
+            });
+          });
+        });
+      }, Promise.resolve());
+    });
+
+    it('a seed that was not supplied is only checked to be a uint32', function () {
+      var config = { variantId: 'classic4', difficulty: 'veryEasy', trace: 'off' };
+      return spied(function (calls) {
+        return begin(config).then(function (run) {
+          run.say(valid(run.session, config, 3, at(1, 0, 1)));
+          run.say(valid(run.session, config, 9, at(1, 0, 2)));
+          expect(calls).toHaveLength(1);
+          var wrong = valid(run.session, config, 1, at(1, 0, 1));
+          wrong.result.seed = 1.5;
+          wrong.result.config.seed = 1.5;
+          run.say(wrong);
+          expect(calls).toHaveLength(1);
+          return finish(run);
+        });
+      });
+    });
+
+    it('the main-thread lane keeps checkpoints by the same rule', function () {
+      var configs = [
+        { variantId: 'classic9', difficulty: 'hard', seed: 7, trace: 'off' },
+        { variantId: 'classic9', difficulty: 'master', seed: 15, trace: 'off' }
+      ];
+      var compared = 0;
+      return configs.reduce(function (chain, c) {
+        return chain.then(function () {
+          var client = CLIENT.create({
+            forceMode: 'main', chunkMs: 0, yieldFn: function () { return Promise.resolve(); }
+          });
+          return spied(function (calls) {
+            return client.generate(c, null).then(function (result) {
+              calls.forEach(function (call) {
+                [call.a, call.b].forEach(function (cp) {
+                  expect(typeof cp.quality).toBe('number');
+                  expect(typeof cp.origin.attempt).toBe('number');
+                  expect(cp.result.model.cellCount).toBe(81);
+                  expect(Object.prototype.toString.call(cp.result.givens)).toBe('[object Int32Array]');
+                });
+              });
+              compared += calls.length;
+              expectSameResult(result, runSync(c).result);
+              client.dispose();
+            });
+          });
+        });
+      }, Promise.resolve()).then(function () {
+        expect(compared).toBeGreaterThan(0);
+      });
+    }, SLOW);
+  });
+
+  // A clock and timers that the test moves by hand (the injectable `now`, `setTimer` and `clearTimer`).
+  function fakeTime() {
+    var now = 0;
+    var nextId = 1;
+    var live = [];
+    var time = {
+      cleared: [],
+      now: function () { return now; },
+      set: function (ms) { now = ms; },
+      setTimer: function (fn, ms) {
+        var timer = { id: nextId++, fn: fn, at: now + ms };
+        live.push(timer);
+        return timer.id;
+      },
+      clearTimer: function (id) {
+        time.cleared.push(id);
+        live = live.filter(function (t) { return t.id !== id; });
+      },
+      pending: function () { return live.length; },
+      fire: function (ms) {
+        now = ms;
+        var due = live.filter(function (t) { return t.at <= now; });
+        live = live.filter(function (t) { return t.at > now; });
+        due.forEach(function (t) { t.fn(); });
+      }
+    };
+    return time;
+  }
+
+  describe('worker client: the request-wall deadline (T20a)', function () {
+    var CONFIG = { variantId: 'classic4', difficulty: 'veryEasy', seed: 5, trace: 'off' };
+    var DEADLINE = 120000;
+    var fullResult = null;
+
+    function at(attempt, sourceRank, ordinal) {
+      return { attempt: attempt, sourceRank: sourceRank, ordinal: ordinal };
+    }
+
+    function cp(quality, origin, extra) {
+      return Object.assign({ quality: quality, origin: origin, exact: true, warnings: [] }, extra);
+    }
+
+    function wireMessage(session, c) {
+      var wire = structuredClone(classic4Wire());
+      wire.exact = c.exact;
+      wire.warnings = c.warnings;
+      return {
+        type: 'checkpoint',
+        session: session,
+        request: P.requestIdentity(CONFIG),
+        generatorVersion: P.GENERATOR_VERSION,
+        wireVersion: P.WIRE_VERSION,
+        origin: c.origin,
+        quality: c.quality,
+        result: wire
+      };
+    }
+
+    function resultOf(c) {
+      if (fullResult === null) fullResult = P.run(CONFIG, null);
+      return Object.assign({}, fullResult, { exact: c.exact, warnings: c.warnings });
+    }
+
+    /** The stand-in for `SG.pipeline.runSteps` of the main lane: the test feeds it checkpoints or an error. */
+    function* fakeSteps(run, options) {
+      try {
+        for (;;) {
+          while (run.queue.length > 0) {
+            var c = run.queue.shift();
+            options.onCheckpoint({ quality: c.quality, origin: c.origin, result: resultOf(c) });
+          }
+          if (run.failure !== null) {
+            var failure = run.failure;
+            run.failure = null;
+            if (failure.at !== undefined) run.time.set(failure.at);
+            throw failure.error;
+          }
+          yield;
+        }
+      } finally {
+        run.returned = true;
+      }
+    }
+
+    /**
+     * A generation of CONFIG in a mode ('worker': the suite's fake worker; 'main': `forceMode: 'main'`
+     * with a replaced `SG.pipeline.runSteps`) on the fake clock. `run.end()` puts everything back.
+     */
+    function newRun(mode, extra) {
+      var time = fakeTime();
+      var options = Object.assign({
+        now: time.now, setTimer: time.setTimer, clearTimer: time.clearTimer
+      }, extra);
+      var run = {
+        mode: mode, time: time, outcome: null, queue: [], failure: null, returned: false, gates: [],
+        original: null
+      };
+      function record(promise) {
+        return promise.then(function (value) {
+          run.outcome = { ok: true, value: value };
+        }, function (err) {
+          run.outcome = { ok: false, value: err };
+        });
+      }
+      if (mode === 'worker') {
+        run.client = makeClient(options);
+        run.promise = record(run.client.generate(CONFIG, null));
+        run.whenReady = function () {
+          return until(function () { return run.client.factory.made[0].ofType('generate').length === 1; })
+            .then(function () {
+              run.worker = run.client.factory.made[0];
+              run.session = run.worker.ofType('generate')[0].session;
+              return run;
+            });
+        };
+        run.checkpoint = function (list) {
+          list.forEach(function (c) { run.worker.say(wireMessage(run.session, c)); });
+          return Promise.resolve();
+        };
+        run.fail = function (code, args, when) {
+          if (when !== undefined) time.set(when);
+          run.worker.say({ type: 'error', session: run.session, error: { code: code, i18nArgs: args } });
+          return Promise.resolve();
+        };
+        run.stopped = function () {
+          expect(run.worker.ofType('cancel')).toEqual([{ type: 'cancel', session: run.session }]);
+        };
+      } else {
+        run.original = P.runSteps;
+        P.runSteps = function (config, onEvent, budget, stepOptions) { return fakeSteps(run, stepOptions); };
+        run.client = CLIENT.create(Object.assign({
+          forceMode: 'main',
+          chunkMs: 0,
+          yieldFn: function () { return new Promise(function (resolve) { run.gates.push(resolve); }); }
+        }, options));
+        run.promise = record(run.client.generate(CONFIG, null));
+        run.whenReady = function () {
+          return until(function () { return run.gates.length === 1; }).then(function () { return run; });
+        };
+        // Lets the next slice run (it flushes the queue and the failure) and waits for the one after it.
+        run.advance = function () {
+          var n = run.gates.length;
+          run.gates[n - 1]();
+          return until(function () { return run.gates.length === n + 1 || run.outcome !== null; });
+        };
+        run.checkpoint = function (list) {
+          run.queue = run.queue.concat(list);
+          return run.advance();
+        };
+        run.fail = function (code, args, when) {
+          run.failure = { error: new SG.errors.GenerationError(code, args), at: when };
+          return run.advance();
+        };
+        run.stopped = function () { expect(run.returned).toBe(true); };
+      }
+      run.end = function () {
+        if (run.original !== null) P.runSteps = run.original;
+        run.gates.forEach(function (gate) { gate(); });
+        run.client.dispose();
+      };
+      return run;
+    }
+
+    async function withRun(mode, extra, body) {
+      var run = newRun(mode, extra);
+      try {
+        await run.whenReady();
+        return await body(run);
+      } finally {
+        run.end();
+      }
+    }
+
+    function eachMode(body) {
+      return ['worker', 'main'].reduce(function (chain, mode) {
+        return chain.then(function () { return body(mode); });
+      }, Promise.resolve());
+    }
+
+    function expectFailure(run, code) {
+      expect(run.outcome.ok).toBe(false);
+      return expectCode(run.outcome.value, code);
+    }
+
+    it('a checkpoint before the deadline is returned timed (both modes)', function () {
+      return eachMode(function (mode) {
+        return [true, false].reduce(function (chain, exact) {
+          return chain.then(function () {
+            return withRun(mode, {}, async function (run) {
+              await run.checkpoint([cp(5, at(1, 0, 1), { exact: exact, warnings: ['kept'] })]);
+              expect(run.outcome).toBeNull();
+              run.time.fire(DEADLINE);
+              await run.promise;
+              expect(run.outcome.ok).toBe(true);
+              var result = run.outcome.value;
+              expect(result.timed).toBe(true);
+              expect(result.exact).toBe(exact);
+              expect(result.warnings).toEqual(['generation.timed', 'kept']);
+              expect(result.seed).toBe(5);
+              expect(result.givens.length).toBe(16);
+              run.stopped();
+              expect(run.time.cleared).toHaveLength(1);
+              expect(run.time.pending()).toBe(0);
+            });
+          });
+        }, Promise.resolve());
+      });
+    });
+
+    it('no checkpoint gives the failure (both modes)', function () {
+      return eachMode(function (mode) {
+        return withRun(mode, {}, async function (run) {
+          run.time.fire(DEADLINE);
+          await run.promise;
+          var err = expectFailure(run, 'budget.exceeded');
+          expect(err.i18nArgs.reason).toBe('time');
+          run.stopped();
+        });
+      });
+    });
+
+    it('the best by the comparator, not by arrival (both modes)', function () {
+      var keeper = cp(5, at(1, 1, 3), { warnings: ['keeper'] });
+      var sample = cp(5, at(1, 0, 4), { warnings: ['sample'] });
+      return eachMode(function (mode) {
+        return [[keeper, sample], [sample, keeper]].reduce(function (chain, order) {
+          return chain.then(function () {
+            return withRun(mode, {}, async function (run) {
+              await run.checkpoint([order[0]]);
+              await run.checkpoint([order[1]]);
+              run.time.fire(DEADLINE);
+              await run.promise;
+              expect(run.outcome.ok).toBe(true);
+              expect(run.outcome.value.warnings).toEqual(['generation.timed', 'sample']);
+            });
+          });
+        }, Promise.resolve());
+      });
+    });
+
+    it('nothing after the latch replaces the answer, and a timed result is never cached', async function () {
+      var factory = createFactory();
+      var time = fakeTime();
+      var client = CLIENT.create({
+        workerFactory: factory, readyTimeoutMs: 40, killAfterMs: 5000,
+        now: time.now, setTimer: time.setTimer, clearTimer: time.clearTimer
+      });
+      var app = {
+        client: client,
+        on: function () { return function () {}; },
+        getStore: function () { return { get: function () { return SG.store.defaults(); } }; },
+        getClient: function () { return app.client; },
+        setClient: function (next) { app.client = next; }
+      };
+      var before = SG.cache.stats().count;
+      try {
+        expect(SG.cache.init(app)).toBe(true);
+        var promise = app.client.generate(CONFIG, null);
+        await until(function () { return factory.made.length === 1 &&
+          factory.made[0].ofType('generate').length === 1; });
+        var w = factory.made[0];
+        var session = w.ofType('generate')[0].session;
+        w.say(wireMessage(session, cp(5, at(1, 0, 1), { warnings: ['first'] })));
+        time.fire(DEADLINE);
+        var timed = await promise;
+        expect(timed.warnings).toEqual(['generation.timed', 'first']);
+        w.say(wireMessage(session, cp(1, at(1, 0, 1), { warnings: ['better'] })));
+        w.say({ type: 'done', session: session, result: classic4Wire() });
+        w.say({ type: 'cancelled', session: session });
+        await sleep(30);
+        expect(timed.warnings).toEqual(['generation.timed', 'first']);
+        expect(timed.timed).toBe(true);
+        expect(SG.cache.stats().count).toBe(before);
+        var again = app.client.generate(CONFIG, null);
+        await until(function () { return w.ofType('generate').length === 2; });
+        w.say({ type: 'done', session: w.ofType('generate')[1].session, result: classic4Wire() });
+        expect((await again).timed).toBe(false);
+        await sleep(30);
+        expect(SG.cache.stats().count).toBe(before + 1);
+      } finally {
+        SG.cache.clear();
+        SG.cache.destroy();
+        client.dispose();
+      }
+    });
+
+    it('cancellation and other errors stay what they are (both modes)', function () {
+      var cases = [
+        ['cancel', function (run) { expect(run.client.cancel()).toBe(true); return Promise.resolve(); },
+          'budget.cancelled'],
+        ['error', function (run) { return run.fail('digger.noRatedPuzzle', {}); }, 'digger.noRatedPuzzle'],
+        ['nodes', function (run) { return run.fail('budget.exceeded', { reason: 'nodes' }); },
+          'budget.exceeded']
+      ];
+      return eachMode(function (mode) {
+        return cases.reduce(function (chain, c) {
+          return chain.then(function () {
+            return withRun(mode, {}, async function (run) {
+              await run.checkpoint([cp(5, at(1, 0, 1))]);
+              await c[1](run);
+              await run.promise;
+              var err = expectFailure(run, c[2]);
+              if (c[0] === 'nodes') expect(err.i18nArgs.reason).toBe('nodes');
+              expect(run.time.pending()).toBe(0);
+            });
+          });
+        }, Promise.resolve());
+      });
+    });
+
+    it('a time error before the deadline is an error', function () {
+      return withRun('worker', {}, async function (run) {
+        await run.checkpoint([cp(5, at(1, 0, 1))]);
+        await run.fail('budget.exceeded', { reason: 'time' }, 60000);
+        await run.promise;
+        var err = expectFailure(run, 'budget.exceeded');
+        expect(err.i18nArgs.reason).toBe('time');
+        expect(run.time.pending()).toBe(0);
+      });
+    });
+
+    it('at the deadline a time error is the deadline and another error stays an error (both modes)',
+      function () {
+        return eachMode(function (mode) {
+          return withRun(mode, {}, async function (run) {
+            await run.checkpoint([cp(5, at(1, 0, 1), { warnings: ['kept'] })]);
+            await run.fail('budget.exceeded', { reason: 'time' }, DEADLINE);
+            await run.promise;
+            expect(run.outcome.ok).toBe(true);
+            expect(run.outcome.value.timed).toBe(true);
+            expect(run.outcome.value.warnings).toEqual(['generation.timed', 'kept']);
+          }).then(function () {
+            return withRun(mode, {}, async function (run) {
+              await run.checkpoint([cp(5, at(1, 0, 1))]);
+              await run.fail('digger.noRatedPuzzle', {}, DEADLINE);
+              await run.promise;
+              expectFailure(run, 'digger.noRatedPuzzle');
+            });
+          }).then(function () {
+            return withRun(mode, {}, async function (run) {
+              await run.fail('budget.exceeded', { reason: 'time' }, DEADLINE);
+              await run.promise;
+              expect(expectFailure(run, 'budget.exceeded').i18nArgs.reason).toBe('time');
+            });
+          });
+        });
+      });
+
+    it('a cancel message and the deadline', function () {
+      return withRun('worker', {}, async function (run) {
+        await run.checkpoint([cp(5, at(1, 0, 1))]);
+        run.time.set(DEADLINE - 1);
+        expect(run.client.cancel()).toBe(true);
+        run.time.fire(DEADLINE);
+        await run.promise;
+        expectFailure(run, 'budget.cancelled');
+        expect(run.time.cleared).toHaveLength(1);
+        expect(run.time.pending()).toBe(0);
+        run.stopped();
+      });
+    });
+
+    it('the deadline counts waiting and startup time', async function () {
+      var run = newRun('worker', { factory: { pong: false }, readyTimeoutMs: 200000 });
+      try {
+        var w = run.client.factory.made[0];
+        run.time.set(119000);
+        w.say({ type: 'pong', id: w.ofType('ping')[0].id, ok: true });
+        await run.whenReady();
+        run.time.set(119500);
+        await run.checkpoint([cp(5, at(1, 0, 1), { warnings: ['kept'] })]);
+        run.time.fire(DEADLINE);
+        await run.promise;
+        expect(run.outcome.ok).toBe(true);
+        expect(run.outcome.value.timed).toBe(true);
+        expect(run.outcome.value.warnings).toEqual(['generation.timed', 'kept']);
+      } finally {
+        run.end();
+      }
+    });
+
+    it('a deadline while waiting for readiness prevents the dispatch', async function () {
+      var run = newRun('worker', { factory: { pong: false }, readyTimeoutMs: 200000 });
+      try {
+        var w = run.client.factory.made[0];
+        run.time.fire(DEADLINE);
+        await run.promise;
+        var err = expectFailure(run, 'budget.exceeded');
+        expect(err.i18nArgs.reason).toBe('time');
+        w.say({ type: 'pong', id: w.ofType('ping')[0].id, ok: true });
+        await sleep(30);
+        expect(w.ofType('generate')).toHaveLength(0);
+        expect(run.time.cleared).toHaveLength(1);
+      } finally {
+        run.end();
+      }
+    });
+
+    it('the worker is freed by its acknowledgement', function () {
+      return withRun('worker', { killAfterMs: 5000 }, async function (run) {
+        await run.checkpoint([cp(5, at(1, 0, 1))]);
+        run.time.fire(DEADLINE);
+        await run.promise;
+        expect(run.outcome.ok).toBe(true);
+        var second = run.client.generate(CONFIG, null);
+        await sleep(30);
+        expect(run.worker.ofType('generate')).toHaveLength(1);
+        run.worker.say({ type: 'cancelled', session: run.session });
+        await until(function () { return run.worker.ofType('generate').length === 2; });
+        var next = run.worker.ofType('generate')[1];
+        expect(run.client.factory.made).toHaveLength(1);
+        run.worker.say({ type: 'done', session: next.session, result: classic4Wire() });
+        expect((await second).givens.length).toBe(16);
+      });
+    });
+
+    it('a worker that never acknowledges is replaced after killAfterMs', function () {
+      return withRun('worker', { killAfterMs: 20 }, async function (run) {
+        await run.checkpoint([cp(5, at(1, 0, 1))]);
+        run.time.fire(DEADLINE);
+        await run.promise;
+        expect(run.outcome.ok).toBe(true);
+        var second = run.client.generate(CONFIG, null);
+        var made = run.client.factory.made;
+        await until(function () { return made.length === 2 && made[1].ofType('generate').length === 1; });
+        expect(run.worker.terminated).toBe(true);
+        var fresh = run.client.factory.made[1];
+        fresh.say({ type: 'done', session: fresh.ofType('generate')[0].session, result: classic4Wire() });
+        expect((await second).givens.length).toBe(16);
+      });
+    });
+  });
+
   // The main thread mode (real engine, fake scheduler)
 
   describe('SG.workerClient: main thread mode (cooperative slices)', function () {
@@ -1361,24 +2026,39 @@
       });
     });
 
-    it('the time limit counts active time only: a long wait between slices is not charged', function () {
-      var offset = 0;
+    it('the request-wall deadline counts a wait between slices', async function () {
+      var time = fakeTime();
+      var original = P.runSteps;
+      var returned = false;
+      P.runSteps = function* () {
+        try {
+          yield;
+          yield;
+          yield;
+        } finally {
+          returned = true;
+        }
+      };
       var client = mainClient({
         budgetMs: 5000,
-        now: function () { return performance.now() + offset; },
+        now: time.now,
+        setTimer: time.setTimer,
+        clearTimer: time.clearTimer,
         yieldFn: function () {
-          offset += 1e6;
+          time.set(time.now() + 6000);
           return Promise.resolve();
         }
       });
-      return client.generate(cfg({ variantId: 'jigsaw9', seed: 3 })).then(function (result) {
-        var total = 0;
-        Object.keys(result.timings).forEach(function (id) { total += result.timings[id]; });
-        expect(total).toBeLessThan(5000);
-        expect(offset).toBeGreaterThan(1e8);
+      try {
+        var err = await failure(client.generate(cfg({ variantId: 'jigsaw9', seed: 3 })));
+        expectCode(err, 'budget.exceeded');
+        expect(err.i18nArgs.reason).toBe('time');
+        expect(returned).toBe(true);
+      } finally {
+        P.runSteps = original;
         client.dispose();
-      });
-    }, SLOW);
+      }
+    });
 
     it('the budget still stops a run that is too slow (active time)', function () {
       var clock = 0;
@@ -2429,7 +3109,10 @@
       expect(slices).toBeGreaterThan(50);
       var types = w.fromWorker.map(function (m) { return m.type; });
       expect(types[types.length - 1]).toBe('done');
-      expect(types.slice(0, -1).every(function (t) { return t === 'events'; })).toBe(true);
+      expect(types.slice(0, -1).every(function (t) {
+        return t === 'events' || t === 'checkpoint';
+      })).toBe(true);
+      w.ofType('checkpoint').forEach(function (m) { expect(m.session).toBe(7); });
       var events = [];
       w.ofType('events').forEach(function (m, i, list) {
         expect(m.session).toBe(7);
@@ -2567,6 +3250,43 @@
         });
       }, SLOW);
     });
+
+    it('the real worker file and pipeline give their best checkpoint at the request deadline (T20b)',
+      function () {
+        var clock = 0;
+        var client = loopClient({ manual: true, chunkMs: 0, batchMs: 0, now: function () { return clock; } });
+        var loop = client.loop;
+        var settled = null;
+        var before = 0;
+        client.generate(cfg({ variantId: 'classic9', difficulty: 'master', seed: 15, trace: 'off' }), null)
+          .then(function (r) { settled = { ok: true, value: r }; },
+            function (e) { settled = { ok: false, value: e }; });
+        return until(function () {
+          loop.run(1);
+          return loop.ofType('checkpoint').length > 0;
+        }, 30000).then(function () {
+          before = loop.ofType('checkpoint').length;
+          clock = 120000;
+          return until(function () {
+            loop.run(1);
+            return settled !== null;
+          }, 30000);
+        }).then(function () {
+          expect(settled.ok).toBe(true);
+          var r = settled.value;
+          var best = P.fromWire(loop.ofType('checkpoint')[before - 1].result);
+          expect(r.timed).toBe(true);
+          expect(r.warnings[0]).toBe('generation.timed');
+          expect(r.exact).toBe(best.exact);
+          expect(Array.from(r.givens)).toEqual(Array.from(best.givens));
+          expect(r.rating.score).toBe(best.rating.score);
+          expect(loop.toWorker.some(function (m) { return m.type === 'cancel'; })).toBe(true);
+          loop.run();
+          expect(loop.ofType('cancelled')).toHaveLength(1);
+          expect(loop.ofType('done')).toHaveLength(0);
+          client.dispose();
+        });
+      }, SLOW);
 
     it('cancel through the client in worker mode: rejected at once, the worker stops within a slice',
       function () {
@@ -2878,5 +3598,58 @@
         client.dispose();
       });
     }, SLOW);
+
+    describe('js/worker/gen.worker.js: checkpoints (T19b)', function () {
+      var IMPROVING = { variantId: 'classic9', difficulty: 'master', seed: 15, trace: 'off' };
+
+      it('the worker posts only improvements', function () {
+        [{ variantId: 'classic9', difficulty: 'hard', seed: 7, trace: 'off' }, IMPROVING].forEach(function (c) {
+          var w = createLoopback();
+          w.postMessage({ type: 'generate', session: 2, config: c, options: { chunkMs: 0 } });
+          w.run();
+          var checkpoints = w.ofType('checkpoint');
+          expect(checkpoints.length).toBeGreaterThan(0);
+          if (c === IMPROVING) expect(checkpoints.length).toBeGreaterThan(1);
+          checkpoints.forEach(function (m, i) {
+            expect(m.session).toBe(2);
+            expect(m.request).toBe(P.requestIdentity(c));
+            expect(m.generatorVersion).toBe(P.GENERATOR_VERSION);
+            expect(m.wireVersion).toBe(P.WIRE_VERSION);
+            expect(m.result.v).toBe(P.WIRE_VERSION);
+            if (i > 0) expect(P.compareCheckpoints(m, checkpoints[i - 1])).toBeLessThan(0);
+          });
+          expect(w.ofType('done')).toHaveLength(1);
+        });
+      }, SLOW);
+
+      it('an invalid configuration keeps its usual error path', function () {
+        var bad = { variantId: 'nope', difficulty: 'easy', seed: 1 };
+        var main = makeClient({ forceMode: 'main' });
+        return failure(main.generate(bad, null)).then(function (err) {
+          expectCode(err, 'variant.unknown');
+          main.dispose();
+          var client = makeClient();
+          var run = failure(client.generate(bad, null));
+          return until(function () { return client.factory.made[0].ofType('generate').length === 1; })
+            .then(function () {
+              expect(client.factory.made[0].ofType('generate')).toHaveLength(1);
+              expect(client.cancel()).toBe(true);
+              return run;
+            }).then(function (cancelled) {
+              expectCode(cancelled, 'budget.cancelled');
+              client.dispose();
+            });
+        }).then(function () {
+          var w = createLoopback();
+          w.postMessage({ type: 'generate', session: 3, config: bad });
+          w.run();
+          var errors = w.ofType('error');
+          expect(errors).toHaveLength(1);
+          expect(errors[0].session).toBe(3);
+          expect(errors[0].error.code).toBe('variant.unknown');
+          expect(w.ofType('checkpoint')).toHaveLength(0);
+        });
+      });
+    });
   });
 })();

@@ -640,6 +640,10 @@
     'fullGrid.restart_one': 'Quá nhiều ngõ cụt ({backtracks}/{limit}): làm lại lần {restart}, xóa {count} ô.',
     'fullGrid.restart_other': 'Quá nhiều ngõ cụt ({backtracks}/{limit}): làm lại lần {restart}, xóa ' +
       '{count} ô.',
+    'fullGrid.limit': 'Đã chạm giới hạn công việc sau {backtracks} ngõ cụt.',
+    'fullGrid.retry': 'Lần thử {attempt}: thử lại lưới lần {retry} trong 2 lần.',
+    'fullGrid.skipped': 'Lần thử {attempt}: cả ba lần tìm lưới đầy đủ đều chạm giới hạn công việc; ' +
+      'bỏ qua lần thử này.',
     'fullGrid.end': 'Lưới đầy đủ đã hoàn tất.',
 
     'extraStructure.start': 'Đang dựng cấu trúc phụ: {variantId}.',
@@ -713,6 +717,8 @@
   add({
     'difficulty.approximate': 'Trình sinh đề không đạt chính xác mức độ yêu cầu, nên đây là đề gần nhất mà ' +
       'nó tìm được.',
+    'generation.timed': 'Đã hết thời gian nên đây là đề tốt nhất đã được kiểm tra tìm được đến lúc này. ' +
+      'Seed của đề có thể không tạo lại đúng đề này.',
     'difficulty.shallow': 'Đề nằm trong dải điểm của mức đã chọn nhưng không cần kỹ thuật nào thuộc tầng ' +
       'của mức {level}.',
     'digger.unsoundTechnique': 'Một kỹ thuật giải đã cho ra đề không có lời giải duy nhất. Cách đào đơn ' +
@@ -758,6 +764,8 @@
     'error.exchange.invalidUrl': 'Địa chỉ của trình chơi không hợp lệ. Cần một địa chỉ http hoặc https.',
     'error.fullGrid.invalidFixedCells': 'Các ô cố định của bàn cờ mâu thuẫn với nhau.',
     'error.fullGrid.unsatisfiable': 'Bàn cờ {variantId} không có lời giải nào.',
+    'error.fullGrid.workLimit': 'Việc tìm lưới đầy đủ cho {variantId} đã chạm giới hạn công việc. ' +
+      'Hãy thử seed khác.',
     'error.killer.sliceExpired': 'Việc tìm lồng đã hết khoảng thời gian được cấp.',
     'error.model.invalidSpec': 'Định nghĩa của bàn cờ không hợp lệ.',
     'error.pipeline.invalidOption': 'Tùy chọn “{option}” không hợp lệ.',

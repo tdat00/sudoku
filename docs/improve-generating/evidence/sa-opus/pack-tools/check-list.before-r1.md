@@ -1,0 +1,305 @@
+# improve-generating-v5: check-list
+
+## 1. Header
+
+| Item | Value |
+|---|---|
+| Feature | improve-generating-v5 (Sudoku: a faster generator for the upper levels, plan version 5) |
+| Plan | `docs/improve-generating/plan.md` (Final, 2026-11-27, base `a9a013da`; committed at `372112c8`); joint report `docs/improve-generating/report.md` |
+| Repository, branch | `Q:\git\sudoku` (`tdat00/sudoku`), branch `improve-generating` |
+| Base commit of the pack | `372112c8` (production code identical to `main` at `1cfc810c`) |
+| Pack author | SA-Opus (claude-opus-5.5) |
+| Reviewer | SA-Astra (gpt-6-astra) |
+| Executor | Dev-Sonnet (claude-sonnet-5.5), one task at a time, in the order of section 2 |
+| Harness root (`H` below) | `generator/tests/artifacts/improve-generating-v5/` (test-side; not a quick suite; not run by CI) |
+
+A developer reads only its task file, this check-list, `AGENTS.md` and the files the task names. In every command
+(guards included), `H/` is written out as `generator/tests/artifacts/improve-generating-v5/`.
+
+## 2. Index
+
+Execution order (one repository, strictly serial). A task starts only when the previous one is committed and its
+named dependency or approval is in place.
+
+- [ ] T01 Harness manifests, seed derivation and tools (depends on: nothing): [`T01-harness-manifests.md`](T01-harness-manifests.md)
+- [ ] T02a Harness core: loader, recorder, comparator, `e0` and `e1` (depends on: T01; the owner's approval of `H/manifests/foundation.json`): [`T02a-harness-core.md`](T02a-harness-core.md)
+- [ ] T02c Harness timing and census modes (depends on: T02a): [`T02c-harness-timing-census.md`](T02c-harness-timing-census.md)
+- [ ] T03 Harness boundary mode and the campaign manifest draft (depends on: T02c): [`T03-harness-boundary-campaign.md`](T03-harness-boundary-campaign.md)
+- [ ] T04 N1: finned-fish pruning (depends on: T03; the owner's approval of `H/manifests/campaign.json`): [`T04-n1-finned-fish.md`](T04-n1-finned-fish.md)
+- [ ] T05 N2: Law of Leftovers geometry plan (depends on: T04): [`T05-n2-leftovers-plan.md`](T05-n2-leftovers-plan.md)
+- [ ] T06 N6a: geometry identity and sign-model derivation (depends on: T05): [`T06-n6a-geometry-identity.md`](T06-n6a-geometry-identity.md)
+- [ ] T07 N6b: Greater-Than adoption and geometry-keyed scratch (depends on: T06): [`T07-n6b-greater-than-geometry.md`](T07-n6b-greater-than-geometry.md)
+- [ ] T08 N3: ALS-XZ pair phase (depends on: T07): [`T08-n3-als-xz-pair-phase.md`](T08-n3-als-xz-pair-phase.md)
+- [ ] T09a `generatorVersion` and result wire v2 (depends on: T08): [`T09a-generator-version-wire-v2.md`](T09a-generator-version-wire-v2.md)
+- [ ] T09b Cache schema 4 and the shared data codec (depends on: T09a): [`T09b-cache-schema-4.md`](T09b-cache-schema-4.md)
+- [ ] T10a History v2: stored snapshots, codec and migration (depends on: T09b): [`T10a-history-v2-storage.md`](T10a-history-v2-storage.md)
+- [ ] T10b History v2: restore without regeneration, notes and guides (depends on: T10a): [`T10b-history-v2-restore.md`](T10b-history-v2-restore.md)
+- [ ] T11 History-backed print and export; export provenance (depends on: T10b): [`T11-print-export-provenance.md`](T11-print-export-provenance.md)
+- [ ] T12 Player: provenance through import, storage and re-share (depends on: T11): [`T12-player-provenance.md`](T12-player-provenance.md)
+- [ ] T13a N4: admission measurement (depends on: T12; ends with a stop for the pack author's admission ruling): [`T13a-n4-admission.md`](T13a-n4-admission.md)
+- [ ] T13b N4: journal replay (depends on: T13a and the ruling "admitted"; recorded and skipped when "not built"): [`T13b-n4-journal-replay.md`](T13b-n4-journal-replay.md)
+- [ ] T14a Phase-1 closure (depends on: T13b, or T13a when N4 is not built): [`T14a-phase1-closure.md`](T14a-phase1-closure.md)
+- [ ] T14b Admission profile and report (depends on: T14a; ends with a stop for the SAs' admission rulings): [`T14b-admission-profile.md`](T14b-admission-profile.md)
+- [ ] T15 Solver hooks `onStep`, `stopBefore`, status `'aborted'` (depends on: T14b): [`T15-solver-hooks.md`](T15-solver-hooks.md)
+- [ ] T16 B1 on the version-2 path (depends on: T15): [`T16-b1-bounded-gate.md`](T16-b1-bounded-gate.md)
+- [ ] T17 S7-tail on the version-2 path (depends on: T16): [`T17-s7-tail.md`](T17-s7-tail.md)
+- [ ] T18a Version-2 activation and the change report (depends on: T17; ends with a stop for the pack author's artifact list): [`T18a-version2-activation.md`](T18a-version2-activation.md)
+- [ ] T18b Artifact refresh as listed (depends on: T18a and the pack author's list `tasks/improve-generating-v5/T18-artifact-list.md`): [`T18b-artifact-refresh.md`](T18b-artifact-refresh.md)
+- [ ] T19 Validated checkpoints (depends on: T18b): [`T19-validated-checkpoints.md`](T19-validated-checkpoints.md)
+- [ ] T20a Request-wall deadline and the time-limited result (depends on: T19): [`T20a-request-wall-deadline.md`](T20a-request-wall-deadline.md)
+- [ ] T20b Time-limited results in history, cache and export; guides (depends on: T20a): [`T20b-timed-results-storage.md`](T20b-timed-results-storage.md)
+- [ ] T21 Hell 1 bounded diagnosis (depends on: T20b): [`T21-hell1-diagnosis.md`](T21-hell1-diagnosis.md)
+- [ ] T22a Qualification manifest (depends on: T21; ends with a stop for the owner's approval): [`T22a-qualification-manifest.md`](T22a-qualification-manifest.md)
+- [ ] T22b Requalification run and merge (depends on: T22a and the owner's approval of `H/manifests/qualification.json`): [`T22b-requalification.md`](T22b-requalification.md)
+- [ ] T23 Publication of what passes (depends on: T22b, the pack author's `tasks/improve-generating-v5/T23-publication-table.md` and the owner's acceptance of the offers): [`T23-publication.md`](T23-publication.md)
+
+## 3. Traceability matrix
+
+| Plan item | Tasks, or named item for later |
+|---|---|
+| §1 Goal 1: time-hidden cells pass the unchanged protocol and are offered after acceptance | T22a, T22b, T23 |
+| §1 Goal 2: bounded full-grid tail; anytime result at the guard | T17, T18a, T18b; T19, T20a, T20b |
+| §1 Goal 3: stored puzzles survive a search change | T09a, T09b, T10a, T10b, T11, T12 (all before T15) |
+| §1 Goal 4: bounded Hell 1 diagnosis | T21 |
+| §2.1 Harness | T01, T02a, T02c, T03 |
+| §2.1 N1, N2, N6, N3 | T04; T05; T06, T07; T08 |
+| §2.1 N4 (conditional) | T13a, T13b |
+| §2.1 Provenance | T09a, T09b, T10a, T10b, T11, T12 |
+| §2.1 Admission profile | T14b |
+| §2.1 Version 2 (B1, S7-tail) | T15, T16, T17, T18a, T18b |
+| §2.1 Anytime result (S6 with B3) | T19, T20a, T20b |
+| §2.1 Hell 1 diagnosis; requalification and publication | T21; T22a, T22b, T23 |
+| §2.2 By admission only (N5, N5a, N7, S5a, N8, K2, N1b, N4b) | T14b report; plan O-3 |
+| §2.2 Parked and dropped (S5b, S8, S9, S10, K1; S1, S2, cheap S3, K3, K5) and rejected items | plan O-3, O-7; no task |
+| §2.2 Not this feature (rating, OD-S4, other unbounded pieces) | plan O-4, O-6; no task |
+| §3 Current state | the facts each task cites; no task |
+| §4.1 Contract classes E0, E1, V2 | T02a (`e0`, `e1`), T03 (`boundary`); gates of T04 to T20b |
+| §4.2 Harness, request protocol, IG-S-D2/D5 mapping | T01, T02a, T02c, T03 |
+| §4.3 Kernel gate, fresh seeds, cohorts, admission profile | T01 (seeds, kernel table), T02c (`plain`, `stats`), T03 (campaign), T04 to T08, T13a/T13b, T14b |
+| §4.4 N1 / N2 / N3 / N6 / N4 | T04 / T05 / T08 / T06, T07 / T13a, T13b |
+| §4.5 Versions, wire v2, cache 4, history v2, print/export, Player | T09a, T09b, T10a, T10b, T11, T12 |
+| §4.6 Staging, solver hooks, B1, S7-tail, activation | T15, T16, T17, T18a, T18b |
+| §4.7 Checkpoints, deadline, clock policy | T19, T20a, T20b |
+| §4.8 Hell 1 diagnosis | T21 |
+| §4.9 Requalification, publication, `PERF_TARGETS` | T22a, T22b, T23 |
+| §4.10 Shown texts | T10b (`history.item.earlier`, `history.item.earlier.title`, `history.open.stored.title`), T17 (`fullGrid.limit`, `error.fullGrid.workLimit`), T20a (`generation.timed`), T20b (`history.item.timed`) |
+| §4.11 Compatibility, both apps, memory, documents | every task's Documentation and gates; the harness paragraph of the developer guides: T14a |
+| §5.1 IG-S-Q01 | T09a to T12 land before T15 |
+| §5.1 IG-S-Q02 (extended by Q-IG5-3 (a)) | T20a |
+| §5.1 IG-S-D1 | plan O-1 (no pool in this pack) |
+| §5.1 IG-S-D2, IG-S-D5 (amended by Q-IG5-1 (a)) | T01 (foundation manifest), T02a to T03, T03 (campaign manifest), every gate |
+| §5.1 IG-S-D3 | T21 |
+| §5.1 IG-S-D4 | T02c (`plain` at outer jobs 1), T22b (unchanged protocol) |
+| §5.1 IG-S-D6 | none (moot after the freeze) |
+| §5.1 Q-IG5-0 | this pack's location and branch |
+| §5.1 Q-IG5-1 / Q-IG5-2 / Q-IG5-3 / Q-IG5-4 | whole pack / T15 to T18b / T19 to T20b / T22a, T22b, T23 |
+| §5.1 S-OD7 | T23 keeps Killer Hard and Expert hidden |
+| §5.3 TD-1 / TD-2 / TD-3 / TD-4 / TD-5 | T17 / T13a, T13b / T14b / T01, T04 to T08, T13b / T16 |
+| §5.3 TD-6 / TD-7 / TD-8 / TD-9 / TD-10 | T15 to T18a / T10a, T10b / T02a / T01 / T19, T20a |
+| §6.1 B-1 / B-2 / B-3 / B-4 / B-5 / B-6 | T04 to T14a / T10b, T11 / T17, T18a / T20a, T20b / T23 / T22b, T23 |
+| §6.2 T-1 / T-2 / T-3 | T02a, T02c, T03 / every equal-result task / T03, T04, T05, T08, T13b |
+| §6.2 T-4 / T-5 / T-6 / T-7 | every equal-result task and T14a / every task / T04 to T08, T13b / T06, T07, T13b |
+| §6.2 T-8 / T-9 / T-10 / T-11 | T09a to T12, T20b / T15, T16 / T17 / T20a |
+| §6.2 T-12 / T-13 / T-14 | T18a, T18b / every task with documents / T22b |
+| §7 Risks | the stop points and gates of each task |
+| §8.3 Priced manifests | T01 (foundation), T03 (campaign, including T21's diagnosis), T22a (qualification); plan O-8 |
+| §9 O-1 to O-7 | not in this pack; later owner or rating-feature decisions |
+| §9 O-8 | T01, T03, T22a (each ends with a stop for the owner's approval) |
+
+## 4. Shared rules
+
+### 4.1 Roles and commits
+
+- The developer does not commit. The orchestrator verifies the gates and commits one task per commit with the
+  message `improve-generating-v5 <ID>: <title>` (for example `improve-generating-v5 T04: N1: finned-fish pruning`).
+- The developer never edits `tasks/` (the task files, this check-list, the pack author's later lists).
+- A `QUESTION:` goes to the pack author through the orchestrator; the developer then waits for the ruling.
+
+### 4.2 File conventions
+
+- Every new or changed file: UTF-8 without BOM, CRLF line endings, no trailing whitespace, exactly one final newline.
+- JavaScript: 2-space indent, single quotes, semicolons; at most 110 characters per line in `core/js/**` and
+  `generator/js/**`; English comments only where the code is hard to follow; classic scripts on `SG` (no `import`,
+  `export` or `require` in `core/js` and `generator/js`); harness files under `H` are Node CommonJS (`.cjs`).
+- Every shown string goes through `SG.i18n.t()` and exists in English and Vietnamese, with the exact texts of the task.
+- Colours only in `core/css/tokens*.css`. Links between pages are relative paths to the page.
+- A new file in `core/js/**` must be added in the same task to: `generator/index.html`, `generator/tests.html`,
+  `generator/tests/node-runner.js`, `generator/js/worker/gen.worker.js` (engine files only), `player/index.html`,
+  `player/tests.html`, `player/tests/node-runner.js` and `player/help.html`. No task of this pack plans one; a
+  developer who believes one is needed stops with a `QUESTION:`.
+- When a task changes a path, a command or a number that a guide states, it updates `USERGUIDE.md` and
+  `USERGUIDE.vn.md` or `DEVELOPERGUIDE.md` and `DEVELOPERGUIDE.vn.md` in both languages in the same task.
+
+### 4.3 Test commands
+
+| Name | Command (PowerShell) | Expected | Time limit |
+|---|---|---|---|
+| `QT-G <suites>` | `cd Q:\git\sudoku\generator; node tests/node-runner.js --suite=<suites>` | `0 failed`, exit 0 | 10 min |
+| `QT-P <suites>` | `cd Q:\git\sudoku\player; node tests/node-runner.js --suite=<suites>` | `0 failed`, exit 0 | 10 min |
+| `QS-G` (Generator complete quick set, by its shards) | the code block below | every shard `0 failed`, no throw | 20 min (MS18e: 555.6 s in sum) |
+| `QS-P` (Player complete quick set) | `cd Q:\git\sudoku\player; node tests/node-runner.js` | `0 failed`, exit 0 | 10 min (MS18e: 118.3 s) |
+| `FMT` | `cd Q:\git\sudoku; node generator/tests/artifacts/improve-generating-v5/tools/check-format.cjs` (created by T01) | `format ok: <n> files`, exit 0 | 1 min |
+| `GUARD <paths>` (never changed by any task of the pack up to this one) | `cd Q:\git\sudoku; git --no-pager diff --stat 372112c8 -- <paths>` | empty output | 1 min |
+| `GUARD-HEAD <paths>` (not changed by this task) | `cd Q:\git\sudoku; git --no-pager diff --stat HEAD -- <paths>; git status --porcelain -- <paths>` | both outputs empty | 1 min |
+
+`QS-G` (the shards of `.github/scripts/generator-quick.json`, every Generator quick test exactly once):
+
+```powershell
+cd Q:\git\sudoku\generator
+$q = Get-Content ..\.github\scripts\generator-quick.json -Raw | ConvertFrom-Json
+foreach ($g in $q.groups) { foreach ($s in $g.shards) {
+  node tests/node-runner.js "--suite=$($s.suites -join ',')"
+  if ($LASTEXITCODE -ne 0) { throw "shard $($s.id) failed" } } }
+```
+
+- Quick suite names live in `generator/tests/suites/`, `core/tests/suites/` (run from either app) and
+  `player/tests/suites/`. The **manual** suites are `generator/tests/manual/`: `difficulty`, `extra-regions`,
+  `greater-than`, `jigsaw`, `killer`, `perf`, `variants`, `wordoku`. A named `--suite` selector loads a manual suite
+  even without `--manual` (`generator/tests/node-runner.js:145-147`): never name one of them, never run `--all` or
+  `--manual`, `soak.js`, `qualify.js`, `SG_DEEP=1` or the browser scripts, unless a task explicitly orders it inside
+  an owner-approved manifest. Check every selector against these inventories before launch.
+- `QS-G` and `QS-P` are not timed runs and do not use the lock.
+- Never weaken, skip, delete or rewrite a test to make a run pass. A task states exactly which existing assertions it
+  may update (for example a pinned key list that gains a new field); any other failure is a `QUESTION:`.
+
+### 4.4 Timed runs and the lock
+
+Every harness command that generates puzzles and every `perf.js` command runs through the machine's lock helper,
+from `Q:\git\sudoku` (or `Q:\git\sudoku\generator` for `perf.js`):
+
+```powershell
+. Q:\git\sudoku\generator\tests\artifacts\difficulty-v3\MS18c\invoke-dv3node.ps1
+Invoke-Dv3Node -Task 'IG5-<ID>-<label>' -NodeArgs @('<script>', '<arg>', ...)
+```
+
+It waits for the slot (at most 20 minutes, then it throws "No timing slot"), holds `%TEMP%\dv3-sudoku.lock`, kills
+the command at 540 s and prints `<label> exit=<code> seconds=<s>`; a non-zero exit throws. Record every such line in
+the task's evidence (`H/evidence/<ID>/runs.txt`). A command that reaches 540 s, or a run that would exceed its
+approved manifest allowance, is not retried, shortened or relabelled: stop and report.
+
+### 4.5 Owner-approved manifests (plan 8.3)
+
+Heavy suites, `perf.js` (also check-only), hash updates, the qualification and every timed cohort run **only inside
+an owner-approved priced manifest**:
+
+| Manifest | Written by | Covers | Approval |
+|---|---|---|---|
+| `H/manifests/foundation.json` | T01 | the self-checks of T02a, T02c and T03 | the owner, before T02a runs any self-check |
+| `H/manifests/campaign.json` | T03 (draft; the pack author prices and freezes it) | every timed or check-only command of T04 to T21 | the owner, before T04 starts |
+| `H/manifests/qualification.json` | T22a | the requalification of T22b | the owner, before T22b starts |
+
+Before such a run the task **stops and reports** when the manifest is not approved, when the command is not listed in
+it, or when its admitted bound exceeds the remaining approved allowance (`H/evidence/allowance.json`, kept by the
+orchestrator). The developer never edits an approved manifest.
+
+### 4.6 Harness commands (contract fixed by T02a, T02c and T03)
+
+Run from `Q:\git\sudoku`. The commands that generate puzzles (`record.cjs`, `boundary.cjs`, `plain.cjs`, `census.cjs`
+and `perf.js`) go through the lock (4.4); `compare.cjs` and `stats.cjs` only read files and run directly.
+
+| Name | Command | Expected |
+|---|---|---|
+| `E0 <ID>` | for k in 1..n (`n` = `shards` of `H/manifests/corpus.json`): `Invoke-Dv3Node -Task 'IG5-<ID>-e0-<k>' -NodeArgs @('generator/tests/artifacts/improve-generating-v5/record.cjs', '--mode=e0', '--source=tree', "--shard=$k/$n", "--out=generator/tests/artifacts/improve-generating-v5/evidence/<ID>/e0-$k.json")`; then `node generator/tests/artifacts/improve-generating-v5/compare.cjs --mode=e0 --a=generator/tests/artifacts/improve-generating-v5/baseline/e0 --b=generator/tests/artifacts/improve-generating-v5/evidence/<ID>` | `E0 EQUAL <count> keys`, exit 0 (exit 1 and the first difference per key otherwise) |
+| `E1 <ID>` | the same with `--mode=e1 --generator-version=2` for the tree arm, compared with `--mode=e1` against `H/baseline/e0` | `E1 EQUAL <count> keys (<r> refusal-reason changes)`, exit 0 |
+| `BND <ID> <families>` | `Invoke-Dv3Node -Task 'IG5-<ID>-bnd' -NodeArgs @('generator/tests/artifacts/improve-generating-v5/boundary.cjs', '--families=<families>', '--reference=372112c8', '--out=generator/tests/artifacts/improve-generating-v5/evidence/<ID>/boundary.json')` | `BOUNDARY EQUAL <cases> cases`, exit 0 |
+| `PLAIN <ID> <kernel> <block>` | `Invoke-Dv3Node -Task 'IG5-<ID>-plain-<n>' -NodeArgs @('generator/tests/artifacts/improve-generating-v5/plain.cjs', '--kernel=<kernel>', '--block=<variant/level>:<from>-<to>', '--reference=<commit>', '--out=generator/tests/artifacts/improve-generating-v5/evidence/<ID>/plain-<n>.jsonl')` | one JSON line per execution, exit 0 |
+| `STATS <ID> <kernel>` | `node generator/tests/artifacts/improve-generating-v5/stats.cjs --kernel=<kernel> --in=generator/tests/artifacts/improve-generating-v5/evidence/<ID>` (not locked: it only reads files) | `PASS` (exit 0), `EXTEND <cells>` (exit 2), `INCOMPLETE <cells>` or `FAIL <cells>` (exit 1), with every statistic |
+| `KGATE <ID> <kernel>` (the kernel gate) | run, in the manifest's order, every `PLAIN <ID> <kernel> <block>` that `H/manifests/campaign.json` lists for this task (targets slots 1 to 10, controls slots 1 to 5), then `STATS <ID> <kernel>`; on `EXTEND <cells>` run the manifest's reserved blocks of slots 11 to 20 of exactly those cells, then `STATS` again; stop and report on `FAIL` or `INCOMPLETE` | `PASS` |
+| `H520 <ID>` | see 4.7 | all 520 records match |
+
+`<commit>` for `PLAIN` is the commit at the task's entry (`git rev-parse HEAD` before any edit, recorded in the
+final report); the tree arm is the working copy. From T19 on (after the activation of version 2 in T18a), `E0`
+compares against `generator/tests/artifacts/improve-generating-v5/baseline/e0-v2` (written by T18a) instead of
+`baseline/e0`.
+
+### 4.7 The 520 regression hashes, check-only (`H520 <ID>`)
+
+```powershell
+cd Q:\git\sudoku\generator
+. Q:\git\sudoku\generator\tests\artifacts\difficulty-v3\MS18c\invoke-dv3node.ps1
+$dir = 'tests/artifacts/improve-generating-v5/evidence/<ID>/h520'
+New-Item -ItemType Directory -Force $dir | Out-Null
+$keys = 'classic4/veryEasy','classic6/veryEasy','classic6/hard','classic9/veryEasy','classic9/easy','classic9/normal','classic9/hard','classic9/expert','classic9/master','classic9/nightmare','mega12/normal','mega16/easy','diagonalX/easy','diagonalX/nightmare','hyper/hard','jigsaw9/normal','jigsaw9/master','killer/easy','killer/hard','greaterThan/normal','greaterThan/hard','samurai/easy','sohei/veryEasy','butterfly/normal','flower/normal','wordoku/normal'
+foreach ($k in $keys) { $f = "$dir/" + ($k -replace '/', '-') + '.json'; Invoke-Dv3Node -Task ("IG5-<ID>-h520-" + ($k -replace '/', '-')) -NodeArgs @('tests/perf.js', "--hash-key=$k", "--hash-record=$f") }
+node tests/perf.js "--hash-merge=$dir" --check-hashes
+```
+
+Expected: 26 lines `exit=0`, then the merge-check exits 0 (all 520 records equal `tests/fixtures/regression.js`).
+Never `--update-hashes` except in T18b. Only inside the approved campaign manifest.
+
+### 4.8 Evidence
+
+Every task writes its evidence under `H/evidence/<ID>/`: `runs.txt` (every lock line), the outputs of its gates
+(redirect with `*> H/evidence/<ID>/<gate>.txt` where a command prints to the console), and `report.md` (the final
+report). Files there follow 4.2.
+
+## 5. Decisions register
+
+Copied from `docs/improve-generating/plan.md` §5 (sources there).
+
+| ID | Decision | Decided by | Date | Source commit | In this pack |
+|---|---|---|---|---|---|
+| IG-S-Q01 | `generatorVersion` and history v2 (stored puzzle and provenance) ship before the search changes; version-1 entries regenerate on the current path with a notice that they may differ | owner | 2026-11-14 | `8f6dfe01` (text at `477cd53`) | T09a to T12 before T15 |
+| IG-S-Q02 | With a pool, the 120 s guard is the wall time of the request from its start; extended by Q-IG5-3 (a) to the single-worker and main-thread modes | owner | 2026-11-14, 2026-11-27 | `8f6dfe01`, `a9a013da` | T20a |
+| Phase 0 | Official measurements once difficulty-v3 freezes; prototypes test-side | owner | 2026-11-14 | `8f6dfe01` | fulfilled |
+| IG-S-D1 (OD-S5) | Selective pooling up to four workers, early-hit path, serial fallback; enablement after frozen CPU, cold and ready results; phone-class check before mobile | owner | 2026-11-15 | `099bef18` | no pool here (plan O-1) |
+| IG-S-D2 | Narrowed, separately costed harness repair with actual native and no-op parity and no fallback to the old engine; amended by Q-IG5-1 (a): a new current-source harness, each validation manifest priced and approved | owner | 2026-11-15, 2026-11-27 | `099bef18`, `a9a013da` | T01 to T03 |
+| IG-S-D3 (OD-S3) | Bounded diagnosis while Hell 1 stays unoffered; no bank before the final catalogue | owner | 2026-11-15 | `099bef18` | T21 |
+| IG-S-D4 | Inner width four and outer `--jobs=1` for paired timing and budget verdicts; serial controls at outer `--jobs=1`; difficulty-v3's qualification unchanged | owner | 2026-11-15 | `099bef18` | T02c, T22b |
+| IG-S-D5 | Reduced staged frozen round F0 to F6; amended by Q-IG5-1 (a): realised by plan v5's tasks, timed cohorts only inside approved manifests | owner | 2026-11-15, 2026-11-27 | `099bef18`, `a9a013da` | whole pack |
+| IG-S-D6 | No preliminary SM5 before the freeze | owner | 2026-11-15 | `099bef18` | moot |
+| Q-IG5-0 | Set-up: this repository, branch `improve-generating`, documents in `docs/improve-generating/`, task pack `tasks/improve-generating-v5/` | owner | 2026-11-27 | `5608985e` | this pack |
+| Q-IG5-1 (a) | Serial-first scope and order of plan v5 and the new realization of IG-S-D2/D5; separate owner approval of the priced manifests | owner | 2026-11-27 | `a9a013da` | whole pack; T01, T03, T22a |
+| Q-IG5-2 (a) | Generator version 2 = B1 + S7-tail, activated once after provenance, with the artifact refresh its activation task lists (decides OD-S1) | owner | 2026-11-27 | `a9a013da` | T15 to T18b |
+| Q-IG5-3 (a) | Anytime result at the 120 s guard, independent of any pool, request-wall deadline in every mode (decides OD-S2) | owner | 2026-11-27 | `a9a013da` | T19 to T20b |
+| Q-IG5-4 (a) | One complete requalification after every approved change, under its priced manifest, then publication after acceptance with the `PERF_TARGETS` alignment | owner | 2026-11-27 | `a9a013da` | T22a to T23 |
+| S-OD7 (difficulty-v3) | Killer Hard and Expert withheld until a later calibration | owner | recorded there | — | T23 |
+
+Plan-author answers IG-S-Q03 to IG-S-Q27 stay in force as read in plan §5.2. SA technical decisions TD-1 to TD-10:
+plan §5.3 (decided by SA-Opus and SA-Astra, 2026-11-27).
+
+## 6. Named items
+
+| ID | Description | Numbers | Routed to |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
+| | | | |
+| | | | |
+
+## 7. Summary
+
+| ID | Start | End | Duration | AI credits | Commit |
+|---|---|---|---|---|---|
+| T01 | | | | | |
+| T02a | | | | | |
+| T02c | | | | | |
+| T03 | | | | | |
+| T04 | | | | | |
+| T05 | | | | | |
+| T06 | | | | | |
+| T07 | | | | | |
+| T08 | | | | | |
+| T09a | | | | | |
+| T09b | | | | | |
+| T10a | | | | | |
+| T10b | | | | | |
+| T11 | | | | | |
+| T12 | | | | | |
+| T13a | | | | | |
+| T13b | | | | | |
+| T14a | | | | | |
+| T14b | | | | | |
+| T15 | | | | | |
+| T16 | | | | | |
+| T17 | | | | | |
+| T18a | | | | | |
+| T18b | | | | | |
+| T19 | | | | | |
+| T20a | | | | | |
+| T20b | | | | | |
+| T21 | | | | | |
+| T22a | | | | | |
+| T22b | | | | | |
+| T23 | | | | | |

@@ -1,0 +1,4 @@
+G12 greaterThan hard 3115968914: 0.6 s
+G12: matches replay-goldens.js
+replay-goldens.js: 1 of 14 records checked (G12), all match; a partial check is no check of the complete fixture
+IG5-T18a-golden-G12 exit=0 seconds=0.764

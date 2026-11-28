@@ -1,0 +1,8 @@
+Sudoku Player tests  (node v26.13.0)
+Sources: 40 loaded, 0 listed but not present (--verbose lists them)
+
+ok   tech-fish: 488 passed  (19.13 s)
+
+Suites: 1
+Tests:  488 total, 488 passed, 0 failed, 0 skipped
+Time:   19.13 s running tests, 19.20 s total

@@ -1,0 +1,7 @@
+rejected: duplicate seed
+rejected: seed from R
+rejected: confirmation seed 1111
+rejected: missing shard
+rejected: wrong threshold
+rejected: placeholder
+selftest ok

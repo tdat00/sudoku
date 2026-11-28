@@ -1,0 +1,388 @@
+$ git diff --stat 9630c03c3a67a7e100d4bd433b76f0efb5cc885b
+ DEVELOPERGUIDE.md                                  |   21 +-
+ DEVELOPERGUIDE.vn.md                               |   20 +-
+ USERGUIDE.md                                       |   26 +-
+ USERGUIDE.vn.md                                    |   26 +-
+ docs/difficulty-rating/qualification.md            |  293 +-
+ docs/improve-generating/clarifications.md          |    6 +
+ .../evidence/sa-opus/pack-tools/validate.cjs       |    2 +-
+ .../evidence/sa-opus/t21-hell1/deep-steps.cjs      |   32 +
+ .../evidence/sa-opus/t21-hell1/deep-steps.txt      |   14 +
+ .../evidence/sa-opus/t21-hell1/tier-probe.cjs      |   12 +
+ .../evidence/sa-opus/t21-hell1/tier-probe.txt      |    6 +
+ .../sa-opus/t22a-review/early-stop-risk.cjs        |   36 +-
+ .../sa-opus/t22a-review/early-stop-risk.txt        |    4 +-
+ .../evidence/sa-opus/t22a-review/new-targets.cjs   |   33 +
+ .../evidence/sa-opus/t22a-review/support-diff.cjs  |   31 +
+ .../evidence/sa-opus/t23-table/sim-offers.cjs      |   61 +
+ .../evidence/sa-opus/t23-table/sim-table.cjs       |  151 +
+ .../evidence/sa-opus/t23-table/sim-table.txt       |   33 +
+ docs/improve-generating/harness.md                 |   49 +-
+ docs/improve-generating/plan.md                    |   39 +-
+ docs/improve-generating/qualification-v5.md        |  105 +
+ generator/design.md                                |   34 +-
+ generator/js/variants/greater-than.js              |    2 +-
+ generator/js/variants/jigsaw.js                    |    2 +-
+ generator/js/variants/mega.js                      |    3 +-
+ generator/js/variants/multigrid.js                 |    4 +-
+ .../evidence/T22a/over-450.txt                     |    1 +
+ .../improve-generating-v5/evidence/T22a/report.md  |   93 +
+ .../evidence/T22a/verify-selftest.txt              |    2 +
+ .../evidence/T22a/verify-validate.txt              |    1 +
+ .../evidence/T22b/cells/butterfly-easy.json        |   44 +
+ .../evidence/T22b/cells/butterfly-expert.json      |   69 +
+ .../evidence/T22b/cells/butterfly-hard.json        |   69 +
+ .../evidence/T22b/cells/butterfly-hell1.json       |   38 +
+ .../evidence/T22b/cells/butterfly-hell2.json       |   69 +
+ .../evidence/T22b/cells/butterfly-master.json      |   69 +
+ .../evidence/T22b/cells/butterfly-nightmare.json   |   69 +
+ .../evidence/T22b/cells/butterfly-normal.json      |   69 +
+ .../evidence/T22b/cells/butterfly-veryEasy.json    |   69 +
+ .../evidence/T22b/cells/classic4-easy.json         |   43 +
+ .../evidence/T22b/cells/classic4-expert.json       |   43 +
+ .../evidence/T22b/cells/classic4-hard.json         |   43 +
+ .../evidence/T22b/cells/classic4-hell1.json        |   43 +
+ .../evidence/T22b/cells/classic4-hell2.json        |   43 +
+ .../evidence/T22b/cells/classic4-master.json       |   43 +
+ .../evidence/T22b/cells/classic4-nightmare.json    |   43 +
+ .../evidence/T22b/cells/classic4-normal.json       |   43 +
+ .../evidence/T22b/cells/classic4-veryEasy.json     |   69 +
+ .../evidence/T22b/cells/classic6-easy.json         |   43 +
+ .../evidence/T22b/cells/classic6-expert.json       |   53 +
+ .../evidence/T22b/cells/classic6-hard.json         |   69 +
+ .../evidence/T22b/cells/classic6-hell1.json        |   43 +
+ .../evidence/T22b/cells/classic6-hell2.json        |   43 +
+ .../evidence/T22b/cells/classic6-master.json       |   48 +
+ .../evidence/T22b/cells/classic6-nightmare.json    |   43 +
+ .../evidence/T22b/cells/classic6-normal.json       |   43 +
+ .../evidence/T22b/cells/classic6-veryEasy.json     |   69 +
+ .../evidence/T22b/cells/classic9-easy.json         |   69 +
+ .../evidence/T22b/cells/classic9-expert.json       |   69 +
+ .../evidence/T22b/cells/classic9-hard.json         |   69 +
+ .../evidence/T22b/cells/classic9-hell1.json        |   39 +
+ .../evidence/T22b/cells/classic9-hell2.json        |   46 +
+ .../evidence/T22b/cells/classic9-master.json       |   69 +
+ .../evidence/T22b/cells/classic9-nightmare.json    |   69 +
+ .../evidence/T22b/cells/classic9-normal.json       |   69 +
+ .../evidence/T22b/cells/classic9-veryEasy.json     |   69 +
+ .../evidence/T22b/cells/diagonalX-easy.json        |   69 +
+ .../evidence/T22b/cells/diagonalX-expert.json      |   69 +
+ .../evidence/T22b/cells/diagonalX-hard.json        |   69 +
+ .../evidence/T22b/cells/diagonalX-hell1.json       |   38 +
+ .../evidence/T22b/cells/diagonalX-hell2.json       |   69 +
+ .../evidence/T22b/cells/diagonalX-master.json      |   69 +
+ .../evidence/T22b/cells/diagonalX-nightmare.json   |   69 +
+ .../evidence/T22b/cells/diagonalX-normal.json      |   69 +
+ .../evidence/T22b/cells/diagonalX-veryEasy.json    |   69 +
+ .../evidence/T22b/cells/flower-easy.json           |   43 +
+ .../evidence/T22b/cells/flower-expert.json         |   64 +
+ .../evidence/T22b/cells/flower-hard.json           |   69 +
+ .../evidence/T22b/cells/flower-hell1.json          |   39 +
+ .../evidence/T22b/cells/flower-hell2.json          |   69 +
+ .../evidence/T22b/cells/flower-master.json         |   69 +
+ .../evidence/T22b/cells/flower-nightmare.json      |   94 +
+ .../evidence/T22b/cells/flower-normal.json         |   69 +
+ .../evidence/T22b/cells/flower-veryEasy.json       |   69 +
+ .../evidence/T22b/cells/greaterThan-easy.json      |   69 +
+ .../evidence/T22b/cells/greaterThan-expert.json    |   69 +
+ .../evidence/T22b/cells/greaterThan-hard.json      |   69 +
+ .../evidence/T22b/cells/greaterThan-hell1.json     |   38 +
+ .../evidence/T22b/cells/greaterThan-hell2.json     |   69 +
+ .../evidence/T22b/cells/greaterThan-master.json    |   69 +
+ .../evidence/T22b/cells/greaterThan-nightmare.json |   42 +
+ .../evidence/T22b/cells/greaterThan-normal.json    |   69 +
+ .../evidence/T22b/cells/greaterThan-veryEasy.json  |   69 +
+ .../evidence/T22b/cells/hyper-easy.json            |   69 +
+ .../evidence/T22b/cells/hyper-expert.json          |   82 +
+ .../evidence/T22b/cells/hyper-hard.json            |   69 +
+ .../evidence/T22b/cells/hyper-hell1.json           |   38 +
+ .../evidence/T22b/cells/hyper-hell2.json           |   69 +
+ .../evidence/T22b/cells/hyper-master.json          |   69 +
+ .../evidence/T22b/cells/hyper-nightmare.json       |   69 +
+ .../evidence/T22b/cells/hyper-normal.json          |   69 +
+ .../evidence/T22b/cells/hyper-veryEasy.json        |   69 +
+ .../evidence/T22b/cells/jigsaw9-easy.json          |   69 +
+ .../evidence/T22b/cells/jigsaw9-expert.json        |   87 +
+ .../evidence/T22b/cells/jigsaw9-hard.json          |   69 +
+ .../evidence/T22b/cells/jigsaw9-hell1.json         |   38 +
+ .../evidence/T22b/cells/jigsaw9-hell2.json         |   69 +
+ .../evidence/T22b/cells/jigsaw9-master.json        |   69 +
+ .../evidence/T22b/cells/jigsaw9-nightmare.json     |   69 +
+ .../evidence/T22b/cells/jigsaw9-normal.json        |   69 +
+ .../evidence/T22b/cells/jigsaw9-veryEasy.json      |   69 +
+ .../evidence/T22b/cells/killer-easy.json           |   69 +
+ .../evidence/T22b/cells/killer-expert.json         |   41 +
+ .../evidence/T22b/cells/killer-hard.json           |   43 +
+ .../evidence/T22b/cells/killer-hell1.json          |   38 +
+ .../evidence/T22b/cells/killer-hell2.json          |   69 +
+ .../evidence/T22b/cells/killer-master.json         |   43 +
+ .../evidence/T22b/cells/killer-nightmare.json      |   50 +
+ .../evidence/T22b/cells/killer-normal.json         |   69 +
+ .../evidence/T22b/cells/killer-veryEasy.json       |   69 +
+ .../evidence/T22b/cells/mega12-easy.json           |   69 +
+ .../evidence/T22b/cells/mega12-expert.json         |   69 +
+ .../evidence/T22b/cells/mega12-hard.json           |   69 +
+ .../evidence/T22b/cells/mega12-hell1.json          |   38 +
+ .../evidence/T22b/cells/mega12-hell2.json          |   69 +
+ .../evidence/T22b/cells/mega12-master.json         |   69 +
+ .../evidence/T22b/cells/mega12-nightmare.json      |   69 +
+ .../evidence/T22b/cells/mega12-normal.json         |   69 +
+ .../evidence/T22b/cells/mega12-veryEasy.json       |   69 +
+ .../evidence/T22b/cells/mega16-easy.json           |   69 +
+ .../evidence/T22b/cells/mega16-expert.json         |   86 +
+ .../evidence/T22b/cells/mega16-hard.json           |   69 +
+ .../evidence/T22b/cells/mega16-hell1.json          |   38 +
+ .../evidence/T22b/cells/mega16-hell2.json          |   69 +
+ .../evidence/T22b/cells/mega16-master.json         |   69 +
+ .../evidence/T22b/cells/mega16-nightmare.json      |   69 +
+ .../evidence/T22b/cells/mega16-normal.json         |   69 +
+ .../evidence/T22b/cells/mega16-veryEasy.json       |   69 +
+ .../evidence/T22b/cells/samurai-easy.json          |   51 +
+ .../evidence/T22b/cells/samurai-expert.json        |   69 +
+ .../evidence/T22b/cells/samurai-hard.json          |   69 +
+ .../evidence/T22b/cells/samurai-hell1.json         |   38 +
+ .../evidence/T22b/cells/samurai-hell2.json         |   69 +
+ .../evidence/T22b/cells/samurai-master.json        |   69 +
+ .../evidence/T22b/cells/samurai-nightmare.json     |   57 +
+ .../evidence/T22b/cells/samurai-normal.json        |   69 +
+ .../evidence/T22b/cells/samurai-veryEasy.json      |   69 +
+ .../evidence/T22b/cells/sohei-easy.json            |   47 +
+ .../evidence/T22b/cells/sohei-expert.json          |   69 +
+ .../evidence/T22b/cells/sohei-hard.json            |   69 +
+ .../evidence/T22b/cells/sohei-hell1.json           |   38 +
+ .../evidence/T22b/cells/sohei-hell2.json           |   69 +
+ .../evidence/T22b/cells/sohei-master.json          |   69 +
+ .../evidence/T22b/cells/sohei-nightmare.json       |   69 +
+ .../evidence/T22b/cells/sohei-normal.json          |   69 +
+ .../evidence/T22b/cells/sohei-veryEasy.json        |   69 +
+ .../evidence/T22b/cells/wordoku-easy.json          |   69 +
+ .../evidence/T22b/cells/wordoku-expert.json        |   69 +
+ .../evidence/T22b/cells/wordoku-hard.json          |   69 +
+ .../evidence/T22b/cells/wordoku-hell1.json         |   43 +
+ .../evidence/T22b/cells/wordoku-hell2.json         |   43 +
+ .../evidence/T22b/cells/wordoku-master.json        |   69 +
+ .../evidence/T22b/cells/wordoku-nightmare.json     |   69 +
+ .../evidence/T22b/cells/wordoku-normal.json        |   75 +
+ .../evidence/T22b/cells/wordoku-veryEasy.json      |   69 +
+ .../evidence/T22b/identity-merge.txt               |    1 +
+ .../evidence/T22b/identity.txt                     |    1 +
+ .../improve-generating-v5/evidence/T22b/merge.txt  |  155 +
+ .../evidence/T22b/qualification.json               | 5934 ++++++++++++++++++++
+ .../evidence/T22b/qualification.md                 |  137 +
+ .../improve-generating-v5/evidence/T22b/report.md  |  233 +
+ .../improve-generating-v5/evidence/T22b/runs.txt   |  138 +
+ .../evidence/T22b/verify-identity.txt              |    1 +
+ .../improve-generating-v5/evidence/allowance.json  |  855 ++-
+ .../manifests/qualification.json                   | 4168 ++++++++++++++
+ .../artifacts/improve-generating-v5/selftest.cjs   |   72 +-
+ .../tools/build-qualification-manifest.cjs         |  248 +
+ .../improve-generating-v5/tools/check-identity.cjs |   79 +
+ .../tools/validate-manifests.cjs                   |   89 +-
+ generator/tests/fixtures/perf-helper.js            |   15 +-
+ generator/tests/manual/greater-than.test.js        |    2 +-
+ generator/tests/manual/jigsaw.test.js              |    2 +-
+ generator/tests/suites/controls.test.js            |    2 +-
+ generator/tests/suites/manual-corpus.test.js       |   51 +-
+ generator/tests/suites/mega.test.js                |    2 +-
+ generator/tests/suites/multigrid.test.js           |    4 +-
+ generator/tests/suites/store.test.js               |    4 +-
+ .../T22a-qualification-manifest.md                 |   20 +-
+ .../improve-generating-v5/T22b-requalification.md  |   48 +-
+ .../improve-generating-v5/T23-publication-table.md |  351 ++
+ tasks/improve-generating-v5/T23-publication.md     |   51 +-
+ tasks/improve-generating-v5/check-list.md          |   24 +-
+ 192 files changed, 21852 insertions(+), 317 deletions(-)
+
+$ git diff --name-only 9630c03c3a67a7e100d4bd433b76f0efb5cc885b
+DEVELOPERGUIDE.md
+DEVELOPERGUIDE.vn.md
+USERGUIDE.md
+USERGUIDE.vn.md
+docs/difficulty-rating/qualification.md
+docs/improve-generating/clarifications.md
+docs/improve-generating/evidence/sa-opus/pack-tools/validate.cjs
+docs/improve-generating/evidence/sa-opus/t21-hell1/deep-steps.cjs
+docs/improve-generating/evidence/sa-opus/t21-hell1/deep-steps.txt
+docs/improve-generating/evidence/sa-opus/t21-hell1/tier-probe.cjs
+docs/improve-generating/evidence/sa-opus/t21-hell1/tier-probe.txt
+docs/improve-generating/evidence/sa-opus/t22a-review/early-stop-risk.cjs
+docs/improve-generating/evidence/sa-opus/t22a-review/early-stop-risk.txt
+docs/improve-generating/evidence/sa-opus/t22a-review/new-targets.cjs
+docs/improve-generating/evidence/sa-opus/t22a-review/support-diff.cjs
+docs/improve-generating/evidence/sa-opus/t23-table/sim-offers.cjs
+docs/improve-generating/evidence/sa-opus/t23-table/sim-table.cjs
+docs/improve-generating/evidence/sa-opus/t23-table/sim-table.txt
+docs/improve-generating/harness.md
+docs/improve-generating/plan.md
+docs/improve-generating/qualification-v5.md
+generator/design.md
+generator/js/variants/greater-than.js
+generator/js/variants/jigsaw.js
+generator/js/variants/mega.js
+generator/js/variants/multigrid.js
+generator/tests/artifacts/improve-generating-v5/evidence/T22a/over-450.txt
+generator/tests/artifacts/improve-generating-v5/evidence/T22a/report.md
+generator/tests/artifacts/improve-generating-v5/evidence/T22a/verify-selftest.txt
+generator/tests/artifacts/improve-generating-v5/evidence/T22a/verify-validate.txt
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-easy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-expert.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-hard.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-hell1.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-hell2.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-master.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-nightmare.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-normal.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-veryEasy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-easy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-expert.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-hard.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-hell1.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-hell2.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-master.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-nightmare.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-normal.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-veryEasy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-easy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-expert.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-hard.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-hell1.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-hell2.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-master.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-nightmare.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-normal.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-veryEasy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-easy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-expert.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-hard.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-hell1.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-hell2.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-master.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-nightmare.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-normal.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-veryEasy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-easy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-expert.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-hard.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-hell1.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-hell2.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-master.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-nightmare.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-normal.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-veryEasy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-easy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-expert.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-hard.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-hell1.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-hell2.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-master.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-nightmare.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-normal.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-veryEasy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-easy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-expert.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-hard.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-hell1.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-hell2.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-master.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-nightmare.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-normal.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-veryEasy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-easy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-expert.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-hard.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-hell1.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-hell2.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-master.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-nightmare.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-normal.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-veryEasy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-easy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-expert.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-hard.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-hell1.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-hell2.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-master.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-nightmare.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-normal.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-veryEasy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-easy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-expert.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-hard.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-hell1.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-hell2.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-master.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-nightmare.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-normal.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-veryEasy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-easy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-expert.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-hard.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-hell1.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-hell2.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-master.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-nightmare.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-normal.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-veryEasy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-easy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-expert.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-hard.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-hell1.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-hell2.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-master.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-nightmare.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-normal.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-veryEasy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-easy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-expert.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-hard.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-hell1.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-hell2.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-master.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-nightmare.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-normal.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-veryEasy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-easy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-expert.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-hard.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-hell1.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-hell2.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-master.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-nightmare.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-normal.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-veryEasy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-easy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-expert.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-hard.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-hell1.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-hell2.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-master.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-nightmare.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-normal.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-veryEasy.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/identity-merge.txt
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/identity.txt
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/merge.txt
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.md
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/report.md
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/runs.txt
+generator/tests/artifacts/improve-generating-v5/evidence/T22b/verify-identity.txt
+generator/tests/artifacts/improve-generating-v5/evidence/allowance.json
+generator/tests/artifacts/improve-generating-v5/manifests/qualification.json
+generator/tests/artifacts/improve-generating-v5/selftest.cjs
+generator/tests/artifacts/improve-generating-v5/tools/build-qualification-manifest.cjs
+generator/tests/artifacts/improve-generating-v5/tools/check-identity.cjs
+generator/tests/artifacts/improve-generating-v5/tools/validate-manifests.cjs
+generator/tests/fixtures/perf-helper.js
+generator/tests/manual/greater-than.test.js
+generator/tests/manual/jigsaw.test.js
+generator/tests/suites/controls.test.js
+generator/tests/suites/manual-corpus.test.js
+generator/tests/suites/mega.test.js
+generator/tests/suites/multigrid.test.js
+generator/tests/suites/store.test.js
+tasks/improve-generating-v5/T22a-qualification-manifest.md
+tasks/improve-generating-v5/T22b-requalification.md
+tasks/improve-generating-v5/T23-publication-table.md
+tasks/improve-generating-v5/T23-publication.md
+tasks/improve-generating-v5/check-list.md

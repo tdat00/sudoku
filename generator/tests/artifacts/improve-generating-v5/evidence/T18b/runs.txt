@@ -1,0 +1,5 @@
+IG5-T18b-wire-G09 exit=0 seconds=28.178
+IG5-T18b-wire-G10 exit=0 seconds=10.286
+IG5-T18b-wire-G11 exit=0 seconds=7.749
+IG5-T18b-wire-G12 exit=0 seconds=0.876
+IG5-T18b-wire-G13 exit=0 seconds=12.175

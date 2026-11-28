@@ -1,0 +1,617 @@
+{
+  "schema": "ig5-corpus-1",
+  "shards": 6,
+  "count": 55,
+  "requests": [
+    {
+      "key": "classic9/nightmare:3781267577",
+      "variant": "classic9",
+      "level": "nightmare",
+      "seed": 3781267577,
+      "sources": [
+        "analysis"
+      ],
+      "expectedMs": 1028.1605,
+      "shard": 6
+    },
+    {
+      "key": "classic9/nightmare:462826589",
+      "variant": "classic9",
+      "level": "nightmare",
+      "seed": 462826589,
+      "sources": [
+        "analysis"
+      ],
+      "expectedMs": 1963.9345,
+      "shard": 6
+    },
+    {
+      "key": "jigsaw9/nightmare:3236444067",
+      "variant": "jigsaw9",
+      "level": "nightmare",
+      "seed": 3236444067,
+      "sources": [
+        "analysis",
+        "p50"
+      ],
+      "expectedMs": 4862.2124,
+      "shard": 5
+    },
+    {
+      "key": "killer/hell2:2090100668",
+      "variant": "killer",
+      "level": "hell2",
+      "seed": 2090100668,
+      "sources": [
+        "analysis"
+      ],
+      "expectedMs": 11642.8399,
+      "shard": 3
+    },
+    {
+      "key": "mega16/nightmare:2403627244",
+      "variant": "mega16",
+      "level": "nightmare",
+      "seed": 2403627244,
+      "sources": [
+        "analysis",
+        "p50"
+      ],
+      "expectedMs": 15095.6048,
+      "shard": 3
+    },
+    {
+      "key": "sohei/nightmare:4010337793",
+      "variant": "sohei",
+      "level": "nightmare",
+      "seed": 4010337793,
+      "sources": [
+        "analysis"
+      ],
+      "expectedMs": 18341.0526,
+      "shard": 6
+    },
+    {
+      "key": "greaterThan/nightmare:743661144",
+      "variant": "greaterThan",
+      "level": "nightmare",
+      "seed": 743661144,
+      "sources": [
+        "analysis",
+        "p50"
+      ],
+      "expectedMs": 12895.1397,
+      "shard": 1
+    },
+    {
+      "key": "classic9/nightmare:1",
+      "variant": "classic9",
+      "level": "nightmare",
+      "seed": 1,
+      "sources": [
+        "analysis",
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 5
+    },
+    {
+      "key": "diagonalX/nightmare:2",
+      "variant": "diagonalX",
+      "level": "nightmare",
+      "seed": 2,
+      "sources": [
+        "analysis"
+      ],
+      "expectedMs": 2000,
+      "shard": 3
+    },
+    {
+      "key": "killer/hard:3",
+      "variant": "killer",
+      "level": "hard",
+      "seed": 3,
+      "sources": [
+        "analysis"
+      ],
+      "expectedMs": 2000,
+      "shard": 3
+    },
+    {
+      "key": "greaterThan/hard:13",
+      "variant": "greaterThan",
+      "level": "hard",
+      "seed": 13,
+      "sources": [
+        "analysis"
+      ],
+      "expectedMs": 2000,
+      "shard": 1
+    },
+    {
+      "key": "jigsaw9/master:21",
+      "variant": "jigsaw9",
+      "level": "master",
+      "seed": 21,
+      "sources": [
+        "analysis"
+      ],
+      "expectedMs": 2000,
+      "shard": 6
+    },
+    {
+      "key": "samurai/easy:5",
+      "variant": "samurai",
+      "level": "easy",
+      "seed": 5,
+      "sources": [
+        "analysis"
+      ],
+      "expectedMs": 2000,
+      "shard": 2
+    },
+    {
+      "key": "greaterThan/normal:1",
+      "variant": "greaterThan",
+      "level": "normal",
+      "seed": 1,
+      "sources": [
+        "pinned",
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 2
+    },
+    {
+      "key": "greaterThan/normal:2",
+      "variant": "greaterThan",
+      "level": "normal",
+      "seed": 2,
+      "sources": [
+        "pinned"
+      ],
+      "expectedMs": 2000,
+      "shard": 3
+    },
+    {
+      "key": "sohei/nightmare:4043893031",
+      "variant": "sohei",
+      "level": "nightmare",
+      "seed": 4043893031,
+      "sources": [
+        "p50"
+      ],
+      "expectedMs": 17202.6191,
+      "shard": 5
+    },
+    {
+      "key": "killer/hell2:1972363145",
+      "variant": "killer",
+      "level": "hell2",
+      "seed": 1972363145,
+      "sources": [
+        "p50"
+      ],
+      "expectedMs": 2951.2471,
+      "shard": 6
+    },
+    {
+      "key": "samurai/hell2:239264227",
+      "variant": "samurai",
+      "level": "hell2",
+      "seed": 239264227,
+      "sources": [
+        "p50"
+      ],
+      "expectedMs": 16248.1443,
+      "shard": 4
+    },
+    {
+      "key": "greaterThan/normal:700957139",
+      "variant": "greaterThan",
+      "level": "normal",
+      "seed": 700957139,
+      "sources": [
+        "p50"
+      ],
+      "expectedMs": 1999.4735,
+      "shard": 5
+    },
+    {
+      "key": "greaterThan/expert:272855240",
+      "variant": "greaterThan",
+      "level": "expert",
+      "seed": 272855240,
+      "sources": [
+        "p50"
+      ],
+      "expectedMs": 4351.2143,
+      "shard": 6
+    },
+    {
+      "key": "diagonalX/expert:95566646",
+      "variant": "diagonalX",
+      "level": "expert",
+      "seed": 95566646,
+      "sources": [
+        "p50"
+      ],
+      "expectedMs": 2224.4697,
+      "shard": 5
+    },
+    {
+      "key": "mega16/nightmare:2386849625",
+      "variant": "mega16",
+      "level": "nightmare",
+      "seed": 2386849625,
+      "sources": [
+        "p95"
+      ],
+      "expectedMs": 60754.8719,
+      "shard": 2
+    },
+    {
+      "key": "sohei/nightmare:3775304032",
+      "variant": "sohei",
+      "level": "nightmare",
+      "seed": 3775304032,
+      "sources": [
+        "p95"
+      ],
+      "expectedMs": 78814.875,
+      "shard": 1
+    },
+    {
+      "key": "jigsaw9/nightmare:3420997876",
+      "variant": "jigsaw9",
+      "level": "nightmare",
+      "seed": 3420997876,
+      "sources": [
+        "p95"
+      ],
+      "expectedMs": 18067.4613,
+      "shard": 6
+    },
+    {
+      "key": "greaterThan/nightmare:2873727455",
+      "variant": "greaterThan",
+      "level": "nightmare",
+      "seed": 2873727455,
+      "sources": [
+        "p95"
+      ],
+      "expectedMs": 46079.9964,
+      "shard": 3
+    },
+    {
+      "key": "killer/hell2:2039473621",
+      "variant": "killer",
+      "level": "hell2",
+      "seed": 2039473621,
+      "sources": [
+        "p95"
+      ],
+      "expectedMs": 21188.5029,
+      "shard": 5
+    },
+    {
+      "key": "samurai/hell2:231936877",
+      "variant": "samurai",
+      "level": "hell2",
+      "seed": 231936877,
+      "sources": [
+        "p95"
+      ],
+      "expectedMs": 43626.5168,
+      "shard": 4
+    },
+    {
+      "key": "greaterThan/normal:2999932227",
+      "variant": "greaterThan",
+      "level": "normal",
+      "seed": 2999932227,
+      "sources": [
+        "p95"
+      ],
+      "expectedMs": 10192.4051,
+      "shard": 4
+    },
+    {
+      "key": "greaterThan/expert:222669478",
+      "variant": "greaterThan",
+      "level": "expert",
+      "seed": 222669478,
+      "sources": [
+        "p95"
+      ],
+      "expectedMs": 14280.3533,
+      "shard": 2
+    },
+    {
+      "key": "diagonalX/expert:179454741",
+      "variant": "diagonalX",
+      "level": "expert",
+      "seed": 179454741,
+      "sources": [
+        "p95"
+      ],
+      "expectedMs": 11795.9214,
+      "shard": 2
+    },
+    {
+      "key": "classic9/hell1:3777041142",
+      "variant": "classic9",
+      "level": "hell1",
+      "seed": 3777041142,
+      "sources": [
+        "hell1"
+      ],
+      "expectedMs": 12629.989,
+      "shard": 1
+    },
+    {
+      "key": "classic4/veryEasy:1",
+      "variant": "classic4",
+      "level": "veryEasy",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 3
+    },
+    {
+      "key": "classic6/veryEasy:1",
+      "variant": "classic6",
+      "level": "veryEasy",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 1
+    },
+    {
+      "key": "classic6/hard:1",
+      "variant": "classic6",
+      "level": "hard",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 2
+    },
+    {
+      "key": "classic9/veryEasy:1",
+      "variant": "classic9",
+      "level": "veryEasy",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 6
+    },
+    {
+      "key": "classic9/easy:1",
+      "variant": "classic9",
+      "level": "easy",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 1
+    },
+    {
+      "key": "classic9/normal:1",
+      "variant": "classic9",
+      "level": "normal",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 6
+    },
+    {
+      "key": "classic9/hard:1",
+      "variant": "classic9",
+      "level": "hard",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 3
+    },
+    {
+      "key": "classic9/expert:1",
+      "variant": "classic9",
+      "level": "expert",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 2
+    },
+    {
+      "key": "classic9/master:1",
+      "variant": "classic9",
+      "level": "master",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 4
+    },
+    {
+      "key": "mega12/normal:1",
+      "variant": "mega12",
+      "level": "normal",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 2
+    },
+    {
+      "key": "mega16/easy:1",
+      "variant": "mega16",
+      "level": "easy",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 1
+    },
+    {
+      "key": "diagonalX/easy:1",
+      "variant": "diagonalX",
+      "level": "easy",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 5
+    },
+    {
+      "key": "diagonalX/nightmare:1",
+      "variant": "diagonalX",
+      "level": "nightmare",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 4
+    },
+    {
+      "key": "hyper/hard:1",
+      "variant": "hyper",
+      "level": "hard",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 4
+    },
+    {
+      "key": "jigsaw9/normal:1",
+      "variant": "jigsaw9",
+      "level": "normal",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 6
+    },
+    {
+      "key": "jigsaw9/master:1",
+      "variant": "jigsaw9",
+      "level": "master",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 5
+    },
+    {
+      "key": "killer/easy:1",
+      "variant": "killer",
+      "level": "easy",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 5
+    },
+    {
+      "key": "killer/hard:1",
+      "variant": "killer",
+      "level": "hard",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 4
+    },
+    {
+      "key": "greaterThan/hard:1",
+      "variant": "greaterThan",
+      "level": "hard",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 1
+    },
+    {
+      "key": "samurai/easy:1",
+      "variant": "samurai",
+      "level": "easy",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 1
+    },
+    {
+      "key": "sohei/veryEasy:1",
+      "variant": "sohei",
+      "level": "veryEasy",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 3
+    },
+    {
+      "key": "butterfly/normal:1",
+      "variant": "butterfly",
+      "level": "normal",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 4
+    },
+    {
+      "key": "flower/normal:1",
+      "variant": "flower",
+      "level": "normal",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 2
+    },
+    {
+      "key": "wordoku/normal:1",
+      "variant": "wordoku",
+      "level": "normal",
+      "seed": 1,
+      "sources": [
+        "regression"
+      ],
+      "expectedMs": 2000,
+      "shard": 4
+    }
+  ]
+}

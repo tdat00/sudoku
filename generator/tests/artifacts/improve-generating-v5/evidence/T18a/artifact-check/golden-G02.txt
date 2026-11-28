@@ -1,0 +1,4 @@
+G02 classic9 veryEasy 1: 0.0 s
+G02: matches replay-goldens.js
+replay-goldens.js: 1 of 14 records checked (G02), all match; a partial check is no check of the complete fixture
+IG5-T18a-golden-G02 exit=0 seconds=0.169

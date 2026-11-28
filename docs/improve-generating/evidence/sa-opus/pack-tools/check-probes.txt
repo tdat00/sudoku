@@ -1,0 +1,27 @@
+fish.entry                 tech-fish.js   line 1160 receiver ctx
+fish.spend                 tech-fish.js   line 687 receiver run.ctx
+left.spend                 tech-subset.js line 313 receiver run.ctx
+left.entry                 tech-subset.js line 518 receiver ctx
+als.spend                  tech-als.js    line 260 receiver ctx
+als.enum                   tech-als.js    line 375 receiver ctx
+als.xz.cut                 tech-als.js    line 524 receiver ctx
+als.xz.pre                 tech-als.js    line 526 receiver ctx
+als.xz.post                tech-als.js    line 528 receiver ctx
+als.checkpoint             tech-als.js    line 569 receiver ctx
+als.sdc.cut                tech-als.js    line 780 receiver ctx
+als.sdc.post               tech-als.js    line 786 receiver ctx
+chain.gate                 tech-chain.js  line 433 receiver run.ctx
+chain.scan.entry           tech-chain.js  line 748 receiver ctx
+chain.scan.root            tech-chain.js  line 767 receiver ctx
+chain.refutes              tech-chain.js  line 868 receiver r.ctx
+chain.nishio               tech-chain.js  line 907 receiver ctx
+chain.charge               tech-chain.js  line 1081 receiver run.ctx
+chain.tick                 tech-chain.js  line 1091 receiver run.ctx
+chain.construct.entry      tech-chain.js  line 1148 receiver ctx
+chain.construct.geometry   tech-chain.js  line 1155 receiver ctx
+chain.adjacency.units      tech-chain.js  line 1346 receiver ctx
+chain.adjacency.rows       tech-chain.js  line 1374 receiver ctx
+chain.grouped.entry        tech-chain.js  line 1599 receiver ctx
+chain.grouped.root         tech-chain.js  line 1637 receiver ctx
+chain.fallback             tech-chain.js  line 1722 receiver ctx
+rows 26 bad 0

@@ -1,0 +1,17 @@
+{
+  "schema": "ig5-boundary-projection-1",
+  "reference": "372112c806d220918a3a9ab5853fca5a795e4536",
+  "positionsSha256": "464d21252002f042a7c06788735dd1fe7d13b6acf71b2cac1ae2d62e42eb343d",
+  "casesSha256": "8598715749aaa71a3c69cb0dd31d9e265764366cc3f3636b2f087b6fd88d0c78",
+  "cases": 4043,
+  "required": 6,
+  "unreachable": [
+    "classic9.nightmare.1.fish.1.work.255", "classic9.nightmare.1.fish.1.work.256",
+    "classic9.nightmare.1.fish.1.work.257", "classic9.nightmare.1.fish.2.work.255",
+    "classic9.nightmare.1.fish.2.work.256", "classic9.nightmare.1.fish.2.work.257",
+    "jigsaw9.master.21.fish.1.work.255", "jigsaw9.master.21.fish.1.work.256",
+    "jigsaw9.master.21.fish.1.work.257", "jigsaw9.master.21.fish.2.work.255",
+    "jigsaw9.master.21.fish.2.work.256", "jigsaw9.master.21.fish.2.work.257"
+  ],
+  "projectedSeconds": 24.666
+}

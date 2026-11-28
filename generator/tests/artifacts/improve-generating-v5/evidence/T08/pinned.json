@@ -1,0 +1,606 @@
+{
+  "source": {
+    "source": "HEAD",
+    "commit": "d81f6588ba0d3c47f0f07b294c9c91e5e9707ce1",
+    "files": [
+      {
+        "path": "core/js/engine/ns.js",
+        "sha256": "f8b0fd1f2689428bd497cbdcfd0b9ee3547083208910676d162458dc21c2bd59",
+        "blob": "1dc48f0a748481ad8c14530b80ea59976a014613"
+      },
+      {
+        "path": "core/js/engine/errors.js",
+        "sha256": "6c0b4524e18f5a19bda541201c27e506060d6e41d687be8e5a34f1e4eefd692b",
+        "blob": "96786e966154d3a32b1bb6c74c92626805d92b80"
+      },
+      {
+        "path": "core/js/engine/bits.js",
+        "sha256": "68189ed81616b4e441963206b91977c660d0473feb9e761201a0b81308b2adff",
+        "blob": "b3e12493041e65e4511887c681c18b9f20994f91"
+      },
+      {
+        "path": "core/js/engine/budget.js",
+        "sha256": "001d758dddcd50dd7f856f70e0c95bcf0750cdde86946bb70bf2c10e75c46fce",
+        "blob": "3e3ab18c330ebf0b58607333b933803b1353385c"
+      },
+      {
+        "path": "generator/js/engine/rng.js",
+        "sha256": "7dd703f01eb5cb749c9da9126dc92337fe743519c12ca646cfe3cc638a13fff1",
+        "blob": "9b04b30993b38966b93fb98f3cc12442ab70202a"
+      },
+      {
+        "path": "core/js/engine/model.js",
+        "sha256": "c64f1634ba6dde079959b3d376ddca74fbaff849b4b84a172eef374b00259ae7",
+        "blob": "07f659e8de6817021817811a034524be3ab0639c"
+      },
+      {
+        "path": "core/js/engine/constraints.js",
+        "sha256": "0ee620864b6f7574eaf631434ad656bc6eaf18325ff7e167bf1f1c19062e0aff",
+        "blob": "740b1019991e8dffa307560079c6709fc0d2a8a8"
+      },
+      {
+        "path": "core/js/engine/combo-table.js",
+        "sha256": "77f0555b6086fbed3a9fdaf6c424d955313627522d4329b17d0a45838b4f7510",
+        "blob": "f4a6dc5860dbb9b4d341af000ef2b4e99fca8503"
+      },
+      {
+        "path": "core/js/engine/dfs-solver.js",
+        "sha256": "46bd6366eeeae9580c0bdce1549b7941d1753e837bec81e34a3de544631bec58",
+        "blob": "3c99cd247d6a15b2728fe66b33294e2cc9b5a6fa"
+      },
+      {
+        "path": "core/js/engine/techniques.js",
+        "sha256": "f7a47b0c94239336a80828b13eac0edb94fa7f637b3a06808527f88746a6a03c",
+        "blob": "49c1a52d0cde0c5dee74c4a61325b99c1f1f7432"
+      },
+      {
+        "path": "core/js/engine/logical-solver.js",
+        "sha256": "655bec72cfde8842f977a48101bee35e0146c5382b7f6f64ff6c603b5253e66c",
+        "blob": "2b8725f94b598f43c25a2f414d09663ecaa508eb"
+      },
+      {
+        "path": "core/js/engine/tech-basic.js",
+        "sha256": "9de85186f88179c7278f513ae9501a0d784bdd7ddf2a463ba1a36fa2035a6f3b",
+        "blob": "6823731ed5e5a77edcb6ca171b97dfc0a9893474"
+      },
+      {
+        "path": "core/js/engine/tech-subset.js",
+        "sha256": "03b3c78b71894a003a381e058ed57d2deced58a50aaaeeb37bb1f3d33c8f9bd3",
+        "blob": "56345de175dd0367a0f58634c00dbdcc0454bda5"
+      },
+      {
+        "path": "core/js/engine/tech-fish.js",
+        "sha256": "39480bbf551c18403432ce78a010929cb4ece11d109ca0601c1f6b07a9ba699b",
+        "blob": "c5858d6731595ac47af6e6347ecbcd87a069b626"
+      },
+      {
+        "path": "core/js/engine/tech-wing.js",
+        "sha256": "a2c1f72375a373735d84afd2f859b1d0e71355c630400a2d8a15f51de386d507",
+        "blob": "4567ebf76810675d32926cb7609999d8c1eedd9a"
+      },
+      {
+        "path": "core/js/engine/tech-chain.js",
+        "sha256": "1a9b23c44944e912ecd291de1feb6c202f9798f05e139e9774c23f5a0d7b393b",
+        "blob": "fd74dd155752e56c98936bf1d494f7e8ddc31934"
+      },
+      {
+        "path": "core/js/engine/tech-als.js",
+        "sha256": "46ae2a6ef8ee38e0e36d3f49cddb8ce3bbcf381b50a79fbcc633244471451891",
+        "blob": "b295319e11c6edc6ae6dc9633d702936a4f7b15b"
+      },
+      {
+        "path": "core/js/engine/tech-cage.js",
+        "sha256": "8db3d6962ab8f53a8edb90a2cbfb8a8e922679dd43251759f75d7178d876b939",
+        "blob": "8ebffbb531c69ef43a1c6e5ac64f71a3ab42257c"
+      },
+      {
+        "path": "core/js/engine/tech-ineq.js",
+        "sha256": "3a5879bb6ac98a9708510f18c0e44febe8e3c1a0481a980d123650793763bc53",
+        "blob": "d06e713f22a3af103c4fcde842a8e2223336b28e"
+      },
+      {
+        "path": "core/js/engine/classic-model.js",
+        "sha256": "cf7417d686bbaf011783e2c8fa8b2dd49612dc035ba7a2a53e22a4aa34588238",
+        "blob": "fca26ebea8ea1e099c8f35b009883847dc4c72a9"
+      },
+      {
+        "path": "core/js/engine/model-aids.js",
+        "sha256": "92a9497025f4d4a88d3455b5156deb8aabd6270ff6fa3fc49547795273254d2e",
+        "blob": "4a8bd8a24462944529c8fc3aaf336aa702ba4a3f"
+      },
+      {
+        "path": "generator/js/engine/difficulty.js",
+        "sha256": "b208310e8cc8a36a471db454a7402ac00818219b2a384e52ca72c82a151f11a4",
+        "blob": "1cec9f591d46a1eca64df2f1d98ef001d28a79d5"
+      },
+      {
+        "path": "generator/js/engine/full-grid.js",
+        "sha256": "7d47fdc53912d7c66ecd52f970ea60931afa0b041c7ee3f693c956aae088ce12",
+        "blob": "82f7639fb41b7028e69b50f7bc6ff9fd29e78a22"
+      },
+      {
+        "path": "generator/js/engine/symmetry.js",
+        "sha256": "29930ffe0b6a6f8ee547b9470a98d5f3798426a0896b41d27e992c9b48ab821b",
+        "blob": "7ec0101b08d01203fb2f6571d048556cad8313e1"
+      },
+      {
+        "path": "generator/js/engine/digger.js",
+        "sha256": "5aea38ecd342a5b4c485b33f9164544467f7e37032c763401d687ed94fcdfc2c",
+        "blob": "93381069127dbfb8a1f97dbb8c793e42ad2a86fd"
+      },
+      {
+        "path": "generator/js/engine/events.js",
+        "sha256": "a660df708552e6e30f3f7ef9b61e122c407c84564704b9afe9f7ac9db5a9dbb2",
+        "blob": "41e67326073f62309a1cf89c3f68edbed9fccdf0"
+      },
+      {
+        "path": "generator/js/engine/explain-data.js",
+        "sha256": "97b97d37fcb7debdf02dc7baebd322392b4df3a3667e125ee5ad5c4d4a1dda3a",
+        "blob": "cdcea922b153c7d56a821f64c030bed7af84655d"
+      },
+      {
+        "path": "generator/js/engine/pipeline.js",
+        "sha256": "bb1363cf5c2cd2ca8fa89bdf46a6282ad2d799f5bcb1ff2b228fba639670ac5a",
+        "blob": "f8a54be937e7e71dec284967065462c84052e72e"
+      },
+      {
+        "path": "generator/js/engine/replay.js",
+        "sha256": "0f7f5874ae80f86f6179bc28ccb14e74b21e84900f0f36b9e2f57d40a5e6ab7f",
+        "blob": "ad1a2df08478a63611db67625636293e3377aebe"
+      },
+      {
+        "path": "generator/js/variants/registry.js",
+        "sha256": "4b9da2ff73d0f22b194d8525192cd2cdd395c1df7b72bb41263f3c32e610ba85",
+        "blob": "c3eee1c40b5a9366b6663f8df3c404f84ffa15ee"
+      },
+      {
+        "path": "generator/js/variants/classic.js",
+        "sha256": "23893d16b24708d443bbb2aceec2dd3591861633e95609dcd4f6e032a4b32603",
+        "blob": "da266df69e73a5fc8fd4f6f72e176bf5707885ac"
+      },
+      {
+        "path": "generator/js/variants/mega.js",
+        "sha256": "daca6b8d8fa40db2c30bb8b637668b35bb4c538602c3f52dc98c9c0fb7981371",
+        "blob": "8ee48ed45c922dd857b90645e252392e0dd23ea5"
+      },
+      {
+        "path": "generator/js/variants/extra-regions.js",
+        "sha256": "5240549f7146e1bad9ec76f865ec439a285457d29fa68637b6416a7c614d397d",
+        "blob": "663efaf0afb59999cd3078282ba76937e4ac56f1"
+      },
+      {
+        "path": "generator/js/variants/jigsaw.js",
+        "sha256": "16ed29574e4ef05b2bc1a8decacfe17f8ef6da641fa0900669030d0360dbb873",
+        "blob": "1b2f4f608a74f6925aeb89ffb23f85d6dabf52fe"
+      },
+      {
+        "path": "generator/js/variants/killer.js",
+        "sha256": "a31f24c88c85833fe1e38b61d70e950e882540cda609ccf8e4289fc905ee02ef",
+        "blob": "aa47842a91b0a1fb83cf44d3818e91bed70ae87f"
+      },
+      {
+        "path": "generator/js/variants/greater-than.js",
+        "sha256": "da26744e72747875c225bf2d77c352d8685aeeaeb68efd1579039ea859c44de2",
+        "blob": "815bb8d9c6ca73b05fe51c2222e493f544ac3f59"
+      },
+      {
+        "path": "generator/js/variants/multigrid.js",
+        "sha256": "a4e05d367c5d84bf4e9c1f36ed561c62243d4a8b88cd24c82d17f8627ed05edc",
+        "blob": "16e01d6e9d7755977d1b3bfe7f43d031b99aa5e2"
+      },
+      {
+        "path": "generator/js/variants/wordoku.js",
+        "sha256": "d957c5c50601da51aa89a57655af8509851385efde7dfd6a468562347e05ecce",
+        "blob": "0216f8118e3578a262ba2c47994627bcddaffc81"
+      },
+      {
+        "path": "generator/assets/wordlists/isograms.en.js",
+        "sha256": "6fc0d60474d20dc83494a53a790e82bea19916a3bb05a3e03eeb05a4c16767e6",
+        "blob": "b5b9da6562c6d25a9d0dcf3c2d424513cd1fcfcf"
+      },
+      {
+        "path": "generator/assets/wordlists/isograms.vi.js",
+        "sha256": "44c5e35fc594547ab0c79f0ac8de0ad6805fb4b42fa7f5c607e1ed337eb68938",
+        "blob": "e882da7a3c33faa75b195efdfc63277b497eb9b3"
+      },
+      {
+        "path": "generator/tests/fixtures/tool-records.js",
+        "sha256": "21113d14d685dab1b3d71461e0c3ff27b03086f827d86cfb1f136cd6e87a21ae",
+        "blob": "2108db27bb0fb9418432528d89a7f40f81c19107"
+      },
+      {
+        "path": "generator/tests/fixtures/perf-helper.js",
+        "sha256": "605549d6006530aa09084d1056981cfd04c69b5cef04f9ef0bf4ffda581f1533",
+        "blob": "2f66bd914a44820f7bfaa7e161290c35fb109e11"
+      },
+      {
+        "path": "generator/tests/fixtures/regression.js",
+        "sha256": "d6e1b9de34b1a7f5f28ae851f89b5c176707f927c25a4e6baa0adda633b7cce1",
+        "blob": "442f71de64574b8f1d3d19342cce32ffdb921663"
+      }
+    ],
+    "combined": "76e536d7fe5625b93fd0515c163e040619a074383991f73f13845b61b2dc9fdc",
+    "patchSha": null,
+    "probeSha": null
+  },
+  "positions": [
+    {
+      "positionId": "classic9.nightmare.1.als.1",
+      "candidates": [
+        16,
+        64,
+        2,
+        392,
+        388,
+        265,
+        32,
+        13,
+        260,
+        32,
+        1,
+        256,
+        64,
+        20,
+        24,
+        2,
+        12,
+        128,
+        128,
+        8,
+        4,
+        259,
+        258,
+        32,
+        16,
+        64,
+        257,
+        66,
+        16,
+        40,
+        258,
+        1,
+        128,
+        328,
+        36,
+        76,
+        260,
+        128,
+        40,
+        16,
+        64,
+        260,
+        9,
+        33,
+        2,
+        66,
+        260,
+        1,
+        32,
+        8,
+        262,
+        320,
+        128,
+        16,
+        257,
+        32,
+        128,
+        4,
+        272,
+        281,
+        73,
+        2,
+        72,
+        8,
+        2,
+        16,
+        129,
+        160,
+        64,
+        4,
+        256,
+        33,
+        261,
+        260,
+        64,
+        266,
+        290,
+        11,
+        128,
+        16,
+        40
+      ],
+      "value": [
+        5,
+        7,
+        2,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        6,
+        1,
+        9,
+        7,
+        0,
+        0,
+        2,
+        0,
+        8,
+        8,
+        4,
+        3,
+        0,
+        0,
+        6,
+        5,
+        7,
+        0,
+        0,
+        5,
+        0,
+        0,
+        1,
+        8,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        5,
+        7,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        6,
+        4,
+        0,
+        0,
+        8,
+        5,
+        0,
+        6,
+        8,
+        3,
+        0,
+        0,
+        0,
+        2,
+        0,
+        4,
+        2,
+        5,
+        0,
+        0,
+        7,
+        3,
+        9,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        8,
+        5,
+        0
+      ],
+      "free": {
+        "finding": "{\"technique\":\"alsXz\",\"cells\":[8,22,35,62,76,80],\"placements\":[],\"eliminations\":[[4,9]],\"i18nKey\":\"technique.alsXz.step\",\"i18nArgs\":{\"digitX\":6,\"digitY\":9,\"cells\":[\"R1C9\",\"R3C5\",\"R4C9\",\"R7C9\",\"R9C5\",\"R9C9\"]}}",
+        "record": {
+          "id": "alsXz",
+          "work": 14704,
+          "limit": 50000,
+          "capHit": null,
+          "retained": 181
+        }
+      },
+      "cut": {
+        "finding": null,
+        "record": {
+          "id": "alsXz",
+          "work": 14703,
+          "limit": 14703,
+          "capHit": "work",
+          "retained": 181
+        }
+      }
+    },
+    {
+      "positionId": "als.sdc-base",
+      "candidates": [
+        15,
+        15,
+        511,
+        511,
+        3,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        12,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511,
+        511
+      ],
+      "value": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "free": {
+        "finding": "{\"technique\":\"alsXz\",\"cells\":[0,1,4,11],\"placements\":[],\"eliminations\":[[2,2],[3,2],[5,2],[6,2],[7,2],[8,2]],\"i18nKey\":\"technique.alsXz.step\",\"i18nArgs\":{\"digitX\":1,\"digitY\":2,\"cells\":[\"R1C1\",\"R1C2\",\"R1C5\",\"R2C3\"]}}",
+        "record": {
+          "id": "alsXz",
+          "work": 1052,
+          "limit": 50000,
+          "capHit": null,
+          "retained": 4
+        }
+      },
+      "cut": {
+        "finding": null,
+        "record": {
+          "id": "alsXz",
+          "work": 1051,
+          "limit": 1051,
+          "capHit": "work",
+          "retained": 4
+        }
+      }
+    }
+  ]
+}

@@ -495,10 +495,12 @@
       var PLAIN = [
         { suite: 'killer', id: 'killer', published: ['veryEasy', 'easy', 'normal'], ladder: NINE,
           count: function (b, level) { return topLevel(b, level) ? 8 : 20; }, tests: ['I5:'] },
-        { suite: 'jigsaw', id: 'jigsaw9', published: ['veryEasy', 'easy', 'normal', 'hard', 'master', 'hell2'],
+        { suite: 'jigsaw', id: 'jigsaw9',
+          published: ['veryEasy', 'easy', 'normal', 'hard', 'master', 'nightmare', 'hell2'],
           ladder: NINE, count: function (b, level) { return level === 'hell2' ? 8 : 20; },
           tests: ['I5:', 'CV6:'] },
-        { suite: 'greater-than', id: 'greaterThan', published: ['veryEasy', 'easy', 'hard', 'master', 'hell2'],
+        { suite: 'greater-than', id: 'greaterThan',
+          published: ['veryEasy', 'easy', 'normal', 'hard', 'expert', 'master', 'hell2'],
           ladder: NINE, count: function (b, level) {
             return ['veryEasy', 'easy', 'normal'].indexOf(level) !== -1 ? 20 : 10;
           }, tests: ['I5:', 'CV6:'] },
@@ -575,8 +577,8 @@
       var FIVE = ADAPTERS.slice(0, 5);
       var PUBLISHED = {
         killer: ['veryEasy', 'easy', 'normal'],
-        jigsaw: ['veryEasy', 'easy', 'normal', 'hard', 'master', 'hell2'],
-        'greater-than': ['veryEasy', 'easy', 'hard', 'master', 'hell2'],
+        jigsaw: ['veryEasy', 'easy', 'normal', 'hard', 'master', 'nightmare', 'hell2'],
+        'greater-than': ['veryEasy', 'easy', 'normal', 'hard', 'expert', 'master', 'hell2'],
         'extra-regions': ['veryEasy', 'normal', 'hard', 'master', 'nightmare', 'hell2'],
         wordoku: ['veryEasy', 'easy', 'hard', 'expert', 'master', 'nightmare']
       };
@@ -691,7 +693,7 @@
         var g = a.groups(b)[0];
         var refused = null;
         try {
-          recorded(function () { return a.read(p, g, 'normal'); }, 'checked');
+          recorded(function () { return a.read(p, g, 'nightmare'); }, 'checked');
         } catch (err) {
           refused = err;
         }
@@ -756,7 +758,8 @@
     describe('the performance table and its smoke cells follow the published offers (MS18c)', function () {
       // The table of design.md 9.1 as it was before the final qualification, one row per variant, the nine levels
       // in order (null: never offered). Of the offered cells 62 keep these numbers; the 39 hidden ones lose theirs
-      // (MS18c) and the 17 listed in RECALIBRATED below take a new one (MS18d).
+      // (MS18c), the 17 listed in RECALIBRATED below take a new one (MS18d), and the 6 of those 39 listed in ADDED
+      // are offered again with a new one (improve-generating-v5).
       var OLD = {
         classic4: [10, null, null, null, null, null, null, null, null],
         classic6: [10, null, null, 350, null, null, null, null, null],
@@ -786,17 +789,27 @@
         'jigsaw9/hell2': 10000, 'killer/normal': 5425, 'sohei/hell2': 30000, 'butterfly/nightmare': 30000,
         'wordoku/easy': 2921
       };
+      // The 6 targets of the cells that improve-generating-v5 offers again (T23: the rule of design.md 9.1 applied
+      // to the raw p95 of generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json; the
+      // table is tasks/improve-generating-v5/T23-publication-table.md), written out here and never read from the
+      // table under test: key -> p95 target in ms. Each key is a cell that MS18c hid and that had a target in OLD.
+      var ADDED = {
+        'greaterThan/normal': 10000, 'greaterThan/expert': 10000, 'jigsaw9/nightmare': 10000,
+        'mega16/nightmare': 30000, 'sohei/nightmare': 30000, 'samurai/hell2': 30000
+      };
       var SMOKE_BEFORE = ['classic4/veryEasy', 'classic9/veryEasy', 'classic9/normal', 'classic9/hard',
         'classic9/master', 'classic9/nightmare', 'diagonalX/normal', 'hyper/normal', 'jigsaw9/normal',
         'wordoku/normal', 'killer/veryEasy', 'killer/normal', 'greaterThan/normal', 'mega12/normal',
         'mega16/veryEasy', 'butterfly/veryEasy', 'samurai/veryEasy', 'flower/veryEasy', 'sohei/veryEasy'];
 
-      it('has one positive target for each of the 79 offered cells of the registry, 62 unchanged and 17 ' +
-        'recalibrated (MS18d), and none for the 56 others (39 removed, 17 never offered)', function () {
+      it('has one positive target for each of the 85 offered cells of the registry, 62 unchanged, 17 ' +
+        'recalibrated (MS18d) and 6 added (improve-generating-v5), and none for the 50 others (33 removed, 17 ' +
+        'never offered)', function () {
         var tools = SG.fixtures.perfTools;
         if (!tools) SG.test.skip('tests/fixtures/perf-helper.js is not loaded');
         var offered = [];
         var updated = [];
+        var added = [];
         var removed = 0;
         var never = 0;
         SG.variants.list().forEach(function (def) {
@@ -806,8 +819,11 @@
             if (def.difficultySupport.indexOf(level) !== -1) {
               offered.push(key);
               var recalibrated = Object.prototype.hasOwnProperty.call(RECALIBRATED, key);
+              var again = Object.prototype.hasOwnProperty.call(ADDED, key);
               if (recalibrated) updated.push(key);
-              expect([key, target]).toEqual([key, recalibrated ? RECALIBRATED[key] : OLD[def.id][i]]);
+              if (again) added.push(key);
+              expect([key, target]).toEqual([key, recalibrated ? RECALIBRATED[key] : again ? ADDED[key] :
+                OLD[def.id][i]]);
               expect(OLD[def.id][i]).toBeGreaterThan(0);
             } else {
               expect([key, target]).toEqual([key, undefined]);
@@ -817,12 +833,15 @@
           });
         });
         expect(SG.variants.list()).toHaveLength(15);
-        expect(offered).toHaveLength(79);
-        expect([removed, never]).toEqual([39, 17]);
-        // The 17 updates are all used on offered cells, positive whole numbers and real changes; 62 are kept.
+        expect(offered).toHaveLength(85);
+        expect([removed, never]).toEqual([33, 17]);
+        // The 17 updates are all used on offered cells, positive whole numbers and real changes; the 6 additions
+        // are used on offered cells and positive whole numbers; 62 are kept.
         expect(Object.keys(RECALIBRATED)).toHaveLength(17);
         expect(updated.slice().sort()).toEqual(Object.keys(RECALIBRATED).sort());
-        expect(offered.length - updated.length).toBe(62);
+        expect(Object.keys(ADDED)).toHaveLength(6);
+        expect(added.slice().sort()).toEqual(Object.keys(ADDED).sort());
+        expect(offered.length - updated.length - added.length).toBe(62);
         Object.keys(RECALIBRATED).forEach(function (key) {
           var parts = key.split('/');
           var old = OLD[parts[0]][SG.difficulty.LEVELS.indexOf(parts[1])];
@@ -830,8 +849,12 @@
           expect([key, value > 0 && Math.floor(value) === value]).toEqual([key, true]);
           expect([key, value !== old]).toEqual([key, true]);
         });
+        Object.keys(ADDED).forEach(function (key) {
+          var value = ADDED[key];
+          expect([key, value > 0 && Math.floor(value) === value]).toEqual([key, true]);
+        });
         var cells = tools.cells().map(function (c) { return c.key; });
-        expect(cells).toHaveLength(79);
+        expect(cells).toHaveLength(85);
         expect(cells.slice().sort()).toEqual(offered.slice().sort());
       });
 

@@ -233,11 +233,21 @@ has fixed work caps (full ratings and proposed moves, counted, never timed), so 
 every machine. If every attempt is used, the best puzzle is returned with a notice instead of an error (only
 a puzzle with a complete logical proof is ever returned). `SG.pipeline.runSteps` is the same algorithm as a
 generator that yields at natural boundaries (what the worker and the main-thread mode run), and
-`SG.pipeline.toWire` / `fromWire` carry a result across `postMessage`. `result.exact` is a boolean, the digger's
+`SG.pipeline.toWire` / `fromWire` carry a result across `postMessage`. Every result carries `generatorVersion`, the
+version of the search that made it (`SG.pipeline.GENERATOR_VERSION`, 2 since improve-generating-v5 T18a; it is the only
+value of `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`), and `timed`, false unless
+the result was returned at the time limit. Version 2 refuses a bounded
+removal as too hard as soon as its score is bound to reach the band's upper edge (B1). It also bounds the full-grid
+search after its 50 restarts (a Luby schedule under a total ceiling; the outcome `fullGrid.workLimit` means
+unknown): the digger then tries two more grids (`fullGrid.retry`) and skips the attempt (`fullGrid.skipped`) when
+all three end so; a request whose every attempt is skipped fails with `fullGrid.workLimit`. `result.exact` is a
+boolean, the digger's
 verdict for the returned puzzle and the `exact` of the `done` event: a complete proof whose level is the requested
 one **and** that needs a technique of that level's tier (`SG.difficulty.requiredOf`; nothing is required of Very
-Easy). It crosses the wire as a strict flag (the wire version stays 1; a wire without it, such as an older cache
-entry, reads as `false`) and is never rebuilt from matching level names, so the result panel shows exactly what it
+Easy). It crosses the wire as a strict flag (wire version 2 requires it, with `generatorVersion` and `timed`; a
+version-1 wire, such as the saved replay fixtures, is read through an explicit legacy branch in which an absent
+flag reads as `false`, `timed` as `false` and `generatorVersion` as `null`, not recorded) and is never rebuilt from
+matching level names, so the result panel shows exactly what it
 says. The three band verdicts of the `tune` step (`tune.hit`, `tune.miss` and `tune.shallow`) carry `required`
 (`true` for a hit, `false` for a shallow result, `null` for every other miss, a solved one outside the band
 included) and may carry `target` (a finite number, zero included; left out for `null`: every sample of a finite
@@ -402,6 +412,15 @@ so a new generation cancels a replay, and `replay()` during a generation is refu
 running cannot be replaced. The messages are the header of `js/worker/gen.worker.js`, the design is
 [design.md](generator/design.md) §9.3.
 
+The guard of a request (`budgetMs`, 120,000 ms) is its wall time from the accepted `generate` call, readiness and
+waiting included, in both modes (improve-generating-v5; it used to be active time; the worker and the main lane
+keep `budgetMs` as their own active budget). At the guard the client latches: with a validated checkpoint it
+returns that result with `timed: true` and the warning `generation.timed` first, otherwise the request fails with
+`budget.exceeded`; a cancellation or another error keeps its outcome, and nothing that arrives later replaces the
+answer. In main-thread mode a piece that cannot be cut (one full grid, one rating) observes the guard only at its
+next slice boundary. A timed result is saved in the history as its own entry (`mode: 'timed'`, shown with the note
+`history.item.timed`), never cached, and exported without a seed claim.
+
 ### Cache and pre-generation
 
 `SG.cache` (`js/ui/cache.js`) stores every generated puzzle in `localStorage` (`sg.cache.v1`, 20 puzzles,
@@ -418,22 +437,23 @@ which "Generate" (with an empty seed) and "Generate random" then hand out instan
 generation is in progress, pauses in a hidden tab, skips configurations that are slow, and does not exist in
 main-thread mode. A switch in Settings turns the pre-generation off (the choice is not remembered).
 
-Rating v3 (MS17b) changed the meaning of a level again, so `SG.difficulty.RATING_VERSION` and the cache schema are
-3: a schema-2 list is purged (not migrated, not stamped as current), and the cache admits only a current canonical
+Rating v3 (MS17b) changed the meaning of a level again, so `SG.difficulty.RATING_VERSION` is 3; the cache schema is 4
+(improve-generating-v5): its key holds the generator version and the rating version besides every effective option,
+an older list is purged (not migrated, not stamped as current), a time-limited result is never stored, and the cache
+admits only a current canonical
 result, an own boolean `exact` and a complete rating of the current version, checked in `serialize` before
 `SG.pipeline.toWire` can turn a missing flag into a valid false and on the decoded wire before
-`SG.pipeline.fromWire` does (that function still reads an absent flag as false for the worker wire, which stays
-version 1; a shallow fallback, `exact: false`, is a valid entry; a canonical unrated result is refused). A
+`SG.pipeline.fromWire` does (that function reads an absent flag as false only in a version-1 wire; a shallow fallback, `exact: false`, is a valid entry; a canonical unrated result is refused). A
 regeneration is the same puzzle only when its givens, solution, exactness, whole standardized rating (version and
 technique counts included) and semantic model are equal; timings, work counters, target, trace and symbol display
-are ignored. The scores already stored in the history are not re-rated (its store stays version 1), and an exported
+are ignored. The scores already stored in the history are not re-rated (its store is version 2 since improve-generating-v5), and an exported
 document keeps the `sudoku-generator/v1` format and carries `difficulty.ratingVersion: 3` (2 in a document of
 rating v2, which stays a claim).
 
 ### Puzzle history
 
 `SG.history` (`js/ui/history.js`) adds every puzzle the page generates to a list kept in `localStorage`
-(`sg.history.v1`, newest first, 100 entries at most; with no storage the list lives in memory). An entry is small:
+(`sg.history.v2`, newest first, 100 entries at most; with no storage the list lives in memory). An entry is small:
 variant, level asked for and reached, seed, clues, score and the configuration that rebuilds the puzzle, plus, when
 the result states one, `ratingVersion`
 (`SG.history.entryOf(result)`; its key, `SG.history.keyOf`, is derived from the recipe when the list is read, not
@@ -442,17 +462,31 @@ stored); an imported puzzle is not listed because no seed rebuilds it. `ratingVe
 filled in with the current version for a result or an old entry that has none, never coerced from a string or a
 fraction, and a missing or malformed one is left out (the recipe is kept); a future positive version is kept. It is
 display data, not part of the key, of `SG.history.overridesOf` (the store state that generates the entry again), of
-the cache or of an exported puzzle, and the envelope stays `{ version: 1, entries }` under the same key. The list is the
+the cache or of an exported puzzle, and the envelope is `{ version: 2, entries }`. The list is the
 left panel of the page (`#history-root`; under the result on narrower screens). A puzzle that is generated again
-moves to the top; picking an entry writes its configuration to the form and generates it again with the current
-rating model (the cache serves a compatible result at once) without moving it, and the new result's own marker
-replaces the old one, or leaves the entry without one when the result states none. Only the recipe is stored, no
-puzzle, so an entry made by an earlier version may give another puzzle, and its stored level and score are not
-re-rated. An entry without `ratingVersion`, or with a smaller one than the current `SG.difficulty.RATING_VERSION`,
-shows a second line "Made by an earlier version; selecting this entry regenerates the puzzle using the current
-rating model." and the explanation as the title of its button; an equal or a larger version (never called earlier),
-or a current version that is not a positive integer, shows neither, and an entry without a marker is not claimed to
-be of any version. Each entry can be removed, and **Remove all** empties the list.
+moves to the top; picking a stored puzzle shows it through `SG.app.showResult` as an imported puzzle (never
+generated, never served from or written to the cache) with the replay of `SG.app.markTraceUnavailable()` (solution,
+structure and finished puzzle); picking a recipe writes its configuration to the form and generates it again with
+the current generator and rating model (the cache serves a compatible result at once), and the new result replaces
+the recipe in place. A recipe stores no puzzle, so it may give another puzzle, and its stored level and score are
+not re-rated. Every recipe (an entry of an older list) shows a second line "Made by an earlier version; selecting
+this entry generates the puzzle again with the current generator and rating model." and the explanation as the
+title of its button; a stored puzzle shows no such line and its button says "Open this saved puzzle". Each entry
+can be removed, and **Remove all** empties the list. Since improve-generating-v5 the
+store is version 2 (`SG.history.STORAGE_KEY`, `sg.history.v2`). The version-1 list (`SG.history.LEGACY_STORAGE_KEY`,
+`sg.history.v1`) is read once, when no version-2 list exists, written as version 2 and never written back or removed,
+so a failed write leaves it as it was; an empty version-2 list stays empty. Entries that enter or leave the list are
+copies.
+
+An entry is either a **recipe** (the fields above, without `kind`; every entry of the version-1 store becomes one) or
+a **stored puzzle** (`kind: 'stored'`, made from every result that records its generator version): the recipe fields
+plus `generatorVersion`, `mode` (`canonical`, or `timed` for a result returned at the time limit), `digest` (of the
+givens, the solution and the complete model) and `data`, the result wire version 2 without its dig log, timings and
+work, encoded with `SG.cache.encodeData`. The id of a stored puzzle joins its recipe key, its generator and rating
+versions, its mode and its digest, so the same seed made by another generator, or returned at the time limit, is
+another entry. `SG.history.restore(entry)` rebuilds the result of a stored entry without generating, rating or
+counting anything (null for a recipe). A stored entry whose data does not decode to exactly what its fields say is
+dropped when the list is read; the other entries stay.
 
 ### The address bar and settings
 
@@ -529,7 +563,7 @@ must be idempotent — on each of these optional modules that exists, in this or
 | `SG.theme` | Light, dark and high-contrast themes (and "auto"), the hints of the empty / busy / error states |
 | `SG.help` | The Help dialog (rules, technique ladder, shortcuts) |
 | `SG.cache` | The cache and pre-generation described above; it replaces the generation client with a wrapper |
-| `SG.history` | The list of generated puzzles (`localStorage` key `sg.history.v1`, newest first, 100 at most) shown in the left panel; picking one writes its configuration to the form and generates it again |
+| `SG.history` | The list of generated puzzles (`localStorage` key `sg.history.v2`, newest first, 100 at most) shown in the left panel; picking a stored puzzle opens it as saved, picking a recipe writes its configuration to the form and generates it again |
 
 Such a module listens with `SG.app.on('action', …)` (the Print and Play buttons of the main panel and the
 Settings and Help buttons of the header emit `action { id: 'export' | 'exportCode' | 'play' | 'settings' | 'help' }`), draws
@@ -624,6 +658,12 @@ The exchange format is the only coupling between the two apps, implemented by `c
   `SG.model.create(spec)` accepts. With it the player rebuilds the board **without any variant code**. Its token
   is `z.` + base64url(deflate-raw(JSON)) — or `j.` + base64url(JSON); `SG.exchange.encode(doc)` and
   `SG.exchange.decode(token)` are asynchronous.
+- A document of a result that records its generator version carries the additive block **`provenance`**:
+  `{ generatorVersion, ratingVersion, exact, timed }`, as the result states them (never inferred). A document of a
+  result that never recorded a generator version has no block. A time-limited result (`timed: true`) keeps its seed
+  in the document, whose block says that it is timed, but the bundle, the text export and the print leave the seed
+  out, because they cannot say so. A puzzle restored from the history has no timings: its `stats` has no
+  `elapsedMs` and no `timings`.
 - `SG.exchange.playerUrl(base, token)` refuses a base that is not `http(s)` or a relative
   path. Failures carry the codes `exchange.invalidToken`, `exchange.tooLarge`, `exchange.unsupportedEncoding`,
   `exchange.invalidJson` and `exchange.invalidUrl`, translated in both languages (`error.exchange.*`).
@@ -774,6 +814,11 @@ least 90 of the 100); put the levels it prints into `difficultySupport` and its 
 how often each requested level is hit, the invariant violations and the time per puzzle. A level that misses
 can be helped by a `clueFloorScale`; otherwise it stays hidden. The manual suite `difficulty` (`node tests/node-runner.js
 --suite=difficulty`) checks that the lists in the definitions and in that file agree.
+
+A variant that needs the same board with other inequality signs derives it with
+`SG.model.withInequalities(base, inequalities)`: the result equals `SG.model.create` of the same specification with
+those signs, shares the base's arrays and its geometry (`SG.model.geometryOf`), and the engine's geometry tables are
+reused for it.
 
 ## Adding a technique
 
@@ -1236,12 +1281,18 @@ header of `../core/js/engine/techniques.js`. A complete example — *Full House*
    Record real puzzle sources for the new technique and write the catalogue with the bounded help-example tool of the
    player, never by hand and never with a synthetic example: see [the help examples](#help-examples).
 
+`SG.logicalSolver.solve(model, givens, options)` also takes two optional hooks: `onStep(id)`, called after each
+applied step, and `stopBefore(id)`, called before each technique's `find`; when `stopBefore` returns true the solve
+ends with the status `'aborted'` (not solved, never completed by the DFS solver, even with `stopOnStuck: false`). A
+value that is not a function raises `solver.invalidOption`. The Generator's digger uses them for its bounded
+refusals; the Player passes neither.
+
 ## Running the tests
 
 Everything runs in Node 18+ with no installation (no npm packages are used):
 
 ```bash
-node tests/node-runner.js # the quick set (55 suites, 4,807 tests), whole or in disjoint shards
+node tests/node-runner.js # the quick set (55 suites, 4,948 tests), whole or in disjoint shards
 node tests/node-runner.js --manual                 # only the heavy suites of tests/manual (8 suites)
 node tests/node-runner.js --all                    # quick + manual (63 suites)
 node tests/node-runner.js --suite=killer,variants  # only these suites, quick or manual (file name without .test.js)
@@ -1253,7 +1304,7 @@ node tests/node-runner.js --bail                   # stop at the first failure
 ```
 
 **Two sets of suites, so that development stays fast.** The **quick set** is what runs by default: 55 suites,
-4,807 tests — the 37 suites of `tests/suites/` and the 18 of `../core/tests/suites/` that the
+4,948 tests — the 37 suites of `tests/suites/` and the 18 of `../core/tests/suites/` that the
 player runs too (the engine, the technique ladder, the exchange format, the board view, the harness itself). It includes `smoke.test.js`, which generates one puzzle
 per variant and checks its uniqueness, level and determinism and a sample of the regression hashes.
 `tests/manual/` holds the 8 **heavy** suites — `variants`, `killer`, `greater-than`, `perf`, `difficulty`,
@@ -1310,7 +1361,7 @@ engine, every variant, the solving techniques, the pipeline and its events, the 
 pure parts of every UI module (they run without a DOM). `tests/suites/help.test.js` also checks the guides
 against the code: the variants table and the URL parameters of the user guide; the script names, commands and
 flags, the `SG.…` names and the two worked examples of this guide; and the links of all four guides. At the tip
-of this repository the runner counts 63 suites, 55 of them quick (4,807 tests), all green; the counts of the combined project at its final review (before the split) are in
+of this repository the runner counts 63 suites, 55 of them quick (4,948 tests), all green; the counts of the combined project at its final review (before the split) are in
 [docs/qa/final-review-v1.md](docs/qa/final-review-v1.md).
 
 **Exact selection, inventory and results.** `--filter` keeps its meaning (a case-insensitive part of the full name,
@@ -1403,14 +1454,16 @@ budgets themselves). These retained budgets (`BUDGET_MS` in each manual suite, a
 `mega.test.js`) are the rating v2 values of the table of [design.md](generator/design.md) §9.1; `node tests/perf.js`
 compares with the current table, `PERF_TARGETS` in `tests/fixtures/perf-helper.js`, strictly (`p95 < target`) and
 without the factor. The recalibration of 17 of those targets by MS18d changed no retained budget, statistic, factor
-or title, so a CV6 title "design.md 9.1 budget of N" means the retained N. Eleven retained base values (ms, before
+or title, so a CV6 title "design.md 9.1 budget of N" means the retained N. Fourteen retained base values (ms, before
 the factor) now differ from the §9.1 target of an offered level. Manual suites, p95 (CV6): Killer Normal 700 → 5,425;
 Jigsaw 9 Easy 350 → 1,905 and Hell 2 5,000 → 10,000; Wordoku Easy 250 → 2,921; `extra-regions`, one table for both
 boards (the larger of the Diagonal X and Hyper rows), Normal 200 → 1,573 and Nightmare 3,000 → 10,000. Manual
 suite, median (not a p95): `difficulty.test.js` classic9 Easy 150 → 2,342, Normal 150 → 2,627, Expert 600 → 1,323
 and Nightmare 2,500 → 8,377. Deep only, not a manual suite: the p95 of 20 seeds of mega12 Nightmare in the
-`SG_DEEP` branch of `mega.test.js`, 3,000 → 18,842 (neither the quick set nor CI runs it). Greater-Than has no
-differing row. A failure of one of these checks is a failed numerical result to report (an S-OD4 item), not a
+`SG_DEEP` branch of `mega.test.js`, 3,000 → 18,842 (neither the quick set nor CI runs it). Since
+improve-generating-v5, three further contrasts are Greater-Than Normal 700 → 10,000 and Jigsaw Nightmare 5,000 →
+10,000 (manual CV6), and mega16 Nightmare 10,000 → 30,000 (deep only); retained budgets are unchanged. A failure of
+one of these checks is a failed numerical result to report (an S-OD4 item), not a
 reason to align a retained value, to skip or rename the test, or to call it a pass. The budgets as such are
 enforced by `node tests/qualify.js` on the reference machine and measured by `node tests/perf.js`.
 
@@ -1642,6 +1695,13 @@ enforced by `node tests/qualify.js` on the reference machine and measured by `no
   pure helpers are in `SG.fixtures.perfTools` and `SG.fixtures.toolRecords`, and the `perf-tooling` suite tests
   them.
 
+  **The improve-generating harness.** `generator/tests/artifacts/improve-generating-v5/` holds the test-side harness
+  of the feature improve-generating (plan version 5): a current-source differential recorder and comparator (`e0`,
+  `e1`), a boundary mode for the bounded finders, ABBA timing and a full-grid census, with their manifests. It is
+  not a quick suite and CI does not run it. Commands that generate puzzles use the machine's timing lock under an
+  approved manifest; file-only comparison and validation commands do not use the lock. Its commands are described
+  in [the harness document](docs/improve-generating/harness.md).
+
   **Final GP of rating v3 (MS18d).** The final rating-v3 GP (MS18d) used the task's own R24 recorder, which calls the
   unchanged `SG.fixtures.perfTools.measure` and merges the raw request times in a check-only step; no figure comes
   from the rounded stdout of `perf.js`. All 79 of 79 cells were measured, 50 requests each; 74 of 79 meet
@@ -1649,7 +1709,10 @@ enforced by `node tests/qualify.js` on the reference machine and measured by `no
   shared-slot, CLI-host-active policy, with 35 extra cold process starts, not a Chrome measurement on the reference
   machine. The report with all rows, the misses and the evidence is
   [docs/difficulty-v3/performance-v3.md](docs/difficulty-v3/performance-v3.md); the stock `perf.js` examples above
-  stay valid commands, but their stdout is not the source of that campaign.
+  stay valid commands, but their stdout is not the source of that campaign. The six cells that
+  improve-generating-v5 offers again (Greater-Than normal and expert, Jigsaw nightmare, Monster 16×16 nightmare,
+  Samurai hell 2, Sohei nightmare) take their targets from the rule of `generator/design.md` §9.1 and have no GP
+  measurement.
 - **Deep statistical runs** in the mega, multigrid and variants suites are off by default; enable them with the
   environment variable `SG_DEEP=1` (`SG_DEEP=1 node tests/node-runner.js --suite=mega,multigrid,variants`; in
   PowerShell `$env:SG_DEEP = 1`). The per-level deep tests of the mega and multigrid suites are registered only for
@@ -1733,6 +1796,9 @@ this part is about its code.
   scores and never as a certificate that a level was required. Older documents and texts still open, but the
   previous level ids are not mapped to the new ones. Changing rating metadata does not change a puzzle's
   saved-progress identity.
+- A document with a valid `provenance` block (`{ generatorVersion, ratingVersion, exact, timed }`, positive integers
+  and booleans) keeps it through import, saved games and the Share link, as the document's claim; an invalid block
+  is dropped and the puzzle still opens; the block is not part of the saved-progress identity.
 - The token of a puzzle link is compressed and URL-safe: the text of the puzzles of the generator's Play button
   (`t.…`), or the document of one puzzle (`z.…`).
 
@@ -1749,7 +1815,7 @@ static server, for example `python -m http.server` or `npx serve`, and open `htt
 ## Player tests
 
 ```
-node tests/node-runner.js          # every suite (32, 2,981 tests); no packages (run on Node 24)
+node tests/node-runner.js          # every suite (32, 3,014 tests); no packages (run on Node 24)
 node tests/node-runner.js --suite=play,importer
 ```
 

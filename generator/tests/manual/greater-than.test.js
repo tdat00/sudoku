@@ -15,7 +15,7 @@
 
   var LEVELS = ['veryEasy', 'easy', 'normal', 'hard', 'expert', 'master', 'nightmare', 'hell1', 'hell2'];
   /** The levels of the final qualification (docs/difficulty-rating/qualification.md): what the variant offers. */
-  var PUBLISHED = ['veryEasy', 'easy', 'hard', 'master', 'hell2'];
+  var PUBLISHED = ['veryEasy', 'easy', 'normal', 'hard', 'expert', 'master', 'hell2'];
   /**
    * The levels with a public per-level registration below: the offered ones, with their global index in LEVELS.
    * The fixed diagnostic corpus (`puzzleRun`, `allPuzzles`) keeps every level of LEVELS, the hidden ones included

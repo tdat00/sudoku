@@ -8,6 +8,13 @@ manual suite: `node tests/node-runner.js --suite=difficulty`, run in `generator/
 the same. The rating v2 record, with the machine, the engine and the numbers it was measured with, is
 kept unchanged in [qualification-v2.md](../difficulty-v3/qualification-v2.md).
 
+Since improve-generating-v5 (2026-11-28) the offers follow the requalification of the final source (record
+`generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json`, report
+[qualification-v5.md](../improve-generating/qualification-v5.md)): six levels are offered again (greaterThan
+normal and expert, jigsaw9 nightmare, mega16 nightmare, samurai hell2, sohei nightmare) and none is removed.
+"Levels offered" and "Table" below are that record; "Last run", "Removed levels", "Two close misses" and "Hidden in
+rating v2 and still hidden" describe the final rating v3 qualification (MS18c) and stay as its record.
+
 ## Protocol
 
 `node tests/qualify.js` (run in `generator/`) runs it (options: `--variant`, `--level`, `--jobs`,
@@ -15,9 +22,10 @@ kept unchanged in [qualification-v2.md](../difficulty-v3/qualification-v2.md).
 unchanged from rating v2 except where marked v3.
 
 - For every variant with its default options and symmetry, and every level, 40 puzzles are generated
-  with fixed seeds through the real pipeline (`SG.pipeline.run`, with the 120 s active-time guard of the
-  application). Request *k* of (variant, level) uses the FNV-1a hash of `variant/level/k` on the base
-  seed 20260601, so a re-run makes the same puzzles.
+  with fixed seeds through the real pipeline (`SG.pipeline.run`, with the qualifier's unchanged 120 s
+  per-request guard). Request *k* of (variant, level) uses the FNV-1a hash of `variant/level/k` on the base
+  seed 20260601, so a re-run makes the same puzzles. The application separately enforces a 120 s request-wall
+  deadline; that is not a change to this qualification protocol.
 - v3: a request never names `maxAttempts`. It takes the default number of attempts of the size of its
   board (`SG.digger.defaultMaxAttempts`: 8 up to 81 cells, 4 up to 144, 2 above), so a large board that
   meets no exact puzzle in those attempts ends in the fallback, which is a miss.
@@ -92,7 +100,8 @@ unchanged from rating v2 except where marked v3.
 
 ## Levels offered
 
-The `difficultySupport` lists, in global level order: 79 of the 135 pairs (rating v2: 118).
+The `difficultySupport` lists, in global level order: 85 of the 135 pairs (rating v2: 118; the final
+rating v3 qualification: 79).
 
 | variant | levels offered | count in v2 | count now |
 |---|---|---:|---:|
@@ -100,14 +109,14 @@ The `difficultySupport` lists, in global level order: 79 of the 135 pairs (ratin
 | classic6 | veryEasy, hard | 2 | 2 |
 | classic9 | veryEasy, easy, normal, hard, expert, master, nightmare | 8 | 7 |
 | mega12 | veryEasy, easy, normal, hard, expert, master, nightmare, hell2 | 9 | 8 |
-| mega16 | veryEasy, easy, normal, hard, master, hell2 | 9 | 6 |
+| mega16 | veryEasy, easy, normal, hard, master, nightmare, hell2 | 9 | 7 |
 | diagonalX | veryEasy, normal, hard, master, nightmare, hell2 | 9 | 6 |
 | hyper | veryEasy, normal, hard, master, nightmare, hell2 | 9 | 6 |
-| jigsaw9 | veryEasy, easy, normal, hard, master, hell2 | 9 | 6 |
+| jigsaw9 | veryEasy, easy, normal, hard, master, nightmare, hell2 | 9 | 7 |
 | killer | veryEasy, easy, normal | 9 | 3 |
-| greaterThan | veryEasy, easy, hard, master, hell2 | 9 | 5 |
-| samurai | veryEasy, normal, hard, expert, master | 9 | 5 |
-| sohei | veryEasy, normal, hard, expert, master, hell2 | 9 | 6 |
+| greaterThan | veryEasy, easy, normal, hard, expert, master, hell2 | 9 | 7 |
+| samurai | veryEasy, normal, hard, expert, master, hell2 | 9 | 6 |
+| sohei | veryEasy, normal, hard, expert, master, nightmare, hell2 | 9 | 7 |
 | butterfly | veryEasy, normal, hard, expert, master, nightmare, hell2 | 9 | 7 |
 | flower | veryEasy, normal, hard, master, hell2 | 9 | 5 |
 | wordoku | veryEasy, easy, hard, expert, master, nightmare | 8 | 6 |
@@ -198,138 +207,138 @@ time (every request), the time `budget` and the verdict. It is the table of the 
 
 | variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| classic4 | veryEasy | 40 | 40 | 100 % | 1 ms | 10 ms | 13 ms | 2.00 s | offered |
-| classic4 | easy | 14 | 0 | 0 % | 126 ms | 184 ms | 184 ms | 2.00 s | hidden (stopped: misses) |
-| classic4 | normal | 14 | 0 | 0 % | 131 ms | 185 ms | 185 ms | 2.00 s | hidden (stopped: misses) |
-| classic4 | hard | 14 | 0 | 0 % | 182 ms | 265 ms | 265 ms | 2.00 s | hidden (stopped: misses) |
-| classic4 | expert | 14 | 0 | 0 % | 161 ms | 277 ms | 277 ms | 2.00 s | hidden (stopped: misses) |
-| classic4 | master | 14 | 0 | 0 % | 195 ms | 321 ms | 321 ms | 2.00 s | hidden (stopped: misses) |
-| classic4 | nightmare | 14 | 0 | 0 % | 209 ms | 303 ms | 303 ms | 2.00 s | hidden (stopped: misses) |
-| classic4 | hell1 | 14 | 0 | 0 % | 217 ms | 370 ms | 370 ms | 2.00 s | hidden (stopped: misses) |
-| classic4 | hell2 | 14 | 0 | 0 % | 234 ms | 420 ms | 420 ms | 2.00 s | hidden (stopped: misses) |
-| classic6 | veryEasy | 40 | 40 | 100 % | 2 ms | 13 ms | 14 ms | 2.00 s | offered |
-| classic6 | easy | 14 | 0 | 0 % | 346 ms | 387 ms | 387 ms | 2.00 s | hidden (stopped: misses) |
-| classic6 | normal | 14 | 0 | 0 % | 288 ms | 390 ms | 390 ms | 2.00 s | hidden (stopped: misses) |
-| classic6 | hard | 40 | 39 | 98 % | 65 ms | 321 ms | 399 ms | 2.00 s | offered |
-| classic6 | expert | 23 | 11 | 48 % | 317 ms | 581 ms | 582 ms | 2.00 s | hidden (stopped: misses) |
-| classic6 | master | 19 | 5 | 26 % | 501 ms | 789 ms | 789 ms | 2.00 s | hidden (stopped: misses) |
-| classic6 | nightmare | 14 | 0 | 0 % | 660 ms | 1.21 s | 1.21 s | 2.00 s | hidden (stopped: misses) |
-| classic6 | hell1 | 14 | 0 | 0 % | 800 ms | 1.15 s | 1.15 s | 2.00 s | hidden (stopped: misses) |
-| classic6 | hell2 | 14 | 0 | 0 % | 770 ms | 1.20 s | 1.20 s | 2.00 s | hidden (stopped: misses) |
-| classic9 | veryEasy | 40 | 40 | 100 % | 3 ms | 18 ms | 20 ms | 10.0 s | offered |
-| classic9 | easy | 40 | 40 | 100 % | 218 ms | 780 ms | 1.32 s | 10.0 s | offered |
-| classic9 | normal | 40 | 36 | 90 % | 398 ms | 876 ms | 953 ms | 10.0 s | offered |
-| classic9 | hard | 40 | 40 | 100 % | 34 ms | 256 ms | 493 ms | 10.0 s | offered |
-| classic9 | expert | 40 | 40 | 100 % | 39 ms | 441 ms | 545 ms | 10.0 s | offered |
-| classic9 | master | 40 | 40 | 100 % | 114 ms | 352 ms | 469 ms | 10.0 s | offered |
-| classic9 | nightmare | 40 | 40 | 100 % | 942 ms | 2.79 s | 3.23 s | 10.0 s | offered |
-| classic9 | hell1 | 9 | 0 | 0 % | 12.6 s | 16.0 s | 16.0 s | 10.0 s | hidden (stopped: time) |
-| classic9 | hell2 | 17 | 3 | 18 % | 9.54 s | 10.9 s | 10.9 s | 10.0 s | hidden (stopped: misses) |
-| mega12 | veryEasy | 40 | 40 | 100 % | 6 ms | 25 ms | 27 ms | 30.0 s | offered |
-| mega12 | easy | 40 | 40 | 100 % | 12 ms | 49 ms | 54 ms | 30.0 s | offered |
-| mega12 | normal | 40 | 40 | 100 % | 22 ms | 70 ms | 128 ms | 30.0 s | offered |
-| mega12 | hard | 40 | 40 | 100 % | 54 ms | 220 ms | 372 ms | 30.0 s | offered |
-| mega12 | expert | 40 | 40 | 100 % | 247 ms | 2.59 s | 7.95 s | 30.0 s | offered |
-| mega12 | master | 40 | 40 | 100 % | 211 ms | 842 ms | 1.11 s | 30.0 s | offered |
-| mega12 | nightmare | 40 | 40 | 100 % | 2.36 s | 6.28 s | 8.74 s | 30.0 s | offered |
-| mega12 | hell1 | 9 | 0 | 0 % | 96.1 s | 105.8 s | 105.8 s | 30.0 s | hidden (stopped: time) |
-| mega12 | hell2 | 40 | 40 | 100 % | 5.29 s | 9.46 s | 11.5 s | 30.0 s | offered |
-| mega16 | veryEasy | 40 | 40 | 100 % | 13 ms | 37 ms | 40 ms | 30.0 s | offered |
-| mega16 | easy | 40 | 40 | 100 % | 20 ms | 56 ms | 61 ms | 30.0 s | offered |
-| mega16 | normal | 40 | 40 | 100 % | 39 ms | 90 ms | 135 ms | 30.0 s | offered |
-| mega16 | hard | 40 | 40 | 100 % | 361 ms | 1.72 s | 2.02 s | 30.0 s | offered |
-| mega16 | expert | 40 | 35 | 88 % | 2.42 s | 40.1 s | 56.3 s | 30.0 s | hidden (stopped: time) |
-| mega16 | master | 40 | 40 | 100 % | 1.82 s | 5.53 s | 6.38 s | 30.0 s | offered |
-| mega16 | nightmare | 25 | 25 | 100 % | 15.1 s | 60.8 s | 65.9 s | 30.0 s | hidden (stopped: time) |
+| classic4 | veryEasy | 40 | 40 | 100 % | 1 ms | 10 ms | 12 ms | 2.00 s | offered |
+| classic4 | easy | 14 | 0 | 0 % | 142 ms | 236 ms | 236 ms | 2.00 s | hidden (stopped: misses) |
+| classic4 | normal | 14 | 0 | 0 % | 163 ms | 256 ms | 256 ms | 2.00 s | hidden (stopped: misses) |
+| classic4 | hard | 14 | 0 | 0 % | 186 ms | 285 ms | 285 ms | 2.00 s | hidden (stopped: misses) |
+| classic4 | expert | 14 | 0 | 0 % | 204 ms | 340 ms | 340 ms | 2.00 s | hidden (stopped: misses) |
+| classic4 | master | 14 | 0 | 0 % | 199 ms | 307 ms | 307 ms | 2.00 s | hidden (stopped: misses) |
+| classic4 | nightmare | 14 | 0 | 0 % | 272 ms | 336 ms | 336 ms | 2.00 s | hidden (stopped: misses) |
+| classic4 | hell1 | 14 | 0 | 0 % | 205 ms | 368 ms | 368 ms | 2.00 s | hidden (stopped: misses) |
+| classic4 | hell2 | 14 | 0 | 0 % | 209 ms | 398 ms | 398 ms | 2.00 s | hidden (stopped: misses) |
+| classic6 | veryEasy | 40 | 40 | 100 % | 2 ms | 14 ms | 16 ms | 2.00 s | offered |
+| classic6 | easy | 14 | 0 | 0 % | 286 ms | 374 ms | 374 ms | 2.00 s | hidden (stopped: misses) |
+| classic6 | normal | 14 | 0 | 0 % | 345 ms | 439 ms | 439 ms | 2.00 s | hidden (stopped: misses) |
+| classic6 | hard | 40 | 39 | 98 % | 74 ms | 366 ms | 443 ms | 2.00 s | offered |
+| classic6 | expert | 24 | 12 | 50 % | 397 ms | 559 ms | 576 ms | 2.00 s | hidden (stopped: misses) |
+| classic6 | master | 19 | 5 | 26 % | 557 ms | 952 ms | 952 ms | 2.00 s | hidden (stopped: misses) |
+| classic6 | nightmare | 14 | 0 | 0 % | 705 ms | 1.21 s | 1.21 s | 2.00 s | hidden (stopped: misses) |
+| classic6 | hell1 | 14 | 0 | 0 % | 839 ms | 1.15 s | 1.15 s | 2.00 s | hidden (stopped: misses) |
+| classic6 | hell2 | 14 | 0 | 0 % | 773 ms | 1.16 s | 1.16 s | 2.00 s | hidden (stopped: misses) |
+| classic9 | veryEasy | 40 | 40 | 100 % | 2 ms | 15 ms | 16 ms | 10.0 s | offered |
+| classic9 | easy | 40 | 40 | 100 % | 238 ms | 850 ms | 1.40 s | 10.0 s | offered |
+| classic9 | normal | 40 | 36 | 90 % | 450 ms | 974 ms | 1.07 s | 10.0 s | offered |
+| classic9 | hard | 40 | 40 | 100 % | 34 ms | 267 ms | 420 ms | 10.0 s | offered |
+| classic9 | expert | 40 | 40 | 100 % | 62 ms | 506 ms | 563 ms | 10.0 s | offered |
+| classic9 | master | 40 | 40 | 100 % | 97 ms | 295 ms | 367 ms | 10.0 s | offered |
+| classic9 | nightmare | 40 | 40 | 100 % | 570 ms | 1.92 s | 2.13 s | 10.0 s | offered |
+| classic9 | hell1 | 10 | 0 | 0 % | 10.6 s | 13.4 s | 13.4 s | 10.0 s | hidden (stopped: time) |
+| classic9 | hell2 | 17 | 3 | 18 % | 9.50 s | 11.3 s | 11.3 s | 10.0 s | hidden (stopped: misses) |
+| mega12 | veryEasy | 40 | 40 | 100 % | 6 ms | 26 ms | 27 ms | 30.0 s | offered |
+| mega12 | easy | 40 | 40 | 100 % | 14 ms | 55 ms | 58 ms | 30.0 s | offered |
+| mega12 | normal | 40 | 40 | 100 % | 26 ms | 104 ms | 162 ms | 30.0 s | offered |
+| mega12 | hard | 40 | 40 | 100 % | 34 ms | 193 ms | 275 ms | 30.0 s | offered |
+| mega12 | expert | 40 | 40 | 100 % | 255 ms | 2.39 s | 7.03 s | 30.0 s | offered |
+| mega12 | master | 40 | 40 | 100 % | 141 ms | 426 ms | 663 ms | 30.0 s | offered |
+| mega12 | nightmare | 40 | 40 | 100 % | 1.30 s | 2.92 s | 4.74 s | 30.0 s | offered |
+| mega12 | hell1 | 9 | 0 | 0 % | 68.3 s | 74.7 s | 74.7 s | 30.0 s | hidden (stopped: time) |
+| mega12 | hell2 | 40 | 40 | 100 % | 4.52 s | 8.72 s | 10.3 s | 30.0 s | offered |
+| mega16 | veryEasy | 40 | 40 | 100 % | 8 ms | 32 ms | 37 ms | 30.0 s | offered |
+| mega16 | easy | 40 | 40 | 100 % | 19 ms | 52 ms | 56 ms | 30.0 s | offered |
+| mega16 | normal | 40 | 40 | 100 % | 36 ms | 85 ms | 133 ms | 30.0 s | offered |
+| mega16 | hard | 40 | 40 | 100 % | 125 ms | 357 ms | 574 ms | 30.0 s | offered |
+| mega16 | expert | 57 | 46 | 81 % | 1.88 s | 35.5 s | 39.0 s | 30.0 s | hidden (stopped: misses) |
+| mega16 | master | 40 | 40 | 100 % | 597 ms | 1.44 s | 1.69 s | 30.0 s | offered |
+| mega16 | nightmare | 40 | 40 | 100 % | 3.35 s | 16.5 s | 17.4 s | 30.0 s | offered |
 | mega16 | hell1 | 9 | 0 | 0 % | 120.0 s | 120.0 s | 120.0 s | 30.0 s | hidden (stopped: time) |
-| mega16 | hell2 | 40 | 40 | 100 % | 1.59 s | 25.2 s | 43.0 s | 30.0 s | offered |
-| diagonalX | veryEasy | 40 | 40 | 100 % | 3 ms | 18 ms | 20 ms | 10.0 s | offered |
-| diagonalX | easy | 40 | 28 | 70 % | 575 ms | 1.54 s | 1.55 s | 10.0 s | hidden (stopped: misses) |
-| diagonalX | normal | 40 | 40 | 100 % | 22 ms | 190 ms | 400 ms | 10.0 s | offered |
-| diagonalX | hard | 40 | 40 | 100 % | 23 ms | 77 ms | 98 ms | 10.0 s | offered |
-| diagonalX | expert | 40 | 37 | 93 % | 2.22 s | 11.8 s | 16.2 s | 10.0 s | hidden |
-| diagonalX | master | 40 | 40 | 100 % | 94 ms | 663 ms | 915 ms | 10.0 s | offered |
-| diagonalX | nightmare | 40 | 40 | 100 % | 1.72 s | 5.37 s | 7.41 s | 10.0 s | offered |
-| diagonalX | hell1 | 9 | 0 | 0 % | 89.2 s | 101.0 s | 101.0 s | 10.0 s | hidden (stopped: time) |
-| diagonalX | hell2 | 40 | 40 | 100 % | 343 ms | 2.89 s | 3.37 s | 10.0 s | offered |
+| mega16 | hell2 | 40 | 40 | 100 % | 1.20 s | 21.6 s | 29.0 s | 30.0 s | offered |
+| diagonalX | veryEasy | 40 | 40 | 100 % | 3 ms | 17 ms | 19 ms | 10.0 s | offered |
+| diagonalX | easy | 40 | 28 | 70 % | 645 ms | 1.65 s | 1.70 s | 10.0 s | hidden (stopped: misses) |
+| diagonalX | normal | 40 | 40 | 100 % | 28 ms | 231 ms | 382 ms | 10.0 s | offered |
+| diagonalX | hard | 40 | 40 | 100 % | 19 ms | 63 ms | 77 ms | 10.0 s | offered |
+| diagonalX | expert | 40 | 37 | 93 % | 2.09 s | 11.5 s | 15.4 s | 10.0 s | hidden |
+| diagonalX | master | 40 | 40 | 100 % | 68 ms | 370 ms | 605 ms | 10.0 s | offered |
+| diagonalX | nightmare | 40 | 40 | 100 % | 1.13 s | 3.17 s | 5.21 s | 10.0 s | offered |
+| diagonalX | hell1 | 9 | 0 | 0 % | 66.5 s | 71.2 s | 71.2 s | 10.0 s | hidden (stopped: time) |
+| diagonalX | hell2 | 40 | 40 | 100 % | 293 ms | 2.69 s | 3.14 s | 10.0 s | offered |
 | hyper | veryEasy | 40 | 40 | 100 % | 3 ms | 18 ms | 19 ms | 10.0 s | offered |
-| hyper | easy | 40 | 29 | 73 % | 769 ms | 1.48 s | 1.57 s | 10.0 s | hidden (stopped: misses) |
-| hyper | normal | 40 | 40 | 100 % | 128 ms | 524 ms | 806 ms | 10.0 s | offered |
-| hyper | hard | 40 | 40 | 100 % | 23 ms | 80 ms | 139 ms | 10.0 s | offered |
-| hyper | expert | 53 | 42 | 79 % | 1.47 s | 4.98 s | 5.93 s | 10.0 s | hidden (stopped: misses) |
-| hyper | master | 40 | 40 | 100 % | 196 ms | 507 ms | 1.55 s | 10.0 s | offered |
-| hyper | nightmare | 40 | 40 | 100 % | 1.83 s | 8.50 s | 11.3 s | 10.0 s | offered |
-| hyper | hell1 | 9 | 0 | 0 % | 41.8 s | 49.4 s | 49.4 s | 10.0 s | hidden (stopped: time) |
-| hyper | hell2 | 40 | 40 | 100 % | 1.48 s | 4.84 s | 6.73 s | 10.0 s | offered |
-| jigsaw9 | veryEasy | 40 | 40 | 100 % | 15 ms | 54 ms | 74 ms | 10.0 s | offered |
-| jigsaw9 | easy | 40 | 40 | 100 % | 70 ms | 635 ms | 769 ms | 10.0 s | offered |
-| jigsaw9 | normal | 40 | 40 | 100 % | 47 ms | 225 ms | 414 ms | 10.0 s | offered |
-| jigsaw9 | hard | 40 | 40 | 100 % | 69 ms | 145 ms | 161 ms | 10.0 s | offered |
-| jigsaw9 | expert | 34 | 30 | 88 % | 4.63 s | 13.7 s | 14.7 s | 10.0 s | hidden (stopped: time) |
-| jigsaw9 | master | 40 | 40 | 100 % | 502 ms | 1.74 s | 2.72 s | 10.0 s | offered |
-| jigsaw9 | nightmare | 27 | 27 | 100 % | 4.86 s | 18.1 s | 20.4 s | 10.0 s | hidden (stopped: time) |
-| jigsaw9 | hell1 | 9 | 0 | 0 % | 65.6 s | 80.5 s | 80.5 s | 10.0 s | hidden (stopped: time) |
-| jigsaw9 | hell2 | 40 | 40 | 100 % | 2.98 s | 6.10 s | 9.90 s | 10.0 s | offered |
-| killer | veryEasy | 40 | 40 | 100 % | 3 ms | 22 ms | 26 ms | 10.0 s | offered |
-| killer | easy | 40 | 40 | 100 % | 13 ms | 39 ms | 65 ms | 10.0 s | offered |
-| killer | normal | 40 | 38 | 95 % | 369 ms | 1.81 s | 2.25 s | 10.0 s | offered |
-| killer | hard | 14 | 0 | 0 % | 5.82 s | 6.89 s | 6.89 s | 10.0 s | hidden (stopped: misses) |
-| killer | expert | 12 | 2 | 17 % | 13.5 s | 34.4 s | 34.4 s | 10.0 s | hidden (stopped: time) |
-| killer | master | 14 | 11 | 79 % | 17.3 s | 42.7 s | 42.7 s | 10.0 s | hidden (stopped: time) |
-| killer | nightmare | 22 | 18 | 82 % | 5.74 s | 32.7 s | 64.8 s | 10.0 s | hidden (stopped: time) |
-| killer | hell1 | 9 | 0 | 0 % | 40.8 s | 100.5 s | 100.5 s | 10.0 s | hidden (stopped: time) |
-| killer | hell2 | 40 | 40 | 100 % | 2.95 s | 21.2 s | 40.5 s | 10.0 s | hidden (stopped: time) |
-| greaterThan | veryEasy | 40 | 40 | 100 % | 24 ms | 54 ms | 55 ms | 10.0 s | offered |
-| greaterThan | easy | 40 | 40 | 100 % | 36 ms | 92 ms | 113 ms | 10.0 s | offered |
-| greaterThan | normal | 40 | 40 | 100 % | 2.00 s | 10.2 s | 10.6 s | 10.0 s | hidden |
-| greaterThan | hard | 40 | 40 | 100 % | 163 ms | 2.83 s | 3.21 s | 10.0 s | offered |
-| greaterThan | expert | 40 | 38 | 95 % | 4.35 s | 14.3 s | 19.9 s | 10.0 s | hidden (stopped: time) |
-| greaterThan | master | 40 | 40 | 100 % | 979 ms | 5.95 s | 7.83 s | 10.0 s | offered |
-| greaterThan | nightmare | 13 | 13 | 100 % | 12.9 s | 46.1 s | 46.1 s | 10.0 s | hidden (stopped: time) |
-| greaterThan | hell1 | 9 | 0 | 0 % | 110.6 s | 120.0 s | 120.0 s | 10.0 s | hidden (stopped: time) |
-| greaterThan | hell2 | 40 | 40 | 100 % | 3.83 s | 8.83 s | 19.4 s | 10.0 s | offered |
-| samurai | veryEasy | 40 | 40 | 100 % | 17 ms | 47 ms | 50 ms | 30.0 s | offered |
-| samurai | easy | 22 | 10 | 45 % | 864 ms | 1.13 s | 1.17 s | 30.0 s | hidden (stopped: misses) |
-| samurai | normal | 40 | 40 | 100 % | 231 ms | 837 ms | 2.72 s | 30.0 s | offered |
-| samurai | hard | 40 | 40 | 100 % | 166 ms | 887 ms | 1.14 s | 30.0 s | offered |
-| samurai | expert | 40 | 40 | 100 % | 513 ms | 4.03 s | 9.05 s | 30.0 s | offered |
-| samurai | master | 40 | 40 | 100 % | 1.65 s | 6.69 s | 66.8 s | 30.0 s | offered |
-| samurai | nightmare | 17 | 14 | 82 % | 32.3 s | 120.0 s | 120.0 s | 30.0 s | hidden (stopped: time) |
-| samurai | hell1 | 9 | 0 | 0 % | 120.0 s | 120.1 s | 120.1 s | 30.0 s | hidden (stopped: time) |
-| samurai | hell2 | 40 | 40 | 100 % | 16.2 s | 43.6 s | 47.8 s | 30.0 s | hidden (stopped: time) |
-| sohei | veryEasy | 40 | 40 | 100 % | 14 ms | 41 ms | 44 ms | 30.0 s | offered |
-| sohei | easy | 18 | 4 | 22 % | 708 ms | 899 ms | 899 ms | 30.0 s | hidden (stopped: misses) |
-| sohei | normal | 40 | 39 | 98 % | 213 ms | 3.73 s | 9.02 s | 30.0 s | offered |
-| sohei | hard | 40 | 40 | 100 % | 135 ms | 516 ms | 606 ms | 30.0 s | offered |
-| sohei | expert | 40 | 39 | 98 % | 308 ms | 7.01 s | 13.9 s | 30.0 s | offered |
-| sohei | master | 40 | 40 | 100 % | 952 ms | 4.70 s | 8.09 s | 30.0 s | offered |
-| sohei | nightmare | 30 | 29 | 97 % | 17.2 s | 78.8 s | 100.2 s | 30.0 s | hidden (stopped: time) |
-| sohei | hell1 | 9 | 0 | 0 % | 120.0 s | 120.0 s | 120.0 s | 30.0 s | hidden (stopped: time) |
-| sohei | hell2 | 40 | 40 | 100 % | 6.29 s | 27.2 s | 41.7 s | 30.0 s | offered |
-| butterfly | veryEasy | 40 | 40 | 100 % | 7 ms | 29 ms | 34 ms | 30.0 s | offered |
-| butterfly | easy | 15 | 1 | 7 % | 972 ms | 1.12 s | 1.12 s | 30.0 s | hidden (stopped: misses) |
-| butterfly | normal | 40 | 40 | 100 % | 98 ms | 1.04 s | 1.49 s | 30.0 s | offered |
-| butterfly | hard | 40 | 40 | 100 % | 83 ms | 211 ms | 309 ms | 30.0 s | offered |
-| butterfly | expert | 40 | 39 | 98 % | 330 ms | 4.44 s | 4.97 s | 30.0 s | offered |
-| butterfly | master | 40 | 40 | 100 % | 272 ms | 728 ms | 948 ms | 30.0 s | offered |
-| butterfly | nightmare | 40 | 40 | 100 % | 3.94 s | 16.1 s | 21.2 s | 30.0 s | offered |
-| butterfly | hell1 | 9 | 0 | 0 % | 84.6 s | 89.7 s | 89.7 s | 30.0 s | hidden (stopped: time) |
-| butterfly | hell2 | 40 | 40 | 100 % | 3.41 s | 11.0 s | 14.3 s | 30.0 s | offered |
-| flower | veryEasy | 40 | 40 | 100 % | 9 ms | 34 ms | 35 ms | 30.0 s | offered |
-| flower | easy | 14 | 0 | 0 % | 714 ms | 902 ms | 902 ms | 30.0 s | hidden (stopped: misses) |
-| flower | normal | 40 | 40 | 100 % | 135 ms | 767 ms | 2.03 s | 30.0 s | offered |
-| flower | hard | 40 | 40 | 100 % | 160 ms | 516 ms | 3.52 s | 30.0 s | offered |
-| flower | expert | 35 | 23 | 66 % | 2.20 s | 7.72 s | 8.47 s | 30.0 s | hidden (stopped: misses) |
-| flower | master | 40 | 40 | 100 % | 429 ms | 1.07 s | 2.36 s | 30.0 s | offered |
-| flower | nightmare | 50 | 42 | 84 % | 11.0 s | 32.5 s | 36.7 s | 30.0 s | hidden (stopped: time) |
-| flower | hell1 | 9 | 0 | 0 % | 62.1 s | 74.2 s | 74.2 s | 30.0 s | hidden (stopped: time) |
-| flower | hell2 | 40 | 40 | 100 % | 1.18 s | 9.08 s | 13.9 s | 30.0 s | offered |
-| wordoku | veryEasy | 40 | 40 | 100 % | 4 ms | 18 ms | 21 ms | 10.0 s | offered |
-| wordoku | easy | 40 | 40 | 100 % | 211 ms | 974 ms | 1.34 s | 10.0 s | offered |
-| wordoku | normal | 46 | 35 | 76 % | 377 ms | 904 ms | 1.33 s | 10.0 s | hidden (stopped: misses) |
-| wordoku | hard | 40 | 40 | 100 % | 40 ms | 283 ms | 710 ms | 10.0 s | offered |
-| wordoku | expert | 40 | 40 | 100 % | 85 ms | 393 ms | 599 ms | 10.0 s | offered |
-| wordoku | master | 40 | 40 | 100 % | 142 ms | 345 ms | 437 ms | 10.0 s | offered |
-| wordoku | nightmare | 40 | 40 | 100 % | 550 ms | 1.32 s | 4.22 s | 10.0 s | offered |
-| wordoku | hell1 | 9 | 0 | 0 % | 12.7 s | 15.8 s | 15.8 s | 10.0 s | hidden (stopped: time) |
-| wordoku | hell2 | 14 | 1 | 7 % | 10.3 s | 14.1 s | 14.1 s | 10.0 s | hidden (stopped: time) |
+| hyper | easy | 40 | 29 | 73 % | 809 ms | 1.55 s | 1.62 s | 10.0 s | hidden (stopped: misses) |
+| hyper | normal | 40 | 40 | 100 % | 165 ms | 708 ms | 932 ms | 10.0 s | offered |
+| hyper | hard | 40 | 40 | 100 % | 34 ms | 92 ms | 125 ms | 10.0 s | offered |
+| hyper | expert | 53 | 42 | 79 % | 1.53 s | 4.88 s | 5.86 s | 10.0 s | hidden (stopped: misses) |
+| hyper | master | 40 | 40 | 100 % | 102 ms | 356 ms | 1.16 s | 10.0 s | offered |
+| hyper | nightmare | 40 | 40 | 100 % | 913 ms | 4.94 s | 6.64 s | 10.0 s | offered |
+| hyper | hell1 | 9 | 0 | 0 % | 31.4 s | 38.5 s | 38.5 s | 10.0 s | hidden (stopped: time) |
+| hyper | hell2 | 40 | 40 | 100 % | 1.37 s | 4.48 s | 6.17 s | 10.0 s | offered |
+| jigsaw9 | veryEasy | 40 | 40 | 100 % | 14 ms | 59 ms | 72 ms | 10.0 s | offered |
+| jigsaw9 | easy | 40 | 40 | 100 % | 75 ms | 708 ms | 813 ms | 10.0 s | offered |
+| jigsaw9 | normal | 40 | 40 | 100 % | 35 ms | 175 ms | 357 ms | 10.0 s | offered |
+| jigsaw9 | hard | 40 | 40 | 100 % | 41 ms | 100 ms | 113 ms | 10.0 s | offered |
+| jigsaw9 | expert | 58 | 47 | 81 % | 2.48 s | 7.10 s | 7.39 s | 10.0 s | hidden (stopped: misses) |
+| jigsaw9 | master | 40 | 40 | 100 % | 152 ms | 519 ms | 1.25 s | 10.0 s | offered |
+| jigsaw9 | nightmare | 40 | 40 | 100 % | 1.85 s | 7.41 s | 8.06 s | 10.0 s | offered |
+| jigsaw9 | hell1 | 9 | 0 | 0 % | 35.8 s | 43.1 s | 43.1 s | 10.0 s | hidden (stopped: time) |
+| jigsaw9 | hell2 | 40 | 40 | 100 % | 2.13 s | 4.01 s | 6.43 s | 10.0 s | offered |
+| killer | veryEasy | 40 | 40 | 100 % | 4 ms | 24 ms | 24 ms | 10.0 s | offered |
+| killer | easy | 40 | 40 | 100 % | 14 ms | 39 ms | 68 ms | 10.0 s | offered |
+| killer | normal | 40 | 38 | 95 % | 463 ms | 2.21 s | 2.89 s | 10.0 s | offered |
+| killer | hard | 14 | 0 | 0 % | 6.93 s | 8.14 s | 8.14 s | 10.0 s | hidden (stopped: misses) |
+| killer | expert | 12 | 2 | 17 % | 13.8 s | 30.3 s | 30.3 s | 10.0 s | hidden (stopped: time) |
+| killer | master | 14 | 11 | 79 % | 15.5 s | 37.7 s | 37.7 s | 10.0 s | hidden (stopped: time) |
+| killer | nightmare | 21 | 17 | 81 % | 5.75 s | 26.6 s | 57.5 s | 10.0 s | hidden (stopped: time) |
+| killer | hell1 | 9 | 0 | 0 % | 38.0 s | 86.6 s | 86.6 s | 10.0 s | hidden (stopped: time) |
+| killer | hell2 | 40 | 40 | 100 % | 2.74 s | 17.4 s | 32.9 s | 10.0 s | hidden (stopped: time) |
+| greaterThan | veryEasy | 40 | 40 | 100 % | 11 ms | 35 ms | 38 ms | 10.0 s | offered |
+| greaterThan | easy | 40 | 40 | 100 % | 18 ms | 43 ms | 56 ms | 10.0 s | offered |
+| greaterThan | normal | 40 | 40 | 100 % | 727 ms | 3.34 s | 4.04 s | 10.0 s | offered |
+| greaterThan | hard | 40 | 40 | 100 % | 100 ms | 1.31 s | 1.55 s | 10.0 s | offered |
+| greaterThan | expert | 40 | 38 | 95 % | 1.66 s | 5.91 s | 8.93 s | 10.0 s | offered |
+| greaterThan | master | 40 | 40 | 100 % | 749 ms | 4.09 s | 4.97 s | 10.0 s | offered |
+| greaterThan | nightmare | 13 | 13 | 100 % | 11.7 s | 39.2 s | 39.2 s | 10.0 s | hidden (stopped: time) |
+| greaterThan | hell1 | 9 | 0 | 0 % | 93.4 s | 109.9 s | 109.9 s | 10.0 s | hidden (stopped: time) |
+| greaterThan | hell2 | 40 | 40 | 100 % | 3.44 s | 8.08 s | 16.8 s | 10.0 s | offered |
+| samurai | veryEasy | 40 | 40 | 100 % | 11 ms | 37 ms | 41 ms | 30.0 s | offered |
+| samurai | easy | 22 | 10 | 45 % | 1.04 s | 1.24 s | 1.24 s | 30.0 s | hidden (stopped: misses) |
+| samurai | normal | 40 | 40 | 100 % | 334 ms | 1.03 s | 2.67 s | 30.0 s | offered |
+| samurai | hard | 40 | 40 | 100 % | 217 ms | 765 ms | 1.11 s | 30.0 s | offered |
+| samurai | expert | 40 | 40 | 100 % | 467 ms | 3.79 s | 5.36 s | 30.0 s | offered |
+| samurai | master | 40 | 40 | 100 % | 877 ms | 2.71 s | 21.5 s | 30.0 s | offered |
+| samurai | nightmare | 28 | 22 | 79 % | 12.3 s | 56.0 s | 59.4 s | 30.0 s | hidden (stopped: time) |
+| samurai | hell1 | 9 | 0 | 0 % | 85.3 s | 112.0 s | 112.0 s | 30.0 s | hidden (stopped: time) |
+| samurai | hell2 | 40 | 40 | 100 % | 7.60 s | 22.0 s | 24.5 s | 30.0 s | offered |
+| sohei | veryEasy | 40 | 40 | 100 % | 8 ms | 29 ms | 31 ms | 30.0 s | offered |
+| sohei | easy | 18 | 4 | 22 % | 891 ms | 1.02 s | 1.02 s | 30.0 s | hidden (stopped: misses) |
+| sohei | normal | 40 | 39 | 98 % | 357 ms | 2.79 s | 5.40 s | 30.0 s | offered |
+| sohei | hard | 40 | 40 | 100 % | 170 ms | 583 ms | 811 ms | 30.0 s | offered |
+| sohei | expert | 40 | 39 | 98 % | 406 ms | 4.49 s | 8.52 s | 30.0 s | offered |
+| sohei | master | 40 | 40 | 100 % | 474 ms | 2.31 s | 3.51 s | 30.0 s | offered |
+| sohei | nightmare | 40 | 39 | 98 % | 7.23 s | 29.5 s | 36.5 s | 30.0 s | offered |
+| sohei | hell1 | 9 | 0 | 0 % | 64.3 s | 91.7 s | 91.7 s | 30.0 s | hidden (stopped: time) |
+| sohei | hell2 | 40 | 40 | 100 % | 4.15 s | 15.1 s | 24.1 s | 30.0 s | offered |
+| butterfly | veryEasy | 40 | 40 | 100 % | 5 ms | 27 ms | 28 ms | 30.0 s | offered |
+| butterfly | easy | 15 | 1 | 7 % | 1.06 s | 1.24 s | 1.24 s | 30.0 s | hidden (stopped: misses) |
+| butterfly | normal | 40 | 40 | 100 % | 164 ms | 1.21 s | 1.65 s | 30.0 s | offered |
+| butterfly | hard | 40 | 40 | 100 % | 109 ms | 257 ms | 475 ms | 30.0 s | offered |
+| butterfly | expert | 40 | 39 | 98 % | 474 ms | 5.18 s | 5.87 s | 30.0 s | offered |
+| butterfly | master | 40 | 40 | 100 % | 291 ms | 691 ms | 1.34 s | 30.0 s | offered |
+| butterfly | nightmare | 40 | 40 | 100 % | 2.93 s | 11.5 s | 14.5 s | 30.0 s | offered |
+| butterfly | hell1 | 9 | 0 | 0 % | 66.6 s | 72.0 s | 72.0 s | 30.0 s | hidden (stopped: time) |
+| butterfly | hell2 | 40 | 40 | 100 % | 3.40 s | 11.0 s | 14.4 s | 30.0 s | offered |
+| flower | veryEasy | 40 | 40 | 100 % | 5 ms | 29 ms | 29 ms | 30.0 s | offered |
+| flower | easy | 14 | 0 | 0 % | 856 ms | 1.01 s | 1.01 s | 30.0 s | hidden (stopped: misses) |
+| flower | normal | 40 | 40 | 100 % | 216 ms | 1.16 s | 2.34 s | 30.0 s | offered |
+| flower | hard | 40 | 40 | 100 % | 274 ms | 795 ms | 3.85 s | 30.0 s | offered |
+| flower | expert | 35 | 23 | 66 % | 2.82 s | 7.93 s | 8.52 s | 30.0 s | hidden (stopped: misses) |
+| flower | master | 40 | 40 | 100 % | 504 ms | 1.72 s | 2.41 s | 30.0 s | offered |
+| flower | nightmare | 65 | 54 | 83 % | 6.79 s | 23.4 s | 26.5 s | 30.0 s | hidden (stopped: misses) |
+| flower | hell1 | 10 | 0 | 0 % | 49.0 s | 60.8 s | 60.8 s | 30.0 s | hidden (stopped: time) |
+| flower | hell2 | 40 | 40 | 100 % | 1.05 s | 8.67 s | 13.3 s | 30.0 s | offered |
+| wordoku | veryEasy | 40 | 40 | 100 % | 4 ms | 19 ms | 24 ms | 10.0 s | offered |
+| wordoku | easy | 40 | 40 | 100 % | 215 ms | 1.02 s | 1.38 s | 10.0 s | offered |
+| wordoku | normal | 46 | 35 | 76 % | 407 ms | 1.01 s | 1.46 s | 10.0 s | hidden (stopped: misses) |
+| wordoku | hard | 40 | 40 | 100 % | 40 ms | 309 ms | 734 ms | 10.0 s | offered |
+| wordoku | expert | 40 | 40 | 100 % | 95 ms | 421 ms | 643 ms | 10.0 s | offered |
+| wordoku | master | 40 | 40 | 100 % | 96 ms | 284 ms | 344 ms | 10.0 s | offered |
+| wordoku | nightmare | 40 | 40 | 100 % | 384 ms | 937 ms | 3.33 s | 10.0 s | offered |
+| wordoku | hell1 | 14 | 0 | 0 % | 9.67 s | 13.5 s | 13.5 s | 10.0 s | hidden (stopped: misses) |
+| wordoku | hell2 | 14 | 1 | 7 % | 9.95 s | 13.3 s | 13.3 s | 10.0 s | hidden (stopped: time) |

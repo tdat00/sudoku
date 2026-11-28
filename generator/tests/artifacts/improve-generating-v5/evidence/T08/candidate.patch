@@ -1,0 +1,306 @@
+diff --git a/core/js/engine/model.js b/core/js/engine/model.js
+index 07f659e8..7b5885fd 100644
+--- a/core/js/engine/model.js
++++ b/core/js/engine/model.js
+@@ -565,6 +565,25 @@
+     return true;
+   }
+ 
++  const peerMatrices = new WeakMap();
++
++  // The n x n byte matrix of the peers (m[a * n + b] is 1 when b is a peer of a), one per geometry. It
++  // depends on the units alone; callers only read it.
++  function peerMatrix(model) {
++    const key = geometryOf(model) || model;
++    let matrix = peerMatrices.get(key);
++    if (matrix === undefined) {
++      const n = model.cellCount;
++      matrix = new Uint8Array(n * n);
++      for (let a = 0; a < n; a++) {
++        const peers = model.peers[a];
++        for (let i = 0; i < peers.length; i++) matrix[a * n + peers[i]] = 1;
++      }
++      peerMatrices.set(key, matrix);
++    }
++    return matrix;
++  }
++
+   SG.model = {
+     create: create,
+     validate: validate,
+@@ -573,6 +592,7 @@
+     cellLabel: cellLabel,
+     isSolution: isSolution,
+     geometryOf: geometryOf,
+-    withInequalities: withInequalities
++    withInequalities: withInequalities,
++    peerMatrix: peerMatrix
+   };
+ })(typeof self !== 'undefined' ? self : globalThis);
+diff --git a/core/js/engine/tech-als.js b/core/js/engine/tech-als.js
+index b295319e..40618a4a 100644
+--- a/core/js/engine/tech-als.js
++++ b/core/js/engine/tech-als.js
+@@ -199,8 +199,10 @@
+  *
+  * Ownership. Every call allocates its own tables and its records are the caller's: the model, the state and
+  * the context are only read, nothing is shared between calls or kept after one, and no candidate-dependent
+- * list is cached, so a state object that was changed between two calls is simply read again. There is no
+- * cache at all, so no geometry can go stale either. A Finding is built from copies.
++ * list is cached, so a state object that was changed between two calls is simply read again. The only shared
++ * table is the peer matrix of `SG.model.peerMatrix`, one per geometry, which depends on the units alone; the
++ * pair phase keeps the records' digit masks in a private array of the call, never on the records. A Finding
++ * is built from copies.
+  */
+ (function (root) {
+   'use strict';
+@@ -396,25 +398,6 @@
+     if (!spend(work, ctx)) throw XZ_CAP;
+   }
+ 
+-  // The digits that both ascending lists hold, ascending.
+-  function commonDigits(a, b) {
+-    const out = [];
+-    let i = 0;
+-    let j = 0;
+-    while (i < a.length && j < b.length) {
+-      if (a[i] === b[j]) {
+-        out.push(a[i]);
+-        i++;
+-        j++;
+-      } else if (a[i] < b[j]) {
+-        i++;
+-      } else {
+-        j++;
+-      }
+-    }
+-    return out;
+-  }
+-
+   function sharesCell(a, b) {
+     for (let k = 0; k < a.length; k++) {
+       if (b.indexOf(a[k]) !== -1) return true;
+@@ -422,15 +405,13 @@
+     return false;
+   }
+ 
+-  function sees(model, a, b) { return model.peers[a].indexOf(b) !== -1; }
+-
+   // Restricted common: every cell of A that holds x sees every cell of B that holds x.
+-  function restrictedCommon(model, a, b, x) {
++  function restrictedCommon(at, n, a, b, x) {
+     const inA = a.occurrences[x];
+     const inB = b.occurrences[x];
+     for (let i = 0; i < inA.length; i++) {
+       for (let j = 0; j < inB.length; j++) {
+-        if (!sees(model, inA[i], inB[j])) return false;
++        if (at[inA[i] * n + inB[j]] !== 1) return false;
+       }
+     }
+     return true;
+@@ -438,7 +419,7 @@
+ 
+   // The targets of z: the open cells of the pivot's peers (ascending) that hold z and see every cell of A
+   // and B that holds z. Every visited peer is charged, rejected or not; a refused unit discards the list.
+-  function xzTargets(model, state, ctx, work, a, b, z) {
++  function xzTargets(at, n, model, state, ctx, work, a, b, z) {
+     const zCells = a.occurrences[z].concat(b.occurrences[z]);
+     const bit = 1 << (z - 1);
+     const pivot = model.peers[a.occurrences[z][0]];
+@@ -448,7 +429,7 @@
+       const c = pivot[i];
+       if (state.value[c] !== 0 || (state.candidates[c] & bit) === 0) continue;
+       let all = true;
+-      for (let q = 0; q < zCells.length && all; q++) all = sees(model, c, zCells[q]);
++      for (let q = 0; q < zCells.length && all; q++) all = at[c * n + zCells[q]] === 1;
+       if (all) targets.push(c);
+     }
+     return targets;
+@@ -471,29 +452,40 @@
+   }
+ 
+   // The first Finding of the pair (A, B): x ascending among the restricted common digits, z ascending among
+-  // the other common digits.
+-  function xzOfPair(model, state, ctx, work, a, b) {
++  // the other common digits. `m` holds the common digits of the pair as bits (digit d is bit d - 1).
++  function xzOfPair(model, state, ctx, work, a, b, m, at, n) {
+     if (sharesCell(a.cells, b.cells)) return null;
+-    const common = commonDigits(a.digits, b.digits);
+-    if (common.length < 2) return null;
+-    for (let i = 0; i < common.length; i++) {
+-      if (!restrictedCommon(model, a, b, common[i])) continue;
+-      for (let k = 0; k < common.length; k++) {
+-        if (k === i) continue;
++    if ((m & (m - 1)) === 0) return null;
++    for (let xs = m; xs !== 0; xs &= xs - 1) {
++      const x = 32 - Math.clz32(xs & -xs);
++      if (!restrictedCommon(at, n, a, b, x)) continue;
++      for (let zs = m; zs !== 0; zs &= zs - 1) {
++        const z = 32 - Math.clz32(zs & -zs);
++        if (z === x) continue;
+         chargeUnit(work, ctx);
+-        const targets = xzTargets(model, state, ctx, work, a, b, common[k]);
+-        if (targets.length > 0) return xzFinding(model, a, b, common[i], common[k], targets);
++        const targets = xzTargets(at, n, model, state, ctx, work, a, b, z);
++        if (targets.length > 0) return xzFinding(model, a, b, x, z, targets);
+       }
+     }
+     return null;
+   }
+ 
+-  // Every pair of records, A before B by record index; one unit is charged before each pair.
++  // Every pair of records, A before B by record index; one unit is charged before each pair. The digit masks
++  // of the records live in a private array of the call, never on the records.
+   function xzSearch(model, state, ctx, work, records) {
++    const masks = new Int32Array(records.length);
++    for (let i = 0; i < records.length; i++) {
++      const digits = records[i].digits;
++      let mask = 0;
++      for (let k = 0; k < digits.length; k++) mask |= 1 << (digits[k] - 1);
++      masks[i] = mask;
++    }
++    const at = SG.model.peerMatrix(model);
++    const n = model.cellCount;
+     for (let i = 0; i < records.length; i++) {
+       for (let j = i + 1; j < records.length; j++) {
+         chargeUnit(work, ctx);
+-        const found = xzOfPair(model, state, ctx, work, records[i], records[j]);
++        const found = xzOfPair(model, state, ctx, work, records[i], records[j], masks[i] & masks[j], at, n);
+         if (found !== null) return found;
+       }
+     }
+diff --git a/core/tests/suites/model.test.js b/core/tests/suites/model.test.js
+index a3d63783..03981986 100644
+--- a/core/tests/suites/model.test.js
++++ b/core/tests/suites/model.test.js
+@@ -629,4 +629,29 @@
+       expectCode(function () { SG.model.withInequalities({ units: [] }, []); }, 'model.invalidSpec');
+     });
+   });
++
++  describe('model: peer matrix (N3)', function () {
++    it('peerMatrix marks exactly the peers', function () {
++      var model = SG.classicModel.build(9);
++      var m = SG.model.peerMatrix(model);
++      var n = model.cellCount;
++      expect(m instanceof Uint8Array).toBe(true);
++      expect(m.length).toBe(n * n);
++      for (var a = 0; a < n; a++) {
++        var peers = Array.from(model.peers[a]);
++        for (var b = 0; b < n; b++) {
++          expect([a, b, m[a * n + b]]).toEqual([a, b, peers.indexOf(b) !== -1 ? 1 : 0]);
++        }
++        expect(m[a * n + a]).toBe(0);
++      }
++    });
++
++    it('peerMatrix is one per geometry', function () {
++      var base = SG.classicModel.build(9);
++      var m = SG.model.peerMatrix(base);
++      expect(SG.model.peerMatrix(base)).toBe(m);
++      expect(SG.model.peerMatrix(SG.model.withInequalities(base, []))).toBe(m);
++      expect(SG.model.peerMatrix(SG.classicModel.build(9))).not.toBe(m);
++    });
++  });
+ })();
+diff --git a/core/tests/suites/tech-als.test.js b/core/tests/suites/tech-als.test.js
+index 0b5463a2..b9e9b06d 100644
+--- a/core/tests/suites/tech-als.test.js
++++ b/core/tests/suites/tech-als.test.js
+@@ -2277,6 +2277,84 @@
+       });
+   });
+ 
++  // Pinned on the commit before the mask pair phase (N3): the Finding and the observer record of findXz on two
++  // classic 9 x 9 positions, free and with the work limit one below the work it spent.
++  var N3_PINS = [
++    {
++      candidates: [
++        16, 64, 2, 392, 388, 265, 32, 13, 260, 32, 1, 256, 64, 20, 24, 2, 12, 128,
++        128, 8, 4, 259, 258, 32, 16, 64, 257, 66, 16, 40, 258, 1, 128, 328, 36, 76,
++        260, 128, 40, 16, 64, 260, 9, 33, 2, 66, 260, 1, 32, 8, 262, 320, 128, 16,
++        257, 32, 128, 4, 272, 281, 73, 2, 72, 8, 2, 16, 129, 160, 64, 4, 256, 33,
++        261, 260, 64, 266, 290, 11, 128, 16, 40
++      ],
++      value: [
++        5, 7, 2, 0, 0, 0, 6, 0, 0, 6, 1, 9, 7, 0, 0, 2, 0, 8,
++        8, 4, 3, 0, 0, 6, 5, 7, 0, 0, 5, 0, 0, 1, 8, 0, 0, 0,
++        0, 8, 0, 5, 7, 0, 0, 0, 2, 0, 0, 1, 6, 4, 0, 0, 8, 5,
++        0, 6, 8, 3, 0, 0, 0, 2, 0, 4, 2, 5, 0, 0, 7, 3, 9, 0,
++        0, 0, 7, 0, 0, 0, 8, 5, 0
++      ],
++      finding: '{"technique":"alsXz","cells":[8,22,35,62,76,80],"placements":[],"eliminations":[[4,9]],' +
++        '"i18nKey":"technique.alsXz.step","i18nArgs":{"digitX":6,"digitY":9,' +
++        '"cells":["R1C9","R3C5","R4C9","R7C9","R9C5","R9C9"]}}',
++      record: { id: 'alsXz', work: 14704, limit: 50000, capHit: null, retained: 181 },
++      cutRecord: { id: 'alsXz', work: 14703, limit: 14703, capHit: 'work', retained: 181 }
++    },
++    {
++      candidates: [
++        15, 15, 511, 511, 3, 511, 511, 511, 511, 511, 511, 12, 511, 511, 511, 511, 511, 511,
++        511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511,
++        511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511,
++        511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511, 511,
++        511, 511, 511, 511, 511, 511, 511, 511, 511
++      ],
++      value: [
++        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
++        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
++        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
++        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
++        0, 0, 0, 0, 0, 0, 0, 0, 0
++      ],
++      finding: '{"technique":"alsXz","cells":[0,1,4,11],"placements":[],' +
++        '"eliminations":[[2,2],[3,2],[5,2],[6,2],[7,2],[8,2]],"i18nKey":"technique.alsXz.step",' +
++        '"i18nArgs":{"digitX":1,"digitY":2,"cells":["R1C1","R1C2","R1C5","R2C3"]}}',
++      record: { id: 'alsXz', work: 1052, limit: 50000, capHit: null, retained: 4 },
++      cutRecord: { id: 'alsXz', work: 1051, limit: 1051, capHit: 'work', retained: 4 }
++    }
++  ];
++
++  describe('als-xz: the mask pair phase keeps every result (N3)', function () {
++    function pinnedRun(pin, opts) {
++      var model = SG.classicModel.build(9);
++      var state = {
++        candidates: Int32Array.from(pin.candidates),
++        value: Int32Array.from(pin.value),
++        unsolvedCount: pin.value.filter(function (v) { return v === 0; }).length
++      };
++      var seen = [];
++      var ctx = SG.techniques.createContext(model, { onPatternWork: function (r) { seen.push(r); } });
++      var finding = A.findXz(model, state, ctx, opts);
++      return { finding: finding === null ? null : JSON.stringify(finding), seen: seen };
++    }
++
++    [0, 1].forEach(function (k) {
++      var label = 'position ' + (k + 1);
++
++      it(label + ' keeps its Finding and observer record', function () {
++        var got = pinnedRun(N3_PINS[k], undefined);
++        expect(got.finding).toBe(N3_PINS[k].finding);
++        expect(got.seen).toEqual([N3_PINS[k].record]);
++      });
++
++      it(label + ' keeps them at the work limit W - 1', function () {
++        var got = pinnedRun(N3_PINS[k], { workLimit: N3_PINS[k].record.work - 1 });
++        expect(got.finding).toBe(null);
++        expect(got.seen).toEqual([N3_PINS[k].cutRecord]);
++      });
++    });
++  });
++
+   // =========================================================================================================
+   // Sue de Coq (R19, MS16): the registered technique sueDeCoq and `SG.alsPatterns.findSueDeCoq`
+ 
+diff --git a/generator/design.md b/generator/design.md
+index 6e3643dd..935382e3 100644
+--- a/generator/design.md
++++ b/generator/design.md
+@@ -1336,6 +1336,7 @@ SG.workerClient = {
+ - The cache never stores the trace (it can be megabytes) nor the dig log; a cached puzzle's trace and dig log are regenerated from its seed ([§6.8 ⑦](#68--optimal-hole-digging-strategy)).
+ - Law of Leftovers keeps one plan of its unit walk per model and complete-unit table (a WeakMap, released with the model).
+ - Geometry-only tables (the DFS workspace, the basic-technique geometry, the complete-unit table, the fish tables) are keyed by `SG.model.geometryOf`, so Greater-Than's sign models share them; a DFS workspace is leased to one call at a time.
++- `SG.model.peerMatrix` keeps one n x n byte matrix per geometry (a WeakMap; 136 KB for samurai); ALS-XZ reads it.
+ 
+ ---
+ 

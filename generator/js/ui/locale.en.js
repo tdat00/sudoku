@@ -660,6 +660,10 @@
       'cleared.',
     'fullGrid.restart_other': 'Too many dead ends ({backtracks} of {limit}): restart {restart}, {count} ' +
       'cells cleared.',
+    'fullGrid.limit': 'Work limit reached after {backtracks} dead ends.',
+    'fullGrid.retry': 'Attempt {attempt}: trying grid retry {retry} of 2.',
+    'fullGrid.skipped': 'Attempt {attempt}: all three complete-grid searches reached their work limit; ' +
+      'skipping this attempt.',
     'fullGrid.end': 'The full grid is complete.',
 
     'extraStructure.start': 'Building the extra structure: {variantId}.',
@@ -732,6 +736,8 @@
   add({
     'difficulty.approximate': 'The generator could not hit the requested level exactly, so this is the ' +
       'closest puzzle it found.',
+    'generation.timed': 'The time limit was reached, so this is the best checked puzzle found so far. Its ' +
+      'seed may not give this puzzle again.',
     'difficulty.shallow': 'The puzzle is in the requested score band but does not need a technique from ' +
       'the {level} tier.',
     'digger.unsoundTechnique': 'A solving technique produced an ambiguous puzzle. A safe plain dig was ' +
@@ -777,6 +783,8 @@
       'address.',
     'error.fullGrid.invalidFixedCells': 'The fixed cells of the board contradict each other.',
     'error.fullGrid.unsatisfiable': 'No solution exists for the board of {variantId}.',
+    'error.fullGrid.workLimit': 'The search for a complete grid of {variantId} reached its work limit. ' +
+      'Try another seed.',
     'error.killer.sliceExpired': 'The cage search ran out of its time slice.',
     'error.model.invalidSpec': 'The definition of the board is not valid.',
     'error.pipeline.invalidOption': 'The option "{option}" is not valid.',

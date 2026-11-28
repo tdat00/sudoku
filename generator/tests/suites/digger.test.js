@@ -735,4 +735,287 @@
       expect(thrown.code).toBe('budget.exceeded');
     });
   });
+
+  describe('digger: B1, the bounded oracles of generator version 2', function () {
+    var S = SG.difficulty.SCORING;
+    var EDGE = Math.round(40 + 1.25 * 320);
+
+    // The empty-cell term V is 40 for 40 empty cells; 80 * 40 / (40 + 40).
+    function givens40() {
+      var g = new Int32Array(81);
+      for (var i = 0; i < 41; i++) g[i] = 1;
+      return g;
+    }
+
+    function predicted(P, W, w) {
+      var p = Math.max(P, w);
+      return Math.round(40 + p + S.workFactor * p * Math.log2(1 + (W + w) / p));
+    }
+
+    function decisions(allowed, max) {
+      var guard = SG.digger.b1Guard(givens40(), max, allowed);
+      return [guard.stopBefore('xWing'), guard.stopBefore('nakedSingle')];
+    }
+
+    /** The options of every solver call made while `fn` runs, reduced to which hooks they carried. */
+    function hooksOfCalls(fn) {
+      var original = SG.logicalSolver.solve;
+      var calls = [];
+      SG.logicalSolver.solve = function (model, givens, options) {
+        calls.push({
+          stop: typeof options.stopBefore === 'function', step: typeof options.onStep === 'function'
+        });
+        return original.apply(this, arguments);
+      };
+      try {
+        fn();
+      } finally {
+        SG.logicalSolver.solve = original;
+      }
+      return calls;
+    }
+
+    function dig4(options) {
+      var solution = Int32Array.from([1, 2, 3, 4, 3, 4, 1, 2, 2, 1, 4, 3, 4, 3, 2, 1]);
+      return function () { SG.digger.dig(model4, solution, SG.rng.create(1), options); };
+    }
+
+    it('b1Guard stops exactly at the rounding edge', function () {
+      expect(EDGE).toBe(440);
+      expect(decisions(['nakedSingle', 'xWing'], EDGE)).toEqual([true, false]);
+      expect(decisions(['nakedSingle', 'xWing'], EDGE + 1)).toEqual([false, false]);
+    });
+
+    it('the order of the allowed ids does not matter', function () {
+      expect(decisions(['xWing', 'nakedSingle'], EDGE)).toEqual([true, false]);
+      expect(decisions(['xWing', 'nakedSingle'], EDGE + 1)).toEqual([false, false]);
+    });
+
+    it('after a lower step, the next weights stop at their rounded edge', function () {
+      expect(predicted(1, 1, 120)).toBe(190);
+      expect(predicted(1, 1, 320)).toBe(440);
+      function after(max) {
+        var guard = SG.digger.b1Guard(givens40(), max, ['nakedSingle', 'nakedPair', 'xWing']);
+        guard.onStep('nakedSingle');
+        return ['nakedSingle', 'nakedPair', 'xWing'].map(guard.stopBefore);
+      }
+      expect(after(190)).toEqual([false, true, true]);
+      expect(after(191)).toEqual([false, false, true]);
+      expect(after(441)).toEqual([false, false, false]);
+    });
+
+    it('the stop weight follows the applied steps', function () {
+      var guard = SG.digger.b1Guard(givens40(), 1000, ['nakedSingle', 'xWing']);
+      var stopped = -1;
+      for (var k = 0; k < 300 && stopped === -1; k++) {
+        var expected = predicted(320, 320 * k, 320) >= 1000;
+        if (k > 0) {
+          expect([k, guard.stopBefore('xWing')]).toEqual([k, expected]);
+          if (expected) stopped = k;
+        } else {
+          expect(guard.stopBefore('xWing')).toBe(false);
+        }
+        guard.onStep('xWing');
+      }
+      expect(stopped).toBeGreaterThan(200);
+      expect(guard.stopBefore.max).toBe(1000);
+    });
+
+    it('no hook without a finite upper edge', function () {
+      var base = { allowedTechniques: ['nakedSingle'] };
+      var infinite = hooksOfCalls(dig4(Object.assign({ maxScore: Infinity, b1: true }, base)));
+      expect(infinite.length).toBeGreaterThan(0);
+      infinite.forEach(function (call) { expect(call).toEqual({ stop: false, step: false }); });
+      var finite = hooksOfCalls(dig4(Object.assign({ maxScore: 1000, b1: true }, base)));
+      expect(finite.some(function (call) { return call.stop && call.step; })).toBe(true);
+      var plain = hooksOfCalls(dig4(Object.assign({ maxScore: 1000 }, base)));
+      expect(plain.length).toBeGreaterThan(0);
+      plain.forEach(function (call) { expect(call).toEqual({ stop: false, step: false }); });
+    });
+
+    function run(level, seed, version) {
+      return SG.fixtures.toolRecords.withRequestedLevel('classic9', level, function () {
+        return SG.pipeline.run({ variantId: 'classic9', difficulty: level, seed: seed, trace: 'off',
+          generatorVersion: version }, null);
+      }).value;
+    }
+
+    it('the default request passes the hooks', function () {
+      var calls = hooksOfCalls(function () { run('hard', 5); });
+      expect(calls.length).toBeGreaterThan(0);
+      expect(calls.some(function (call) { return call.stop; })).toBe(true);
+    });
+  });
+
+  describe('digger: grid retries under version 2 (T17b)', function () {
+    function S(tag) { return SG.rng.create(1).fork(tag).seed; }
+
+    /** Runs a request with `SG.fullGrid.generate` replaced: it throws workLimit for the seeds given. */
+    function request(version, failing) {
+      var original = SG.fullGrid.generate;
+      var calls = [];
+      var events = [];
+      SG.fullGrid.generate = function (model, rng, budget, options) {
+        calls.push({ seed: rng.seed, options: options });
+        if (failing === 'all' || failing.indexOf(rng.seed) !== -1) {
+          throw new SG.errors.GenerationError('fullGrid.workLimit', { variantId: model.variantId });
+        }
+        return original.apply(this, arguments);
+      };
+      var out = { calls: calls, events: events, result: null, error: null };
+      try {
+        out.result = SG.digger.generate(SG.classicModel.build(4), 'veryEasy', SG.rng.create(1), {
+          maxAttempts: 2,
+          generatorVersion: version,
+          emit: SG.events.createEmitter('summary', function (e) { events.push(e); })
+        });
+      } catch (err) {
+        out.error = err;
+      } finally {
+        SG.fullGrid.generate = original;
+      }
+      return out;
+    }
+
+    function gridEvents(events, attempt) {
+      var mine = null;
+      var out = [];
+      events.forEach(function (e) {
+        if (e.i18nKey === 'fullGrid.start') mine = e.i18nArgs.attempt === attempt;
+        if (mine && e.stepId === 'fullGrid') out.push({ key: e.i18nKey, args: e.i18nArgs });
+        if (mine && (e.i18nKey === 'fullGrid.end' || e.i18nKey === 'fullGrid.skipped')) mine = false;
+      });
+      return out;
+    }
+
+    function keys(list) { return list.map(function (e) { return e.key; }); }
+
+    it('a grid that reaches its ceiling is retried twice, then the attempt is skipped', function () {
+      var out = request(2, [S('grid#1'), S('grid#1.1'), S('grid#1.2')]);
+      expect(out.error).toBe(null);
+      expect(out.calls.map(function (c) { return c.seed; }))
+        .toEqual([S('grid#1'), S('grid#1.1'), S('grid#1.2'), S('grid#2')]);
+      out.calls.forEach(function (c) { expect(c.options.tail).toBe('luby'); });
+      expect(out.result.attempts).toBe(2);
+    });
+
+    it('the events say retry and skipped, never complete', function () {
+      var out = request(2, [S('grid#1'), S('grid#1.1'), S('grid#1.2')]);
+      var first = gridEvents(out.events, 1);
+      expect(keys(first)).toEqual(['fullGrid.start', 'fullGrid.retry', 'fullGrid.retry', 'fullGrid.skipped']);
+      expect(first[1].args).toEqual({ attempt: 1, retry: 1 });
+      expect(first[2].args).toEqual({ attempt: 1, retry: 2 });
+      expect(first[3].args).toEqual({ attempt: 1 });
+      var second = gridEvents(out.events, 2);
+      expect(second[0].key).toBe('fullGrid.start');
+      expect(second[second.length - 1].key).toBe('fullGrid.end');
+    });
+
+    it('a retry that finds a grid ends as complete', function () {
+      var out = request(2, [S('grid#1')]);
+      expect(out.error).toBe(null);
+      expect(out.calls.slice(0, 2).map(function (c) { return c.seed; })).toEqual([S('grid#1'), S('grid#1.1')]);
+      var first = gridEvents(out.events, 1);
+      expect(keys(first)).toEqual(['fullGrid.start', 'fullGrid.retry', 'fullGrid.end']);
+      expect(first[1].args).toEqual({ attempt: 1, retry: 1 });
+    });
+
+    it('a request whose every attempt reaches the ceiling fails with workLimit', function () {
+      var out = request(2, 'all');
+      expect(out.result).toBe(null);
+      expect(out.error instanceof SG.errors.GenerationError).toBe(true);
+      expect(out.error.code).toBe('fullGrid.workLimit');
+      expect(out.calls).toHaveLength(6);
+    });
+
+    it('the digger always passes the tail', function () {
+      var out = request(undefined, []);
+      expect(out.error).toBe(null);
+      expect(out.calls.length).toBe(out.result.attempts);
+      out.calls.forEach(function (c) { expect(c.options.tail).toBe('luby'); });
+    });
+
+    it('the Jigsaw layout check keeps its own node budget and no tail', function () {
+      var originalGenerate = SG.fullGrid.generate;
+      var originalCreate = SG.budget.create;
+      var calls = [];
+      var layoutBudgets = [];
+      SG.budget.create = function (spec) {
+        var made = originalCreate.apply(this, arguments);
+        if (spec && spec.nodes === 4000) layoutBudgets.push(made);
+        return made;
+      };
+      SG.fullGrid.generate = function (model, rng, budget, options) {
+        calls.push({ budget: budget, options: options });
+        return originalGenerate.apply(this, arguments);
+      };
+      try {
+        SG.pipeline.run({ variantId: 'jigsaw9', difficulty: 'normal', seed: 1, trace: 'off', generatorVersion: 2 },
+          null);
+      } finally {
+        SG.fullGrid.generate = originalGenerate;
+        SG.budget.create = originalCreate;
+      }
+      var layout = calls.filter(function (c) { return c.options.restartThreshold && !c.options.stats; });
+      var digger = calls.filter(function (c) { return c.options.stats; });
+      expect(layout.length).toBeGreaterThan(0);
+      expect(digger.length).toBeGreaterThan(0);
+      layout.forEach(function (c) {
+        expect(layoutBudgets).toContain(c.budget);
+        expect('tail' in c.options).toBe(false);
+        expect('workCeiling' in c.options).toBe(false);
+      });
+      digger.forEach(function (c) { expect(c.options.tail).toBe('luby'); });
+    });
+
+    it('the default end event is unchanged', function () {
+      function endKeyOf(setKey) {
+        var events = [];
+        var stage = SG.events.createStageRunner(
+          SG.events.createEmitter('summary', function (e) { events.push(e); }));
+        stage('fullGrid', { attempt: 1 }, function (scope) { if (setKey) scope.endKey = setKey; });
+        return events[events.length - 1].i18nKey;
+      }
+      expect(endKeyOf(null)).toBe('fullGrid.end');
+      expect(endKeyOf('fullGrid.skipped')).toBe('fullGrid.skipped');
+    });
+  });
+
+  describe('digger: checkpoints (T19a)', function () {
+    function collect() {
+      var seen = [];
+      var listener = function (cp) { seen.push(cp); };
+      listener.seen = seen;
+      return listener;
+    }
+
+    it('a refused offer still counts in the keeper ordinal', function () {
+      var listener = collect();
+      function hook(h) {
+        var r = SG.difficulty.rate(h.model, Int32Array.from(h.solution));
+        function candidate(givens) {
+          return { model: h.model, givens: givens, solution: h.solution, rating: r,
+            logOf: function () { return []; } };
+        }
+        h.keeper.offer(candidate(new Int32Array(16)));
+        h.keeper.offer(candidate(Int32Array.from(h.solution)));
+      }
+      SG.digger.generate(SG.classicModel.build(4), 'veryEasy', SG.rng.create(1),
+        { maxAttempts: 1, postGenerate: hook, onCheckpoint: listener });
+      var keepers = listener.seen.filter(function (cp) { return cp.sourceRank === 1; });
+      expect(keepers.some(function (cp) { return cp.ordinal === 1; })).toBe(false);
+      expect(keepers.filter(function (cp) { return cp.ordinal === 2; }).length).toBe(1);
+    });
+
+    it('a listener that is not a function is refused', function () {
+      expectCode(function () {
+        SG.digger.generate(model4, 'veryEasy', SG.rng.create(1), { maxAttempts: 1, onCheckpoint: 1 });
+      }, 'digger.invalidOption');
+    });
+
+    it('digTriesFor is the default rule', function () {
+      expect(SG.digger.digTriesFor(SG.classicModel.build(9), 'rotational180')).toBe(12);
+      expect(SG.digger.digTriesFor(SG.classicModel.build(9), 'rotational90')).toBe(30);
+    });
+  });
 })();

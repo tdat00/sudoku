@@ -1,0 +1,13 @@
+G09 killer expert 3514204290: 27.4 s (level offered for this request only: killer:expert)
+G09: 9 fields differ from replay-wire.js
+  v: saved 1, fresh 2
+  config.generatorVersion: saved undefined, fresh 2
+  digLog[93].reason: saved "techniques", fresh "tooHard"
+  digLog[185].reason: saved "techniques", fresh "tooHard"
+  digLog[201].reason: saved "techniques", fresh "tooHard"
+  digLog[202].reason: saved "techniques", fresh "tooHard"
+  digLog[203].reason: saved "techniques", fresh "tooHard"
+  generatorVersion: saved undefined, fresh 2
+  timed: saved undefined, fresh false
+replay-wire.js differs; regenerate it with node tests/replay-fixtures.js --write only if the generator changed on purpose
+IG5-T18a-wire-G09 exit=1 seconds=27.575

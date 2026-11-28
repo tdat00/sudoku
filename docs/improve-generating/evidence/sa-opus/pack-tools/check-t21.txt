@@ -1,0 +1,1 @@
+{"s":339,"empties":40,"level":"hell1","score":3290,"parts":{"empty":40,"peak":2600,"work":2600,"unrounded":3290,"score":3290},"hell1":{"min":2400,"max":3600},"modelSpecError":"difficulty.unsupportedLevel","classic9HasHell1":false,"xMax40":2033.3575627504347}

@@ -1,0 +1,722 @@
+{
+  "head": "5608985e4e07cb5592518756f086dd2007522cfa",
+  "node": "v26.13.0",
+  "notes": [
+    "Final retained artifact hashes, not a byte-identity claim for earlier exploratory helper revisions.",
+    "File-only summary; no generation, timing, quick suite or heavy suite executes.",
+    "An initial inline summary attempt assumed every call had an observer and failed on null. Corrected here;",
+    "missing observer records are not completed searches. Original experimental data was not rerun or relabelled."
+  ],
+  "receipts": [
+    {
+      "file": "direct-profiles.txt",
+      "task": "SA-Astra-profile-classic-direct",
+      "exit": 0,
+      "seconds": 1.93
+    },
+    {
+      "file": "direct-profiles.txt",
+      "task": "SA-Astra-profile-jigsaw-direct",
+      "exit": 0,
+      "seconds": 13.128
+    },
+    {
+      "file": "direct-profiles.txt",
+      "task": "SA-Astra-profile-greater-direct",
+      "exit": 0,
+      "seconds": 26.962
+    },
+    {
+      "file": "direct-profiles.txt",
+      "task": "SA-Astra-profile-greaterSlow-direct",
+      "exit": 0,
+      "seconds": 74.513
+    },
+    {
+      "file": "direct-profiles.txt",
+      "task": "SA-Astra-profile-mega-direct",
+      "exit": 0,
+      "seconds": 30.709
+    },
+    {
+      "file": "direct-profiles.txt",
+      "task": "SA-Astra-profile-sohei-direct",
+      "exit": 0,
+      "seconds": 38.081
+    },
+    {
+      "file": "direct-profiles.txt",
+      "task": "SA-Astra-profile-killer-direct",
+      "exit": 0,
+      "seconds": 24.63
+    },
+    {
+      "file": "direct-profiles.txt",
+      "task": "SA-Astra-profile-hell-direct",
+      "exit": 0,
+      "seconds": 27.012
+    },
+    {
+      "file": "initial-runs.txt",
+      "task": "SA-Astra-record-bound",
+      "exit": 0,
+      "seconds": 0.23
+    },
+    {
+      "file": "initial-runs.txt",
+      "task": "SA-Astra-profile-classic",
+      "exit": 0,
+      "seconds": 4.306
+    },
+    {
+      "file": "kernel-and-restart-runs.txt",
+      "task": "SA-Astra-parity-fish",
+      "exit": 0,
+      "seconds": 5.685
+    },
+    {
+      "file": "kernel-and-restart-runs.txt",
+      "task": "SA-Astra-parity-leftovers",
+      "exit": 0,
+      "seconds": 0.451
+    },
+    {
+      "file": "kernel-and-restart-runs.txt",
+      "task": "SA-Astra-parity-als",
+      "exit": 0,
+      "seconds": 2.524
+    },
+    {
+      "file": "kernel-and-restart-runs.txt",
+      "task": "SA-Astra-restarts",
+      "exit": 0,
+      "seconds": 4.106
+    },
+    {
+      "file": "request-pairs.txt",
+      "task": "SA-Astra-request-pair-sohei",
+      "exit": 0,
+      "seconds": 27.292
+    },
+    {
+      "file": "request-pairs.txt",
+      "task": "SA-Astra-request-pair-jigsaw",
+      "exit": 0,
+      "seconds": 8.606
+    },
+    {
+      "file": "request-pairs.txt",
+      "task": "SA-Astra-request-pair-greaterSlow",
+      "exit": 0,
+      "seconds": 66.875
+    }
+  ],
+  "lockedSeconds": 357.04,
+  "kernels": [
+    {
+      "kind": "fish",
+      "rows": 199,
+      "realRows": 185,
+      "cases": 2600,
+      "mismatches": 0,
+      "cappedCases": 890,
+      "injectedFailures": 816,
+      "warmRatios": [
+        4.3038429792121216,
+        4.332947136996167,
+        4.315319180936278
+      ]
+    },
+    {
+      "kind": "leftovers",
+      "rows": 12,
+      "realRows": 12,
+      "cases": 204,
+      "mismatches": 0,
+      "cappedCases": 72,
+      "injectedFailures": 96,
+      "warmRatios": [
+        8.788336091909098,
+        19.381524350295017,
+        23.995191023246722
+      ]
+    },
+    {
+      "kind": "als",
+      "rows": 94,
+      "realRows": 94,
+      "cases": 1590,
+      "mismatches": 0,
+      "cappedCases": 600,
+      "injectedFailures": 744,
+      "warmRatios": [
+        1.438010219917084,
+        1.5233292254085393,
+        1.5227073085031613
+      ]
+    }
+  ],
+  "kernelComparisons": 4394,
+  "profiles": [
+    {
+      "tag": "classic",
+      "config": {
+        "variantId": "classic9",
+        "difficulty": "nightmare",
+        "seed": 3781267577,
+        "trace": "off"
+      },
+      "parity": true,
+      "nativeMs": 830.5512000000001,
+      "profileMs": 830.2339000000001,
+      "attempts": 1,
+      "exact": true,
+      "models": 1,
+      "modelMs": 0.40390000000002146,
+      "forcingLongShare": 5.055515078341018,
+      "longBuildAdjacencyShare": 1.8599577781632333,
+      "longStops": {
+        "complete": 116
+      },
+      "sameState": {
+        "sueDeCoq": {
+          "calls": 116,
+          "unchanged": 116,
+          "unchangedMs": 23.442199999999616
+        },
+        "forcingChainLong": {
+          "calls": 116,
+          "unchanged": 116,
+          "unchangedMs": 41.97259999999869
+        }
+      }
+    },
+    {
+      "tag": "jigsaw",
+      "config": {
+        "variantId": "jigsaw9",
+        "difficulty": "nightmare",
+        "seed": 3236444067,
+        "trace": "off"
+      },
+      "parity": true,
+      "nativeMs": 5349.983700000001,
+      "profileMs": 7510.7022,
+      "attempts": 2,
+      "exact": true,
+      "models": 2,
+      "modelMs": 0.6792999999997846,
+      "forcingLongShare": 2.7248544084199704,
+      "longBuildAdjacencyShare": 1.1988612729179777,
+      "longStops": {
+        "complete": 305,
+        "search-work": 17
+      },
+      "sameState": {
+        "sueDeCoq": {
+          "calls": 322,
+          "unchanged": 322,
+          "unchangedMs": 75.7456000000202
+        },
+        "forcingChainLong": {
+          "calls": 322,
+          "unchanged": 322,
+          "unchangedMs": 204.6556999999957
+        }
+      }
+    },
+    {
+      "tag": "greater",
+      "config": {
+        "variantId": "greaterThan",
+        "difficulty": "nightmare",
+        "seed": 743661144,
+        "trace": "off"
+      },
+      "parity": true,
+      "nativeMs": 13168.6776,
+      "profileMs": 13492.7364,
+      "attempts": 1,
+      "exact": true,
+      "models": 1407,
+      "modelMs": 122.0568000000203,
+      "forcingLongShare": 13.622554725073487,
+      "longBuildAdjacencyShare": 7.48000902174279,
+      "longStops": {
+        "complete": 2092,
+        "search-work": 49
+      },
+      "sameState": {
+        "sueDeCoq": {
+          "calls": 2141,
+          "unchanged": 2141,
+          "unchangedMs": 550.3786999999684
+        },
+        "forcingChainLong": {
+          "calls": 2141,
+          "unchanged": 2141,
+          "unchangedMs": 1838.0553999999102
+        }
+      }
+    },
+    {
+      "tag": "greaterSlow",
+      "config": {
+        "variantId": "greaterThan",
+        "difficulty": "nightmare",
+        "seed": 676550668,
+        "trace": "off"
+      },
+      "parity": true,
+      "nativeMs": 36545.4053,
+      "profileMs": 37577.842399999994,
+      "attempts": 3,
+      "exact": true,
+      "models": 24815,
+      "modelMs": 2137.243100000327,
+      "forcingLongShare": 10.242072599676673,
+      "longBuildAdjacencyShare": 5.283206467433436,
+      "longStops": {
+        "complete": 4990,
+        "search-work": 26
+      },
+      "sameState": {
+        "sueDeCoq": {
+          "calls": 5019,
+          "unchanged": 5019,
+          "unchangedMs": 1228.6398999995072
+        },
+        "forcingChainLong": {
+          "calls": 5016,
+          "unchanged": 5016,
+          "unchangedMs": 3848.7499000000826
+        }
+      }
+    },
+    {
+      "tag": "mega",
+      "config": {
+        "variantId": "mega16",
+        "difficulty": "nightmare",
+        "seed": 2403627244,
+        "trace": "off"
+      },
+      "parity": true,
+      "nativeMs": 15013.8711,
+      "profileMs": 15408.234800000002,
+      "attempts": 1,
+      "exact": true,
+      "models": 1,
+      "modelMs": 1.2530000000006112,
+      "forcingLongShare": 6.731037743531158,
+      "longBuildAdjacencyShare": 3.961133172762945,
+      "deepWholeMs": 6.627899999999499,
+      "deepTopLevelDepth1Ms": 3.2804999999934807,
+      "longStops": {
+        "search-work": 461,
+        "complete": 266,
+        "no-observer-record": 2
+      },
+      "sameState": {
+        "sueDeCoq": {
+          "calls": 730,
+          "unchanged": 730,
+          "unchangedMs": 493.6883999999809
+        },
+        "forcingChainLong": {
+          "calls": 729,
+          "unchanged": 729,
+          "unchangedMs": 1037.134099999903
+        },
+        "nishioDeep": {
+          "calls": 1,
+          "unchanged": 1,
+          "unchangedMs": 6.627899999999499
+        }
+      }
+    },
+    {
+      "tag": "sohei",
+      "config": {
+        "variantId": "sohei",
+        "difficulty": "nightmare",
+        "seed": 4010337793,
+        "trace": "off"
+      },
+      "parity": true,
+      "nativeMs": 18628.5291,
+      "profileMs": 19189.6908,
+      "attempts": 1,
+      "exact": true,
+      "models": 1,
+      "modelMs": 1.2214999999996508,
+      "forcingLongShare": 1.4362435688644446,
+      "longBuildAdjacencyShare": 0.8536510656023613,
+      "longStops": {
+        "search-work": 127,
+        "complete": 153,
+        "construction-work": 16
+      },
+      "sameState": {
+        "sueDeCoq": {
+          "calls": 303,
+          "unchanged": 303,
+          "unchangedMs": 199.82090000000244
+        },
+        "forcingChainLong": {
+          "calls": 296,
+          "unchanged": 296,
+          "unchangedMs": 275.610699999972
+        }
+      }
+    },
+    {
+      "tag": "killer",
+      "config": {
+        "variantId": "killer",
+        "difficulty": "hell2",
+        "seed": 2090100668,
+        "trace": "off"
+      },
+      "parity": true,
+      "nativeMs": 12125.079,
+      "profileMs": 12227.872199999998,
+      "attempts": 1,
+      "exact": true,
+      "models": 115,
+      "modelMs": 15.44069999999374,
+      "forcingLongShare": 17.019550629585044,
+      "longBuildAdjacencyShare": 16.354227189256864,
+      "deepWholeMs": 44.143099999993865,
+      "deepTopLevelDepth1Ms": 19.979900000049383,
+      "longStops": {
+        "complete": 40,
+        "search-work": 775,
+        "construction-work": 210,
+        "no-observer-record": 2
+      },
+      "sameState": {
+        "sueDeCoq": {
+          "calls": 1027,
+          "unchanged": 1027,
+          "unchangedMs": 194.74490000006335
+        },
+        "forcingChainLong": {
+          "calls": 1027,
+          "unchanged": 1027,
+          "unchangedMs": 2081.1288999999542
+        },
+        "nishioDeep": {
+          "calls": 31,
+          "unchanged": 31,
+          "unchangedMs": 44.143099999993865
+        }
+      }
+    },
+    {
+      "tag": "hell",
+      "config": {
+        "variantId": "classic9",
+        "difficulty": "hell1",
+        "seed": 3777041142,
+        "trace": "off"
+      },
+      "parity": true,
+      "nativeMs": 12946.7151,
+      "profileMs": 13777.5324,
+      "attempts": 8,
+      "exact": false,
+      "models": 1,
+      "modelMs": 0.397000000000844,
+      "forcingLongShare": 4.545145544350516,
+      "longBuildAdjacencyShare": 1.6857017153522338,
+      "deepWholeMs": 2307.3407000000097,
+      "deepTopLevelDepth1Ms": 66.04999999967549,
+      "longStops": {
+        "complete": 1509
+      },
+      "sameState": {
+        "sueDeCoq": {
+          "calls": 1510,
+          "unchanged": 1510,
+          "unchangedMs": 307.8212999999578
+        },
+        "forcingChainLong": {
+          "calls": 1509,
+          "unchanged": 1509,
+          "unchangedMs": 626.2089000000487
+        },
+        "nishioDeep": {
+          "calls": 679,
+          "unchanged": 679,
+          "unchangedMs": 2307.3407000000097
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "tag": "sohei",
+      "config": {
+        "variantId": "sohei",
+        "difficulty": "nightmare",
+        "seed": 4010337793,
+        "trace": "off"
+      },
+      "parity": true,
+      "wallRatio": 2.2828819589800253,
+      "cpuRatio": 2.0977982590885818,
+      "baselineMs": 18790.9461,
+      "candidateMs": 8231.2386,
+      "checks": [
+        3834437,
+        3834437
+      ],
+      "checkHash": [
+        "36e9ba57",
+        "36e9ba57"
+      ]
+    },
+    {
+      "tag": "jigsaw",
+      "config": {
+        "variantId": "jigsaw9",
+        "difficulty": "nightmare",
+        "seed": 3236444067,
+        "trace": "off"
+      },
+      "parity": true,
+      "wallRatio": 1.6963800766598296,
+      "cpuRatio": 1.6665788780616275,
+      "baselineMs": 5253.0365,
+      "candidateMs": 3096.6152999999995,
+      "checks": [
+        1166462,
+        1166462
+      ],
+      "checkHash": [
+        "5017b1d0",
+        "5017b1d0"
+      ]
+    },
+    {
+      "tag": "greaterSlow",
+      "config": {
+        "variantId": "greaterThan",
+        "difficulty": "nightmare",
+        "seed": 676550668,
+        "trace": "off"
+      },
+      "parity": true,
+      "wallRatio": 1.2264373097814742,
+      "cpuRatio": 1.2233948470019456,
+      "baselineMs": 36677.0267,
+      "candidateMs": 29905.341599999992,
+      "checks": [
+        9288245,
+        9288245
+      ],
+      "checkHash": [
+        "d9d5e39e",
+        "d9d5e39e"
+      ]
+    }
+  ],
+  "manifest": [
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\direct-profiles.txt",
+      "bytes": 2572,
+      "sha256": "a6aa3fa6d78c5845a1046465173289f64016c4c024a7b58a44f822e46928f8a0"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\engine-loader.cjs",
+      "bytes": 3398,
+      "sha256": "12d88c09c6bfd976ea6f366eed2d88d4de4a8484eaa9605d550a6fa3fa5bb063"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\initial-runs.txt",
+      "bytes": 2239,
+      "sha256": "d4f87ac4c2fe12b508da3a532ae4626b1300f4817e84c9adb946e23c0d7beb1c"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\kernel-and-restart-runs.txt",
+      "bytes": 2370,
+      "sha256": "9abff306ded82fa8ca445062f0213c7b0a3627537d307607b8c677d29eec249a"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\kernel-parity.cjs",
+      "bytes": 5827,
+      "sha256": "60ec35a923db95eda11753143e5aa82bf75e33896008739477eb7e0a4e338cdd"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\kernel-transforms.cjs",
+      "bytes": 7109,
+      "sha256": "30388995872261bd3b4660b282c75acbda924e248539adfdde9144e93c0a85b3"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\parity-als.json",
+      "bytes": 8369,
+      "sha256": "768f5a696c22fb900c736ffcc6cd791765fd78e1b03df91b18f2a931d5b29124"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\parity-fish.json",
+      "bytes": 8372,
+      "sha256": "0c8f149774fcd69c5d385f6baebd8ac19852dc9db56fa71862e0079db9ce82a4"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\parity-leftovers.json",
+      "bytes": 8373,
+      "sha256": "82f655c2679a8c94c49422aeb9112b7deac1f5f86cfb094fd7b95a7eaceff18e"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\profile-classic-direct.json",
+      "bytes": 170481,
+      "sha256": "5cb8bc55b8268019e41bbe8103bd9d86c5cc2307b8734c671e673d1c8fe7c16a"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\profile-classic.json",
+      "bytes": 170258,
+      "sha256": "1e3d5eb0860f09350a37b34396c04f8380646f5d5014f6acd54ecd62b3b6cacb"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\profile-greater-direct.json",
+      "bytes": 2666084,
+      "sha256": "01cf660f38b6718540c5760fbf86aa1ecfc5c4c0665755f305798ac34261a656"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\profile-greaterSlow-direct.json",
+      "bytes": 6721717,
+      "sha256": "d7392c4395303b6d813803ec3833f695cbe9e82c0b3eb09795897cd1be217049"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\profile-hell-direct.json",
+      "bytes": 1980240,
+      "sha256": "7c0db14c7f0259524ea1dc3c5fbfb567eb8169fd2e7a2703161a2726e319dc5b"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\profile-jigsaw-direct.json",
+      "bytes": 552616,
+      "sha256": "46fbc3a6d70279224759807ea615bf90da6a45aee8f7c6e43db1e3ff1fb4f36b"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\profile-killer-direct.json",
+      "bytes": 1167713,
+      "sha256": "a844cff38de5505de0c60498af83cf4d611ab395cd13b3befbb0ea5e3adeefaa"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\profile-mega-direct.json",
+      "bytes": 1030392,
+      "sha256": "519b1f7714cb508a5ccf40fbd1deb274a6f48a0c92818399e292acc318b31217"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\profile-sohei-direct.json",
+      "bytes": 665502,
+      "sha256": "ec669eac886831205b7ed044ad9a3d61756244da6700d91256732fef6e2a9133"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\profile.cjs",
+      "bytes": 7935,
+      "sha256": "54444bb28fb120bf0d5d2c85e14443beb63cb5e63ac65b7cbb3db1d2f0b661eb"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\record-and-bound.cjs",
+      "bytes": 3606,
+      "sha256": "6198c276c06d1c512dd534b306564ff8076f3d814cac94a44ebd187a973d27ee"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\record-and-bound.json",
+      "bytes": 20515,
+      "sha256": "01aaa54a3ff02bd63ba5a9d569f799c6e677df1a1992a4cadd77b7e64e576465"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\request-pair-greaterSlow.json",
+      "bytes": 115208,
+      "sha256": "21b8eab6eb65d187d1267e390aef5f944e7614cc7b0fe58ed385d1e3eec1ee52"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\request-pair-jigsaw.json",
+      "bytes": 73291,
+      "sha256": "3a81b99869698f9d3d49379feaf29ec6b49f54854411c4e53df7a3dad5b2f889"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\request-pair-sohei.json",
+      "bytes": 228011,
+      "sha256": "ea3ecba3871b7b164dbbbb6f4f2edbebc85db5b613138b973a38aec7b52a0bec"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\request-pairs.cjs",
+      "bytes": 3292,
+      "sha256": "337d15eba56373fde6e21030f46d353efaaaf947dc1b352040966dcbccfee378"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\request-pairs.txt",
+      "bytes": 2216,
+      "sha256": "d51b0d1b24a68cb59cd7e3192366b0c3368437f684ac4154140df6701e951210"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\restarts.cjs",
+      "bytes": 4817,
+      "sha256": "d78a897fd347f256713b143a910adfd5712e3162c36d162e9a8ec28064a338ab"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\restarts.json",
+      "bytes": 110579,
+      "sha256": "587555e91d8917bf0e772ccdbef328c9f5335dcc25952473021c8e8584bb7e27"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\states-classic-direct.json",
+      "bytes": 98702,
+      "sha256": "c623e6076acb89430f6e5e4dae06b9c0a312cbe6ed012ac1d07701763419c425"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\states-classic.json",
+      "bytes": 98702,
+      "sha256": "c623e6076acb89430f6e5e4dae06b9c0a312cbe6ed012ac1d07701763419c425"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\states-greater-direct.json",
+      "bytes": 199175,
+      "sha256": "1924adfba006233841bbbeb2588fa9f902b63db05f6fc68803ec356b61e88a5b"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\states-greaterSlow-direct.json",
+      "bytes": 271208,
+      "sha256": "87603cda40aabcac0f83505d9f47e6ac1de6f476cefe5db0d2b51cdd69615af1"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\states-hell-direct.json",
+      "bytes": 98788,
+      "sha256": "62e9c0bae16232352501cc83eef374f596bca85c2634b712efe8c0bbebe83cc7"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\states-jigsaw-direct.json",
+      "bytes": 128381,
+      "sha256": "16a51164a29233ff097d37fbc00da1a2ec9784b84eb67c9aa6a64dd0719c4b45"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\states-killer-direct.json",
+      "bytes": 177395,
+      "sha256": "088ac9a7d3007cf3bbd0ba63772c6041b6aaea4d378b77994b7e168da918685f"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\states-mega-direct.json",
+      "bytes": 292707,
+      "sha256": "a2a374f312b16b12ca84d72c2ac078e9d25dcc18e0ec4a8004c49ff3c475ade6"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\states-sohei-direct.json",
+      "bytes": 321779,
+      "sha256": "3fd21995ef087a372644a97cfeb8524d448f6a28981fa08bbbcb25b0e31ee688"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\summarize-evidence.cjs",
+      "bytes": 4686,
+      "sha256": "d8cf5b4e0bc8f6cfb125fae46d5648a5b8df56a486a93b661892329f6b2f5f35"
+    },
+    {
+      "file": "docs\\improve-generating\\sa-astra\\round-1-analysis.md",
+      "bytes": 79299,
+      "sha256": "289068f204e97ee07d96cd595df7af66a0de970f12745f2baf98adb220bb5f49"
+    }
+  ]
+}

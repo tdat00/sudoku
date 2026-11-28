@@ -217,11 +217,20 @@ dưới). Các mức cao nhất
 đếm chứ không đo giờ), nên một seed cho cùng một đề trên mọi máy. Nếu dùng hết mọi lần thử, đề tốt nhất được trả
 về kèm thông báo thay vì báo lỗi (chỉ đề có lời giải logic trọn vẹn mới được trả về). `SG.pipeline.runSteps` là
 cùng thuật toán đó dưới dạng generator, nhường quyền ở những ranh giới tự nhiên (là cái worker và chế độ luồng
-chính chạy), còn `SG.pipeline.toWire` / `fromWire` chuyển kết quả qua `postMessage`. `result.exact` là một giá trị
+chính chạy), còn `SG.pipeline.toWire` / `fromWire` chuyển kết quả qua `postMessage`. Mọi kết quả đều mang `generatorVersion`, phiên bản
+của thuật toán tìm kiếm đã tạo ra nó (`SG.pipeline.GENERATOR_VERSION`, là 2 kể từ improve-generating-v5 T18a; đó là giá trị
+duy nhất của `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`), và `timed`, là false trừ khi kết quả được trả về khi hết thời gian. Phiên bản 2
+từ chối một lần bỏ ô có giới hạn là quá khó ngay khi điểm của nó chắc chắn chạm cận
+trên của dải (B1). Nó cũng giới hạn việc tìm lưới đầy đủ sau 50 lần khởi động lại (lịch Luby dưới một trần tổng;
+kết quả `fullGrid.workLimit` nghĩa là chưa biết): khi đó bộ đào đề thử thêm hai lưới nữa (`fullGrid.retry`) và bỏ
+qua lần thử (`fullGrid.skipped`) khi cả ba đều kết thúc như vậy; một yêu cầu mà mọi lần thử đều bị bỏ qua sẽ thất
+bại với `fullGrid.workLimit`. `result.exact` là một giá trị
 boolean, kết luận của bộ đào cho đề được trả về và cũng là `exact` của sự kiện `done`: đề có lời giải logic trọn
 vẹn, mức độ đúng bằng mức yêu cầu **và** cần một kỹ thuật thuộc tầng của mức đó (`SG.difficulty.requiredOf`; mức
 rất dễ không đòi gì). Nó đi qua wire như một cờ
-chặt chẽ (phiên bản wire vẫn là 1; wire không có cờ này, chẳng hạn một mục cũ trong cache, được đọc là `false`)
+chặt chẽ (wire phiên bản 2 bắt buộc có cờ này, cùng với `generatorVersion` và `timed`; một wire phiên bản 1, chẳng
+hạn các kết quả đã lưu cho phần phát lại, được đọc qua một nhánh cũ riêng, trong đó cờ vắng mặt được đọc là `false`,
+`timed` là `false` và `generatorVersion` là `null`, tức là không được ghi lại)
 và không bao giờ được dựng lại từ việc hai tên mức độ trùng nhau, nên bảng kết quả hiển thị đúng điều cờ nói. Ba
 kết luận về dải điểm của bước `tune` (`tune.hit`, `tune.miss` và `tune.shallow`) mang `required` (`true` cho một
 lần đạt, `false` cho một đề nông, `null` cho mọi lần trượt khác, kể cả đề đã giải xong nhưng nằm ngoài dải) và có
@@ -387,6 +396,16 @@ sự đồng ý của người dùng (nút **Chuẩn bị bảng điểm**); kh�
 `i18nArgs.reason === 'replayConsentRequired'`, và cũng vậy khi một worker đang chạy không thay thế được. Các thông
 điệp nằm ở phần đầu của `js/worker/gen.worker.js`, thiết kế ở [design.md](generator/design.md) §9.3.
 
+Giới hạn của một lần tạo đề (`budgetMs`, 120.000 ms) là thời gian thực tính từ lúc lời gọi `generate` được nhận,
+kể cả thời gian chuẩn bị và chờ, ở cả hai chế độ (improve-generating-v5; trước đây là thời gian chạy thực sự;
+worker và luồng chính vẫn dùng `budgetMs` làm giới hạn thời gian chạy của riêng chúng). Khi chạm giới hạn, client
+chốt kết quả: nếu có một điểm kiểm tra đã được xác thực, nó trả về kết quả đó với `timed: true` và cảnh báo
+`generation.timed` đứng đầu, nếu không lần tạo đề thất bại với `budget.exceeded`; việc hủy hay một lỗi khác vẫn
+giữ kết quả của nó, và không gì đến sau đó thay được câu trả lời. Ở chế độ luồng chính, một phần việc không cắt
+được (một lưới đầy đủ, một lần chấm điểm) chỉ nhận ra giới hạn ở ranh giới lát kế tiếp. Một kết quả trả về khi hết
+thời gian được lưu vào lịch sử thành một mục riêng (`mode: 'timed'`, hiện kèm ghi chú
+`history.item.timed`), không bao giờ vào bộ nhớ đệm, và được xuất mà không kèm seed.
+
 ### Bộ nhớ đệm và tạo sẵn đề
 
 `SG.cache` (`js/ui/cache.js`) lưu mọi đề đã tạo vào `localStorage` (`sg.cache.v1`, 20 đề, đề lâu chưa dùng nhất
@@ -402,22 +421,24 @@ một hai đề với cùng tùy chọn trong một worker, để nút "Tạo đ
 ngay. Nó không bao giờ chạy khi đang có một lần tạo, tạm dừng khi tab bị ẩn, bỏ qua các cấu hình chậm, và
 không tồn tại ở chế độ luồng chính. Một công tắc trong Cài đặt tắt việc tạo sẵn (lựa chọn này không được nhớ).
 
-Rating v3 (MS17b) lại đổi ý nghĩa của một mức, nên `SG.difficulty.RATING_VERSION` và phiên bản lược đồ của bộ nhớ
-đệm đều là 3: danh sách lược đồ 2 bị bỏ (không chuyển đổi, không đóng dấu thành bản hiện tại), và bộ nhớ đệm chỉ
+Rating v3 (MS17b) lại đổi ý nghĩa của một mức, nên `SG.difficulty.RATING_VERSION` là 3; lược đồ của bộ nhớ đệm là 4
+(improve-generating-v5): khóa của nó chứa phiên bản trình sinh đề và phiên bản tính điểm bên cạnh mọi tùy chọn có
+hiệu lực, danh sách của lược đồ cũ hơn bị bỏ (không chuyển đổi, không đóng dấu thành bản hiện tại), một kết quả trả
+về khi hết thời gian không bao giờ được lưu, và bộ nhớ đệm chỉ
 nhận một kết quả chuẩn hiện tại, tức là có thuộc tính riêng `exact` kiểu boolean và một rating đầy đủ của phiên bản
 hiện tại, được kiểm tra trong `serialize` trước khi `SG.pipeline.toWire` kịp biến một cờ thiếu thành giá trị false
-hợp lệ, và trên wire đã giải mã trước khi `SG.pipeline.fromWire` làm vậy (hàm đó vẫn đọc cờ vắng mặt là false cho
-wire của worker, vẫn là phiên bản 1; một kết quả dự phòng nông, `exact: false`, là mục hợp lệ; một kết quả chuẩn
+hợp lệ, và trên wire đã giải mã trước khi `SG.pipeline.fromWire` làm vậy (hàm đó chỉ đọc cờ vắng mặt là false trong
+một wire phiên bản 1; một kết quả dự phòng nông, `exact: false`, là mục hợp lệ; một kết quả chuẩn
 chưa được chấm điểm bị từ chối). Đề tạo lại chỉ được coi là cùng một đề khi đề, lời giải, tính chính xác (`exact`),
 toàn bộ rating đã chuẩn hóa (cả phiên bản lẫn số lần dùng kỹ thuật) và mô hình ngữ nghĩa đều bằng nhau; thời gian,
 bộ đếm công việc, mục tiêu, trace và cách hiển thị ký hiệu bị bỏ qua. Điểm đã lưu trong lịch sử không được tính
-lại (kho lịch sử vẫn là phiên bản 1), và tài liệu xuất ra vẫn giữ định dạng `sudoku-generator/v1`, mang
+lại (kho lịch sử là phiên bản 2 kể từ improve-generating-v5), và tài liệu xuất ra vẫn giữ định dạng `sudoku-generator/v1`, mang
 `difficulty.ratingVersion: 3` (là 2 trong tài liệu của rating v2, vẫn chỉ là một tuyên bố).
 
 ### Lịch sử các đề
 
 `SG.history` (`js/ui/history.js`) thêm mọi đề trang tạo ra vào một danh sách lưu trong `localStorage`
-(`sg.history.v1`, mới nhất ở trên, tối đa 100 mục; không có storage thì danh sách chỉ nằm trong bộ nhớ). Mỗi mục
+(`sg.history.v2`, mới nhất ở trên, tối đa 100 mục; không có storage thì danh sách chỉ nằm trong bộ nhớ). Mỗi mục
 nhỏ gọn: biến thể, mức đã chọn và mức đạt được, seed, số ô cho sẵn, điểm và cấu hình để dựng lại đề, cùng
 `ratingVersion` khi kết quả có nêu
 (`SG.history.entryOf(result)`; khóa của mục, `SG.history.keyOf`, được suy ra từ công thức khi đọc danh
@@ -426,17 +447,31 @@ sách chứ không được lưu); đề nhập vào không được liệt kê 
 điền phiên bản hiện tại cho một kết quả hay một mục cũ không có nó, không ép kiểu từ chuỗi hay phân số, và giá trị
 thiếu hoặc sai dạng bị bỏ đi (công thức vẫn được giữ); số nguyên dương lớn hơn phiên bản hiện tại vẫn được giữ.
 Đó là dữ liệu để hiển thị, không thuộc khóa, không thuộc `SG.history.overridesOf` (trạng thái store để tạo lại mục
-đó), không thuộc bộ nhớ đệm hay đề xuất ra, và phong bì vẫn là `{ version: 1, entries }` dưới cùng khóa. Danh sách là
+đó), không thuộc bộ nhớ đệm hay đề xuất ra, và lớp bọc là `{ version: 2, entries }`. Danh sách là
 panel bên trái của trang (`#history-root`; nằm dưới phần kết quả trên màn hình hẹp). Đề được tạo lại sẽ lên đầu
-danh sách; bấm một mục sẽ ghi cấu hình của nó vào biểu mẫu rồi tạo lại đề bằng mô hình tính điểm hiện tại (bộ nhớ
-đệm trả về ngay một kết quả phù hợp nếu có) mà không đổi vị trí của mục, và dấu của kết quả mới thay dấu cũ, hoặc để
-mục không có dấu khi kết quả không nêu. Chỉ công thức được lưu, không lưu đề, nên một mục do phiên bản cũ hơn tạo có
-thể cho ra một đề khác, và mức cùng điểm đã lưu của nó không được tính lại. Mục không có `ratingVersion`, hoặc có số
-nhỏ hơn `SG.difficulty.RATING_VERSION` hiện tại, hiện thêm một dòng "Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại
-đề bằng mô hình tính điểm hiện tại." và phần giải thích làm tiêu đề (title) của nút; phiên bản bằng hoặc lớn hơn
-(không bao giờ gọi là cũ hơn), hay phiên bản hiện tại không phải số nguyên dương, thì không hiện gì, và mục không có
-dấu không bị khẳng định là của phiên bản nào. Mỗi mục có thể xóa, và
-nút **Xóa hết** làm trống danh sách.
+danh sách; chọn một đề đã lưu sẽ hiện nó qua `SG.app.showResult` như một đề được nhập (không bao giờ tạo lại, không
+bao giờ lấy từ hay ghi vào bộ nhớ đệm) với phần phát lại của `SG.app.markTraceUnavailable()` (lời giải, cấu trúc và
+đề hoàn chỉnh); chọn một công thức sẽ ghi cấu hình của nó vào biểu mẫu và tạo lại đề bằng trình sinh đề và mô hình
+tính điểm hiện tại (bộ nhớ đệm trả ngay một kết quả phù hợp nếu có), và kết quả mới thay công thức tại chỗ. Một công
+thức không lưu đề, nên có thể cho ra một đề khác, và mức cùng điểm đã lưu của nó không được tính lại. Mọi công thức
+(một mục của danh sách cũ hơn) hiện thêm một dòng "Do phiên bản cũ hơn
+tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hiện tại." và phần giải thích làm tiêu đề
+(title) của nút; một đề đã lưu không có dòng đó và nút của nó ghi "Mở đề đã lưu này". Mỗi mục có thể xóa, và
+nút **Xóa hết** làm trống danh sách. Từ improve-generating-v5, kho lưu là phiên bản 2 (`SG.history.STORAGE_KEY`,
+`sg.history.v2`). Danh sách phiên bản 1 (`SG.history.LEGACY_STORAGE_KEY`, `sg.history.v1`) được đọc một lần khi chưa
+có danh sách phiên bản 2, được ghi thành phiên bản 2 và không bao giờ bị ghi ngược lại hay bị xóa, nên một lần ghi
+thất bại để nguyên nó; một danh sách phiên bản 2 rỗng vẫn rỗng. Các mục đi vào hay đi ra khỏi danh sách đều là bản
+sao.
+
+Một mục hoặc là một **công thức** (các trường ở trên, không có `kind`; mọi mục của kho phiên bản 1 đều trở thành công
+thức) hoặc là một **đề đã lưu** (`kind: 'stored'`, tạo từ mọi kết quả có ghi phiên bản trình sinh đề): các trường của
+công thức cùng với `generatorVersion`, `mode` (`canonical`, hoặc `timed` cho kết quả trả về khi hết thời gian),
+`digest` (của các ô cho sẵn, lời giải và toàn bộ mô hình) và `data`, tức wire kết quả phiên bản 2 bỏ đi nhật ký đào,
+thời gian và số liệu công việc, được mã hóa bằng `SG.cache.encodeData`. Mã của một đề đã lưu ghép khóa công thức,
+phiên bản trình sinh đề và phiên bản tính điểm, chế độ và digest của nó, nên cùng một seed do trình sinh đề khác tạo,
+hoặc được trả về khi hết thời gian, là một mục khác. `SG.history.restore(entry)` dựng lại kết quả của một mục đã lưu
+mà không tạo đề, không tính điểm và không đếm gì cả (null với một công thức). Một mục đã lưu có dữ liệu giải mã ra
+không đúng như các trường của nó nói sẽ bị bỏ khi đọc danh sách; các mục khác vẫn còn.
 
 ### Thanh địa chỉ và cài đặt
 
@@ -498,7 +533,7 @@ một `try/catch` riêng:
 | `SG.theme` | Giao diện sáng, tối, tương phản cao (và "tự động"), gợi ý cho các trạng thái trống / bận / lỗi |
 | `SG.help` | Hộp thoại Trợ giúp (luật, bậc thang kỹ thuật, phím tắt) |
 | `SG.cache` | Bộ nhớ đệm và việc tạo sẵn đề mô tả ở trên; nó thay client sinh đề bằng một lớp bọc |
-| `SG.history` | Danh sách các đề đã tạo (`localStorage`, khóa `sg.history.v1`, mới nhất ở trên, tối đa 100) hiện ở panel bên trái; bấm một mục sẽ ghi cấu hình của nó vào biểu mẫu và tạo lại đề |
+| `SG.history` | Danh sách các đề đã tạo (`localStorage`, khóa `sg.history.v2`, mới nhất ở trên, tối đa 100) hiện ở panel bên trái; chọn một đề đã lưu sẽ mở nó như đã lưu, chọn một công thức sẽ ghi cấu hình của nó vào biểu mẫu và tạo lại đề |
 
 Module như vậy lắng nghe bằng `SG.app.on('action', …)` (các nút In đề và Chơi ở khung chính, Cài đặt và Trợ
 giúp ở đầu trang phát `action { id: 'export' | 'exportCode' | 'play' | 'settings' | 'help' }`), vẽ hộp thoại bằng
@@ -542,6 +577,12 @@ tệp duy nhất mà cả hai cùng nạp, kèm bộ kiểm thử `core/tests/su
   `SG.model.create(spec)` nhận được. Nhờ nó, trình chơi dựng lại bàn cờ **mà không cần mã của biến thể nào**. Mã của
   nó là `z.` + base64url(deflate-raw(JSON)) — hoặc `j.` + base64url(JSON); `SG.exchange.encode(doc)` và
   `SG.exchange.decode(token)` là hàm bất đồng bộ.
+- Tài liệu của một kết quả có ghi phiên bản trình sinh đề mang khối bổ sung **`provenance`**:
+  `{ generatorVersion, ratingVersion, exact, timed }`, đúng như kết quả ghi (không bao giờ suy ra). Tài liệu của một
+  kết quả chưa từng ghi phiên bản trình sinh đề thì không có khối này. Một kết quả trả về khi hết thời gian
+  (`timed: true`) vẫn giữ seed trong tài liệu, vì khối của nó nói rằng nó được trả về khi hết thời gian, nhưng gói
+  đề, văn bản xuất và bản in bỏ seed đi vì chúng không nói được điều đó. Một đề lấy lại từ lịch sử không có số liệu
+  thời gian: `stats` của nó không có `elapsedMs` và `timings`.
 - `SG.exchange.playerUrl(base, token)` từ chối địa chỉ gốc không phải `http(s)` hay đường dẫn
   tương đối. Lỗi mang các mã `exchange.invalidToken`, `exchange.tooLarge`, `exchange.unsupportedEncoding`,
   `exchange.invalidJson` và `exchange.invalidUrl`, đã dịch ở cả hai ngôn ngữ (`error.exchange.*`).
@@ -594,6 +635,11 @@ chúng. Không cần thêm mã giải nào, vì một nhóm chỉ là thêm mộ
    biết tần suất đạt từng mức yêu cầu, các vi phạm bất biến và thời gian mỗi đề. Mức nào không đạt có thể được
    giúp bằng `clueFloorScale`; nếu không thì nó bị ẩn. Suite thủ công `difficulty` (`node tests/node-runner.js
    --suite=difficulty`) kiểm tra danh sách trong định nghĩa và trong tệp đó khớp nhau.
+
+Một biến thể cần cùng bàn cờ với các dấu bất đẳng thức khác sẽ dẫn xuất nó bằng
+`SG.model.withInequalities(base, inequalities)`: kết quả bằng đúng `SG.model.create` của cùng đặc tả với các dấu
+đó, dùng chung các mảng và hình học của mô hình gốc (`SG.model.geometryOf`), và các bảng hình học của bộ máy được
+dùng lại cho nó.
 
 ## Thêm một kỹ thuật
 
@@ -993,12 +1039,18 @@ của `../core/js/engine/techniques.js`; ví dụ hoàn chỉnh *Full House* (m�
    các nguồn đề thật cho kỹ thuật mới rồi ghi danh mục bằng công cụ ví dụ trợ giúp có giới hạn của trình chơi, không bao
    giờ sửa tay và không bao giờ dùng ví dụ tổng hợp: xem [các ví dụ của trang Trợ giúp](#help-examples).
 
+`SG.logicalSolver.solve(model, givens, options)` còn nhận hai hàm móc tùy chọn: `onStep(id)`, được gọi sau mỗi bước
+được áp dụng, và `stopBefore(id)`, được gọi trước `find` của mỗi kỹ thuật; khi `stopBefore` trả về true, lần giải
+kết thúc với trạng thái `'aborted'` (chưa giải xong, không bao giờ được bộ giải DFS hoàn tất, kể cả khi
+`stopOnStuck: false`). Một giá trị không phải hàm gây lỗi `solver.invalidOption`. Bộ đào đề của Trình sinh đề dùng
+chúng cho các lần từ chối có giới hạn; Trình chơi không truyền hàm nào.
+
 ## Chạy kiểm thử
 
 Mọi thứ chạy trong Node 18+ mà không cần cài đặt gì (không dùng gói npm nào):
 
 ```bash
-node tests/node-runner.js                          # bộ nhanh (55 suite, 4.807 bài), chạy nguyên bộ hoặc theo các đợt rời nhau
+node tests/node-runner.js                          # bộ nhanh (55 suite, 4.948 bài), chạy nguyên bộ hoặc theo các đợt rời nhau
 node tests/node-runner.js --manual                 # chỉ các suite nặng ở tests/manual (8 suite)
 node tests/node-runner.js --all                    # nhanh + thủ công (63 suite)
 node tests/node-runner.js --suite=killer,variants  # chỉ các suite này, nhanh hay thủ công (tên tệp bỏ .test.js)
@@ -1009,7 +1061,7 @@ node tests/node-runner.js --suite=help --results=<tệp.json>    # chạy, và g
 node tests/node-runner.js --bail                   # dừng ở lỗi đầu tiên
 ```
 
-**Hai nhóm suite, để việc phát triển luôn nhanh.** **Bộ nhanh** là thứ chạy mặc định: 55 suite, 4.807 bài —
+**Hai nhóm suite, để việc phát triển luôn nhanh.** **Bộ nhanh** là thứ chạy mặc định: 55 suite, 4.948 bài —
 37 suite ở `tests/suites/` và 18 suite ở `../core/tests/suites/` mà trình chơi cũng chạy (bộ máy giải,
 bậc thang kỹ thuật, định dạng trao đổi, hiển thị bàn cờ, bản thân harness). Trong đó có `smoke.test.js`: tạo một đề cho mỗi biến thể, kiểm tra
 tính duy nhất, mức độ, tính tất định và một mẫu các mã băm hồi quy. `tests/manual/` chứa 8 suite **nặng** —
@@ -1065,7 +1117,7 @@ giải, pipeline cùng các sự kiện của nó, worker và client của nó, 
 (chạy không cần DOM). `tests/suites/help.test.js` còn đối chiếu các hướng dẫn với mã nguồn: bảng biến thể và tham
 số URL của hướng dẫn sử dụng; tên các script, lệnh và cờ, các tên `SG.…` và hai ví dụ chạy được của bản tiếng Anh
 của hướng dẫn này; và liên kết của cả bốn hướng dẫn. Ở đầu nhánh hiện tại của kho
-mã này, bộ chạy đếm 63 suite, trong đó 55 suite nhanh (4.807 bài), tất cả đều xanh; số liệu của dự án gộp ở lần rà soát cuối (trước
+mã này, bộ chạy đếm 63 suite, trong đó 55 suite nhanh (4.948 bài), tất cả đều xanh; số liệu của dự án gộp ở lần rà soát cuối (trước
 khi tách) nằm trong [docs/qa/final-review-v1.md](docs/qa/final-review-v1.md).
 
 **Chọn chính xác, bản kiểm kê và kết quả.** `--filter` giữ nguyên nghĩa (một đoạn của tên đầy đủ
@@ -1157,14 +1209,16 @@ ngân sách giữ lại này (`BUDGET_MS` trong từng suite thủ công, và b�
 trị theo bản xếp hạng v2 của bảng ở [design.md](generator/design.md) §9.1; `node tests/perf.js` so với bảng hiện tại,
 `PERF_TARGETS` trong `tests/fixtures/perf-helper.js`, theo đúng `p95 < mục tiêu` và không nhân hệ số. Việc MS18d hiệu
 chỉnh lại 17 mục tiêu đó không đổi ngân sách giữ lại, thống kê, hệ số hay tiêu đề nào, nên tiêu đề CV6 "design.md 9.1
-budget of N" nghĩa là giá trị N giữ lại. Mười một giá trị gốc giữ lại (ms, trước khi nhân hệ số) hiện khác mục tiêu
+budget of N" nghĩa là giá trị N giữ lại. Mười bốn giá trị gốc giữ lại (ms, trước khi nhân hệ số) hiện khác mục tiêu
 §9.1 của một mức được cung cấp. Các suite thủ công, p95 (CV6): Killer Normal 700 → 5.425; Jigsaw 9 Easy 350 → 1.905 và
 Hell 2 5.000 → 10.000; Wordoku Easy 250 → 2.921; `extra-regions`, một bảng chung cho hai bàn (lấy giá trị lớn hơn của
 hàng Diagonal X và Hyper), Normal 200 → 1.573 và Nightmare 3.000 → 10.000. Suite thủ công, trung vị (không phải
 p95): `difficulty.test.js` classic9 Easy 150 → 2.342, Normal 150 → 2.627, Expert 600 → 1.323 và
 Nightmare 2.500 → 8.377. Chỉ ở lần chạy sâu, không phải suite thủ công: p95 của 20 seed của mega12 Nightmare trong
-nhánh `SG_DEEP` của `mega.test.js`, 3.000 → 18.842 (bộ kiểm thử nhanh và CI không chạy nó). Greater-Than không có
-hàng nào khác. Một kiểm tra thất bại là một kết quả số thất bại phải báo cáo (một mục S-OD4), không phải lý do để
+nhánh `SG_DEEP` của `mega.test.js`, 3.000 → 18.842 (bộ kiểm thử nhanh và CI không chạy nó). Từ
+improve-generating-v5 có thêm ba đối chiếu: Greater-Than Normal 700 → 10.000 và Jigsaw Nightmare 5.000 → 10.000 (CV6
+thủ công), cùng mega16 Nightmare 10.000 → 30.000 (chỉ ở lần chạy sâu); các ngân sách giữ lại không đổi. Một kiểm tra
+thất bại là một kết quả số thất bại phải báo cáo (một mục S-OD4), không phải lý do để
 chỉnh một giá trị giữ lại, bỏ qua hay đổi tên bài kiểm tra, hay coi là đã đạt. Bản thân các ngân sách do
 `node tests/qualify.js` bảo đảm trên máy tham chiếu và do `node tests/perf.js` đo.
 
@@ -1390,13 +1444,22 @@ chỉnh một giá trị giữ lại, bỏ qua hay đổi tên bài kiểm tra, 
   cung cấp. Các hàm thuần nằm ở `SG.fixtures.perfTools` và `SG.fixtures.toolRecords`, và suite `perf-tooling` kiểm
   thử chúng.
 
+  **Bộ harness của improve-generating.** `generator/tests/artifacts/improve-generating-v5/` chứa bộ harness phía
+  kiểm thử của tính năng improve-generating (kế hoạch phiên bản 5): bộ ghi và so sánh vi sai trên mã nguồn hiện
+  tại (`e0`, `e1`), chế độ biên cho các bộ tìm có giới hạn, đo thời gian ABBA và bản thống kê lưới đầy đủ, cùng các
+  manifest của chúng. Nó không phải bộ kiểm thử nhanh và CI không chạy nó. Các lệnh tạo đề dùng khóa đo thời gian
+  của máy trong một manifest đã được duyệt; các lệnh chỉ đọc tệp để so sánh hoặc xác thực không dùng khóa. Các lệnh
+  của nó được mô tả trong [tài liệu về harness](docs/improve-generating/harness.md).
+
   **GP cuối của xếp hạng v3 (MS18d).** GP cuối của xếp hạng v3 (MS18d) dùng bộ ghi R24 riêng của nhiệm vụ, gọi
   `SG.fixtures.perfTools.measure` không đổi và gộp kiểm tra các thời gian thô; không lấy số liệu từ stdout đã làm
   tròn của `perf.js`. Đủ 79/79 ô, mỗi ô 50 yêu cầu; 74/79 đạt `p95 < mục tiêu` (cần 72), còn năm ô trượt được giữ
   nguyên. Đây là số đo Node theo chính sách shared-slot, CLI-host-active, với 35 lần khởi động tiến trình lạnh bổ
   sung, không phải số đo Chrome trên máy tham chiếu. Báo cáo đầy đủ với mọi hàng, các ô trượt và bằng chứng nằm ở
   [docs/difficulty-v3/performance-v3.md](docs/difficulty-v3/performance-v3.md); các ví dụ `perf.js` có sẵn ở trên vẫn
-  là lệnh hợp lệ, nhưng stdout của chúng không phải nguồn của chiến dịch đó.
+  là lệnh hợp lệ, nhưng stdout của chúng không phải nguồn của chiến dịch đó. Sáu ô mà improve-generating-v5 cung cấp
+  lại (So sánh trung bình và chuyên gia, Ghép hình ác mộng, Quái vật 16×16 ác mộng, Samurai địa ngục 2, Sohei ác
+  mộng) lấy mục tiêu theo quy tắc của `generator/design.md` §9.1 và chưa có số đo GP.
 - **Các lần chạy thống kê sâu** trong các suite mega, multigrid và variants mặc định tắt; bật bằng biến môi
   trường `SG_DEEP=1` (`SG_DEEP=1 node tests/node-runner.js --suite=mega,multigrid,variants`; trong PowerShell dùng
   `$env:SG_DEEP = 1`). Các bài kiểm thử sâu theo từng mức của suite mega và multigrid chỉ được đăng ký cho những mức
@@ -1478,6 +1541,9 @@ Trình sinh đề Sudoku tạo ra và cho bạn chơi. Ứng dụng làm gì và
   điểm và không bao giờ coi nó là chứng nhận rằng một mức là bắt buộc. Tài liệu và văn bản cũ vẫn mở được, nhưng
   các mã mức cũ không
   được ánh xạ sang mã mới. Đổi thông tin chấm điểm không làm thay đổi định danh đề dùng để lưu tiến độ.
+- Một tài liệu có khối `provenance` hợp lệ (`{ generatorVersion, ratingVersion, exact, timed }`, các số nguyên dương
+  và giá trị boolean) giữ nguyên khối đó qua lần nhập, các ván đã lưu và liên kết Chia sẻ, như một tuyên bố của tài
+  liệu; một khối không hợp lệ bị bỏ đi và đề vẫn mở được; khối này không thuộc định danh dùng để lưu tiến độ.
 - Mã (token) của một liên kết đề đã nén và an toàn cho URL: văn bản các đề của nút Chơi ở trình sinh đề (`t.…`),
   hoặc tài liệu của một đề (`z.…`).
 
@@ -1494,7 +1560,7 @@ chủ tĩnh nào, ví dụ `python -m http.server` hay `npx serve`, rồi mở `
 ## Kiểm thử trình chơi
 
 ```
-node tests/node-runner.js          # mọi bộ kiểm thử (32 bộ, 2.981 bài); không cần gói nào (đã chạy trên Node 24)
+node tests/node-runner.js          # mọi bộ kiểm thử (32 bộ, 3.014 bài); không cần gói nào (đã chạy trên Node 24)
 node tests/node-runner.js --suite=play,importer
 ```
 

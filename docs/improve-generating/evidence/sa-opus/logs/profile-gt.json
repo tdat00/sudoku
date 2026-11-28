@@ -1,0 +1,425 @@
+[
+ {
+  "key": "greaterThan/normal",
+  "seed": 2999932227,
+  "wallMs": 9260.4,
+  "exact": true,
+  "achieved": "normal",
+  "score": 286,
+  "attempts": 6,
+  "timings": {
+   "configure": 0.7275999999999954,
+   "buildModel": 1.329499999999996,
+   "fullGrid": 4.1481000000013495,
+   "extraStructure": 2.136499999997838,
+   "dig": 9245.670399999999,
+   "rate": 0.5833000000000652,
+   "tune": 0.37120000000180653
+  },
+  "work": [
+   {
+    "ratings": 14,
+    "proposals": 32768,
+    "ls": 1
+   },
+   {
+    "ratings": 12,
+    "proposals": 32768,
+    "ls": 1
+   },
+   {
+    "ratings": 12,
+    "proposals": 32768,
+    "ls": 1
+   },
+   {
+    "ratings": 13,
+    "proposals": 32768,
+    "ls": 1
+   },
+   {
+    "ratings": 12,
+    "proposals": 32768,
+    "ls": 1
+   },
+   {
+    "ratings": 10,
+    "proposals": 0,
+    "ls": 0
+   }
+  ],
+  "checks": 1248403,
+  "puzzle": "3567ce116756ecb4",
+  "finderSelfMs": 963.3,
+  "finderShare": 10.4,
+  "top": [
+   {
+    "id": "hiddenSingleBox",
+    "ms": 345.8,
+    "share": 3.7,
+    "calls": 221067
+   },
+   {
+    "id": "ineqChain",
+    "ms": 162.9,
+    "share": 1.8,
+    "calls": 82089
+   },
+   {
+    "id": "pointing",
+    "ms": 155.2,
+    "share": 1.7,
+    "calls": 115100
+   },
+   {
+    "id": "nakedSingle",
+    "ms": 125.3,
+    "share": 1.4,
+    "calls": 524258
+   },
+   {
+    "id": "hiddenSingleLine",
+    "ms": 90.8,
+    "share": 1,
+    "calls": 133145
+   },
+   {
+    "id": "minMaxForcing",
+    "ms": 39.8,
+    "share": 0.4,
+    "calls": 173
+   },
+   {
+    "id": "forcingChain",
+    "ms": 5.5,
+    "share": 0.1,
+    "calls": 2
+   },
+   {
+    "id": "alsXz",
+    "ms": 4.9,
+    "share": 0.1,
+    "calls": 1
+   },
+   {
+    "id": "nakedPair",
+    "ms": 2.7,
+    "share": 0,
+    "calls": 552
+   },
+   {
+    "id": "finnedXWing",
+    "ms": 2.7,
+    "share": 0,
+    "calls": 7
+   },
+   {
+    "id": "wxyzWing",
+    "ms": 2.7,
+    "share": 0,
+    "calls": 4
+   },
+   {
+    "id": "finnedSwordfish",
+    "ms": 2.4,
+    "share": 0,
+    "calls": 6
+   },
+   {
+    "id": "forcingChainLong",
+    "ms": 2.3,
+    "share": 0,
+    "calls": 1
+   },
+   {
+    "id": "hiddenPair",
+    "ms": 2.1,
+    "share": 0,
+    "calls": 337
+   }
+  ],
+  "chain": {
+   "build:forcingChain": 2.4,
+   "adj:forcingChain": 0.7,
+   "build:forcingChainLong": 0.6,
+   "adj:forcingChainLong": 0.2
+  },
+  "nishioDup": {
+   "ms": 0,
+   "calls": 0
+  },
+  "models": {
+   "n": 57667,
+   "ms": 4750.3
+  },
+  "rates": {
+   "n": 73,
+   "ms": 46.3
+  },
+  "dfs": {
+   "n": 57654,
+   "ms": 2675.1
+  },
+  "solves": {
+   "n": 7538,
+   "ms": 1233.2
+  },
+  "stageA": {
+   "n": 0,
+   "ms": 0
+  },
+  "guidedStart": {
+   "n": 0,
+   "ms": 0
+  },
+  "guidedPools": {
+   "pools": 0,
+   "serialMs": 0,
+   "ideal4Ms": 0
+  },
+  "proposalPools": {
+   "pools": 0,
+   "serialMs": 0,
+   "ideal4Ms": 0
+  },
+  "bounded": {
+   "ok": {
+    "n": 0,
+    "ms": 0
+   },
+   "tooHard": {
+    "n": 0,
+    "ms": 0
+   },
+   "stuck": {
+    "n": 0,
+    "ms": 0
+   },
+   "guard": {
+    "n": 0,
+    "ms": 0
+   }
+  },
+  "local": {
+   "n": 3,
+   "ms": 34.8,
+   "abortable": {
+    "n": 0,
+    "ms": 0
+   }
+  }
+ },
+ {
+  "key": "greaterThan/expert",
+  "seed": 222669478,
+  "wallMs": 12943.3,
+  "exact": true,
+  "achieved": "expert",
+  "score": 925,
+  "attempts": 7,
+  "timings": {
+   "configure": 0.7363999999997759,
+   "buildModel": 0.4886999999998807,
+   "fullGrid": 1.847700000000259,
+   "extraStructure": 1.161100000004808,
+   "dig": 12933.405900000009,
+   "rate": 0.886899999995876,
+   "tune": 0.338900000004287
+  },
+  "work": [
+   {
+    "ratings": 12,
+    "proposals": 32768,
+    "ls": 1
+   },
+   {
+    "ratings": 16,
+    "proposals": 32768,
+    "ls": 1
+   },
+   {
+    "ratings": 14,
+    "proposals": 32768,
+    "ls": 1
+   },
+   {
+    "ratings": 17,
+    "proposals": 32768,
+    "ls": 1
+   },
+   {
+    "ratings": 12,
+    "proposals": 32768,
+    "ls": 1
+   },
+   {
+    "ratings": 13,
+    "proposals": 32768,
+    "ls": 1
+   },
+   {
+    "ratings": 11,
+    "proposals": 0,
+    "ls": 0
+   }
+  ],
+  "checks": 2558343,
+  "puzzle": "4a1afd1d00278095",
+  "finderSelfMs": 2023.7,
+  "finderShare": 15.6,
+  "top": [
+   {
+    "id": "hiddenSingleBox",
+    "ms": 434.8,
+    "share": 3.4,
+    "calls": 366521
+   },
+   {
+    "id": "pointing",
+    "ms": 308,
+    "share": 2.4,
+    "calls": 214443
+   },
+   {
+    "id": "ineqChain",
+    "ms": 304.5,
+    "share": 2.4,
+    "calls": 167624
+   },
+   {
+    "id": "finnedSwordfish",
+    "ms": 218.2,
+    "share": 1.7,
+    "calls": 666
+   },
+   {
+    "id": "hiddenSingleLine",
+    "ms": 158.5,
+    "share": 1.2,
+    "calls": 241331
+   },
+   {
+    "id": "nakedSingle",
+    "ms": 156.7,
+    "share": 1.2,
+    "calls": 716123
+   },
+   {
+    "id": "finnedXWing",
+    "ms": 99.3,
+    "share": 0.8,
+    "calls": 802
+   },
+   {
+    "id": "minMaxForcing",
+    "ms": 92.7,
+    "share": 0.7,
+    "calls": 2025
+   },
+   {
+    "id": "xWing",
+    "ms": 40,
+    "share": 0.3,
+    "calls": 1605
+   },
+   {
+    "id": "emptyRectangle",
+    "ms": 32.3,
+    "share": 0.2,
+    "calls": 849
+   },
+   {
+    "id": "simpleColouring",
+    "ms": 30.7,
+    "share": 0.2,
+    "calls": 857
+   },
+   {
+    "id": "skyscraper",
+    "ms": 22,
+    "share": 0.2,
+    "calls": 1557
+   },
+   {
+    "id": "hiddenPair",
+    "ms": 14.1,
+    "share": 0.1,
+    "calls": 2602
+   },
+   {
+    "id": "twoStringKite",
+    "ms": 13.4,
+    "share": 0.1,
+    "calls": 1106
+   }
+  ],
+  "chain": {
+   "build:forcingChain": 1.1,
+   "adj:forcingChain": 0.3
+  },
+  "nishioDup": {
+   "ms": 0,
+   "calls": 0
+  },
+  "models": {
+   "n": 70111,
+   "ms": 5554.8
+  },
+  "rates": {
+   "n": 95,
+   "ms": 30.5
+  },
+  "dfs": {
+   "n": 70096,
+   "ms": 4461.5
+  },
+  "solves": {
+   "n": 8761,
+   "ms": 2397.5
+  },
+  "stageA": {
+   "n": 0,
+   "ms": 0
+  },
+  "guidedStart": {
+   "n": 0,
+   "ms": 0
+  },
+  "guidedPools": {
+   "pools": 0,
+   "serialMs": 0,
+   "ideal4Ms": 0
+  },
+  "proposalPools": {
+   "pools": 0,
+   "serialMs": 0,
+   "ideal4Ms": 0
+  },
+  "bounded": {
+   "ok": {
+    "n": 0,
+    "ms": 0
+   },
+   "tooHard": {
+    "n": 0,
+    "ms": 0
+   },
+   "stuck": {
+    "n": 0,
+    "ms": 0
+   },
+   "guard": {
+    "n": 0,
+    "ms": 0
+   }
+  },
+  "local": {
+   "n": 3,
+   "ms": 7.4,
+   "abortable": {
+    "n": 0,
+    "ms": 0
+   }
+  }
+ }
+]

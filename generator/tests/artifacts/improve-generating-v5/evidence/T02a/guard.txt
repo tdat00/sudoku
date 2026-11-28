@@ -1,0 +1,3 @@
+git --no-pager diff --stat HEAD -- generator/tests/artifacts/improve-generating-v5/manifests
+git status --porcelain -- generator/tests/artifacts/improve-generating-v5/manifests
+(both outputs empty above)

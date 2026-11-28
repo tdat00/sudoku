@@ -78,7 +78,8 @@
       ready();
       var r = realResult('classic9', 'easy', 3);
       var e = H.entryOf(r);
-      expect(e.id).toBe(H.keyOf(r.config, r.seed));
+      expect(e.id).toBe(['stored', H.keyOf(r.config, r.seed), 'g' + r.generatorVersion,
+        'r' + r.rating.ratingVersion, 'canonical', e.digest].join('|'));
       expect(e.variantId).toBe('classic9');
       expect(e.requested).toBe('easy');
       expect(e.level).toBe(r.rating.level);
@@ -159,23 +160,23 @@
       var e = H.entryOf(r);
       list.add(e);
       var stored = JSON.parse(storage.map.get(H.STORAGE_KEY)).entries[0];
-      expect(Object.keys(stored).sort()).toEqual(['clues', 'digOrder', 'level', 'maxAttempts',
-        'ratingVersion', 'requested', 'score', 'seed', 'symbolMode', 'symmetry', 'variantId',
-        'variantOptions']);
+      expect(Object.keys(stored).sort()).toEqual(['clues', 'data', 'digOrder', 'digest', 'generatorVersion',
+        'kind', 'level', 'maxAttempts', 'mode', 'ratingVersion', 'requested', 'score', 'seed', 'symbolMode',
+        'symmetry', 'variantId', 'variantOptions']);
       var back = H.createList({ storage: storage }).list()[0];
       expect(back).toEqual(JSON.parse(JSON.stringify(e)));
-      expect(back.id).toBe(H.keyOf(r.config, r.seed));
+      expect(back.id).toBe(e.id);
     });
 
     it('reads the entries an older version stored with id, at and cells, and drops those at the next write',
       function () {
         ready();
         var storage = fakeStorage();
-        var r = realResult('classic9', 'easy', 3);
+        var r = Object.assign({}, realResult('classic9', 'easy', 3), { generatorVersion: null });
         var e = H.entryOf(r);
         var old = Object.assign({}, JSON.parse(JSON.stringify(e)), { at: 1234, cells: 81 });
         var other = Object.assign(entry('9'), { id: 'an old id', at: 99, cells: 81 });
-        storage.map.set(H.STORAGE_KEY, JSON.stringify({ version: 1, entries: [old, other] }));
+        storage.map.set(H.LEGACY_STORAGE_KEY, JSON.stringify({ version: 1, entries: [old, other] }));
         var list = H.createList({ storage: storage });
         var read = list.list();
         expect(seeds(read)).toEqual(['3', '9']);
@@ -226,7 +227,7 @@
         JSON.stringify({ version: 1, entries: [{ id: 5 }, null, entry('ok'), entry('ok', 2)] })
       ].forEach(function (text, i) {
         var storage = fakeStorage();
-        storage.map.set(H.STORAGE_KEY, text);
+        storage.map.set(H.LEGACY_STORAGE_KEY, text);
         var list = H.createList({ storage: storage });
         expect(seeds(list.list())).toEqual(i === 3 ? ['ok'] : []);
       });
@@ -261,7 +262,7 @@
   });
 
   // The producer's marker (MS17a, R22): an optional `ratingVersion`, copied from the result that made the
-  // entry and never made up; the envelope stays version 1 and the marker is not part of the recipe.
+  // entry and never made up; the envelope is version 2 since T10a and the marker is not part of the recipe.
   describe('history: the rating version of an entry (MS17a)', function () {
     it('copies the version the result states: the real producer, an older one and a future one', function () {
       ready();
@@ -295,7 +296,7 @@
       list.add(marked(entry('b'), 1));
       list.add(marked(entry('c'), 99));
       var written = JSON.parse(storage.map.get(H.STORAGE_KEY));
-      expect([written.version, H.VERSION, H.STORAGE_KEY]).toEqual([1, 1, 'sg.history.v1']);
+      expect([written.version, H.VERSION, H.STORAGE_KEY]).toEqual([2, 2, 'sg.history.v2']);
       expect(versionsOf(written.entries)).toEqual([99, 1, 2]);
       expect(versionsOf(H.createList({ storage: storage }).list())).toEqual([99, 1, 2]);
       var real = H.entryOf(realResult('classic9', 'easy', 3));
@@ -310,7 +311,7 @@
       var storage = fakeStorage();
       var saved = { version: 1, entries: [legacy('5'), legacy('4')] };
       saved.entries.forEach(function (e) { expect('ratingVersion' in e).toBe(false); });
-      storage.map.set(H.STORAGE_KEY, JSON.stringify(saved));
+      storage.map.set(H.LEGACY_STORAGE_KEY, JSON.stringify(saved));
       var list = H.createList({ storage: storage });
       var read = list.list();
       expect(seeds(read)).toEqual(['5', '4']);
@@ -330,7 +331,7 @@
         var bad = ['2', 2.5, 0, -3, null, true, [2], { v: 2 }, ''];
         var entries = bad.map(function (value, i) { return marked(legacy('m' + i), value); });
         entries.push(marked(legacy('ok'), 3));
-        storage.map.set(H.STORAGE_KEY, JSON.stringify({ version: 1, entries: entries }));
+        storage.map.set(H.LEGACY_STORAGE_KEY, JSON.stringify({ version: 1, entries: entries }));
         var list = H.createList({ storage: storage });
         var read = list.list();
         expect(read.length).toBe(bad.length + 1);
@@ -393,7 +394,7 @@
       function () {
         ready();
         var entries = [marked(legacy('a'), 2)];
-        [0, 2, 99].forEach(function (version) {
+        [0, 1, 99].forEach(function (version) {
           var storage = fakeStorage();
           storage.map.set(H.STORAGE_KEY, JSON.stringify({ version: version, entries: entries }));
           expect(H.createList({ storage: storage }).list()).toEqual([]);
@@ -410,15 +411,16 @@
   // an app double and the real language packs. The copy gets its own SG object and fragment list, so the
   // host's `SG.history`, its locale fragments and its list stay as they were.
   describe('history: the panel says which entries were made by an earlier version (MS17a)', function () {
-    var EN_NOTE = 'Made by an earlier version; selecting this entry regenerates the puzzle using the ' +
-      'current rating model.';
-    var EN_TITLE = 'History stores the seed and settings, not the puzzle. Regeneration uses the current ' +
-      'rating model, so the puzzle, difficulty level or score may change. A compatible cached result may ' +
-      'be reused.';
-    var VI_NOTE = 'Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng mô hình tính điểm hiện tại.';
-    var VI_TITLE = 'Lịch sử lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, đề, mức độ khó hoặc ' +
-      'điểm có thể thay đổi theo mô hình tính điểm hiện tại. Có thể dùng lại kết quả trong bộ nhớ đệm ' +
-      'nếu còn phù hợp.';
+    var EN_NOTE = 'Made by an earlier version; selecting this entry generates the puzzle again with the ' +
+      'current generator and rating model.';
+    var EN_TITLE = 'This entry stores the seed and settings, not the puzzle. Generating it again uses the ' +
+      'current generator and rating model, so the puzzle, difficulty level or score may change. A ' +
+      'compatible cached result may be reused.';
+    var VI_NOTE = 'Do phiên bản cũ hơn tạo; chọn mục này sẽ tạo lại đề bằng trình sinh đề và mô hình tính ' +
+      'điểm hiện tại.';
+    var VI_TITLE = 'Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình sinh đề và mô hình ' +
+      'tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. Có thể dùng lại kết quả ' +
+      'trong bộ nhớ đệm nếu còn phù hợp.';
 
     function fakeDom() {
       function text(value) {
@@ -472,13 +474,25 @@
       };
     }
 
-    /** The panel of a private copy of history.js: the `saved` entries and the `current` rating version. */
+    /**
+     * The panel of a private copy of history.js: the `saved` entries (a version-1 list) or the `stored` ones
+     * (made by `H.entryOf`, a version-2 list), never both, and the `current` rating version.
+     */
     function startPanel(options) {
       var node = SG.test.node;
       if (!node) SG.test.skip('needs the file system (Node only)');
       var dom = fakeDom();
       var initial = {};
-      if (options.saved) initial[H.STORAGE_KEY] = JSON.stringify({ version: 1, entries: options.saved });
+      if (options.saved) {
+        initial[H.LEGACY_STORAGE_KEY] = JSON.stringify({ version: 1, entries: options.saved });
+      }
+      if (options.stored) {
+        initial[H.STORAGE_KEY] = JSON.stringify({ version: 2, entries: options.stored.map(function (e) {
+          var c = JSON.parse(JSON.stringify(e));
+          delete c.id;
+          return c;
+        }) });
+      }
       var storage = fakeStorage(initial);
       var sg = Object.assign({}, SG);
       delete sg.history;
@@ -490,9 +504,13 @@
       expect(sg.localeFragments.length).toBe(1);
       var handlers = {};
       var generated = [];
+      var shown = [];
+      var unavailable = 0;
       var app = {
         on: function (name, fn) { handlers[name] = fn; return function () { delete handlers[name]; }; },
         generate: function (overrides) { generated.push(overrides); },
+        showResult: function (result) { shown.push(result); return true; },
+        markTraceUnavailable: function () { unavailable++; return true; },
         toast: function () {}
       };
       expect(sg.history.init(app)).toBe(true);
@@ -500,12 +518,14 @@
       return {
         handlers: handlers,
         generated: generated,
+        shown: shown,
+        unavailable: function () { return unavailable; },
         rows: function () { return list.children; },
         openOf: function (row) { return row.children[0]; },
         removeOf: function (row) { return row.children[1]; },
-        noteOf: function (row) {
+        noteOf: function (row, role) {
           return dom.descendants(row).filter(function (n) {
-            return n.attrs && n.attrs['data-role'] === 'earlier';
+            return n.attrs && n.attrs['data-role'] === (role || 'earlier');
           })[0] || null;
         },
         stored: function () { return JSON.parse(storage.map.get(H.STORAGE_KEY)).entries; },
@@ -527,25 +547,19 @@
       return panel.rows().map(function (row) { return panel.noteOf(row) !== null; });
     }
 
-    it('MS17a-T02: an entry without a version or below the current one shows the note and the explanation; ' +
-      'an equal or a future one shows neither', function () {
+    it('MS17a-T02: every recipe shows the note and the explanation, whatever its version', function () {
       ready();
       var saved = [legacy('1'), marked(legacy('2'), 1), marked(legacy('3'), 2), marked(legacy('4'), 3),
         marked(legacy('5'), 4), marked(legacy('6'), 99)];
       withPanel({ current: 3, saved: saved }, function (panel) {
         var rows = panel.rows();
         expect(rows.length).toBe(6);
-        expect(notes(panel)).toEqual([true, true, true, false, false, false]);
+        expect(notes(panel)).toEqual([true, true, true, true, true, true]);
         expect(rows[0].textContent).toContain(': score 1500, seed 1');
-        rows.forEach(function (row, i) {
-          if (i < 3) {
-            expect(panel.noteOf(row).textContent).toBe(EN_NOTE);
-            expect(panel.openOf(row).attrs.title).toBe(EN_TITLE);
-            expect(row.textContent).toContain(EN_NOTE);
-          } else {
-            expect(panel.openOf(row).attrs.title).toBe('Generate this puzzle again');
-            expect(row.textContent).not.toContain('earlier');
-          }
+        rows.forEach(function (row) {
+          expect(panel.noteOf(row).textContent).toBe(EN_NOTE);
+          expect(panel.openOf(row).attrs.title).toBe(EN_TITLE);
+          expect(row.textContent).toContain(EN_NOTE);
         });
       });
     });
@@ -560,45 +574,43 @@
           var rows = panel.rows();
           expect(panel.noteOf(rows[0]).textContent).toBe(VI_NOTE);
           expect(panel.openOf(rows[0]).attrs.title).toBe(VI_TITLE);
-          expect(panel.noteOf(rows[1])).toBeNull();
-          expect(panel.openOf(rows[1]).attrs.title).toBe('Tạo lại đề này');
+          expect(panel.noteOf(rows[1]).textContent).toBe(VI_NOTE);
+          expect(panel.openOf(rows[1]).attrs.title).toBe(VI_TITLE);
           SG.i18n.setLocale('en');
           panel.handlers.locale();
           expect(panel.noteOf(panel.rows()[0]).textContent).toBe(EN_NOTE);
         });
       });
 
-    it('MS17a-T02: the current version is validated: an unusable one gives a marked entry no note, a ' +
-      'missing marker still gets it', function () {
+    it('MS17a-T02: the current version does not matter: every recipe shows the note', function () {
       ready();
       var saved = [legacy('1'), marked(legacy('2'), 1), marked(legacy('3'), 2)];
       function shown(options) {
         return withPanel(Object.assign({ saved: saved }, options), notes);
       }
-      expect(shown({ current: 2 })).toEqual([true, true, false]);
+      expect(shown({ current: 2 })).toEqual([true, true, true]);
       expect(shown({ current: 3 })).toEqual([true, true, true]);
-      expect(shown({ current: 1 })).toEqual([true, false, false]);
+      expect(shown({ current: 1 })).toEqual([true, true, true]);
       ['3', 2.5, 0, -1, NaN, Infinity, null, undefined].forEach(function (bad) {
-        expect(shown({ current: bad })).toEqual([true, false, false]);
+        expect(shown({ current: bad })).toEqual([true, true, true]);
       });
-      expect(shown({ noDifficulty: true })).toEqual([true, false, false]);
+      expect(shown({ noDifficulty: true })).toEqual([true, true, true]);
     });
 
-    it('MS17b-T01: with the real producer version an older or missing marker shows the note; the current ' +
-      'one and a future one do not', function () {
+    it('MS17b-T01: with the real producer version every recipe shows the note', function () {
       ready();
       var current = SG.difficulty.RATING_VERSION;
       expect(current).toBe(3);
       var saved = [legacy('1'), marked(legacy('2'), 1), marked(legacy('3'), 2), marked(legacy('4'), 3),
         marked(legacy('5'), 4), marked(legacy('6'), 99)];
       withPanel({ current: current, saved: saved }, function (panel) {
-        expect(notes(panel)).toEqual([true, true, true, false, false, false]);
+        expect(notes(panel)).toEqual([true, true, true, true, true, true]);
       });
-      // the entry of a result of today states version 3, so it never shows the note
+      // the entry of a result of today states version 3; a recipe still shows the note
       withPanel({ current: current, saved: [legacy('9')] }, function (panel) {
         panel.handlers.result({ result: resultWith(current, 500) });
         expect(versionsOf(panel.stored())).toEqual([3, undefined]);
-        expect(notes(panel)).toEqual([false, true]);
+        expect(notes(panel)).toEqual([true, true]);
       });
     });
 
@@ -614,7 +626,7 @@
           panel.handlers.result({ result: resultWith(2, 71) });
           expect(seeds(panel.stored())).toEqual(['9', '71', '8']);
           expect(versionsOf(panel.stored())).toEqual([undefined, 2, undefined]);
-          expect(notes(panel)).toEqual([true, false, true]);
+          expect(notes(panel)).toEqual([true, true, true]);
           // a result that states no version does not inherit the old marker either
           panel.openOf(panel.rows()[1]).click();
           expect(panel.generated.length).toBe(2);
@@ -633,14 +645,14 @@
           panel.handlers.result({ result: resultWith(2, 500) });
           expect(seeds(panel.stored())).toEqual(['500', '1']);
           expect(versionsOf(panel.stored())).toEqual([2, undefined]);
-          expect(notes(panel)).toEqual([false, true]);
+          expect(notes(panel)).toEqual([true, true]);
           expect(panel.openOf(panel.rows()[0]).attrs['aria-current']).toBe('true');
           panel.handlers.result({ result: resultWith(2, 600), imported: true });
           expect(seeds(panel.stored())).toEqual(['500', '1']);
           expect(panel.rows().length).toBe(2);
           panel.handlers.result({ result: resultWith(undefined, 700) });
           expect(versionsOf(panel.stored())).toEqual([undefined, 2, undefined]);
-          expect(notes(panel)).toEqual([true, false, true]);
+          expect(notes(panel)).toEqual([true, true, true]);
         });
       });
 
@@ -648,10 +660,171 @@
       ready();
       var saved = [legacy('1'), marked(legacy('2'), 2), legacy('3')];
       withPanel({ current: 2, saved: saved }, function (panel) {
-        expect(notes(panel)).toEqual([true, false, true]);
+        expect(notes(panel)).toEqual([true, true, true]);
         panel.removeOf(panel.rows()[0]).click();
         expect(seeds(panel.stored())).toEqual(['2', '3']);
-        expect(notes(panel)).toEqual([false, true]);
+        expect(notes(panel)).toEqual([true, true]);
+      });
+    });
+
+    describe('history: a stored puzzle opens as it was saved (T10c)', function () {
+      it('selecting a stored puzzle shows it without generating', function () {
+        ready();
+        var r = realResult('classic9', 'easy', 3);
+        withPanel({ current: 3, stored: [H.entryOf(r)] }, function (panel) {
+          expect(panel.rows().length).toBe(1);
+          panel.openOf(panel.rows()[0]).click();
+          expect(panel.generated.length).toBe(0);
+          expect(panel.shown.length).toBe(1);
+          expect(Array.from(panel.shown[0].givens)).toEqual(Array.from(r.givens));
+          expect(panel.unavailable()).toBe(1);
+          expect(panel.openOf(panel.rows()[0]).attrs['aria-current']).toBe('true');
+        });
+      });
+
+      it('a stored puzzle has no earlier-version note and its own title', function () {
+        ready();
+        withPanel({ current: 3, stored: [H.entryOf(realResult('classic9', 'easy', 3))] }, function (panel) {
+          expect(panel.noteOf(panel.rows()[0])).toBeNull();
+          expect(panel.openOf(panel.rows()[0]).attrs.title).toBe('Open this saved puzzle');
+          SG.i18n.setLocale('vi');
+          panel.handlers.locale();
+          expect(panel.noteOf(panel.rows()[0])).toBeNull();
+          expect(panel.openOf(panel.rows()[0]).attrs.title).toBe('Mở đề đã lưu này');
+        });
+      });
+
+      it('a recipe is generated again and shows the new note', function () {
+        ready();
+        withPanel({ current: 3, saved: [legacy('1')] }, function (panel) {
+          expect(panel.noteOf(panel.rows()[0]).textContent).toBe(EN_NOTE);
+          panel.openOf(panel.rows()[0]).click();
+          expect(panel.generated.length).toBe(1);
+          expect(panel.shown.length).toBe(0);
+        });
+      });
+
+      it('an opened recipe that comes back stored is replaced in place', function () {
+        ready();
+        var r2 = SG.pipeline.run({ variantId: 'classic9', difficulty: 'hard', seed: 2,
+          symmetry: 'rotational180', digOrder: 'random', maxAttempts: 8, trace: 'off' }, null);
+        withPanel({ current: 3, saved: [legacy('1'), legacy('2')] }, function (panel) {
+          panel.openOf(panel.rows()[1]).click();
+          expect(panel.generated.length).toBe(1);
+          panel.handlers.result({ result: r2 });
+          var stored = panel.stored();
+          expect(stored.length).toBe(2);
+          expect(stored.map(function (e) { return e.kind; })).toEqual([undefined, 'stored']);
+          expect(seeds(stored)).toEqual(['1', '2']);
+          expect(panel.rows().length).toBe(2);
+        });
+      });
+
+      it('an opened recipe without its default fields is replaced in place', function () {
+        ready();
+        var bare = { variantId: 'classic9', requested: 'easy', level: 'easy', seed: '7', clues: 30,
+          score: 100, variantOptions: {} };
+        var r7 = SG.pipeline.run({ variantId: 'classic9', difficulty: 'easy', seed: 7, trace: 'off' }, null);
+        withPanel({ current: 3, saved: [bare] }, function (panel) {
+          panel.openOf(panel.rows()[0]).click();
+          panel.handlers.result({ result: r7 });
+          var stored = panel.stored();
+          expect(stored.length).toBe(1);
+          expect(stored[0].kind).toBe('stored');
+          expect(stored[0].seed).toBe('7');
+          expect(panel.rows().length).toBe(1);
+          expect(panel.noteOf(panel.rows()[0])).toBeNull();
+        });
+      });
+
+      it('a result of another request does not replace the opened recipe', function () {
+        ready();
+        var bare = { variantId: 'classic9', requested: 'easy', level: 'easy', seed: '7', clues: 30,
+          score: 100, variantOptions: {} };
+        var r8 = SG.pipeline.run({ variantId: 'classic9', difficulty: 'easy', seed: 8, trace: 'off' }, null);
+        withPanel({ current: 3, saved: [bare] }, function (panel) {
+          panel.openOf(panel.rows()[0]).click();
+          panel.handlers.result({ result: r8 });
+          var stored = panel.stored();
+          expect(seeds(stored)).toEqual(['8', '7']);
+          expect(stored[0].kind).toBe('stored');
+          expect(panel.rows().length).toBe(2);
+          expect(panel.noteOf(panel.rows()[0])).toBeNull();
+          expect(panel.noteOf(panel.rows()[1]).textContent).toBe(EN_NOTE);
+        });
+      });
+
+      it('a stored entry that cannot be restored is removed', function () {
+        ready();
+        var r = realResult('classic9', 'easy', 3);
+        var wrong = r.solution.slice();
+        wrong[0] = r.solution[1];
+        wrong[1] = r.solution[0];
+        var damaged = H.entryOf(Object.assign({}, r, { solution: wrong }));
+        withPanel({ current: 3, stored: [damaged] }, function (panel) {
+          expect(panel.rows().length).toBe(1);
+          panel.openOf(panel.rows()[0]).click();
+          expect(panel.rows().length).toBe(0);
+          expect(panel.stored()).toEqual([]);
+          expect(panel.generated.length).toBe(0);
+          expect(panel.shown.length).toBe(0);
+        });
+      });
+
+      describe('a time-limited result (T20b)', function () {
+        var EN_TIMED = 'Returned at the time limit; its seed may not give this puzzle again.';
+        var VI_TIMED = 'Được trả về khi hết thời gian; seed của đề có thể không tạo lại đúng đề này.';
+
+        function timedOf(r) {
+          return H.entryOf(Object.assign({}, r, { timed: true, warnings: ['generation.timed'] }));
+        }
+
+        it('a time-limited entry shows its note in both languages', function () {
+          ready();
+          var r = realResult('classic9', 'easy', 3);
+          withPanel({ current: 3, stored: [timedOf(r)] }, function (panel) {
+            var row = panel.rows()[0];
+            expect(panel.noteOf(row, 'timed').textContent).toBe(EN_TIMED);
+            expect(panel.noteOf(row)).toBeNull();
+            SG.i18n.setLocale('vi');
+            panel.handlers.locale();
+            row = panel.rows()[0];
+            expect(panel.noteOf(row, 'timed').textContent).toBe(VI_TIMED);
+            expect(panel.noteOf(row)).toBeNull();
+          });
+        });
+
+        it('a timed entry opens as saved, still timed', function () {
+          ready();
+          var r = realResult('classic9', 'easy', 3);
+          withPanel({ current: 3, stored: [timedOf(r)] }, function (panel) {
+            panel.openOf(panel.rows()[0]).click();
+            expect(panel.generated.length).toBe(0);
+            expect(panel.shown.length).toBe(1);
+            expect(panel.shown[0].timed).toBe(true);
+            expect(panel.shown[0].warnings[0]).toBe('generation.timed');
+          });
+        });
+
+        it('the canonical and the timed copy of one puzzle are two rows', function () {
+          ready();
+          var r = realResult('classic9', 'easy', 3);
+          withPanel({ current: 3, stored: [timedOf(r), H.entryOf(r)] }, function (panel) {
+            var rows = panel.rows();
+            expect(rows.length).toBe(2);
+            expect(rows.map(function (row) { return panel.noteOf(row, 'timed') !== null; }))
+              .toEqual([true, false]);
+          });
+        });
+
+        it('a timed result is never cached', function () {
+          ready();
+          if (!SG.cache) SG.test.skip('SG.cache is not loaded here');
+          var r = realResult('classic9', 'easy', 3);
+          var before = SG.cache.stats().count;
+          expect(SG.cache.put(Object.assign({}, r, { timed: true }))).toBe(false);
+          expect(SG.cache.stats().count).toBe(before);
+        });
       });
     });
   });
@@ -823,5 +996,286 @@
         expect(entry.maxAttempts).toBe(r.config.maxAttempts);
         expect(H.overridesOf(entry).maxAttempts).toBe(8);
       });
+  });
+
+  // T10a: the store is version 2 under `sg.history.v2`; a version-1 list is read once and never touched again.
+  describe('history: the version-2 store and the migration (T10a)', function () {
+    function legacyText() {
+      return JSON.stringify({ version: 1, entries: [legacy('5'), legacy('4')] });
+    }
+
+    it('the version-1 list is read once, written as version 2 and kept', function () {
+      ready();
+      var text = legacyText();
+      var storage = fakeStorage();
+      storage.map.set(H.LEGACY_STORAGE_KEY, text);
+      var list = H.createList({ storage: storage });
+      expect(seeds(list.list())).toEqual(['5', '4']);
+      var written = JSON.parse(storage.map.get(H.STORAGE_KEY));
+      expect([written.version, written.entries.length]).toEqual([2, 2]);
+      expect(list.persistent()).toBe(true);
+      expect(storage.map.get(H.LEGACY_STORAGE_KEY)).toBe(text);
+    });
+
+    it('an empty version-2 list is not filled from version 1', function () {
+      ready();
+      var storage = fakeStorage();
+      storage.map.set(H.LEGACY_STORAGE_KEY, legacyText());
+      storage.map.set(H.STORAGE_KEY, JSON.stringify({ version: 2, entries: [] }));
+      expect(H.createList({ storage: storage }).list()).toEqual([]);
+    });
+
+    it('a failed migration write keeps the version-1 data', function () {
+      ready();
+      var text = legacyText();
+      var storage = fakeStorage();
+      storage.map.set(H.LEGACY_STORAGE_KEY, text);
+      storage.failing = true;
+      var list = H.createList({ storage: storage });
+      expect(seeds(list.list())).toEqual(['5', '4']);
+      expect(list.persistent()).toBe(false);
+      expect(storage.map.get(H.LEGACY_STORAGE_KEY)).toBe(text);
+      expect(storage.map.has(H.STORAGE_KEY)).toBe(false);
+    });
+
+    it('a custom key reads a legacy store only when one is named', function () {
+      ready();
+      var storage = fakeStorage();
+      storage.map.set('sg.history.v1', legacyText());
+      storage.map.set('k1', JSON.stringify({ version: 1, entries: [legacy('7')] }));
+      expect(H.createList({ storage: storage, key: 'k2' }).list()).toEqual([]);
+      expect(seeds(H.createList({ storage: storage, key: 'k3', legacyKey: 'k1' }).list())).toEqual(['7']);
+      expect(storage.map.has('k2')).toBe(false);
+    });
+
+    it('a version-1 write after the migration changes nothing', function () {
+      ready();
+      var storage = fakeStorage();
+      storage.map.set(H.LEGACY_STORAGE_KEY, legacyText());
+      var list = H.createList({ storage: storage });
+      expect(seeds(list.list())).toEqual(['5', '4']);
+      storage.map.set(H.LEGACY_STORAGE_KEY, JSON.stringify({ version: 1, entries: [legacy('9')] }));
+      expect(seeds(list.list())).toEqual(['5', '4']);
+      expect(seeds(H.createList({ storage: storage }).list())).toEqual(['5', '4']);
+    });
+
+    it('entries in and out are copies, also in memory', function () {
+      ready();
+      [null, fakeStorage()].forEach(function (storage) {
+        var list = H.createList({ storage: storage });
+        var e = entry('a');
+        list.add(e);
+        e.variantOptions.x = 1;
+        list.list()[0].variantOptions.y = 2;
+        expect(list.list()[0].variantOptions).toEqual({});
+      });
+    });
+  });
+
+  describe('history: stored puzzles (T10b)', function () {
+    function copyOf(value) {
+      return JSON.parse(JSON.stringify(value));
+    }
+
+    function storedText(entries) {
+      return JSON.stringify({ version: 2, entries: entries.map(function (e) {
+        var c = JSON.parse(JSON.stringify(e));
+        delete c.id;
+        return c;
+      }) });
+    }
+
+    function listOf(entries) {
+      var storage = fakeStorage();
+      storage.map.set(H.STORAGE_KEY, storedText(entries));
+      return H.createList({ storage: storage }).list();
+    }
+
+    // Runs `fn` while every way of generating, digging or rating a puzzle throws.
+    function withoutEngine(fn) {
+      var saved = [SG.pipeline.run, SG.digger.generate, SG.difficulty.rate];
+      var boom = function () { throw new Error('the engine must not run'); };
+      SG.pipeline.run = boom;
+      SG.digger.generate = boom;
+      SG.difficulty.rate = boom;
+      try {
+        return fn();
+      } finally {
+        SG.pipeline.run = saved[0];
+        SG.digger.generate = saved[1];
+        SG.difficulty.rate = saved[2];
+      }
+    }
+
+    function givensOf(result) {
+      return Array.from(result.givens);
+    }
+
+    it('a generated result gives a stored entry with its provenance', function () {
+      ready();
+      var r = realResult('classic9', 'easy', 3);
+      var e = H.entryOf(r);
+      expect(e.kind).toBe('stored');
+      expect(e.generatorVersion).toBe(2);
+      expect(e.ratingVersion).toBe(3);
+      expect(e.mode).toBe('canonical');
+      expect(/^[0-9a-f]{16}$/.test(e.digest)).toBe(true);
+      expect(e.id).toBe(['stored', H.keyOf(r.config, r.seed), 'g2', 'r3', 'canonical', e.digest].join('|'));
+    });
+
+    it('a stored entry restores the puzzle without generating', function () {
+      ready();
+      var r = realResult('classic9', 'easy', 3);
+      var e = H.entryOf(r);
+      var back = withoutEngine(function () { return H.restore(e); });
+      expect(givensOf(back)).toEqual(givensOf(r));
+      expect(Array.from(back.solution)).toEqual(Array.from(r.solution));
+      expect(back.rating).toEqual(r.rating);
+      expect(back.exact).toBe(r.exact);
+      expect(back.seed).toBe(r.seed);
+      expect(back.generatorVersion).toBe(2);
+      expect(back.timed).toBe(false);
+      expect(back.digLog).toBeUndefined();
+      expect(back.timings).toBeUndefined();
+      expect(back.work).toBeUndefined();
+      expect(SG.pipeline.toWire(back).model).toEqual(SG.pipeline.toWire(r).model);
+    });
+
+    it('it survives a persistent storage', function () {
+      ready();
+      var r = realResult('classic9', 'easy', 3);
+      var storage = fakeStorage();
+      H.createList({ storage: storage }).add(H.entryOf(r));
+      expect(storage.map.get(H.STORAGE_KEY).indexOf('"$t":"Int32Array"')).not.toBe(-1);
+      var back = H.restore(H.createList({ storage: storage }).list()[0]);
+      expect(givensOf(back)).toEqual(givensOf(r));
+      expect(Array.from(back.solution)).toEqual(Array.from(r.solution));
+    });
+
+    it('a timed and a canonical copy of one puzzle are two entries', function () {
+      ready();
+      var r = realResult('classic9', 'easy', 3);
+      var list = H.createList({ storage: fakeStorage() });
+      list.add(H.entryOf(r));
+      list.add(H.entryOf(Object.assign({}, r, { timed: true })));
+      var entries = list.list();
+      expect(entries.length).toBe(2);
+      expect(entries.map(function (e) { return e.mode; })).toEqual(['timed', 'canonical']);
+      expect(entries[0].id).not.toBe(entries[1].id);
+    });
+
+    it('a result without provenance stays a recipe', function () {
+      ready();
+      var r = realResult('classic9', 'easy', 3);
+      var plain = resultWith(3);
+      var bare = H.entryOf(plain);
+      expect('kind' in bare).toBe(false);
+      expect(bare.id).toBe(H.keyOf(plain.config, plain.seed));
+      expect(H.restore(bare)).toBeNull();
+      var unmarked = H.entryOf(Object.assign({}, r, { generatorVersion: null }));
+      expect('kind' in unmarked).toBe(false);
+      expect(unmarked.id).toBe(H.keyOf(r.config, r.seed));
+      expect(H.restore(unmarked)).toBeNull();
+    });
+
+    it('damaged stored data is dropped when read', function () {
+      ready();
+      var e = H.entryOf(realResult('classic9', 'easy', 3));
+      expect(seeds(listOf([copyOf(e)]))).toEqual(['3']);
+      var changes = [
+        function (x) { x.data.givens.d[0] = 9 - x.data.givens.d[0]; },
+        function (x) { x.data.v = 1; },
+        function (x) { x.generatorVersion = e.generatorVersion + 1; },
+        function (x) { x.mode = 'x'; },
+        function (x) { x.data = 'junk'; },
+        function (x) { x.digest = 'zz'; }
+      ];
+      changes.forEach(function (change) {
+        var x = copyOf(e);
+        change(x);
+        expect(listOf([x])).toEqual([]);
+      });
+    });
+
+    it('a malformed entry is dropped alone', function () {
+      ready();
+      var e = H.entryOf(realResult('classic9', 'easy', 3));
+      var bad = copyOf(H.entryOf(realResult('classic9', 'easy', 4)));
+      bad.data.model.layout = null;
+      expect(seeds(listOf([e, bad]))).toEqual(['3']);
+    });
+
+    it('fields that disagree with the snapshot drop the entry', function () {
+      ready();
+      var e = H.entryOf(realResult('classic9', 'easy', 3));
+      expect(e.maxAttempts).not.toBe(3);
+      var changes = [
+        function (x) { x.seed = '99'; },
+        function (x) { x.score += 1; },
+        function (x) { x.data.config.maxAttempts = 3; },
+        function (x) { x.data.rating.score += 100; },
+        function (x) { x.data.seed = 99; }
+      ];
+      changes.forEach(function (change) {
+        var x = copyOf(e);
+        change(x);
+        expect(listOf([x])).toEqual([]);
+      });
+    });
+
+    it('a change of the structure alone is caught by the digest', function () {
+      ready();
+      var x = copyOf(H.entryOf(realResult('classic9', 'easy', 3)));
+      var d = x.data.model.layout.cellRegion.d;
+      var first = d[0];
+      d[0] = d[80];
+      d[80] = first;
+      expect(d[0]).not.toBe(d[80]);
+      expect(listOf([x])).toEqual([]);
+    });
+
+    it('restore refuses malformed data', function () {
+      ready();
+      var e = H.entryOf(realResult('classic9', 'easy', 3));
+      [Object.assign({}, e, { data: 'junk' }), Object.assign({}, e, { digest: '0000000000000000' })]
+        .forEach(function (bad) {
+          expect(function () { H.restore(bad); }).toThrow({ code: 'unexpected' });
+          expect(function () { H.restore(bad); }).toThrow(SG.errors.GenerationError);
+        });
+    });
+
+    it('the saved puzzle belongs to the list', function () {
+      ready();
+      var r = realResult('classic9', 'easy', 3);
+      [null, fakeStorage()].forEach(function (storage) {
+        var list = H.createList({ storage: storage });
+        var f = H.entryOf(r);
+        list.add(f);
+        f.data.givens.d[0] = 9;
+        list.list()[0].data.givens.d[0] = 9;
+        expect(givensOf(H.restore(list.list()[0]))).toEqual(givensOf(r));
+      });
+    });
+
+    it('a saved puzzle of an earlier generator and rating version restores as it was', function () {
+      ready();
+      var base = realResult('classic4', 'veryEasy', 3);
+      var old = Object.assign({}, base, {
+        generatorVersion: 1,
+        config: Object.assign({}, base.config, { generatorVersion: 1 }),
+        rating: Object.assign({}, base.rating, { ratingVersion: 2 })
+      });
+      var storage = fakeStorage();
+      H.createList({ storage: storage }).add(H.entryOf(old));
+      var saved = H.createList({ storage: storage }).list()[0];
+      var back = withoutEngine(function () { return H.restore(saved); });
+      expect(back.generatorVersion).toBe(1);
+      expect(back.rating).toEqual(old.rating);
+      expect(back.rating.ratingVersion).toBe(2);
+      expect(back.exact).toBe(old.exact);
+      expect(givensOf(back)).toEqual(givensOf(old));
+      expect(Array.from(back.solution)).toEqual(Array.from(old.solution));
+      expect(SG.pipeline.toWire(back).model).toEqual(SG.pipeline.toWire(old).model);
+    });
   });
 })();

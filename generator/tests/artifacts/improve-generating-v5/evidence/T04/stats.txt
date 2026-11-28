@@ -1,0 +1,9 @@
+sohei/nightmare target slots=10 wall=1.801 cpu=1.689 PASS
+killer/hell2 target slots=10 wall=1.079 cpu=1.071 FAIL
+mega16/nightmare target slots=10 wall=1.266 cpu=1.249 PASS
+classic9/nightmare control slots=5 wall=1.017 cpu=1.014 PASS
+jigsaw9/nightmare control slots=5 wall=1.031 cpu=1.031 PASS
+greaterThan/hard control slots=5 wall=1.005 cpu=1.084 PASS
+arm A cold-wall=1454.632 s cpu=1219.907 s (reported, not judged)
+arm B cold-wall=818.329 s cpu=893.391 s (reported, not judged)
+FAIL killer/hell2

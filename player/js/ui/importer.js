@@ -20,9 +20,10 @@
  *   - givens / solution: Int32Array per cell (a puzzle without a solution is refused).
  *   - uniqueness: 'unique' | 'multiple' | 'unknown' (the search ran out of time).
  *   - solutionSource: 'stored' | 'computed' (found with the DFS solver).
- *   - info: { source, seed, generatedAt, locale, difficulty, clues, cellCount, digits, wordoku };
+ *   - info: { source, seed, generatedAt, locale, difficulty, provenance, clues, cellCount, digits, wordoku };
  *     `difficulty` is { requested, achieved, score, hardestTechnique, ratingVersion? } or null; `wordoku` is
- *     { placement, line } or null (the key word is never part of it).
+ *     { placement, line } or null (the key word is never part of it); `provenance` is
+ *     `{ generatorVersion, ratingVersion, exact, timed }` as the document states it, or null.
  *   - document: the plain, size-bounded document the puzzle is stored as (`openDocument(puzzle.document)`
  *     gives the same puzzle).
  */
@@ -635,6 +636,15 @@
     return result;
   }
 
+  function readProvenance(p) {
+    if (!isObject(p)) return null;
+    if (!Number.isSafeInteger(p.generatorVersion) || p.generatorVersion < 1) return null;
+    if (!Number.isSafeInteger(p.ratingVersion) || p.ratingVersion < 1) return null;
+    if (typeof p.exact !== 'boolean' || typeof p.timed !== 'boolean') return null;
+    return { generatorVersion: p.generatorVersion, ratingVersion: p.ratingVersion, exact: p.exact,
+      timed: p.timed };
+  }
+
   function readDate(text) {
     if (typeof text !== 'string' || text.length > 40 || isNaN(Date.parse(text))) return null;
     return text;
@@ -656,6 +666,7 @@
       stats: { clues: info.clues },
       locale: info.locale
     };
+    if (info.provenance !== null) doc.provenance = Object.assign({}, info.provenance);
     if (info.wordoku !== null && isObject(data.wordoku)) {
       doc.wordoku = { placement: info.wordoku.placement, line: info.wordoku.line };
     }
@@ -766,6 +777,7 @@
       generatedAt: readDate(data.generatedAt),
       locale: data.locale === 'en' || data.locale === 'vi' ? data.locale : null,
       difficulty: readDifficulty(data.difficulty),
+      provenance: readProvenance(data.provenance),
       clues: countClues(givens),
       cellCount: model.cellCount,
       digits: model.digits,

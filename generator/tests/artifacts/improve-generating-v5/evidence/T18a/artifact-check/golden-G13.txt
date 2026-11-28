@@ -1,0 +1,4 @@
+G13 samurai nightmare 42: 14.3 s (level offered for this request only: samurai:nightmare)
+G13: matches replay-goldens.js
+replay-goldens.js: 1 of 14 records checked (G13), all match; a partial check is no check of the complete fixture
+IG5-T18a-golden-G13 exit=0 seconds=14.5

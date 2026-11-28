@@ -1,0 +1,14 @@
+{
+  "variant": "samurai",
+  "sources": {
+    "a": "372112c8",
+    "b": "tree"
+  },
+  "forks": 576,
+  "models": 288,
+  "equal": true,
+  "firstDifferences": [],
+  "maxRestarts": 0,
+  "maxBacktracks": 8,
+  "tailForks": 0
+}

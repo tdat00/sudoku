@@ -1,0 +1,138 @@
+=== shard core-shared bits,board-view,constraints,exchange,harness,logical-solver,model,solver,symbols,tech-als,tech-basic,tech-cage,tech-chain,tech-fish,tech-subset,tech-wing,techniques,wordbook
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   bits: 32 passed  (61 ms)
+ok   board-view: 37 passed  (58 ms)
+ok   constraints: 43 passed  (73 ms)
+ok   exchange: 20 passed  (219 ms)
+ok   harness: 25 passed  (1.95 s)
+ok   logical-solver: 105 passed  (337 ms)
+ok   model: 55 passed  (39 ms)
+ok   solver: 53 passed  (2.70 s)
+ok   symbols: 12 passed  (2 ms)
+ok   tech-als: 174 passed  (16.47 s)
+ok   tech-basic: 167 passed  (1.84 s)
+ok   tech-cage: 33 passed  (30 ms)
+ok   tech-chain: 239 passed  (25.81 s)
+ok   tech-fish: 488 passed  (21.55 s)
+ok   tech-subset: 172 passed  (8.77 s)
+ok   tech-wing: 496 passed  (11.35 s)
+ok   techniques: 286 passed  (6.81 s)
+ok   wordbook: 7 passed  (9 ms)
+
+Suites: 18
+Tests:  2444 total, 2444 passed, 0 failed, 0 skipped
+Time:   98.07 s running tests, 98.33 s total
+=== shard core-shared exit=0 seconds=99
+=== shard steps steps
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   steps: 59 passed  (32.86 s)
+
+Suites: 1
+Tests:  59 total, 59 passed, 0 failed, 0 skipped
+Time:   32.86 s running tests, 32.96 s total
+=== shard steps exit=0 seconds=33.1
+=== shard replay replay
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   replay: 159 passed  (30.97 s)
+
+Suites: 1
+Tests:  159 total, 159 passed, 0 failed, 0 skipped
+Time:   30.97 s running tests, 31.06 s total
+=== shard replay exit=0 seconds=31.2
+=== shard mega mega
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   mega: 108 passed  (21.26 s)
+
+Suites: 1
+Tests:  108 total, 108 passed, 0 failed, 0 skipped
+Time:   21.26 s running tests, 21.36 s total
+=== shard mega exit=0 seconds=21.5
+=== shard own-fast a11y,cache,controls,difficulty-diagnostics,difficulty-floor,digger,events,export,format,full-grid,help,history,i18n,manual-corpus,mega-contract,multigrid,pattern-cost-tools,perf-tooling,purity,qualification-records,recovery-profile,replay-recorders,result-view,rng,smoke,store,technique-weights,theme,ui-contract,variants-registry,worker
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   a11y: 31 passed  (74 ms)
+ok   cache: 129 passed  (16.13 s)
+(node:3536) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok   controls: 52 passed  (150 ms)
+ok   difficulty-diagnostics: 94 passed  (20.04 s)
+ok   difficulty-floor: 48 passed  (22.95 s)
+ok   digger: 77 passed  (1.07 s)
+ok   events: 68 passed  (533 ms)
+ok   export: 86 passed  (7.48 s)
+ok   format: 18 passed  (156 ms)
+ok   full-grid: 51 passed  (2.60 s)
+ok   help: 30 passed  (6.13 s)
+ok   history: 55 passed  (3.04 s)
+ok   i18n: 97 passed  (1.51 s)
+ok   manual-corpus: 53 passed  (4.24 s)
+ok   mega-contract: 44 passed  (2.33 s)
+ok   multigrid: 184 passed  (30.21 s)
+ok   pattern-cost-tools: 44 passed  (4.81 s)
+ok   perf-tooling: 31 passed  (13.20 s)
+ok   purity: 42 passed  (29 ms)
+ok   qualification-records: 46 passed  (1.98 s)
+ok   recovery-profile: 28 passed  (722 ms)
+ok   replay-recorders: 39 passed  (12.73 s)
+ok   result-view: 22 passed  (2.75 s)
+ok   rng: 28 passed  (29 ms)
+ok   smoke: 44 passed  (3.32 s)
+ok   store: 91 passed  (91 ms)
+ok   technique-weights: 20 passed  (8 ms)
+ok   theme: 57 passed  (30 ms)
+ok   ui-contract: 68 passed  (355 ms)
+ok   variants-registry: 12 passed  (10 ms)
+ok   worker: 144 passed  (57.19 s)
+
+Suites: 31
+Tests:  1833 total, 1833 passed, 0 failed, 0 skipped
+Time:   215.90 s running tests, 216.18 s total
+=== shard own-fast exit=0 seconds=216.3
+=== shard digger-target digger-target
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+FAIL digger-target: 74 passed, 1 failed  (1.83 s)
+
+Failures:
+  FAIL digger-target > digGuidedSteps: a real pass follows the policy, replayed from its dig log (MS06c2) > every candidate, winner and end of 29 passes (bounded with and without a target, and proposals) is what the table says
+       AssertionError: expected {kind: "refused", reason: "techniques"} to equal {kind: "refused", reason: "tooHard"}
+       at replay (Q:\git\sudoku\generator\tests\suites\digger-target.test.js:631:29)
+       at Q:\git\sudoku\generator\tests\suites\digger-target.test.js:669:19
+       at Array.forEach (<anonymous>)
+       at Object.<anonymous> (Q:\git\sudoku\generator\tests\suites\digger-target.test.js:668:17)
+
+Suites: 1
+Tests:  75 total, 74 passed, 1 failed, 0 skipped
+Time:   1.83 s running tests, 1.96 s total
+=== shard digger-target exit=1 seconds=2.1
+shard digger-target failed
+=== shard pipeline pipeline
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   pipeline: 160 passed  (39.75 s)
+
+Suites: 1
+Tests:  160 total, 160 passed, 0 failed, 0 skipped
+Time:   39.75 s running tests, 39.88 s total
+=== shard pipeline exit=0 seconds=40
+=== shard player player
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   player: 70 passed  (43.87 s)
+
+Suites: 1
+Tests:  70 total, 70 passed, 0 failed, 0 skipped
+Time:   43.87 s running tests, 43.97 s total
+=== shard player exit=0 seconds=44.1

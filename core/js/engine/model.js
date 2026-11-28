@@ -174,6 +174,8 @@
     });
   }
 
+  const geometryTokens = new WeakMap();
+
   function create(spec) {
     if (!spec || typeof spec !== 'object') throw invalidSpec('spec must be an object');
     if (typeof spec.variantId !== 'string' || spec.variantId === '') {
@@ -221,7 +223,7 @@
     Object.freeze(cages);
     Object.freeze(inequalities);
 
-    return Object.freeze({
+    const model = Object.freeze({
       variantId: spec.variantId,
       cellCount: n,
       digits: digits,
@@ -235,6 +237,37 @@
       symbols: Object.freeze(symbols),
       fixedCells: normalizeFixedCells(spec.fixedCells, n)
     });
+    geometryTokens.set(model, Object.freeze({}));
+    return model;
+  }
+
+  function geometryOf(model) {
+    return geometryTokens.get(model);
+  }
+
+  function withInequalities(base, inequalities) {
+    if (geometryTokens.get(base) === undefined) {
+      throw invalidSpec('withInequalities needs a model made by SG.model.create');
+    }
+    const list = Object.freeze((inequalities || []).map(function (q) {
+      return Object.freeze({ a: q.a, b: q.b });
+    }));
+    const next = Object.freeze({
+      variantId: base.variantId,
+      cellCount: base.cellCount,
+      digits: base.digits,
+      units: base.units,
+      cellUnits: base.cellUnits,
+      peers: base.peers,
+      unitMeta: base.unitMeta,
+      cages: base.cages,
+      inequalities: list,
+      layout: base.layout,
+      symbols: base.symbols,
+      fixedCells: base.fixedCells
+    });
+    geometryTokens.set(next, geometryTokens.get(base));
+    return next;
   }
 
   function addError(errors, message) {
@@ -538,6 +571,8 @@
     initState: initState,
     cloneState: cloneState,
     cellLabel: cellLabel,
-    isSolution: isSolution
+    isSolution: isSolution,
+    geometryOf: geometryOf,
+    withInequalities: withInequalities
   };
 })(typeof self !== 'undefined' ? self : globalThis);

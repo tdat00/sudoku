@@ -27,6 +27,14 @@
   // `SG.digger.defaultMaxAttempts`; a request without `maxAttempts` takes the number of its own board.
   const DEFAULT_MAX_ATTEMPTS = SG.digger.defaultMaxAttempts(SG.digger.SMALL_BOARD_CELLS);
   const DEFAULT_TRACE = 'summary';
+  const GENERATOR_VERSION = 2;
+  const SUPPORTED_GENERATOR_VERSIONS = Object.freeze([2]);
+  const WIRE_VERSION = 2;
+  const LEGACY_WIRE_VERSION = 1;
+
+  function isGeneratorVersion(x) {
+    return Number.isInteger(x) && x >= 1;
+  }
 
   function fail(code, args) {
     return new SG.errors.GenerationError(code, args);
@@ -51,7 +59,9 @@
   // default 'rotational180'), digOrder (SG.digger.ORDERS, default 'random'), maxAttempts (full grids tried
   // before settling for the closest puzzle; default by the size of the board: 8 up to 81 cells, 4 up to 144,
   // 2 above, see `SG.digger.defaultMaxAttempts`; an explicit whole number from 1 is used as given), trace
-  // ('off' | 'summary' | 'full', default 'summary'), variantOptions (plain data for variant.build).
+  // ('off' | 'summary' | 'full', default 'summary'), variantOptions (plain data for variant.build),
+  // generatorVersion (the version of the search, default `GENERATOR_VERSION`, one of
+  // `SUPPORTED_GENERATOR_VERSIONS`; tests and the harness may pass it, the page never does).
 
   // Normalises and validates a configuration (defaults filled, seed fixed) into plain data that goes into
   // PuzzleResult.config and survives postMessage. Throws GenerationError ('variant.unknown',
@@ -97,6 +107,11 @@
         !SG.events.isPlainData(variantOptions)) {
       throw fail('pipeline.invalidOption', { option: 'variantOptions' });
     }
+    const generatorVersion = config.generatorVersion !== undefined
+      ? config.generatorVersion : GENERATOR_VERSION;
+    if (SUPPORTED_GENERATOR_VERSIONS.indexOf(generatorVersion) === -1) {
+      throw fail('pipeline.invalidOption', { option: 'generatorVersion', value: String(generatorVersion) });
+    }
 
     return {
       variantId: def.id,
@@ -107,14 +122,17 @@
       digOrder: digOrder,
       maxAttempts: maxAttempts,
       trace: trace,
-      variantOptions: JSON.parse(JSON.stringify(variantOptions))
+      variantOptions: JSON.parse(JSON.stringify(variantOptions)),
+      generatorVersion: generatorVersion
     };
   }
 
   // PuzzleResult: model (with the structure `postGenerate` added), givens (0 = empty; a subset of solution),
   // solution, rating (SG.difficulty.rate; rating.level is the achieved level, config.difficulty the requested
   // one), exact (boolean: the digger's verdict for the returned puzzle, the same as the `exact` of the `done`
-  // event; never inferred from the level names, and false when absent from a wire), seed, config
+  // event; never inferred from the level names, and false when absent from a wire), generatorVersion (the
+  // version of the search that made it; null for a result read from a version-1 wire: not recorded), timed
+  // (true only for a result returned at the time limit; always false from the pipeline), seed, config
   // (normalised; `trace` as applied), timings (ms per step id, all seven keys, summed over
   // attempts and samples), attempts (full grids generated), warnings (i18n keys: 'difficulty.approximate' =
   // closest puzzle returned, 'digger.unsoundTechnique', 'trace.downgraded'), digLog (dig log of
@@ -152,7 +170,10 @@
   // To keep the time between slices out of the run, pass `budget` and `now` from an active clock
   // (`SG.budget.createClock`) that the scheduler resumes before and pauses after each slice. options: now
   // (clock of event times, step timings and elapsed time; default performance.now), cooperative (default
-  // true; false = never yield), metricIntervalMs (throttle of `metric` events, default 50 ms of `now`).
+  // true; false = never yield), metricIntervalMs (throttle of `metric` events, default 50 ms of `now`),
+  // onCheckpoint (a function, else 'pipeline.invalidOption': it gets `{ quality, origin, result }` for every
+  // completely rated, unique candidate of the run, `result` an owned PuzzleResult-shaped copy without
+  // timings and work; see `SG.digger.generate` and `compareCheckpoints`; it changes nothing of the run).
   function* runSteps(config, emit, budget, options) {
     options = options || {};
     const clock = typeof options.now === 'function' ? options.now : now;
@@ -168,14 +189,18 @@
     const limit = budget || null;
     const stage = SG.digger.createStageSteps(em, { budget: limit, now: clock, cooperative: coop });
     try {
-      return yield* executeSteps(config, em, owned, limit, stage, startedAt, clock, coop);
+      const onCheckpoint = options.onCheckpoint;
+      if (onCheckpoint !== undefined && typeof onCheckpoint !== 'function') {
+        throw fail('pipeline.invalidOption', { option: 'onCheckpoint', value: String(onCheckpoint) });
+      }
+      return yield* executeSteps(config, em, owned, limit, stage, startedAt, clock, coop, onCheckpoint);
     } catch (err) {
       em.error(stage.current || 'pipeline', err);
       throw err;
     }
   }
 
-  function* executeSteps(config, em, owned, budget, stage, startedAt, clock, coop) {
+  function* executeSteps(config, em, owned, budget, stage, startedAt, clock, coop, onCheckpoint) {
     const warnings = [];
     let cfg = null;
     let def = null;
@@ -236,7 +261,7 @@
       scope.metrics = { cells: model.cellCount, units: model.units.length };
     });
 
-    const puzzle = yield* SG.digger.generateSteps(model, cfg.difficulty, rng, {
+    const digOptions = {
       symmetry: cfg.symmetry,
       order: cfg.digOrder,
       maxAttempts: cfg.maxAttempts,
@@ -246,8 +271,35 @@
       cooperative: coop,
       postGenerate: typeof def.postGenerate === 'function' ? def.postGenerate : null,
       strategy: strategy,
-      strategyId: def.digStrategy || 'cells'
-    });
+      strategyId: def.digStrategy || 'cells',
+      generatorVersion: cfg.generatorVersion
+    };
+    if (onCheckpoint !== undefined) {
+      digOptions.onCheckpoint = function (cp) {
+        onCheckpoint({
+          quality: cp.quality,
+          origin: { attempt: cp.attempt, sourceRank: cp.sourceRank, ordinal: cp.ordinal },
+          result: {
+            model: cp.puzzle.model,
+            givens: cp.puzzle.givens,
+            solution: cp.puzzle.solution,
+            rating: cp.puzzle.rating,
+            exact: cp.puzzle.exact,
+            generatorVersion: cfg.generatorVersion,
+            timed: false,
+            seed: cfg.seed,
+            config: JSON.parse(JSON.stringify(cfg)),
+            timings: undefined,
+            attempts: cp.attempt,
+            warnings: warnings.concat(cp.puzzle.warnings),
+            digLog: cp.puzzle.log,
+            work: undefined,
+            target: cp.puzzle.target
+          }
+        });
+      };
+    }
+    const puzzle = yield* SG.digger.generateSteps(model, cfg.difficulty, rng, digOptions);
 
     const elapsedMs = clock() - startedAt;
     const result = {
@@ -256,6 +308,8 @@
       solution: puzzle.solution,
       rating: puzzle.rating,
       exact: puzzle.exact === true,
+      generatorVersion: cfg.generatorVersion,
+      timed: false,
       seed: cfg.seed,
       config: cfg,
       timings: Object.assign({}, stage.timings),
@@ -276,8 +330,6 @@
     }, { clues: puzzle.clues, attempts: puzzle.attempts, score: puzzle.rating.score, elapsedMs: elapsedMs });
     return result;
   }
-
-  const WIRE_VERSION = 1;
 
   function modelToWire(model) {
     const layout = model.layout;
@@ -316,26 +368,30 @@
 
   // The PuzzleResult as data that survives postMessage and nothing else: the model is reduced to what
   // `SG.model.create` needs (`cellUnits` and `peers` are derived and stay behind). Typed arrays are shared,
-  // not copied; the clone `postMessage` makes is the copy. `exact` is a strict boolean (a result without it
-  // is not exact); the wire version stays 1, because `fromWire` reads an absent flag as false. The internal
+  // not copied; the clone `postMessage` makes is the copy. Wire version 2 carries `generatorVersion`, `timed`
+  // and an own boolean `exact`; a result without a recorded generator version (read from a version-1 wire) is
+  // written as that version-1 wire, so legacy data round-trips unchanged. The internal
   // `work` crosses as a fresh copy of its counters, and is left out when the result has none. `target` always
   // crosses, a finite number (zero included) or null.
   function toWire(result) {
-    const wire = {
+    const legacy = !isGeneratorVersion(result.generatorVersion);
+    const wire = legacy ? { v: LEGACY_WIRE_VERSION } : {
       v: WIRE_VERSION,
-      model: modelToWire(result.model),
-      givens: result.givens,
-      solution: result.solution,
-      rating: result.rating,
-      exact: result.exact === true,
-      seed: result.seed,
-      config: result.config,
-      timings: result.timings,
-      attempts: result.attempts,
-      warnings: result.warnings,
-      digLog: result.digLog,
-      target: nullableTarget(result.target)
+      generatorVersion: result.generatorVersion,
+      timed: result.timed === true
     };
+    wire.model = modelToWire(result.model);
+    wire.givens = result.givens;
+    wire.solution = result.solution;
+    wire.rating = result.rating;
+    wire.exact = result.exact === true;
+    wire.seed = result.seed;
+    wire.config = result.config;
+    wire.timings = result.timings;
+    wire.attempts = result.attempts;
+    wire.warnings = result.warnings;
+    wire.digLog = result.digLog;
+    wire.target = nullableTarget(result.target);
     const work = workCopy(result.work);
     if (work !== undefined) wire.work = work;
     return wire;
@@ -345,14 +401,33 @@
   // `SG.model.create` and the lazy propagation extensions are switched on (`SG.comboTable.enablePropagation`
   // for cages, `SG.ineq.ensureExtension` for signs): without them `SG.dfs` would ignore cage sums and signs
   // and count solutions of a different puzzle. Per-model side data the variants keep in WeakMaps (layout
-  // report, sign scope, build notes) does not cross; the UI does not read it. Throws 'unexpected' for data of
-  // another wire version. `exact` is true only for a wire that says `exact === true`: an absent or other
-  // value (a result cached before the flag existed) is false, never rebuilt from matching level names. `work`
+  // report, sign scope, build notes) does not cross; the UI does not read it. Version 2 is read strictly:
+  // `generatorVersion` (an integer of at least 1), `timed` (a boolean) and an own boolean `exact` are
+  // required, else 'unexpected'. Version 1 is read by an explicit legacy branch: an absent `exact` is false
+  // (true only for a wire that says `exact === true`, never rebuilt from matching level names), `timed` is
+  // false and `generatorVersion` is null (not recorded). Any other version throws 'unexpected'. `work`
   // is a copy of the wire's, or undefined for a wire without it (or with a malformed one): never zero work.
   // `target` is the wire's finite number, zero included, and null for an absent or any other value (a wire
   // from before the field): never a midpoint of the band and never inferred from the score.
   function fromWire(wire) {
-    if (wire === null || typeof wire !== 'object' || wire.v !== WIRE_VERSION || !wire.model) {
+    if (wire === null || typeof wire !== 'object' || !wire.model) {
+      throw fail('unexpected', { message: 'unsupported result format' });
+    }
+    let generatorVersion = null;
+    let timed = false;
+    if (wire.v === WIRE_VERSION) {
+      if (!isGeneratorVersion(wire.generatorVersion)) {
+        throw fail('unexpected', { message: 'invalid result wire: generatorVersion' });
+      }
+      if (typeof wire.timed !== 'boolean') {
+        throw fail('unexpected', { message: 'invalid result wire: timed' });
+      }
+      if (!Object.prototype.hasOwnProperty.call(wire, 'exact') || typeof wire.exact !== 'boolean') {
+        throw fail('unexpected', { message: 'invalid result wire: exact' });
+      }
+      generatorVersion = wire.generatorVersion;
+      timed = wire.timed;
+    } else if (wire.v !== LEGACY_WIRE_VERSION) {
       throw fail('unexpected', { message: 'unsupported result format' });
     }
     const model = SG.model.create(wire.model);
@@ -364,6 +439,8 @@
       solution: wire.solution,
       rating: wire.rating,
       exact: wire.exact === true,
+      generatorVersion: generatorVersion,
+      timed: timed,
       seed: wire.seed,
       config: wire.config,
       timings: wire.timings,
@@ -375,14 +452,65 @@
     };
   }
 
+  // Orders two checkpoints (`{ quality, origin: { attempt, sourceRank, ordinal } }`): a negative number when
+  // `a` is better (lower quality first, then attempt, source rank and ordinal), 0 when equal.
+  function compareCheckpoints(a, b) {
+    if (a.quality !== b.quality) return a.quality - b.quality;
+    if (a.origin.attempt !== b.origin.attempt) return a.origin.attempt - b.origin.attempt;
+    if (a.origin.sourceRank !== b.origin.sourceRank) return a.origin.sourceRank - b.origin.sourceRank;
+    return a.origin.ordinal - b.origin.ordinal;
+  }
+
+  // The identity of a request: the canonical JSON of the configuration as the client sent it (object keys
+  // sorted, array order kept), so a supplied seed is part of it and nothing is drawn. Null for data without a
+  // canonical form (a function, a symbol, a bigint, a cycle); it never throws.
+  function requestIdentity(config) {
+    try {
+      return canonical(config, []);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function canonical(value, path) {
+    if (value === undefined || value === null) return 'null';
+    const type = typeof value;
+    if (type === 'boolean' || type === 'string') return JSON.stringify(value);
+    if (type === 'number') {
+      return JSON.stringify(Number.isFinite(value) ? value : String(value));
+    }
+    if (type !== 'object') throw new TypeError('no canonical form');
+    if (path.indexOf(value) !== -1) throw new TypeError('cycle');
+    path.push(value);
+    let text;
+    if (Array.isArray(value) || ArrayBuffer.isView(value)) {
+      const items = [];
+      for (let i = 0; i < value.length; i++) items.push(canonical(value[i], path));
+      text = '[' + items.join(',') + ']';
+    } else {
+      const parts = [];
+      Object.keys(value).sort().forEach(function (key) {
+        if (value[key] !== undefined) parts.push(JSON.stringify(key) + ':' + canonical(value[key], path));
+      });
+      text = '{' + parts.join(',') + '}';
+    }
+    path.pop();
+    return text;
+  }
+
   const pipeline = {
     STEPS: STEPS,
     DEFAULT_MAX_ATTEMPTS: DEFAULT_MAX_ATTEMPTS,
     /** A 'full' trace is downgraded to 'summary' for boards with more cells than this. */
     FULL_TRACE_MAX_CELLS: 300,
+    GENERATOR_VERSION: GENERATOR_VERSION,
+    SUPPORTED_GENERATOR_VERSIONS: SUPPORTED_GENERATOR_VERSIONS,
+    WIRE_VERSION: WIRE_VERSION,
     normalizeConfig: normalizeConfig,
     run: run,
     runSteps: runSteps,
+    compareCheckpoints: compareCheckpoints,
+    requestIdentity: requestIdentity,
     toWire: toWire,
     fromWire: fromWire
   };

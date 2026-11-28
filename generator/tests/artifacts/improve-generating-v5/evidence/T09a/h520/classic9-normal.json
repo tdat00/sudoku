@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "regression-hashes",
+  "sourceHash": "738d29cb8d2dee09b6f03dd56ddfa060246241e6fba774512906007922e0b32c",
+  "manifestHash": "b022818aa3fb6736595d5280e80e9e3320e0fca83c1658e18ea8fcacef094304",
+  "node": "v26.13.0",
+  "commit": "a5f41b98503e1859d653d34c437b70b2eeef94c3",
+  "dirty": true,
+  "generatedAt": "2026-11-27T14:44:31.668Z",
+  "argv": ["--hash-key=classic9/normal","--hash-record=tests/artifacts/improve-generating-v5/evidence/T09a/h520/classic9-normal.json"],
+  "records": [
+    {"key":"classic9/normal#1","variant":"classic9","level":"normal","seed":1,"hash":"643c9fdcc775c3a0","ms":929,"overrides":[]},
+    {"key":"classic9/normal#2","variant":"classic9","level":"normal","seed":2,"hash":"e0d7048ab913bf86","ms":252,"overrides":[]},
+    {"key":"classic9/normal#3","variant":"classic9","level":"normal","seed":3,"hash":"eeef3f6077a69a4c","ms":250,"overrides":[]},
+    {"key":"classic9/normal#5","variant":"classic9","level":"normal","seed":5,"hash":"d33e53a7f63629a3","ms":120,"overrides":[]},
+    {"key":"classic9/normal#8","variant":"classic9","level":"normal","seed":8,"hash":"5a7ac7a01edc6bec","ms":492,"overrides":[]},
+    {"key":"classic9/normal#13","variant":"classic9","level":"normal","seed":13,"hash":"02274b8f8570a9db","ms":794,"overrides":[]},
+    {"key":"classic9/normal#21","variant":"classic9","level":"normal","seed":21,"hash":"ef28fdca396a4496","ms":343,"overrides":[]},
+    {"key":"classic9/normal#34","variant":"classic9","level":"normal","seed":34,"hash":"fec22b176a036943","ms":807,"overrides":[]},
+    {"key":"classic9/normal#55","variant":"classic9","level":"normal","seed":55,"hash":"344f5121108da81d","ms":1034,"overrides":[]},
+    {"key":"classic9/normal#89","variant":"classic9","level":"normal","seed":89,"hash":"36d8675075c3c7fc","ms":247,"overrides":[]},
+    {"key":"classic9/normal#144","variant":"classic9","level":"normal","seed":144,"hash":"fc2a91bd85977a61","ms":338,"overrides":[]},
+    {"key":"classic9/normal#233","variant":"classic9","level":"normal","seed":233,"hash":"76c1a22ec8217a02","ms":971,"overrides":[]},
+    {"key":"classic9/normal#377","variant":"classic9","level":"normal","seed":377,"hash":"2179010bc7bb4d1f","ms":54,"overrides":[]},
+    {"key":"classic9/normal#610","variant":"classic9","level":"normal","seed":610,"hash":"e3d6a5dd7b803ac1","ms":418,"overrides":[]},
+    {"key":"classic9/normal#987","variant":"classic9","level":"normal","seed":987,"hash":"2eece18b3a87671f","ms":306,"overrides":[]},
+    {"key":"classic9/normal#1597","variant":"classic9","level":"normal","seed":1597,"hash":"62032a6281b0860e","ms":640,"overrides":[]},
+    {"key":"classic9/normal#2584","variant":"classic9","level":"normal","seed":2584,"hash":"2c954e8784927b33","ms":431,"overrides":[]},
+    {"key":"classic9/normal#4181","variant":"classic9","level":"normal","seed":4181,"hash":"e1f6061474401c98","ms":66,"overrides":[]},
+    {"key":"classic9/normal#6765","variant":"classic9","level":"normal","seed":6765,"hash":"1f9b7aa5ee1db7b9","ms":107,"overrides":[]},
+    {"key":"classic9/normal#10946","variant":"classic9","level":"normal","seed":10946,"hash":"a451447f751e433b","ms":474,"overrides":[]}
+  ]
+}

@@ -1,0 +1,10 @@
+EQUAL  greaterThan/normal:2999932227 A 9545.9 ms, B 3923.1 ms, A/B 2.43 checks 1248403
+EQUAL  greaterThan/expert:222669478 A 13345.9 ms, B 6514 ms, A/B 2.05 checks 2558343
+EQUAL  greaterThan/nightmare:743661144 A 12989.6 ms, B 12856.5 ms, A/B 1.01 checks 3550604
+EQUAL  greaterThan/hard:13 A 2165.8 ms, B 981 ms, A/B 2.21 checks 368256
+EQUAL  greaterThan/normal:1 A 2403.5 ms, B 1173.8 ms, A/B 2.05 checks 384445
+EQUAL  greaterThan/normal:2 A 9494.9 ms, B 4042.1 ms, A/B 2.35 checks 1347265
+EQUAL  killer/hard:3 A 5715.9 ms, B 5708.4 ms, A/B 1.00 checks 2526341
+EQUAL  classic9/nightmare:1 A 274.5 ms, B 279.6 ms, A/B 0.98 checks 79802
+EQUAL  jigsaw9/master:21 A 485.8 ms, B 492.5 ms, A/B 0.99 checks 134145
+equal 9 of 9; total A 56422 ms, B 35971 ms, ratio of totals 1.57, geometric mean of ratios 1.55

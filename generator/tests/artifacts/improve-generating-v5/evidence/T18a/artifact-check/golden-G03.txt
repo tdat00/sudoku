@@ -1,0 +1,4 @@
+G03 classic9 nightmare 42: 0.9 s
+G03: matches replay-goldens.js
+replay-goldens.js: 1 of 14 records checked (G03), all match; a partial check is no check of the complete fixture
+IG5-T18a-golden-G03 exit=0 seconds=1.029

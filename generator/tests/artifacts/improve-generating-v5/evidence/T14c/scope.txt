@@ -1,0 +1,2 @@
+scope ok: 8 paths
+GUARD-HEAD (core generator/js generator/tests/suites generator/tests/fixtures player H/manifests H/evidence/T14b H/lib): git diff --stat HEAD empty; git status --porcelain empty

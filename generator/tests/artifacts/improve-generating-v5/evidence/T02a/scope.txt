@@ -1,0 +1,2 @@
+scope ok: 14 paths (allowlist of the task plus tasks/improve-generating-v5/ and docs/improve-generating/evidence/sa-opus/pack-tools/, the pack author's uncommitted edits)
+With the allowlist of the task alone: outside scope: docs/improve-generating/evidence/sa-opus/pack-tools/validate.cjs and tasks/improve-generating-v5/check-list.md (neither touched by the developer); nothing else.

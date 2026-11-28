@@ -445,4 +445,27 @@
       expect(SG.techniques.list().length).toBe(all.length);
     });
   });
+
+  describe('techniques: the two invariants of the B1 stop rule', function () {
+    var D = SG.difficulty;
+
+    it('the ladder is in non-decreasing weight order', function () {
+      var list = SG.techniques.list();
+      var weights = list.map(function (t) { return D.weightOf(t.id); });
+      weights.forEach(function (w, i) {
+        if (i > 0) expect([list[i].id, w >= weights[i - 1]]).toEqual([list[i].id, true]);
+      });
+    });
+
+    it('a step never lowers the score', function () {
+      [{}, { nakedSingle: 3 }, { xWing: 1, nakedPair: 2 }].forEach(function (counts) {
+        var before = D.breakdown(counts, 40).score;
+        SG.techniques.list().forEach(function (t) {
+          var more = Object.assign({}, counts);
+          more[t.id] = (more[t.id] || 0) + 1;
+          expect([t.id, D.breakdown(more, 40).score >= before]).toEqual([t.id, true]);
+        });
+      });
+    });
+  });
 })();

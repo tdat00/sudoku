@@ -1,0 +1,8 @@
+classic9/nightmare 3781267577 fixture undefined B 11d1230b30df10bf NOT-PINNED (seed outside the 20 regression seeds)
+classic9/nightmare 462826589 fixture undefined B 59761445c113a479 NOT-PINNED (seed outside the 20 regression seeds)
+classic9/nightmare 1 fixture af8cc1903dae114c B af8cc1903dae114c MATCH
+diagonalX/nightmare 2 fixture d5c182afdb25e61b B d5c182afdb25e61b MATCH
+killer/hard 3 fixture c48225dfed2eccdb B c48225dfed2eccdb MATCH
+greaterThan/hard 13 fixture 472a41ba1d224cde B 472a41ba1d224cde MATCH
+jigsaw9/master 21 fixture 693948643a17b428 B 693948643a17b428 MATCH
+samurai/easy 5 fixture a6601c579efce54b B a6601c579efce54b MATCH

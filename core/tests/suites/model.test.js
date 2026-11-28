@@ -563,4 +563,70 @@
       expect(SG.classicModel.build(9)).not.toBe(SG.classicModel.build(9));
     });
   });
+
+  describe('model: geometry identity and sign derivation (N6)', function () {
+    var SIGNS = [{ a: 0, b: 1 }, { a: 9, b: 10 }];
+
+    function createLike(base, signs) {
+      return SG.model.create({
+        variantId: base.variantId,
+        digits: base.digits,
+        cellCount: base.cellCount,
+        units: base.units,
+        unitMeta: base.unitMeta,
+        layout: base.layout,
+        cages: base.cages,
+        inequalities: signs,
+        symbols: base.symbols,
+        fixedCells: base.fixedCells
+      });
+    }
+
+    function expectEqualModels(d, c) {
+      expect(Object.keys(d)).toEqual(Object.keys(c));
+      expect(d).toEqual(c);
+    }
+
+    it('withInequalities equals create with the same signs', function () {
+      var base = SG.classicModel.build(9);
+      expectEqualModels(SG.model.withInequalities(base, SIGNS), createLike(base, SIGNS));
+    });
+
+    it('with no signs', function () {
+      var base = SG.classicModel.build(9);
+      expectEqualModels(SG.model.withInequalities(base, []), createLike(base, []));
+    });
+
+    it('shares the geometry arrays', function () {
+      var base = SG.classicModel.build(9);
+      var d = SG.model.withInequalities(base, SIGNS);
+      ['units', 'cellUnits', 'peers', 'unitMeta', 'layout', 'cages', 'symbols', 'fixedCells'].forEach(function (key) {
+        expect(d[key]).toBe(base[key]);
+      });
+    });
+
+    it('one token per created model', function () {
+      var base = SG.classicModel.build(9);
+      var d = SG.model.withInequalities(base, SIGNS);
+      var dd = SG.model.withInequalities(d, []);
+      var other = createLike(base, []);
+      var token = SG.model.geometryOf(base);
+      expect(SG.model.geometryOf(d)).toBe(token);
+      expect(SG.model.geometryOf(dd)).toBe(token);
+      expect(SG.model.geometryOf(other)).not.toBe(token);
+      expect(Object.isFrozen(token)).toBe(true);
+      expect(Object.isFrozen(SG.model.geometryOf(other))).toBe(true);
+    });
+
+    it('frozen', function () {
+      var d = SG.model.withInequalities(SG.classicModel.build(9), SIGNS);
+      expect(Object.isFrozen(d)).toBe(true);
+      expect(Object.isFrozen(d.inequalities)).toBe(true);
+      d.inequalities.forEach(function (q) { expect(Object.isFrozen(q)).toBe(true); });
+    });
+
+    it('refuses a model it did not make', function () {
+      expectCode(function () { SG.model.withInequalities({ units: [] }, []); }, 'model.invalidSpec');
+    });
+  });
 })();

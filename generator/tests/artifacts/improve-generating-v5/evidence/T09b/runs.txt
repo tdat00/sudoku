@@ -1,0 +1,50 @@
+T09b runs (entry commit HEAD d8202ca9 plus the working copy; manifest H/manifests/campaign.json, Q-IG5-6 a)
+
+E0-T09b (locked, Invoke-Dv3Node, from Q:\git\sudoku; bound 260 s each, 1280 s admitted)
+IG5-T09b-e0-1 exit=0 seconds=120.27
+IG5-T09b-e0-2 exit=0 seconds=108.292
+IG5-T09b-e0-3 exit=0 seconds=126.661
+IG5-T09b-e0-4 exit=0 seconds=94.098
+IG5-T09b-e0-5 exit=0 seconds=53.535
+IG5-T09b-e0-6 exit=0 seconds=53.902
+E0-T09b total 556.758 s (6 runs)
+
+E0-T09b-cmp (file-only): exit=0 in 0.6 s; e0.txt: E0 EQUAL 55 keys
+
+H520-T09b (locked, Invoke-Dv3Node, from Q:\git\sudoku\generator; bound 540 s kill, 750 s admitted)
+IG5-T09b-h520-classic4-veryEasy exit=0 seconds=0.623
+IG5-T09b-h520-classic6-veryEasy exit=0 seconds=0.596
+IG5-T09b-h520-classic6-hard exit=0 seconds=3.014
+IG5-T09b-h520-classic9-veryEasy exit=0 seconds=0.633
+IG5-T09b-h520-classic9-easy exit=0 seconds=8.059
+IG5-T09b-h520-classic9-normal exit=0 seconds=10.191
+IG5-T09b-h520-classic9-hard exit=0 seconds=1.126
+IG5-T09b-h520-classic9-expert exit=0 seconds=3.674
+IG5-T09b-h520-classic9-master exit=0 seconds=2.95
+IG5-T09b-h520-classic9-nightmare exit=0 seconds=14.009
+IG5-T09b-h520-mega12-normal exit=0 seconds=0.854
+IG5-T09b-h520-mega16-easy exit=0 seconds=0.886
+IG5-T09b-h520-diagonalX-easy exit=0 seconds=14.713
+IG5-T09b-h520-diagonalX-nightmare exit=0 seconds=31.488
+IG5-T09b-h520-hyper-hard exit=0 seconds=0.974
+IG5-T09b-h520-jigsaw9-normal exit=0 seconds=1.151
+IG5-T09b-h520-jigsaw9-master exit=0 seconds=6.101
+IG5-T09b-h520-killer-easy exit=0 seconds=0.786
+IG5-T09b-h520-killer-hard exit=0 seconds=112.33
+IG5-T09b-h520-greaterThan-normal exit=0 seconds=16.225
+IG5-T09b-h520-greaterThan-hard exit=0 seconds=16.3
+IG5-T09b-h520-samurai-easy exit=0 seconds=10.964
+IG5-T09b-h520-sohei-veryEasy exit=0 seconds=0.778
+IG5-T09b-h520-butterfly-normal exit=0 seconds=5.492
+IG5-T09b-h520-flower-normal exit=0 seconds=5.762
+IG5-T09b-h520-wordoku-normal exit=0 seconds=6.557
+H520-T09b total 276.236 s (26 runs)
+
+H520-T09b-merge (file-only): exit=0 in 0.6 s; h520.txt: all 520 puzzles unchanged
+
+Not locked (quick sets, manifest families QUICK-G-T09b and QUICK-P-T09b; run on the final code)
+QUICK-G-T09b: 8 invocations, all exit=0, seconds 98.9 + 36.7 + 35.3 + 26.8 + 187 + 2.2 + 39.3 + 49.9 = 476.2; 4846 tests, 0 failed (qs-g.txt)
+QUICK-P-T09b: exit=0, 110.2 s; 3002 tests, 0 failed (qs-p.txt)
+QT-G cache,pipeline,history,export,worker,help,ui-contract (development check, qt.txt): exit=0, 120 s; 639 tests, 0 failed
+
+WINDOW-T09b: not run (E0 EQUAL). No setup failure, no retry, no unlisted run.

@@ -1,0 +1,14 @@
+{
+  "variant": "jigsaw9",
+  "sources": {
+    "a": "372112c8",
+    "b": "tree"
+  },
+  "forks": 2480,
+  "models": 310,
+  "equal": true,
+  "firstDifferences": [],
+  "maxRestarts": 15,
+  "maxBacktracks": 61037,
+  "tailForks": 0
+}

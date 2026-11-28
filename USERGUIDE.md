@@ -102,10 +102,14 @@ proof. The same seed with the same options always gives the same puzzle.
 This version changes what a level means and the generation (rating v3), so a link or a history entry made by an older
 version may regenerate a different puzzle, the puzzles an older version cached are dropped once, and the scores already
 stored in the history are not re-rated (what
-changed in the stored data is in the [developer guide](DEVELOPERGUIDE.md#cache-and-pre-generation)). The history
-keeps only the recipe (seed and settings), not the puzzle: an entry that does not say which rating version made
-it, or that was made by an earlier one, carries the note "Made by an earlier version", because selecting it
-generates the recipe again with the current rating model.
+changed in the stored data is in the [developer guide](DEVELOPERGUIDE.md#cache-and-pre-generation)). This version
+also changes how the generator searches (generator version 2), so a link to a seed made before it may give another
+puzzle; puzzles saved in the history since the previous version keep opening as they were saved. The history
+now keeps the puzzles themselves: an entry saved since this version opens exactly the puzzle it saved, without
+generating it again; its replay shows the solution, the structure and the finished puzzle, but not the original
+step-by-step generation record. An entry saved by an older version keeps only its recipe (seed and settings): it
+carries the note "Made by an earlier version", because selecting it generates the puzzle again with the current
+generator and rating model.
 
 ## Generator features
 
@@ -140,16 +144,23 @@ generates the recipe again with the current rating model.
   points and its share of the score, then the empty cells, and a Total equal to the score; the Generation steps
   tab shows the same table for every step, so at the last step its Total is the score of the Summary.
 - **Generated puzzles list** — every puzzle you make is saved in the browser (up to 100, newest first) and shown
-  on the left as "variant" and "level: score, seed"; click one to open it again (the puzzle is generated again
-  from its seed and settings with the current rating model; an entry made by an earlier version, or one that does
-  not record its version, says "Made by an earlier version" and may give a different puzzle), remove one, or clear
-  the list.
+  on the left as "variant" and "level: score, seed";   click one to open it again (a puzzle saved by this version
+    opens as it was saved, without being generated again; an entry saved by an older version is generated again from
+    its seed and settings with the current generator and rating model, says "Made by an earlier version" and may
+    give a different puzzle), remove one, or clear the list.
+- **Time limit** — a puzzle request has 120 seconds, counted from the moment you press Generate (waiting
+  included, also when the page runs without a worker). When the limit is reached and a fully checked puzzle was
+  already found, the best one is shown with the warning "The time limit was reached, so this is the best checked
+  puzzle found so far. Its seed may not give this puzzle again."; it is saved in the list with the note "Returned
+  at the time limit; its seed may not give this puzzle again.", never cached, and its seed is left out of the
+  text export, the Play link and the print. Without such a puzzle the request fails as before.
 - **Bilingual interface** (English / Vietnamese), switched without a reload; every string, including the
   solving techniques and the variant rules, exists in both languages.
 - **Guaranteed result** — exactly one solution (checked by a separate solver), the requested level (a score in its
   band and a technique of that level's tier) or, when it cannot be reached, the best puzzle with a clear notice.
 - **Print / PDF** — the Print dialog prints the puzzles you tick in the saved list (the one on screen is ticked at
-  first), 1, 2 or 4 to a page (4 at first), optionally with their solutions on pages of their own; choose "Save as PDF" in the print dialog to get a PDF file (vector graphics, so the lines stay sharp).
+  first), 1, 2 or 4 to a page (4 at first),   optionally with their solutions on pages of their own; choose "Save as PDF" in the print dialog to get a PDF file (vector graphics, so the lines stay sharp). A puzzle of the saved list is printed or exported as it
+  was saved; only an entry saved by an older version is generated again first.
 - **Text export** — the **Export** button next to **Print** shows the puzzles you tick in the saved list as readable text (`#1,Classic Sudoku 9x9,Hard,<seed>` then one grid row per line, `.` for empty cells) with a Copy
   button, to copy into a file or another tool.
 - **Play in Sudoku Player** — the **Play** button next to **Print** hands every puzzle of the saved list, with the
@@ -172,14 +183,14 @@ The variants (`id` is the value of the URL parameter `v`):
 | `classic6` | Classic Sudoku 6×6 | 6 | 36 | veryEasy, hard |
 | `classic9` | Classic Sudoku 9×9 | 9 | 81 | veryEasy–nightmare |
 | `mega12` | Mega Sudoku 12×12 | 12 | 144 | veryEasy–nightmare, hell2 |
-| `mega16` | Monster Sudoku 16×16 | 16 | 256 | veryEasy–hard, master, hell2 |
+| `mega16` | Monster Sudoku 16×16 | 16 | 256 | veryEasy–hard, master–nightmare, hell2 |
 | `diagonalX` | Diagonal Sudoku (X) | 9 | 81 | veryEasy, normal–hard, master–nightmare, hell2 |
 | `hyper` | Hyper Sudoku (Windoku) | 9 | 81 | veryEasy, normal–hard, master–nightmare, hell2 |
-| `jigsaw9` | Jigsaw Sudoku | 9 | 81 | veryEasy–hard, master, hell2 |
+| `jigsaw9` | Jigsaw Sudoku | 9 | 81 | veryEasy–hard, master–nightmare, hell2 |
 | `killer` | Killer Sudoku | 9 | 81 | veryEasy–normal |
-| `greaterThan` | Greater-Than Sudoku | 9 | 81 | veryEasy–easy, hard, master, hell2 |
-| `samurai` | Samurai Sudoku | 9 | 369 | veryEasy, normal–master |
-| `sohei` | Sohei Sudoku | 9 | 288 | veryEasy, normal–master, hell2 |
+| `greaterThan` | Greater-Than Sudoku | 9 | 81 | veryEasy–master, hell2 |
+| `samurai` | Samurai Sudoku | 9 | 369 | veryEasy, normal–master, hell2 |
+| `sohei` | Sohei Sudoku | 9 | 288 | veryEasy, normal–nightmare, hell2 |
 | `butterfly` | Butterfly Sudoku | 9 | 144 | veryEasy, normal–nightmare, hell2 |
 | `flower` | Flower Sudoku | 9 | 189 | veryEasy, normal–hard, master, hell2 |
 | `wordoku` | Wordoku | 9 | 81 | veryEasy–easy, hard–nightmare |
@@ -231,14 +242,15 @@ included.
 `?v=classic9&d=master&seed=42&lang=vi&auto=1` always gives the same puzzle. The **Maximum attempts** option
 (Advanced options) is the same number as `attempts`. Until you type one it follows the board you choose; a number
 you type is kept for every board, in the address bar and after a reload, and emptying the field makes it follow the
-board again. A puzzle that is opened again from the history list, rebuilt from a cached copy or exported again is
-generated with the number it was made with, so an older puzzle of a large board made with 8 attempts is made with 8
+board again. A puzzle that is generated again from an older history entry (to open, print or export it) or rebuilt from a
+cached copy is generated with the number it was made with, so an older puzzle of a large board made with 8 attempts is made with 8
 again, and the field then shows that number as your own. Settings saved by an older version that hold 8 are read as
 the default, because they cannot be told from a deliberately chosen 8; entering 8 again makes it an explicit choice,
 kept for every board. Settings are also kept in the
 browser's `localStorage`, never sent anywhere: `sg.prefs.v1` (language, theme, text size, reduced motion, the
 colour-blind symbol), `sg.lastConfig.v1` (the last options), `sg.cache.v1` (up to 20 recently generated puzzles,
-so that the same puzzle opens at once), `sg.history.v1` (the list of generated puzzles on the left, up to 100). A
+so that the same puzzle opens at once), `sg.history.v2` (the list of generated puzzles on the left, up to 100; a
+list an older version kept under `sg.history.v1` is read once and left as it was). A
 link that names a puzzle parameter wins over the stored options. If storage is blocked, the page keeps everything
 in memory for the session.
 
@@ -255,7 +267,8 @@ variants, English / Vietnamese, themes and accessibility.
 readable text of the **Export** box, packs that text into one token and opens the player (next to the generator
 on the same site) in a new tab, at `…/player/index.html#puzzle=<token>&active=<n>`. `active` is the number of the
 puzzle that was on screen: the player puts exactly that one on its board and lists all the others. Puzzles that
-are not at hand are generated again from their seed first (a small dialog shows the progress and ends with an
+are not at hand are taken from the history as they were saved, and only an entry saved by an older version is
+generated again from its seed first (a small dialog shows the progress and ends with an
 **Open the player** button). The token is in the URL **fragment** (after the `#`), which a browser never sends to
 a server, so nothing is uploaded. Because it is compressed text, a hundred puzzles fit in a link of a few tens of
 kB; when the link is longer than about 100 kB a toast warns that some apps and servers cut long links.
@@ -274,6 +287,9 @@ The format of the link, and how to point the button at another copy of the playe
   to press **Prepare score tables** (nothing is calculated before, and the replay controls stay off until the
   tables are ready), and the page may stop responding briefly while it works; the finished puzzle and the Summary
   tab are usable before that.
+- **The time limit without a worker** (a page opened from a file): a long piece of work, such as one complete
+  grid or one rating, cannot be cut, so the limit takes effect after 120 seconds, at the next safe boundary, when
+  that piece ends.
 - **No real screen-reader run.** Keyboard operation, ARIA roles and live announcements are implemented and
   checked in a headless browser, but no one has listened to them with a screen reader yet.
 - **The difficulty is an estimate**: the weights of the techniques and the score bands of the levels were chosen
@@ -282,24 +298,26 @@ The format of the link, and how to point the button at another copy of the playe
   symmetry with a very high level) returns the closest puzzle with a notice instead of the exact level.
 - **Large boards stop sooner**: a request for a large board tries fewer grids by default (4 for Mega 12×12 and
   Butterfly, 2 for Flower, Sohei, Samurai and Monster 16×16, against 8 for the others), because one attempt on
-  such a board can take from several seconds to about a minute and the page stops a generation after 120 seconds.
-  When none of those grids reaches the requested level exactly you get the closest puzzle with a notice: it is
+  such a board can take from several seconds to about a minute and the page stops a generation after 120 seconds
+  (see **Time limit** above). When none of those grids reaches the requested level exactly you get the closest puzzle with a notice: it is
   valid and has one solution, but its level can differ, most often on the hardest levels. Which levels a large board
   offers is decided by the qualification, not by this default; you can raise the number in the advanced options at
   the price of longer waits.
-- **Not every level is offered everywhere**: only the levels in the table above, 79 of the 135 combinations of
+- **Not every level is offered everywhere**: only the levels in the table above, 85 of the 135 combinations of
   variant and level. Classic 4×4 offers only very easy and Classic 6×6 very easy and hard; Killer offers very easy
   to normal, and no variant offers all nine levels. A level is offered only when it passed the qualification
   ([docs/difficulty-rating/qualification.md](docs/difficulty-rating/qualification.md)); Killer hard and expert are
   also withheld on purpose (decision S-OD7) until a later calibration, whatever a new qualification says. A stored
   setting or a link that names a level its variant no longer offers is moved to the nearest one it offers (the
   easier on a tie), and the page says so.
-- **The hardest levels are the slowest**: of the 79 offered levels, 49 have a 95th percentile under one second.
-  The slowest are the hell levels and nightmare of the large boards: Sohei hell 2 (95th percentile 27 s), Monster
-  16×16 hell 2 (25 s), Butterfly nightmare (16 s) and hell 2 (11 s), then Mega 12×12 hell 2, Flower hell 2,
-  Greater-Than hell 2 and Hyper nightmare (8.5 to 9.5 s). Single requests took up to 67 s (Samurai master); the
-  page stops a generation after 120 seconds. These times come from the final qualification, which ran on a busy
-  machine (not strict-quiet); qualification.md lists all of them.
+- **The hardest levels are the slowest**: of the 85 offered levels, 49 have a 95th percentile under one second.
+  The slowest are the hell levels and nightmare of the large boards: Sohei nightmare (95th percentile 29.5 s),
+  Samurai hell 2 (22.0 s), Monster 16×16 hell 2 (21.6 s) and nightmare (16.5 s), Sohei hell 2 (15.1 s), Butterfly
+  nightmare (11.5 s) and hell 2 (11.0 s), then Mega 12×12 hell 2, Flower hell 2 and Greater-Than hell 2 (8.1 to
+  8.7 s). Single requests took up to 36.5 s (Sohei nightmare); the page stops a generation after 120 seconds (see
+  **Time limit** above). These times come from the latest qualification, and qualification.md lists all of them.
+  No host-load screen was recorded for this qualification; these are not strict-quiet timing evidence or
+  guarantees for another run or device.
 - **Wordoku in Vietnamese**: nine-letter words with nine different letters are rare in Vietnamese, so the
   list is short; when it is too short the English list is used and a notice says so.
 - **Settings**: the switch that turns background pre-generation off is not remembered between visits.

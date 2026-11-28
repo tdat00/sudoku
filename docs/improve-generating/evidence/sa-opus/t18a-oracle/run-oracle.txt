@@ -1,0 +1,13 @@
+Command (from Q:\git\sudoku\generator, 2026-11-28, HEAD 32866322 plus the uncommitted T18a tree of agent 8e2a05dd):
+  node ../docs/improve-generating/evidence/sa-opus/t18a-oracle/run-oracle.cjs
+
+block lines 33, over 110 characters: 0
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   digger-target-b1: 75 passed  (2.13 s)
+
+Suites: 1
+Tests:  75 total, 75 passed, 0 failed, 0 skipped
+Time:   2.13 s running tests, 2.23 s total
+B1 stops solved again without the hooks: 114

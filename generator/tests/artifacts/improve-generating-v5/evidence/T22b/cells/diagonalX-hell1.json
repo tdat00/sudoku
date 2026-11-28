@@ -1,0 +1,38 @@
+{
+  "protocol": "docs/difficulty-rating/report-detailed.md section 6",
+  "seedBase": 20260601,
+  "machine": {"cpu":"AMD EPYC 7763 64-Core Processor","logicalProcessors":16,"memoryGb":64,"platform":"win32 10.0.26300","node":"v26.13.0","jobs":4},
+  "engine": {"sources":"4400c6feff29f8f7","commit":"709fe3f9","dirty":true},
+  "qualifierHash": "c0ef0d25f28518692bdccbde547814daf74f5834d35f9e117108d6321876fd77",
+  "acceptance": "canonical-required-tier",
+  "ratingVersion": 3,
+  "probe": 0,
+  "earlyStop": true,
+  "guardMs": 120000,
+  "attemptPolicy": {"function":"SG.digger.defaultMaxAttempts","explicitMaxAttempts":false,"sources":{"js/engine/digger.js":"fb72b3fe072d183dc0e81b956fccb7711a4b64537c1496d1d65c8cae958813ee","js/engine/pipeline.js":"a996cb9532b682878320311031332a7265735a7e9d94a3d7e934e60431fec355","js/variants/registry.js":"967402f0e9e2a8e6a5b9743eae93f8304798ac9a96d24c62e6093cdf1f3f241c"}},
+  "started": "2026-11-28T11:10:51.870Z",
+  "finished": "2026-11-28T11:13:59.120Z",
+  "seconds": 187,
+  "cells": [
+    {
+      "variant": "diagonalX",
+      "level": "hell1",
+      "cellCount": 81,
+      "budget": 10000,
+      "attempts": 8,
+      "summary": {"n":9,"hits":0,"rate":0,"p50":66474.5906,"p95":71185.659,"max":71185.659,"verdict":"hidden","stopped":"time","errors":0,"approximate":9,"invalid":0},
+      "requests": [
+        {"key":"diagonalX/hell1","index":0,"seed":1428002575,"hit":false,"ms":71121.2052,"achieved":"hell1","score":3024,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"diagonalX/hell1","index":1,"seed":1411224956,"hit":false,"ms":67352.6061,"achieved":"hell1","score":2936,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"diagonalX/hell1","index":2,"seed":1461557813,"hit":false,"ms":69165.9576,"achieved":"hell1","score":2611,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"diagonalX/hell1","index":3,"seed":1444780194,"hit":false,"ms":66474.5906,"achieved":"hell1","score":3588,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"diagonalX/hell1","index":4,"seed":1360892099,"hit":false,"ms":63524.2214,"achieved":"hell1","score":2508,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"diagonalX/hell1","index":5,"seed":1344114480,"hit":false,"ms":63912.9793,"achieved":"hell1","score":3378,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"diagonalX/hell1","index":6,"seed":1394447337,"hit":false,"ms":65143.7267,"achieved":"hell1","score":3511,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"diagonalX/hell1","index":7,"seed":1377669718,"hit":false,"ms":71185.659,"achieved":"hell1","score":3128,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"diagonalX/hell1","index":8,"seed":1562223527,"hit":false,"ms":56719.9801,"achieved":"hell1","score":3531,"solved":true,"approximate":true,"exact":false,"valid":true}
+      ]
+    }
+  ],
+  "support": {"diagonalX":[]}
+}

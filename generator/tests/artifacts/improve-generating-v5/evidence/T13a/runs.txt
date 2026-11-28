@@ -1,0 +1,11 @@
+T13a runs (entry commit 6d039e5a9c3361bde070056f380108d4f198db66; the lock helper's lines as printed)
+
+Note: the lock helper prints its line with Write-Host and the child inherits stdout, so `| Tee-Object -Append`
+captured nothing; the lines below are copied from the console output of each call, in order.
+
+[SELFTEST-T13a, file-only, not locked] node generator/tests/artifacts/improve-generating-v5/selftest.cjs --part=e: exit=0 seconds=3.765 (selftest.txt)
+IG5-T13a-admit-1 exit=0 seconds=106.103
+IG5-T13a-admit-2 exit=0 seconds=35.708
+[ADMIT-T13a-stat, file-only, not locked] node generator/tests/artifacts/improve-generating-v5/tools/admission.cjs --in=generator/tests/artifacts/improve-generating-v5/evidence/T13a: exit=0 seconds=0.092 (admission.txt)
+
+Locked seconds used: 141.811 of 950 admitted for ADMIT-T13a (no setup failure, no retry).

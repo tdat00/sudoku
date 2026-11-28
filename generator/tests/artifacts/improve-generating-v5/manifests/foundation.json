@@ -1,0 +1,128 @@
+{
+  "schema": "ig5-manifest-2",
+  "kind": "foundation",
+  "base": "372112c8",
+  "commandCeilingSeconds": 540,
+  "families": [
+    {
+      "id": "F1a", "task": "T02a", "what": "Self-test of the loader, probes, instrumentation and recorder (part a)",
+      "locked": false, "cwd": "Q:\\git\\sudoku", "conditional": null,
+      "invocations": [
+        { "argv": ["generator/tests/artifacts/improve-generating-v5/selftest.cjs", "--part=a"], "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02a/selftest.txt", "exitCodes": [0] }
+      ],
+      "outputPattern": "selftest a ok", "measuredUnitSeconds": null, "boundSecondsPerInvocation": 120, "aggregateBoundSeconds": 120
+    },
+    {
+      "id": "F1b", "task": "T02b", "what": "Self-test of the comparator and the pinned check (part b)",
+      "locked": false, "cwd": "Q:\\git\\sudoku", "conditional": null,
+      "invocations": [
+        { "argv": ["generator/tests/artifacts/improve-generating-v5/selftest.cjs", "--part=b"], "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02b/selftest.txt", "exitCodes": [0] }
+      ],
+      "outputPattern": "selftest b ok", "measuredUnitSeconds": null, "boundSecondsPerInvocation": 120, "aggregateBoundSeconds": 120
+    },
+    {
+      "id": "F1c", "task": "T02c", "what": "Self-test of the timing and census modes (part c)",
+      "locked": false, "cwd": "Q:\\git\\sudoku", "conditional": null,
+      "invocations": [
+        { "argv": ["generator/tests/artifacts/improve-generating-v5/selftest.cjs", "--part=c"], "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02c/selftest.txt", "exitCodes": [0] }
+      ],
+      "outputPattern": "selftest c ok", "measuredUnitSeconds": null, "boundSecondsPerInvocation": 120, "aggregateBoundSeconds": 120
+    },
+    {
+      "id": "F2", "task": "T02b", "what": "Frozen e0 baseline of the correctness corpus at 372112c8, six shards",
+      "locked": true, "cwd": "Q:\\git\\sudoku", "conditional": null,
+      "invocations": [
+        { "label": "IG5-T02b-e0-1", "argv": ["generator/tests/artifacts/improve-generating-v5/record.cjs", "--mode=e0", "--source=372112c8", "--shard=1/6", "--out=generator/tests/artifacts/improve-generating-v5/baseline/e0/e0-1.json"], "allowExit1": false, "out": "generator/tests/artifacts/improve-generating-v5/baseline/e0/e0-1.json", "exitCodes": [0] },
+        { "label": "IG5-T02b-e0-2", "argv": ["generator/tests/artifacts/improve-generating-v5/record.cjs", "--mode=e0", "--source=372112c8", "--shard=2/6", "--out=generator/tests/artifacts/improve-generating-v5/baseline/e0/e0-2.json"], "allowExit1": false, "out": "generator/tests/artifacts/improve-generating-v5/baseline/e0/e0-2.json", "exitCodes": [0] },
+        { "label": "IG5-T02b-e0-3", "argv": ["generator/tests/artifacts/improve-generating-v5/record.cjs", "--mode=e0", "--source=372112c8", "--shard=3/6", "--out=generator/tests/artifacts/improve-generating-v5/baseline/e0/e0-3.json"], "allowExit1": false, "out": "generator/tests/artifacts/improve-generating-v5/baseline/e0/e0-3.json", "exitCodes": [0] },
+        { "label": "IG5-T02b-e0-4", "argv": ["generator/tests/artifacts/improve-generating-v5/record.cjs", "--mode=e0", "--source=372112c8", "--shard=4/6", "--out=generator/tests/artifacts/improve-generating-v5/baseline/e0/e0-4.json"], "allowExit1": false, "out": "generator/tests/artifacts/improve-generating-v5/baseline/e0/e0-4.json", "exitCodes": [0] },
+        { "label": "IG5-T02b-e0-5", "argv": ["generator/tests/artifacts/improve-generating-v5/record.cjs", "--mode=e0", "--source=372112c8", "--shard=5/6", "--out=generator/tests/artifacts/improve-generating-v5/baseline/e0/e0-5.json"], "allowExit1": false, "out": "generator/tests/artifacts/improve-generating-v5/baseline/e0/e0-5.json", "exitCodes": [0] },
+        { "label": "IG5-T02b-e0-6", "argv": ["generator/tests/artifacts/improve-generating-v5/record.cjs", "--mode=e0", "--source=372112c8", "--shard=6/6", "--out=generator/tests/artifacts/improve-generating-v5/baseline/e0/e0-6.json"], "allowExit1": false, "out": "generator/tests/artifacts/improve-generating-v5/baseline/e0/e0-6.json", "exitCodes": [0] }
+      ],
+      "outputPattern": "exit=0", "measuredUnitSeconds": null, "boundSecondsPerInvocation": 540, "aggregateBoundSeconds": 2700
+    },
+    {
+      "id": "F3", "task": "T02b", "what": "Native-instrumentation e0 records of the working tree, six shards (parity against F2)",
+      "locked": true, "cwd": "Q:\\git\\sudoku", "conditional": null,
+      "invocations": [
+        { "label": "IG5-T02b-native-1", "argv": ["generator/tests/artifacts/improve-generating-v5/record.cjs", "--mode=e0", "--source=tree", "--instrument=native", "--shard=1/6", "--out=generator/tests/artifacts/improve-generating-v5/evidence/T02b/native/native-1.json"], "allowExit1": false, "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02b/native/native-1.json", "exitCodes": [0] },
+        { "label": "IG5-T02b-native-2", "argv": ["generator/tests/artifacts/improve-generating-v5/record.cjs", "--mode=e0", "--source=tree", "--instrument=native", "--shard=2/6", "--out=generator/tests/artifacts/improve-generating-v5/evidence/T02b/native/native-2.json"], "allowExit1": false, "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02b/native/native-2.json", "exitCodes": [0] },
+        { "label": "IG5-T02b-native-3", "argv": ["generator/tests/artifacts/improve-generating-v5/record.cjs", "--mode=e0", "--source=tree", "--instrument=native", "--shard=3/6", "--out=generator/tests/artifacts/improve-generating-v5/evidence/T02b/native/native-3.json"], "allowExit1": false, "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02b/native/native-3.json", "exitCodes": [0] },
+        { "label": "IG5-T02b-native-4", "argv": ["generator/tests/artifacts/improve-generating-v5/record.cjs", "--mode=e0", "--source=tree", "--instrument=native", "--shard=4/6", "--out=generator/tests/artifacts/improve-generating-v5/evidence/T02b/native/native-4.json"], "allowExit1": false, "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02b/native/native-4.json", "exitCodes": [0] },
+        { "label": "IG5-T02b-native-5", "argv": ["generator/tests/artifacts/improve-generating-v5/record.cjs", "--mode=e0", "--source=tree", "--instrument=native", "--shard=5/6", "--out=generator/tests/artifacts/improve-generating-v5/evidence/T02b/native/native-5.json"], "allowExit1": false, "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02b/native/native-5.json", "exitCodes": [0] },
+        { "label": "IG5-T02b-native-6", "argv": ["generator/tests/artifacts/improve-generating-v5/record.cjs", "--mode=e0", "--source=tree", "--instrument=native", "--shard=6/6", "--out=generator/tests/artifacts/improve-generating-v5/evidence/T02b/native/native-6.json"], "allowExit1": false, "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02b/native/native-6.json", "exitCodes": [0] }
+      ],
+      "outputPattern": "exit=0", "measuredUnitSeconds": null, "boundSecondsPerInvocation": 540, "aggregateBoundSeconds": 2700
+    },
+    {
+      "id": "F3v", "task": "T02b", "what": "File-only: no-op comparison of native against baseline, and the pinned check",
+      "locked": false, "cwd": "Q:\\git\\sudoku", "conditional": null,
+      "invocations": [
+        { "argv": ["generator/tests/artifacts/improve-generating-v5/compare.cjs", "--mode=noop", "--a=generator/tests/artifacts/improve-generating-v5/evidence/T02b/native", "--b=generator/tests/artifacts/improve-generating-v5/baseline/e0", "--population=generator/tests/artifacts/improve-generating-v5/manifests/corpus.json"], "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02b/noop.txt", "exitCodes": [0] },
+        { "argv": ["generator/tests/artifacts/improve-generating-v5/tools/check-pinned.cjs", "--in=generator/tests/artifacts/improve-generating-v5/baseline/e0"], "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02b/pinned.txt", "exitCodes": [0] }
+      ],
+      "outputPattern": "NOOP EQUAL; PINNED MATCH", "measuredUnitSeconds": null, "boundSecondsPerInvocation": 120, "aggregateBoundSeconds": 240
+    },
+    {
+      "id": "F4", "task": "T02c", "what": "Smoke block of the plain timing mode (one ABBA block pair of classic9 Nightmare)",
+      "locked": true, "cwd": "Q:\\git\\sudoku", "conditional": null,
+      "invocations": [
+        { "label": "IG5-T02c-smoke", "argv": ["generator/tests/artifacts/improve-generating-v5/plain.cjs", "--kernel=SMOKE", "--block=classic9/nightmare:1-2", "--reference=372112c8", "--out=generator/tests/artifacts/improve-generating-v5/evidence/T02c/smoke.jsonl"], "allowExit1": false, "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02c/smoke.jsonl", "exitCodes": [0] }
+      ],
+      "outputPattern": "exit=0", "measuredUnitSeconds": null, "boundSecondsPerInvocation": 300, "aggregateBoundSeconds": 300
+    },
+    {
+      "id": "F4v", "task": "T02c", "what": "File-only: statistics of the smoke block",
+      "locked": false, "cwd": "Q:\\git\\sudoku", "conditional": null,
+      "invocations": [
+        { "argv": ["generator/tests/artifacts/improve-generating-v5/stats.cjs", "--kernel=SMOKE", "--in=generator/tests/artifacts/improve-generating-v5/evidence/T02c"], "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02c/stats-smoke.txt", "exitCodes": [0] }
+      ],
+      "outputPattern": "SMOKE OK", "measuredUnitSeconds": null, "boundSecondsPerInvocation": 60, "aggregateBoundSeconds": 60
+    },
+    {
+      "id": "F5", "task": "T02c", "what": "Census of jigsaw9 and samurai: reference against the working tree",
+      "locked": true, "cwd": "Q:\\git\\sudoku", "conditional": null,
+      "invocations": [
+        { "label": "IG5-T02c-census-jigsaw9", "argv": ["generator/tests/artifacts/improve-generating-v5/census.cjs", "--variant=jigsaw9", "--a=372112c8", "--b=tree", "--out=generator/tests/artifacts/improve-generating-v5/evidence/T02c/census-jigsaw9.json"], "allowExit1": false, "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02c/census-jigsaw9.json", "exitCodes": [0] },
+        { "label": "IG5-T02c-census-samurai", "argv": ["generator/tests/artifacts/improve-generating-v5/census.cjs", "--variant=samurai", "--a=372112c8", "--b=tree", "--out=generator/tests/artifacts/improve-generating-v5/evidence/T02c/census-samurai.json"], "allowExit1": false, "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02c/census-samurai.json", "exitCodes": [0] }
+      ],
+      "outputPattern": "CENSUS EQUAL", "measuredUnitSeconds": null, "boundSecondsPerInvocation": 540, "aggregateBoundSeconds": 1080
+    },
+    {
+      "id": "F6", "task": "T03a", "what": "Boundary mode: prepare the cases, the self comparison and the known-bad candidate (exit 1 expected)",
+      "locked": true, "cwd": "Q:\\git\\sudoku", "conditional": null,
+      "invocations": [
+        { "label": "IG5-T03a-prepare", "argv": ["generator/tests/artifacts/improve-generating-v5/boundary.cjs", "--prepare", "--reference=372112c8"], "allowExit1": false, "out": "generator/tests/artifacts/improve-generating-v5/manifests/boundary-positions.json; generator/tests/artifacts/improve-generating-v5/manifests/boundary-cases.json; generator/tests/artifacts/improve-generating-v5/evidence/T03a/projection.json", "exitCodes": [0] },
+        { "label": "IG5-T03a-bnd-self", "argv": ["generator/tests/artifacts/improve-generating-v5/boundary.cjs", "--families=all", "--reference=372112c8", "--out=generator/tests/artifacts/improve-generating-v5/evidence/T03a/boundary-self.json"], "allowExit1": false, "out": "generator/tests/artifacts/improve-generating-v5/evidence/T03a/boundary-self.json", "exitCodes": [0] },
+        { "label": "IG5-T03a-bnd-bad", "argv": ["generator/tests/artifacts/improve-generating-v5/boundary.cjs", "--families=chain", "--reference=372112c8", "--candidate-patch=generator/tests/artifacts/improve-generating-v5/known-bad/n4-count-only.cjs", "--out=generator/tests/artifacts/improve-generating-v5/evidence/T03a/boundary-known-bad.json"], "allowExit1": true, "out": "generator/tests/artifacts/improve-generating-v5/evidence/T03a/boundary-known-bad.json", "exitCodes": [1] }
+      ],
+      "outputPattern": "exit=0; BOUNDARY EQUAL; BOUNDARY DIFFER", "measuredUnitSeconds": null, "boundSecondsPerInvocation": 540, "aggregateBoundSeconds": 1620
+    },
+    {
+      "id": "F7", "task": "T03a", "what": "File-only: boundary case validation and self-test part d",
+      "locked": false, "cwd": "Q:\\git\\sudoku", "conditional": null,
+      "invocations": [
+        { "argv": ["generator/tests/artifacts/improve-generating-v5/boundary.cjs", "--validate"], "out": "generator/tests/artifacts/improve-generating-v5/evidence/T03a/validate.txt", "exitCodes": [0] },
+        { "argv": ["generator/tests/artifacts/improve-generating-v5/selftest.cjs", "--part=d"], "out": "generator/tests/artifacts/improve-generating-v5/evidence/T03a/selftest.txt", "exitCodes": [0] }
+      ],
+      "outputPattern": "cases ok; selftest d ok", "measuredUnitSeconds": null, "boundSecondsPerInvocation": 60, "aggregateBoundSeconds": 120
+    },
+    {
+      "id": "FV", "task": "orchestrator", "what": "File-only verification by the orchestrator of the self-tests, comparisons, statistics and boundary validation; never a locked command",
+      "locked": false, "cwd": "Q:\\git\\sudoku", "conditional": null,
+      "invocations": [
+        { "argv": ["generator/tests/artifacts/improve-generating-v5/selftest.cjs", "--part=a"], "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02a/verify-selftest.txt", "exitCodes": [0] },
+        { "argv": ["generator/tests/artifacts/improve-generating-v5/selftest.cjs", "--part=b"], "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02b/verify-selftest.txt", "exitCodes": [0] },
+        { "argv": ["generator/tests/artifacts/improve-generating-v5/selftest.cjs", "--part=c"], "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02c/verify-selftest.txt", "exitCodes": [0] },
+        { "argv": ["generator/tests/artifacts/improve-generating-v5/selftest.cjs", "--part=d"], "out": "generator/tests/artifacts/improve-generating-v5/evidence/T03a/verify-selftest.txt", "exitCodes": [0] },
+        { "argv": ["generator/tests/artifacts/improve-generating-v5/compare.cjs", "--mode=noop", "--a=generator/tests/artifacts/improve-generating-v5/evidence/T02b/native", "--b=generator/tests/artifacts/improve-generating-v5/baseline/e0", "--population=generator/tests/artifacts/improve-generating-v5/manifests/corpus.json"], "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02b/verify-compare.txt", "exitCodes": [0] },
+        { "argv": ["generator/tests/artifacts/improve-generating-v5/tools/check-pinned.cjs", "--in=generator/tests/artifacts/improve-generating-v5/baseline/e0"], "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02b/verify-check-pinned.txt", "exitCodes": [0] },
+        { "argv": ["generator/tests/artifacts/improve-generating-v5/stats.cjs", "--kernel=SMOKE", "--in=generator/tests/artifacts/improve-generating-v5/evidence/T02c"], "out": "generator/tests/artifacts/improve-generating-v5/evidence/T02c/verify-stats.txt", "exitCodes": [0] },
+        { "argv": ["generator/tests/artifacts/improve-generating-v5/boundary.cjs", "--validate"], "out": "generator/tests/artifacts/improve-generating-v5/evidence/T03a/verify-boundary.txt", "exitCodes": [0] }
+      ],
+      "outputPattern": "selftest a ok; selftest b ok; selftest c ok; selftest d ok; NOOP EQUAL; PINNED MATCH; SMOKE OK; cases ok", "measuredUnitSeconds": null, "boundSecondsPerInvocation": 120, "aggregateBoundSeconds": 840
+    }
+  ],
+  "totalBoundSeconds": 10020,
+  "approval": { "by": "owner (Discord ai-ws-2, message 1575736039606190083)", "date": "2026-11-27T11:52:27+07:00", "source": "Q-IG5-5 a" }
+}

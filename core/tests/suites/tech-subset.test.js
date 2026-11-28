@@ -3084,6 +3084,96 @@
       });
     });
 
+    describe('law of leftovers: the planned walk equals the reference (N2)', function () {
+      var JT = SG.fixtures.jigsawTechniques;
+
+      /** One call of `finder`: { text: JSON of the result, records: the observer's, checks: ctx.check() calls }. */
+      function measured(finder, model, state, opts, completeUnits) {
+        var checks = 0;
+        var records = [];
+        var ctx = SG.techniques.createContext(model, {
+          budget: { check: function () { checks++; } },
+          onPatternWork: function (r) { records.push(r); }
+        });
+        if (completeUnits) ctx = Object.assign({}, ctx, { completeUnits: completeUnits });
+        var result = finder(model, state, ctx, opts);
+        return { result: result, text: JSON.stringify(result), records: records, checks: checks };
+      }
+
+      function pair(fixture, opts, completeUnits) {
+        var model = JT.modelOf(fixture);
+        var state = JT.stateOf(fixture);
+        return {
+          planned: measured(LO.find, model, state, opts, completeUnits),
+          reference: measured(LO.findReference, model, state, opts, completeUnits)
+        };
+      }
+
+      it('planned and reference agree on every Jigsaw fixture', function () {
+        var all = JT.byId.lawOfLeftovers.positive
+          .concat(JT.byId.lawOfLeftovers.negative, JT.supplements.lawOfLeftovers);
+        expect(all.length).toBeGreaterThan(10);
+        all.forEach(function (fixture) {
+          var both = pair(fixture);
+          expect([fixture.name, both.planned.text]).toEqual([fixture.name, both.reference.text]);
+          expect([fixture.name, both.planned.records]).toEqual([fixture.name, both.reference.records]);
+          expect([fixture.name, both.planned.checks]).toEqual([fixture.name, both.reference.checks]);
+          expect(both.reference.records).toHaveLength(1);
+        });
+      });
+
+      it('the same at every work limit around the end', function () {
+        var fixture = JT.byId.lawOfLeftovers.positive[0];
+        var W = pair(fixture).reference.records[0].work;
+        expect(W).toBeGreaterThan(1);
+        [0, 1, W - 1, W, W + 1].forEach(function (limit) {
+          var both = pair(fixture, { workLimit: limit });
+          expect([limit, both.planned.text]).toEqual([limit, both.reference.text]);
+          expect([limit, both.planned.records]).toEqual([limit, both.reference.records]);
+          expect([limit, both.planned.checks]).toEqual([limit, both.reference.checks]);
+        });
+        expect(pair(fixture, { workLimit: W - 1 }).reference.records[0].capHit).toBe('work');
+      });
+
+      it('a changed complete-unit table gets its own plan', function () {
+        var fixture = JT.byId.lawOfLeftovers.positive[0];
+        var model = JT.modelOf(fixture);
+        var normal = SG.techniques.createContext(model, {}).completeUnits;
+        var copy = Uint8Array.from(normal);
+        var region = model.unitMeta.findIndex(function (meta) { return meta.kind === 'region'; });
+        copy[region] = 0;
+        [undefined, copy, undefined].forEach(function (table) {
+          var both = pair(fixture, undefined, table);
+          expect(both.planned.text).toEqual(both.reference.text);
+          expect(both.planned.records).toEqual(both.reference.records);
+          expect(both.planned.checks).toBe(both.reference.checks);
+        });
+        expect(pair(fixture, undefined, copy).reference.records)
+          .not.toEqual(pair(fixture).reference.records);
+      });
+
+      it('a Finding never shares plan data', function () {
+        var fixture = JT.byId.lawOfLeftovers.positive[0];
+        var model = JT.modelOf(fixture);
+        var state = JT.stateOf(fixture);
+        var first = measured(LO.find, model, state).result;
+        expect(first).not.toBeNull();
+        var kept = JSON.stringify(first);
+        first.cells.push(99);
+        first.eliminations.length = 0;
+        first.i18nArgs.lines.push('X');
+        expect(measured(LO.find, model, state).text).toBe(kept);
+      });
+
+      it('out of scope costs nothing', function () {
+        var model = SG.classicModel.build(9);
+        var out = measured(LO.find, model, SG.model.initState(model));
+        expect(out.result).toBeNull();
+        expect(out.records).toHaveLength(1);
+        expect(out.records[0].work).toBe(0);
+      });
+    });
+
     // LEFTOVER-TESTS-END
   })();
 })();

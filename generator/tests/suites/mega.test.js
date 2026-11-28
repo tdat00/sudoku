@@ -30,7 +30,7 @@
   /** The levels each board offers after the final qualification (docs/difficulty-rating/qualification.md). */
   var PUBLISHED = {
     mega12: ['veryEasy', 'easy', 'normal', 'hard', 'expert', 'master', 'nightmare', 'hell2'],
-    mega16: ['veryEasy', 'easy', 'normal', 'hard', 'master', 'hell2']
+    mega16: ['veryEasy', 'easy', 'normal', 'hard', 'master', 'nightmare', 'hell2']
   };
   /** The levels the puzzle tests sample: fixed requests, some of which qualification now hides (MS18c). */
   var LEVELS = ['veryEasy', 'easy', 'normal', 'hard', 'nightmare', 'hell1'];

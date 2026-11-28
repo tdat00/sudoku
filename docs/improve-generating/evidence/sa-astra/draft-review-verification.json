@@ -1,0 +1,24 @@
+{
+  "fileOnly": true,
+  "draftsUnchanged": true,
+  "findings": 10,
+  "blocking": 7,
+  "nonblocking": 3,
+  "manifest": [
+    {
+      "file": "docs\\improve-generating\\sa-astra\\round-1-draft-review.md",
+      "bytes": 35525,
+      "sha256": "cf533be7c3dd3cd141132bd2815c9a1b8b644b02271fa2d92ccf27d7eaeef0dd"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\draft-review-checks.cjs",
+      "bytes": 4937,
+      "sha256": "e0ce2cbef253856639f25b3ec7049d07acebd99300bc5bea80584a3c465fb8b6"
+    },
+    {
+      "file": "docs\\improve-generating\\evidence\\sa-astra\\draft-review-evidence.json",
+      "bytes": 6528,
+      "sha256": "7d3be43859b2add307a580edbd68a1888f484713dbbe73bb0199c88c21c99d51"
+    }
+  ]
+}

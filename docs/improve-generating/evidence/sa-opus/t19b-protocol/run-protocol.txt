@@ -1,0 +1,12 @@
+Command (from Q:\git\sudoku\generator, 2026-11-28 about 14:55 +07:00; HEAD b9bc32d8 plus the uncommitted T19b tree of
+agent f5993f24):
+  node ../docs/improve-generating/evidence/sa-opus/t19b-protocol/run-protocol.cjs
+Untimed, unlocked (a quick-suite case, in memory).
+
+Output (colours removed):
+replaced line 2664 by 4 lines; longest 82 characters
+Sources: 64 loaded, 0 missing
+  ok   worker-t19b > js/worker/gen.worker.js > runs a generation in slices and speaks the protocol: batches of events, then done (358 ms)
+ok   worker-t19b: 1 passed  (359 ms)
+Tests:  1 total, 1 passed, 0 failed, 0 skipped
+Time:   359 ms running tests, 456 ms total

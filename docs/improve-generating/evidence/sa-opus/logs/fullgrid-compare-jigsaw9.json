@@ -1,0 +1,42 @@
+{
+ "seeds": 310,
+ "gridsPerSchedule": 2480,
+ "layoutDiffUnderTailLuby": 0,
+ "schedules": {
+  "ref": {
+   "changedGrids": 0,
+   "changedShare": 0,
+   "totalMs": 4125,
+   "maxGridMs": 87.8,
+   "wallMs": 4129
+  },
+  "tailLuby": {
+   "changedGrids": 0,
+   "changedShare": 0,
+   "totalMs": 4085,
+   "maxGridMs": 87.4,
+   "wallMs": 4089
+  },
+  "lubyDefault": {
+   "changedGrids": 7,
+   "changedShare": 0.3,
+   "totalMs": 4400,
+   "maxGridMs": 123.5,
+   "wallMs": 4404
+  },
+  "const200": {
+   "changedGrids": 491,
+   "changedShare": 19.8,
+   "totalMs": 766,
+   "maxGridMs": 8,
+   "wallMs": 769
+  },
+  "luby200": {
+   "changedGrids": 488,
+   "changedShare": 19.7,
+   "totalMs": 841,
+   "maxGridMs": 14.4,
+   "wallMs": 844
+  }
+ }
+}

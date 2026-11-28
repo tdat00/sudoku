@@ -1,0 +1,3 @@
+Task T02a ran no locked command and took no timing slot: every command is file-only and ran directly.
+F1a: node generator/tests/artifacts/improve-generating-v5/selftest.cjs --part=a  exit=0 seconds=0.93 (limit 120; first run, superseded)
+F1a re-run caused by the ruling of SA-Opus (error-request version, engine flag): same command  exit=0 seconds=1.12 (limit 120; output in selftest.txt)

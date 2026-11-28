@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "regression-hashes",
+  "sourceHash": "738d29cb8d2dee09b6f03dd56ddfa060246241e6fba774512906007922e0b32c",
+  "manifestHash": "b022818aa3fb6736595d5280e80e9e3320e0fca83c1658e18ea8fcacef094304",
+  "node": "v26.13.0",
+  "commit": "1360c4c41cfa1f85e54ce4c067273dcefdf2ebc6",
+  "dirty": true,
+  "generatedAt": "2026-11-28T00:32:43.639Z",
+  "argv": ["--hash-key=diagonalX/easy","--hash-record=tests/artifacts/improve-generating-v5/evidence/T12/h520/diagonalX-easy.json"],
+  "records": [
+    {"key":"diagonalX/easy#1","variant":"diagonalX","level":"easy","seed":1,"hash":"9c8e49f05ea7285c","ms":227,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#2","variant":"diagonalX","level":"easy","seed":2,"hash":"b3d6628e39c5c302","ms":1104,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#3","variant":"diagonalX","level":"easy","seed":3,"hash":"825ad7840cbd1898","ms":1426,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#5","variant":"diagonalX","level":"easy","seed":5,"hash":"ed2fd97eda3a5b52","ms":1455,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#8","variant":"diagonalX","level":"easy","seed":8,"hash":"ca3467193eb70335","ms":765,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#13","variant":"diagonalX","level":"easy","seed":13,"hash":"4fc5878d57bebaf1","ms":1447,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#21","variant":"diagonalX","level":"easy","seed":21,"hash":"5062e511d91b361d","ms":179,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#34","variant":"diagonalX","level":"easy","seed":34,"hash":"b8fa35efceb9ed4b","ms":363,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#55","variant":"diagonalX","level":"easy","seed":55,"hash":"3369c38bed0e84ef","ms":1410,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#89","variant":"diagonalX","level":"easy","seed":89,"hash":"afa27c106add2eac","ms":713,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#144","variant":"diagonalX","level":"easy","seed":144,"hash":"a4a739ace99ed790","ms":6,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#233","variant":"diagonalX","level":"easy","seed":233,"hash":"5864997927d7ac75","ms":1077,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#377","variant":"diagonalX","level":"easy","seed":377,"hash":"07436df731180c13","ms":8,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#610","variant":"diagonalX","level":"easy","seed":610,"hash":"13f62fa2978df49e","ms":357,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#987","variant":"diagonalX","level":"easy","seed":987,"hash":"3cb099b3595569d7","ms":4,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#1597","variant":"diagonalX","level":"easy","seed":1597,"hash":"18c13b85be101b29","ms":1413,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#2584","variant":"diagonalX","level":"easy","seed":2584,"hash":"69ce6a82fd52539e","ms":182,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#4181","variant":"diagonalX","level":"easy","seed":4181,"hash":"e9142c88dff360d4","ms":529,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#6765","variant":"diagonalX","level":"easy","seed":6765,"hash":"d5f4aeb7c4373de3","ms":1397,"overrides":["diagonalX:easy"]},
+    {"key":"diagonalX/easy#10946","variant":"diagonalX","level":"easy","seed":10946,"hash":"21d0e09cd4e738d0","ms":8,"overrides":["diagonalX:easy"]}
+  ]
+}

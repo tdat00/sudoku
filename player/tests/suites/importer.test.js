@@ -305,6 +305,74 @@
   });
 
   // ---------------------------------------------------------------------------------------------
+  describe('importer: provenance (T12)', function () {
+    function block(extra) {
+      return Object.assign({ generatorVersion: 1, ratingVersion: 3, exact: true, timed: false }, extra);
+    }
+
+    function withProvenance(value) {
+      var doc = K.document('classic9');
+      doc.provenance = value;
+      return doc;
+    }
+
+    it('a valid provenance block is kept in the puzzle and its document', function () {
+      need();
+      var outcome = open(withProvenance(block()));
+      expect(outcome.ok).toBe(true);
+      expect(outcome.puzzle.info.provenance).toEqual(block());
+      expect(outcome.puzzle.document.provenance).toEqual(block());
+    });
+
+    it('a timed block survives a re-share', async function () {
+      need();
+      var first = open(withProvenance(block({ timed: true }))).puzzle;
+      var token = await SG.exchange.encode(first.document);
+      var second = open(await SG.exchange.decode(token));
+      expect(second.ok).toBe(true);
+      expect(second.puzzle.document.provenance.timed).toBe(true);
+      expect(second.puzzle.id).toBe(first.id);
+    });
+
+    it('an invalid block is dropped and the puzzle still opens', function () {
+      need();
+      var noTimed = block();
+      delete noTimed.timed;
+      [block({ generatorVersion: 0 }), block({ generatorVersion: '1' }), block({ ratingVersion: null }),
+        block({ exact: 'true' }), noTimed, []].forEach(function (invalid) {
+        var outcome = open(withProvenance(invalid));
+        expect(outcome.ok).toBe(true);
+        expect(outcome.puzzle.info.provenance).toBeNull();
+        expect('provenance' in outcome.puzzle.document).toBe(false);
+      });
+    });
+
+    it('unknown extra fields are discarded', function () {
+      need();
+      var outcome = open(withProvenance(block({ extra: 1 })));
+      expect(outcome.ok).toBe(true);
+      expect(outcome.puzzle.document.provenance).toEqual(block());
+      expect(Object.keys(outcome.puzzle.document.provenance).sort())
+        .toEqual(['exact', 'generatorVersion', 'ratingVersion', 'timed']);
+    });
+
+    it('a document without the block opens as before', function () {
+      need();
+      var outcome = open(K.document('classic9'));
+      expect(outcome.ok).toBe(true);
+      expect(outcome.puzzle.info.provenance).toBeNull();
+      expect('provenance' in outcome.puzzle.document).toBe(false);
+    });
+
+    it('the block does not change the saved-progress identity', function () {
+      need();
+      var plain = open(K.document('classic9')).puzzle;
+      var marked = open(withProvenance(block())).puzzle;
+      expect(marked.id).toBe(plain.id);
+    });
+  });
+
+  // ---------------------------------------------------------------------------------------------
   describe('importer: tokens, links, JSON text', function () {
     it('opens a document from a compressed token, a plain token, a link and a bare fragment', function () {
       need();

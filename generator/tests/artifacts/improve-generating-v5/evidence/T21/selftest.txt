@@ -1,0 +1,6 @@
+ok: classes: one line per class counted once, per cell and in total; distributions over the non-null values with their n
+ok: x bound: V = 40 on classic9, xMax between 2,033 and 2,034; otherWeight 2,033 fits and 2,034 does not
+ok: budget: an inside capture with an analysis budget of 0 has floorOutcome not-run:analysis-budget
+ok: failed call: band call-failed, floorOutcome not-run:call-failed, nulls, and the block line still written
+ok: hidden level: analyse completes for classic9 with Hell 1 hidden; difficultySupport unchanged
+selftest k ok

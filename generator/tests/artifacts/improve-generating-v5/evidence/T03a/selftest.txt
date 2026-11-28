@@ -1,0 +1,9 @@
+ok: cases: the built-in set validates; a set without the chain family, work.50001, a capped records.4097 or the known-bad case is rejected
+ok: positions: values for value, a wrong length, a fixed position with a state and a foreign callable are rejected
+ok: writer: arrays of scalars and flat objects are compact, the file has CRLF and reads back equal
+ok: compare: field and transcript differences, case failures, shards and arguments
+ok: handoff: a captured classic4 position written, read back and rebuilt equals the original model and state
+ok: recipes: the six fixed positions build their models and states (no finder is run)
+ok: injector: sticky, transient, cancel and error at the given ordinal; disarmed passes; transcript and sites
+ok: case runner: primer outside the interval, sticky, cancel, error, limits and the enumerator adapter (stubs)
+selftest d ok

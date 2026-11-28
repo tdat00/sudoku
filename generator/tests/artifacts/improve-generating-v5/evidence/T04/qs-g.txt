@@ -1,0 +1,129 @@
+== shard 1 : tests/node-runner.js --suite=bits,board-view,constraints,exchange,harness,logical-solver,model,solver,symbols,tech-als,tech-basic,tech-cage,tech-chain,tech-fish,tech-subset,tech-wing,techniques,wordbook
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   bits: 32 passed  (61 ms)
+ok   board-view: 37 passed  (70 ms)
+ok   constraints: 43 passed  (76 ms)
+ok   exchange: 20 passed  (221 ms)
+ok   harness: 25 passed  (2.02 s)
+ok   logical-solver: 100 passed  (337 ms)
+ok   model: 49 passed  (35 ms)
+ok   solver: 50 passed  (2.67 s)
+ok   symbols: 12 passed  (2 ms)
+ok   tech-als: 174 passed  (16.46 s)
+ok   tech-basic: 167 passed  (1.85 s)
+ok   tech-cage: 33 passed  (27 ms)
+ok   tech-chain: 239 passed  (25.70 s)
+ok   tech-fish: 488 passed  (21.50 s)
+ok   tech-subset: 167 passed  (9.06 s)
+ok   tech-wing: 496 passed  (11.31 s)
+ok   techniques: 284 passed  (7.29 s)
+ok   wordbook: 7 passed  (10 ms)
+
+Suites: 18
+Tests:  2423 total, 2423 passed, 0 failed, 0 skipped
+Time:   98.71 s running tests, 98.97 s total
+== shard 1 exit=0 seconds=99
+== shard 2 : tests/node-runner.js --suite=steps
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   steps: 59 passed  (37.57 s)
+
+Suites: 1
+Tests:  59 total, 59 passed, 0 failed, 0 skipped
+Time:   37.57 s running tests, 37.67 s total
+== shard 2 exit=0 seconds=38
+== shard 3 : tests/node-runner.js --suite=replay
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   replay: 159 passed  (36.38 s)
+
+Suites: 1
+Tests:  159 total, 159 passed, 0 failed, 0 skipped
+Time:   36.38 s running tests, 36.48 s total
+== shard 3 exit=0 seconds=37
+== shard 4 : tests/node-runner.js --suite=mega
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   mega: 108 passed  (27.03 s)
+
+Suites: 1
+Tests:  108 total, 108 passed, 0 failed, 0 skipped
+Time:   27.03 s running tests, 27.13 s total
+== shard 4 exit=0 seconds=27
+== shard 5 : tests/node-runner.js --suite=a11y,cache,controls,difficulty-diagnostics,difficulty-floor,digger,events,export,format,full-grid,help,history,i18n,manual-corpus,mega-contract,multigrid,pattern-cost-tools,perf-tooling,purity,qualification-records,recovery-profile,replay-recorders,result-view,rng,smoke,store,technique-weights,theme,ui-contract,variants-registry,worker
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   a11y: 31 passed  (76 ms)
+ok   cache: 119 passed  (16.67 s)
+(node:22628) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok   controls: 52 passed  (125 ms)
+ok   difficulty-diagnostics: 94 passed  (14.40 s)
+ok   difficulty-floor: 48 passed  (30.20 s)
+ok   digger: 64 passed  (953 ms)
+ok   events: 68 passed  (575 ms)
+ok   export: 79 passed  (7.07 s)
+ok   format: 18 passed  (222 ms)
+ok   full-grid: 42 passed  (2.47 s)
+ok   help: 30 passed  (5.56 s)
+ok   history: 30 passed  (1.82 s)
+ok   i18n: 97 passed  (1.58 s)
+ok   manual-corpus: 53 passed  (2.47 s)
+ok   mega-contract: 44 passed  (2.06 s)
+ok   multigrid: 184 passed  (24.67 s)
+ok   pattern-cost-tools: 44 passed  (4.62 s)
+ok   perf-tooling: 31 passed  (12.81 s)
+ok   purity: 42 passed  (26 ms)
+ok   qualification-records: 46 passed  (1.97 s)
+ok   recovery-profile: 28 passed  (637 ms)
+ok   replay-recorders: 39 passed  (12.37 s)
+ok   result-view: 22 passed  (2.82 s)
+ok   rng: 28 passed  (29 ms)
+ok   smoke: 44 passed  (4.71 s)
+ok   store: 91 passed  (117 ms)
+ok   technique-weights: 18 passed  (6 ms)
+ok   theme: 57 passed  (32 ms)
+ok   ui-contract: 68 passed  (367 ms)
+ok   variants-registry: 12 passed  (10 ms)
+ok   worker: 144 passed  (53.17 s)
+
+Suites: 31
+Tests:  1767 total, 1767 passed, 0 failed, 0 skipped
+Time:   204.61 s running tests, 204.91 s total
+== shard 5 exit=0 seconds=205
+== shard 6 : tests/node-runner.js --suite=digger-target
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   digger-target: 75 passed  (2.11 s)
+
+Suites: 1
+Tests:  75 total, 75 passed, 0 failed, 0 skipped
+Time:   2.11 s running tests, 2.23 s total
+== shard 6 exit=0 seconds=2
+== shard 7 : tests/node-runner.js --suite=pipeline
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   pipeline: 151 passed  (41.18 s)
+
+Suites: 1
+Tests:  151 total, 151 passed, 0 failed, 0 skipped
+Time:   41.18 s running tests, 41.29 s total
+== shard 7 exit=0 seconds=41
+== shard 8 : tests/node-runner.js --suite=player
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   player: 70 passed  (50.60 s)
+
+Suites: 1
+Tests:  70 total, 70 passed, 0 failed, 0 skipped
+Time:   50.60 s running tests, 50.70 s total
+== shard 8 exit=0 seconds=51

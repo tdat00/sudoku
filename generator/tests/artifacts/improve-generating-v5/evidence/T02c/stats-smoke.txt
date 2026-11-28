@@ -1,0 +1,4 @@
+classic9/nightmare smoke slots=2 wall=0.988 cpu=0.948
+arm A cold-wall=16.745 s cpu=4.579 s (reported, not judged)
+arm B cold-wall=3.005 s cpu=4.672 s (reported, not judged)
+SMOKE OK

@@ -486,4 +486,72 @@
       expect(factor).toBeGreaterThan(1.25);
     });
   });
+
+  describe('dfs: one workspace per geometry, leased (N6)', function () {
+    var found;
+    var base = SG.classicModel.build(9);
+    var entry = F.unique.filter(function (e) { return e.name === 'worlds-hardest-2012'; })[0];
+    var puzzle = F.parse(entry.puzzle);
+    var sol = F.parse(entry.solution);
+
+    function signOf(p, q) { return sol[p] < sol[q] ? { a: p, b: q } : { a: q, b: p }; }
+
+    var S1 = [signOf(0, 1), signOf(9, 10)];
+    var S2 = S1.map(function (s) { return { a: s.b, b: s.a }; });
+
+    function created(signs) {
+      return SG.model.create({
+        variantId: base.variantId,
+        digits: base.digits,
+        cellCount: base.cellCount,
+        units: base.units,
+        unitMeta: base.unitMeta,
+        layout: base.layout,
+        cages: base.cages,
+        inequalities: signs,
+        symbols: base.symbols,
+        fixedCells: base.fixedCells
+      });
+    }
+
+    beforeEach(function () {
+      found = SG.constraints.extensionSnapshot();
+      SG.ineq.ensureExtension();
+    });
+
+    afterEach(function () {
+      SG.constraints.extensionRestore(found);
+    });
+
+    it('sign models of one board count like separately created models', function () {
+      var m1 = SG.model.withInequalities(base, S1);
+      var m2 = SG.model.withInequalities(base, S2);
+      var c1 = created(S1);
+      var c2 = created(S2);
+      var derived = [m1, m2, m1].map(function (m) { return SG.dfs.countSolutions(m, puzzle, 2); });
+      var separate = [c1, c2, c1].map(function (m) { return SG.dfs.countSolutions(m, puzzle, 2); });
+      expect(derived).toEqual([1, 0, 1]);
+      expect(derived).toEqual(separate);
+    });
+
+    it('a nested call on the same board gets its own workspace', function () {
+      var m1 = SG.model.withInequalities(base, S1);
+      var m2 = SG.model.withInequalities(base, S2);
+      var inner = null;
+      var budget = {
+        check: function () {
+          if (inner === null) inner = SG.dfs.countSolutions(m2, new Int32Array(81), 2);
+        }
+      };
+      expect(SG.dfs.countSolutions(m1, puzzle, 2, budget)).toBe(1);
+      expect(inner).toBe(2);
+    });
+
+    it('solve uses the signs of the model it is given', function () {
+      var m1 = SG.model.withInequalities(base, S1);
+      var m2 = SG.model.withInequalities(base, S2);
+      expect(Array.from(SG.dfs.solve(m1, puzzle))).toEqual(Array.from(sol));
+      expect(SG.dfs.solve(m2, puzzle)).toBeNull();
+    });
+  });
 })();

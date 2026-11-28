@@ -52,8 +52,8 @@
 
   /** The levels each board offers after the final qualification (docs/difficulty-rating/qualification.md). */
   var PUBLISHED = {
-    samurai: ['veryEasy', 'normal', 'hard', 'expert', 'master'],
-    sohei: ['veryEasy', 'normal', 'hard', 'expert', 'master', 'hell2'],
+    samurai: ['veryEasy', 'normal', 'hard', 'expert', 'master', 'hell2'],
+    sohei: ['veryEasy', 'normal', 'hard', 'expert', 'master', 'nightmare', 'hell2'],
     butterfly: ['veryEasy', 'normal', 'hard', 'expert', 'master', 'nightmare', 'hell2'],
     flower: ['veryEasy', 'normal', 'hard', 'master', 'hell2']
   };

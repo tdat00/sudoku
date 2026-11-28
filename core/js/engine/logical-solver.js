@@ -34,7 +34,8 @@
   const STUCK = 0;
   const SOLVED = 1;
   const CONTRADICTION = 2;
-  const STATUS_NAMES = ['stuck', 'solved', 'contradiction'];
+  const ABORTED = 3;
+  const STATUS_NAMES = ['stuck', 'solved', 'contradiction', 'aborted'];
 
   function fail(code, args, text) {
     const err = new SG.errors.GenerationError(code, args);
@@ -58,16 +59,19 @@
    *           completed with the DFS solver into `report.solution` (the stuck `state` is kept as it is).
    * @property {boolean} [assumeUniqueness=true]  When false, techniques that rely on a unique solution are
    *           skipped, which is how the solver can be used to verify uniqueness.
+   * @property {?function(string): void} [onStep=null]  Called with the technique id after each applied step.
+   * @property {?function(string): boolean} [stopBefore=null]  Called with the technique id before its
+   *           `find`; true ends the solve with status 'aborted', never completed by the DFS solver.
    * Any other key is passed through to the techniques as `ctx.options`.
    */
 
   /**
    * @typedef {Object} SolveReport
    * `status` is 'solved' | 'stuck' | 'contradiction' (the givens or a technique lead to an impossible grid;
-   * reported, not thrown). `state` is the final state (for a stuck puzzle, where it got stuck). `steps` is
-   * empty unless `collectSteps`. `hardestTechnique` is the used technique with the highest baseCost (ties:
-   * later in the ladder). `solution` is a DFS solution when `stopOnStuck` is false and the loop got stuck,
-   * else null.
+   * reported, not thrown) | 'aborted' (`stopBefore` returned true; not solved, `solution` null). `state` is
+   * the final state (for a stuck puzzle, where it got stuck). `steps` is empty unless `collectSteps`.
+   * `hardestTechnique` is the used technique with the highest baseCost (ties: later in the ladder).
+   * `solution` is a DFS solution when `stopOnStuck` is false and the loop got stuck, else null.
    */
 
   function normalizeOptions(options) {
@@ -93,6 +97,15 @@
       throw fail('solver.invalidOption', { option: 'budget', reason: 'no check()' },
         'budget must provide a check() function (see SG.budget.create)');
     }
+    ['onStep', 'stopBefore'].forEach(function (name) {
+      const hook = src[name];
+      if (hook === undefined || hook === null) {
+        opts[name] = null;
+      } else if (typeof hook !== 'function') {
+        throw fail('solver.invalidOption', { option: name, reason: 'not a function' },
+          name + ' must be a function');
+      }
+    });
     return opts;
   }
 
@@ -232,7 +245,8 @@
   }
 
   /**
-   * Runs the ladder until the grid is full or no technique applies; returns STUCK, SOLVED or CONTRADICTION.
+   * Runs the ladder until the grid is full or no technique applies; returns STUCK, SOLVED, CONTRADICTION or
+   * ABORTED (`stopBefore` returned true).
    */
   function iterate(model, state, ladder, ctx, run) {
     const budget = ctx.budget;
@@ -242,6 +256,8 @@
     const counts = run.counts;
     const n = model.cellCount;
     const effect = { placements: null, eliminations: null };
+    const stopBefore = ctx.options.stopBefore;
+    const onStep = ctx.options.onStep;
 
     while (state.unsolvedCount > 0) {
       if (budget !== null) budget.check();
@@ -250,6 +266,7 @@
       let finding = null;
       for (let i = 0; i < count; i++) {
         const tech = ladder[i];
+        if (stopBefore !== null && stopBefore(tech.id) === true) return ABORTED;
         const before = debug ? SG.model.cloneState(state) : null;
         const found = tech.find(model, state, ctx);
         if (debug && !sameState(before, state)) {
@@ -297,6 +314,7 @@
           placements: effect.placements
         });
       }
+      if (onStep !== null) onStep(tech.id);
     }
     return SG.model.isSolution(model, state.value) ? SOLVED : CONTRADICTION;
   }

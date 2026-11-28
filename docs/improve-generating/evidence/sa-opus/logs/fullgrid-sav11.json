@@ -1,0 +1,246 @@
+{
+ "mode": "sav11",
+ "capMs": 150000,
+ "rows": [
+  {
+   "attempt": 1,
+   "ms": 54.3,
+   "capped": false,
+   "restarts": 9,
+   "searches": 10,
+   "backtracks": 38538,
+   "grid": "579248163613759842",
+   "schedule": "ref"
+  },
+  {
+   "attempt": 2,
+   "ms": 71.8,
+   "capped": false,
+   "restarts": 13,
+   "searches": 14,
+   "backtracks": 53141,
+   "grid": "165974283328615749",
+   "schedule": "ref"
+  },
+  {
+   "attempt": 3,
+   "ms": 194.9,
+   "capped": false,
+   "restarts": 36,
+   "searches": 37,
+   "backtracks": 146204,
+   "grid": "429516873837294561",
+   "schedule": "ref"
+  },
+  {
+   "attempt": 4,
+   "ms": 150001.7,
+   "capped": true,
+   "restarts": 50,
+   "searches": 50,
+   "backtracks": 202550,
+   "grid": null,
+   "schedule": "ref"
+  },
+  {
+   "attempt": 5,
+   "ms": 39.8,
+   "capped": false,
+   "restarts": 7,
+   "searches": 8,
+   "backtracks": 29816,
+   "grid": "361524978978361542",
+   "schedule": "ref"
+  },
+  {
+   "attempt": 6,
+   "ms": 61.4,
+   "capped": false,
+   "restarts": 10,
+   "searches": 11,
+   "backtracks": 44193,
+   "grid": "864927315513486792",
+   "schedule": "ref"
+  },
+  {
+   "attempt": 7,
+   "ms": 57.3,
+   "capped": false,
+   "restarts": 11,
+   "searches": 12,
+   "backtracks": 44562,
+   "grid": "234195876867324519",
+   "schedule": "ref"
+  },
+  {
+   "attempt": 8,
+   "ms": 16.1,
+   "capped": false,
+   "restarts": 3,
+   "searches": 4,
+   "backtracks": 12155,
+   "grid": "941725368386491572",
+   "schedule": "ref"
+  },
+  {
+   "attempt": 1,
+   "ms": 23.4,
+   "capped": false,
+   "restarts": 33,
+   "searches": 34,
+   "backtracks": 16640,
+   "grid": "946125738378649215",
+   "schedule": "luby200"
+  },
+  {
+   "attempt": 2,
+   "ms": 6.7,
+   "capped": false,
+   "restarts": 13,
+   "searches": 14,
+   "backtracks": 4491,
+   "grid": "165974283328615749",
+   "schedule": "luby200"
+  },
+  {
+   "attempt": 3,
+   "ms": 25.1,
+   "capped": false,
+   "restarts": 36,
+   "searches": 37,
+   "backtracks": 17604,
+   "grid": "429516873837294561",
+   "schedule": "luby200"
+  },
+  {
+   "attempt": 4,
+   "ms": 54.2,
+   "capped": false,
+   "restarts": 64,
+   "searches": 65,
+   "backtracks": 38665,
+   "grid": "296537841418926537",
+   "schedule": "luby200"
+  },
+  {
+   "attempt": 5,
+   "ms": 4.4,
+   "capped": false,
+   "restarts": 9,
+   "searches": 10,
+   "backtracks": 2832,
+   "grid": "625438791791265348",
+   "schedule": "luby200"
+  },
+  {
+   "attempt": 6,
+   "ms": 5.3,
+   "capped": false,
+   "restarts": 11,
+   "searches": 12,
+   "backtracks": 3418,
+   "grid": "271865934349271856",
+   "schedule": "luby200"
+  },
+  {
+   "attempt": 7,
+   "ms": 5.1,
+   "capped": false,
+   "restarts": 11,
+   "searches": 12,
+   "backtracks": 3412,
+   "grid": "234195876867324519",
+   "schedule": "luby200"
+  },
+  {
+   "attempt": 8,
+   "ms": 1.2,
+   "capped": false,
+   "restarts": 3,
+   "searches": 4,
+   "backtracks": 805,
+   "grid": "941725368386491572",
+   "schedule": "luby200"
+  },
+  {
+   "attempt": 1,
+   "ms": 52.2,
+   "capped": false,
+   "restarts": 9,
+   "searches": 10,
+   "backtracks": 38538,
+   "grid": "579248163613759842",
+   "schedule": "tailLuby"
+  },
+  {
+   "attempt": 2,
+   "ms": 69.6,
+   "capped": false,
+   "restarts": 13,
+   "searches": 14,
+   "backtracks": 53141,
+   "grid": "165974283328615749",
+   "schedule": "tailLuby"
+  },
+  {
+   "attempt": 3,
+   "ms": 193.8,
+   "capped": false,
+   "restarts": 36,
+   "searches": 37,
+   "backtracks": 146204,
+   "grid": "429516873837294561",
+   "schedule": "tailLuby"
+  },
+  {
+   "attempt": 4,
+   "ms": 341.1,
+   "capped": false,
+   "restarts": 57,
+   "searches": 58,
+   "backtracks": 251692,
+   "grid": "912458673367291854",
+   "schedule": "tailLuby"
+  },
+  {
+   "attempt": 5,
+   "ms": 40.5,
+   "capped": false,
+   "restarts": 7,
+   "searches": 8,
+   "backtracks": 29816,
+   "grid": "361524978978361542",
+   "schedule": "tailLuby"
+  },
+  {
+   "attempt": 6,
+   "ms": 61.4,
+   "capped": false,
+   "restarts": 10,
+   "searches": 11,
+   "backtracks": 44193,
+   "grid": "864927315513486792",
+   "schedule": "tailLuby"
+  },
+  {
+   "attempt": 7,
+   "ms": 57.9,
+   "capped": false,
+   "restarts": 11,
+   "searches": 12,
+   "backtracks": 44562,
+   "grid": "234195876867324519",
+   "schedule": "tailLuby"
+  },
+  {
+   "attempt": 8,
+   "ms": 16,
+   "capped": false,
+   "restarts": 3,
+   "searches": 4,
+   "backtracks": 12155,
+   "grid": "941725368386491572",
+   "schedule": "tailLuby"
+  }
+ ]
+}

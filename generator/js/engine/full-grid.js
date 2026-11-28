@@ -19,10 +19,19 @@
   // Restarts before the last attempt runs without a backtrack limit.
   const DEFAULT_MAX_RESTARTS = 50;
 
+  // Floor of the total failed guesses of one call under `tail: 'luby'`.
+  const MIN_WORK_CEILING = 2500000;
+
   const pools = new WeakMap();
 
   function fail(code, args) {
     return new SG.errors.GenerationError(code, args);
+  }
+
+  function checkSafeInteger(option, value, min) {
+    if (!Number.isSafeInteger(value) || value < min) {
+      throw fail('digger.invalidOption', { option: option, value: String(value) });
+    }
   }
 
   function variantDef(model) {
@@ -181,13 +190,35 @@
     return { found: solution !== null ? 1 : 0, solution: solution, backtracks: backtracks, aborted: aborted };
   }
 
+  // The Luby sequence 1, 1, 2, 1, 1, 2, 4, 1, 1, 2, 1, 1, 2, 4, 8, ... for k = 1, 2, 3, ... (numeric powers,
+  // so that it holds for every safe integer).
+  function luby(k) {
+    if (!Number.isSafeInteger(k) || k < 1) {
+      throw fail('digger.invalidOption', { option: 'luby', value: String(k) });
+    }
+    let size = 2;
+    while (size - 1 < k) size *= 2;
+    while (k !== size - 1) {
+      size /= 2;
+      if (k >= size) k -= size - 1;
+    }
+    return size / 2;
+  }
+
   // Generates a complete valid grid (Int32Array, values 1..D). Cells in `fixedCells` (option, else
   // model.fixedCells; 0 = free) are forced first. Same model, seed and options give the same grid, whatever
   // `emit` does. Options: fastSeed (use the variant hook, default true), restartThreshold (default: the
   // variant's, else cellCount * 50), maxRestarts (default 50, then the last attempt runs unlimited),
   // fixedCells, stats ({ attempts, restarts, backtracks, fastSeed }), emit, stepEvents (false when the
-  // pipeline emits the 'fullGrid' step events itself), where ({ attempt, maxAttempts }).
-  // Throws 'fullGrid.invalidFixedCells', 'fullGrid.unsatisfiable' or a budget error.
+  // pipeline emits the 'fullGrid' step events itself), where ({ attempt, maxAttempts }), tail, workCeiling.
+  // `tail: 'luby'` keeps the restarts after the first `maxRestarts` bounded: the k-th of them (k = 1, 2, ...)
+  // may fail `restartThreshold * luby(k)` guesses, under a ceiling C on the failed guesses of the whole call
+  // (`workCeiling`, a test seam; default max(2,500,000, 2 * maxRestarts * (restartThreshold + 1))); each
+  // search may fail at most C - total - 1 guesses, so the total never exceeds C. Restarts 0 to
+  // maxRestarts - 1 are unchanged, so a grid found within them is the grid found without the tail.
+  // Throws 'fullGrid.invalidFixedCells', 'fullGrid.unsatisfiable' (the search space is exhausted: no grid),
+  // 'fullGrid.workLimit' (the tail ceiling is used up: unknown), 'digger.invalidOption' (a bad `tail`
+  // input) or a budget error.
   function generate(model, rng, budget, options) {
     options = options || {};
     rng = rng || SG.rng.create();
@@ -208,6 +239,19 @@
     const maxRestarts = options.maxRestarts !== undefined ? options.maxRestarts : DEFAULT_MAX_RESTARTS;
     const stats = options.stats || {};
     let fastSeed = options.fastSeed === false ? null : variantFastSeed(model);
+
+    const tail = options.tail;
+    if (tail !== undefined && tail !== 'luby') {
+      throw fail('digger.invalidOption', { option: 'tail', value: String(tail) });
+    }
+    let ceiling = 0;
+    if (tail === 'luby') {
+      checkSafeInteger('restartThreshold', threshold, 1);
+      checkSafeInteger('maxRestarts', maxRestarts, 0);
+      ceiling = options.workCeiling !== undefined ? options.workCeiling
+        : Math.max(MIN_WORK_CEILING, 2 * maxRestarts * (threshold + 1));
+      checkSafeInteger('workCeiling', ceiling, 1);
+    }
 
     if (fixed.length !== n) throw fail('fullGrid.invalidFixedCells', { cell: -1, value: fixed.length });
     const base = SG.model.initState(model);
@@ -245,6 +289,18 @@
       const attemptRng = rng.fork('attempt#' + attempt);
       SG.model.cloneState(base, work);
 
+      let maxBacktracks = unlimited ? Infinity : threshold;
+      if (tail !== undefined) {
+        const limit = unlimited ? threshold * luby(attempt - maxRestarts + 1) : threshold;
+        const remaining = ceiling - stats.backtracks - 1;
+        if (remaining < 0) {
+          em.step('fullGrid', 'progress', 'fullGrid.limit', { backtracks: stats.backtracks });
+          throw fail('fullGrid.workLimit', { variantId: model.variantId });
+        }
+        maxBacktracks = Math.min(limit, remaining);
+      }
+      const shownLimit = tail !== undefined ? maxBacktracks : threshold;
+
       let seeded = false;
       if (fastSeed !== null) {
         seeded = fastSeed(model, work, attemptRng) && SG.constraints.propagate(model, work, budget);
@@ -256,7 +312,7 @@
         rng: attemptRng,
         budget: budget,
         limit: 1,
-        maxBacktracks: unlimited ? Infinity : threshold
+        maxBacktracks: maxBacktracks
       };
       const result = tracing
         ? searchTraced(model, work, searchOptions, createGridTracer(em, n - work.unsolvedCount))
@@ -276,7 +332,7 @@
         stats.restarts++;
         if (tracing) {
           em.syncBoard('fullGrid', 'fullGrid.restart',
-            { restart: stats.restarts, backtracks: result.backtracks, limit: threshold }, base.value);
+            { restart: stats.restarts, backtracks: result.backtracks, limit: shownLimit }, base.value);
         }
         continue;
       }
@@ -285,7 +341,7 @@
         fastSeed = null;
         if (tracing) {
           em.syncBoard('fullGrid', 'fullGrid.restart',
-            { restart: stats.restarts, backtracks: result.backtracks, limit: threshold }, base.value);
+            { restart: stats.restarts, backtracks: result.backtracks, limit: shownLimit }, base.value);
         }
         continue;
       }
@@ -293,5 +349,5 @@
     }
   }
 
-  SG.fullGrid = { generate: generate };
+  SG.fullGrid = { generate: generate, luby: luby };
 })(typeof self !== 'undefined' ? self : globalThis);
