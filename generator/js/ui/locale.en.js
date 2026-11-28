@@ -736,6 +736,8 @@
   add({
     'difficulty.approximate': 'The generator could not hit the requested level exactly, so this is the ' +
       'closest puzzle it found.',
+    'generation.timed': 'The time limit was reached, so this is the best checked puzzle found so far. Its ' +
+      'seed may not give this puzzle again.',
     'difficulty.shallow': 'The puzzle is in the requested score band but does not need a technique from ' +
       'the {level} tier.',
     'digger.unsoundTechnique': 'A solving technique produced an ambiguous puzzle. A safe plain dig was ' +

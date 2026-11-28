@@ -717,6 +717,8 @@
   add({
     'difficulty.approximate': 'Trình sinh đề không đạt chính xác mức độ yêu cầu, nên đây là đề gần nhất mà ' +
       'nó tìm được.',
+    'generation.timed': 'Đã hết thời gian nên đây là đề tốt nhất đã được kiểm tra tìm được đến lúc này. ' +
+      'Seed của đề có thể không tạo lại đúng đề này.',
     'difficulty.shallow': 'Đề nằm trong dải điểm của mức đã chọn nhưng không cần kỹ thuật nào thuộc tầng ' +
       'của mức {level}.',
     'digger.unsoundTechnique': 'Một kỹ thuật giải đã cho ra đề không có lời giải duy nhất. Cách đào đơn ' +

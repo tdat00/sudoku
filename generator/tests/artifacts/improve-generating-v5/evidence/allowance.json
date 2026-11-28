@@ -1792,26 +1792,26 @@
         },
         "QUICK-G-T20a": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 487.6,
+          "runs": 8,
           "locked": false
         },
         "QUICK-P-T20a": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 110.6,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-G-T20a": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 491.1,
+          "runs": 8,
           "locked": false
         },
         "VERIFY-P-T20a": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 110.7,
+          "runs": 1,
           "locked": false
         },
         "QUICK-G-T20b": {
@@ -1943,5 +1943,5 @@
       ]
     }
   },
-  "updated": "2026-11-28, T19b"
+  "updated": "2026-11-28, T20a"
 }

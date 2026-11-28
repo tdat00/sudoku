@@ -210,13 +210,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 15:28 +07:00 → 16:05 +07:00, 37 min (developer reported 15:28:37–15:50) |
+| Waiting for rulings | about 12 min (SA-Opus review of deviations and named items before acceptance, 15:53–16:03) |
+| Agent id, model | `361019fa-b0d0-48f3-a05f-2071bf195297`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 74 calls; 9,999,497 input, 65,313 output, 9,801,378 cache-read |
+| AI credits | 212.85 |
+| Questions and rulings | No QUESTION. Orchestrator asked SA-Opus to rule on the reported deviations and named items: all deviations accepted (timer wrappers; events dropped at the deadline; step 3(c) latch is the intended contract); the guides 120-second sentences, the timed-result consumers and a real worker/pipeline timed case routed to T20b (amendment 160e877c) |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 13 paths`; `VERIFY-G-T20a` 8 shards 0 failed (2444, 59, 159, 108, 1857, 75, 169, 70), 491.1 s; `VERIFY-P-T20a` 3014 passed, 110.7 s; FMT ok (no locked families in this task) |
+| Commit | the commit "improve-generating-v5 T20a: Request-wall deadline and the time-limited result" |
+| Issues and named items | Routed to T20b (160e877c): history entry mode timed; "(see Time limit above)" in both user guides; three cases (result view warning EN/VN without Retry, timed export without timings or seed, real worker and pipeline timed at the deadline). Accepted gap: a real 120 s timer never fires in a test |

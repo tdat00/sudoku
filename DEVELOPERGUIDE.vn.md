@@ -396,6 +396,16 @@ sự đồng ý của người dùng (nút **Chuẩn bị bảng điểm**); kh�
 `i18nArgs.reason === 'replayConsentRequired'`, và cũng vậy khi một worker đang chạy không thay thế được. Các thông
 điệp nằm ở phần đầu của `js/worker/gen.worker.js`, thiết kế ở [design.md](generator/design.md) §9.3.
 
+Giới hạn của một lần tạo đề (`budgetMs`, 120.000 ms) là thời gian thực tính từ lúc lời gọi `generate` được nhận,
+kể cả thời gian chuẩn bị và chờ, ở cả hai chế độ (improve-generating-v5; trước đây là thời gian chạy thực sự;
+worker và luồng chính vẫn dùng `budgetMs` làm giới hạn thời gian chạy của riêng chúng). Khi chạm giới hạn, client
+chốt kết quả: nếu có một điểm kiểm tra đã được xác thực, nó trả về kết quả đó với `timed: true` và cảnh báo
+`generation.timed` đứng đầu, nếu không lần tạo đề thất bại với `budget.exceeded`; việc hủy hay một lỗi khác vẫn
+giữ kết quả của nó, và không gì đến sau đó thay được câu trả lời. Ở chế độ luồng chính, một phần việc không cắt
+được (một lưới đầy đủ, một lần chấm điểm) chỉ nhận ra giới hạn ở ranh giới lát kế tiếp. Một kết quả trả về khi hết
+thời gian được lưu vào lịch sử thành một mục riêng (`mode: 'timed'`), không bao giờ vào bộ nhớ đệm, và được xuất
+mà không kèm seed.
+
 ### Bộ nhớ đệm và tạo sẵn đề
 
 `SG.cache` (`js/ui/cache.js`) lưu mọi đề đã tạo vào `localStorage` (`sg.cache.v1`, 20 đề, đề lâu chưa dùng nhất

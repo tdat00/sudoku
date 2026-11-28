@@ -146,6 +146,12 @@ sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hi�
     đúng như khi lưu, không tạo lại; mục do phiên bản cũ hơn lưu được tạo lại từ seed và tùy chọn của nó bằng trình
     sinh đề và mô hình tính điểm hiện tại, ghi "Do phiên bản cũ hơn tạo" và có thể cho ra một đề khác), xóa từng đề,
     hoặc xóa cả danh sách.
+- **Giới hạn thời gian** — mỗi lần tạo đề có 120 giây, tính từ lúc bạn bấm Tạo đề (kể cả thời gian chờ, cả khi
+  trang chạy không có worker). Khi hết thời gian mà đã tìm được một đề được kiểm tra đầy đủ, đề tốt nhất sẽ hiện
+  ra kèm cảnh báo "Đã hết thời gian nên đây là đề tốt nhất đã được kiểm tra tìm được đến lúc này. Seed của đề có
+  thể không tạo lại đúng đề này."; đề đó được lưu vào danh sách đúng như vậy, không bao giờ được lưu vào bộ nhớ
+  đệm, và seed của nó bị bỏ khỏi văn bản xuất, liên kết Chơi và bản in. Nếu chưa có đề nào như vậy thì lần tạo đề
+  thất bại như trước.
 - **Giao diện song ngữ** (Anh / Việt), đổi ngay không cần tải lại trang; mọi chuỗi chữ, kể cả tên kỹ thuật giải
   và luật của từng biến thể, đều có cả hai ngôn ngữ.
 - **Kết quả được đảm bảo** — đúng một lời giải (do một bộ giải riêng kiểm tra), đúng mức độ yêu cầu (điểm nằm
@@ -277,6 +283,9 @@ thông báo cảnh báo rằng một số ứng dụng và máy chủ cắt bớ
   Các bảng điểm của thẻ **Các bước tạo đề** cũng được tính ngay trên trang tại đó: thẻ chờ bạn nhấn **Chuẩn bị
   bảng điểm** (trước đó không tính gì, và các nút phát lại vẫn tắt cho đến khi các bảng điểm sẵn sàng), và trang có
   thể ngừng phản hồi trong chốc lát khi nó làm việc; đề hoàn chỉnh và thẻ Tóm tắt dùng được trước đó.
+- **Giới hạn thời gian khi không có worker** (trang mở từ tệp): một phần việc dài, như một lưới đầy đủ hay một lần
+  chấm điểm, không cắt được, nên giới hạn có hiệu lực sau 120 giây, ở ranh giới an toàn kế tiếp, khi phần việc
+  đó xong.
 - **Chưa chạy thử với trình đọc màn hình thật.** Thao tác bằng bàn phím, vai trò ARIA và thông báo trực tiếp đã
   được cài đặt và kiểm tra trong trình duyệt không giao diện, nhưng chưa ai nghe thử bằng trình đọc màn hình.
 - **Độ khó là một ước lượng**: trọng số của các kỹ thuật và khoảng điểm của các mức được chọn từ các phép đo trên

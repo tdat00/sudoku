@@ -412,6 +412,15 @@ so a new generation cancels a replay, and `replay()` during a generation is refu
 running cannot be replaced. The messages are the header of `js/worker/gen.worker.js`, the design is
 [design.md](generator/design.md) §9.3.
 
+The guard of a request (`budgetMs`, 120,000 ms) is its wall time from the accepted `generate` call, readiness and
+waiting included, in both modes (improve-generating-v5; it used to be active time; the worker and the main lane
+keep `budgetMs` as their own active budget). At the guard the client latches: with a validated checkpoint it
+returns that result with `timed: true` and the warning `generation.timed` first, otherwise the request fails with
+`budget.exceeded`; a cancellation or another error keeps its outcome, and nothing that arrives later replaces the
+answer. In main-thread mode a piece that cannot be cut (one full grid, one rating) observes the guard only at its
+next slice boundary. A timed result is saved in the history as its own entry (`mode: 'timed'`), never cached, and
+exported without a seed claim.
+
 ### Cache and pre-generation
 
 `SG.cache` (`js/ui/cache.js`) stores every generated puzzle in `localStorage` (`sg.cache.v1`, 20 puzzles,

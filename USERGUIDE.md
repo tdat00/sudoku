@@ -148,6 +148,12 @@ generator and rating model.
     opens as it was saved, without being generated again; an entry saved by an older version is generated again from
     its seed and settings with the current generator and rating model, says "Made by an earlier version" and may
     give a different puzzle), remove one, or clear the list.
+- **Time limit** — a puzzle request has 120 seconds, counted from the moment you press Generate (waiting
+  included, also when the page runs without a worker). When the limit is reached and a fully checked puzzle was
+  already found, the best one is shown with the warning "The time limit was reached, so this is the best checked
+  puzzle found so far. Its seed may not give this puzzle again."; it is saved in the list as it is, never cached,
+  and its seed is left out of the text export, the Play link and the print. Without such a puzzle the request
+  fails as before.
 - **Bilingual interface** (English / Vietnamese), switched without a reload; every string, including the
   solving techniques and the variant rules, exists in both languages.
 - **Guaranteed result** — exactly one solution (checked by a separate solver), the requested level (a score in its
@@ -281,6 +287,9 @@ The format of the link, and how to point the button at another copy of the playe
   to press **Prepare score tables** (nothing is calculated before, and the replay controls stay off until the
   tables are ready), and the page may stop responding briefly while it works; the finished puzzle and the Summary
   tab are usable before that.
+- **The time limit without a worker** (a page opened from a file): a long piece of work, such as one complete
+  grid or one rating, cannot be cut, so the limit takes effect after 120 seconds, at the next safe boundary, when
+  that piece ends.
 - **No real screen-reader run.** Keyboard operation, ARIA roles and live announcements are implemented and
   checked in a headless browser, but no one has listened to them with a screen reader yet.
 - **The difficulty is an estimate**: the weights of the techniques and the score bands of the levels were chosen
