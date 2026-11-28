@@ -1,0 +1,1 @@
+none: no cell has a bound above 450 s (the largest is 436 s: mega16/hell1, samurai/hell1)

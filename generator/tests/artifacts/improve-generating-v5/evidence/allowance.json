@@ -1864,26 +1864,26 @@
         },
         "SELFTEST-T22a": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.13,
+          "runs": 2,
           "locked": false
         },
         "BUILD-T22a": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.55,
+          "runs": 2,
           "locked": false
         },
         "VERIFY-T22a-SELFTEST-T22a": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.22,
+          "runs": 2,
           "locked": false
         },
         "VERIFY-T22a-BUILD-T22a": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.54,
+          "runs": 2,
           "locked": false
         },
         "QUICK-G-T23": {
@@ -1943,5 +1943,5 @@
       ]
     }
   },
-  "updated": "2026-11-28, T21"
+  "updated": "2026-11-28, T22a"
 }

@@ -1,0 +1,4168 @@
+{
+  "schema": "ig5-manifest-2",
+  "kind": "qualification",
+  "identity": {
+    "sourceBaseCommit": "9630c03c3a67a7e100d4bd433b76f0efb5cc885b",
+    "engine": {
+      "sources": "4400c6feff29f8f7",
+      "commit": "9630c03c",
+      "dirty": true
+    },
+    "qualifierHash": "c0ef0d25f28518692bdccbde547814daf74f5834d35f9e117108d6321876fd77",
+    "attemptPolicy": {
+      "function": "SG.digger.defaultMaxAttempts",
+      "explicitMaxAttempts": false,
+      "sources": {
+        "js/engine/digger.js": "fb72b3fe072d183dc0e81b956fccb7711a4b64537c1496d1d65c8cae958813ee",
+        "js/engine/pipeline.js": "a996cb9532b682878320311031332a7265735a7e9d94a3d7e934e60431fec355",
+        "js/variants/registry.js": "967402f0e9e2a8e6a5b9743eae93f8304798ac9a96d24c62e6093cdf1f3f241c"
+      }
+    },
+    "ratingVersion": 3,
+    "protocol": {
+      "jobs": 4,
+      "earlyStop": true,
+      "quiet": true
+    }
+  },
+  "commandCeilingSeconds": 540,
+  "families": [
+    {
+      "id": "Q-classic4-veryEasy",
+      "task": "T22b",
+      "what": "qualify classic4/veryEasy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic4-veryEasy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic4",
+            "--level=veryEasy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-veryEasy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-veryEasy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.02,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-classic4-easy",
+      "task": "T22b",
+      "what": "qualify classic4/easy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic4-easy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic4",
+            "--level=easy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-easy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-easy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.485,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-classic4-normal",
+      "task": "T22b",
+      "what": "qualify classic4/normal",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic4-normal",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic4",
+            "--level=normal",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-normal.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-normal.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.5,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-classic4-hard",
+      "task": "T22b",
+      "what": "qualify classic4/hard",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic4-hard",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic4",
+            "--level=hard",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-hard.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-hard.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.655,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-classic4-expert",
+      "task": "T22b",
+      "what": "qualify classic4/expert",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic4-expert",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic4",
+            "--level=expert",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-expert.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-expert.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.653,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-classic4-master",
+      "task": "T22b",
+      "what": "qualify classic4/master",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic4-master",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic4",
+            "--level=master",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-master.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-master.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.789,
+      "boundSecondsPerInvocation": 32,
+      "aggregateBoundSeconds": 32
+    },
+    {
+      "id": "Q-classic4-nightmare",
+      "task": "T22b",
+      "what": "qualify classic4/nightmare",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic4-nightmare",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic4",
+            "--level=nightmare",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-nightmare.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-nightmare.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.791,
+      "boundSecondsPerInvocation": 32,
+      "aggregateBoundSeconds": 32
+    },
+    {
+      "id": "Q-classic4-hell1",
+      "task": "T22b",
+      "what": "qualify classic4/hell1",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic4-hell1",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic4",
+            "--level=hell1",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-hell1.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-hell1.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.871,
+      "boundSecondsPerInvocation": 32,
+      "aggregateBoundSeconds": 32
+    },
+    {
+      "id": "Q-classic4-hell2",
+      "task": "T22b",
+      "what": "qualify classic4/hell2",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic4-hell2",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic4",
+            "--level=hell2",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-hell2.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-hell2.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.927,
+      "boundSecondsPerInvocation": 32,
+      "aggregateBoundSeconds": 32
+    },
+    {
+      "id": "Q-classic6-veryEasy",
+      "task": "T22b",
+      "what": "qualify classic6/veryEasy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic6-veryEasy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic6",
+            "--level=veryEasy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-veryEasy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-veryEasy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.026,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-classic6-easy",
+      "task": "T22b",
+      "what": "qualify classic6/easy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic6-easy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic6",
+            "--level=easy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-easy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-easy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 1.109,
+      "boundSecondsPerInvocation": 32,
+      "aggregateBoundSeconds": 32
+    },
+    {
+      "id": "Q-classic6-normal",
+      "task": "T22b",
+      "what": "qualify classic6/normal",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic6-normal",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic6",
+            "--level=normal",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-normal.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-normal.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 1.083,
+      "boundSecondsPerInvocation": 32,
+      "aggregateBoundSeconds": 32
+    },
+    {
+      "id": "Q-classic6-hard",
+      "task": "T22b",
+      "what": "qualify classic6/hard",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic6-hard",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic6",
+            "--level=hard",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-hard.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-hard.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 1.053,
+      "boundSecondsPerInvocation": 32,
+      "aggregateBoundSeconds": 32
+    },
+    {
+      "id": "Q-classic6-expert",
+      "task": "T22b",
+      "what": "qualify classic6/expert",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic6-expert",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic6",
+            "--level=expert",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-expert.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-expert.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 1.799,
+      "boundSecondsPerInvocation": 33,
+      "aggregateBoundSeconds": 33
+    },
+    {
+      "id": "Q-classic6-master",
+      "task": "T22b",
+      "what": "qualify classic6/master",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic6-master",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic6",
+            "--level=master",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-master.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-master.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 2.259,
+      "boundSecondsPerInvocation": 34,
+      "aggregateBoundSeconds": 34
+    },
+    {
+      "id": "Q-classic6-nightmare",
+      "task": "T22b",
+      "what": "qualify classic6/nightmare",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic6-nightmare",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic6",
+            "--level=nightmare",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-nightmare.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-nightmare.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 2.72,
+      "boundSecondsPerInvocation": 35,
+      "aggregateBoundSeconds": 35
+    },
+    {
+      "id": "Q-classic6-hell1",
+      "task": "T22b",
+      "what": "qualify classic6/hell1",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic6-hell1",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic6",
+            "--level=hell1",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-hell1.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-hell1.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 3.012,
+      "boundSecondsPerInvocation": 35,
+      "aggregateBoundSeconds": 35
+    },
+    {
+      "id": "Q-classic6-hell2",
+      "task": "T22b",
+      "what": "qualify classic6/hell2",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic6-hell2",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic6",
+            "--level=hell2",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-hell2.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-hell2.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 2.982,
+      "boundSecondsPerInvocation": 35,
+      "aggregateBoundSeconds": 35
+    },
+    {
+      "id": "Q-classic9-veryEasy",
+      "task": "T22b",
+      "what": "qualify classic9/veryEasy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic9-veryEasy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic9",
+            "--level=veryEasy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-veryEasy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-veryEasy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.042,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-classic9-easy",
+      "task": "T22b",
+      "what": "qualify classic9/easy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic9-easy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic9",
+            "--level=easy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-easy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-easy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 3.545,
+      "boundSecondsPerInvocation": 36,
+      "aggregateBoundSeconds": 36
+    },
+    {
+      "id": "Q-classic9-normal",
+      "task": "T22b",
+      "what": "qualify classic9/normal",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic9-normal",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic9",
+            "--level=normal",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-normal.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-normal.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 3.984,
+      "boundSecondsPerInvocation": 36,
+      "aggregateBoundSeconds": 36
+    },
+    {
+      "id": "Q-classic9-hard",
+      "task": "T22b",
+      "what": "qualify classic9/hard",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic9-hard",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic9",
+            "--level=hard",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-hard.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-hard.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.664,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-classic9-expert",
+      "task": "T22b",
+      "what": "qualify classic9/expert",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic9-expert",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic9",
+            "--level=expert",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-expert.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-expert.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 1.146,
+      "boundSecondsPerInvocation": 32,
+      "aggregateBoundSeconds": 32
+    },
+    {
+      "id": "Q-classic9-master",
+      "task": "T22b",
+      "what": "qualify classic9/master",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic9-master",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic9",
+            "--level=master",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-master.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-master.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 1.495,
+      "boundSecondsPerInvocation": 33,
+      "aggregateBoundSeconds": 33
+    },
+    {
+      "id": "Q-classic9-nightmare",
+      "task": "T22b",
+      "what": "qualify classic9/nightmare",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic9-nightmare",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic9",
+            "--level=nightmare",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-nightmare.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-nightmare.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 10.889,
+      "boundSecondsPerInvocation": 47,
+      "aggregateBoundSeconds": 47
+    },
+    {
+      "id": "Q-classic9-hell1",
+      "task": "T22b",
+      "what": "qualify classic9/hell1",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic9-hell1",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic9",
+            "--level=hell1",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-hell1.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-hell1.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 29.387,
+      "boundSecondsPerInvocation": 75,
+      "aggregateBoundSeconds": 75
+    },
+    {
+      "id": "Q-classic9-hell2",
+      "task": "T22b",
+      "what": "qualify classic9/hell2",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-classic9-hell2",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=classic9",
+            "--level=hell2",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-hell2.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-hell2.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 40.15,
+      "boundSecondsPerInvocation": 91,
+      "aggregateBoundSeconds": 91
+    },
+    {
+      "id": "Q-mega12-veryEasy",
+      "task": "T22b",
+      "what": "qualify mega12/veryEasy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega12-veryEasy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega12",
+            "--level=veryEasy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-veryEasy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-veryEasy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.083,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-mega12-easy",
+      "task": "T22b",
+      "what": "qualify mega12/easy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega12-easy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega12",
+            "--level=easy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-easy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-easy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.179,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-mega12-normal",
+      "task": "T22b",
+      "what": "qualify mega12/normal",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega12-normal",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega12",
+            "--level=normal",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-normal.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-normal.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.311,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-mega12-hard",
+      "task": "T22b",
+      "what": "qualify mega12/hard",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega12-hard",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega12",
+            "--level=hard",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-hard.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-hard.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.9,
+      "boundSecondsPerInvocation": 32,
+      "aggregateBoundSeconds": 32
+    },
+    {
+      "id": "Q-mega12-expert",
+      "task": "T22b",
+      "what": "qualify mega12/expert",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega12-expert",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega12",
+            "--level=expert",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-expert.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-expert.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 6.25,
+      "boundSecondsPerInvocation": 40,
+      "aggregateBoundSeconds": 40
+    },
+    {
+      "id": "Q-mega12-master",
+      "task": "T22b",
+      "what": "qualify mega12/master",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega12-master",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega12",
+            "--level=master",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-master.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-master.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 2.898,
+      "boundSecondsPerInvocation": 35,
+      "aggregateBoundSeconds": 35
+    },
+    {
+      "id": "Q-mega12-nightmare",
+      "task": "T22b",
+      "what": "qualify mega12/nightmare",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega12-nightmare",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega12",
+            "--level=nightmare",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-nightmare.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-nightmare.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 28.075,
+      "boundSecondsPerInvocation": 73,
+      "aggregateBoundSeconds": 73
+    },
+    {
+      "id": "Q-mega12-hell1",
+      "task": "T22b",
+      "what": "qualify mega12/hell1",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega12-hell1",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega12",
+            "--level=hell1",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-hell1.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-hell1.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 211.378,
+      "boundSecondsPerInvocation": 348,
+      "aggregateBoundSeconds": 348
+    },
+    {
+      "id": "Q-mega12-hell2",
+      "task": "T22b",
+      "what": "qualify mega12/hell2",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega12-hell2",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega12",
+            "--level=hell2",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-hell2.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-hell2.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 47.741,
+      "boundSecondsPerInvocation": 102,
+      "aggregateBoundSeconds": 102
+    },
+    {
+      "id": "Q-mega16-veryEasy",
+      "task": "T22b",
+      "what": "qualify mega16/veryEasy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega16-veryEasy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega16",
+            "--level=veryEasy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-veryEasy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-veryEasy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.151,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-mega16-easy",
+      "task": "T22b",
+      "what": "qualify mega16/easy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega16-easy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega16",
+            "--level=easy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-easy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-easy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.245,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-mega16-normal",
+      "task": "T22b",
+      "what": "qualify mega16/normal",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega16-normal",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega16",
+            "--level=normal",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-normal.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-normal.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.432,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-mega16-hard",
+      "task": "T22b",
+      "what": "qualify mega16/hard",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega16-hard",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega16",
+            "--level=hard",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-hard.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-hard.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 5.297,
+      "boundSecondsPerInvocation": 38,
+      "aggregateBoundSeconds": 38
+    },
+    {
+      "id": "Q-mega16-expert",
+      "task": "T22b",
+      "what": "qualify mega16/expert",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega16-expert",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega16",
+            "--level=expert",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-expert.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-expert.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 119.761,
+      "boundSecondsPerInvocation": 210,
+      "aggregateBoundSeconds": 210
+    },
+    {
+      "id": "Q-mega16-master",
+      "task": "T22b",
+      "what": "qualify mega16/master",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega16-master",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega16",
+            "--level=master",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-master.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-master.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 21.237,
+      "boundSecondsPerInvocation": 62,
+      "aggregateBoundSeconds": 62
+    },
+    {
+      "id": "Q-mega16-nightmare",
+      "task": "T22b",
+      "what": "qualify mega16/nightmare",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega16-nightmare",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega16",
+            "--level=nightmare",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-nightmare.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-nightmare.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 141.617,
+      "boundSecondsPerInvocation": 243,
+      "aggregateBoundSeconds": 243
+    },
+    {
+      "id": "Q-mega16-hell1",
+      "task": "T22b",
+      "what": "qualify mega16/hell1",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega16-hell1",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega16",
+            "--level=hell1",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-hell1.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-hell1.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 270.014,
+      "boundSecondsPerInvocation": 436,
+      "aggregateBoundSeconds": 436
+    },
+    {
+      "id": "Q-mega16-hell2",
+      "task": "T22b",
+      "what": "qualify mega16/hell2",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-mega16-hell2",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=mega16",
+            "--level=hell2",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-hell2.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-hell2.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 41.194,
+      "boundSecondsPerInvocation": 92,
+      "aggregateBoundSeconds": 92
+    },
+    {
+      "id": "Q-diagonalX-veryEasy",
+      "task": "T22b",
+      "what": "qualify diagonalX/veryEasy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-diagonalX-veryEasy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=diagonalX",
+            "--level=veryEasy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-veryEasy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-veryEasy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.043,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-diagonalX-easy",
+      "task": "T22b",
+      "what": "qualify diagonalX/easy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-diagonalX-easy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=diagonalX",
+            "--level=easy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-easy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-easy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 7.949,
+      "boundSecondsPerInvocation": 42,
+      "aggregateBoundSeconds": 42
+    },
+    {
+      "id": "Q-diagonalX-normal",
+      "task": "T22b",
+      "what": "qualify diagonalX/normal",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-diagonalX-normal",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=diagonalX",
+            "--level=normal",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-normal.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-normal.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.48,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-diagonalX-hard",
+      "task": "T22b",
+      "what": "qualify diagonalX/hard",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-diagonalX-hard",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=diagonalX",
+            "--level=hard",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-hard.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-hard.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.277,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-diagonalX-expert",
+      "task": "T22b",
+      "what": "qualify diagonalX/expert",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-diagonalX-expert",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=diagonalX",
+            "--level=expert",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-expert.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-expert.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 42.418,
+      "boundSecondsPerInvocation": 94,
+      "aggregateBoundSeconds": 94
+    },
+    {
+      "id": "Q-diagonalX-master",
+      "task": "T22b",
+      "what": "qualify diagonalX/master",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-diagonalX-master",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=diagonalX",
+            "--level=master",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-master.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-master.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 2.009,
+      "boundSecondsPerInvocation": 34,
+      "aggregateBoundSeconds": 34
+    },
+    {
+      "id": "Q-diagonalX-nightmare",
+      "task": "T22b",
+      "what": "qualify diagonalX/nightmare",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-diagonalX-nightmare",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=diagonalX",
+            "--level=nightmare",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-nightmare.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-nightmare.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 20.796,
+      "boundSecondsPerInvocation": 62,
+      "aggregateBoundSeconds": 62
+    },
+    {
+      "id": "Q-diagonalX-hell1",
+      "task": "T22b",
+      "what": "qualify diagonalX/hell1",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-diagonalX-hell1",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=diagonalX",
+            "--level=hell1",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-hell1.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-hell1.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 203.193,
+      "boundSecondsPerInvocation": 335,
+      "aggregateBoundSeconds": 335
+    },
+    {
+      "id": "Q-diagonalX-hell2",
+      "task": "T22b",
+      "what": "qualify diagonalX/hell2",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-diagonalX-hell2",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=diagonalX",
+            "--level=hell2",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-hell2.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-hell2.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 11.009,
+      "boundSecondsPerInvocation": 47,
+      "aggregateBoundSeconds": 47
+    },
+    {
+      "id": "Q-hyper-veryEasy",
+      "task": "T22b",
+      "what": "qualify hyper/veryEasy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-hyper-veryEasy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=hyper",
+            "--level=veryEasy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-veryEasy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-veryEasy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.045,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-hyper-easy",
+      "task": "T22b",
+      "what": "qualify hyper/easy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-hyper-easy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=hyper",
+            "--level=easy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-easy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-easy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 8.475,
+      "boundSecondsPerInvocation": 43,
+      "aggregateBoundSeconds": 43
+    },
+    {
+      "id": "Q-hyper-normal",
+      "task": "T22b",
+      "what": "qualify hyper/normal",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-hyper-normal",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=hyper",
+            "--level=normal",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-normal.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-normal.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 2.018,
+      "boundSecondsPerInvocation": 34,
+      "aggregateBoundSeconds": 34
+    },
+    {
+      "id": "Q-hyper-hard",
+      "task": "T22b",
+      "what": "qualify hyper/hard",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-hyper-hard",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=hyper",
+            "--level=hard",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-hard.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-hard.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.347,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-hyper-expert",
+      "task": "T22b",
+      "what": "qualify hyper/expert",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-hyper-expert",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=hyper",
+            "--level=expert",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-expert.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-expert.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 25.499,
+      "boundSecondsPerInvocation": 69,
+      "aggregateBoundSeconds": 69
+    },
+    {
+      "id": "Q-hyper-master",
+      "task": "T22b",
+      "what": "qualify hyper/master",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-hyper-master",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=hyper",
+            "--level=master",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-master.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-master.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 2.437,
+      "boundSecondsPerInvocation": 34,
+      "aggregateBoundSeconds": 34
+    },
+    {
+      "id": "Q-hyper-nightmare",
+      "task": "T22b",
+      "what": "qualify hyper/nightmare",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-hyper-nightmare",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=hyper",
+            "--level=nightmare",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-nightmare.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-nightmare.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 26.913,
+      "boundSecondsPerInvocation": 71,
+      "aggregateBoundSeconds": 71
+    },
+    {
+      "id": "Q-hyper-hell1",
+      "task": "T22b",
+      "what": "qualify hyper/hell1",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-hyper-hell1",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=hyper",
+            "--level=hell1",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-hell1.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-hell1.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 93.615,
+      "boundSecondsPerInvocation": 171,
+      "aggregateBoundSeconds": 171
+    },
+    {
+      "id": "Q-hyper-hell2",
+      "task": "T22b",
+      "what": "qualify hyper/hell2",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-hyper-hell2",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=hyper",
+            "--level=hell2",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-hell2.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-hell2.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 19.449,
+      "boundSecondsPerInvocation": 60,
+      "aggregateBoundSeconds": 60
+    },
+    {
+      "id": "Q-jigsaw9-veryEasy",
+      "task": "T22b",
+      "what": "qualify jigsaw9/veryEasy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-jigsaw9-veryEasy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=jigsaw9",
+            "--level=veryEasy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-veryEasy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-veryEasy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.218,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-jigsaw9-easy",
+      "task": "T22b",
+      "what": "qualify jigsaw9/easy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-jigsaw9-easy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=jigsaw9",
+            "--level=easy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-easy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-easy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 1.931,
+      "boundSecondsPerInvocation": 33,
+      "aggregateBoundSeconds": 33
+    },
+    {
+      "id": "Q-jigsaw9-normal",
+      "task": "T22b",
+      "what": "qualify jigsaw9/normal",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-jigsaw9-normal",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=jigsaw9",
+            "--level=normal",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-normal.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-normal.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.81,
+      "boundSecondsPerInvocation": 32,
+      "aggregateBoundSeconds": 32
+    },
+    {
+      "id": "Q-jigsaw9-hard",
+      "task": "T22b",
+      "what": "qualify jigsaw9/hard",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-jigsaw9-hard",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=jigsaw9",
+            "--level=hard",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-hard.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-hard.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.802,
+      "boundSecondsPerInvocation": 32,
+      "aggregateBoundSeconds": 32
+    },
+    {
+      "id": "Q-jigsaw9-expert",
+      "task": "T22b",
+      "what": "qualify jigsaw9/expert",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-jigsaw9-expert",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=jigsaw9",
+            "--level=expert",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-expert.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-expert.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 43.892,
+      "boundSecondsPerInvocation": 96,
+      "aggregateBoundSeconds": 96
+    },
+    {
+      "id": "Q-jigsaw9-master",
+      "task": "T22b",
+      "what": "qualify jigsaw9/master",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-jigsaw9-master",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=jigsaw9",
+            "--level=master",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-master.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-master.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 6.993,
+      "boundSecondsPerInvocation": 41,
+      "aggregateBoundSeconds": 41
+    },
+    {
+      "id": "Q-jigsaw9-nightmare",
+      "task": "T22b",
+      "what": "qualify jigsaw9/nightmare",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-jigsaw9-nightmare",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=jigsaw9",
+            "--level=nightmare",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-nightmare.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-nightmare.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 49.913,
+      "boundSecondsPerInvocation": 105,
+      "aggregateBoundSeconds": 105
+    },
+    {
+      "id": "Q-jigsaw9-hell1",
+      "task": "T22b",
+      "what": "qualify jigsaw9/hell1",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-jigsaw9-hell1",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=jigsaw9",
+            "--level=hell1",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-hell1.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-hell1.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 137.952,
+      "boundSecondsPerInvocation": 237,
+      "aggregateBoundSeconds": 237
+    },
+    {
+      "id": "Q-jigsaw9-hell2",
+      "task": "T22b",
+      "what": "qualify jigsaw9/hell2",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-jigsaw9-hell2",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=jigsaw9",
+            "--level=hell2",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-hell2.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-hell2.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 32.865,
+      "boundSecondsPerInvocation": 80,
+      "aggregateBoundSeconds": 80
+    },
+    {
+      "id": "Q-killer-veryEasy",
+      "task": "T22b",
+      "what": "qualify killer/veryEasy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-killer-veryEasy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=killer",
+            "--level=veryEasy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-veryEasy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-veryEasy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.054,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-killer-easy",
+      "task": "T22b",
+      "what": "qualify killer/easy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-killer-easy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=killer",
+            "--level=easy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-easy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-easy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.186,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-killer-normal",
+      "task": "T22b",
+      "what": "qualify killer/normal",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-killer-normal",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=killer",
+            "--level=normal",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-normal.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-normal.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 5.658,
+      "boundSecondsPerInvocation": 39,
+      "aggregateBoundSeconds": 39
+    },
+    {
+      "id": "Q-killer-hard",
+      "task": "T22b",
+      "what": "qualify killer/hard",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-killer-hard",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=killer",
+            "--level=hard",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-hard.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-hard.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 20.558,
+      "boundSecondsPerInvocation": 61,
+      "aggregateBoundSeconds": 61
+    },
+    {
+      "id": "Q-killer-expert",
+      "task": "T22b",
+      "what": "qualify killer/expert",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-killer-expert",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=killer",
+            "--level=expert",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-expert.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-expert.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 45.03,
+      "boundSecondsPerInvocation": 98,
+      "aggregateBoundSeconds": 98
+    },
+    {
+      "id": "Q-killer-master",
+      "task": "T22b",
+      "what": "qualify killer/master",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-killer-master",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=killer",
+            "--level=master",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-master.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-master.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 59.03,
+      "boundSecondsPerInvocation": 119,
+      "aggregateBoundSeconds": 119
+    },
+    {
+      "id": "Q-killer-nightmare",
+      "task": "T22b",
+      "what": "qualify killer/nightmare",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-killer-nightmare",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=killer",
+            "--level=nightmare",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-nightmare.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-nightmare.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 66.188,
+      "boundSecondsPerInvocation": 130,
+      "aggregateBoundSeconds": 130
+    },
+    {
+      "id": "Q-killer-hell1",
+      "task": "T22b",
+      "what": "qualify killer/hell1",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-killer-hell1",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=killer",
+            "--level=hell1",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-hell1.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-hell1.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 111.679,
+      "boundSecondsPerInvocation": 198,
+      "aggregateBoundSeconds": 198
+    },
+    {
+      "id": "Q-killer-hell2",
+      "task": "T22b",
+      "what": "qualify killer/hell2",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-killer-hell2",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=killer",
+            "--level=hell2",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-hell2.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-hell2.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 62.791,
+      "boundSecondsPerInvocation": 125,
+      "aggregateBoundSeconds": 125
+    },
+    {
+      "id": "Q-greaterThan-veryEasy",
+      "task": "T22b",
+      "what": "qualify greaterThan/veryEasy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-greaterThan-veryEasy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=greaterThan",
+            "--level=veryEasy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-veryEasy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-veryEasy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.283,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-greaterThan-easy",
+      "task": "T22b",
+      "what": "qualify greaterThan/easy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-greaterThan-easy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=greaterThan",
+            "--level=easy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-easy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-easy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.484,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-greaterThan-normal",
+      "task": "T22b",
+      "what": "qualify greaterThan/normal",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-greaterThan-normal",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=greaterThan",
+            "--level=normal",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-normal.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-normal.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 27.794,
+      "boundSecondsPerInvocation": 72,
+      "aggregateBoundSeconds": 72
+    },
+    {
+      "id": "Q-greaterThan-hard",
+      "task": "T22b",
+      "what": "qualify greaterThan/hard",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-greaterThan-hard",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=greaterThan",
+            "--level=hard",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-hard.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-hard.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 7.267,
+      "boundSecondsPerInvocation": 41,
+      "aggregateBoundSeconds": 41
+    },
+    {
+      "id": "Q-greaterThan-expert",
+      "task": "T22b",
+      "what": "qualify greaterThan/expert",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-greaterThan-expert",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=greaterThan",
+            "--level=expert",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-expert.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-expert.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 53.3,
+      "boundSecondsPerInvocation": 110,
+      "aggregateBoundSeconds": 110
+    },
+    {
+      "id": "Q-greaterThan-master",
+      "task": "T22b",
+      "what": "qualify greaterThan/master",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-greaterThan-master",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=greaterThan",
+            "--level=master",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-master.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-master.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 19.651,
+      "boundSecondsPerInvocation": 60,
+      "aggregateBoundSeconds": 60
+    },
+    {
+      "id": "Q-greaterThan-nightmare",
+      "task": "T22b",
+      "what": "qualify greaterThan/nightmare",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-greaterThan-nightmare",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=greaterThan",
+            "--level=nightmare",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-nightmare.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-nightmare.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 62.277,
+      "boundSecondsPerInvocation": 124,
+      "aggregateBoundSeconds": 124
+    },
+    {
+      "id": "Q-greaterThan-hell1",
+      "task": "T22b",
+      "what": "qualify greaterThan/hell1",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-greaterThan-hell1",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=greaterThan",
+            "--level=hell1",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-hell1.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-hell1.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 249.524,
+      "boundSecondsPerInvocation": 405,
+      "aggregateBoundSeconds": 405
+    },
+    {
+      "id": "Q-greaterThan-hell2",
+      "task": "T22b",
+      "what": "qualify greaterThan/hell2",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-greaterThan-hell2",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=greaterThan",
+            "--level=hell2",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-hell2.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-hell2.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 44.985,
+      "boundSecondsPerInvocation": 98,
+      "aggregateBoundSeconds": 98
+    },
+    {
+      "id": "Q-samurai-veryEasy",
+      "task": "T22b",
+      "what": "qualify samurai/veryEasy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-samurai-veryEasy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=samurai",
+            "--level=veryEasy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-veryEasy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-veryEasy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.208,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-samurai-easy",
+      "task": "T22b",
+      "what": "qualify samurai/easy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-samurai-easy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=samurai",
+            "--level=easy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-easy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-easy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 3.81,
+      "boundSecondsPerInvocation": 36,
+      "aggregateBoundSeconds": 36
+    },
+    {
+      "id": "Q-samurai-normal",
+      "task": "T22b",
+      "what": "qualify samurai/normal",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-samurai-normal",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=samurai",
+            "--level=normal",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-normal.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-normal.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 3.719,
+      "boundSecondsPerInvocation": 36,
+      "aggregateBoundSeconds": 36
+    },
+    {
+      "id": "Q-samurai-hard",
+      "task": "T22b",
+      "what": "qualify samurai/hard",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-samurai-hard",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=samurai",
+            "--level=hard",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-hard.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-hard.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 2.597,
+      "boundSecondsPerInvocation": 34,
+      "aggregateBoundSeconds": 34
+    },
+    {
+      "id": "Q-samurai-expert",
+      "task": "T22b",
+      "what": "qualify samurai/expert",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-samurai-expert",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=samurai",
+            "--level=expert",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-expert.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-expert.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 10.842,
+      "boundSecondsPerInvocation": 47,
+      "aggregateBoundSeconds": 47
+    },
+    {
+      "id": "Q-samurai-master",
+      "task": "T22b",
+      "what": "qualify samurai/master",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-samurai-master",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=samurai",
+            "--level=master",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-master.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-master.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 41.156,
+      "boundSecondsPerInvocation": 92,
+      "aggregateBoundSeconds": 92
+    },
+    {
+      "id": "Q-samurai-nightmare",
+      "task": "T22b",
+      "what": "qualify samurai/nightmare",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-samurai-nightmare",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=samurai",
+            "--level=nightmare",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-nightmare.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-nightmare.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 181.854,
+      "boundSecondsPerInvocation": 303,
+      "aggregateBoundSeconds": 303
+    },
+    {
+      "id": "Q-samurai-hell1",
+      "task": "T22b",
+      "what": "qualify samurai/hell1",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-samurai-hell1",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=samurai",
+            "--level=hell1",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-hell1.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-hell1.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 270.043,
+      "boundSecondsPerInvocation": 436,
+      "aggregateBoundSeconds": 436
+    },
+    {
+      "id": "Q-samurai-hell2",
+      "task": "T22b",
+      "what": "qualify samurai/hell2",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-samurai-hell2",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=samurai",
+            "--level=hell2",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-hell2.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-hell2.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 182.244,
+      "boundSecondsPerInvocation": 304,
+      "aggregateBoundSeconds": 304
+    },
+    {
+      "id": "Q-sohei-veryEasy",
+      "task": "T22b",
+      "what": "qualify sohei/veryEasy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-sohei-veryEasy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=sohei",
+            "--level=veryEasy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-veryEasy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-veryEasy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.159,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-sohei-easy",
+      "task": "T22b",
+      "what": "qualify sohei/easy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-sohei-easy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=sohei",
+            "--level=easy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-easy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-easy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 2.89,
+      "boundSecondsPerInvocation": 35,
+      "aggregateBoundSeconds": 35
+    },
+    {
+      "id": "Q-sohei-normal",
+      "task": "T22b",
+      "what": "qualify sohei/normal",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-sohei-normal",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=sohei",
+            "--level=normal",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-normal.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-normal.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 7.31,
+      "boundSecondsPerInvocation": 41,
+      "aggregateBoundSeconds": 41
+    },
+    {
+      "id": "Q-sohei-hard",
+      "task": "T22b",
+      "what": "qualify sohei/hard",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-sohei-hard",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=sohei",
+            "--level=hard",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-hard.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-hard.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 2.096,
+      "boundSecondsPerInvocation": 34,
+      "aggregateBoundSeconds": 34
+    },
+    {
+      "id": "Q-sohei-expert",
+      "task": "T22b",
+      "what": "qualify sohei/expert",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-sohei-expert",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=sohei",
+            "--level=expert",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-expert.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-expert.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 10.929,
+      "boundSecondsPerInvocation": 47,
+      "aggregateBoundSeconds": 47
+    },
+    {
+      "id": "Q-sohei-master",
+      "task": "T22b",
+      "what": "qualify sohei/master",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-sohei-master",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=sohei",
+            "--level=master",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-master.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-master.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 15.844,
+      "boundSecondsPerInvocation": 54,
+      "aggregateBoundSeconds": 54
+    },
+    {
+      "id": "Q-sohei-nightmare",
+      "task": "T22b",
+      "what": "qualify sohei/nightmare",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-sohei-nightmare",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=sohei",
+            "--level=nightmare",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-nightmare.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-nightmare.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 178.15,
+      "boundSecondsPerInvocation": 298,
+      "aggregateBoundSeconds": 298
+    },
+    {
+      "id": "Q-sohei-hell1",
+      "task": "T22b",
+      "what": "qualify sohei/hell1",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-sohei-hell1",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=sohei",
+            "--level=hell1",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-hell1.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-hell1.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 260.638,
+      "boundSecondsPerInvocation": 421,
+      "aggregateBoundSeconds": 421
+    },
+    {
+      "id": "Q-sohei-hell2",
+      "task": "T22b",
+      "what": "qualify sohei/hell2",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-sohei-hell2",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=sohei",
+            "--level=hell2",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-hell2.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-hell2.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 97.119,
+      "boundSecondsPerInvocation": 176,
+      "aggregateBoundSeconds": 176
+    },
+    {
+      "id": "Q-butterfly-veryEasy",
+      "task": "T22b",
+      "what": "qualify butterfly/veryEasy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-butterfly-veryEasy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=butterfly",
+            "--level=veryEasy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-veryEasy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-veryEasy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.1,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-butterfly-easy",
+      "task": "T22b",
+      "what": "qualify butterfly/easy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-butterfly-easy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=butterfly",
+            "--level=easy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-easy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-easy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 3.608,
+      "boundSecondsPerInvocation": 36,
+      "aggregateBoundSeconds": 36
+    },
+    {
+      "id": "Q-butterfly-normal",
+      "task": "T22b",
+      "what": "qualify butterfly/normal",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-butterfly-normal",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=butterfly",
+            "--level=normal",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-normal.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-normal.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 1.954,
+      "boundSecondsPerInvocation": 33,
+      "aggregateBoundSeconds": 33
+    },
+    {
+      "id": "Q-butterfly-hard",
+      "task": "T22b",
+      "what": "qualify butterfly/hard",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-butterfly-hard",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=butterfly",
+            "--level=hard",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-hard.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-hard.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.982,
+      "boundSecondsPerInvocation": 32,
+      "aggregateBoundSeconds": 32
+    },
+    {
+      "id": "Q-butterfly-expert",
+      "task": "T22b",
+      "what": "qualify butterfly/expert",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-butterfly-expert",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=butterfly",
+            "--level=expert",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-expert.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-expert.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 12.885,
+      "boundSecondsPerInvocation": 50,
+      "aggregateBoundSeconds": 50
+    },
+    {
+      "id": "Q-butterfly-master",
+      "task": "T22b",
+      "what": "qualify butterfly/master",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-butterfly-master",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=butterfly",
+            "--level=master",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-master.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-master.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 3.221,
+      "boundSecondsPerInvocation": 35,
+      "aggregateBoundSeconds": 35
+    },
+    {
+      "id": "Q-butterfly-nightmare",
+      "task": "T22b",
+      "what": "qualify butterfly/nightmare",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-butterfly-nightmare",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=butterfly",
+            "--level=nightmare",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-nightmare.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-nightmare.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 60.684,
+      "boundSecondsPerInvocation": 122,
+      "aggregateBoundSeconds": 122
+    },
+    {
+      "id": "Q-butterfly-hell1",
+      "task": "T22b",
+      "what": "qualify butterfly/hell1",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-butterfly-hell1",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=butterfly",
+            "--level=hell1",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-hell1.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-hell1.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 188.131,
+      "boundSecondsPerInvocation": 313,
+      "aggregateBoundSeconds": 313
+    },
+    {
+      "id": "Q-butterfly-hell2",
+      "task": "T22b",
+      "what": "qualify butterfly/hell2",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-butterfly-hell2",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=butterfly",
+            "--level=hell2",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-hell2.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-hell2.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 44.996,
+      "boundSecondsPerInvocation": 98,
+      "aggregateBoundSeconds": 98
+    },
+    {
+      "id": "Q-flower-veryEasy",
+      "task": "T22b",
+      "what": "qualify flower/veryEasy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-flower-veryEasy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=flower",
+            "--level=veryEasy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-veryEasy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-veryEasy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.117,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-flower-easy",
+      "task": "T22b",
+      "what": "qualify flower/easy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-flower-easy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=flower",
+            "--level=easy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-easy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-easy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 2.666,
+      "boundSecondsPerInvocation": 34,
+      "aggregateBoundSeconds": 34
+    },
+    {
+      "id": "Q-flower-normal",
+      "task": "T22b",
+      "what": "qualify flower/normal",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-flower-normal",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=flower",
+            "--level=normal",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-normal.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-normal.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 2.731,
+      "boundSecondsPerInvocation": 35,
+      "aggregateBoundSeconds": 35
+    },
+    {
+      "id": "Q-flower-hard",
+      "task": "T22b",
+      "what": "qualify flower/hard",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-flower-hard",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=flower",
+            "--level=hard",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-hard.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-hard.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 2.79,
+      "boundSecondsPerInvocation": 35,
+      "aggregateBoundSeconds": 35
+    },
+    {
+      "id": "Q-flower-expert",
+      "task": "T22b",
+      "what": "qualify flower/expert",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-flower-expert",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=flower",
+            "--level=expert",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-expert.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-expert.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 22.785,
+      "boundSecondsPerInvocation": 65,
+      "aggregateBoundSeconds": 65
+    },
+    {
+      "id": "Q-flower-master",
+      "task": "T22b",
+      "what": "qualify flower/master",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-flower-master",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=flower",
+            "--level=master",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-master.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-master.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 5.307,
+      "boundSecondsPerInvocation": 38,
+      "aggregateBoundSeconds": 38
+    },
+    {
+      "id": "Q-flower-nightmare",
+      "task": "T22b",
+      "what": "qualify flower/nightmare",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-flower-nightmare",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=flower",
+            "--level=nightmare",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-nightmare.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-nightmare.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 169.831,
+      "boundSecondsPerInvocation": 285,
+      "aggregateBoundSeconds": 285
+    },
+    {
+      "id": "Q-flower-hell1",
+      "task": "T22b",
+      "what": "qualify flower/hell1",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-flower-hell1",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=flower",
+            "--level=hell1",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-hell1.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-hell1.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 134.651,
+      "boundSecondsPerInvocation": 232,
+      "aggregateBoundSeconds": 232
+    },
+    {
+      "id": "Q-flower-hell2",
+      "task": "T22b",
+      "what": "qualify flower/hell2",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-flower-hell2",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=flower",
+            "--level=hell2",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-hell2.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-hell2.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 32.985,
+      "boundSecondsPerInvocation": 80,
+      "aggregateBoundSeconds": 80
+    },
+    {
+      "id": "Q-wordoku-veryEasy",
+      "task": "T22b",
+      "what": "qualify wordoku/veryEasy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-wordoku-veryEasy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=wordoku",
+            "--level=veryEasy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-veryEasy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-veryEasy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.054,
+      "boundSecondsPerInvocation": 31,
+      "aggregateBoundSeconds": 31
+    },
+    {
+      "id": "Q-wordoku-easy",
+      "task": "T22b",
+      "what": "qualify wordoku/easy",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-wordoku-easy",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=wordoku",
+            "--level=easy",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-easy.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-easy.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 3.457,
+      "boundSecondsPerInvocation": 36,
+      "aggregateBoundSeconds": 36
+    },
+    {
+      "id": "Q-wordoku-normal",
+      "task": "T22b",
+      "what": "qualify wordoku/normal",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-wordoku-normal",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=wordoku",
+            "--level=normal",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-normal.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-normal.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 4.21,
+      "boundSecondsPerInvocation": 37,
+      "aggregateBoundSeconds": 37
+    },
+    {
+      "id": "Q-wordoku-hard",
+      "task": "T22b",
+      "what": "qualify wordoku/hard",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-wordoku-hard",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=wordoku",
+            "--level=hard",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-hard.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-hard.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 0.782,
+      "boundSecondsPerInvocation": 32,
+      "aggregateBoundSeconds": 32
+    },
+    {
+      "id": "Q-wordoku-expert",
+      "task": "T22b",
+      "what": "qualify wordoku/expert",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-wordoku-expert",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=wordoku",
+            "--level=expert",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-expert.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-expert.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 1.399,
+      "boundSecondsPerInvocation": 33,
+      "aggregateBoundSeconds": 33
+    },
+    {
+      "id": "Q-wordoku-master",
+      "task": "T22b",
+      "what": "qualify wordoku/master",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-wordoku-master",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=wordoku",
+            "--level=master",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-master.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-master.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 1.585,
+      "boundSecondsPerInvocation": 33,
+      "aggregateBoundSeconds": 33
+    },
+    {
+      "id": "Q-wordoku-nightmare",
+      "task": "T22b",
+      "what": "qualify wordoku/nightmare",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-wordoku-nightmare",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=wordoku",
+            "--level=nightmare",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-nightmare.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-nightmare.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 6.916,
+      "boundSecondsPerInvocation": 41,
+      "aggregateBoundSeconds": 41
+    },
+    {
+      "id": "Q-wordoku-hell1",
+      "task": "T22b",
+      "what": "qualify wordoku/hell1",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-wordoku-hell1",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=wordoku",
+            "--level=hell1",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-hell1.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-hell1.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 29,
+      "boundSecondsPerInvocation": 74,
+      "aggregateBoundSeconds": 74
+    },
+    {
+      "id": "Q-wordoku-hell2",
+      "task": "T22b",
+      "what": "qualify wordoku/hell2",
+      "locked": true,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "label": "IG5-T22b-wordoku-hell2",
+          "argv": [
+            "tests/qualify.js",
+            "--variant=wordoku",
+            "--level=hell2",
+            "--jobs=4",
+            "--quiet",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-hell2.json"
+          ],
+          "allowExit1": false,
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-hell2.json",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "exit=0",
+      "measuredUnitSeconds": 37.383,
+      "boundSecondsPerInvocation": 87,
+      "aggregateBoundSeconds": 87
+    },
+    {
+      "id": "Q-merge",
+      "task": "T22b",
+      "what": "the merge of the 135 cell records into one record (file-only, from generator/; generates nothing)",
+      "locked": false,
+      "cwd": "Q:\\git\\sudoku\\generator",
+      "conditional": null,
+      "invocations": [
+        {
+          "argv": [
+            "tests/qualify.js",
+            "--merge=tests/artifacts/improve-generating-v5/evidence/T22b/cells",
+            "--jobs=4",
+            "--json=tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+            "--markdown=tests/artifacts/improve-generating-v5/evidence/T22b/qualification.md"
+          ],
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json; generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.md",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "qualify: merged 135 cells",
+      "measuredUnitSeconds": null,
+      "boundSecondsPerInvocation": 300,
+      "aggregateBoundSeconds": 300
+    },
+    {
+      "id": "Q-identity",
+      "task": "T22b",
+      "what": "the identity check of the tree against the approved manifest, before the first cell and before the merge (file-only)",
+      "locked": false,
+      "cwd": "Q:\\git\\sudoku",
+      "conditional": null,
+      "invocations": [
+        {
+          "argv": [
+            "generator/tests/artifacts/improve-generating-v5/tools/check-identity.cjs",
+            "--manifest=generator/tests/artifacts/improve-generating-v5/manifests/qualification.json"
+          ],
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/identity.txt",
+          "exitCodes": [
+            0
+          ]
+        },
+        {
+          "argv": [
+            "generator/tests/artifacts/improve-generating-v5/tools/check-identity.cjs",
+            "--manifest=generator/tests/artifacts/improve-generating-v5/manifests/qualification.json"
+          ],
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/identity-merge.txt",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "IDENTITY MATCH",
+      "measuredUnitSeconds": null,
+      "boundSecondsPerInvocation": 60,
+      "aggregateBoundSeconds": 120
+    },
+    {
+      "id": "Q-verify",
+      "task": "orchestrator",
+      "what": "the orchestrator's verification of the identity of the tree (file-only)",
+      "locked": false,
+      "cwd": "Q:\\git\\sudoku",
+      "conditional": null,
+      "invocations": [
+        {
+          "argv": [
+            "generator/tests/artifacts/improve-generating-v5/tools/check-identity.cjs",
+            "--manifest=generator/tests/artifacts/improve-generating-v5/manifests/qualification.json"
+          ],
+          "out": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/verify-identity.txt",
+          "exitCodes": [
+            0
+          ]
+        }
+      ],
+      "outputPattern": "IDENTITY MATCH",
+      "measuredUnitSeconds": null,
+      "boundSecondsPerInvocation": 60,
+      "aggregateBoundSeconds": 60
+    }
+  ],
+  "totalBoundSeconds": 11558,
+  "approval": null
+}

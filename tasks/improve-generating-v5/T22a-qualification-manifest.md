@@ -158,13 +158,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 17:05 +07:00 → 17:43 +07:00, 38 min (developer reported 17:04:32–17:09:32, fix round 17:24–17:26, report sync 17:40) |
+| Waiting for rulings | about 30 min (SA-Opus pack-author review and SA-Astra checks, 17:10–17:40) |
+| Agent id, model | `097f2300-876c-4a65-a3dd-fab21c0ca3fb`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 41 calls; 4,625,135 input, 46,032 output, 4,200,264 cache-read |
+| AI credits | 194.25 |
+| Questions and rulings | No QUESTION. Pack-author review (9630c03c): every out must be a repository path (fix the builder, rebuild once); other deviations, identity, bound rule and totals accepted. Owner questions Q-IG5-11 (Hell 1 route) and Q-IG5-12 (approve qualification.json) written by SA-Opus, checked by SA-Astra (f0094bf6) |
+| Fix rounds | 1 (repository-relative out paths; report identity synced to the rebuilt manifest) |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 9 paths`; `VERIFY-T22a-BUILD-T22a` `manifests ok`; `VERIFY-T22a-SELFTEST-T22a` `selftest l ok`; identity sourceBaseCommit 9630c03c, sources 4400c6feff29f8f7, qualifierHash c0ef0d25…fd77, ratingVersion 3; 0 out paths relative to generator/; FMT ok. Orchestrator slip: one extra builder run (passed --help, which the builder ignores) before the fix; deterministic, identity unchanged |
+| Commit | the commit "improve-generating-v5 T22a: Qualification manifest" |
+| Issues and named items | Manifest awaits the owner approval (Q-IG5-12, approval null). Separately approved items before the freeze: N1 merged by exception (Q-IG5-7), N3 not merged (Q-IG5-8), N4 not built (T13a), no pilots (Q-IG5-10 b), none admitted by T14c; all closed or deferred. Risk named in Q-IG5-12: 54 cells stopped early in MS18c; T22b budget gate (f0094bf6). check-identity.cjs is T22b's |

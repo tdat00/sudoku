@@ -9,6 +9,7 @@ const path = require('path');
 const derive = require('./derive-seeds.cjs');
 const corpusTool = require('./build-corpus.cjs');
 const campaignTool = require('./build-campaign.cjs');
+const qualTool = require('./build-qualification-manifest.cjs');
 
 const P = 'generator/tests/artifacts/improve-generating-v5/';
 const MANIFESTS = derive.MANIFESTS;
@@ -371,6 +372,73 @@ function checkCampaign(m, input) {
   return errors;
 }
 
+const QUALIFY_OPTIONS = /^--(variant|level|jobs|json|markdown|quiet|merge)(=.*)?$/;
+const HEX = function (n) { return new RegExp('^[0-9a-f]{' + n + '}$'); };
+
+// The identity of qualification.json (T22a step 1): the fields and their shapes; the values are compared with
+// the tree by check-identity.cjs (T22b), not here.
+function checkQualificationIdentity(id) {
+  const errors = [];
+  const err = function (text) { errors.push({ code: 'qual-identity', text: text }); };
+  if (!id || typeof id !== 'object') {
+    err('identity is not an object');
+    return errors;
+  }
+  if (!HEX(40).test(String(id.sourceBaseCommit))) err('sourceBaseCommit is not a 40-hex commit');
+  const e = id.engine;
+  if (!e || !HEX(16).test(String(e.sources)) || typeof e.commit !== 'string' || e.commit === '' ||
+      typeof e.dirty !== 'boolean') {
+    err('engine is not { sources (16 hex), commit, dirty }');
+  }
+  if (!HEX(64).test(String(id.qualifierHash))) err('qualifierHash is not 64 hex');
+  const p = id.attemptPolicy;
+  const sourceKeys = p && p.sources ? Object.keys(p.sources) : [];
+  if (!p || p.function !== 'SG.digger.defaultMaxAttempts' || p.explicitMaxAttempts !== false ||
+      !sameJson(sourceKeys, qualTool.POLICY_FILES) ||
+      !sourceKeys.every(function (k) { return HEX(64).test(String(p.sources[k])); })) {
+    err('attemptPolicy is not the size-default rule with the hashes of ' + qualTool.POLICY_FILES.join(', '));
+  }
+  if (!Number.isInteger(id.ratingVersion)) err('ratingVersion is not an integer');
+  if (!sameJson(id.protocol, qualTool.PROTOCOL)) err('protocol is not { jobs: 4, earlyStop: true, quiet: true }');
+  return errors;
+}
+
+// qualification.json (T22a): the manifest rules, the identity, the 135 cell families, Q-merge, Q-identity and
+// Q-verify as the builder derives them from the MS18c record (so the bound rule is checked on every cell), the
+// total, and the options of every tests/qualify.js invocation (the header of qualify.js).
+function checkQualification(m, record) {
+  const errors = checkManifest(m, { kind: 'qualification' });
+  const err = function (code, text) { errors.push({ code: code, text: text }); };
+  if (!m || !Array.isArray(m.families)) return errors;
+  checkQualificationIdentity(m.identity).forEach(function (e) { errors.push(e); });
+  if (m.commandCeilingSeconds !== qualTool.CEILING) err('qual-mismatch', 'commandCeilingSeconds is not 540');
+  const expected = qualTool.buildFamilies(record);
+  if (expected.length !== qualTool.CELL_COUNT + 3) {
+    err('qual-families', 'the record has ' + (expected.length - 3) + ' cells, not ' + qualTool.CELL_COUNT);
+  }
+  const ids = m.families.map(function (f) { return f && f.id; });
+  if (m.families.length !== expected.length || !sameJson(ids, expected.map(function (w) { return w.id; }))) {
+    err('qual-families', m.families.length + ' families, not the ' + expected.length + ' of the record, the merge, ' +
+      'the identity check and the verification, in that order');
+  } else {
+    expected.forEach(function (w, i) {
+      if (!sameJson(m.families[i], w)) err('qual-mismatch', w.id + ' differs from the builder\'s family');
+    });
+  }
+  let total = 0;
+  m.families.forEach(function (f) { if (f && isPosInt(f.aggregateBoundSeconds)) total += f.aggregateBoundSeconds; });
+  if (m.totalBoundSeconds !== total) err('qual-mismatch', 'totalBoundSeconds ' + m.totalBoundSeconds + ' is not ' + total);
+  m.families.forEach(function (f) {
+    (f && Array.isArray(f.invocations) ? f.invocations : []).forEach(function (inv) {
+      if (!Array.isArray(inv.argv) || inv.argv[0] !== 'tests/qualify.js') return;
+      inv.argv.slice(1).forEach(function (a) {
+        if (!QUALIFY_OPTIONS.test(a)) err('qual-option', f.id + ': ' + a + ' is not an option of the header of qualify.js');
+      });
+    });
+  });
+  return errors;
+}
+
 function seedLists(confirm, diagnostic) {
   const lists = [];
   Object.keys((confirm && confirm.kernels) || {}).forEach(function (k) {
@@ -444,8 +512,10 @@ function checkCorpus(ctx) {
 function checkAll(ctx) {
   const errors = [];
   if (!sameJson(ctx.kernels, EXPECTED_KERNELS)) errors.push({ code: 'kernels-mismatch', text: 'kernels.json differs from step 4' });
-  return errors.concat(checkCorpus(ctx), checkSeeds(ctx), checkFoundation(ctx.foundation),
+  const found = errors.concat(checkCorpus(ctx), checkSeeds(ctx), checkFoundation(ctx.foundation),
     checkCampaign(ctx.campaign, ctx.campaignInput));
+  return ctx.qualificationManifest === undefined ? found : found.concat(checkQualification(ctx.qualificationManifest,
+    ctx.qualification));
 }
 
 function readJson(file) {
@@ -457,7 +527,9 @@ function loadContext() {
   const confirm = readJson(path.join(MANIFESTS, 'confirm-seeds.json'));
   const diagnostic = readJson(path.join(MANIFESTS, 'diagnostic-seeds.json'));
   const corpus = readJson(path.join(MANIFESTS, 'corpus.json'));
+  const qualFile = path.join(MANIFESTS, 'qualification.json');
   return {
+    qualificationManifest: fs.existsSync(qualFile) ? readJson(qualFile).value : undefined,
     qualification: derive.readQualification(),
     kernels: readJson(path.join(MANIFESTS, 'kernels.json')).value,
     corpus: corpus.value, corpusText: corpus.text,
@@ -527,6 +599,19 @@ function selftest() {
       findFamily(c.campaign, 'E0-T04').invocations[0].argv[0] = campaignTool.P + 'record-missing.cjs';
     }]
   ];
+  if (ctx.qualificationManifest !== undefined) {
+    cases.push(['qualification without a cell family', 'qual-families', function (c) {
+      c.qualificationManifest.families.splice(3, 1);
+    }], ['qualification with a changed bound', 'qual-mismatch', function (c) {
+      const f = findFamily(c.qualificationManifest, 'Q-classic9-nightmare');
+      f.boundSecondsPerInvocation += 1;
+      f.aggregateBoundSeconds += 1;
+    }], ['qualification with an option outside the header', 'qual-option', function (c) {
+      findFamily(c.qualificationManifest, 'Q-classic9-nightmare').invocations[0].argv.push('--no-early-stop');
+    }], ['qualification without its identity', 'qual-identity', function (c) {
+      delete c.qualificationManifest.identity.qualifierHash;
+    }]);
+  }
   let bad = 0;
   cases.forEach(function (entry) {
     const copy = clone(ctx);
@@ -557,4 +642,4 @@ function main(argv) {
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
-module.exports = { checkManifest, checkFoundation, checkCampaign, checkAll, expectedFoundation, EXPECTED_KERNELS };
+module.exports = { checkManifest, checkFoundation, checkCampaign, checkQualification, checkAll, expectedFoundation, EXPECTED_KERNELS };

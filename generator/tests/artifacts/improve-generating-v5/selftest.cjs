@@ -12,11 +12,14 @@
  *   node selftest.cjs --part=i   the B1 soundness counter and its check (T16)
  *   node selftest.cjs --part=j   the checkpoint diagnostics of a record (T19a)
  *   node selftest.cjs --part=k   the Hell 1 diagnosis: analysis, classes, X bound (T21)
+ *   node selftest.cjs --part=l   the qualification manifest: families, bound rule, source identity (T22a)
  * It generates no puzzle and runs no request on the real engine. Prints one `ok: <case>` line per case and
  * `selftest <part> ok` when every case has its verdict; the first failing case stops it with exit 1.
  */
 
 const vm = require('vm');
+const fs = require('fs');
+const crypto = require('crypto');
 const path = require('path');
 const childProcess = require('child_process');
 const loader = require('./lib/load.cjs');
@@ -2430,6 +2433,68 @@ function mainK() {
   process.stdout.write('selftest k ok\n');
 }
 
+// ---- part l: the qualification manifest (T22a, file-only: the builder in memory, no engine is loaded) ----
+
+function lCell(variant, level, times) {
+  return { variant, level, requests: times.map((ms, index) => ({ index, ms })) };
+}
+
+function caseQualificationManifest() {
+  const builder = require('./tools/build-qualification-manifest.cjs');
+  const record = require('./tools/derive-seeds.cjs').readQualification();
+  const identity = { sourceBaseCommit: 'f'.repeat(40) };
+  const m = builder.build(record, identity);
+  assert(m.schema === 'ig5-manifest-2' && m.kind === 'qualification' && m.approval === null &&
+    m.commandCeilingSeconds === 540 && m.identity === identity, 'the header of the manifest');
+  assert(m.families.length === 138, 'families: ' + m.families.length);
+  const ids = m.families.map((f) => f.id);
+  assert(JSON.stringify(ids.slice(0, 135)) === JSON.stringify(record.cells.map((c) => 'Q-' + c.variant + '-' + c.level)),
+    'one family per cell, in the order of the record');
+  assert(ids.slice(135).join() === 'Q-merge,Q-identity,Q-verify', 'the last three families: ' + ids.slice(135));
+  assert(m.totalBoundSeconds === m.families.reduce((a, f) => a + f.aggregateBoundSeconds, 0), 'the total is the sum');
+  assert(m.families.slice(0, 135).every((f) => f.locked && f.invocations.length === 1 &&
+    f.aggregateBoundSeconds === f.boundSecondsPerInvocation && f.boundSecondsPerInvocation <= 540), 'cell families');
+
+  // ceil(measured * 1.5 + 30): 1,234,567 ms / 4 / 1000 = 308.642 s (three decimals), 493 s; 4,000,000 ms: 1,000 s,
+  // 1,530 s, capped at 540 s and listed as over 450 s.
+  const odd = builder.cellFamily(lCell('v1', 'l1', [1234567]));
+  assert(odd.measuredUnitSeconds === 308.642 && odd.boundSecondsPerInvocation === 493 &&
+    odd.aggregateBoundSeconds === 493, 'bound rule, odd cell: ' + odd.measuredUnitSeconds + ' s, ' +
+    odd.boundSecondsPerInvocation + ' s');
+  const big = lCell('v2', 'l2', [2000000, 2000000]);
+  const capped = builder.cellFamily(big);
+  assert(capped.measuredUnitSeconds === 1000 && capped.boundSecondsPerInvocation === 540, 'bound rule, capped cell');
+  assert(builder.overList({ cells: [lCell('v1', 'l1', [1234567]), big] }).length === 2 &&
+    builder.overList({ cells: [lCell('v1', 'l1', [1234567])] }).length === 1, 'over 450: 493 s and 1,530 s listed');
+  assert(builder.overList({ cells: [lCell('v3', 'l3', [1000000])] }).length === 0, '250 s: 405 s, not over 450');
+  assert(JSON.stringify(odd.invocations[0]) === JSON.stringify({
+    label: 'IG5-T22b-v1-l1',
+    argv: ['tests/qualify.js', '--variant=v1', '--level=l1', '--jobs=4', '--quiet',
+      '--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/v1-l1.json'],
+    allowExit1: false, out: 'generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/v1-l1.json',
+    exitCodes: [0]
+  }), 'the invocation of a cell');
+
+  // The source identity: the first 16 hex digits of the SHA-256 over the bytes of the files, in order.
+  const files = ['../core/js/engine/ns.js', 'js/engine/rng.js'];
+  const bytes = files.map((rel) => fs.readFileSync(path.join(loader.REPO, 'generator', rel)));
+  const want = crypto.createHash('sha256').update(Buffer.concat(bytes)).digest('hex').slice(0, 16);
+  assert(builder.sourcesHashOf(files) === want, 'engine.sources of two files');
+  assert(builder.sourcesHashOf(files.slice().reverse()) !== want, 'the order of the files counts');
+  const kept = builder.filterSources(['js/ui/a.js', 'js/worker/b.js', 'js/engine/c.js', 'js/uix/d.js', 'js/gone.js'],
+    (rel) => rel !== 'js/gone.js');
+  assert(kept.join() === 'js/engine/c.js,js/uix/d.js', 'UI, worker and missing files are left out: ' + kept);
+  assert(JSON.stringify(builder.sourceFileList().slice(0, 40)) === JSON.stringify(loader.ENGINE_FILES.slice(0, 40)),
+    'the first 40 entries of the qualifier list are the loader\'s engine files');
+  pass('qualification manifest: 138 families, the bound rule (rounding, ceiling, cap, over 450 s) on two built-in ' +
+    'cells, the source identity of two files');
+}
+
+function mainL() {
+  caseQualificationManifest();
+  process.stdout.write('selftest l ok\n');
+}
+
 function mainA() {
   caseFileList();
   caseProbeTable();
@@ -2447,9 +2512,9 @@ function mainA() {
 
 function main(argv) {
   const part = argv.map((a) => /^--part=(.*)$/.exec(a)).filter(Boolean).map((m) => m[1]);
-  if (part.length !== 1 || ['a', 'b', 'c', 'd', 'e', 'g', 'h', 'i', 'j', 'k'].indexOf(part[0]) === -1 ||
+  if (part.length !== 1 || ['a', 'b', 'c', 'd', 'e', 'g', 'h', 'i', 'j', 'k', 'l'].indexOf(part[0]) === -1 ||
       argv.length !== 1) {
-    throw new Error('usage: node selftest.cjs --part=a|b|c|d|e|g|h|i|j|k');
+    throw new Error('usage: node selftest.cjs --part=a|b|c|d|e|g|h|i|j|k|l');
   }
   if (part[0] === 'a') mainA();
   else if (part[0] === 'b') mainB();
@@ -2460,6 +2525,7 @@ function main(argv) {
   else if (part[0] === 'i') mainI();
   else if (part[0] === 'j') mainJ();
   else if (part[0] === 'k') mainK();
+  else if (part[0] === 'l') mainL();
   else mainD();
 }
 
@@ -2467,7 +2533,7 @@ if (require.main === module) {
   try {
     main(process.argv.slice(2));
   } catch (err) {
-    const part = /^--part=([abcdeghijk])$/.exec(process.argv[2] || '');
+    const part = /^--part=([abcdeghijkl])$/.exec(process.argv[2] || '');
     process.stderr.write('selftest ' + (part === null ? '' : part[1] + ' ') + 'FAILED: ' +
       (err && err.message ? err.message : String(err)) + '\n');
     process.exitCode = 1;

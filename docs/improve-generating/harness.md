@@ -77,6 +77,7 @@ All commands run from `Q:\git\sudoku`; `H` stands for `generator/tests/artifacts
 | Validator self-test | `node H/tools/validate-manifests.cjs --selftest` | one `rejected: <case>` line per built-in damaged copy, then `selftest ok` |
 | Campaign builder | `node H/tools/build-campaign.cjs` | writes `manifests/campaign.json` and `evidence/T03b/families.md`; prints the family and invocation counts, exit 0 (exit 2, nothing written, when `campaign.json` is already priced or approved and `--force` is not given) |
 | Campaign builder self-test | `node H/tools/build-campaign.cjs --selftest` | builds the families of T04 and T20a in memory; `campaign selftest ok` |
+| Qualification manifest builder | `node H/tools/build-qualification-manifest.cjs` | writes `manifests/qualification.json` and `evidence/T22a/over-450.txt`; prints the family count and the total bound, exit 0 (exit 2, nothing written, when the manifest is already approved and `--force` is not given; see "Qualification") |
 
 `check-format.cjs` checks the files changed since `372112c8` and the untracked files with the extensions `.js .cjs
 .json .jsonl .md .html .css .txt .ps1`: no byte order mark, CRLF line ends only, no trailing space or tab, exactly one
@@ -87,7 +88,8 @@ files, checks that every seed is distinct and outside the rejection set, that `k
 and that `foundation.json` follows its specification and the manifest rules (literal arguments, locked invocations
 labelled `IG5-...` with `allowExit1` set exactly when exit 1 is permitted, positive integer bounds within the
 540-second command ceiling, and a total equal to the sum of the aggregates). For `campaign.json` it also re-derives
-the families of the "Campaign" section in memory and compares them with the file (see there).
+the families of the "Campaign" section in memory and compares them with the file (see there). When
+`manifests/qualification.json` exists it is checked too (see "Qualification").
 
 ## Loader
 
@@ -823,3 +825,48 @@ one deep step, the candidates with a cap record, and the minimum, median and max
 `node H/selftest.cjs --part=k` (file-only: it loads the tree and runs no solve) checks the classes and distributions,
 the X bound (V = 40 on classic9: `xMax` between 2,033 and 2,034), the analysis budget, a failed call and the hidden
 level. The diagnosis itself is in [hell1-diagnosis.md](hell1-diagnosis.md).
+
+## Qualification
+
+`node H/tools/build-qualification-manifest.cjs` (T22a; file-only, generates nothing) reads the MS18c record
+(`docs/difficulty-v3/evidence/MS18c/merge/qualification-v3.json`) and writes `manifests/qualification.json`, the priced
+manifest of the one complete requalification of T22b: the unchanged protocol of `generator/tests/qualify.js` (135
+cells, `--jobs=4`, the 120 s guard, complete cohorts) on the final source, one invocation per cell, merged once with
+the existing merger. It also writes `evidence/T22a/over-450.txt`, the cells whose bound exceeds 450 s (a line starting
+`none` when there is none). It exits 2 without writing when the manifest already records an approval and `--force` is
+not given.
+
+**Manifest.** `{ schema: 'ig5-manifest-2', kind: 'qualification', identity, commandCeilingSeconds: 540, families,
+totalBoundSeconds, approval: null }`; the families follow the record's cell order:
+
+| Family | Invocations | Bound |
+|---|---|---|
+| `Q-<variant>-<level>` (135; locked, from `generator/`, label `IG5-T22b-<variant>-<level>`) | `tests/qualify.js --variant=<variant> --level=<level> --jobs=4 --quiet --json=H/evidence/T22b/cells/<variant>-<level>.json` (paths relative to `generator/`), exit 0; `out` is the repository path of the file | `min(540, ceil(measuredUnitSeconds * 1.5 + 30))` s, `measuredUnitSeconds` = the sum of the request times of the cell in the record / 4 / 1000, rounded to three decimals |
+| `Q-merge` (file-only, from `generator/`) | `tests/qualify.js --merge=H/evidence/T22b/cells --jobs=4 --json=... --markdown=...`, output `qualify: merged 135 cells` | 300 s |
+| `Q-identity` (file-only, from the repository root) | two runs of `H/tools/check-identity.cjs --manifest=H/manifests/qualification.json` (T22b creates it), before the first cell and before the merge, output `IDENTITY MATCH` | 60 s each, 120 s |
+| `Q-verify` (file-only, orchestrator) | one run of the same command | 60 s |
+
+`totalBoundSeconds` is the sum of the aggregates (11,558 s: 11,078 s of cells, 300, 120 and 60). A cell whose
+unrounded bound exceeds 450 s cannot be admitted under the 540 s ceiling by one invocation, because `qualify.js` has no
+seed range: it is listed in `over-450.txt` and held for a question (none is, in this record).
+
+**Identity**, by the rules of `qualify.js` (its `sourceFiles`, `sourcesHash`, `engineInfo`, `qualifierHash` and
+`attemptPolicy`), recorded when the manifest is built: `sourceBaseCommit` (`git rev-parse HEAD`); `engine` = `{
+sources, commit, dirty }`, `sources` being the first 16 hex digits of the SHA-256 over the bytes, as read, of the files
+of `SOURCE_FILES` in `generator/tests/node-runner.js` that are not under `js/ui/` or `js/worker/` and exist, in file
+order, `commit` `git rev-parse --short HEAD` and `dirty` whether `git status --porcelain` is not empty;
+`qualifierHash` (the SHA-256 of the bytes of `qualify.js`, a NUL, the bytes of
+`generator/tests/fixtures/qualification-records.js`, a NUL); `attemptPolicy` (`SG.digger.defaultMaxAttempts`,
+`explicitMaxAttempts: false`, the SHA-256 of the bytes of `js/engine/digger.js`, `js/engine/pipeline.js` and
+`js/variants/registry.js`); `ratingVersion` (`SG.difficulty.RATING_VERSION` of the tree, which the builder loads
+through `lib/load.cjs` without generating); `protocol` (`{ jobs: 4, earlyStop: true, quiet: true }`). T22b compares the
+first four with the tree before the first cell and before the merge.
+
+**Validation and self-test.** `validate-manifests.cjs` checks `qualification.json` when it exists: the manifest rules,
+the shape of the identity, the 138 families re-derived from the record (so the bound rule is checked on every cell),
+the total, and that every `tests/qualify.js` invocation uses only `--variant`, `--level`, `--jobs`, `--json`,
+`--markdown`, `--quiet` and `--merge`; its `--selftest` rejects a missing cell family, a changed bound, an option
+outside that list and a missing identity field. `node H/selftest.cjs --part=l` (file-only, loads no engine) builds the
+manifest in memory (138 families, the order, the total), applies the bound rule to two built-in cells (rounding to
+three decimals, the ceiling, the cap of 540 s, the list over 450 s) and checks `engine.sources` on a list of two
+files and the file filter.
