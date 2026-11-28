@@ -2,6 +2,9 @@
 
 // FMT: file-format check of every changed or new file (run from the repository root).
 // Files: git diff --name-only 372112c8 plus the untracked files, existing ones, of the known text extensions.
+// The 110-character limit of `core/js` and `generator/js` applies to the lines the feature added or changed
+// (git diff -U0 against 372112c8) and to every line of a file that is new since then; a line that predates the
+// feature is not length-checked (pack author's ruling on T17a: the locale tables hold long literals).
 
 const fs = require('fs');
 const path = require('path');
@@ -26,6 +29,22 @@ function fileList() {
   });
 }
 
+// The line numbers of `rel` that the feature added or changed, or null when `rel` did not exist at BASE.
+function changedLines(rel) {
+  if (cp.spawnSync('git', ['cat-file', '-e', BASE + ':' + rel], { stdio: 'ignore' }).status !== 0) return null;
+  const diff = cp.execFileSync('git', ['-c', 'core.quotepath=off', 'diff', '-U0', '--no-color', BASE, '--', rel], {
+    encoding: 'utf8', maxBuffer: 256 * 1024 * 1024
+  });
+  const lines = new Set();
+  diff.split('\n').forEach(function (l) {
+    const m = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/.exec(l);
+    if (m === null) return;
+    const count = m[2] === undefined ? 1 : Number(m[2]);
+    for (let k = 0; k < count; k++) lines.add(Number(m[1]) + k);
+  });
+  return lines;
+}
+
 function checkFile(rel) {
   const problems = [];
   const buf = fs.readFileSync(rel);
@@ -36,6 +55,10 @@ function checkFile(rel) {
   }
   const text = buf.toString('utf8');
   const isEngine = /\.js$/i.test(rel) && (rel.indexOf('core/js/') === 0 || rel.indexOf('generator/js/') === 0);
+  const changed = isEngine ? changedLines(rel) : null;
+  const tooLong = function (n, body) {
+    return isEngine && body.length > MAX_LINE && (changed === null || changed.has(n));
+  };
   let line = 1;
   let start = 0;
   for (let i = 0; i < text.length; i++) {
@@ -46,7 +69,7 @@ function checkFile(rel) {
     else if (!crlf) add(line, 'lone CR');
     const body = text.slice(start, i);
     if (/[ \t]$/.test(body)) add(line, 'trailing whitespace');
-    if (isEngine && body.length > MAX_LINE) add(line, 'line longer than ' + MAX_LINE + ' characters');
+    if (tooLong(line, body)) add(line, 'line longer than ' + MAX_LINE + ' characters');
     if (crlf) i++;
     start = i + 1;
     line++;
@@ -54,7 +77,7 @@ function checkFile(rel) {
   if (start < text.length) {
     const body = text.slice(start);
     if (/[ \t]$/.test(body)) add(line, 'trailing whitespace');
-    if (isEngine && body.length > MAX_LINE) add(line, 'line longer than ' + MAX_LINE + ' characters');
+    if (tooLong(line, body)) add(line, 'line longer than ' + MAX_LINE + ' characters');
     add(line, 'missing final CRLF');
   } else if (text.length === 0) {
     add(1, 'empty file');

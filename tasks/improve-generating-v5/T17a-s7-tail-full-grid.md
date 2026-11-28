@@ -39,7 +39,7 @@ digger use it under version 2.
   `generator/tests/suites/full-grid.test.js` (new cases); `H/lib/census-child.cjs` (enable `--tail=luby`);
   `generator/design.md` §6.2 (the paragraph beginning "For large / multi-grid boards", `:424`).
 - **Create:** `H/evidence/T17a/`.
-- **Allowlist** (`SCOPE`): `generator/js/engine/full-grid.js,generator/js/engine/events.js,generator/js/ui/locale.en.js,generator/js/ui/locale.vi.js,generator/tests/suites/full-grid.test.js,generator/tests/artifacts/improve-generating-v5/lib/census-child.cjs,generator/design.md,generator/tests/artifacts/improve-generating-v5/evidence/T17a/`.
+- **Allowlist** (`SCOPE`): `generator/js/engine/full-grid.js,generator/js/engine/events.js,generator/js/ui/locale.en.js,generator/js/ui/locale.vi.js,generator/tests/suites/full-grid.test.js,generator/tests/artifacts/improve-generating-v5/lib/census-child.cjs,generator/tests/artifacts/improve-generating-v5/selftest.cjs,generator/design.md,generator/tests/artifacts/improve-generating-v5/evidence/T17a/`.
 - **Frozen** (`GUARD-HEAD`): `generator/js/variants generator/js/engine/digger.js core generator/tests/manual generator/tests/fixtures player generator/tests/artifacts/improve-generating-v5/manifests generator/tests/artifacts/improve-generating-v5/baseline generator/tests/artifacts/improve-generating-v5/census.cjs`
   → empty (the manual `jigsaw` suite is neither run nor edited).
 
@@ -75,7 +75,12 @@ digger use it under version 2.
    `'fullGrid.limit': 'Đã chạm giới hạn công việc sau {backtracks} ngõ cụt.'` and `'error.fullGrid.workLimit':
    'Việc tìm lưới đầy đủ cho {variantId} đã chạm giới hạn công việc. Hãy thử seed khác.'`.
 7. `H/lib/census-child.cjs`: `--tail=luby` now passes `tail: 'luby'` in the options of `SG.fullGrid.generate` (T02c
-   reserved it for this task); without it nothing changes.
+   reserved it for this task); without it nothing changes. `H/selftest.cjs`, `caseTimingArguments` (part c, `:1045-1050`
+   at `dd2ce3aa`): the spawned child gets `'--tail=bogus'` instead of `'--tail=luby'`, the assertion becomes
+   `assert(refused.status === 1 && /--tail must be luby/.test(refused.stderr), 'an unknown tail is refused');`, so
+   that the case still refuses before any census (ruling on T17a: with the option enabled, `--tail=luby` would run a
+   real jigsaw9 census). Run `node generator/tests/artifacts/improve-generating-v5/selftest.cjs --part=c` once after
+   the edit, as a development check (file-only, about 0.2 s): `selftest c ok`.
 8. `generator/design.md` §6.2, at the end of the paragraph beginning "For large / multi-grid boards" (`:424`): "With
    `tail: 'luby'` (generator version 2, improve-generating-v5) the restarts after the first `maxRestarts` stay
    bounded too, `threshold * luby(k)` for the k-th, under a ceiling of `max(2,500,000, 2 * maxRestarts * (threshold
