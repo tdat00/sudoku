@@ -9,6 +9,7 @@
  *   node selftest.cjs --part=e   the N4 admission candidate, the admission rule, plain --pilot (T13a)
  *   node selftest.cjs --part=g   the admission profile: list, patches, hooks, blocks (T14b)
  *   node selftest.cjs --part=h   the admission report: bound, verdict classes, evidence rules (T14c)
+ *   node selftest.cjs --part=i   the B1 soundness counter and its check (T16)
  * It generates no puzzle and runs no request on the real engine. Prints one `ok: <case>` line per case and
  * `selftest <part> ok` when every case has its verdict; the first failing case stops it with exit 1.
  */
@@ -2083,6 +2084,154 @@ function mainH() {
   process.stdout.write('selftest h ok\n');
 }
 
+// ---- part i: the B1 soundness counter and its check (T16) ----
+
+const soundnessTool = require('./tools/soundness.cjs');
+
+function iRecord(key, counts, edit) {
+  return bOk(key, 2, (request) => {
+    if (counts !== null) {
+      request.diagnostics.soundness = Object.assign({ stops: 2, inBand: 0, unfinished: 0, verifyMs: 12.5 }, counts);
+    }
+    if (edit !== undefined) edit(request);
+  });
+}
+
+// One record file of the soundness run as [{ name, text }].
+function iFiles(requests, edit) {
+  const file = JSON.parse(bArm([])[0].text);
+  file.comparisonMode = 'e1';
+  file.recorder = { generatorVersion: 2, soundness: true, checkpoints: false };
+  file.requests = requests;
+  if (edit !== undefined) edit(file);
+  instrumentation.validateRecordFile(file);
+  return [{ name: 'e1-1.json', text: JSON.stringify(file, null, 2).replace(/\n/g, '\r\n') + '\r\n' }];
+}
+
+function iCheck(requests, edit) {
+  return soundnessTool.check(iFiles(requests, edit), CORPUS);
+}
+
+function iAll(counts, edit) {
+  return KEYS.map((key) => iRecord(key, counts, edit));
+}
+
+function iFails(result, line, label) {
+  assert(result.exitCode === 1 && result.lines[0] === line, label + ': ' + result.lines.join(' | '));
+}
+
+function caseSoundnessCheck() {
+  const good = iCheck([iRecord(KEYS[0], {}), iRecord(KEYS[1], { stops: 0 }), iRecord(KEYS[2], {})]);
+  assert(good.exitCode === 0 && good.lines.length === 1 &&
+    good.lines[0] === 'B1 SOUNDNESS PASS keys=3 stops=4 inBand=0 unfinished=0', 'a pass: ' + good.lines.join(' | '));
+  iFails(iCheck(iAll({ stops: 0 })), 'B1 SOUNDNESS FAIL keys=3 of 3 stops=0 inBand=0 unfinished=0', 'zero stops');
+  iFails(iCheck([iRecord(KEYS[0], {}), iRecord(KEYS[1], { unfinished: 1 }), iRecord(KEYS[2], {})]),
+    'B1 SOUNDNESS FAIL keys=3 of 3 stops=6 inBand=0 unfinished=1', 'one unfinished solve');
+  const missing = iCheck([iRecord(KEYS[0], {}), iRecord(KEYS[1], {})]);
+  iFails(missing, 'B1 SOUNDNESS FAIL keys=2 of 3 stops=4 inBand=0 unfinished=0', 'a missing key');
+  assert(missing.lines.indexOf(KEYS[2] + ': no record') !== -1, 'the missing key is named');
+  iFails(iCheck([iRecord(KEYS[0], {}), iRecord(KEYS[1], { inBand: 1 }), iRecord(KEYS[2], {})]),
+    'B1 SOUNDNESS FAIL keys=3 of 3 stops=6 inBand=1 unfinished=0', 'an in-band completion');
+  const failed = bError(KEYS[2], 2, 'budget.exceeded', 'stopped');
+  failed.key.options = {};
+  iFails(iCheck([iRecord(KEYS[0], {}), iRecord(KEYS[1], {}), failed]),
+    'B1 SOUNDNESS FAIL keys=2 of 3 stops=4 inBand=0 unfinished=0', 'an error row');
+  iFails(iCheck([iRecord(KEYS[0], {}), iRecord(KEYS[1], {}), iRecord(KEYS[2], null)]),
+    'B1 SOUNDNESS FAIL keys=2 of 3 stops=4 inBand=0 unfinished=0', 'a row without diagnostics.soundness');
+  iFails(iCheck(iAll({}).concat([iRecord(KEYS[0], {})])),
+    'B1 SOUNDNESS FAIL keys=2 of 3 stops=4 inBand=0 unfinished=0', 'a duplicate key');
+  iFails(iCheck(iAll({}), (file) => { file.population.sha256 = dg('another corpus'); }),
+    'B1 SOUNDNESS FAIL keys=0 of 3 stops=0 inBand=0 unfinished=0', 'another population');
+  expectThrows(() => iCheck(iAll({}), (file) => { file.recorder.soundness = false; }),
+    /^requests\[0\]\.diagnostics\.soundness: needs recorder\.soundness true$/, 'soundness data without the flag');
+  const file = JSON.parse(iFiles(iAll({}))[0].text);
+  file.requests[0].diagnostics.soundness.extra = 1;
+  expectThrows(() => instrumentation.validateRecordFile(file), /^requests\[0\]\.diagnostics\.soundness\.extra: /,
+    'a field the schema does not have');
+  file.requests[0].diagnostics.soundness = { stops: 1.5, inBand: 0, unfinished: 0, verifyMs: 1 };
+  expectThrows(() => instrumentation.validateRecordFile(file), /^requests\[0\]\.diagnostics\.soundness\.stops: /,
+    'a stop count that is not whole');
+  const misplaced = JSON.parse(iFiles(iAll({}))[0].text);
+  misplaced.requests[0].result.soundness = { stops: 1, inBand: 0, unfinished: 0, verifyMs: 1 };
+  expectThrows(() => instrumentation.validateRecordFile(misplaced), /^requests\[0\]\.result\.soundness: /,
+    'the object only under diagnostics');
+  expectThrows(() => soundnessTool.parseArgs(['--in=x']), /^--population is required/, 'a missing argument');
+  pass('soundness check: a pass; zero stops, an unfinished solve, a missing key, an in-band completion, an error ' +
+    'row, a duplicate and another population each fail (exit 1); the schema takes the object under diagnostics only');
+}
+
+const SOUND_STUB = [
+  'SG.seen = [];',
+  'SG.techniques.register({ id: \'tcheck\', group: \'basic\', baseCost: 1, order: 1, i18nKey: \'k\',',
+  '  find: function (m, s, c) { c.check(); return null; } });',
+  'SG.difficulty = { classify: function (report) { return { score: report.score }; } };',
+  'SG.logicalSolver = { solve: function (model, givens, options) {',
+  '  SG.seen.push({ stop: typeof options.stopBefore === \'function\', step: typeof options.onStep === \'function\',',
+  '    observer: typeof options.onPatternWork === \'function\', budget: options.budget, extra: options.extra });',
+  '  const ctx = { options: options, check: function () { options.budget.check(); } };',
+  '  SG.techniques.list().forEach(function (def) { def.find(null, {}, ctx); });',
+  '  if (typeof options.stopBefore === \'function\') return { status: \'aborted\', solved: false };',
+  '  if (givens[0] === 3) throw new SG.errors.GenerationError(\'budget.exceeded\', {});',
+  '  return { status: \'solved\', solved: true, score: givens[0] === 2 ? 50 : 150 };',
+  '} };'
+].join('\n');
+
+function soundWorld(options) {
+  const context = vm.createContext({});
+  for (const file of ['core/js/engine/ns.js', 'core/js/engine/errors.js', 'core/js/engine/budget.js', TECHNIQUES]) {
+    vm.runInContext(loader.readSource('tree', file), context, { filename: file });
+  }
+  vm.runInContext(SOUND_STUB, context, { filename: 'sound-stub.js' });
+  const SG = context.SG;
+  return { SG, controller: instrumentation.instrument(SG, 'full', options) };
+}
+
+function soundSolve(world, first, hook) {
+  return world.controller.measure((budget) => world.SG.logicalSolver.solve(null, Int32Array.from([first]),
+    { budget, stopBefore: hook, onStep: () => {}, extra: 'x' }));
+}
+
+function caseSoundnessWrapper() {
+  const stop = Object.assign(() => true, { max: 100 });
+  const world = soundWorld({ soundness: true });
+  const seen = world.SG.seen;
+  const first = soundSolve(world, 1, stop);
+  assert(first.value.status === 'aborted' && seen.length === 2, 'a B1 stop is solved once more');
+  const sound = first.soundness;
+  assert(sound.stops === 1 && sound.inBand === 0 && sound.unfinished === 0 && sound.verifyMs >= 0,
+    'a completion at the edge or above counts only as a stop');
+  assert(seen[1].stop === false && seen[1].step === false && seen[1].observer === false && seen[1].extra === 'x',
+    'the verification has no hook and no observer and keeps the other options');
+  assert(seen[1].budget !== seen[0].budget && seen[1].budget.check !== undefined, 'a budget of its own');
+  assert(first.checks === 1 && first.stats.transcript.perId.tcheck === 1 && first.stats.nulls.tcheck === 1,
+    'the recorder saw the production solve only');
+  const inBand = soundSolve(world, 2, stop);
+  assert(inBand.soundness.stops === 1 && inBand.soundness.inBand === 1 && inBand.soundness.unfinished === 0,
+    'the counts start again with each request; a completion below the edge is in band');
+  assert(inBand.stats.transcript.perId.tcheck === 1, 'a verification leaves the recorder resumed');
+  const thrown = soundSolve(world, 3, stop);
+  assert(thrown.soundness.stops === 1 && thrown.soundness.inBand === 0 && thrown.soundness.unfinished === 1,
+    'a verification that throws is unfinished');
+  const before = seen.length;
+  const plain = soundSolve(world, 2, () => true);
+  assert(plain.soundness.stops === 0 && seen.length === before + 1, 'a stop hook without max is not verified');
+  const off = soundWorld({});
+  const quiet = soundSolve(off, 1, stop);
+  assert(quiet.soundness === null && off.SG.seen.length === 1, 'without the option nothing is counted or solved');
+  const bare = vm.createContext({});
+  vm.runInContext(loader.readSource('tree', 'core/js/engine/ns.js'), bare, { filename: 'core/js/engine/ns.js' });
+  expectThrows(() => instrumentation.instrument(bare.SG, 'native', { soundness: true }),
+    /needs the full instrument mode/, 'soundness without the full mode');
+  pass('soundness wrapper: stops, in-band and unfinished verification solves are counted per request, ' +
+    'unrecorded, with their own budget (stub solver)');
+}
+
+function mainI() {
+  caseSoundnessCheck();
+  caseSoundnessWrapper();
+  process.stdout.write('selftest i ok\n');
+}
+
 function mainA() {
   caseFileList();
   caseProbeTable();
@@ -2100,8 +2249,8 @@ function mainA() {
 
 function main(argv) {
   const part = argv.map((a) => /^--part=(.*)$/.exec(a)).filter(Boolean).map((m) => m[1]);
-  if (part.length !== 1 || ['a', 'b', 'c', 'd', 'e', 'g', 'h'].indexOf(part[0]) === -1 || argv.length !== 1) {
-    throw new Error('usage: node selftest.cjs --part=a|b|c|d|e|g|h');
+  if (part.length !== 1 || ['a', 'b', 'c', 'd', 'e', 'g', 'h', 'i'].indexOf(part[0]) === -1 || argv.length !== 1) {
+    throw new Error('usage: node selftest.cjs --part=a|b|c|d|e|g|h|i');
   }
   if (part[0] === 'a') mainA();
   else if (part[0] === 'b') mainB();
@@ -2109,6 +2258,7 @@ function main(argv) {
   else if (part[0] === 'e') mainE();
   else if (part[0] === 'g') mainG();
   else if (part[0] === 'h') mainH();
+  else if (part[0] === 'i') mainI();
   else mainD();
 }
 
@@ -2116,7 +2266,7 @@ if (require.main === module) {
   try {
     main(process.argv.slice(2));
   } catch (err) {
-    const part = /^--part=([abcdegh])$/.exec(process.argv[2] || '');
+    const part = /^--part=([abcdeghi])$/.exec(process.argv[2] || '');
     process.stderr.write('selftest ' + (part === null ? '' : part[1] + ' ') + 'FAILED: ' +
       (err && err.message ? err.message : String(err)) + '\n');
     process.exitCode = 1;

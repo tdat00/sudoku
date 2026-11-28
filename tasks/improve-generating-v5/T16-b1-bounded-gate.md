@@ -185,13 +185,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 10:24 to 11:13 +07:00, 49 min (developer's own: 10:15 to 10:52) |
+| Waiting for rulings | about 4 min (pack author on deviations) |
+| Agent id, model | `d1e138fb-46f7-4db3-9bad-300b5df7b7f6`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 108 calls; 19,743,516 input, 86,399 output, 19,462,516 cache-read |
+| AI credits | 351.26 |
+| Questions and rulings | none. SA-Opus accepted the deviations: the `digLevelSteps` option list now carries `generatorVersion` (needed for B1 to reach the dig; version 1 unchanged; T16 step 4 records it); Killer gets B1 under version 2 as plan §4.6 scopes B1 by oracle; `model4` in the no-hook test; stricter soundness checks; one comment re-wrapped (4.2). `b1Guard` in `design.md` §13.13 moves to T18a step 6 (`edc5e9e6`) |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 53 paths`; `VERIFY-T16-SELFTEST-T16` `selftest i ok`; `VERIFY-T16-E1-T16-cmp` `E1 EQUAL 55 keys (255 refusal-reason changes)`; `VERIFY-T16-E1-T16-soundness` `B1 SOUNDNESS PASS keys=55 stops=4903 inBand=0 unfinished=0`; `VERIFY-T16-H520-T16-merge` all 520 unchanged; `VERIFY-G-T16` 8 shards 0 failed (2444, 59, 159, 108, 1817, 75, 160, 70), 479.5 s; `VERIFY-P-T16` 3014 passed, 110.0 s; FMT ok |
+| Commit | the commit "improve-generating-v5 T16: B1 on the version-2 path" |
+| Issues and named items | None open. Allowance: E1-T16 581.2 s of 1,710; H520-T16 272.5 of 750 |

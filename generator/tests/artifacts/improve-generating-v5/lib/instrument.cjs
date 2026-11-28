@@ -5,13 +5,15 @@
  * wraps every registered technique and the logical solver's observer so that a request leaves, per finder: the
  * check transcript (with the work position that the probes of probes.cjs report), the Findings, the observer
  * records and a call digest; `'native'` wraps nothing. `runRequest` runs one request and returns its record;
- * `validateRecordFile` checks the closed schema `ig5-record-2` of a record file.
+ * `validateRecordFile` checks the closed schema `ig5-record-2` of a record file. With the `soundness` option
+ * (T16) the request's `diagnostics.soundness` counts the B1 stops and their verification solves.
  */
 
 const crypto = require('crypto');
 
 const SCHEMA = 'ig5-record-2';
 const CHUNK_CALLS = 64;
+const VERIFY_MS = 30000;
 const HEX64 = /^[0-9a-f]{64}$/;
 const BLOB = /^[0-9a-f]{40,64}$/;
 
@@ -126,10 +128,16 @@ function collect(state) {
 }
 
 // Instruments the engine `SG` in `mode` ('native' or 'full') and returns the controller of the process.
-function instrument(SG, mode) {
+// `options.soundness` (full only, B1 of improve-generating-v5 T16): every solve that a `stopBefore` hook with a
+// numeric `max` ended as 'aborted' is solved once more, unbounded and unrecorded, and counted per request.
+function instrument(SG, mode, options) {
   if (mode !== 'native' && mode !== 'full') throw new Error('instrument mode must be native or full');
   if (SG.__ig5Controller) throw new Error('engine already instrumented');
+  const soundness = options !== undefined && options !== null && options.soundness === true;
+  if (soundness && mode !== 'full') throw new Error('the soundness option needs the full instrument mode');
   let state = createState();
+  let counts = null;
+  let paused = false;
   const full = mode === 'full';
 
   function topOf() {
@@ -161,6 +169,7 @@ function instrument(SG, mode) {
     defs.forEach((def) => SG.techniques.unregister(def.id));
     defs.forEach((def) => {
       function wrapped() {
+        if (paused) return def.find.apply(this, arguments);
         const call = { id: def.id, call: (state.calls[def.id] = (state.calls[def.id] || 0) + 1), n: 0,
           checks: [], observers: [] };
         state.stack.push(call);
@@ -178,6 +187,28 @@ function instrument(SG, mode) {
       SG.techniques.register(Object.assign({}, def, { find: wrapped }));
     });
 
+    // One verification solve of a B1 stop: the recorder is paused (no transcript, observer or check record), the
+    // original solver runs with the options of the stopped solve minus its hooks and budget, and a budget of its
+    // own, so the request's check count and dig log do not change.
+    function verify(model, givens, options) {
+      const max = options.stopBefore.max;
+      counts.stops++;
+      const verification = Object.assign({}, options);
+      ['onStep', 'stopBefore', 'onPatternWork', 'budget'].forEach((name) => { delete verification[name]; });
+      verification.budget = SG.budget.create({ ms: VERIFY_MS });
+      const started = performance.now();
+      paused = true;
+      try {
+        const report = solve(model, Int32Array.from(givens), verification);
+        if (report.solved === true && SG.difficulty.classify(report, model).score < max) counts.inBand++;
+      } catch (err) {
+        counts.unfinished++;
+      } finally {
+        paused = false;
+        counts.verifyMs += performance.now() - started;
+      }
+    }
+
     const solve = SG.logicalSolver.solve;
     SG.logicalSolver.solve = function (model, givens, options) {
       const own = options !== undefined && options !== null ? options.onPatternWork : undefined;
@@ -187,15 +218,22 @@ function instrument(SG, mode) {
           if (typeof own === 'function') own(record);
         }
       });
-      return solve.call(this, model, givens, merged);
+      const report = solve.call(this, model, givens, merged);
+      if (counts !== null && !paused && report.status === 'aborted' && options.stopBefore !== undefined &&
+          typeof options.stopBefore.max === 'number') {
+        verify(model, givens, options);
+      }
+      return report;
     };
     // The site ID is ignored: a cache replay legitimately reaches an equal check from another source site.
-    SG.__ig5Probe = function (position) { state.pending = position; };
+    SG.__ig5Probe = function (position) { if (!paused) state.pending = position; };
   }
 
-  // Runs fn(budget) with a fresh state and budget; returns { value, checks, stats } (stats null when native).
+  // Runs fn(budget) with a fresh state and budget; returns { value, checks, stats, soundness } (stats null when
+  // native, soundness null unless the option is on).
   function measure(fn) {
     state = createState();
+    counts = soundness ? { stops: 0, inBand: 0, unfinished: 0, verifyMs: 0 } : null;
     const inner = SG.budget.create({});
     let budget = inner;
     if (full) {
@@ -203,7 +241,7 @@ function instrument(SG, mode) {
       Object.defineProperty(budget, 'check', { value: function () { tag(); return inner.check(); } });
     }
     const value = fn(budget);
-    return { value, checks: inner.nodes, stats: full ? collect(state) : null };
+    return { value, checks: inner.nodes, stats: full ? collect(state) : null, soundness: counts };
   }
 
   const controller = { mode, measure };
@@ -250,6 +288,8 @@ function runRequest(SG, request) {
       checks: measured.checks
     };
     if (measured.stats !== null) Object.assign(result, measured.stats);
+    const diagnostics = { wallMs: performance.now() - started };
+    if (measured.soundness !== null) diagnostics.soundness = measured.soundness;
     return {
       key,
       effective: { generatorVersion: Number.isInteger(configured) ? configured : 1 },
@@ -257,7 +297,7 @@ function runRequest(SG, request) {
       error: null,
       overridden: done.overridden === true,
       result,
-      diagnostics: { wallMs: performance.now() - started }
+      diagnostics
     };
   } catch (err) {
     return {
@@ -365,6 +405,15 @@ function validateResult(result, where, instrumentMode) {
   });
 }
 
+function validateSoundness(soundness, where) {
+  const at = where + '.diagnostics.soundness';
+  closed(soundness, at, ['stops', 'inBand', 'unfinished', 'verifyMs']);
+  ['stops', 'inBand', 'unfinished'].forEach((name) => int(soundness[name], at + '.' + name, 0));
+  if (!Number.isFinite(soundness.verifyMs) || soundness.verifyMs < 0) {
+    reject(at + '.verifyMs', 'must be a number of at least 0');
+  }
+}
+
 function validateRequest(request, where, instrumentMode) {
   closed(request, where, ['key', 'effective', 'outcome', 'error', 'overridden', 'result', 'diagnostics']);
   closed(request.key, where + '.key', ['variant', 'level', 'seed', 'options']);
@@ -383,6 +432,7 @@ function validateRequest(request, where, instrumentMode) {
   if (!isObject(request.diagnostics) || !Number.isFinite(request.diagnostics.wallMs)) {
     reject(where + '.diagnostics.wallMs', 'must be a number');
   }
+  if (request.diagnostics.soundness !== undefined) validateSoundness(request.diagnostics.soundness, where);
   if (request.outcome === 'ok') {
     if (request.error !== null) reject(where + '.error', 'must be null for an ok request');
     if (request.result === null || request.result === undefined) {
@@ -439,6 +489,11 @@ function validateRecordFile(file) {
   }
   if (!Array.isArray(file.requests)) reject('requests', 'must be an array');
   file.requests.forEach((request, i) => validateRequest(request, 'requests[' + i + ']', file.instrument));
+  file.requests.forEach((request, i) => {
+    if (request.diagnostics.soundness !== undefined && file.recorder.soundness !== true) {
+      reject('requests[' + i + '].diagnostics.soundness', 'needs recorder.soundness true');
+    }
+  });
   if (file.rebasedFrom !== undefined) validateRebasedFrom(file);
   return true;
 }

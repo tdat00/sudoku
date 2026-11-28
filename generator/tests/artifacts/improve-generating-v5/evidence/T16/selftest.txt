@@ -1,0 +1,3 @@
+ok: soundness check: a pass; zero stops, an unfinished solve, a missing key, an in-band completion, an error row, a duplicate and another population each fail (exit 1); the schema takes the object under diagnostics only
+ok: soundness wrapper: stops, in-band and unfinished verification solves are counted per request, unrecorded, with their own budget (stub solver)
+selftest i ok

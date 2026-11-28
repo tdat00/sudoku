@@ -1336,38 +1336,38 @@
         },
         "SELFTEST-T16": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.12,
+          "runs": 1,
           "locked": false
         },
         "QUICK-G-T16": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 478,
+          "runs": 8,
           "locked": false
         },
         "QUICK-P-T16": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 111,
+          "runs": 1,
           "locked": false
         },
         "E1-T16": {
           "admitted": 1710,
-          "used": 0,
-          "runs": 0,
+          "used": 581.197,
+          "runs": 6,
           "locked": true
         },
         "E1-T16-cmp": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.6,
+          "runs": 1,
           "locked": false
         },
         "E1-T16-soundness": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.3,
+          "runs": 1,
           "locked": false
         },
         "WINDOW-T16": {
@@ -1378,50 +1378,50 @@
         },
         "H520-T16": {
           "admitted": 750,
-          "used": 0,
-          "runs": 0,
+          "used": 272.453,
+          "runs": 26,
           "locked": true
         },
         "H520-T16-merge": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.6,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T16-SELFTEST-T16": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.12,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T16-E1-T16-cmp": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.58,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T16-E1-T16-soundness": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.29,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T16-H520-T16-merge": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.58,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-G-T16": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 479.5,
+          "runs": 8,
           "locked": false
         },
         "VERIFY-P-T16": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 110,
+          "runs": 1,
           "locked": false
         },
         "QUICK-G-T17a": {
@@ -1943,5 +1943,5 @@
       ]
     }
   },
-  "updated": "2026-11-28, T15"
+  "updated": "2026-11-28, T16"
 }

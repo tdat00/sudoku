@@ -220,7 +220,9 @@ cùng thuật toán đó dưới dạng generator, nhường quyền ở những
 chính chạy), còn `SG.pipeline.toWire` / `fromWire` chuyển kết quả qua `postMessage`. Mọi kết quả đều mang `generatorVersion`, phiên bản
 của thuật toán tìm kiếm đã tạo ra nó (`SG.pipeline.GENERATOR_VERSION`, hiện là 1; chỉ các bài kiểm thử và bộ harness
 mới yêu cầu một giá trị khác trong `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`, không bao giờ là trang hay thanh địa
-chỉ), và `timed`, là false trừ khi kết quả được trả về khi hết thời gian. `result.exact` là một giá trị
+chỉ), và `timed`, là false trừ khi kết quả được trả về khi hết thời gian. Phiên bản 2 (là bản hiện tại từ
+improve-generating-v5 T18a) từ chối một lần bỏ ô có giới hạn là quá khó ngay khi điểm của nó chắc chắn chạm cận
+trên của dải (B1). `result.exact` là một giá trị
 boolean, kết luận của bộ đào cho đề được trả về và cũng là `exact` của sự kiện `done`: đề có lời giải logic trọn
 vẹn, mức độ đúng bằng mức yêu cầu **và** cần một kỹ thuật thuộc tầng của mức đó (`SG.difficulty.requiredOf`; mức
 rất dễ không đòi gì). Nó đi qua wire như một cờ

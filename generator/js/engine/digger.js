@@ -285,13 +285,67 @@
     }
   }
 
+  // Generator version 2 (B1): the stop rule of the bounded oracles. The solver tries the techniques in
+  // non-decreasing weight order and a step never lowers the score, so before technique t (weight w) the best
+  // score still possible is `round(V + P' + workFactor * P' * log2(1 + (W + w) / P'))`, V the empty-cell term
+  // of the initial givens, P the largest weight applied, W the sum of the weights applied, P' = max(P, w);
+  // when that reaches `max` (the band's exclusive upper edge), the solve cannot end below it. The stop
+  // weight is the lightest allowed weight that does so, recomputed once per applied step. The hooks are plain
+  // arithmetic on `SG.difficulty.weightOf`; `stopBefore.max` is read by the test-side soundness wrapper only.
+  function b1Guard(givens, max, allowed) {
+    const scoring = SG.difficulty.SCORING;
+    let empties = 0;
+    for (let i = 0; i < givens.length; i++) if (givens[i] === 0) empties++;
+    const empty = scoring.emptyCellMax * empties / (empties + scoring.emptyCellHalf);
+    const weights = [];
+    for (let i = 0; i < allowed.length; i++) {
+      const w = SG.difficulty.weightOf(allowed[i]);
+      if (weights.indexOf(w) === -1) weights.push(w);
+    }
+    weights.sort(function (a, b) { return a - b; });
+    let peak = 0;
+    let work = 0;
+    let stopWeight = Infinity;
+
+    function predicted(w) {
+      const p = Math.max(peak, w);
+      return Math.round(empty + p + scoring.workFactor * p * Math.log2(1 + (work + w) / p));
+    }
+
+    function update() {
+      stopWeight = Infinity;
+      for (let i = 0; i < weights.length; i++) {
+        if (predicted(weights[i]) >= max) {
+          stopWeight = weights[i];
+          break;
+        }
+      }
+    }
+
+    function onStep(id) {
+      const w = SG.difficulty.weightOf(id);
+      peak = Math.max(peak, w);
+      work += w;
+      update();
+    }
+
+    function stopBefore(id) {
+      return SG.difficulty.weightOf(id) >= stopWeight;
+    }
+
+    update();
+    stopBefore.max = max;
+    return { onStep: onStep, stopBefore: stopBefore };
+  }
+
   // Oracle of stage A: can the puzzle still be solved completely using only the `allowed` techniques and,
   // when the band has an upper edge (`maxScore`, exclusive), does its score stay below it? One question
   // answers both "still unique" and "still inside the band": every technique is sound, so a puzzle that a
   // sequence of sound deductions solves entirely has exactly one solution. Techniques that rely on uniqueness
   // are switched off (`assumeUniqueness: false`), otherwise the reasoning would be circular. The reason of
-  // the last refusal is left in `oracle.reason` ('techniques' or 'tooHard').
-  function techniqueOracle(allowed, maxScore) {
+  // the last refusal is left in `oracle.reason` ('techniques' or 'tooHard'). With `b1` (generator version 2)
+  // and a finite `maxScore`, the solve stops as soon as its score can no longer stay below it (`b1Guard`).
+  function techniqueOracle(allowed, maxScore, b1) {
     const options = {
       allowedTechniques: allowed,
       collectSteps: false,
@@ -299,10 +353,20 @@
       budget: null
     };
     const bounded = typeof maxScore === 'number' && maxScore !== Infinity;
+    const guarded = b1 === true && bounded;
     const oracle = function oracleSolvesWithin(model, givens, solution, group, budget, stats) {
       stats.oracleCalls++;
       options.budget = budget;
+      if (guarded) {
+        const guard = b1Guard(givens, maxScore, allowed);
+        options.onStep = guard.onStep;
+        options.stopBefore = guard.stopBefore;
+      }
       const report = SG.logicalSolver.solve(model, givens, options);
+      if (report.status === 'aborted') {
+        oracle.reason = 'tooHard';
+        return false;
+      }
       if (!report.solved) {
         oracle.reason = 'techniques';
         return false;
@@ -435,9 +499,11 @@
   // oracle; an array: the technique-bounded oracle, a removal is kept only when the logical solver still
   // finishes the puzzle with just these techniques, which proves uniqueness too; uniqueness-assuming
   // techniques are never used there), maxScore (technique oracle: a removal is also refused ('tooHard') when
-  // the score would reach it), uniqueGuard (DFS oracle: a removal may use at most `UNIQUE_NODES` search nodes
-  // of uniqueness checks, `guardedKeepsUnique`), startGivens (continue digging a puzzle dug before; must be a
-  // subset of `solution`), budget, rejected (Uint8Array of cells known not to be removable, 1 = skip; lets a
+  // the score would reach it), b1 (default false; with a finite `maxScore`, the technique oracle stops a
+  // solve that cannot stay below it, `b1Guard`), uniqueGuard (DFS oracle: a removal may use at most
+  // `UNIQUE_NODES` search nodes of uniqueness checks, `guardedKeepsUnique`), startGivens (continue digging a
+  // puzzle dug before; must be a subset of `solution`), budget, rejected (Uint8Array of cells known not to be
+  // removable, 1 = skip; lets a
   // later pass reuse what an earlier one learned), emit, stepEvents (default true; `digLevel` passes false
   // because the pipeline's stage runner emits the step), pass (name in the `dig.pass.*` events), verify
   // (default true: re-check with `SG.dfs.countSolutions`), log.
@@ -471,8 +537,9 @@
       throw fail('digger.invalidOption', { option: 'allowedTechniques', value: String(allowed) });
     }
     const maxScore = options.maxScore !== undefined ? options.maxScore : Infinity;
+    const b1 = options.b1 === true;
     const keepsUnique = options.uniqueGuard === true ? guardedKeepsUnique : oracleKeepsUnique;
-    const oracle = allowed === null ? keepsUnique : techniqueOracle(allowed, maxScore);
+    const oracle = allowed === null ? keepsUnique : techniqueOracle(allowed, maxScore, b1);
     const refusal = allowed === null ? 'ambiguous' : 'techniques';
 
     const groups = SG.symmetry.groups(model, symmetry);
@@ -686,7 +753,7 @@
   // everything when they do not (the more cells they leave open the better), a proposal even when the solve
   // finishes. Uniqueness is proven by the DFS here, so the solver may use the techniques that assume it. The
   // proposal is rated afterwards and refined into the band when it is above.
-  function removalObjective(model, spec, proposal) {
+  function removalObjective(model, spec, proposal, b1) {
     if (proposal === true) {
       const below = spec.allowedTechniques.filter(function (id) {
         return SG.techniques.get(id).group !== 'chain';
@@ -716,6 +783,7 @@
     };
     const tier = Array.isArray(spec.tierTechniques) ? spec.tierTechniques : [];
     const vacuousTier = tier.length === 0 || SG.difficulty.levelIndex(spec.level) === 0;
+    const guarded = b1 === true && spec.max !== Infinity;
     function usesTier(report) {
       if (vacuousTier) return true;
       const counts = report.techniqueCounts || {};
@@ -733,6 +801,11 @@
           }
         }
       };
+      if (guarded) {
+        const guard = b1Guard(givens, spec.max, spec.allowedTechniques);
+        options.onStep = guard.onStep;
+        options.stopBefore = guard.stopBefore;
+      }
       let report;
       try {
         report = SG.logicalSolver.solve(model, givens, options);
@@ -740,6 +813,7 @@
         if (!(err instanceof SG.errors.GenerationError) || err.code !== OBJECTIVE_GUARD_CODE) throw err;
         return REFUSED_TECHNIQUES;
       }
+      if (report.status === 'aborted') return REFUSED_TOO_HARD;
       if (!report.solved) return REFUSED_TECHNIQUES;
       const score = SG.difficulty.classify(report, model).score;
       if (!(score < spec.max)) return REFUSED_TOO_HARD;
@@ -783,7 +857,7 @@
     const n = model.cellCount;
     const givens = Int32Array.from(startGivens);
     const proposal = ctx.proposal === true;
-    const objective = removalObjective(model, spec, proposal);
+    const objective = removalObjective(model, spec, proposal, ctx.b1 === true);
     const target = nullableTarget(ctx.target);
     const groups = SG.symmetry.groups(model, ctx.symmetry);
     const unitClues = new Int32Array(model.units.length);
@@ -887,7 +961,8 @@
   // `digGuidedSteps`; a number or null, absent: null. This direct entry draws none: `digLevelSteps` does),
   // spec, budget, emit, log, cooperative (the caller can run the strategy in slices, see `digStageSteps`: the
   // function then returns the generator instead of the result, and a strategy that wraps `digStage` (Killer)
-  // and forwards its options gets the same treatment without knowing it).
+  // and forwards its options gets the same treatment without knowing it), generatorVersion (2: the bounded
+  // oracles use B1, `b1Guard`; the pipeline passes it).
   function digStage(model, solution, level, rng, options) {
     const steps = digStageSteps(model, solution, level, rng, options);
     return options && options.cooperative === true ? steps : drive(steps);
@@ -925,6 +1000,7 @@
       minCluesPerUnit: minPerUnit,
       allowedTechniques: techniques,
       maxScore: techniques === null ? Infinity : spec.max,
+      b1: options.generatorVersion === 2,
       budget: budget,
       emit: em,
       stepEvents: false,
@@ -950,6 +1026,7 @@
           stats: stats,
           cooperative: coop,
           proposal: proposal,
+          b1: options.generatorVersion === 2,
           target: nullableTarget(options.target),
           log: log
         });
@@ -1451,6 +1528,7 @@
       emit: em,
       cooperative: coop,
       log: log,
+      generatorVersion: options.generatorVersion,
       target: given ? options.target : target
     };
 
@@ -1984,12 +2062,13 @@
   // rated candidate of the whole run: a dig sample, or a candidate that the searches, the refinement or a
   // variant's strategy met on the way (`createKeeper`); when there is none at all, 'digger.noRatedPuzzle' is
   // thrown.
-  // Options: those of `digLevel`, and maxAttempts (default `defaultMaxAttempts(model.cellCount)`: 8, 4 or 2 by
-  // the size of the board; an explicit value is used as given), digTries (dig samples per grid; default 12,
-  // or 30 when the symmetry has groups of more than two cells, which miss the level more often), maxRatings /
-  // maxProposals (lower the caps of an attempt; tests), postGenerate (the variant's hook, called once per
-  // attempt after the full grid with `{ model, solution, rng, level, spec, attempt, budget, emit, variantId,
-  // caps, symmetry, keeper }`; `keeper` is where to offer the completely rated candidates the hook meets).
+  // Options: those of `digLevel`, and maxAttempts (default `defaultMaxAttempts(model.cellCount)`: 8, 4 or 2
+  // by the size of the board; an explicit value is used as given), digTries (dig samples per grid; default
+  // 12, or 30 when the symmetry has groups of more than two cells, which miss the level more often),
+  // maxRatings / maxProposals (lower the caps of an attempt; tests), postGenerate (the variant's hook, called
+  // once per attempt after the full grid with `{ model, solution, rng, level, spec, attempt, budget, emit,
+  // variantId, caps, symmetry, keeper }`; `keeper` is where to offer the completely rated candidates the hook
+  // meets).
   // Models are immutable, so a hook that adds structure (cages, signs) returns the new model, which replaces
   // `model` for that attempt; returning nothing keeps it. A long hook can be sliced by giving the function a
   // resumable twin `hook.steps`, a generator function with the same argument and result, used instead of the
@@ -2248,6 +2327,7 @@
     getStrategy: getStrategy,
     targetPolicy: targetPolicy,
     removalObjective: removalObjective,
+    b1Guard: b1Guard,
     createKeeper: createKeeper,
     keeperView: keeperView,
     keptPuzzle: keptPuzzle

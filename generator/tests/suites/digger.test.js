@@ -735,4 +735,138 @@
       expect(thrown.code).toBe('budget.exceeded');
     });
   });
+
+  describe('digger: B1, the bounded oracles of generator version 2', function () {
+    var S = SG.difficulty.SCORING;
+    var EDGE = Math.round(40 + 1.25 * 320);
+
+    // The empty-cell term V is 40 for 40 empty cells; 80 * 40 / (40 + 40).
+    function givens40() {
+      var g = new Int32Array(81);
+      for (var i = 0; i < 41; i++) g[i] = 1;
+      return g;
+    }
+
+    function predicted(P, W, w) {
+      var p = Math.max(P, w);
+      return Math.round(40 + p + S.workFactor * p * Math.log2(1 + (W + w) / p));
+    }
+
+    function decisions(allowed, max) {
+      var guard = SG.digger.b1Guard(givens40(), max, allowed);
+      return [guard.stopBefore('xWing'), guard.stopBefore('nakedSingle')];
+    }
+
+    /** The options of every solver call made while `fn` runs, reduced to which hooks they carried. */
+    function hooksOfCalls(fn) {
+      var original = SG.logicalSolver.solve;
+      var calls = [];
+      SG.logicalSolver.solve = function (model, givens, options) {
+        calls.push({
+          stop: typeof options.stopBefore === 'function', step: typeof options.onStep === 'function'
+        });
+        return original.apply(this, arguments);
+      };
+      try {
+        fn();
+      } finally {
+        SG.logicalSolver.solve = original;
+      }
+      return calls;
+    }
+
+    function dig4(options) {
+      var solution = Int32Array.from([1, 2, 3, 4, 3, 4, 1, 2, 2, 1, 4, 3, 4, 3, 2, 1]);
+      return function () { SG.digger.dig(model4, solution, SG.rng.create(1), options); };
+    }
+
+    it('b1Guard stops exactly at the rounding edge', function () {
+      expect(EDGE).toBe(440);
+      expect(decisions(['nakedSingle', 'xWing'], EDGE)).toEqual([true, false]);
+      expect(decisions(['nakedSingle', 'xWing'], EDGE + 1)).toEqual([false, false]);
+    });
+
+    it('the order of the allowed ids does not matter', function () {
+      expect(decisions(['xWing', 'nakedSingle'], EDGE)).toEqual([true, false]);
+      expect(decisions(['xWing', 'nakedSingle'], EDGE + 1)).toEqual([false, false]);
+    });
+
+    it('after a lower step, the next weights stop at their rounded edge', function () {
+      expect(predicted(1, 1, 120)).toBe(190);
+      expect(predicted(1, 1, 320)).toBe(440);
+      function after(max) {
+        var guard = SG.digger.b1Guard(givens40(), max, ['nakedSingle', 'nakedPair', 'xWing']);
+        guard.onStep('nakedSingle');
+        return ['nakedSingle', 'nakedPair', 'xWing'].map(guard.stopBefore);
+      }
+      expect(after(190)).toEqual([false, true, true]);
+      expect(after(191)).toEqual([false, false, true]);
+      expect(after(441)).toEqual([false, false, false]);
+    });
+
+    it('the stop weight follows the applied steps', function () {
+      var guard = SG.digger.b1Guard(givens40(), 1000, ['nakedSingle', 'xWing']);
+      var stopped = -1;
+      for (var k = 0; k < 300 && stopped === -1; k++) {
+        var expected = predicted(320, 320 * k, 320) >= 1000;
+        if (k > 0) {
+          expect([k, guard.stopBefore('xWing')]).toEqual([k, expected]);
+          if (expected) stopped = k;
+        } else {
+          expect(guard.stopBefore('xWing')).toBe(false);
+        }
+        guard.onStep('xWing');
+      }
+      expect(stopped).toBeGreaterThan(200);
+      expect(guard.stopBefore.max).toBe(1000);
+    });
+
+    it('no hook without a finite upper edge', function () {
+      var base = { allowedTechniques: ['nakedSingle'] };
+      var infinite = hooksOfCalls(dig4(Object.assign({ maxScore: Infinity, b1: true }, base)));
+      expect(infinite.length).toBeGreaterThan(0);
+      infinite.forEach(function (call) { expect(call).toEqual({ stop: false, step: false }); });
+      var finite = hooksOfCalls(dig4(Object.assign({ maxScore: 1000, b1: true }, base)));
+      expect(finite.some(function (call) { return call.stop && call.step; })).toBe(true);
+      var plain = hooksOfCalls(dig4(Object.assign({ maxScore: 1000 }, base)));
+      expect(plain.length).toBeGreaterThan(0);
+      plain.forEach(function (call) { expect(call).toEqual({ stop: false, step: false }); });
+    });
+
+    function run(level, seed, version) {
+      return SG.fixtures.toolRecords.withRequestedLevel('classic9', level, function () {
+        return SG.pipeline.run({ variantId: 'classic9', difficulty: level, seed: seed, trace: 'off',
+          generatorVersion: version }, null);
+      }).value;
+    }
+
+    it('version 1 never passes the hooks', function () {
+      var calls = hooksOfCalls(function () { run('hard', 5, 1); });
+      expect(calls.length).toBeGreaterThan(0);
+      calls.forEach(function (call) { expect(call.stop).toBe(false); });
+    });
+
+    it('version 2 refuses as too hard where version 1 said techniques, nothing else', function () {
+      var one;
+      var two;
+      var callsOne = hooksOfCalls(function () { one = run('nightmare', 1, 1); });
+      var callsTwo = hooksOfCalls(function () { two = run('nightmare', 1, 2); });
+      expect(callsOne.some(function (call) { return call.stop; })).toBe(false);
+      expect(callsTwo.some(function (call) { return call.stop; })).toBe(true);
+      expect(Array.from(two.givens)).toEqual(Array.from(one.givens));
+      expect(two.rating).toEqual(one.rating);
+      expect(two.digLog.length).toBe(one.digLog.length);
+      var changed = 0;
+      one.digLog.forEach(function (entry, i) {
+        var other = two.digLog[i];
+        if (entry.reason === 'techniques' && other.reason === 'tooHard') {
+          changed++;
+          expect(Object.assign({}, other, { reason: 'techniques' })).toEqual(entry);
+        } else {
+          expect(other).toEqual(entry);
+        }
+      });
+      expect(changed).toBeGreaterThan(0);
+    });
+  });
 })();

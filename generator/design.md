@@ -752,6 +752,8 @@ Instead of asking *"does the puzzle still have a unique solution?"* and only aft
 
 Rating v2 adds the band's upper edge to the question: a removal is also put back when the score of the bounded solve would reach the band maximum (`maxScore`), so the easy levels stop in time on large boards, where many empty cells alone would otherwise push a singles-only puzzle past its band.
 
+Under generator version 2 (B1) the bounded oracles stop a solve before technique t when even the cheapest completion through t would reach the band's upper edge: `round(V + P' + 0.25 P' log2(1 + (W + w_t) / P')) >= max` with `P' = max(P, w_t)`; the refusal is `tooHard`. It is sound because the ladder is in non-decreasing weight order and a step never lowers the score.
+
 Result: the dig never leaves the chosen band from above, and every puzzle it keeps has a complete proof with the techniques of the level. Whether it reaches the band from below is decided by the full rating (⑤), which is what makes a sample *exact*: a complete canonical proof, a level equal to the requested one **and** a technique of that level's tier (`SG.difficulty.requiredOf`, §6.7; nothing is required of `veryEasy`). A complete proof in the band that needs no such technique is *shallow*: it is a candidate, but it is never exact.
 
 *Applies to:* every level (rating v2).

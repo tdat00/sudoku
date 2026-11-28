@@ -9,8 +9,9 @@
  *   node record.cjs --window-from=<descriptor.json> --arm=a|b --out=<file>
  *
  * The second form runs the one request of a difference descriptor on the source of one arm and writes the
- * calls of the descriptor's finder window (ig5-window-1). --soundness and --checkpoints are reserved for later
- * tasks.
+ * calls of the descriptor's finder window (ig5-window-1). --soundness (full instrument only) re-solves every
+ * solve that a B1 stop ended and counts it per request in diagnostics.soundness (T16). --checkpoints is
+ * reserved for a later task.
  */
 
 const fs = require('fs');
@@ -20,17 +21,18 @@ const instrumentation = require('./lib/instrument.cjs');
 const comparison = require('./lib/compare.cjs');
 
 const DEFAULT_CORPUS = 'generator/tests/artifacts/improve-generating-v5/manifests/corpus.json';
-const RESERVED = { soundness: 'T16', checkpoints: 'T19a' };
+const RESERVED = { checkpoints: 'T19a' };
 const WINDOW_ONLY = ['window-from', 'arm'];
+const FLAGS = ['soundness'];
 
 function usage(problem) {
   throw new Error(problem + '\nusage: node record.cjs --mode=e0|e1 --source=tree|<commit> --shard=<k>/<n> ' +
-    '--out=<file> [--instrument=full|native] [--generator-version=<n>] [--corpus=<path>]\n' +
+    '--out=<file> [--instrument=full|native] [--generator-version=<n>] [--soundness] [--corpus=<path>]\n' +
     '       node record.cjs --window-from=<descriptor.json> --arm=a|b --out=<file>');
 }
 
 function parseArgs(argv) {
-  const opts = { instrument: 'full', corpus: DEFAULT_CORPUS };
+  const opts = { instrument: 'full', corpus: DEFAULT_CORPUS, soundness: false };
   const known = ['mode', 'source', 'instrument', 'generator-version', 'shard', 'corpus', 'out'].concat(WINDOW_ONLY);
   const given = [];
   for (const arg of argv) {
@@ -38,6 +40,12 @@ function parseArgs(argv) {
     if (m === null) usage('unknown argument: ' + arg);
     if (Object.prototype.hasOwnProperty.call(RESERVED, m[1])) {
       throw new Error('--' + m[1] + ' is reserved for ' + RESERVED[m[1]]);
+    }
+    if (FLAGS.indexOf(m[1]) !== -1) {
+      if (m[2] !== undefined) usage('--' + m[1] + ' takes no value');
+      given.push(m[1]);
+      opts[m[1]] = true;
+      continue;
     }
     if (known.indexOf(m[1]) === -1) usage('unknown argument: ' + arg);
     if (m[2] === undefined || m[2] === '') usage('missing value for --' + m[1]);
@@ -55,6 +63,7 @@ function parseArgs(argv) {
   if (opts.mode !== 'e0' && opts.mode !== 'e1') usage('--mode must be e0 or e1');
   if (opts.source === undefined) usage('--source is required');
   if (opts.instrument !== 'full' && opts.instrument !== 'native') usage('--instrument must be full or native');
+  if (opts.soundness && opts.instrument !== 'full') usage('--soundness needs --instrument=full');
   if (opts.out === undefined) usage('--out is required');
   const shard = /^([1-9]\d*)\/([1-9]\d*)$/.exec(opts.shard || '');
   if (shard === null) usage('--shard must be <k>/<n>');
@@ -164,10 +173,11 @@ function main(argv) {
       throw new Error('generator version ' + opts.generatorVersion + ' is not supported by the loaded source');
     }
   }
-  instrumentation.instrument(SG, opts.instrument);
+  instrumentation.instrument(SG, opts.instrument, { soundness: opts.soundness });
 
   const recorded = [];
   let errors = 0;
+  const totals = { stops: 0, inBand: 0, unfinished: 0, verifyMs: 0 };
   for (const request of requests) {
     const options = opts.generatorVersion === undefined ? {} : { generatorVersion: opts.generatorVersion };
     const record = instrumentation.runRequest(SG, {
@@ -175,7 +185,11 @@ function main(argv) {
     });
     if (record.outcome !== 'ok') errors++;
     recorded.push(record);
-    process.stdout.write(request.key + ' ' + record.outcome + ' ' + Math.round(record.diagnostics.wallMs) + ' ms\n');
+    const sound = record.diagnostics.soundness;
+    if (sound !== undefined) for (const name of Object.keys(totals)) totals[name] += sound[name];
+    process.stdout.write(request.key + ' ' + record.outcome + ' ' + Math.round(record.diagnostics.wallMs) + ' ms' +
+      (sound === undefined ? '' : ' stops=' + sound.stops + ' inBand=' + sound.inBand + ' unfinished=' +
+        sound.unfinished + ' verify=' + Math.round(sound.verifyMs) + ' ms') + '\n');
   }
 
   const file = {
@@ -184,7 +198,7 @@ function main(argv) {
     instrument: opts.instrument,
     recorder: {
       generatorVersion: opts.generatorVersion === undefined ? null : opts.generatorVersion,
-      soundness: false,
+      soundness: opts.soundness,
       checkpoints: false
     },
     identity: loaded.identity,
@@ -200,7 +214,9 @@ function main(argv) {
   const out = path.resolve(opts.out);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, Buffer.from(JSON.stringify(file, null, 2).replace(/\n/g, '\r\n') + '\r\n', 'utf8'));
-  process.stdout.write('recorded ' + recorded.length + ' requests (' + errors + ' errors) in ' + opts.out + '\n');
+  process.stdout.write('recorded ' + recorded.length + ' requests (' + errors + ' errors) in ' + opts.out +
+    (opts.soundness ? '; soundness stops=' + totals.stops + ' inBand=' + totals.inBand + ' unfinished=' +
+      totals.unfinished + ' verify=' + Math.round(totals.verifyMs) + ' ms' : '') + '\n');
 }
 
 try {

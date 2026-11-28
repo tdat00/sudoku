@@ -264,7 +264,8 @@
       cooperative: coop,
       postGenerate: typeof def.postGenerate === 'function' ? def.postGenerate : null,
       strategy: strategy,
-      strategyId: def.digStrategy || 'cells'
+      strategyId: def.digStrategy || 'cells',
+      generatorVersion: cfg.generatorVersion
     });
 
     const elapsedMs = clock() - startedAt;
