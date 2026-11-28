@@ -1,0 +1,8 @@
+ok: profile list: 24 requests in the order of step 1, each in qualification-v3.json, p50 and p95 by rank
+ok: profile arguments: blocks, refusals, and the five manifest blocks at most 150,000 ms of MS18c each
+ok: nesting: a recursive function counts its outer call once; N5.adjacency is taken out of N5.search
+ok: N4-built path: a throwing construction feeds N5a.capped, a returning one and a hit do not; N1b, K2
+ok: capped ALS predecessor: N4b.afterIncomplete for an incomplete one, N4b.reusable for a complete one
+ok: pre-existing shallow keeper: N8.keeperInBand only for distance 0.5 with caps.local set
+ok: patches apply: each required search occurs once, the engine loads, the optional entry follows its anchor
+selftest g ok

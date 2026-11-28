@@ -1,0 +1,221 @@
+{
+  "schema": "ig5-profile-1",
+  "requests": [
+    {
+      "key": "mega16/nightmare:2403627244",
+      "variant": "mega16",
+      "level": "nightmare",
+      "seed": 2403627244,
+      "rank": "p50",
+      "budget": 30000,
+      "ms": 15095.6048
+    },
+    {
+      "key": "mega16/nightmare:2386849625",
+      "variant": "mega16",
+      "level": "nightmare",
+      "seed": 2386849625,
+      "rank": "p95",
+      "budget": 30000,
+      "ms": 60754.8719
+    },
+    {
+      "key": "sohei/nightmare:4043893031",
+      "variant": "sohei",
+      "level": "nightmare",
+      "seed": 4043893031,
+      "rank": "p50",
+      "budget": 30000,
+      "ms": 17202.6191
+    },
+    {
+      "key": "sohei/nightmare:3775304032",
+      "variant": "sohei",
+      "level": "nightmare",
+      "seed": 3775304032,
+      "rank": "p95",
+      "budget": 30000,
+      "ms": 78814.875
+    },
+    {
+      "key": "jigsaw9/nightmare:3236444067",
+      "variant": "jigsaw9",
+      "level": "nightmare",
+      "seed": 3236444067,
+      "rank": "p50",
+      "budget": 10000,
+      "ms": 4862.2124
+    },
+    {
+      "key": "jigsaw9/nightmare:3420997876",
+      "variant": "jigsaw9",
+      "level": "nightmare",
+      "seed": 3420997876,
+      "rank": "p95",
+      "budget": 10000,
+      "ms": 18067.4613
+    },
+    {
+      "key": "greaterThan/nightmare:743661144",
+      "variant": "greaterThan",
+      "level": "nightmare",
+      "seed": 743661144,
+      "rank": "p50",
+      "budget": 10000,
+      "ms": 12895.1397
+    },
+    {
+      "key": "greaterThan/nightmare:2873727455",
+      "variant": "greaterThan",
+      "level": "nightmare",
+      "seed": 2873727455,
+      "rank": "p95",
+      "budget": 10000,
+      "ms": 46079.9964
+    },
+    {
+      "key": "killer/hell2:1972363145",
+      "variant": "killer",
+      "level": "hell2",
+      "seed": 1972363145,
+      "rank": "p50",
+      "budget": 10000,
+      "ms": 2951.2471
+    },
+    {
+      "key": "killer/hell2:2039473621",
+      "variant": "killer",
+      "level": "hell2",
+      "seed": 2039473621,
+      "rank": "p95",
+      "budget": 10000,
+      "ms": 21188.5029
+    },
+    {
+      "key": "samurai/hell2:239264227",
+      "variant": "samurai",
+      "level": "hell2",
+      "seed": 239264227,
+      "rank": "p50",
+      "budget": 30000,
+      "ms": 16248.1443
+    },
+    {
+      "key": "samurai/hell2:231936877",
+      "variant": "samurai",
+      "level": "hell2",
+      "seed": 231936877,
+      "rank": "p95",
+      "budget": 30000,
+      "ms": 43626.5168
+    },
+    {
+      "key": "greaterThan/normal:700957139",
+      "variant": "greaterThan",
+      "level": "normal",
+      "seed": 700957139,
+      "rank": "p50",
+      "budget": 10000,
+      "ms": 1999.4735
+    },
+    {
+      "key": "greaterThan/normal:2999932227",
+      "variant": "greaterThan",
+      "level": "normal",
+      "seed": 2999932227,
+      "rank": "p95",
+      "budget": 10000,
+      "ms": 10192.4051
+    },
+    {
+      "key": "greaterThan/expert:272855240",
+      "variant": "greaterThan",
+      "level": "expert",
+      "seed": 272855240,
+      "rank": "p50",
+      "budget": 10000,
+      "ms": 4351.2143
+    },
+    {
+      "key": "greaterThan/expert:222669478",
+      "variant": "greaterThan",
+      "level": "expert",
+      "seed": 222669478,
+      "rank": "p95",
+      "budget": 10000,
+      "ms": 14280.3533
+    },
+    {
+      "key": "diagonalX/expert:95566646",
+      "variant": "diagonalX",
+      "level": "expert",
+      "seed": 95566646,
+      "rank": "p50",
+      "budget": 10000,
+      "ms": 2224.4697
+    },
+    {
+      "key": "diagonalX/expert:179454741",
+      "variant": "diagonalX",
+      "level": "expert",
+      "seed": 179454741,
+      "rank": "p95",
+      "budget": 10000,
+      "ms": 11795.9214
+    },
+    {
+      "key": "killer/master:1241628333",
+      "variant": "killer",
+      "level": "master",
+      "seed": 1241628333,
+      "rank": "p50",
+      "budget": 10000,
+      "ms": 17255.1843
+    },
+    {
+      "key": "killer/master:398248222",
+      "variant": "killer",
+      "level": "master",
+      "seed": 398248222,
+      "rank": "p95",
+      "budget": 10000,
+      "ms": 42674.0885
+    },
+    {
+      "key": "killer/nightmare:2596528236",
+      "variant": "killer",
+      "level": "nightmare",
+      "seed": 2596528236,
+      "rank": "p50",
+      "budget": 10000,
+      "ms": 5735.0451
+    },
+    {
+      "key": "killer/nightmare:667646504",
+      "variant": "killer",
+      "level": "nightmare",
+      "seed": 667646504,
+      "rank": "p95",
+      "budget": 10000,
+      "ms": 32738.6213
+    },
+    {
+      "key": "classic9/hell1:3777041142",
+      "variant": "classic9",
+      "level": "hell1",
+      "seed": 3777041142,
+      "rank": "p50",
+      "budget": 10000,
+      "ms": 12629.989
+    },
+    {
+      "key": "classic9/hell1:3844151618",
+      "variant": "classic9",
+      "level": "hell1",
+      "seed": 3844151618,
+      "rank": "p95",
+      "budget": 10000,
+      "ms": 15955.5532
+    }
+  ]
+}

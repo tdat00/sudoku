@@ -7,6 +7,7 @@
  *   node selftest.cjs --part=c   timing statistics, plain arguments, census comparison (T02c)
  *   node selftest.cjs --part=d   boundary case files, positions, writer, injector, case runner (T03a)
  *   node selftest.cjs --part=e   the N4 admission candidate, the admission rule, plain --pilot (T13a)
+ *   node selftest.cjs --part=g   the admission profile: list, patches, hooks, blocks (T14b)
  * It generates no puzzle and runs no request on the real engine. Prints one `ok: <case>` line per case and
  * `selftest <part> ok` when every case has its verdict; the first failing case stops it with exit 1.
  */
@@ -1632,6 +1633,286 @@ function mainE() {
   process.stdout.write('selftest e ok\n');
 }
 
+// ---- part g: the admission profile (T14b) ----
+
+// The modules of this part are required by mainG, so that a moved anchor never breaks the other parts.
+let profileList;
+let profileDerive;
+let profileHooks;
+let profilePatches;
+let profileCli;
+
+const G_CHAIN = 'core/js/engine/tech-chain.js';
+const G_ORDER = ['mega16/nightmare', 'sohei/nightmare', 'jigsaw9/nightmare', 'greaterThan/nightmare', 'killer/hell2',
+  'samurai/hell2', 'greaterThan/normal', 'greaterThan/expert', 'diagonalX/expert', 'killer/master',
+  'killer/nightmare', 'classic9/hell1'];
+
+function spin(ms) {
+  const until = performance.now() + ms;
+  while (performance.now() < until) { /* busy wait */ }
+}
+
+// A fresh SG object with the hooks of profile-hooks.cjs, and the finder stack they read.
+function hookWorld() {
+  const stack = [];
+  const SG = {};
+  const controller = profileHooks.install(SG, stack);
+  return { SG, stack, controller, timers: () => SG.__ig5Profile.timers };
+}
+
+function caseProfileList() {
+  const qualification = profileDerive.readQualification();
+  const list = profileList.build(qualification);
+  assert(list.schema === 'ig5-profile-1' && list.requests.length === 24, '24 requests');
+  const expected = [];
+  G_ORDER.forEach((cell) => { expected.push(cell + ' p50', cell + ' p95'); });
+  assert(list.requests.map((r) => r.variant + '/' + r.level + ' ' + r.rank).join('|') === expected.join('|'),
+    'the order of T14b step 1');
+  list.requests.forEach((r) => {
+    const cell = qualification.cells.find((c) => c.variant === r.variant && c.level === r.level);
+    const hit = cell.requests.find((q) => q.seed === r.seed);
+    assert(hit !== undefined && hit.ms === r.ms && cell.budget === r.budget && r.key === r.variant + '/' +
+      r.level + ':' + r.seed, 'the request ' + r.key + ' is in qualification-v3.json with its budget and ms');
+  });
+  const cell = qualification.cells.find((c) => c.variant === 'killer' && c.level === 'hell2');
+  const sorted = cell.requests.slice().sort((a, b) => a.ms - b.ms || a.index - b.index);
+  const p50 = list.requests.find((r) => r.key.indexOf('killer/hell2') === 0 && r.rank === 'p50');
+  const p95 = list.requests.find((r) => r.key.indexOf('killer/hell2') === 0 && r.rank === 'p95');
+  assert(p50.seed === sorted[Math.ceil(0.5 * sorted.length) - 1].seed &&
+    p95.seed === sorted[Math.ceil(0.95 * sorted.length) - 1].seed, 'the p50 and p95 rank rule of T01');
+  pass('profile list: 24 requests in the order of step 1, each in qualification-v3.json, p50 and p95 by rank');
+}
+
+function casePatchesApply() {
+  const sequential = (repoPath, pairs, text) => {
+    let out = text;
+    pairs.forEach((pair) => {
+      assert(profilePatches.countIn(out, pair[0]) === 1, repoPath + ': ' + pair[0] + ' occurs exactly once');
+      out = out.replace(pair[0], () => pair[1]);
+    });
+    return out;
+  };
+  const required = profilePatches.TABLE.filter((entry) => !entry.optional);
+  assert(profilePatches.TABLE.length === 10 && required.length === 9, 'the table has 10 entries, 9 required');
+  const files = Object.keys(profilePatches.PATCHES);
+  assert(files.length === 5, 'five files are patched');
+  let applied = 0;
+  files.forEach((repoPath) => {
+    sequential(repoPath, profilePatches.PATCHES[repoPath], loader.readSource('tree', repoPath));
+    applied += profilePatches.PATCHES[repoPath].length;
+  });
+  const reusable = profilePatches.TABLE.find((entry) => entry.optional);
+  const inTree = profilePatches.countIn(loader.readSource('tree', G_CHAIN), reusable.anchor) === 1;
+  assert(applied === (inTree ? 10 : 9) && profilePatches.OPTIONAL['N4.reuse'] === inTree,
+    'the optional entry is present exactly when its anchor occurs once in the tree');
+  const wrapped = profilePatches.pairOf(profilePatches.TABLE[0]);
+  assert(wrapped[1] === 'function constructGraph(model, state, ctx, groupLimit, run) {\n    return ' +
+    'SG.__ig5Time(\'N5.construction\', constructGraphRaw, arguments);\n  }\n  function constructGraphRaw(model, ' +
+    'state, ctx, groupLimit, run) {', 'a wrap keeps the original body under the Raw name');
+  const loaded = loader.loadEngine({ source: 'tree', patches: profilePatches.PATCHES });
+  assert(typeof loaded.SG.pipeline.run === 'function' && loaded.identity.patchSha ===
+    loader.sha256(JSON.stringify(profilePatches.PATCHES)), 'loadEngine loads with the patches');
+
+  const anchors = '  function constructGraph(model, state, ctx, groupLimit, run) {\n' +
+    '  function searchAdjacency(model, state, ctx, graph) {\n' +
+    '  function scanGrouped(model, state, ctx, spec, graph, g) {\n';
+  const withReuse = profilePatches.buildPatches((repoPath) => (repoPath === G_CHAIN
+    ? anchors + '  function reusableGraph(model, state, ctx, spec) {\n' : loader.readSource('tree', repoPath)));
+  const without = profilePatches.buildPatches((repoPath) => (repoPath === G_CHAIN ? anchors
+    : loader.readSource('tree', repoPath)));
+  const twice = profilePatches.buildPatches((repoPath) => (repoPath === G_CHAIN
+    ? anchors + '  function reusableGraph(model, state, ctx, spec) {\n'.repeat(2) : loader.readSource('tree', repoPath)));
+  assert(withReuse.optional['N4.reuse'] === true && withReuse.patches[G_CHAIN].length === 4 &&
+    withReuse.patches[G_CHAIN][3][1].indexOf('\'N4.reuse\'') !== -1, 'with the anchor: the entry is included');
+  assert(without.optional['N4.reuse'] === false && without.patches[G_CHAIN].length === 3,
+    'without the anchor: the entry is left out and reported false');
+  assert(twice.optional['N4.reuse'] === false && twice.patches[G_CHAIN].length === 3,
+    'an anchor that occurs twice is left out');
+  expectThrows(() => profilePatches.buildPatches((repoPath) => (repoPath === G_CHAIN ? 'no anchors'
+    : loader.readSource('tree', repoPath))), /does not occur exactly once/, 'a missing required anchor');
+  pass('patches apply: each required search occurs once, the engine loads, the optional entry follows its anchor');
+}
+
+function caseNesting() {
+  const world = hookWorld();
+  const SG = world.SG;
+  function recursive(n) {
+    spin(5);
+    if (n > 0) SG.__ig5Time('rec', recursive, [n - 1]);
+    return 'v' + n;
+  }
+  const started = performance.now();
+  const value = SG.__ig5Time('rec', recursive, [2]);
+  const outer = performance.now() - started;
+  const timer = world.timers().rec;
+  assert(value === 'v2' && timer.calls === 1 && timer.ms <= outer && timer.ms >= outer - 1,
+    'the nested calls add nothing: ' + timer.ms.toFixed(2) + ' of ' + outer.toFixed(2) + ' ms');
+  assert(timer.ms >= 15, 'the outer call took its three spins');
+
+  world.controller.reset();
+  SG.__ig5Time('N5.search', function () {
+    spin(10);
+    SG.__ig5Time('N5.adjacency', function () { spin(10); }, []);
+  }, []);
+  const search = world.timers()['N5.search'].ms;
+  const adjacency = world.timers()['N5.adjacency'].ms;
+  assert(adjacency >= 10 && search >= 10 && search < 15, 'N5.adjacency inside N5.search is subtracted from it');
+  expectThrows(() => SG.__ig5Time('x', function () { throw new Error('boom'); }, []), /boom/, 'a rethrown error');
+  assert(world.timers().x.calls === 1, 'a call that threw is still timed');
+  pass('nesting: a recursive function counts its outer call once; N5.adjacency is taken out of N5.search');
+}
+
+function caseBuiltPaths() {
+  const world = hookWorld();
+  const SG = world.SG;
+  const names = () => Object.keys(world.timers()).sort().join(',');
+  const build = (result) => function () {
+    if (result instanceof Error || (result && result.capHit)) throw result;
+    return result;
+  };
+  expectThrows(() => SG.__ig5Time('N5.construction', build({ capHit: 'work' }), []), /./, 'a work cap');
+  assert(names() === 'N5.construction,N5a.capped', 'a construction that hit the work cap feeds both timers');
+  world.controller.reset();
+  expectThrows(() => SG.__ig5Time('N5.construction', build({ capHit: 'nodes' }), []), /./, 'a group cap');
+  assert(names() === 'N5.construction,N5a.capped', 'the group cap feeds both timers');
+  world.controller.reset();
+  assert(SG.__ig5Time('N5.construction', build({ nodes: [] }), []).nodes.length === 0, 'the value is returned');
+  assert(names() === 'N5.construction', 'a construction that returns feeds only N5.construction');
+  world.controller.reset();
+  expectThrows(() => SG.__ig5Time('N5.construction', build(new Error('budget')), []), /budget/, 'a budget error');
+  assert(names() === 'N5.construction', 'a construction that threw something else is not capped');
+  world.controller.reset();
+  const graph = { nodes: [] };
+  const reuse = (hit) => SG.__ig5Time('N4.reuse', function () {
+    return hit ? graph : SG.__ig5Time('N5.construction', build(graph), []);
+  }, []);
+  reuse(true);
+  assert(names() === 'N4.reuse', 'a replayed hit constructs nothing and adds no construction');
+  reuse(false);
+  assert(world.timers()['N5.construction'].calls === 1 && world.timers()['N4.reuse'].calls === 2,
+    'a miss counts its one construction');
+
+  world.controller.reset();
+  SG.__ig5Time('N1b.cover', () => null, []);
+  SG.__ig5Time('N1b.cover', () => ({ cells: [] }), []);
+  assert(world.timers()['N1b.cover'].calls === 2 && world.timers()['N1b.coverEmpty'].calls === 1,
+    'N1b.coverEmpty only for a null result');
+  SG.__ig5Count('K2.dfsCopy', 81);
+  SG.__ig5Count('K2.dfsCopy', 81);
+  assert(SG.__ig5Profile.counters['K2.dfsCopy.count'] === 2 && SG.__ig5Profile.counters['K2.dfsCopy.cells'] === 162
+    && SG.__ig5Profile.timers['N4b.reusable'] === undefined, 'the counter adds one and the cells; absent is absent');
+  pass('N4-built path: a throwing construction feeds N5a.capped, a returning one and a hit do not; N1b, K2');
+}
+
+function caseCappedPredecessor() {
+  const world = hookWorld();
+  const SG = world.SG;
+  const model = { cellCount: 4 };
+  const ctx = { completeUnits: new Uint8Array([1, 1, 1]) };
+  const state = () => ({ candidates: new Uint16Array([3, 5, 7, 9]), value: new Int32Array(4) });
+  const limits = { cells: 3, records: 100 };
+  const enumerateOf = (result) => () => result;
+  const call = (finder, result, st, c, l) => {
+    world.stack.length = 0;
+    world.stack.push(finder);
+    return SG.__ig5Time('N4b.enumerate', enumerateOf(result), [model, st || state(), c || ctx, {},
+      l === undefined ? limits : l]);
+  };
+  const names = () => Object.keys(world.timers()).filter((n) => n !== 'N4b.enumerate').sort().join(',');
+
+  call('alsXz', { records: [], complete: false, capHit: 'records' });
+  assert(names() === '', 'the alsXz call itself feeds no reuse timer');
+  call('sueDeCoq', { records: [], complete: true, capHit: null });
+  assert(names() === 'N4b.afterIncomplete' && world.timers()['N4b.reusable'] === undefined,
+    'an incomplete predecessor feeds N4b.afterIncomplete and never N4b.reusable');
+
+  world.controller.reset();
+  call('alsXz', { records: [], complete: true, capHit: null });
+  call('sueDeCoq', { records: [], complete: true, capHit: null });
+  assert(names() === 'N4b.reusable' && world.timers()['N4b.afterIncomplete'] === undefined,
+    'a complete predecessor feeds N4b.reusable');
+
+  const different = state();
+  different.candidates[2] = 6;
+  const changed = state();
+  changed.value[1] = 2;
+  const cases = [
+    ['other candidates', different, ctx, limits], ['other values', changed, ctx, limits],
+    ['other ctx', state(), { completeUnits: new Uint8Array([1, 1, 1]) }, limits],
+    ['other units', state(), { completeUnits: new Uint8Array([1, 0, 1]) }, limits],
+    ['other limits', state(), ctx, { cells: 4, records: 100 }]
+  ];
+  cases.forEach((c) => {
+    world.controller.reset();
+    call('alsXz', { records: [], complete: true, capHit: null });
+    call('sueDeCoq', { records: [], complete: true, capHit: null }, c[1], c[2], c[3]);
+    assert(names() === '', c[0] + ': not a reuse candidate');
+  });
+  world.controller.reset();
+  call('sueDeCoq', { records: [], complete: true, capHit: null });
+  assert(names() === '', 'no predecessor');
+  world.controller.reset();
+  call('alsXz', { records: [], complete: true, capHit: null });
+  call('findOther', { records: [], complete: true, capHit: null });
+  assert(names() === '', 'only sueDeCoq is a candidate');
+  pass('capped ALS predecessor: N4b.afterIncomplete for an incomplete one, N4b.reusable for a complete one');
+}
+
+function caseShallowKeeper() {
+  const world = hookWorld();
+  const SG = world.SG;
+  const rate = (caps) => SG.__ig5Time('N8.rate', () => null, [{}, [], null, caps]);
+  const fed = () => world.timers()['N8.keeperInBand'] !== undefined;
+  SG.__ig5Keeper = { distance: 0.5 };
+  rate({ local: {} });
+  assert(fed() && world.timers()['N8.rate'].calls === 1, 'a shallow keeper with a local search feeds it');
+  world.controller.reset();
+  SG.__ig5Keeper = { distance: 1000 };
+  rate({ local: {} });
+  assert(!fed(), 'a keeper at distance 1000 does not');
+  SG.__ig5Keeper = { distance: 0.5 };
+  rate({ local: null });
+  rate({});
+  rate(null);
+  assert(!fed(), 'no local search (null, absent, no caps): not fed');
+  SG.__ig5Keeper = undefined;
+  rate({ local: {} });
+  assert(!fed() && world.timers()['N8.rate'].calls === 5, 'no keeper yet: not fed, the rating is still timed');
+  pass('pre-existing shallow keeper: N8.keeperInBand only for distance 0.5 with caps.local set');
+}
+
+function caseProfileArguments() {
+  const good = profileCli.parseArgs(['--block=4-7', '--out=x.jsonl']);
+  assert(good.from === 4 && good.to === 7 && good.file === 'x.jsonl', 'the block and the output are read');
+  const list = profileList.build(profileDerive.readQualification()).requests;
+  assert(profileCli.planBlock(good, list).length === 4, 'the block 4-7 has four requests');
+  expectThrows(() => profileCli.planBlock({ from: 24, to: 25 }, list), /24 requests/, 'a block past the list');
+  expectThrows(() => profileCli.planBlock({ from: 5, to: 4 }, list), /after the last/, 'a reversed block');
+  expectThrows(() => profileCli.parseArgs(['--block=1-3']), /--out is required/, 'a missing output');
+  expectThrows(() => profileCli.parseArgs(['--block=0-3', '--out=x']), /--block must be/, 'a block from 0');
+  expectThrows(() => profileCli.parseArgs(['--block=1-3', '--block=2-3', '--out=x']), /repeated/, 'a repeated flag');
+  const sums = [[1, 3], [4, 7], [8, 15], [16, 23], [24, 24]].map((b) => list.slice(b[0] - 1, b[1])
+    .reduce((s, r) => s + r.ms, 0));
+  assert(sums.every((s) => s <= 150000), 'the five blocks of the manifest sum to at most 150,000 ms');
+  pass('profile arguments: blocks, refusals, and the five manifest blocks at most 150,000 ms of MS18c each');
+}
+
+function mainG() {
+  profileList = require('./tools/build-profile-list.cjs');
+  profileDerive = require('./tools/derive-seeds.cjs');
+  profileHooks = require('./lib/profile-hooks.cjs');
+  profilePatches = require('./lib/profile-patches.cjs');
+  profileCli = require('./profile.cjs');
+  caseProfileList();
+  caseProfileArguments();
+  caseNesting();
+  caseBuiltPaths();
+  caseCappedPredecessor();
+  caseShallowKeeper();
+  casePatchesApply();
+  process.stdout.write('selftest g ok\n');
+}
+
 function mainA() {
   caseFileList();
   caseProbeTable();
@@ -1649,13 +1930,14 @@ function mainA() {
 
 function main(argv) {
   const part = argv.map((a) => /^--part=(.*)$/.exec(a)).filter(Boolean).map((m) => m[1]);
-  if (part.length !== 1 || ['a', 'b', 'c', 'd', 'e'].indexOf(part[0]) === -1 || argv.length !== 1) {
-    throw new Error('usage: node selftest.cjs --part=a|b|c|d|e');
+  if (part.length !== 1 || ['a', 'b', 'c', 'd', 'e', 'g'].indexOf(part[0]) === -1 || argv.length !== 1) {
+    throw new Error('usage: node selftest.cjs --part=a|b|c|d|e|g');
   }
   if (part[0] === 'a') mainA();
   else if (part[0] === 'b') mainB();
   else if (part[0] === 'c') mainC();
   else if (part[0] === 'e') mainE();
+  else if (part[0] === 'g') mainG();
   else mainD();
 }
 
@@ -1663,7 +1945,7 @@ if (require.main === module) {
   try {
     main(process.argv.slice(2));
   } catch (err) {
-    const part = /^--part=([abcde])$/.exec(process.argv[2] || '');
+    const part = /^--part=([abcdeg])$/.exec(process.argv[2] || '');
     process.stderr.write('selftest ' + (part === null ? '' : part[1] + ' ') + 'FAILED: ' +
       (err && err.message ? err.message : String(err)) + '\n');
     process.exitCode = 1;

@@ -1228,26 +1228,26 @@
         },
         "SELFTEST-T14b": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.31,
+          "runs": 1,
           "locked": false
         },
         "PROFILE-LIST-T14b": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.08,
+          "runs": 1,
           "locked": false
         },
         "PROFILE-T14b": {
           "admitted": 1570,
-          "used": 0,
-          "runs": 0,
+          "used": 406.034,
+          "runs": 5,
           "locked": true
         },
         "VERIFY-T14b-SELFTEST-T14b": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.31,
+          "runs": 1,
           "locked": false
         },
         "SELFTEST-T14c": {
@@ -1943,5 +1943,5 @@
       ]
     }
   },
-  "updated": "2026-11-28, T14a"
+  "updated": "2026-11-28, T14b"
 }

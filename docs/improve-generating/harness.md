@@ -23,11 +23,11 @@ The harness root is `generator/tests/artifacts/improve-generating-v5/` (`H` belo
 
 | Path | Content |
 |---|---|
-| `H/tools/` | file-only tools: `check-format.cjs`, `check-scope.cjs`, `normalize.cjs`, `derive-seeds.cjs`, `build-corpus.cjs`, `build-campaign.cjs`, `validate-manifests.cjs`, `check-pinned.cjs`, `admission.cjs` (T13a) |
-| `H/manifests/` | `kernels.json`, `confirm-seeds.json`, `diagnostic-seeds.json`, `corpus.json`, `foundation.json`, `boundary-positions.json`, `boundary-cases.json`, `campaign.json` (draft, T03b; later `qualification.json`) |
-| `H/lib/` | `load.cjs` (loader), `probes.cjs` (the probe table), `instrument.cjs` (instrumentation, request records, record schema), `compare.cjs` (comparison, descriptor and window schemas), `plain-child.cjs` (one timed request in a fresh process), `census-child.cjs` (one census arm), `positions.cjs` (boundary positions: schema, validator, model and state), `boundary-child.cjs` (one boundary shard), `candidate-child.cjs` (applies a candidate patch to a source, T13a) |
+| `H/tools/` | file-only tools: `check-format.cjs`, `check-scope.cjs`, `normalize.cjs`, `derive-seeds.cjs`, `build-corpus.cjs`, `build-campaign.cjs`, `validate-manifests.cjs`, `check-pinned.cjs`, `admission.cjs` (T13a), `build-profile-list.cjs` (T14b) |
+| `H/manifests/` | `kernels.json`, `confirm-seeds.json`, `diagnostic-seeds.json`, `corpus.json`, `foundation.json`, `boundary-positions.json`, `boundary-cases.json`, `campaign.json` (draft, T03b; later `qualification.json`), `profile.json` (T14b) |
+| `H/lib/` | `load.cjs` (loader), `probes.cjs` (the probe table), `instrument.cjs` (instrumentation, request records, record schema), `compare.cjs` (comparison, descriptor and window schemas), `plain-child.cjs` (one timed request in a fresh process), `census-child.cjs` (one census arm), `positions.cjs` (boundary positions: schema, validator, model and state), `boundary-child.cjs` (one boundary shard), `candidate-child.cjs` (applies a candidate patch to a source, T13a), `profile-patches.cjs`, `profile-hooks.cjs`, `profile-child.cjs` (the admission profile, T14b) |
 | `H/candidates/` | test-side candidate patches: `n4-journal.cjs` (T13a) |
-| `H/record.cjs`, `H/compare.cjs`, `H/plain.cjs`, `H/stats.cjs`, `H/census.cjs`, `H/boundary.cjs`, `H/selftest.cjs` | the recorder (with the window mode), the comparator, the timing mode and its statistics, the census, the boundary mode and the self-test (parts `a`, `b`, `c`, `d` and `e`) |
+| `H/record.cjs`, `H/compare.cjs`, `H/plain.cjs`, `H/stats.cjs`, `H/census.cjs`, `H/boundary.cjs`, `H/profile.cjs`, `H/selftest.cjs` | the recorder (with the window mode), the comparator, the timing mode and its statistics, the census, the boundary mode, the profile runner (T14b) and the self-test (parts `a`, `b`, `c`, `d`, `e` and `g`) |
 | `H/known-bad/` | the frozen withdrawn count-only N4 replay: `sa-opus-patches-607edac9.cjs` and `n4-count-only.cjs` (T03a) |
 | `H/evidence/<task>/` | the gate outputs and `report.md` of each task |
 | `H/baseline/` | the frozen e0 baseline (T02b): `e0/e0-1.json` to `e0-6.json` |
@@ -597,6 +597,74 @@ a captured classic 4 x 4 position written by the writer and read back is rebuilt
 original model (canonical JSON) and state; the six recipes build their models and states; the injector fails at the
 ordinal given in each mode; and the case runner, with stubbed finders, keeps the primer outside the measured interval
 and publishes no record for a propagated error.
+
+## Profile
+
+The admission profile (plan 4.3, T14b) measures, on the faster tree engine, the time of the exact mechanisms that
+each conditional item of plan 2.2 would change, so that T14c can screen the items on numbers. Nothing is built and
+no production file changes: the measuring code is added in memory, through the loader's `patches`, in one child
+process.
+
+**The list.** `node H/tools/build-profile-list.cjs` (file-only) writes `manifests/profile.json`
+(`ig5-profile-1`): 24 requests `{ key, variant, level, seed, rank, budget, ms }`, `key` being
+`<variant>/<level>:<seed>` as in the corpus, `budget` and `ms` copied from the cell and the request of
+`docs/difficulty-v3/evidence/MS18c/merge/qualification-v3.json`. For each of the twelve cells (mega16 Nightmare,
+sohei Nightmare, jigsaw9 Nightmare, greaterThan Nightmare, killer Hell 2, samurai Hell 2, greaterThan Normal,
+greaterThan Expert, diagonalX Expert, killer Master, killer Nightmare, classic9 Hell 1) the p50 then the p95
+request, by the rule of T01 (the cell's requests sorted by `ms`, ties by `index`; indices `ceil(0.5 n) - 1` and
+`ceil(0.95 n) - 1`).
+
+**The patches.** `lib/profile-patches.cjs` exports `PATCHES` (the `patches` object of `loadEngine`), built from one
+table. A *wrap* entry turns `function NAME(PARAMS) {` into that line, then `return SG.__ig5Time('<timer>', NAMERaw,
+arguments);`, `}` and `function NAMERaw(PARAMS) {`: the original body stays under the new name. An *inline* entry
+replaces its exact text once. Every required search occurs exactly once in its file; the optional entry (N4's
+`reusableGraph`) is included only when its anchor occurs exactly once in the tree file read when `PATCHES` is built,
+and otherwise left out and reported `false` in the `optional` object of each line.
+
+| Item | File | Anchor | Kind | Timer; sub-timers (when their condition holds) |
+|---|---|---|---|---|
+| N5, N5a | `core/js/engine/tech-chain.js` | `function constructGraph(...)` | wrap | `N5.construction` (every real construction, from `buildGraph` or from the miss path of `reusableGraph`; a replayed hit calls nothing); `N5a.capped` when the call threw `WORK_CAP` or `GROUP_CAP` (`capHit` `'work'` or `'nodes'`) |
+| N5 | same | `function searchAdjacency(...)` | wrap | `N5.adjacency` (the occurrence scan and the link tables) |
+| N5 | same | `function scanGrouped(...)` | wrap | `N5.search` (the breadth-first search and its scratch, `N5.adjacency` inside it subtracted) |
+| N4 (context) | same | `function reusableGraph(...)` | wrap, optional | `N4.reuse` (hits and misses together) |
+| N7 | `generator/js/engine/digger.js` | `const objectiveResult = objective(...)` | inline | `N7.pool` (the pool evaluations of `digGuidedSteps`) |
+| N8 | same | `const keeper = createKeeper(...)` | inline | none: `SG.__ig5Keeper = keeper` makes the request's shared keeper visible |
+| N8 | same | `function rateCounted(...)` | wrap | `N8.rate`; `N8.keeperInBand` at entry when `caps && caps.local` and `SG.__ig5Keeper !== undefined && SG.__ig5Keeper.distance < 1000` |
+| N1b | `core/js/engine/tech-fish.js` | `function finnedOf(...)` | wrap | `N1b.cover`; `N1b.coverEmpty` when the result is null |
+| N4b | `core/js/engine/tech-als.js` | `function enumerate(...)` | wrap | `N4b.enumerate`; at entry of a `sueDeCoq` call whose last `alsXz` call on the same `ctx` had equal `limits`, the same complete units and equal `state.candidates` and `state.value` (copies taken at that call's entry): `N4b.reusable` when that call returned `complete === true`, else `N4b.afterIncomplete` (never counted as reusable) |
+| K2 | `core/js/engine/dfs-solver.js` | `next.candidates.set(cand);` | inline | counter `K2.dfsCopy` (copies and copied cells per search branch) |
+
+N4 is not built (T13a), so the `reusableGraph` anchor is absent from the tree and `optional['N4.reuse']` is `false`.
+The N4b and N8 conditions are the items' stated predicates (a complete, uncapped predecessor; the shared keeper in
+band at the rating call's entry), not proxies.
+
+**The hooks.** `lib/profile-hooks.cjs` exports `install(SG, stack)` (`stack`: the running finder ids, kept by the
+child), which defines `SG.__ig5Time`, `SG.__ig5Count`, `SG.__ig5Keeper` (undefined) and `SG.__ig5Profile` (`timers`
+and `counters`) before the engine loads, and returns `{ profile, reset }`. `SG.__ig5Time(name, fn, args)` evaluates
+the entry conditions for `name`, calls `fn.apply(null, args)`, evaluates the exit conditions with the outcome, adds
+the elapsed `performance.now()` milliseconds to `name` and to each sub-timer whose condition held, unless a call of
+the same `name` is already running (a nested call adds nothing), then returns the value or rethrows the error.
+`SG.__ig5Count(name, n)` adds 1 to `<name>.count` and `n` to `<name>.cells`. `timers` is `{ name: { ms, calls } }`
+and holds only the timers that ran: a timer that never ran is absent, never 0.
+
+**The child.** `node H/lib/profile-child.cjs --keys=<k1,k2,...>` installs the hooks, loads the tree engine with
+`PATCHES`, wraps at run time every registered technique's `find` (the stack of running finder ids and, per id,
+`calls` and `ms`; context only) and `SG.model.cloneState` (counter `K2.clone`), and runs the requests one after the
+other with `SG.fixtures.toolRecords.withRequestedLevel`, `SG.budget.create({ ms: 120000 })`, trace `off` and an
+`emit` sink that keeps the `t` of each `fullGrid` start event with its attempt, and the `t` of `done`. Before each
+request the timers, counters and `SG.__ig5Keeper` are reset. One JSON line per request: `{ key, identity: { commit,
+combined, patchSha }, optional: { 'N4.reuse' }, wallMs, outcome: 'ok' | 'error', error, exact, attempts, level,
+cellCount, timings, timers, counters, finders, attemptStarts, doneT, k2UnitMs }`. `k2UnitMs` is the time of 100,000
+`Int32Array.prototype.set` copies of `cellCount` cells, measured once per model size, before the request.
+
+**The blocks.** `node H/profile.cjs --block=<from>-<to> --out=<file.jsonl>` runs one child for the requests `from` to
+`to` (1-based in `profile.json`) and writes the child's lines, CRLF, as they come (the file is created by the first
+line); it exits 0 when the child ended normally with one line per request (an erroring request is a line), 2
+otherwise. The manifest family `PROFILE-T14b` runs five blocks, through the lock (`IG5-T14b-profile-<n>`): requests
+1-3, 4-7, 8-15, 16-23 and 24, each of at most 150,000 ms of MS18c time, so that an instrumented block stays far below
+the 540-second ceiling. `node H/selftest.cjs --part=g` (file-only, no generation) checks the list, the block
+arguments, the anchors and the loading with the patches, nesting, the construction paths, the capped ALS predecessor
+and the pre-existing shallow keeper.
 
 ## Campaign
 

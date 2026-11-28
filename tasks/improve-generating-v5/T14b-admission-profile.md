@@ -186,13 +186,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 08:48 to 09:06 +07:00, 18 min (developer's own: 08:47:13 to 09:03:31) |
+| Waiting for rulings | none |
+| Agent id, model | `ac2283c7-e703-4659-aa37-7b94c430023f`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 73 calls; 10,780,417 input, 73,120 output, 10,564,451 cache-read |
+| AI credits | 232.75 |
+| Questions and rulings | none. Format deviations recorded in the report for T14c (request key `<variant>/<level>:<seed>`, timers `{ ms, calls }`, flat counters, output created with the first line, exit 2 on a command-level failure); the pack author reviews them in T14c |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 16 paths`; `VERIFY-T14b-SELFTEST-T14b` `selftest g ok`; locked PROFILE-T14b 5 blocks all exit 0, 24 requests ok (20 exact); no production file changed, so no quick set; FMT ok |
+| Commit | the commit "improve-generating-v5 T14b: Admission profile: instrumentation and runs" |
+| Issues and named items | Gaps for T14c: no uninstrumented control run (timer overhead unmeasured), one run per request. N4 timers absent (N-13). Allowance: PROFILE-T14b 406.0 s of 1,570 |
