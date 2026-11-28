@@ -3251,6 +3251,43 @@
       }, SLOW);
     });
 
+    it('the real worker file and pipeline give their best checkpoint at the request deadline (T20b)',
+      function () {
+        var clock = 0;
+        var client = loopClient({ manual: true, chunkMs: 0, batchMs: 0, now: function () { return clock; } });
+        var loop = client.loop;
+        var settled = null;
+        var before = 0;
+        client.generate(cfg({ variantId: 'classic9', difficulty: 'master', seed: 15, trace: 'off' }), null)
+          .then(function (r) { settled = { ok: true, value: r }; },
+            function (e) { settled = { ok: false, value: e }; });
+        return until(function () {
+          loop.run(1);
+          return loop.ofType('checkpoint').length > 0;
+        }, 30000).then(function () {
+          before = loop.ofType('checkpoint').length;
+          clock = 120000;
+          return until(function () {
+            loop.run(1);
+            return settled !== null;
+          }, 30000);
+        }).then(function () {
+          expect(settled.ok).toBe(true);
+          var r = settled.value;
+          var best = P.fromWire(loop.ofType('checkpoint')[before - 1].result);
+          expect(r.timed).toBe(true);
+          expect(r.warnings[0]).toBe('generation.timed');
+          expect(r.exact).toBe(best.exact);
+          expect(Array.from(r.givens)).toEqual(Array.from(best.givens));
+          expect(r.rating.score).toBe(best.rating.score);
+          expect(loop.toWorker.some(function (m) { return m.type === 'cancel'; })).toBe(true);
+          loop.run();
+          expect(loop.ofType('cancelled')).toHaveLength(1);
+          expect(loop.ofType('done')).toHaveLength(0);
+          client.dispose();
+        });
+      }, SLOW);
+
     it('cancel through the client in worker mode: rejected at once, the worker stops within a slice',
       function () {
         var client = loopClient({ manual: true, killAfterMs: 5000, chunkMs: 0, batchMs: 0 });

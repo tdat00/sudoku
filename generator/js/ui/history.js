@@ -571,6 +571,10 @@
         lines.push(make(doc, 'span', { class: 'history-item__meta history-item__note', 'data-role': 'earlier',
           text: t('history.item.earlier') }));
       }
+      if (entry.mode === 'timed') {
+        lines.push(make(doc, 'span', { class: 'history-item__meta history-item__note', 'data-role': 'timed',
+          text: t('history.item.timed') }));
+      }
       const main = make(doc, 'button', {
         type: 'button', class: 'history-item__open', 'data-role': 'open',
         'aria-current': entry.id === currentId ? 'true' : null,
@@ -703,6 +707,7 @@
       'history.item.earlier.title': 'This entry stores the seed and settings, not the puzzle. Generating ' +
         'it again uses the current generator and rating model, so the puzzle, difficulty level or score ' +
         'may change. A compatible cached result may be reused.',
+      'history.item.timed': 'Returned at the time limit; its seed may not give this puzzle again.',
       'history.item.title': '{variant} - {level}',
       'history.item.meta': ': score {score}, seed {seed}',
       'history.remove': 'Remove \u201c{name}\u201d from the list'
@@ -720,6 +725,7 @@
       'history.item.earlier.title': 'Mục này lưu seed và các tùy chọn, không lưu đề. Khi tạo lại, trình ' +
         'sinh đề và mô hình tính điểm hiện tại được dùng, nên đề, mức độ khó hoặc điểm có thể thay đổi. ' +
         'Có thể dùng lại kết quả trong bộ nhớ đệm nếu còn phù hợp.',
+      'history.item.timed': 'Được trả về khi hết thời gian; seed của đề có thể không tạo lại đúng đề này.',
       'history.item.title': '{variant} - {level}',
       'history.item.meta': ': điểm {score}, seed {seed}',
       'history.remove': 'Xóa \u201c{name}\u201d khỏi danh sách'

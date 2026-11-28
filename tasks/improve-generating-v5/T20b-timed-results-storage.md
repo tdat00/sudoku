@@ -224,13 +224,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 16:06 +07:00 → 16:32 +07:00, 26 min (developer reported 16:05:36–16:19:26) |
+| Waiting for rulings | none |
+| Agent id, model | `5c902882-54d0-4792-b5fc-bc6143d73c7e`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 27 calls; 1,918,136 input, 15,671 output, 1,829,332 cache-read |
+| AI credits | 56.16 |
+| Questions and rulings | none |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 13 paths`; `VERIFY-G-T20b` 8 shards 0 failed, 0 skipped (2444, 59, 159, 108, 1864, 75, 169, 70), 490.8 s; `VERIFY-P-T20b` 3014 passed, 110.5 s; FMT ok (no locked families in this task) |
+| Commit | the commit "improve-generating-v5 T20b: Time-limited results in history, cache and export" |
+| Issues and named items | None. Accepted unnamed changes: history.test.js helper noteOf(row, role) defaulting to earlier; the four history cases in a nested describe; the cache case guarded by SG.test.skip when SG.cache is absent (an existing pattern of the suites; it ran, 0 skipped); guide lines re-wrapped where edited; design.md not edited (not named) |

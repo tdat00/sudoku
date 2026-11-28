@@ -523,9 +523,9 @@
         rows: function () { return list.children; },
         openOf: function (row) { return row.children[0]; },
         removeOf: function (row) { return row.children[1]; },
-        noteOf: function (row) {
+        noteOf: function (row, role) {
           return dom.descendants(row).filter(function (n) {
-            return n.attrs && n.attrs['data-role'] === 'earlier';
+            return n.attrs && n.attrs['data-role'] === (role || 'earlier');
           })[0] || null;
         },
         stored: function () { return JSON.parse(storage.map.get(H.STORAGE_KEY)).entries; },
@@ -768,6 +768,62 @@
           expect(panel.stored()).toEqual([]);
           expect(panel.generated.length).toBe(0);
           expect(panel.shown.length).toBe(0);
+        });
+      });
+
+      describe('a time-limited result (T20b)', function () {
+        var EN_TIMED = 'Returned at the time limit; its seed may not give this puzzle again.';
+        var VI_TIMED = 'Được trả về khi hết thời gian; seed của đề có thể không tạo lại đúng đề này.';
+
+        function timedOf(r) {
+          return H.entryOf(Object.assign({}, r, { timed: true, warnings: ['generation.timed'] }));
+        }
+
+        it('a time-limited entry shows its note in both languages', function () {
+          ready();
+          var r = realResult('classic9', 'easy', 3);
+          withPanel({ current: 3, stored: [timedOf(r)] }, function (panel) {
+            var row = panel.rows()[0];
+            expect(panel.noteOf(row, 'timed').textContent).toBe(EN_TIMED);
+            expect(panel.noteOf(row)).toBeNull();
+            SG.i18n.setLocale('vi');
+            panel.handlers.locale();
+            row = panel.rows()[0];
+            expect(panel.noteOf(row, 'timed').textContent).toBe(VI_TIMED);
+            expect(panel.noteOf(row)).toBeNull();
+          });
+        });
+
+        it('a timed entry opens as saved, still timed', function () {
+          ready();
+          var r = realResult('classic9', 'easy', 3);
+          withPanel({ current: 3, stored: [timedOf(r)] }, function (panel) {
+            panel.openOf(panel.rows()[0]).click();
+            expect(panel.generated.length).toBe(0);
+            expect(panel.shown.length).toBe(1);
+            expect(panel.shown[0].timed).toBe(true);
+            expect(panel.shown[0].warnings[0]).toBe('generation.timed');
+          });
+        });
+
+        it('the canonical and the timed copy of one puzzle are two rows', function () {
+          ready();
+          var r = realResult('classic9', 'easy', 3);
+          withPanel({ current: 3, stored: [timedOf(r), H.entryOf(r)] }, function (panel) {
+            var rows = panel.rows();
+            expect(rows.length).toBe(2);
+            expect(rows.map(function (row) { return panel.noteOf(row, 'timed') !== null; }))
+              .toEqual([true, false]);
+          });
+        });
+
+        it('a timed result is never cached', function () {
+          ready();
+          if (!SG.cache) SG.test.skip('SG.cache is not loaded here');
+          var r = realResult('classic9', 'easy', 3);
+          var before = SG.cache.stats().count;
+          expect(SG.cache.put(Object.assign({}, r, { timed: true }))).toBe(false);
+          expect(SG.cache.stats().count).toBe(before);
         });
       });
     });

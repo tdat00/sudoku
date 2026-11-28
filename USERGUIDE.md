@@ -151,9 +151,9 @@ generator and rating model.
 - **Time limit** — a puzzle request has 120 seconds, counted from the moment you press Generate (waiting
   included, also when the page runs without a worker). When the limit is reached and a fully checked puzzle was
   already found, the best one is shown with the warning "The time limit was reached, so this is the best checked
-  puzzle found so far. Its seed may not give this puzzle again."; it is saved in the list as it is, never cached,
-  and its seed is left out of the text export, the Play link and the print. Without such a puzzle the request
-  fails as before.
+  puzzle found so far. Its seed may not give this puzzle again."; it is saved in the list with the note "Returned
+  at the time limit; its seed may not give this puzzle again.", never cached, and its seed is left out of the
+  text export, the Play link and the print. Without such a puzzle the request fails as before.
 - **Bilingual interface** (English / Vietnamese), switched without a reload; every string, including the
   solving techniques and the variant rules, exists in both languages.
 - **Guaranteed result** — exactly one solution (checked by a separate solver), the requested level (a score in its
@@ -298,8 +298,8 @@ The format of the link, and how to point the button at another copy of the playe
   symmetry with a very high level) returns the closest puzzle with a notice instead of the exact level.
 - **Large boards stop sooner**: a request for a large board tries fewer grids by default (4 for Mega 12×12 and
   Butterfly, 2 for Flower, Sohei, Samurai and Monster 16×16, against 8 for the others), because one attempt on
-  such a board can take from several seconds to about a minute and the page stops a generation after 120 seconds.
-  When none of those grids reaches the requested level exactly you get the closest puzzle with a notice: it is
+  such a board can take from several seconds to about a minute and the page stops a generation after 120 seconds
+  (see **Time limit** above). When none of those grids reaches the requested level exactly you get the closest puzzle with a notice: it is
   valid and has one solution, but its level can differ, most often on the hardest levels. Which levels a large board
   offers is decided by the qualification, not by this default; you can raise the number in the advanced options at
   the price of longer waits.
@@ -314,8 +314,8 @@ The format of the link, and how to point the button at another copy of the playe
   The slowest are the hell levels and nightmare of the large boards: Sohei hell 2 (95th percentile 27 s), Monster
   16×16 hell 2 (25 s), Butterfly nightmare (16 s) and hell 2 (11 s), then Mega 12×12 hell 2, Flower hell 2,
   Greater-Than hell 2 and Hyper nightmare (8.5 to 9.5 s). Single requests took up to 67 s (Samurai master); the
-  page stops a generation after 120 seconds. These times come from the final qualification, which ran on a busy
-  machine (not strict-quiet); qualification.md lists all of them.
+  page stops a generation after 120 seconds (see **Time limit** above). These times come from the final
+  qualification, which ran on a busy machine (not strict-quiet); qualification.md lists all of them.
 - **Wordoku in Vietnamese**: nine-letter words with nine different letters are rare in Vietnamese, so the
   list is short; when it is too short the English list is used and a notice says so.
 - **Settings**: the switch that turns background pre-generation off is not remembered between visits.

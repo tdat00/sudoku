@@ -418,8 +418,8 @@ keep `budgetMs` as their own active budget). At the guard the client latches: wi
 returns that result with `timed: true` and the warning `generation.timed` first, otherwise the request fails with
 `budget.exceeded`; a cancellation or another error keeps its outcome, and nothing that arrives later replaces the
 answer. In main-thread mode a piece that cannot be cut (one full grid, one rating) observes the guard only at its
-next slice boundary. A timed result is saved in the history as its own entry (`mode: 'timed'`), never cached, and
-exported without a seed claim.
+next slice boundary. A timed result is saved in the history as its own entry (`mode: 'timed'`, shown with the note
+`history.item.timed`), never cached, and exported without a seed claim.
 
 ### Cache and pre-generation
 

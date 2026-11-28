@@ -1003,4 +1003,20 @@
       }
     });
   });
+
+  describe('export: a time-limited result (T20b)', function () {
+    it('without timings or work, keeps its puzzle, claims no seed and has no timing statistics', function () {
+      ready();
+      var r = realResult('classic4', 'veryEasy', 1);
+      var t = Object.assign({}, r, { timed: true, timings: undefined, work: undefined,
+        warnings: ['generation.timed'].concat(r.warnings) });
+      var doc = E.toJson(t, { generatedAt: '2026-11-28T00:00:00.000Z', locale: 'en' });
+      var clues = Array.from(r.givens).filter(function (v) { return v > 0; }).length;
+      expect(doc.provenance.timed).toBe(true);
+      expect(doc.givens).toEqual(Array.from(r.givens));
+      expect(doc.stats).toEqual({ clues: clues, attempts: r.attempts });
+      expect(doc.warnings[0]).toBe('generation.timed');
+      expect(E.summarize(t).seed).toBe('');
+    });
+  });
 })();

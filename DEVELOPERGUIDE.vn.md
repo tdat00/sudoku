@@ -403,8 +403,8 @@ chốt kết quả: nếu có một điểm kiểm tra đã được xác thực
 `generation.timed` đứng đầu, nếu không lần tạo đề thất bại với `budget.exceeded`; việc hủy hay một lỗi khác vẫn
 giữ kết quả của nó, và không gì đến sau đó thay được câu trả lời. Ở chế độ luồng chính, một phần việc không cắt
 được (một lưới đầy đủ, một lần chấm điểm) chỉ nhận ra giới hạn ở ranh giới lát kế tiếp. Một kết quả trả về khi hết
-thời gian được lưu vào lịch sử thành một mục riêng (`mode: 'timed'`), không bao giờ vào bộ nhớ đệm, và được xuất
-mà không kèm seed.
+thời gian được lưu vào lịch sử thành một mục riêng (`mode: 'timed'`, hiện kèm ghi chú
+`history.item.timed`), không bao giờ vào bộ nhớ đệm, và được xuất mà không kèm seed.
 
 ### Bộ nhớ đệm và tạo sẵn đề
 

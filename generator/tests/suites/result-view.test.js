@@ -465,4 +465,29 @@
       });
     });
   });
+
+  describe('result view: a time-limited result (T20b)', function () {
+    it('lists the time warning, translated, and needs no timings or work', function () {
+      ready();
+      var real = realResult('classic9', 'easy', 3);
+      var timed = Object.assign(withWarnings(real, ['generation.timed'], null, null, true),
+        { timed: true, timings: undefined, work: undefined });
+      var texts = ['en', 'vi'].map(function (code) {
+        return inLocale(code, function () {
+          var vm = R.viewModel(timed);
+          expect(vm.warningKeys).toEqual(['generation.timed']);
+          expect(vm.warnings[0].kind).toBe('other');
+          expect(vm.warnings[0].retry).toBe(false);
+          expect(vm.retryAvailable).toBe(false);
+          expect(vm.exact).toBe(true);
+          expect(vm.warnings[0].text).toBe(SG.i18n.t('generation.timed'));
+          return vm.warnings[0].text;
+        });
+      });
+      expect(texts[0]).toBe('The time limit was reached, so this is the best checked puzzle found so far. ' +
+        'Its seed may not give this puzzle again.');
+      expect(texts[1]).toBe('Đã hết thời gian nên đây là đề tốt nhất đã được kiểm tra tìm được ' +
+        'đến lúc này. Seed của đề có thể không tạo lại đúng đề này.');
+    });
+  });
 })();

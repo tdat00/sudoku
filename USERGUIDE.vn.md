@@ -149,9 +149,9 @@ sẽ tạo lại đề bằng trình sinh đề và mô hình tính điểm hi�
 - **Giới hạn thời gian** — mỗi lần tạo đề có 120 giây, tính từ lúc bạn bấm Tạo đề (kể cả thời gian chờ, cả khi
   trang chạy không có worker). Khi hết thời gian mà đã tìm được một đề được kiểm tra đầy đủ, đề tốt nhất sẽ hiện
   ra kèm cảnh báo "Đã hết thời gian nên đây là đề tốt nhất đã được kiểm tra tìm được đến lúc này. Seed của đề có
-  thể không tạo lại đúng đề này."; đề đó được lưu vào danh sách đúng như vậy, không bao giờ được lưu vào bộ nhớ
-  đệm, và seed của nó bị bỏ khỏi văn bản xuất, liên kết Chơi và bản in. Nếu chưa có đề nào như vậy thì lần tạo đề
-  thất bại như trước.
+  thể không tạo lại đúng đề này."; đề đó được lưu vào danh sách với ghi chú "Được trả về khi hết thời gian; seed
+  của đề có thể không tạo lại đúng đề này.", không bao giờ được lưu vào bộ nhớ đệm, và seed của nó bị bỏ khỏi văn
+  bản xuất, liên kết Chơi và bản in. Nếu chưa có đề nào như vậy thì lần tạo đề thất bại như trước.
 - **Giao diện song ngữ** (Anh / Việt), đổi ngay không cần tải lại trang; mọi chuỗi chữ, kể cả tên kỹ thuật giải
   và luật của từng biến thể, đều có cả hai ngôn ngữ.
 - **Kết quả được đảm bảo** — đúng một lời giải (do một bộ giải riêng kiểm tra), đúng mức độ yêu cầu (điểm nằm
@@ -293,7 +293,7 @@ thông báo cảnh báo rằng một số ứng dụng và máy chủ cắt bớ
   Tổ hợp khó đạt (đối xứng chặt kèm mức rất cao) sẽ trả về đề gần nhất kèm thông báo thay vì đúng mức.
 - **Bàn lớn dừng sớm hơn**: một yêu cầu cho bàn lớn mặc định chỉ thử ít lưới hơn (4 cho Sudoku Khổng lồ 12×12 và Cánh
   bướm, 2 cho Bông hoa, Sohei, Samurai và Quái vật 16×16, so với 8 của các bàn còn lại), vì một lần thử trên bàn như
-  vậy có thể mất từ vài giây đến khoảng một phút còn trang dừng một lần tạo đề sau 120 giây. Khi không lưới nào trong
+  vậy có thể mất từ vài giây đến khoảng một phút còn trang dừng một lần tạo đề sau 120 giây (xem **Giới hạn thời gian** ở trên). Khi không lưới nào trong
   số đó đạt đúng mức yêu cầu, bạn nhận được đề gần nhất kèm thông báo: đề vẫn hợp lệ và có một lời giải duy nhất,
   nhưng mức của nó có thể khác, thường gặp nhất ở các mức khó nhất. Mức nào được cung cấp trên bàn lớn do bước kiểm
   định quyết định, không phải do mặc định này; bạn có thể tăng số lần thử trong tùy chọn nâng cao, đổi lại phải chờ
@@ -309,8 +309,8 @@ thông báo cảnh báo rằng một số ứng dụng và máy chủ cắt bớ
   mức địa ngục và ác mộng của bàn cờ lớn: Sohei địa ngục 2 (phân vị 95 là 27 giây), Quái vật 16×16 địa ngục 2
   (25 giây), Cánh bướm ác mộng (16 giây) và địa ngục 2 (11 giây), rồi Khổng lồ 12×12 địa ngục 2, Bông hoa địa
   ngục 2, So sánh địa ngục 2 và Siêu vùng ác mộng (8,5 đến 9,5 giây). Có yêu cầu đơn lẻ mất đến 67 giây (Samurai
-  bậc thầy); trang dừng một lần tạo đề sau 120 giây. Các thời gian này lấy từ lần kiểm định cuối cùng, chạy trên
-  máy đang bận (không phải máy hoàn toàn yên tĩnh); qualification.md liệt kê đủ.
+  bậc thầy); trang dừng một lần tạo đề sau 120 giây (xem **Giới hạn thời gian** ở trên). Các thời gian này lấy từ
+  lần kiểm định cuối cùng, chạy trên máy đang bận (không phải máy hoàn toàn yên tĩnh); qualification.md liệt kê đủ.
 - **Sudoku Chữ tiếng Việt**: từ chín chữ cái khác nhau rất hiếm trong tiếng Việt nên danh sách ngắn; khi quá ngắn
   thì dùng danh sách tiếng Anh và có thông báo.
 - **Cài đặt**: công tắc tắt việc tạo sẵn đề ở nền không được nhớ giữa các lần truy cập.
