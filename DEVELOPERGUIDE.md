@@ -1675,6 +1675,13 @@ enforced by `node tests/qualify.js` on the reference machine and measured by `no
   pure helpers are in `SG.fixtures.perfTools` and `SG.fixtures.toolRecords`, and the `perf-tooling` suite tests
   them.
 
+  **The improve-generating harness.** `generator/tests/artifacts/improve-generating-v5/` holds the test-side harness
+  of the feature improve-generating (plan version 5): a current-source differential recorder and comparator (`e0`,
+  `e1`), a boundary mode for the bounded finders, ABBA timing and a full-grid census, with their manifests. It is
+  not a quick suite and CI does not run it. Commands that generate puzzles use the machine's timing lock under an
+  approved manifest; file-only comparison and validation commands do not use the lock. Its commands are described
+  in [the harness document](docs/improve-generating/harness.md).
+
   **Final GP of rating v3 (MS18d).** The final rating-v3 GP (MS18d) used the task's own R24 recorder, which calls the
   unchanged `SG.fixtures.perfTools.measure` and merges the raw request times in a check-only step; no figure comes
   from the rounded stdout of `perf.js`. All 79 of 79 cells were measured, 50 requests each; 74 of 79 meet

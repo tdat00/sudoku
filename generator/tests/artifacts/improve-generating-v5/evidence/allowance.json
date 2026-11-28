@@ -1162,26 +1162,26 @@
         },
         "QUICK-G-T14a": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 479.6,
+          "runs": 8,
           "locked": false
         },
         "QUICK-P-T14a": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 110.5,
+          "runs": 1,
           "locked": false
         },
         "E0-T14a": {
           "admitted": 1280,
-          "used": 0,
-          "runs": 0,
+          "used": 555.795,
+          "runs": 6,
           "locked": true
         },
         "E0-T14a-cmp": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.6,
+          "runs": 1,
           "locked": false
         },
         "WINDOW-T14a": {
@@ -1192,38 +1192,38 @@
         },
         "H520-T14a": {
           "admitted": 750,
-          "used": 0,
-          "runs": 0,
+          "used": 272.803,
+          "runs": 26,
           "locked": true
         },
         "H520-T14a-merge": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.6,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T14a-E0-T14a-cmp": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.6,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T14a-H520-T14a-merge": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.61,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-G-T14a": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 478.4,
+          "runs": 8,
           "locked": false
         },
         "VERIFY-P-T14a": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 110.6,
+          "runs": 1,
           "locked": false
         },
         "SELFTEST-T14b": {
@@ -1943,5 +1943,5 @@
       ]
     }
   },
-  "updated": "2026-11-28, T13a"
+  "updated": "2026-11-28, T14a"
 }

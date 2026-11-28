@@ -124,13 +124,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 08:09 to 08:47 +07:00, 38 min (developer's own: 08:08:27 to 08:34) |
+| Waiting for rulings | none |
+| Agent id, model | `aa352a52-ccad-487c-a41c-1b7b2202f9ef`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 33 calls; 2,712,713 input, 18,415 output, 2,600,283 cache-read |
+| AI credits | 72.52 |
+| Questions and rulings | none. Deviations: QS-G ran shard by shard into one file with header lines; the developer's quick sets ran before the guide edit (help suites re-run afterwards as development checks; the orchestrator's VERIFY runs on the final tree are the evidence) |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 42 paths`; `VERIFY-T14a-E0-T14a-cmp` `E0 EQUAL 55 keys`; `VERIFY-T14a-H520-T14a-merge` all 520 unchanged; `VERIFY-G-T14a` 8 shards 0 failed (2439, 59, 159, 108, 1808, 75, 160, 70), 478.4 s; `VERIFY-P-T14a` 3009 passed, 110.6 s; FMT ok |
+| Commit | the commit "improve-generating-v5 T14a: Phase-1 closure" |
+| Issues and named items | None new (N-12 guide counts for T23; N-13 N4). Phase 1: N1 (exception Q-IG5-7), N2, N6a, N6b merged; N3 not merged (Q-IG5-8); N4 not built (T13a). Allowance: E0-T14a 555.8 s of 1,280; H520-T14a 272.8 of 750 |

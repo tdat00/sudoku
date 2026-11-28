@@ -1424,6 +1424,13 @@ chỉnh một giá trị giữ lại, bỏ qua hay đổi tên bài kiểm tra, 
   cung cấp. Các hàm thuần nằm ở `SG.fixtures.perfTools` và `SG.fixtures.toolRecords`, và suite `perf-tooling` kiểm
   thử chúng.
 
+  **Bộ harness của improve-generating.** `generator/tests/artifacts/improve-generating-v5/` chứa bộ harness phía
+  kiểm thử của tính năng improve-generating (kế hoạch phiên bản 5): bộ ghi và so sánh vi sai trên mã nguồn hiện
+  tại (`e0`, `e1`), chế độ biên cho các bộ tìm có giới hạn, đo thời gian ABBA và bản thống kê lưới đầy đủ, cùng các
+  manifest của chúng. Nó không phải bộ kiểm thử nhanh và CI không chạy nó. Các lệnh tạo đề dùng khóa đo thời gian
+  của máy trong một manifest đã được duyệt; các lệnh chỉ đọc tệp để so sánh hoặc xác thực không dùng khóa. Các lệnh
+  của nó được mô tả trong [tài liệu về harness](docs/improve-generating/harness.md).
+
   **GP cuối của xếp hạng v3 (MS18d).** GP cuối của xếp hạng v3 (MS18d) dùng bộ ghi R24 riêng của nhiệm vụ, gọi
   `SG.fixtures.perfTools.measure` không đổi và gộp kiểm tra các thời gian thô; không lấy số liệu từ stdout đã làm
   tròn của `perf.js`. Đủ 79/79 ô, mỗi ô 50 yêu cầu; 74/79 đạt `p95 < mục tiêu` (cần 72), còn năm ô trượt được giữ
