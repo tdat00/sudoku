@@ -1,0 +1,6 @@
+slot 1 wall=1.017 cpu=1.014
+slot 2 wall=1.055 cpu=1.015
+slot 3 wall=1.030 cpu=0.974
+slot 4 wall=1.105 cpu=1.039
+slot 5 wall=1.040 cpu=0.993
+NOT BUILT wall=1.049 cpu=1.007

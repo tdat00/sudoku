@@ -7,7 +7,11 @@
  * manifest family. Nothing is retried or replaced.
  *
  *   node plain.cjs --kernel=<N1|N2|N3|N6|N4|SMOKE> --block=<variant/level>:<from>-<to> --reference=<commit>
- *        --out=<file.jsonl> [--generator-version-b=<n>]
+ *        --out=<file.jsonl> [--generator-version-b=<n>] [--patch-b=<module>] [--pilot]
+ *
+ * `--patch-b` hands a patch module to the B children only (the A children run the reference unpatched); `--pilot`
+ * reads the slots of the cell from `diagnostic-seeds.json` (cell key 'pilot:<variant/level>') instead of
+ * `confirm-seeds.json` (T13a). Every line carries `patched: true|false`.
  *
  * Exit 0 when every slot of the block has its four lines, 1 otherwise.
  */
@@ -26,7 +30,7 @@ const KERNELS = ['N1', 'N2', 'N3', 'N6', 'N4', 'SMOKE'];
 const SMOKE_CELL = 'classic9/nightmare';
 const SMOKE_SEEDS = [1, 3781267577];
 const USAGE = 'usage: node plain.cjs --kernel=<N1|N2|N3|N6|N4|SMOKE> --block=<variant/level>:<from>-<to> ' +
-  '--reference=<commit> --out=<file.jsonl> [--generator-version-b=<n>]';
+  '--reference=<commit> --out=<file.jsonl> [--generator-version-b=<n>] [--patch-b=<module>] [--pilot]';
 
 function readJson(name) {
   const text = fs.readFileSync(path.join(MANIFESTS, name), 'utf8').replace(/^\uFEFF/, '');
@@ -43,9 +47,14 @@ function seedOf(kernel, cell, slot, seeds) {
 }
 
 function parseArgs(argv) {
-  const known = ['kernel', 'block', 'reference', 'out', 'generator-version-b'];
+  const known = ['kernel', 'block', 'reference', 'out', 'generator-version-b', 'patch-b'];
   const opts = {};
   for (const arg of argv) {
+    if (arg === '--pilot') {
+      if (opts.pilot === true) throw new Error('repeated argument: --pilot');
+      opts.pilot = true;
+      continue;
+    }
     const m = /^--([a-z-]+)=(.+)$/.exec(arg);
     if (m === null || known.indexOf(m[1]) === -1) throw new Error('bad argument: ' + arg + '\n' + USAGE);
     if (Object.prototype.hasOwnProperty.call(opts, m[1])) throw new Error('repeated argument: --' + m[1]);
@@ -59,8 +68,10 @@ function parseArgs(argv) {
   if (block === null) throw new Error('--block must be <variant/level>:<from>-<to>\n' + USAGE);
   const out = {
     kernel: opts.kernel, cell: block[1], from: Number(block[2]), to: Number(block[3]),
-    reference: opts.reference, file: opts.out, versionB: undefined
+    reference: opts.reference, file: opts.out, versionB: undefined, patchB: opts['patch-b'],
+    pilot: opts.pilot === true
   };
+  if (out.pilot && out.kernel === 'SMOKE') throw new Error('--pilot has no SMOKE seeds\n' + USAGE);
   if (opts['generator-version-b'] !== undefined) {
     if (!/^[1-9]\d*$/.test(opts['generator-version-b'])) {
       throw new Error('--generator-version-b must be a whole number');
@@ -90,8 +101,11 @@ function executionOf(opts, slot, position, arm) {
   const args = [CHILD, '--source=' + (arm === 'A' ? opts.reference : 'tree'),
     '--request=' + opts.cell + ':' + slot.seed];
   if (options.generatorVersion !== undefined) args.push('--generator-version=' + options.generatorVersion);
+  const patched = arm === 'B' && opts.patchB !== undefined;
+  if (patched) args.push('--patch=' + opts.patchB);
   const base = {
-    kernel: opts.kernel, cell: opts.cell, slot: slot.slot, seed: slot.seed, position, arm, request, options
+    kernel: opts.kernel, cell: opts.cell, slot: slot.slot, seed: slot.seed, position, arm, request, options,
+    patched
   };
   const run = childProcess.spawnSync(process.execPath, args, {
     cwd: REPO, timeout: WATCHDOG_MS, killSignal: 'SIGKILL', encoding: 'utf8', maxBuffer: 64 * 1024 * 1024
@@ -129,10 +143,21 @@ function executionOf(opts, slot, position, arm) {
   });
 }
 
+// The seeds planBlock reads: confirm-seeds.json, or for --pilot the 'pilot:<cell>' slots of diagnostic-seeds.json.
+function seedsOf(opts) {
+  if (opts.kernel === 'SMOKE') return null;
+  if (!opts.pilot) return readJson('confirm-seeds.json');
+  const list = readJson('diagnostic-seeds.json').cells['pilot:' + opts.cell];
+  return { kernels: { [opts.kernel]: { [opts.cell]: list } } };
+}
+
 function main(argv) {
   const opts = parseArgs(argv);
   const kernels = readJson('kernels.json');
-  const seeds = opts.kernel === 'SMOKE' ? null : readJson('confirm-seeds.json');
+  const seeds = seedsOf(opts);
+  if (opts.patchB !== undefined && !fs.existsSync(path.resolve(REPO, opts.patchB))) {
+    throw new Error('--patch-b does not exist: ' + opts.patchB);
+  }
   if (opts.kernel !== 'SMOKE' && kernels.kernels[opts.kernel] === undefined) {
     throw new Error('the kernel table has no ' + opts.kernel);
   }
@@ -164,4 +189,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { parseArgs, planBlock, seedOf, SMOKE_CELL, SMOKE_SEEDS, ARMS };
+module.exports = { parseArgs, planBlock, seedOf, seedsOf, SMOKE_CELL, SMOKE_SEEDS, ARMS };

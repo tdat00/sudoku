@@ -6,6 +6,7 @@
  *   node selftest.cjs --part=b   comparator, difference descriptor, windows, pinned check (T02b)
  *   node selftest.cjs --part=c   timing statistics, plain arguments, census comparison (T02c)
  *   node selftest.cjs --part=d   boundary case files, positions, writer, injector, case runner (T03a)
+ *   node selftest.cjs --part=e   the N4 admission candidate, the admission rule, plain --pilot (T13a)
  * It generates no puzzle and runs no request on the real engine. Prints one `ok: <case>` line per case and
  * `selftest <part> ok` when every case has its verdict; the first failing case stops it with exit 1.
  */
@@ -1518,6 +1519,119 @@ function mainD() {
   process.stdout.write('selftest d ok\n');
 }
 
+// ---- part e: the N4 admission candidate and rule (T13a) ----
+
+const nodeFs = require('fs');
+const admissionLib = require('./tools/admission.cjs');
+
+const E_CANDIDATE = './candidates/n4-journal.cjs';
+const E_ENTRY = 'c'.repeat(40);
+const E_PATCH_SHA = 'e'.repeat(64);
+const E_CELL = 'killer/hell2';
+const E_TABLE = { cpuTargetMin: 1.0, kernels: { N4: { targets: [[E_CELL, 1.15]], controls: [] } } };
+const E_SEEDS = { cells: { 'pilot:killer/hell2': [1, 2, 3, 4, 5].map((slot) => ({ slot, seed: 7000 + slot })) } };
+
+function caseCandidateApplies() {
+  const candidate = require(E_CANDIDATE);
+  const file = path.join(__dirname, 'candidates', 'n4-journal.cjs');
+  const pinned = nodeFs.readFileSync(path.join(__dirname, 'evidence', 'T13a', 'candidate.sha256'), 'utf8').trim();
+  assert(/^[0-9a-f]{64}$/.test(pinned), 'candidate.sha256 holds one 64-hex digest');
+  assert(loader.sha256(nodeFs.readFileSync(file)) === pinned, 'the candidate file is the pinned one');
+  assert(Object.keys(candidate).join() === 'core/js/engine/tech-chain.js' &&
+    candidate['core/js/engine/tech-chain.js'].length === 3, 'one file, three pairs');
+  const entry = nodeFs.readFileSync(path.join(__dirname, 'evidence', 'T13a', 'entry.txt'), 'utf8').trim();
+  assert(/^[0-9a-f]{40}$/.test(entry), 'entry.txt holds one 40-hex commit');
+  const run = childProcess.spawnSync(process.execPath, [path.join(__dirname, 'lib', 'candidate-child.cjs'),
+    '--source=' + entry,
+    '--patch=generator/tests/artifacts/improve-generating-v5/candidates/n4-journal.cjs'
+  ], { cwd: loader.REPO, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  assert(run.status === 0, 'the child applies the candidate at the entry commit: ' + String(run.stderr).trim());
+  const identity = JSON.parse(String(run.stdout).trim());
+  assert(identity.commit === entry, 'the child loaded the entry commit');
+  assert(identity.patchSha === loader.sha256(JSON.stringify(candidate)), 'patchSha is the digest of the candidate');
+  pass('candidate applies at the entry commit ' + entry.slice(0, 8) + ' (every search exactly once)');
+}
+
+// The four lines of one pilot slot; `wall` and `cpu` are the ratios of the slot (reference over candidate).
+function eSlot(slot, wall, cpu) {
+  const seed = 7000 + slot;
+  const [variant, level] = E_CELL.split('/');
+  return ['A', 'B', 'B', 'A'].map((arm, i) => {
+    const ready = arm === 'A' ? 100 * wall : 100;
+    return {
+      kernel: 'N4', cell: E_CELL, slot, seed, position: i + 1, arm, request: { variant, level, seed }, options: {},
+      patched: arm === 'B', source: arm === 'A' ? 'a'.repeat(64) : 'b'.repeat(64),
+      commit: arm === 'A' ? E_ENTRY : 'tree', patchSha: arm === 'A' ? null : E_PATCH_SHA, outcome: 'ok',
+      readyMs: ready, coldMs: ready + 100, cpuMs: arm === 'A' ? 100 * cpu : 100, puzzleSha: 'd'.repeat(64),
+      exact: true, error: null
+    };
+  });
+}
+
+function eRun(slots, entry) {
+  const lines = [].concat(...slots);
+  const text = lines.map((line) => JSON.stringify(line)).join('\r\n') + '\r\n';
+  return admissionLib.evaluate({
+    table: E_TABLE, seeds: E_SEEDS, patchSha: E_PATCH_SHA, entry: entry === undefined ? E_ENTRY : entry,
+    texts: [{ where: 'admit-1.jsonl', text }]
+  });
+}
+
+function eFive(wall, cpu, edit) {
+  return [1, 2, 3, 4, 5].map((slot) => (edit !== undefined && edit.slot === slot ? edit.change(eSlot(slot, wall, cpu))
+    : eSlot(slot, wall, cpu)));
+}
+
+function caseAdmissionRule() {
+  const admitted = eRun(eFive(1.2, 1.1));
+  assert(admitted.verdict === 'ADMITTED wall=1.200 cpu=1.100' && admitted.exitCode === 0, 'five slots at 1.20 admit');
+  assert(admitted.lines[0] === 'slot 1 wall=1.200 cpu=1.100' && admitted.lines.length === 6, 'one line per slot');
+  const slow = eRun(eFive(1.1, 1.1));
+  assert(slow.verdict === 'NOT BUILT wall=1.100 cpu=1.100' && slow.exitCode === 0, 'five slots at 1.10: not built');
+  const cpu = eRun(eFive(1.3, 0.9));
+  assert(cpu.verdict === 'NOT BUILT wall=1.300 cpu=0.900', 'a CPU ratio below 1.0 is not built');
+  const gone = eRun(eFive(1.2, 1.1, { slot: 3, change: (lines) => [lines[0], lines[1], lines[3]] }));
+  assert(gone.verdict === 'INCOMPLETE 3' && gone.exitCode === 1, 'a missing execution is INCOMPLETE');
+  const twice = eRun(eFive(1.2, 1.1, { slot: 4, change: (lines) => [lines[0], lines[1],
+    Object.assign({}, lines[2], { position: 2 }), lines[3]] }));
+  assert(twice.verdict === 'INCOMPLETE 4' && twice.lines.indexOf('slot 4 duplicate position 2') !== -1 &&
+    twice.exitCode === 1, 'a duplicate position is INCOMPLETE');
+  const bare = eRun(eFive(1.2, 1.1, { slot: 2, change: (lines) => lines.map((l) => Object.assign({}, l,
+    { patched: false, patchSha: null })) }));
+  assert(bare.verdict === 'INCOMPLETE 2', 'an arm B without the candidate is INCOMPLETE');
+  const wrongEntry = eRun(eFive(1.2, 1.1), 'f'.repeat(40));
+  assert(wrongEntry.verdict === 'INCOMPLETE 1 2 3 4 5', 'a reference that is not the entry commit is INCOMPLETE');
+  pass('admission rule: ADMITTED at 1.20, NOT BUILT at 1.10 and with CPU 0.90, INCOMPLETE for a missing ' +
+    'execution, a duplicate position, an unpatched B arm and a foreign reference');
+}
+
+function casePilotArguments() {
+  const good = ['--kernel=N4', '--pilot', '--block=killer/hell2:1-4', '--reference=HEAD',
+    '--patch-b=generator/tests/artifacts/improve-generating-v5/candidates/n4-journal.cjs', '--out=x.jsonl'];
+  const opts = plainCli.parseArgs(good);
+  assert(opts.pilot === true && opts.patchB !== undefined, '--pilot and --patch-b are read');
+  const planned = plainCli.planBlock(opts, plainCli.seedsOf(opts));
+  assert(planned.length === 4 && planned[0].seed === 4222188518, 'the pilot slots come from diagnostic-seeds.json');
+  const plain = plainCli.parseArgs(good.filter((arg) => arg !== '--pilot'));
+  const confirm = plainCli.planBlock(plain, plainCli.seedsOf(plain));
+  assert(plain.pilot === false && confirm.length === 4 && confirm[0].seed !== planned[0].seed,
+    'no --pilot: the confirmation seeds');
+  const six = plainCli.parseArgs(
+    ['--kernel=N4', '--pilot', '--block=killer/hell2:5-6', '--reference=r', '--out=x']);
+  expectThrows(() => plainCli.planBlock(six, plainCli.seedsOf(six)), /no seed/, 'a sixth pilot slot');
+  expectThrows(() => plainCli.parseArgs(good.concat(['--pilot'])), /repeated argument: --pilot/, 'a repeated --pilot');
+  expectThrows(() => plainCli.parseArgs(['--kernel=SMOKE', '--pilot', '--block=a/b:1-2', '--reference=r',
+    '--out=x']), /--pilot has no SMOKE seeds/, '--pilot with SMOKE');
+  pass('plain arguments: --pilot reads the pilot seeds, --patch-b is kept, a repeated flag and SMOKE are refused');
+}
+
+function mainE() {
+  caseCandidateApplies();
+  caseAdmissionRule();
+  casePilotArguments();
+  process.stdout.write('selftest e ok\n');
+}
+
 function mainA() {
   caseFileList();
   caseProbeTable();
@@ -1535,12 +1649,13 @@ function mainA() {
 
 function main(argv) {
   const part = argv.map((a) => /^--part=(.*)$/.exec(a)).filter(Boolean).map((m) => m[1]);
-  if (part.length !== 1 || ['a', 'b', 'c', 'd'].indexOf(part[0]) === -1 || argv.length !== 1) {
-    throw new Error('usage: node selftest.cjs --part=a|b|c|d');
+  if (part.length !== 1 || ['a', 'b', 'c', 'd', 'e'].indexOf(part[0]) === -1 || argv.length !== 1) {
+    throw new Error('usage: node selftest.cjs --part=a|b|c|d|e');
   }
   if (part[0] === 'a') mainA();
   else if (part[0] === 'b') mainB();
   else if (part[0] === 'c') mainC();
+  else if (part[0] === 'e') mainE();
   else mainD();
 }
 
@@ -1548,7 +1663,7 @@ if (require.main === module) {
   try {
     main(process.argv.slice(2));
   } catch (err) {
-    const part = /^--part=([abcd])$/.exec(process.argv[2] || '');
+    const part = /^--part=([abcde])$/.exec(process.argv[2] || '');
     process.stderr.write('selftest ' + (part === null ? '' : part[1] + ' ') + 'FAILED: ' +
       (err && err.message ? err.message : String(err)) + '\n');
     process.exitCode = 1;

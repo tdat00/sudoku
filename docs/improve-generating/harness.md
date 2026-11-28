@@ -23,10 +23,11 @@ The harness root is `generator/tests/artifacts/improve-generating-v5/` (`H` belo
 
 | Path | Content |
 |---|---|
-| `H/tools/` | file-only tools: `check-format.cjs`, `check-scope.cjs`, `normalize.cjs`, `derive-seeds.cjs`, `build-corpus.cjs`, `build-campaign.cjs`, `validate-manifests.cjs`, `check-pinned.cjs` |
+| `H/tools/` | file-only tools: `check-format.cjs`, `check-scope.cjs`, `normalize.cjs`, `derive-seeds.cjs`, `build-corpus.cjs`, `build-campaign.cjs`, `validate-manifests.cjs`, `check-pinned.cjs`, `admission.cjs` (T13a) |
 | `H/manifests/` | `kernels.json`, `confirm-seeds.json`, `diagnostic-seeds.json`, `corpus.json`, `foundation.json`, `boundary-positions.json`, `boundary-cases.json`, `campaign.json` (draft, T03b; later `qualification.json`) |
-| `H/lib/` | `load.cjs` (loader), `probes.cjs` (the probe table), `instrument.cjs` (instrumentation, request records, record schema), `compare.cjs` (comparison, descriptor and window schemas), `plain-child.cjs` (one timed request in a fresh process), `census-child.cjs` (one census arm), `positions.cjs` (boundary positions: schema, validator, model and state), `boundary-child.cjs` (one boundary shard) |
-| `H/record.cjs`, `H/compare.cjs`, `H/plain.cjs`, `H/stats.cjs`, `H/census.cjs`, `H/boundary.cjs`, `H/selftest.cjs` | the recorder (with the window mode), the comparator, the timing mode and its statistics, the census, the boundary mode and the self-test (parts `a`, `b`, `c` and `d`) |
+| `H/lib/` | `load.cjs` (loader), `probes.cjs` (the probe table), `instrument.cjs` (instrumentation, request records, record schema), `compare.cjs` (comparison, descriptor and window schemas), `plain-child.cjs` (one timed request in a fresh process), `census-child.cjs` (one census arm), `positions.cjs` (boundary positions: schema, validator, model and state), `boundary-child.cjs` (one boundary shard), `candidate-child.cjs` (applies a candidate patch to a source, T13a) |
+| `H/candidates/` | test-side candidate patches: `n4-journal.cjs` (T13a) |
+| `H/record.cjs`, `H/compare.cjs`, `H/plain.cjs`, `H/stats.cjs`, `H/census.cjs`, `H/boundary.cjs`, `H/selftest.cjs` | the recorder (with the window mode), the comparator, the timing mode and its statistics, the census, the boundary mode and the self-test (parts `a`, `b`, `c`, `d` and `e`) |
 | `H/known-bad/` | the frozen withdrawn count-only N4 replay: `sa-opus-patches-607edac9.cjs` and `n4-count-only.cjs` (T03a) |
 | `H/evidence/<task>/` | the gate outputs and `report.md` of each task |
 | `H/baseline/` | the frozen e0 baseline (T02b): `e0/e0-1.json` to `e0-6.json` |
@@ -319,7 +320,7 @@ outer jobs 1, every command through the lock helper).
 
 | Command | Purpose |
 |---|---|
-| `node H/plain.cjs --kernel=<N1\|N2\|N3\|N6\|N4\|SMOKE> --block=<variant/level>:<from>-<to> --reference=<commit> --out=<file.jsonl> [--generator-version-b=<n>]` | locked: runs the slots `from` to `to` (1-based slots of that cell in `confirm-seeds.json`; at most 10 per block) |
+| `node H/plain.cjs --kernel=<N1\|N2\|N3\|N6\|N4\|SMOKE> --block=<variant/level>:<from>-<to> --reference=<commit> --out=<file.jsonl> [--generator-version-b=<n>] [--patch-b=<module>] [--pilot]` | locked: runs the slots `from` to `to` (1-based slots of that cell in `confirm-seeds.json`, or with `--pilot` in `diagnostic-seeds.json`, see "Admission"; at most 10 per block) |
 | `node H/stats.cjs --kernel=<K> --in=<dir>` | file-only: reads every `*.jsonl` of `<dir>` for that kernel and prints the statistics and the verdict |
 | `node H/lib/plain-child.cjs --source=tree\|<commit> --request=<variant/level>:<seed> [--generator-version=<n>] [--patch=<module>]` | one request in a fresh process; started by `plain.cjs` only |
 
@@ -369,6 +370,56 @@ required slots; an invalid slot is listed below its cell), the cold-wall and CPU
 `INCOMPLETE` before `EXTEND`). Exit 0 for `PASS`, 2 for `EXTEND`, 1 otherwise. `SMOKE` checks only execution, identity,
 puzzle parity and completeness: it prints the statistics without a verdict and `SMOKE OK` (exit 0) when both slots
 are valid, else `SMOKE INCOMPLETE classic9/nightmare` (exit 1).
+
+## Admission
+
+The admission of N4 (T13a; plan 4.4 N4 item 1) times a test-side candidate against the source at the entry of T13a on
+the five pilot seeds of Killer Hell 2, before any production change. It uses the plain mode (above) with two options,
+a candidate patch and one file-only tool.
+
+**Options of `plain.cjs`** (T13a):
+
+| Option | Meaning |
+|---|---|
+| `--patch-b=<module>` | a CommonJS patch module, passed as `--patch=<module>` to the B children only; the A children run the reference unpatched. The path is relative to `Q:\git\sudoku` and must exist |
+| `--pilot` | the slots of the block are read from `diagnostic-seeds.json`, cell key `'pilot:' + <variant/level>` (`pilot:killer/hell2`: five slots), instead of `confirm-seeds.json`; refused with `SMOKE` and when repeated. `stats.cjs` is not used for such a block |
+
+Every line gains `patched: true|false` (true for a B line run with `--patch-b`).
+
+**The candidate**, `H/candidates/n4-journal.cjs`, exports the patch `{ 'core/js/engine/tech-chain.js': [[search,
+replacement], ...] }` of three pairs: the code of plan 4.4 N4 item 2 (a `WeakMap` keyed by the solver's `ctx` with one
+entry per solve: the complete grouped graph, its adjacency and the journals of their checks) inserted before the
+comment of `groupedAttempt`, and the two call sites (`buildGraph` in `groupedAttempt`, `searchAdjacency` in
+`scanGrouped`) replaced by the reusing functions. A reuse replays the journal of the construction's checks and of the
+adjacency's checks, so the parent budget is asked as often, and ends a call at the same work, as without the reuse.
+`H/lib/candidate-child.cjs --source=<commit> --patch=<module>` loads that source with the patch and prints the
+identity as one JSON line (exit 0), or the error (exit 1); `H/evidence/T13a/candidate.sha256` pins the file's
+SHA-256, and `selftest.cjs --part=e` checks the pin, that the patch applies at the commit of
+`H/evidence/T13a/entry.txt` (never at the tree) with its `patchSha`, the rule below and the options above.
+
+**Rule** (`H/tools/admission.cjs --in=<dir>`, file-only): reads every `admit-*.jsonl` of `<dir>` and `<dir>/entry.txt`
+(the entry commit). A slot, 1 to 5 of `pilot:killer/hell2`, is valid by the rule of `stats.cjs` ("Valid slot", above,
+with the pilot seed of `diagnostic-seeds.json`) and also: its A lines are unpatched (`patched: false`, `patchSha`
+null) and run the entry commit, its B lines have `patched: true` and the `patchSha` of the candidate file, and the
+five slots share one A source and one B source. Slot ratios are those of `stats.cjs` (`readyMs` for the wall, `cpuMs`
+for the CPU); the statistics are their geometric means. Output: one line per slot (`slot <n> wall=<x.xxx>
+cpu=<x.xxx>`, or the reason it is not valid), then
+
+- `ADMITTED wall=<x.xxx> cpu=<x.xxx>`: all five slots valid, wall at least the Killer Hell 2 target of N4 in
+  `kernels.json` (1.15) and CPU at least `cpuTargetMin` (1.0); exit 0;
+- `NOT BUILT wall=<x.xxx> cpu=<x.xxx>`: all five valid, otherwise; exit 0;
+- `INCOMPLETE <slots>`: a slot missing or not valid, `input` added for a malformed line; exit 1.
+
+**Commands** (from `Q:\git\sudoku`; `H` as above): for each block of the family `ADMIT-T13a` (`killer/hell2:1-4`,
+then `5-5`), through the lock helper,
+
+`node H/plain.cjs --kernel=N4 --pilot --block=killer/hell2:<from>-<to> --reference=HEAD
+--patch-b=H/candidates/n4-journal.cjs --out=H/evidence/T13a/admit-<b>.jsonl`
+
+(`HEAD` is the entry commit: nothing is committed during the task), then `node H/tools/admission.cjs
+--in=H/evidence/T13a` saved as `admission.txt` (`ADMIT-T13a-stat`). The pack author rules on `admission.md`
+(the entry commit, the candidate's SHA-256, the four `readyMs` and `cpuMs` of every slot, the verdict): "admitted"
+starts T13b, "not built" records the result and skips T13b.
 
 ## Census
 

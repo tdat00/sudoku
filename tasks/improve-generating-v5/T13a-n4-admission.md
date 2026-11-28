@@ -182,13 +182,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 07:54 to 08:08 +07:00, 14 min (developer's own: 07:53:35 to 08:03:07) |
+| Waiting for rulings | about 4 min (pack author's admission ruling) |
+| Agent id, model | `0a2f7822-954b-46cd-8ce6-43a9afd4f8fe`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 58 calls; 7,099,003 input, 53,211 output, 6,930,563 cache-read |
+| AI credits | 164.62 |
+| Questions and rulings | No `QUESTION:`. Admission ruling by SA-Opus: N4 NOT BUILT (`ADMIT-T13a-stat` `NOT BUILT wall=1.049 cpu=1.007` over the five `pilot:killer/hell2` slots; rule wall >= 1.15 and CPU >= 1.0; all 20 executions ok, puzzles equal in every slot); T13b skipped, plan and N-13 updated in `55fc169d`. Deviations accepted: `runs.txt` rebuilt in order from the printed lines (the helper prints with `Write-Host`; capture rule added to check-list 4.4), two stricter checks in `admission.cjs`, a third self-test case |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 15 paths`; `VERIFY-T13a-SELFTEST-T13a` `selftest e ok`; `VERIFY-T13a-ADMIT-T13a-stat` reproduces `NOT BUILT wall=1.049 cpu=1.007`; no app file changed, so no quick set; FMT ok |
+| Commit | the commit "improve-generating-v5 T13a: N4 admission measurement (not built)" |
+| Issues and named items | N-13 (N4 not built; T13b skipped; T14a starts from this commit). Allowance: ADMIT-T13a 141.8 s of 950 |

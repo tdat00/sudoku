@@ -1012,32 +1012,32 @@
         },
         "SELFTEST-T13a": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 3.765,
+          "runs": 1,
           "locked": false
         },
         "ADMIT-T13a": {
           "admitted": 950,
-          "used": 0,
-          "runs": 0,
+          "used": 141.811,
+          "runs": 2,
           "locked": true
         },
         "ADMIT-T13a-stat": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.092,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T13a-SELFTEST-T13a": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 3.78,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T13a-ADMIT-T13a-stat": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.08,
+          "runs": 1,
           "locked": false
         },
         "SELFTEST-T13b": {
@@ -1943,5 +1943,5 @@
       ]
     }
   },
-  "updated": "2026-11-28, T12"
+  "updated": "2026-11-28, T13a"
 }
