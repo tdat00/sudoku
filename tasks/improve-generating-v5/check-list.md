@@ -269,7 +269,10 @@ Before a locked run the task **stops and reports** when the manifest is not appr
 in it, or when its admitted bound exceeds the remaining approved allowance (`H/evidence/allowance.json`, kept by the
 orchestrator). A command that runs past its per-invocation bound but ends before the 540 s kill keeps its result and
 its whole time counts as used; the allowance is never raised, so the next command of the family is admitted only
-when the remainder still covers its bound. The developer never edits an approved manifest.
+when the remainder still covers its bound. The developer never edits an approved manifest. The qualification manifest
+(T22b) instead pools its cell allowances within its approved total under the gate of T22b step 2 (Q-IG5-12): before
+each cell its full 540 s ceiling plus the remaining file-only bounds are reserved, file-only deadlines are enforced and
+every actual second is charged.
 
 ### 4.6 Harness commands (contract fixed by T02a, T02b, T02c and T03a)
 

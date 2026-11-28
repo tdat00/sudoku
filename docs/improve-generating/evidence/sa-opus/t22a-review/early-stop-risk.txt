@@ -1,4 +1,4 @@
-Command (from Q:\git\sudoku, 2026-11-28; HEAD 513b22a5 with the uncommitted T22a manifest; file-only):
+Command (from Q:\git\sudoku, 2026-11-28; HEAD 9630c03c with the rebuilt, uncommitted T22a manifest; file-only):
   node docs/improve-generating/evidence/sa-opus/t22a-review/early-stop-risk.cjs
 
 early-stopped cells: 54 of 135; stop reasons {"misses":26,"time":28}
@@ -38,3 +38,5 @@ scenario B in wall time: cells use 8477 s of the 11078 s of cell bounds; cells a
 scenario C (wall; other early-stopped cells complete 40): cells use 6975 s of the 11078 s of cell bounds; cells above their own bound 9; first refusal for want of allowance: none
 scenario C: at or above 540 s: none; above their bound: Q-classic9-hell2 106/91, Q-mega16-nightmare 275/243, Q-killer-hard 69/61, Q-killer-expert 160/98, Q-killer-master 203/119, Q-killer-nightmare 147/130, Q-greaterThan-nightmare 249/124, Q-samurai-nightmare 475/303, Q-wordoku-hell2 123/87
 option (c): the 39 cells re-priced on a first round of 40 add 1414 s to the total (12972 s); bounds at the 540 s ceiling: 1
+pooled gate, scenario A (MS18c wall): cells and the first identity check use 5761 s; smallest slack before a cell 4880 s (before Q-wordoku-hell2); first stop for an amendment: none
+pooled gate, scenario C: cells and the first identity check use 6977 s; smallest slack before a cell 3744 s (before Q-wordoku-hell2); first stop for an amendment: none

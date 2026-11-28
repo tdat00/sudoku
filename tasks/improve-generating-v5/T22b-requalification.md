@@ -44,7 +44,22 @@ evidence.
 2. For each cell family of the manifest, in its order, from `generator/`: its invocation, `Invoke-Dv3Node -Task
    'IG5-T22b-<variant>-<level>' -NodeArgs @('tests/qualify.js', '--variant=<variant>', '--level=<level>', '--jobs=4',
    '--quiet', '--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/<variant>-<level>.json')`. Before each,
-   compare its `boundSecondsPerInvocation` with the remaining allowance (check-list 4.5).
+   apply the qualification gate (Q-IG5-12; for this manifest only, in place of the per-family remainder of check-list
+   4.5): unused allowances are pooled within the approved total; the remainder (the approved total minus every second
+   already used, file-only invocations included) must cover the cell's full 540 s ceiling plus the bounds of the
+   file-only invocations still to come (the second `Q-identity` run 60 s, `Q-merge` 300 s, `Q-verify` 60 s); if it
+   does not, stop for an owner amendment. Every actual second is charged in `H/evidence/allowance.json` (a cell: the
+   seconds of its lock line; a file-only invocation: its measured wall time); nothing is borrowed from another
+   manifest. Every file-only invocation of the manifest runs with its bound as a deadline, from its `cwd` (its `argv`
+   contain no spaces, which `Start-Process` would split): start it
+   with `$p = Start-Process -FilePath node -ArgumentList <its argv> -NoNewWindow -PassThru -RedirectStandardOutput
+   <out.txt> -RedirectStandardError <err.txt>` (then `$null = $p.Handle`, so that its exit code stays readable) and a
+   `Stopwatch`, then `$p.WaitForExit(<bound> * 1000)`. On timeout, stop the owned descendant PIDs deepest-first and
+   then `$p.Id` using `Stop-Process -Id … -Force` (the same owned-tree cleanup as `Invoke-Dv3Node`, the `finally` block
+   of `generator/tests/artifacts/difficulty-v3/MS18c/invoke-dv3node.ps1`: `Get-CimInstance Win32_Process`, the tree by
+   `ParentProcessId` from `$p.Id`, then `Stop-Process` from the last found to the first), record elapsed time and
+   throw. On normal exit, require `$p.ExitCode -eq 0`; otherwise stop. Never rely on `$LASTEXITCODE` from
+   `Start-Process`.
 3. The merge family `Q-merge` (file-only): its `argv` exactly as listed, from `generator/`; the merged record's
    `engine.sources` must equal the manifest's `identity.engine.sources`, else stop. The measured ledgers are merged
    once, as they are: no re-merge against changed support lists, no rewrite of their identity.
@@ -74,11 +89,12 @@ evidence.
 ## Stop points and questions
 
 - Stop before the first command if the manifest is not approved or `check-identity.cjs` does not print `IDENTITY MATCH`.
-- Stop and report on any cell that fails (an exit other than 0) or reaches the 540 s kill, and before any cell whose
-  bound the remaining allowance does not cover (check-list 4.5): no retry, no shortening, no relabelling. A cell that
-  runs past its own bound but ends before 540 s: with the owner's answer Q-IG5-12 (a), it keeps its result, its whole
-  time counts as used (check-list 4.5) and `report.md` lists it with its seconds and bound; with answer (b), stop and
-  report at it.
+- Stop and report on any cell that fails (an exit other than 0) or reaches the 540 s kill (a killed invocation supplies
+  no accepted complete result; any file it left behind is not merged), before any cell that the gate of step 2 does not
+  cover (for an owner amendment), and on a file-only invocation past its deadline: no retry, no shortening, no
+  relabelling. A cell that runs past its own bound but ends before 540 s: with the owner's answer Q-IG5-12 (a), it
+  keeps its result, its whole time is charged and `report.md` lists it with its seconds and bound; with answer (b),
+  stop and report at it.
 - Stop at the end: the pack author derives `tasks/improve-generating-v5/T23-publication-table.md` and the owner
   accepts the offers before T23.
 

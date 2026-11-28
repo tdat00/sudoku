@@ -1,0 +1,14 @@
+Command (from Q:\git\sudoku, 2026-11-28; HEAD 513b22a5; file-only, reads H/evidence/T21/diag-1.jsonl to diag-5.jsonl):
+  node docs/improve-generating/evidence/sa-opus/t21-hell1/deep-steps.cjs
+
+candidates with nishioDeep >= 1: 16; bands {"overshoot":16}; variants {"diagonalX":16}; scores 5421 to 6083
+nishioDeep = 1: 9; fits 0; otherWeight 55761.5 to 96142.5; xMax 1964.8 to 1974.4; ratio 28.2 to 48.9
+  request 8 (diagonalX): score 5856, nishio 35, otherWeight 74308.5, xMax 1969.5
+  request 8 (diagonalX): score 5614, nishio 26, otherWeight 56240.25, xMax 1969.5
+  request 9 (diagonalX): score 6083, nishio 34, otherWeight 96142.5, xMax 1974.4
+  request 9 (diagonalX): score 5864, nishio 28, otherWeight 74979, xMax 1969.5
+  request 9 (diagonalX): score 5800, nishio 34, otherWeight 69637.5, xMax 1964.8
+  request 10 (diagonalX): score 6032, nishio 30, otherWeight 90744.5, xMax 1969.5
+  request 10 (diagonalX): score 6027, nishio 41, otherWeight 90278, xMax 1974.4
+  request 10 (diagonalX): score 5606, nishio 21, otherWeight 55761.5, xMax 1974.4
+  request 10 (diagonalX): score 5720, nishio 19, otherWeight 63535, xMax 1967.1

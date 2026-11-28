@@ -1,0 +1,6 @@
+Command (from Q:\git\sudoku, 2026-11-28; HEAD 513b22a5, the tree; nothing generated):
+  node docs/improve-generating/evidence/sa-opus/t21-hell1/tier-probe.cjs
+
+nightmare: min 1500, max 2400, tier ["alsXz","sueDeCoq","forcingChainLong","nishio"]
+hell1: min 2400, max 3600, tier ["nishioDeep"]
+hell2: min 3600, max Infinity, tier []

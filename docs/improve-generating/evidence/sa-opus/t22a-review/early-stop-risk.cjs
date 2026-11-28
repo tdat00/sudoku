@@ -40,8 +40,10 @@ console.log('the ten largest projected first rounds:');
 rows.slice(0, 10).forEach((r) => console.log('  ' + r.cell + ': n ' + r.n + ', hits ' + r.hits + ', stopped ' +
   r.stopped + ', mean ' + r.mean.toFixed(2) + ' s, bound ' + r.bound + ' s, at 40 ' + r.at40.toFixed(0) +
   ' s, at 100 ' + r.at100.toFixed(0) + ' s'));
-// Hell 1 is still never exact on the version-2 source (T21: 0 of 15), so its cells stop again on misses: more than
-// 10 misses among the first 40, with up to 3 more requests already started by the 4 jobs, is at most 14 requests.
+// An assumption, not an established fact: Hell 1 cells stop again on misses or on time as in MS18c. T21 found no exact
+// Hell 1 in 15 fresh requests of three variants (classic9, diagonalX, samurai), which does not establish it for the 15
+// Hell 1 cells. Under it, a cell that stops on misses (more than 10 among the first 40, with up to 3 more requests
+// already started by the 4 jobs) runs at most 14 requests.
 const hell = rows.filter((r) => /\/hell1$/.test(r.cell));
 const rest = rows.filter((r) => !/\/hell1$/.test(r.cell));
 const at14 = (r) => Math.min(r.mean, 120) * 14 / 4;
@@ -124,8 +126,10 @@ const ratioOf = (f) => Math.max(1, shardOf[f.id] / Math.max(f.measuredUnitSecond
 simulate('scenario A in MS18c wall time', (f) => shardOf[f.id]);
 simulate('scenario B in wall time', (f) => stressed(f) * Math.min(ratioOf(f), 3));
 // Scenario C, the one quoted in Q-IG5-12: wall time; every cell other than an early-stopped one, and every Hell 1
-// cell (its requests stay over its 10 s or 30 s budget or miss, as in T21), takes its MS18c wall time; each of the 39
-// other early-stopped cells completes a first round of 40 at its MS18c request time and wall ratio.
+// cell, takes its MS18c wall time (for Hell 1 this assumes MS18c's stopping and times, which T21's three variants and
+// fresh seeds do not establish); each of the 39 other early-stopped cells completes a first round of 40 at its MS18c
+// request time and wall ratio. It is not an upper bound: source variance, tails and imbalance can also take a first
+// round past 540 s.
 const scenarioC = (f) => {
   const c = recByKey[f.id];
   if (c.summary.stopped === null || c.summary.stopped === undefined || c.level === 'hell1') return shardOf[f.id];
@@ -149,3 +153,27 @@ rest.forEach((r) => {
 });
 console.log('option (c): the 39 cells re-priced on a first round of 40 add ' + more + ' s to the total (' +
   (man.totalBoundSeconds + more) + ' s); bounds at the 540 s ceiling: ' + capped);
+// The pooled gate of T22b (SA-Astra's finding 1 on Q-IG5-12): unused allowances are pooled within the approved
+// total; before each cell the remainder must cover the cell's full 540 s ceiling plus the bounds of the file-only
+// invocations still to come (the second identity check 60 s, the merge 300 s, the orchestrator's check 60 s); every
+// actual second is charged (here the first identity check is charged 2 s). The smallest slack over the 135 cells
+// says how far the run is from a stop for an amendment.
+function gate(name, timeOf) {
+  const fileOnlyLeft = 60 + 300 + 60;
+  let used = 2;
+  let minSlack = Infinity;
+  let at = null;
+  let refused = null;
+  for (const f of man.families) {
+    if (f.locked !== true) continue;
+    const slack = man.totalBoundSeconds - used - (540 + fileOnlyLeft);
+    if (slack < minSlack) { minSlack = slack; at = f.id; }
+    if (slack < 0 && refused === null) refused = f.id;
+    used += Math.min(540, timeOf(f));
+  }
+  console.log(name + ': cells and the first identity check use ' + Math.round(used) + ' s; smallest slack before a' +
+    ' cell ' + Math.round(minSlack) + ' s (before ' + at + '); first stop for an amendment: ' +
+    (refused === null ? 'none' : refused));
+}
+gate('pooled gate, scenario A (MS18c wall)', (f) => shardOf[f.id]);
+gate('pooled gate, scenario C', scenarioC);
