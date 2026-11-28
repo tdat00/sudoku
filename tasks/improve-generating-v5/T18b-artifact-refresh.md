@@ -128,13 +128,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 13:22 +07:00 → 13:47 +07:00, 25 min (developer reported 13:22:24–13:34:42) |
+| Waiting for rulings | none |
+| Agent id, model | `4ffcbc0b-7620-4a85-9fa1-fb50c0434434`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 18 calls; 1,001,350 input, 8,576 output, 935,152 cache-read |
+| AI credits | 34.48 |
+| Questions and rulings | none |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 21 paths` (allowlist of the list of 2026-11-28); `GUARD-HEAD` Frozen plus regression.js and replay-goldens.js empty; replay-wire.js numstat 5/5 (G09-G13 only: v 2, generatorVersion 2, timed false); `VERIFY-G-T18b` 8 shards 0 failed (2444, 59, 159, 108, 1833, 75, 160, 70), 485.5 s; `VERIFY-P-T18b` 3014 passed, 110.2 s; FMT ok |
+| Commit | the commit "improve-generating-v5 T18b: Artifact refresh as listed" |
+| Issues and named items | None. REFRESH-T18b invocations 6-19 and REFRESH-T18b-merge 2-3 not run, as the list says. Allowance: REFRESH-T18b 59.3 s of 560 |

@@ -1,0 +1,32 @@
+merged 5 ledgers: all 5 keys exactly once, recorded from the current sources
+G09: 9 fields differ from replay-wire.js
+  v: saved 1, fresh 2
+  config.generatorVersion: saved undefined, fresh 2
+  digLog[93].reason: saved "techniques", fresh "tooHard"
+  digLog[185].reason: saved "techniques", fresh "tooHard"
+  digLog[201].reason: saved "techniques", fresh "tooHard"
+  digLog[202].reason: saved "techniques", fresh "tooHard"
+  digLog[203].reason: saved "techniques", fresh "tooHard"
+  generatorVersion: saved undefined, fresh 2
+  timed: saved undefined, fresh false
+G10: 4 fields differ from replay-wire.js
+  v: saved 1, fresh 2
+  config.generatorVersion: saved undefined, fresh 2
+  generatorVersion: saved undefined, fresh 2
+  timed: saved undefined, fresh false
+G11: 4 fields differ from replay-wire.js
+  v: saved 1, fresh 2
+  config.generatorVersion: saved undefined, fresh 2
+  generatorVersion: saved undefined, fresh 2
+  timed: saved undefined, fresh false
+G12: 4 fields differ from replay-wire.js
+  v: saved 1, fresh 2
+  config.generatorVersion: saved undefined, fresh 2
+  generatorVersion: saved undefined, fresh 2
+  timed: saved undefined, fresh false
+G13: 4 fields differ from replay-wire.js
+  v: saved 1, fresh 2
+  config.generatorVersion: saved undefined, fresh 2
+  generatorVersion: saved undefined, fresh 2
+  timed: saved undefined, fresh false
+replay-wire.js differs; regenerate it with node tests/replay-fixtures.js --write only if the generator changed on purpose

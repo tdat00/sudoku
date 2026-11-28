@@ -51,7 +51,7 @@ named dependency or approval is in place.
 - [x] T17a S7-tail: the bounded full-grid tail (depends on: T16): [`T17a-s7-tail-full-grid.md`](T17a-s7-tail-full-grid.md)
 - [x] T17b S7-tail: grid retries and skipped attempts on the version-2 path (depends on: T17a): [`T17b-s7-tail-digger.md`](T17b-s7-tail-digger.md)
 - [x] T18a Version-2 activation and the change report (depends on: T17b; ends with a stop for the pack author's artifact list): [`T18a-version2-activation.md`](T18a-version2-activation.md)
-- [ ] T18b Artifact refresh as listed (depends on: T18a and the pack author's list `tasks/improve-generating-v5/T18-artifact-list.md`): [`T18b-artifact-refresh.md`](T18b-artifact-refresh.md)
+- [x] T18b Artifact refresh as listed (depends on: T18a and the pack author's list `tasks/improve-generating-v5/T18-artifact-list.md`): [`T18b-artifact-refresh.md`](T18b-artifact-refresh.md)
 - [ ] T19a Validated checkpoints: the producer (depends on: T18b): [`T19a-checkpoints-producer.md`](T19a-checkpoints-producer.md)
 - [ ] T19b Validated checkpoints: worker and client (depends on: T19a): [`T19b-checkpoints-worker-client.md`](T19b-checkpoints-worker-client.md)
 - [ ] T20a Request-wall deadline and the time-limited result (depends on: T19b): [`T20a-request-wall-deadline.md`](T20a-request-wall-deadline.md)
@@ -445,7 +445,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 | T17a | 11:06 | 11:47 | 41 min | 211.90 | see git log (improve-generating-v5 T17a) |
 | T17b | 11:49 | 12:21 | 32 min | 108.40 | see git log (improve-generating-v5 T17b) |
 | T18a | 12:22 | 13:21 | 59 min | 327.05 | see git log (improve-generating-v5 T18a) |
-| T18b | | | | | |
+| T18b | 13:22 | 13:47 | 25 min | 34.48 | see git log (improve-generating-v5 T18b) |
 | T19a | | | | | |
 | T19b | | | | | |
 | T20a | | | | | |

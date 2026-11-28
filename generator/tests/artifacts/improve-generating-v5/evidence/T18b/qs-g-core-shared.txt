@@ -1,0 +1,25 @@
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   bits: 32 passed  (61 ms)
+ok   board-view: 37 passed  (59 ms)
+ok   constraints: 43 passed  (76 ms)
+ok   exchange: 20 passed  (213 ms)
+ok   harness: 25 passed  (1.99 s)
+ok   logical-solver: 105 passed  (335 ms)
+ok   model: 55 passed  (39 ms)
+ok   solver: 53 passed  (2.68 s)
+ok   symbols: 12 passed  (2 ms)
+ok   tech-als: 174 passed  (16.42 s)
+ok   tech-basic: 167 passed  (1.83 s)
+ok   tech-cage: 33 passed  (28 ms)
+ok   tech-chain: 239 passed  (25.81 s)
+ok   tech-fish: 488 passed  (21.65 s)
+ok   tech-subset: 172 passed  (8.73 s)
+ok   tech-wing: 496 passed  (11.30 s)
+ok   techniques: 286 passed  (6.72 s)
+ok   wordbook: 7 passed  (9 ms)
+
+Suites: 18
+Tests:  2444 total, 2444 passed, 0 failed, 0 skipped
+Time:   97.95 s running tests, 98.22 s total
