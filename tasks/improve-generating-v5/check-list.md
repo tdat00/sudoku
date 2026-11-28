@@ -42,7 +42,7 @@ named dependency or approval is in place.
 - [x] T11 History-backed print and export; export provenance (depends on: T10c): [`T11-print-export-provenance.md`](T11-print-export-provenance.md)
 - [x] T12 Player: provenance through import, storage and re-share (depends on: T11): [`T12-player-provenance.md`](T12-player-provenance.md)
 - [x] T13a N4: admission measurement (depends on: T12; ends with a stop for the pack author's admission ruling): [`T13a-n4-admission.md`](T13a-n4-admission.md)
-- [ ] T13b N4: journal replay (depends on: T13a and the ruling "admitted"; recorded and skipped when "not built"): [`T13b-n4-journal-replay.md`](T13b-n4-journal-replay.md)
+- [x] T13b N4: journal replay (SKIPPED: N4 not built, T13a) (depends on: T13a and the ruling "admitted"; recorded and skipped when "not built"): [`T13b-n4-journal-replay.md`](T13b-n4-journal-replay.md)
 - [ ] T14a Phase-1 closure (depends on: T13b, or T13a when N4 is not built): [`T14a-phase1-closure.md`](T14a-phase1-closure.md)
 - [ ] T14b Admission profile: instrumentation and runs (depends on: T14a): [`T14b-admission-profile.md`](T14b-admission-profile.md)
 - [ ] T14c Admission report (depends on: T14b; ends with a stop for the SAs' admission rulings): [`T14c-admission-report.md`](T14c-admission-report.md)
@@ -431,7 +431,7 @@ SA technical decisions (plan §5.3, copied; decided by SA-Opus and SA-Astra on 2
 | T11 | 2026-11-28 06:21 | 2026-11-28 07:08 | 47 min | 169.30 | see git log (improve-generating-v5 T11) |
 | T12 | 2026-11-28 07:09 | 2026-11-28 07:55 | 46 min | 95.00 | see git log (improve-generating-v5 T12) |
 | T13a | 2026-11-28 07:54 | 2026-11-28 08:08 | 14 min | 164.62 | see git log (improve-generating-v5 T13a) |
-| T13b | | | | | |
+| T13b | skipped | skipped | — | 0 | none (N4 not built, T13a; N-13) |
 | T14a | | | | | |
 | T14b | | | | | |
 | T14c | | | | | |
