@@ -126,7 +126,7 @@ for (const name of names) {
   if (/^review-\d+\.md$/.test(name)) continue;
   checkTables(name, lines);
   checkVague(name, lines);
-  if (/^T\d\d[a-z]?-/.test(name)) {
+  if (/^T\d\d[a-z]?-/.test(name) && !/-rulings\.md$/.test(name)) {
     const t = checkTask(name, lines, raw);
     if (t) tasks[t.id] = Object.assign(t, { file: name });
   }
@@ -144,8 +144,9 @@ index.forEach((e, k) => {
   const t = tasks[e.id];
   if (!t) { warn('check-list.md', 'index entry without a task file: ' + e.id); return; }
   if (t.file !== e.file) warn('check-list.md', e.id + ' links ' + e.file + ' instead of ' + t.file);
-  if (t.title !== e.title) warn('check-list.md', e.id + ' title differs: index "' + e.title + '" / file "' +
-    t.title + '"');
+  if (t.title !== e.title && e.title.replace(/ \(SKIPPED: [^)]*\)$/, '') !== t.title) {
+    warn('check-list.md', e.id + ' title differs: index "' + e.title + '" / file "' + t.title + '"');
+  }
   if (ids(t.depends).join(',') !== ids(e.depends).join(',')) {
     warn('check-list.md', e.id + ' depends differ: index [' + ids(e.depends) + '] / file [' + ids(t.depends) + ']');
   }
