@@ -100,6 +100,133 @@
     return typeof value === 'number' && isFinite(value) && value >= 0 ? value : fallback;
   }
 
+  function safely(fn, fallback) {
+    try {
+      return fn();
+    } catch (err) {
+      return fallback;
+    }
+  }
+
+  const UINT32_MAX = 4294967295;
+
+  function isObject(x) {
+    return x !== null && typeof x === 'object';
+  }
+
+  function rejected(problem) {
+    return { problem: problem, checkpoint: null };
+  }
+
+  function hasOwn(object, key) {
+    return Object.prototype.hasOwnProperty.call(object, key);
+  }
+
+  function isInt32Array(x) {
+    return Object.prototype.toString.call(x) === '[object Int32Array]';
+  }
+
+  // The same configuration for the purpose of a checkpoint: equal keys, equal canonical values, except the
+  // seed (checked apart) and a 'full' trace that the pipeline downgraded to 'summary'.
+  function sameConfig(actual, expected) {
+    if (!isObject(actual)) return false;
+    const keys = Object.keys(expected).sort();
+    if (JSON.stringify(Object.keys(actual).sort()) !== JSON.stringify(keys)) return false;
+    return keys.every(function (key) {
+      if (key === 'seed') return true;
+      if (key === 'trace') {
+        return actual.trace === expected.trace || (expected.trace === 'full' && actual.trace === 'summary');
+      }
+      const identity = SG.pipeline.requestIdentity(actual[key]);
+      return identity !== null && identity === SG.pipeline.requestIdentity(expected[key]);
+    });
+  }
+
+  /**
+   * Checks a checkpoint message (a worker's or the main lane's) against the run `s` before it may be kept:
+   * request, versions, origin, quality, flags, arrays, rating, complete configuration, seed, model, lengths,
+   * solution and givens. Never throws; decodes the wire once. Returns `{ problem, checkpoint }`: `problem`
+   * names the first failing check (null when valid) and `checkpoint` is `{ quality, origin, result }`.
+   */
+  function readCheckpoint(m, s) {
+    try {
+      const expected = s.expected;
+      if (s.request === null || expected === null || m.request !== s.request) return rejected('request');
+      if (m.generatorVersion !== expected.generatorVersion) return rejected('generatorVersion');
+      if (m.wireVersion !== SG.pipeline.WIRE_VERSION || !isObject(m.result) ||
+          m.result.v !== SG.pipeline.WIRE_VERSION) {
+        return rejected('wireVersion');
+      }
+      const origin = m.origin;
+      if (!isObject(origin) || !Number.isSafeInteger(origin.attempt) || origin.attempt < 1 ||
+          origin.attempt > expected.maxAttempts || (origin.sourceRank !== 0 && origin.sourceRank !== 1 &&
+          origin.sourceRank !== 2) || !Number.isSafeInteger(origin.ordinal) || origin.ordinal < 1 ||
+          (origin.sourceRank === 2 && origin.ordinal !== 1)) {
+        return rejected('origin');
+      }
+      if (typeof m.quality !== 'number' || !Number.isFinite(m.quality) || m.quality < 0) {
+        return rejected('quality');
+      }
+      if (!hasOwn(m.result, 'exact') || typeof m.result.exact !== 'boolean' ||
+          !hasOwn(m.result, 'timed') || m.result.timed !== false) {
+        return rejected('flags');
+      }
+      if (!isInt32Array(m.result.givens) || !isInt32Array(m.result.solution)) return rejected('arrays');
+      const result = SG.pipeline.fromWire(m.result);
+      if (result.generatorVersion !== m.generatorVersion ||
+          result.config.generatorVersion !== m.generatorVersion) {
+        return rejected('innerVersion');
+      }
+      const rating = result.rating;
+      if (!isObject(rating) || rating.solved !== true ||
+          rating.ratingVersion !== SG.difficulty.RATING_VERSION || typeof rating.level !== 'string' ||
+          typeof rating.score !== 'number' || !Number.isFinite(rating.score)) {
+        return rejected('rating');
+      }
+      if (!sameConfig(result.config, expected)) return rejected('config');
+      const seed = result.seed;
+      if (seed !== result.config.seed) return rejected('seed');
+      if (s.seedSupplied) {
+        if (seed !== expected.seed) return rejected('seed');
+      } else if (!Number.isInteger(seed) || seed < 0 || seed > UINT32_MAX) {
+        return rejected('seed');
+      }
+      if (result.model.variantId !== expected.variantId) return rejected('model');
+      if (result.givens.length !== result.model.cellCount ||
+          result.solution.length !== result.model.cellCount) {
+        return rejected('lengths');
+      }
+      if (origin.sourceRank === 0 &&
+          origin.ordinal > SG.digger.digTriesFor(result.model, expected.symmetry)) {
+        return rejected('origin');
+      }
+      if (!SG.model.isSolution(result.model, result.solution)) return rejected('solution');
+      for (let i = 0; i < result.givens.length; i++) {
+        if (result.givens[i] !== 0 && result.givens[i] !== result.solution[i]) return rejected('givens');
+      }
+      return {
+        problem: null,
+        checkpoint: {
+          quality: m.quality,
+          origin: { attempt: origin.attempt, sourceRank: origin.sourceRank, ordinal: origin.ordinal },
+          result: result
+        }
+      };
+    } catch (err) {
+      return rejected('exception');
+    }
+  }
+
+  // Keeps the checkpoint of message `m` as the best of run `s` when it is valid and strictly better than the
+  // one kept; anything else changes nothing.
+  function consider(s, m) {
+    const read = readCheckpoint(m, s);
+    if (read.problem !== null) return;
+    if (s.checkpoint === null || SG.pipeline.compareCheckpoints(read.checkpoint, s.checkpoint) < 0) {
+      s.checkpoint = read.checkpoint;
+    }
+  }
+
   function defaultWorkerUrl() {
     try {
       if (typeof document !== 'undefined') {
@@ -321,6 +448,10 @@
       if (m === null || typeof m !== 'object') return;
       const mine = current !== null && m.session === current.id;
       const mineReplay = currentReplay !== null && m.session === currentReplay.id;
+      if (m.type === 'checkpoint') {
+        if (mine) consider(current, m);
+        return;
+      }
       if (m.type === 'events') {
         if (mine && Array.isArray(m.events)) deliver(current, m.events);
         return;
@@ -469,7 +600,19 @@
       let pending = [];
       const steps = SG.pipeline.runSteps(s.config, function (event) { pending.push(event); }, budget, {
         now: clock.now,
-        cooperative: true
+        cooperative: true,
+        onCheckpoint: function (cp) {
+          consider(s, {
+            type: 'checkpoint',
+            session: s.id,
+            request: s.request,
+            generatorVersion: cp.result.generatorVersion,
+            wireVersion: SG.pipeline.WIRE_VERSION,
+            origin: cp.origin,
+            quality: cp.quality,
+            result: SG.pipeline.toWire(cp.result)
+          });
+        }
       });
       s.abort = function abort() {
         try {
@@ -721,9 +864,20 @@
         resolve = res;
         reject = rej;
       });
+      const seedSupplied = safely(function () {
+        return config !== null && typeof config === 'object' && config.seed !== undefined &&
+          config.seed !== null;
+      }, false);
       const s = {
         id: ++lastSession,
         config: config,
+        request: safely(function () { return SG.pipeline.requestIdentity(config); }, null),
+        seedSupplied: seedSupplied,
+        expected: safely(function () {
+          return SG.pipeline.normalizeConfig(
+            Object.assign({}, config, { seed: seedSupplied ? config.seed : 0 }));
+        }, null),
+        checkpoint: null,
         onEvent: onEvent,
         state: 'running',
         sent: false,

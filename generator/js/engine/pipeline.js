@@ -461,6 +461,43 @@
     return a.origin.ordinal - b.origin.ordinal;
   }
 
+  // The identity of a request: the canonical JSON of the configuration as the client sent it (object keys
+  // sorted, array order kept), so a supplied seed is part of it and nothing is drawn. Null for data without a
+  // canonical form (a function, a symbol, a bigint, a cycle); it never throws.
+  function requestIdentity(config) {
+    try {
+      return canonical(config, []);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function canonical(value, path) {
+    if (value === undefined || value === null) return 'null';
+    const type = typeof value;
+    if (type === 'boolean' || type === 'string') return JSON.stringify(value);
+    if (type === 'number') {
+      return JSON.stringify(Number.isFinite(value) ? value : String(value));
+    }
+    if (type !== 'object') throw new TypeError('no canonical form');
+    if (path.indexOf(value) !== -1) throw new TypeError('cycle');
+    path.push(value);
+    let text;
+    if (Array.isArray(value) || ArrayBuffer.isView(value)) {
+      const items = [];
+      for (let i = 0; i < value.length; i++) items.push(canonical(value[i], path));
+      text = '[' + items.join(',') + ']';
+    } else {
+      const parts = [];
+      Object.keys(value).sort().forEach(function (key) {
+        if (value[key] !== undefined) parts.push(JSON.stringify(key) + ':' + canonical(value[key], path));
+      });
+      text = '{' + parts.join(',') + '}';
+    }
+    path.pop();
+    return text;
+  }
+
   const pipeline = {
     STEPS: STEPS,
     DEFAULT_MAX_ATTEMPTS: DEFAULT_MAX_ATTEMPTS,
@@ -473,6 +510,7 @@
     run: run,
     runSteps: runSteps,
     compareCheckpoints: compareCheckpoints,
+    requestIdentity: requestIdentity,
     toWire: toWire,
     fromWire: fromWire
   };

@@ -27,6 +27,8 @@
  *     { type: 'events', session, events }   A batch of GenerationEvents, in order, never empty.
  *     { type: 'done', session, result }     The PuzzleResult as `SG.pipeline.toWire` data; all events of the
  *                                           run were sent before it.
+ *     { type: 'checkpoint', session, request, generatorVersion, wireVersion, origin, quality, result }
+ *         A strictly better checkpoint of the run; the result as `SG.pipeline.toWire` data.
  *     { type: 'error', session, error }     `error` = { code, i18nArgs, name, message }: a GenerationError
  *         as plain data ('unexpected' with `i18nArgs.message` for any other error). The events (including the
  *         'error' event) were sent before it.
@@ -264,9 +266,29 @@
       run.pending.push(event);
       if (run.pending.length >= maxBatch) flush(run);
     }
+    const request = SG.pipeline.requestIdentity(msg.config);
+    let best = null;
+    function onCheckpoint(cp) {
+      if (best !== null && SG.pipeline.compareCheckpoints(cp, best) >= 0) return;
+      best = { quality: cp.quality, origin: cp.origin };
+      post({
+        type: 'checkpoint',
+        session: run.id,
+        request: request,
+        generatorVersion: cp.result.generatorVersion,
+        wireVersion: SG.pipeline.WIRE_VERSION,
+        origin: cp.origin,
+        quality: cp.quality,
+        result: SG.pipeline.toWire(cp.result)
+      });
+    }
     active = run;
     try {
-      run.steps = SG.pipeline.runSteps(msg.config, sink, budget, { now: clock.now, cooperative: true });
+      run.steps = SG.pipeline.runSteps(msg.config, sink, budget, {
+        now: clock.now,
+        cooperative: true,
+        onCheckpoint: onCheckpoint
+      });
     } catch (err) {
       fail(run, err);
       return;

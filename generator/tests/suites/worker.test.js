@@ -1244,6 +1244,236 @@
     });
   });
 
+  describe('SG.workerClient: checkpoints (T19b)', function () {
+    var CONFIG = { variantId: 'classic4', difficulty: 'veryEasy', seed: 5, trace: 'off' };
+
+    function at(attempt, sourceRank, ordinal) {
+      return { attempt: attempt, sourceRank: sourceRank, ordinal: ordinal };
+    }
+
+    function valid(session, config, quality, origin, wire) {
+      return {
+        type: 'checkpoint',
+        session: session,
+        request: P.requestIdentity(config),
+        generatorVersion: P.GENERATOR_VERSION,
+        wireVersion: P.WIRE_VERSION,
+        origin: origin,
+        quality: quality,
+        result: structuredClone(wire || classic4Wire())
+      };
+    }
+
+    /** A running generation of `config` on a fake worker that answered the handshake. */
+    function begin(config) {
+      var client = makeClient();
+      var run = { client: client, outcome: null };
+      run.promise = client.generate(config, null).then(function (r) {
+        run.outcome = { ok: true, value: r };
+      }, function (err) {
+        run.outcome = { ok: false, value: err };
+      });
+      return until(function () { return client.factory.made[0].ofType('generate').length === 1; })
+        .then(function () {
+          run.session = client.factory.made[0].ofType('generate')[0].session;
+          run.say = client.factory.made[0].say;
+          return run;
+        });
+    }
+
+    /** Runs `body(calls)` with `P.compareCheckpoints` spied; `calls` lists `{ a, b }`, the arguments. */
+    function spied(body) {
+      var original = P.compareCheckpoints;
+      var calls = [];
+      P.compareCheckpoints = function (a, b) {
+        calls.push({ a: a, b: b });
+        return original(a, b);
+      };
+      return Promise.resolve().then(function () { return body(calls); }).then(function (value) {
+        P.compareCheckpoints = original;
+        return value;
+      }, function (err) {
+        P.compareCheckpoints = original;
+        throw err;
+      });
+    }
+
+    function sentinelOf(run, config, calls) {
+      var before = calls.length;
+      run.say(valid(run.session, config, 9, at(1, 0, 3)));
+      expect(calls).toHaveLength(before + 1);
+      return calls[before];
+    }
+
+    function finish(run) {
+      expect(run.outcome).toBeNull();
+      expect(run.client.cancel()).toBe(true);
+      return run.promise.then(function () {
+        expectCode(run.outcome.value, 'budget.cancelled');
+        run.client.dispose();
+      });
+    }
+
+    it('the client keeps the best valid checkpoint', function () {
+      return spied(function (calls) {
+        return begin(CONFIG).then(function (run) {
+          run.say(valid(run.session, CONFIG, 5, at(1, 0, 1)));
+          run.say(valid(run.session, CONFIG, 3, at(1, 0, 2)));
+          expect(calls).toHaveLength(1);
+          expect(calls[0].a.quality).toBe(3);
+          expect(calls[0].b.quality).toBe(5);
+          var last = sentinelOf(run, CONFIG, calls);
+          expect(last.a.quality).toBe(9);
+          expect(last.b.quality).toBe(3);
+          return finish(run);
+        });
+      });
+    });
+
+    it('arrival order does not matter', function () {
+      var orders = [[[5, 1], [3, 2]], [[3, 2], [5, 1]]];
+      return orders.reduce(function (chain, order) {
+        return chain.then(function () {
+          return spied(function (calls) {
+            return begin(CONFIG).then(function (run) {
+              order.forEach(function (pair) {
+                run.say(valid(run.session, CONFIG, pair[0], at(1, 0, pair[1])));
+              });
+              expect(sentinelOf(run, CONFIG, calls).b.quality).toBe(3);
+              return finish(run);
+            });
+          });
+        });
+      }, Promise.resolve());
+    });
+
+    var BAD = [
+      ['another session', function (m) { m.session += 1; }],
+      ['another request', function (m) { m.request = P.requestIdentity(Object.assign({}, CONFIG, { seed: 6 })); }],
+      ['generatorVersion 1', function (m) { m.generatorVersion = 1; }],
+      ['inner generatorVersion 1', function (m) { m.result.generatorVersion = 1; }],
+      ['timed result', function (m) { m.result.timed = true; }],
+      ['exact deleted', function (m) { delete m.result.exact; }],
+      ['model deleted', function (m) { delete m.result.model; }],
+      ['givens cut', function (m) { m.result.givens = m.result.givens.slice(0, 15); }],
+      ['sourceRank 3', function (m) { m.origin.sourceRank = 3; }],
+      ['attempt 0', function (m) { m.origin.attempt = 0; }],
+      ['quality NaN', function (m) { m.quality = NaN; }]
+    ];
+
+    var BAD_WITH_SAME_REQUEST = [
+      ['config difficulty', function (m) { m.result.config.difficulty = 'easy'; }],
+      ['config maxAttempts', function (m) { m.result.config.maxAttempts = 3; }],
+      ['config deleted', function (m) { delete m.result.config; }],
+      ['givens deleted', function (m) { delete m.result.givens; }],
+      ['givens as a plain array', function (m) { m.result.givens = Array.from(m.result.givens); }],
+      ['ordinal above the sample tries', function (m) { m.origin.ordinal = 13; }],
+      ['ordinal of the structure source', function (m) { m.origin.sourceRank = 2; m.origin.ordinal = 2; }],
+      ['origin null', function (m) { m.origin = null; }],
+      ['result deleted', function (m) { delete m.result; }],
+      ['wireVersion 1', function (m) { m.wireVersion = 1; }],
+      ['seed of another request', function (m) { m.result.seed = 6; m.result.config.seed = 6; }],
+      ['solution damaged', function (m) { m.result.solution[0] = m.result.solution[0] % 4 + 1; }],
+      ['a given that differs', function (m) {
+        var i = m.result.givens.findIndex(function (v) { return v !== 0; });
+        m.result.givens[i] = m.result.solution[i] % 4 + 1;
+      }],
+      ['rating without a level', function (m) { delete m.result.rating.level; }]
+    ];
+
+    function ignoresEach(list) {
+      return spied(function (calls) {
+        return begin(CONFIG).then(function (run) {
+          run.say(valid(run.session, CONFIG, 3, at(1, 0, 2)));
+          list.forEach(function (bad) {
+            var message = valid(run.session, CONFIG, 1, at(1, 0, 1));
+            bad[1](message);
+            run.say(message);
+          });
+          expect(calls).toHaveLength(0);
+          expect(sentinelOf(run, CONFIG, calls).b.quality).toBe(3);
+          return finish(run);
+        });
+      });
+    }
+
+    it('a bad checkpoint is ignored and keeps the good one', function () {
+      return ignoresEach(BAD);
+    });
+
+    it('a matching request string does not admit another configuration or damaged data', function () {
+      return ignoresEach(BAD_WITH_SAME_REQUEST);
+    });
+
+    it('numeric seeds are compared after normalization', function () {
+      var seeds = [-1, 4294967303];
+      return seeds.reduce(function (chain, seed) {
+        return chain.then(function () {
+          var config = Object.assign({}, CONFIG, { seed: seed });
+          var wire = P.toWire(P.run(config, null));
+          return spied(function (calls) {
+            return begin(config).then(function (run) {
+              run.say(valid(run.session, config, 4, at(1, 0, 1), wire));
+              run.say(valid(run.session, config, 9, at(1, 0, 2), wire));
+              expect(calls).toHaveLength(1);
+              expect(calls[0].b.quality).toBe(4);
+              return finish(run);
+            });
+          });
+        });
+      }, Promise.resolve());
+    });
+
+    it('a seed that was not supplied is only checked to be a uint32', function () {
+      var config = { variantId: 'classic4', difficulty: 'veryEasy', trace: 'off' };
+      return spied(function (calls) {
+        return begin(config).then(function (run) {
+          run.say(valid(run.session, config, 3, at(1, 0, 1)));
+          run.say(valid(run.session, config, 9, at(1, 0, 2)));
+          expect(calls).toHaveLength(1);
+          var wrong = valid(run.session, config, 1, at(1, 0, 1));
+          wrong.result.seed = 1.5;
+          wrong.result.config.seed = 1.5;
+          run.say(wrong);
+          expect(calls).toHaveLength(1);
+          return finish(run);
+        });
+      });
+    });
+
+    it('the main-thread lane keeps checkpoints by the same rule', function () {
+      var configs = [
+        { variantId: 'classic9', difficulty: 'hard', seed: 7, trace: 'off' },
+        { variantId: 'classic9', difficulty: 'master', seed: 15, trace: 'off' }
+      ];
+      var compared = 0;
+      return configs.reduce(function (chain, c) {
+        return chain.then(function () {
+          var client = CLIENT.create({
+            forceMode: 'main', chunkMs: 0, yieldFn: function () { return Promise.resolve(); }
+          });
+          return spied(function (calls) {
+            return client.generate(c, null).then(function (result) {
+              calls.forEach(function (call) {
+                [call.a, call.b].forEach(function (cp) {
+                  expect(typeof cp.quality).toBe('number');
+                  expect(typeof cp.origin.attempt).toBe('number');
+                  expect(cp.result.model.cellCount).toBe(81);
+                  expect(Object.prototype.toString.call(cp.result.givens)).toBe('[object Int32Array]');
+                });
+              });
+              compared += calls.length;
+              expectSameResult(result, runSync(c).result);
+              client.dispose();
+            });
+          });
+        });
+      }, Promise.resolve()).then(function () {
+        expect(compared).toBeGreaterThan(0);
+      });
+    }, SLOW);
+  });
+
   // The main thread mode (real engine, fake scheduler)
 
   describe('SG.workerClient: main thread mode (cooperative slices)', function () {
@@ -2431,7 +2661,10 @@
       expect(slices).toBeGreaterThan(50);
       var types = w.fromWorker.map(function (m) { return m.type; });
       expect(types[types.length - 1]).toBe('done');
-      expect(types.slice(0, -1).every(function (t) { return t === 'events'; })).toBe(true);
+      expect(types.slice(0, -1).every(function (t) {
+        return t === 'events' || t === 'checkpoint';
+      })).toBe(true);
+      w.ofType('checkpoint').forEach(function (m) { expect(m.session).toBe(7); });
       var events = [];
       w.ofType('events').forEach(function (m, i, list) {
         expect(m.session).toBe(7);
@@ -2880,5 +3113,58 @@
         client.dispose();
       });
     }, SLOW);
+
+    describe('js/worker/gen.worker.js: checkpoints (T19b)', function () {
+      var IMPROVING = { variantId: 'classic9', difficulty: 'master', seed: 15, trace: 'off' };
+
+      it('the worker posts only improvements', function () {
+        [{ variantId: 'classic9', difficulty: 'hard', seed: 7, trace: 'off' }, IMPROVING].forEach(function (c) {
+          var w = createLoopback();
+          w.postMessage({ type: 'generate', session: 2, config: c, options: { chunkMs: 0 } });
+          w.run();
+          var checkpoints = w.ofType('checkpoint');
+          expect(checkpoints.length).toBeGreaterThan(0);
+          if (c === IMPROVING) expect(checkpoints.length).toBeGreaterThan(1);
+          checkpoints.forEach(function (m, i) {
+            expect(m.session).toBe(2);
+            expect(m.request).toBe(P.requestIdentity(c));
+            expect(m.generatorVersion).toBe(P.GENERATOR_VERSION);
+            expect(m.wireVersion).toBe(P.WIRE_VERSION);
+            expect(m.result.v).toBe(P.WIRE_VERSION);
+            if (i > 0) expect(P.compareCheckpoints(m, checkpoints[i - 1])).toBeLessThan(0);
+          });
+          expect(w.ofType('done')).toHaveLength(1);
+        });
+      }, SLOW);
+
+      it('an invalid configuration keeps its usual error path', function () {
+        var bad = { variantId: 'nope', difficulty: 'easy', seed: 1 };
+        var main = makeClient({ forceMode: 'main' });
+        return failure(main.generate(bad, null)).then(function (err) {
+          expectCode(err, 'variant.unknown');
+          main.dispose();
+          var client = makeClient();
+          var run = failure(client.generate(bad, null));
+          return until(function () { return client.factory.made[0].ofType('generate').length === 1; })
+            .then(function () {
+              expect(client.factory.made[0].ofType('generate')).toHaveLength(1);
+              expect(client.cancel()).toBe(true);
+              return run;
+            }).then(function (cancelled) {
+              expectCode(cancelled, 'budget.cancelled');
+              client.dispose();
+            });
+        }).then(function () {
+          var w = createLoopback();
+          w.postMessage({ type: 'generate', session: 3, config: bad });
+          w.run();
+          var errors = w.ofType('error');
+          expect(errors).toHaveLength(1);
+          expect(errors[0].session).toBe(3);
+          expect(errors[0].error.code).toBe('variant.unknown');
+          expect(w.ofType('checkpoint')).toHaveLength(0);
+        });
+      });
+    });
   });
 })();

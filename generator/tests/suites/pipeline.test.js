@@ -3424,4 +3424,33 @@
       expect(P.compareCheckpoints(cp(1, 1, 1, 3), cp(1, 1, 1, 3))).toBe(0);
     });
   });
+
+  describe('pipeline: the request identity (T19b)', function () {
+    it('the request identity is canonical and draws nothing', function () {
+      var original = SG.rng.create;
+      var draws = 0;
+      SG.rng.create = function () {
+        draws++;
+        return original.apply(SG.rng, arguments);
+      };
+      try {
+        var a = P.requestIdentity({ seed: 5, variantId: 'classic4' });
+        var b = P.requestIdentity({ variantId: 'classic4', seed: 5 });
+        var c = P.requestIdentity({ variantId: 'classic4' });
+        expect(typeof a).toBe('string');
+        expect(a).toBe(b);
+        expect(c).not.toBe(a);
+        expect(draws).toBe(0);
+      } finally {
+        SG.rng.create = original;
+      }
+    });
+
+    it('the request identity never throws', function () {
+      var x = { variantId: 'classic4' };
+      x.self = x;
+      expect(P.requestIdentity(x)).toBeNull();
+      expect(P.requestIdentity({ variantId: 'classic4', f: function () {} })).toBeNull();
+    });
+  });
 })();

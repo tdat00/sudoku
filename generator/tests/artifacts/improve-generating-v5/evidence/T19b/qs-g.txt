@@ -1,0 +1,113 @@
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   bits: 32 passed  (63 ms)
+ok   board-view: 37 passed  (67 ms)
+ok   constraints: 43 passed  (80 ms)
+ok   exchange: 20 passed  (222 ms)
+ok   harness: 25 passed  (2.07 s)
+ok   logical-solver: 105 passed  (307 ms)
+ok   model: 55 passed  (38 ms)
+ok   solver: 53 passed  (2.68 s)
+ok   symbols: 12 passed  (2 ms)
+ok   tech-als: 174 passed  (16.10 s)
+ok   tech-basic: 167 passed  (1.83 s)
+ok   tech-cage: 33 passed  (27 ms)
+ok   tech-chain: 239 passed  (25.77 s)
+ok   tech-fish: 488 passed  (21.62 s)
+ok   tech-subset: 172 passed  (8.68 s)
+ok   tech-wing: 496 passed  (11.41 s)
+ok   techniques: 286 passed  (6.68 s)
+ok   wordbook: 7 passed  (8 ms)
+
+Suites: 18
+Tests:  2444 total, 2444 passed, 0 failed, 0 skipped
+Time:   97.66 s running tests, 97.93 s total
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   steps: 59 passed  (32.21 s)
+
+Suites: 1
+Tests:  59 total, 59 passed, 0 failed, 0 skipped
+Time:   32.21 s running tests, 32.30 s total
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   replay: 159 passed  (30.88 s)
+
+Suites: 1
+Tests:  159 total, 159 passed, 0 failed, 0 skipped
+Time:   30.88 s running tests, 30.99 s total
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   mega: 108 passed  (20.93 s)
+
+Suites: 1
+Tests:  108 total, 108 passed, 0 failed, 0 skipped
+Time:   20.93 s running tests, 21.03 s total
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   a11y: 31 passed  (74 ms)
+ok   cache: 129 passed  (16.18 s)
+(node:24916) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok   controls: 52 passed  (147 ms)
+ok   difficulty-diagnostics: 94 passed  (20.21 s)
+ok   difficulty-floor: 48 passed  (23.03 s)
+ok   digger: 80 passed  (1.07 s)
+ok   events: 68 passed  (579 ms)
+ok   export: 86 passed  (7.37 s)
+ok   format: 18 passed  (142 ms)
+ok   full-grid: 51 passed  (2.70 s)
+ok   help: 30 passed  (6.28 s)
+ok   history: 55 passed  (3.10 s)
+ok   i18n: 97 passed  (1.40 s)
+ok   manual-corpus: 53 passed  (4.25 s)
+ok   mega-contract: 44 passed  (2.34 s)
+ok   multigrid: 184 passed  (30.60 s)
+ok   pattern-cost-tools: 44 passed  (5.17 s)
+ok   perf-tooling: 31 passed  (12.74 s)
+ok   purity: 42 passed  (25 ms)
+ok   qualification-records: 46 passed  (1.95 s)
+ok   recovery-profile: 28 passed  (731 ms)
+ok   replay-recorders: 39 passed  (12.38 s)
+ok   result-view: 22 passed  (2.76 s)
+ok   rng: 28 passed  (28 ms)
+ok   smoke: 44 passed  (3.31 s)
+ok   store: 91 passed  (91 ms)
+ok   technique-weights: 20 passed  (8 ms)
+ok   theme: 57 passed  (31 ms)
+ok   ui-contract: 68 passed  (323 ms)
+ok   variants-registry: 12 passed  (9 ms)
+ok   worker: 153 passed  (58.17 s)
+
+Suites: 31
+Tests:  1845 total, 1845 passed, 0 failed, 0 skipped
+Time:   217.21 s running tests, 217.52 s total
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   digger-target: 75 passed  (2.15 s)
+
+Suites: 1
+Tests:  75 total, 75 passed, 0 failed, 0 skipped
+Time:   2.15 s running tests, 2.27 s total
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   pipeline: 169 passed  (40.67 s)
+
+Suites: 1
+Tests:  169 total, 169 passed, 0 failed, 0 skipped
+Time:   40.67 s running tests, 40.79 s total
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   player: 70 passed  (43.44 s)
+
+Suites: 1
+Tests:  70 total, 70 passed, 0 failed, 0 skipped
+Time:   43.44 s running tests, 43.54 s total

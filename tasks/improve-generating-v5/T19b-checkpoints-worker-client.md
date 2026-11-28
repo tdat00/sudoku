@@ -219,13 +219,13 @@ Filled by the orchestrator, not by the developer.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | 2026-11-28 14:33 +07:00 → 15:27 +07:00, 54 min (developer reported 14:33:30–15:15) |
+| Waiting for rulings | about 10 min (Q1, Q2 sent to SA-Opus 14:43, ruling relayed about 14:53; developer reports 14:42–14:48) |
+| Agent id, model | `f5993f24-8527-4eba-be7e-16a8564cd62b`, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 66 calls; 8,531,751 input, 54,840 output, 8,176,078 cache-read |
+| AI credits | 225.51 |
+| Questions and rulings | Q1 (worker.test.js:2664 asserted only events before done): (a) plus a session check — everything before done is events or checkpoint, every checkpoint carries session 7; ruled a protocol consequence of plan 4.7, not a weakened test; exact text in new step 6. Q2 (classic9 hard seed 7 gives one checkpoint): default accepted — also classic9 master seed 15 (more than one checkpoint; the main lane calls the comparator at least once); the extra uint32-seed case stays. Pack amendment 65e25cd5 |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `SCOPE` `scope ok: 46 paths`; `VERIFY-T19b-E0-T19b-cmp` `E0 EQUAL 55 keys`; `VERIFY-T19b-H520-T19b-merge` all 520 unchanged; `VERIFY-G-T19b` 8 shards 0 failed (2444, 59, 159, 108, 1845, 75, 169, 70), 490.5 s; `VERIFY-P-T19b` 3014 passed, 110.1 s; FMT ok; no debug logging or scratch file left |
+| Commit | the commit "improve-generating-v5 T19b: Validated checkpoints: worker and client" |
+| Issues and named items | None new. T20a reads s.checkpoint (nothing reads it yet); guide counts stay for T23 (N-12). Gaps: no browser run (vm loopback and fake workers only); master seed 15 tests rely on that seed giving more than one checkpoint. Allowance: E0-T19b 492.5 s of 1,470; H520-T19b 296.0 of 870 |

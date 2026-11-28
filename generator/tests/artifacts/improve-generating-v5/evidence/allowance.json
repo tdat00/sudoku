@@ -1726,26 +1726,26 @@
         },
         "QUICK-G-T19b": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 487,
+          "runs": 8,
           "locked": false
         },
         "QUICK-P-T19b": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 111,
+          "runs": 1,
           "locked": false
         },
         "E0-T19b": {
           "admitted": 1470,
-          "used": 0,
-          "runs": 0,
+          "used": 492.527,
+          "runs": 6,
           "locked": true
         },
         "E0-T19b-cmp": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.6,
+          "runs": 1,
           "locked": false
         },
         "WINDOW-T19b": {
@@ -1756,38 +1756,38 @@
         },
         "H520-T19b": {
           "admitted": 870,
-          "used": 0,
-          "runs": 0,
+          "used": 296.002,
+          "runs": 26,
           "locked": true
         },
         "H520-T19b-merge": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.6,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T19b-E0-T19b-cmp": {
           "admitted": 60,
-          "used": 0,
-          "runs": 0,
+          "used": 0.6,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-T19b-H520-T19b-merge": {
           "admitted": 120,
-          "used": 0,
-          "runs": 0,
+          "used": 0.59,
+          "runs": 1,
           "locked": false
         },
         "VERIFY-G-T19b": {
           "admitted": 910,
-          "used": 0,
-          "runs": 0,
+          "used": 490.5,
+          "runs": 8,
           "locked": false
         },
         "VERIFY-P-T19b": {
           "admitted": 190,
-          "used": 0,
-          "runs": 0,
+          "used": 110.1,
+          "runs": 1,
           "locked": false
         },
         "QUICK-G-T20a": {
@@ -1943,5 +1943,5 @@
       ]
     }
   },
-  "updated": "2026-11-28, T19a"
+  "updated": "2026-11-28, T19b"
 }
