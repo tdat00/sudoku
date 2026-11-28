@@ -32,7 +32,8 @@ keeps it by the same checks and the same rule. Nothing is shown yet; T20a return
   message is ignored and cannot replace a good checkpoint or end the request; nothing reads the kept checkpoint
   before T20a. An invalid configuration keeps the pipeline's usual asynchronous error path: computing the request
   metadata adds no synchronous throw, in the client or in the worker.
-- Must not change: any puzzle, event, random draw or budget check; the messages and results of today's protocol.
+- Must not change: any puzzle, event, random draw or budget check; the messages and results of today's protocol (the
+  new `'checkpoint'` message is added before `done`; no existing message changes).
 
 ## Scope
 
@@ -41,7 +42,7 @@ keeps it by the same checks and the same rule. Nothing is shown yet; T20a return
   (`generate` `:715-737` keeps `request`, `seedSupplied`, `expected` and `checkpoint` in the run record,
   `onWorkerMessage` `:319-354`, `runInMain` `:466-520`, new `readCheckpoint` and `consider`);
   `generator/tests/suites/worker.test.js`, `generator/tests/suites/pipeline.test.js` (new
-  cases); `generator/design.md` §9.3 (one sentence).
+  cases; in `worker.test.js` also the one existing assertion of step 6); `generator/design.md` §9.3 (one sentence).
 - **Create:** `H/evidence/T19b/`.
 - **Allowlist** (`SCOPE`): `generator/js/engine/pipeline.js,generator/js/worker/gen.worker.js,generator/js/worker/worker-client.js,generator/tests/suites/worker.test.js,generator/tests/suites/pipeline.test.js,generator/design.md,generator/tests/artifacts/improve-generating-v5/evidence/T19b/`.
 - **Frozen** (`GUARD-HEAD`): `core generator/js/ui generator/js/engine/digger.js generator/tests/fixtures player generator/tests/artifacts/improve-generating-v5/manifests generator/tests/artifacts/improve-generating-v5/baseline generator/tests/artifacts/improve-generating-v5/lib`
@@ -118,20 +119,41 @@ keeps it by the same checks and the same rule. Nothing is shown yet; T20a return
    quality, result: structuredClone(wire || classic4Wire()) }` (a fresh copy every time: `classic4Wire()` keeps one
    shared wire, so a case that damages `result` never damages the next one) with `config` = `{ variantId:
    'classic4', difficulty: 'veryEasy', seed: 5, trace: 'off' }` (the wire of `classic4Wire()`, `:824-831`); a damaged
-   message is built from `valid(...)` and changed before it is said.
+   message is built from `valid(...)` and changed before it is said. Ruling of 2026-11-28: classic9 hard seed 7 gives
+   exactly one checkpoint, so the two tests that run real generations (`the worker posts only improvements`, `the
+   main-thread lane keeps checkpoints by the same rule`) also run `{ variantId: 'classic9', difficulty: 'master',
+   seed: 15, trace: 'off' }` (four improving checkpoints; 1.7 s for both tests): that run must post more than one
+   checkpoint, and the main lane must call the comparator at least once over the two runs. The added case `a seed
+   that was not supplied is only checked to be a uint32` (step 3's `seed` check without `s.seedSupplied`) stays.
+6. Existing assertions this task updates, and no others: `worker.test.js`, `runs a generation in slices and speaks
+   the protocol: batches of events, then done` (`:2664`). The protocol now has a new message of a run, `'checkpoint'`,
+   posted before `done` (step 2), so the assertion that only `'events'` precede `done` becomes: only `'events'` and
+   `'checkpoint'` precede it, and every checkpoint carries the run's session, as every batch already does. Replace
+   the line `expect(types.slice(0, -1).every(function (t) { return t === 'events'; })).toBe(true);` with:
+
+   ```js
+         expect(types.slice(0, -1).every(function (t) {
+           return t === 'events' || t === 'checkpoint';
+         })).toBe(true);
+         w.ofType('checkpoint').forEach(function (m) { expect(m.session).toBe(7); });
+   ```
+
+   The test keeps its name and every other assertion. Any other failing existing assertion is a `QUESTION:`.
 
 ## Tests
 
 | Test file | Case name | Input | Expected |
 |---|---|---|---|
-| `generator/tests/suites/worker.test.js` | `the worker posts only improvements` | `createLoopback()`, `{ type: 'generate', session: 2, config: { variantId: 'classic9', difficulty: 'hard', seed: 7, trace: 'off' } }`, all tasks run | every `'checkpoint'` message is strictly better than the one before by `P.compareCheckpoints`; each has `request` = `P.requestIdentity(config)`, a v2 wire, `generatorVersion` = `P.GENERATOR_VERSION` |
+| `generator/tests/suites/worker.test.js` | `the worker posts only improvements` | `createLoopback()`, `{ type: 'generate', session: 2, config: { variantId: 'classic9', difficulty: 'hard', seed: 7, trace: 'off' } }`, all tasks run; the same with classic9 master seed 15 (step 5) | every `'checkpoint'` message is strictly better than the one before by `P.compareCheckpoints`; each has `request` = `P.requestIdentity(config)`, a v2 wire, `generatorVersion` = `P.GENERATOR_VERSION`; the master run posts more than one |
 | same | `the client keeps the best valid checkpoint` | a running `generate(config)`; `valid(s, config, 5, (1, 0, 1))`, then `valid(s, config, 3, (1, 0, 2))`, then a worse sentinel `valid(s, config, 9, (1, 0, 3))`, with `P.compareCheckpoints` spied (put back in `finally`) | the spied call for the sentinel has as incumbent the checkpoint of quality 3 |
 | same | `arrival order does not matter` | the two valid checkpoints in both orders, then the sentinel | the same incumbent (quality 3) each time |
 | same | `a bad checkpoint is ignored and keeps the good one` | after `valid(s, config, 3, (1, 0, 2))`, one at a time: another session; the same session with another `request` (`config` with `seed: 6`); `generatorVersion` 1; a wire whose inner `generatorVersion` is 1; `result.timed` true; `result.exact` deleted; `result.model` deleted; `result.givens` cut to 15 values; `origin.sourceRank` 3; `origin.attempt` 0; `quality` NaN; then the sentinel | each bad message changes nothing and does not settle the request; the sentinel's incumbent is still quality 3 |
 | same | `a matching request string does not admit another configuration or damaged data` | after `valid(s, config, 3, (1, 0, 2))`, one at a time, each with the unchanged `request`: `result.config.difficulty` `'easy'`; `result.config.maxAttempts` 3; `result.config` deleted; `result.givens` deleted; `result.givens` replaced by `Array.from(result.givens)`; `origin` `(1, 0, 13)` (above the 12 sample tries of classic4 under `rotational180`); then the sentinel | each is ignored without an exception reaching the client; the sentinel's incumbent is still quality 3 |
 | same | `numeric seeds are compared after normalization` | `generate` of `config` with `seed: -1`, then `valid(s, that config, 4, (1, 0, 1), w)` with `w = P.toWire(P.run({ variantId: 'classic4', difficulty: 'veryEasy', seed: -1, trace: 'off' }, null))` (its seed is 4,294,967,295); the same with `seed: 4294967303` (normalized 7); each followed by a worse sentinel | the sentinel's incumbent is the quality-4 checkpoint in both cases |
 | same | `an invalid configuration keeps its usual error path` | `bad = { variantId: 'nope', difficulty: 'easy', seed: 1 }`: `generate(bad)` on `makeClient({ forceMode: 'main' })`; `generate(bad)` on a client whose fake worker answered the handshake; `createLoopback()` with `{ type: 'generate', session: 3, config: bad }`, all tasks run | the main lane's promise rejects with `variant.unknown`; the worker client posts one `'generate'` message and nothing throws; the loopback worker replies one `{ type: 'error', session: 3 }` message whose `error.code` is `variant.unknown` |
-| same | `the main-thread lane keeps checkpoints by the same rule` | `makeClient({ forceMode: 'main' })`, a classic9/hard seed 7 generation with `P.compareCheckpoints` spied | the lane calls the comparator only with checkpoints that `readCheckpoint` accepted (each argument has `quality`, `origin` and a decoded `result`); the generation resolves as without checkpoints |
+| same | `the main-thread lane keeps checkpoints by the same rule` | `makeClient({ forceMode: 'main' })`, a classic9/hard seed 7 generation and a classic9/master seed 15 one (step 5), with `P.compareCheckpoints` spied | the lane calls the comparator only with checkpoints that `readCheckpoint` accepted (each argument has `quality`, `origin` and a decoded `result`), at least once over the two runs; each generation resolves as without checkpoints |
+| same | `a seed that was not supplied is only checked to be a uint32` (added by the developer, kept by the ruling of step 5) | a `generate` without `seed`; two valid checkpoints, then one whose `result.seed` and `result.config.seed` are 1.5 | the comparator is called once (for the second); the third is refused |
+| same | `runs a generation in slices and speaks the protocol: batches of events, then done` (existing; step 6) | unchanged | only `'events'` and `'checkpoint'` messages before `done`; every checkpoint of session 7; every other assertion as before |
 | `generator/tests/suites/pipeline.test.js` | `the request identity is canonical and draws nothing` | `{ seed: 5, variantId: 'classic4' }` and `{ variantId: 'classic4', seed: 5 }`; `{ variantId: 'classic4' }` | the first two equal; the third differs; `SG.rng.create` is not called (spy) |
 | same | `the request identity never throws` | `x = { variantId: 'classic4' }; x.self = x;`; `{ variantId: 'classic4', f: function () {} }` | `null` for both, no exception |
 
