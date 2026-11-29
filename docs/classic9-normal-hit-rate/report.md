@@ -53,8 +53,8 @@
   the wire fixtures change only through the approved recorders, with every changed key explained.
 - **Open.** Two owner decisions, [Q-c9n-1](#q-c9n-1-owner-activation-scope-of-the-fix) (activation scope) and
   [Q-c9n-2](#q-c9n-2-owner-validation-coverage-and-cost) (validation coverage and cost); both SAs recommend the global
-  fix with a full requalification. No disagreement between the SAs is open. Named open items are in section 6 and in
-  the plan.
+  fix with a full requalification. Both were answered (a, a) on 2026-11-29 (section 9). No disagreement between the
+  SAs is open. Named open items are in section 6 and in the plan.
 
 ## 1. Request, users and constraints
 
@@ -385,6 +385,12 @@ times (4.3), the population wording (2.5) and the pooled rate.
 The orchestrator copies this section into `clarifications.md`. Withdrawn earlier IDs: Q-OPUS-1 and Q-ASTRA-1 (merged
 into Q-c9n-1), Q-OPUS-2 (became Q-c9n-2). No supervisor question: the SAs agree on cause, predicate, version and
 recommendations.
+
+**Answered (2026-11-29).** The owner answered both questions on Discord, message 1576511196423655525 (2026-11-29
+15:12 +07:00, from the owner's account), verbatim "Q-c9n-1 a, Q-c9n-2 a": Q-c9n-1 (a), every level and variant, as
+generator version 3; Q-c9n-2 (a), the common checks, the full 135-cell requalification and the targeted 7-cell GP
+check. The questions were committed at `bdbcd553` (`clarifications.md`); the plan records the answers in its
+Decisions 5.1. The question texts below are kept as asked.
 
 ### Q-c9n-1 (owner): activation scope of the fix
 

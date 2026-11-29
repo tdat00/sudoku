@@ -36,7 +36,7 @@ Open questions for the owner, copied from `report.md` section 9 (round 1). Evide
   > 97 -> 100, đổi 62/520 hash; bộ hash không mất đề exact nào, nhưng vài seed khác (như 7130) có thể từ exact thành
   > gần đúng. (b) Chỉ classic9 Normal: đổi 18/520 hash, các ô khác giữ lỗi cũ. (c) Không sửa máy. Đề đã lưu trong
   > History vẫn mở như cũ; link chỉ có seed có thể ra đề khác.
-- **Answer (owner, ):**
+- **Answer (owner, 2026-11-29 15:12 +07:00, Discord message 1576511196423655525):** "Q-c9n-1 a, Q-c9n-2 a"
 
 ### Q-c9n-2 (owner): validation coverage and cost
 
@@ -87,4 +87,4 @@ Open questions for the owner, copied from `report.md` section 9 (round 1). Evide
   > gộp 135 ô. (c) Chỉ kiểm tra chung: không có qualification/GP mới, ghi rõ là khoảng trống, không tính là đạt. (d) Nếu
   > chỉ sửa classic9 Normal: qualification và GP chỉ ô Normal, cộng kiểm tra các ô khác không đổi. Tổng chi phí sẽ
   > được chốt trong manifest để duyệt trước khi chạy.
-- **Answer (owner, ):**
+- **Answer (owner, 2026-11-29 15:12 +07:00, Discord message 1576511196423655525):** "Q-c9n-1 a, Q-c9n-2 a"

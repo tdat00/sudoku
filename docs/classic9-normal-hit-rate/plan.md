@@ -2,13 +2,14 @@
 
 - **Status:** Draft (round 1)
 - **Revision:** SA-Astra's draft review ([round-1-draft-review](sa-astra/round-1-draft-review.md), R1-R6) applied;
-  response in [round-1-draft-response](sa-opus/round-1-draft-response.md)
+  response in [round-1-draft-response](sa-opus/round-1-draft-response.md); the owner's answers applied (2026-11-29,
+  5.1)
 - **Authors:** SA-Opus (drafter this round), SA-Astra
 - **Base commit:** `78153fcb` (main); request `ff78fc07` ([request.md](request.md))
 - **Joint report:** [report.md](report.md) (evidence: `evidence/sa-opus/` = `O`, `evidence/sa-astra/` = `E`)
-- **Open owner questions:** Q-c9n-1 (activation scope), Q-c9n-2 (validation coverage and cost), report section 9.
-  This plan is written for the jointly recommended answers, Q-c9n-1 (a) and Q-c9n-2 (a); section 9 says what changes
-  under the other answers.
+- **Owner answers:** Q-c9n-1 (a), every level and variant; Q-c9n-2 (a), the full 135-cell requalification plus the
+  targeted 7-cell GP check and the common checks (Discord message 1576511196423655525, 2026-11-29 15:12 +07:00;
+  questions at `bdbcd553`, [clarifications.md](clarifications.md); Decisions 5.1). No owner question is open.
 
 ## 1. Goal
 
@@ -30,7 +31,8 @@ clue floor.
   `generator/tests/fixtures/replay-wire.js`; the formal golden check.
 - Documents: `generator/design.md` §6.8, both developer guides and both user guides, the S-AV14 closure record, the
   two CI workflow comments that cite 83 of 100.
-- The validation runs of Q-c9n-2, under an owner-approved priced manifest.
+- The validation of Q-c9n-2 (a), under an owner-approved priced manifest: the common checks (acceptance T1-T10), the
+  full 135-cell requalification under the unchanged protocol and the targeted 7-cell GP check (4.5).
 
 **Out of scope**
 
@@ -42,8 +44,10 @@ clue floor.
 - `core/js` and the Player: no file changes. `difficultySupport` lists: changed only by a separate owner publication
   decision after the requalification.
 - A full §9.1 GP campaign (N2), and dedicated fixes or extra exploratory campaigns for hidden large-board levels.
-  Hidden large-board cells remain in the unchanged 135-cell qualification when Q-c9n-2 (a) is selected (N9); they are
-  not silently left out of that manifest.
+  Hidden large-board cells remain in the unchanged 135-cell qualification (N9); they are not left out of its
+  manifest.
+- The options the owner did not choose: a classic9-Normal-only opt-in (Q-c9n-1 (b)), no engine change or a
+  definition or threshold change (Q-c9n-1 (c)), and the validation packages Q-c9n-2 (b), (c) and (d).
 
 ## 3. Current state (summary)
 
@@ -167,9 +171,9 @@ internal).
   puzzles change (classic6/hard 350 ms, classic9/easy 2,342, normal 2,627 and expert 1,323, butterfly/normal 3,000,
   flower/normal 8,000) and of diagonalX/normal (200), whose screened p95 is close to its target: 350 requests, a
   targeted subset, not a GP verdict on all 85 offers. The serial screens' mean times give about 1 min of generation
-  [A]; the duration is priced in the manifest. Under Q-c9n-1 (b) only classic9/normal is measured (Q-c9n-2 (d)). A
-  miss stays a failed measurement and needs a pack-author ruling; the owner decides any acceptance waiver or changed
-  risk (B5); no target changes. The qualification never stands in for GP.
+  [A]; the duration is priced in the manifest. A miss stays a failed measurement and needs a pack-author ruling; the
+  owner decides any acceptance waiver or changed risk (B5); no target changes. The qualification never stands in for
+  GP.
 
 ### 4.6 Tests
 
@@ -197,26 +201,34 @@ The existing work-conservation, cap, allowance and checkpoint tests stay as they
 
 ## 5. Decisions
 
-Proposed joint technical decisions of the SAs (authority: the role rules), subject to both SAs' acceptance of this
-draft. The inspected code base `78153fcb` is not the commit that records them: the new decisions are recorded by this
-plan and the two round-1 cross-reviews, and the orchestrator fills in their recording commit after committing them
-and before the plan is marked Final. D5 inherits the approved version policy of improve-generating; its activation
-still depends on Q-c9n-1. Owner questions are listed after the table and are **not** decided here.
+### 5.1 Owner decisions
 
 | ID | Decision | Decided by | Date | Source commit |
 |---|---|---|---|---|
-| D1 | The cause of S-AV14 is the order of the floor check in the local search's swap (`digger.js:1802-1808`) combined with digs that end at the floor; the fix changes only that check | SA-Opus, SA-Astra | 2026-11-29 | pending: this plan §5 and both round-1 cross-reviews; the recording commit is filled in before Final |
-| D2 | The rule is the measured one (4.2): pure removals as today; a floor-crossing swap draw keeps its addition and is checked on the net clue count and **every** unit; not a touched-units variant (CR-ASTRA-1) | SA-Opus, SA-Astra | 2026-11-29 | pending: this plan §5 and both round-1 cross-reviews; the recording commit is filled in before Final |
-| D3 | The implementation must reproduce the prototype's records exactly (puzzles, exact flags, attempts, work) on the frozen populations; the reference text of the behaviour is `O/probe.cjs` `swapReplacement` | SA-Opus, SA-Astra | 2026-11-29 | pending: this plan §5 and both round-1 cross-reviews; the recording commit is filled in before Final |
-| D4 | Unchanged: rating version 3, exactness, target policy, bands, weights, tiers, clue floors and unit minimums, attempts, samples, caps, guards, the 90 % threshold, retained time budgets | SA-Opus, SA-Astra | 2026-11-29 | pending: this plan §5 and both round-1 cross-reviews; the recording commit is filled in before Final |
-| D5 | Generator version 3, `SUPPORTED_GENERATOR_VERSIONS = [3]`, no version-2 generation branch; recorded versions of stored data are never rewritten (existing approved policy) | SA-Opus, SA-Astra | 2026-11-29 | `21821238`, `docs/improve-generating/plan.md` §4.6, lines 432-438 (Q-IG5-2 (a)): inherited policy; activation pending Q-c9n-1 |
-| D6 | Killer's local-search unit-minimum resolution is not changed in this plan (N1) | SA-Opus, SA-Astra | 2026-11-29 | pending: this plan §5 and both round-1 cross-reviews; the recording commit is filled in before Final |
-| D7 | Artefacts change only through their recorders, after a check and a per-key change report; unexpected keys or fields stop the task for a ruling | SA-Opus, SA-Astra | 2026-11-29 | pending: this plan §5 and both round-1 cross-reviews; the recording commit is filled in before Final |
-| D8 | The acceptance gate is the existing 90 % batch plus the record identity of D3; the measured 99.7 % and the score mix are characterisation, not a new service level or a definition | SA-Opus, SA-Astra | 2026-11-29 | pending: this plan §5 and both round-1 cross-reviews; the recording commit is filled in before Final |
-| D9 | No new shown text; the guides change only for generator version 3 and the documented local-search rule | SA-Opus, SA-Astra | 2026-11-29 | pending: this plan §5 and both round-1 cross-reviews; the recording commit is filled in before Final |
-| D10 | The qualification is not a GP measurement; GP is a separate, priced item (CR-ASTRA-3) | SA-Opus, SA-Astra | 2026-11-29 | pending: this plan §5 and both round-1 cross-reviews; the recording commit is filled in before Final |
+| Q-c9n-1 | (a): the measured final-state floor check for local-search swaps is activated in every level and variant, as generator version 3 | owner (Discord) | 2026-11-29 | question `bdbcd553` (`clarifications.md`); answer Discord message 1576511196423655525, 2026-11-29 15:12 +07:00 |
+| Q-c9n-2 | (a): the common checks, the full requalification of the 135 cells under the unchanged protocol (one merged record on version 3) and the targeted 50-run GP check of the seven cells of 4.5 | owner (Discord) | 2026-11-29 | question `bdbcd553` (`clarifications.md`); answer Discord message 1576511196423655525, 2026-11-29 15:12 +07:00 |
 
-Open owner questions (report section 9): **Q-c9n-1** activation scope; **Q-c9n-2** validation coverage and cost.
+Owner approvals still to come, by the existing rules and not open questions: the priced run manifest before any
+timed, heavy or recording run (P0), and any publication change after the requalification (P3).
+
+### 5.2 SA technical decisions
+
+Decided by SA-Opus and SA-Astra (authority: the role rules); recorded at `bdbcd553` (this plan §5 and both round-1
+cross-reviews). The inspected code base is `78153fcb`. D5 inherits the approved version policy of improve-generating
+and is activated by Q-c9n-1 (a).
+
+| ID | Decision | Decided by | Date | Source commit |
+|---|---|---|---|---|
+| D1 | The cause of S-AV14 is the order of the floor check in the local search's swap (`digger.js:1802-1808`) combined with digs that end at the floor; the fix changes only that check | SA-Opus, SA-Astra | 2026-11-29 | `bdbcd553` |
+| D2 | The rule is the measured one (4.2): pure removals as today; a floor-crossing swap draw keeps its addition and is checked on the net clue count and **every** unit; not a touched-units variant (CR-ASTRA-1) | SA-Opus, SA-Astra | 2026-11-29 | `bdbcd553` |
+| D3 | The implementation must reproduce the prototype's records exactly (puzzles, exact flags, attempts, work) on the frozen populations; the reference text of the behaviour is `O/probe.cjs` `swapReplacement` | SA-Opus, SA-Astra | 2026-11-29 | `bdbcd553` |
+| D4 | Unchanged: rating version 3, exactness, target policy, bands, weights, tiers, clue floors and unit minimums, attempts, samples, caps, guards, the 90 % threshold, retained time budgets | SA-Opus, SA-Astra | 2026-11-29 | `bdbcd553` |
+| D5 | Generator version 3, `SUPPORTED_GENERATOR_VERSIONS = [3]`, no version-2 generation branch; recorded versions of stored data are never rewritten (existing approved policy) | SA-Opus, SA-Astra | 2026-11-29 | `21821238`, `docs/improve-generating/plan.md` §4.6, lines 432-438 (Q-IG5-2 (a)): inherited policy; activated by Q-c9n-1 (a) |
+| D6 | Killer's local-search unit-minimum resolution is not changed in this plan (N1) | SA-Opus, SA-Astra | 2026-11-29 | `bdbcd553` |
+| D7 | Artefacts change only through their recorders, after a check and a per-key change report; unexpected keys or fields stop the task for a ruling | SA-Opus, SA-Astra | 2026-11-29 | `bdbcd553` |
+| D8 | The acceptance gate is the existing 90 % batch plus the record identity of D3; the measured 99.7 % and the score mix are characterisation, not a new service level or a definition | SA-Opus, SA-Astra | 2026-11-29 | `bdbcd553` |
+| D9 | No new shown text; the guides change only for generator version 3 and the documented local-search rule | SA-Opus, SA-Astra | 2026-11-29 | `bdbcd553` |
+| D10 | The qualification is not a GP measurement; GP is a separate, priced item (CR-ASTRA-3) | SA-Opus, SA-Astra | 2026-11-29 | `bdbcd553` |
 
 ## 6. Acceptance criteria
 
@@ -226,9 +238,9 @@ Open owner questions (report section 9): **Q-c9n-1** activation scope; **Q-c9n-2
 |---|---|---|
 | B1 | The S-AV14 assertion passes: at least 90 of 100 exact on 7000-7099, test unchanged (expected 100) | the filtered heavy Normal batch, all 8 tests, `--results` record |
 | B2 | The frozen holdout 8000-8099 has at least 90 of 100 exact, every miss reported (expected 100) | a bounded probe with the batch call |
-| B3 | Every remeasured currently offered cell keeps its offer under the unchanged qualification protocol; a lost verdict blocks acceptance until the owner decides. Under Q-c9n-2 (c) this is explicitly not measured (an owner-selected gap), not a current-source pass | the owner-selected qualification records and their scope; no stale-cell retagging and no implied full merge |
+| B3 | Every currently offered cell keeps its offer in the full 135-cell requalification under the unchanged protocol; a lost verdict blocks acceptance until the owner decides; a hidden cell that now qualifies is reported, its publication a separate owner decision | the merged 135-cell qualification record on the version-3 source; no stale-cell retagging |
 | B4 | Every returned puzzle is valid and unique with a complete sound proof; a miss keeps its honest warnings | the invariant checks of the batch and of the probes |
-| B5 | Every selected GP cell has a complete 50-run record against the strict `p95 < target`. A miss stays a failed measurement and needs a pack-author ruling; the owner decides any acceptance waiver or changed risk; targets stay unchanged. If GP is not selected, an owner-selected gap is recorded, not a pass | the explicitly selected GP records and their dispositions; no all-offer GP claim |
+| B5 | Each of the seven GP cells of 4.5 has a complete 50-run record against the strict `p95 < target`. A miss stays a failed measurement and needs a pack-author ruling; the owner decides any acceptance waiver or changed risk; targets stay unchanged | the seven GP records and their dispositions; no all-offer GP claim |
 
 **Technical**
 
@@ -262,11 +274,11 @@ Open owner questions (report section 9): **Q-c9n-1** activation scope; **Q-c9n-2
 
 | Phase / task | Content | Gate |
 |---|---|---|
-| P0 | Both owner questions answered; both SAs accept the final plan; task pack and priced run manifest approved, each invocation below 540 s | no implementation before the final plan |
+| P0 | Owner answers recorded (5.1, done); both SAs accept the final plan; task pack released; the priced run manifest approved by the owner, each invocation below 540 s | no implementation before the final plan; no timed, heavy or recording run before the manifest approval |
 | P1 Implementation, identity and artefacts | in this order, in one task: the 4.2 rule and helper, version 3 and pins, the cases of 4.6 and the EN/VI documents; the frozen-record comparison; the bounded hash and wire checks with per-key change reports; the authorized recorder refresh; the formal golden and wire checks; then both complete quick sets | acceptance T1-T7 and T10, B2; one coherent green implementation and artefact commit |
-| P2 Heavy validation | GD classic9 (7 levels) and the confusion matrix; the selected manual cases of acceptance T9; the targeted GP if selected | B1, B4, B5, T8, T9 |
-| P3 Requalification | the owner-selected qualification scope; a current-source report and any publication proposal to the owner | B3 when measured; otherwise an explicit owner-selected gap, never a pass |
-| P4 Closure | the dated S-AV14 closure record, the workflow comments, the evidence index and every disposition | all applicable criteria met; selected coverage gaps recorded; no unresolved blocking failure |
+| P2 Heavy validation | GD classic9 (7 levels) and the confusion matrix; the selected manual cases of acceptance T9; the targeted 7-cell GP check | B1, B4, B5, T8, T9 |
+| P3 Requalification | the full requalification of the 135 cells under the unchanged protocol, one merged record on the version-3 source; a current-source report and any publication proposal to the owner | B3 |
+| P4 Closure | the dated S-AV14 closure record, the workflow comments, the evidence index and every disposition | all criteria met, or each failure ruled on by the pack author with any waiver decided by the owner; no unresolved blocking failure |
 
 Order: P0 -> P1 -> P2 -> P3 -> P4. The code and the fixtures it changes stay in one implementation task: the complete
 quick sets run after the approved fixture refresh, never against the known stale smoke hash of classic9/normal
@@ -286,8 +298,8 @@ the technical criteria T1-T10.)
 | N6 | classic9 Normal's shallow region (naked-pair puzzles score at least 180 when E >= 24) | a calibration observation for a later rating review |
 | N7 | The manual Normal median check is machine-dependent (326 ms on the base source) | expected to pass (126-139 ms measured); results kept raw |
 | N8 | Independence: SA-Opus saw SA-Astra's file names and three report lines before its round-1 analysis was written | disclosed in both analyses and the report |
-| N9 | Hidden large-board levels were not measured with the fix | not offered; the 135-cell requalification of Q-c9n-2 (a) covers their verdicts; under (b) or (c) they stay unmeasured, a recorded gap |
-| N10 | Under Q-c9n-1 (b), sections 2 and 4-8 are rewritten for a validated classic9 Normal opt-in (for example `localSearchPolicy` on classic9, with its registry checks and documents), 18 Normal hash changes and version fields only in all five wires. Validation follows the explicit Q-c9n-2 answer: the scoped package (d) has both quick sets, frozen Normal identity, classic9 GD, hashes, wires and goldens, the single unchanged classic9/normal qualification cell, a 50-run GP check of classic9/normal only and parity checks on the other cells; it leaves out the other-variant manual cases and the other six GP cells. If the owner selects a broader package, that package's coverage applies | conditional; both answers are resolved into the final plan, not left to the developer as an exception |
+| N9 | Hidden large-board levels were not measured with the fix | not offered; the 135-cell requalification (Q-c9n-2 (a)) covers their verdicts |
+| N10 | The classic9-Normal-only opt-in and the scoped validation package (d) | closed 2026-11-29: the owner chose Q-c9n-1 (a) and Q-c9n-2 (a) (5.1); out of scope (section 2) |
 
 ## 10. References
 
