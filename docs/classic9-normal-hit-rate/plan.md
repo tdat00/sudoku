@@ -1,6 +1,7 @@
 # Plan: classic9 Normal hit rate (S-AV14)
 
-- **Status:** Draft (round 1)
+- **Status:** Final (2026-11-29, base `78153fcb`)
+- **Sign-offs:** SA-Opus accept, SA-Astra accept (2026-11-29, on the revision with the owner's answers)
 - **Revision:** SA-Astra's draft review ([round-1-draft-review](sa-astra/round-1-draft-review.md), R1-R6) applied;
   response in [round-1-draft-response](sa-opus/round-1-draft-response.md); the owner's answers applied (2026-11-29,
   5.1)
@@ -9,7 +10,7 @@
 - **Joint report:** [report.md](report.md) (evidence: `evidence/sa-opus/` = `O`, `evidence/sa-astra/` = `E`)
 - **Owner answers:** Q-c9n-1 (a), every level and variant; Q-c9n-2 (a), the full 135-cell requalification plus the
   targeted 7-cell GP check and the common checks (Discord message 1576511196423655525, 2026-11-29 15:12 +07:00;
-  questions at `bdbcd553`, [clarifications.md](clarifications.md); Decisions 5.1). No owner question is open.
+  questions at `bdbcd553`, answers recorded at `5d1ab538` in [clarifications.md](clarifications.md); Decisions 5.1). No owner question is open.
 
 ## 1. Goal
 
