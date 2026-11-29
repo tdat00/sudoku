@@ -1,0 +1,33 @@
+PASS approval null is refused: exit 1
+PASS approval null starts no command and writes no ledger
+PASS approval false is refused: exit 1
+PASS approval false starts no command and writes no ledger
+PASS approval pending is refused: exit 1
+PASS approval pending starts no command and writes no ledger
+PASS approval nomessage is refused: exit 1
+PASS approval nomessage starts no command and writes no ledger
+PASS a dry run works before the approval: exit 0
+PASS a dry run starts nothing and writes no ledger
+PASS an approved family runs: exit 0
+PASS both entries are done with a receipt
+PASS the lease is released at the end
+PASS a terminal entry blocks a second run: exit 1
+PASS a permitted command exit 1 ends the family with exit 0: exit 0
+PASS its entry is done with exit 1
+PASS a command exit that is not permitted stops the family: exit 1
+PASS a missing receipt is unknown and stops: exit 1, state unknown
+PASS the unknown command is charged, not zero: seconds 0.429
+PASS the unknown entry blocks a free retry: exit 1
+PASS two receipts are unknown and stop: exit 1
+PASS no timing slot is not-started, 0 s, and stops: exit 1, state not-started
+PASS the last invocation above its bound is an overrun that stops: exit 1
+PASS the overrun is charged and recorded: seconds 3.585
+PASS a file-only command past its deadline is failed and stops: exit 1, state failed
+PASS a cell is admitted when the pool keeps 540 s plus the merge (600 >= 590): exit 0
+PASS a cell is refused when the pool cannot keep 540 s plus the merge (580 < 590): exit 1
+PASS a second driver of a leased ledger stops before it starts a command: started True, exit 1
+PASS the first driver finishes its command
+PASS the interrupted driver left its started entry and no lease: started True
+PASS the interrupted invocation is not run again: exit 1
+PASS an unresolved start blocks every further dispatch of the ledger: exit 1
+RUNNER SELFTEST 32 passed, 0 failed

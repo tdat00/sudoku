@@ -1,0 +1,75 @@
+{
+  "schema": "c9n-manifest-1",
+  "commandCeilingSeconds": 540,
+  "pools": {
+    "q": {
+      "families": [
+        "Q",
+        "QM"
+      ],
+      "totalBoundSeconds": 600
+    }
+  },
+  "families": [
+    {
+      "id": "Q",
+      "task": "selftest",
+      "what": "selftest",
+      "locked": true,
+      "cwd": ".",
+      "pool": "q",
+      "invocations": [
+        {
+          "label": "pool-1",
+          "exitCodes": [
+            0
+          ],
+          "referenceSeconds": 1,
+          "reference": "selftest",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/pool-1.txt",
+            "--sleep=0",
+            "--exit=0",
+            "--tag=pool-1"
+          ]
+        }
+      ],
+      "aggregateBoundSeconds": 30
+    },
+    {
+      "id": "QM",
+      "task": "selftest",
+      "what": "selftest",
+      "locked": false,
+      "cwd": ".",
+      "pool": "q",
+      "invocations": [
+        {
+          "label": "poolmerge-1",
+          "exitCodes": [
+            0
+          ],
+          "referenceSeconds": 1,
+          "reference": "selftest",
+          "boundSeconds": 50,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/poolmerge-1.txt",
+            "--sleep=0",
+            "--exit=0",
+            "--tag=poolmerge-1"
+          ]
+        }
+      ],
+      "aggregateBoundSeconds": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "owner": "tdat00",
+    "messageId": "selftest",
+    "approvedAt": "2026-11-29T18:00:00+07:00"
+  }
+}

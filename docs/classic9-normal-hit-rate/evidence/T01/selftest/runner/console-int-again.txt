@@ -1,0 +1,1 @@
+STOP the ledger holds an unresolved started entry (interrupted run, unknown work): IA 1 int-a (started 2026-11-29T19:39:18.750+07:00); it is reconciled by the orchestrator and the pack author before any further run

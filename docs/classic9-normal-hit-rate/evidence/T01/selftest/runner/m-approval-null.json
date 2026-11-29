@@ -1,0 +1,35 @@
+{
+  "schema": "c9n-manifest-1",
+  "commandCeilingSeconds": 540,
+  "pools": null,
+  "families": [
+    {
+      "id": "A",
+      "task": "selftest",
+      "what": "selftest",
+      "locked": true,
+      "cwd": ".",
+      "pool": null,
+      "invocations": [
+        {
+          "label": "approval-null",
+          "exitCodes": [
+            0
+          ],
+          "referenceSeconds": 1,
+          "reference": "selftest",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/approval-null.txt",
+            "--sleep=0",
+            "--exit=0",
+            "--tag=approval-null"
+          ]
+        }
+      ],
+      "aggregateBoundSeconds": 30
+    }
+  ],
+  "approval": null
+}

@@ -1,0 +1,1 @@
+STOP the manifest is not approved (approval is {"status":"approved","owner":"tdat00","messageId":"","approvedAt":"2026-11-29T18:00:00+07:00"}; it needs status 'approved', owner, messageId and approvedAt)

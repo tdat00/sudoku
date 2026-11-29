@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 111,
+ "label": "C9N-T04-butterfly-normal",
+ "cell": "butterfly/normal",
+ "shard": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-normal.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "4400c6feff29f8f7",
+ "summary": {
+  "n": 40,
+  "hits": 40,
+  "rate": 1,
+  "p50": 164.4548,
+  "p95": 1214.4801,
+  "max": 1653.3188,
+  "verdict": "offered",
+  "stopped": null,
+  "errors": 0,
+  "approximate": 0,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

@@ -1,0 +1,18 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "SELF",
+ "index": 8,
+ "label": "C9N-T03-GD-normal",
+ "results": "docs/classic9-normal-hit-rate/evidence/T01/selftest/heavy/res/case-8.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/T01/selftest/heavy/lists/C9N-T03-GD-normal.json",
+ "timeFactor": 2,
+ "tests": 7,
+ "integrity": [
+  "selection {\"count\":7,\"exact\":null,\"filter\":\"difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal >\",\"set\":\"suites\",\"suites\":[\"difficulty\"]} is not the inventory's {\"count\":8,\"exact\":null,\"filter\":\"difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal >\",\"set\":\"suites\",\"suites\":[\"difficulty\"]}",
+  "missing test difficulty#85 difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal > I5: every puzzle has a complete proof; an exact one has its score in the band"
+ ],
+ "failures": [],
+ "status": "blocking",
+ "exit": 1
+}

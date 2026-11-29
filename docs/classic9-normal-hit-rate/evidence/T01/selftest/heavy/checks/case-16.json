@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "SELF",
+ "index": 16,
+ "label": "C9N-T03-variants-samurai",
+ "results": "docs/classic9-normal-hit-rate/evidence/T01/selftest/heavy/res/case-16.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/T01/selftest/heavy/lists/C9N-T03-variants-samurai.json",
+ "timeFactor": 2,
+ "tests": 14,
+ "integrity": [],
+ "failures": [
+  {
+   "cls": "availability",
+   "blocking": false,
+   "sav14": false,
+   "fullName": "variants > variants: samurai > CV3 hard: puzzles at the supported level",
+   "error": "Error",
+   "message": "samurai hard: none of 2 puzzles hit it",
+   "numbers": {
+    "variant": "samurai",
+    "level": "hard",
+    "puzzles": 2,
+    "hits": 0
+   }
+  }
+ ],
+ "status": "numerical",
+ "exit": 10
+}

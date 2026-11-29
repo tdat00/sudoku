@@ -1,0 +1,2037 @@
+{
+ "families": [
+  {
+   "id": "Q-T04",
+   "cwd": "generator",
+   "locked": true,
+   "pool": "qualification",
+   "invocations": [
+    {
+     "label": "C9N-T04-classic4-veryEasy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-veryEasy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic4-easy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-easy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic4-normal",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-normal.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic4-hard",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-hard.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic4-expert",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-expert.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic4-master",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-master.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic4-nightmare",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-nightmare.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic4-hell1",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-hell1.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic4-hell2",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic4-hell2.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic6-veryEasy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-veryEasy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic6-easy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-easy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic6-normal",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-normal.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic6-hard",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-hard.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic6-expert",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-expert.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic6-master",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-master.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic6-nightmare",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-nightmare.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic6-hell1",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-hell1.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic6-hell2",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic6-hell2.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic9-veryEasy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-veryEasy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic9-easy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-easy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic9-normal",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-normal.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic9-hard",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-hard.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic9-expert",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-expert.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic9-master",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-master.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic9-nightmare",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-nightmare.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic9-hell1",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-hell1.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-classic9-hell2",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/classic9-hell2.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega12-veryEasy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-veryEasy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega12-easy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-easy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega12-normal",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-normal.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega12-hard",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-hard.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega12-expert",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-expert.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega12-master",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-master.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega12-nightmare",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-nightmare.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega12-hell1",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-hell1.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega12-hell2",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega12-hell2.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega16-veryEasy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-veryEasy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega16-easy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-easy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega16-normal",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-normal.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega16-hard",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-hard.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega16-expert",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-expert.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega16-master",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-master.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega16-nightmare",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-nightmare.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega16-hell1",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-hell1.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-mega16-hell2",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/mega16-hell2.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-diagonalX-veryEasy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-veryEasy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-diagonalX-easy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-easy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-diagonalX-normal",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-normal.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-diagonalX-hard",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-hard.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-diagonalX-expert",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-expert.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-diagonalX-master",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-master.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-diagonalX-nightmare",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-nightmare.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-diagonalX-hell1",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-hell1.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-diagonalX-hell2",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/diagonalX-hell2.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-hyper-veryEasy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-veryEasy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-hyper-easy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-easy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-hyper-normal",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-normal.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-hyper-hard",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-hard.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-hyper-expert",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-expert.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-hyper-master",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-master.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-hyper-nightmare",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-nightmare.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-hyper-hell1",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-hell1.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-hyper-hell2",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/hyper-hell2.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-jigsaw9-veryEasy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-veryEasy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-jigsaw9-easy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-easy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-jigsaw9-normal",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-normal.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-jigsaw9-hard",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-hard.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-jigsaw9-expert",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-expert.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-jigsaw9-master",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-master.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-jigsaw9-nightmare",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-nightmare.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-jigsaw9-hell1",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-hell1.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-jigsaw9-hell2",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/jigsaw9-hell2.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-killer-veryEasy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-veryEasy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-killer-easy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-easy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-killer-normal",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-normal.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-killer-hard",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-hard.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-killer-expert",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-expert.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-killer-master",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-master.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-killer-nightmare",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-nightmare.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-killer-hell1",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-hell1.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-killer-hell2",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-hell2.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-greaterThan-veryEasy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-veryEasy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-greaterThan-easy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-easy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-greaterThan-normal",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-normal.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-greaterThan-hard",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-hard.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-greaterThan-expert",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-expert.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-greaterThan-master",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-master.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-greaterThan-nightmare",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-nightmare.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-greaterThan-hell1",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-hell1.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-greaterThan-hell2",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/greaterThan-hell2.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-samurai-veryEasy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-veryEasy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-samurai-easy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-easy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-samurai-normal",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-normal.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-samurai-hard",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-hard.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-samurai-expert",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-expert.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-samurai-master",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-master.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-samurai-nightmare",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-nightmare.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-samurai-hell1",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-hell1.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-samurai-hell2",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-hell2.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-sohei-veryEasy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-veryEasy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-sohei-easy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-easy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-sohei-normal",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-normal.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-sohei-hard",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-hard.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-sohei-expert",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-expert.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-sohei-master",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-master.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-sohei-nightmare",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-nightmare.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-sohei-hell1",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-hell1.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-sohei-hell2",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-hell2.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-butterfly-veryEasy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-veryEasy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-butterfly-easy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-easy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-butterfly-normal",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-normal.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-butterfly-hard",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-hard.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-butterfly-expert",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-expert.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-butterfly-master",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-master.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-butterfly-nightmare",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-nightmare.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-butterfly-hell1",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-hell1.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-butterfly-hell2",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-hell2.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-flower-veryEasy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-veryEasy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-flower-easy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-easy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-flower-normal",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-normal.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-flower-hard",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-hard.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-flower-expert",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-expert.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-flower-master",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-master.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-flower-nightmare",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-nightmare.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-flower-hell1",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-hell1.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-flower-hell2",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-hell2.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-wordoku-veryEasy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-veryEasy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-wordoku-easy",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-easy.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-wordoku-normal",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-normal.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-wordoku-hard",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-hard.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-wordoku-expert",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-expert.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-wordoku-master",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-master.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-wordoku-nightmare",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-nightmare.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-wordoku-hell1",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-hell1.json"
+     ]
+    },
+    {
+     "label": "C9N-T04-wordoku-hell2",
+     "exitCodes": [
+      0
+     ],
+     "boundSeconds": 100,
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=tests/artifacts/improve-generating-v5/evidence/T22b/cells/wordoku-hell2.json"
+     ]
+    }
+   ]
+  }
+ ]
+}

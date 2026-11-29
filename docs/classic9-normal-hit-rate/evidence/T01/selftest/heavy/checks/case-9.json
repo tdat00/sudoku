@@ -1,0 +1,23 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "SELF",
+ "index": 9,
+ "label": "C9N-T03-GD-normal",
+ "results": "docs/classic9-normal-hit-rate/evidence/T01/selftest/heavy/res/case-9.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/T01/selftest/heavy/lists/C9N-T03-GD-normal.json",
+ "timeFactor": 2,
+ "tests": 8,
+ "integrity": [],
+ "failures": [
+  {
+   "cls": "skipped",
+   "blocking": true,
+   "fullName": "difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal > I2, I3, I6: givens belong to the solution they determine; at least minClues",
+   "error": null,
+   "message": ""
+  }
+ ],
+ "status": "blocking",
+ "exit": 1
+}

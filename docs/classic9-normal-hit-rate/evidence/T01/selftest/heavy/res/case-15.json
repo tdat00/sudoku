@@ -1,0 +1,178 @@
+{
+ "schema": 1,
+ "app": "generator",
+ "node": "v26.13.0",
+ "sourceHash": "selftest",
+ "timeFactor": 2,
+ "selection": {
+  "set": "suites",
+  "suites": [
+   "variants"
+  ],
+  "filter": "> variants: samurai >",
+  "exact": null,
+  "count": 14
+ },
+ "complete": true,
+ "sourceStable": true,
+ "wallMs": 1,
+ "results": {
+  "total": 14,
+  "passed": 13,
+  "failed": 1,
+  "skipped": 0,
+  "bailed": false,
+  "ms": 1,
+  "tests": [
+   {
+    "suite": "variants",
+    "name": "CV0 the definition and its difficulty spec are sound",
+    "fullName": "variants > variants: samurai > CV0 the definition and its difficulty spec are sound",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 134
+   },
+   {
+    "suite": "variants",
+    "name": "CV1 every model passes model.validate (all option values too)",
+    "fullName": "variants > variants: samurai > CV1 every model passes model.validate (all option values too)",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 135
+   },
+   {
+    "suite": "variants",
+    "name": "CV2 full grids are valid for every seed",
+    "fullName": "variants > variants: samurai > CV2 full grids are valid for every seed",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 136
+   },
+   {
+    "suite": "variants",
+    "name": "CV3 veryEasy: puzzles at the supported level",
+    "fullName": "variants > variants: samurai > CV3 veryEasy: puzzles at the supported level",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 137
+   },
+   {
+    "suite": "variants",
+    "name": "CV3 normal: puzzles at the supported level",
+    "fullName": "variants > variants: samurai > CV3 normal: puzzles at the supported level",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 138
+   },
+   {
+    "suite": "variants",
+    "name": "CV3 hard: puzzles at the supported level",
+    "fullName": "variants > variants: samurai > CV3 hard: puzzles at the supported level",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 139
+   },
+   {
+    "suite": "variants",
+    "name": "CV3 expert: puzzles at the supported level",
+    "fullName": "variants > variants: samurai > CV3 expert: puzzles at the supported level",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 140
+   },
+   {
+    "suite": "variants",
+    "name": "CV3 master: puzzles at the supported level",
+    "fullName": "variants > variants: samurai > CV3 master: puzzles at the supported level",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 141
+   },
+   {
+    "suite": "variants",
+    "name": "CV3 hell2: puzzles at the supported level",
+    "fullName": "variants > variants: samurai > CV3 hell2: puzzles at the supported level",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 142
+   },
+   {
+    "suite": "variants",
+    "name": "CV3 unsupported: other levels are refused",
+    "fullName": "variants > variants: samurai > CV3 unsupported: other levels are refused",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 143
+   },
+   {
+    "suite": "variants",
+    "name": "CV4 invariants I1-I7 hold (I6 with the variant's clue floor)",
+    "fullName": "variants > variants: samurai > CV4 invariants I1-I7 hold (I6 with the variant's clue floor)",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 144
+   },
+   {
+    "suite": "variants",
+    "name": "CV5 the same seed gives the same puzzle",
+    "fullName": "variants > variants: samurai > CV5 the same seed gives the same puzzle",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 145
+   },
+   {
+    "suite": "variants",
+    "name": "CV6 soft: generation never hangs (milestones: perf.test.js)",
+    "fullName": "variants > variants: samurai > CV6 soft: generation never hangs (milestones: perf.test.js)",
+    "status": "fail",
+    "ms": 1,
+    "reason": "",
+    "error": {
+     "name": "Error",
+     "message": "samurai hard seed 12: 65000 ms",
+     "stack": "Error: samurai hard seed 12: 65000 ms"
+    },
+    "ordinal": 146
+   },
+   {
+    "suite": "variants",
+    "name": "CV7 name, options and levels exist in both locale packs",
+    "fullName": "variants > variants: samurai > CV7 name, options and levels exist in both locale packs",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 147
+   }
+  ],
+  "suites": [],
+  "benches": []
+ },
+ "registrationErrors": [],
+ "argv": [],
+ "machine": {}
+}

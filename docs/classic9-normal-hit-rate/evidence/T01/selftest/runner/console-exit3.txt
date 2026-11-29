@@ -1,0 +1,4 @@
+=== E3 1/2 exit3-1 (bound 30 s; remainder 60.0 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/exit3-1.txt --sleep=0 --exit=3 --tag=exit3-1
+fake-child exit3-1: sleeping 0 ms, then exit 3
+exit3-1 exit=3 seconds=0.073
+STOP exit3-1 ended with exit 3, not one of 0

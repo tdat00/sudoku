@@ -1,0 +1,56 @@
+{
+  "schema": "c9n-manifest-1",
+  "commandCeilingSeconds": 540,
+  "pools": null,
+  "families": [
+    {
+      "id": "E3",
+      "task": "selftest",
+      "what": "selftest",
+      "locked": true,
+      "cwd": ".",
+      "pool": null,
+      "invocations": [
+        {
+          "label": "exit3-1",
+          "exitCodes": [
+            0
+          ],
+          "referenceSeconds": 1,
+          "reference": "selftest",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/exit3-1.txt",
+            "--sleep=0",
+            "--exit=3",
+            "--tag=exit3-1"
+          ]
+        },
+        {
+          "label": "exit3-2",
+          "exitCodes": [
+            0
+          ],
+          "referenceSeconds": 1,
+          "reference": "selftest",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/exit3-2.txt",
+            "--sleep=0",
+            "--exit=0",
+            "--tag=exit3-2"
+          ]
+        }
+      ],
+      "aggregateBoundSeconds": 60
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "owner": "tdat00",
+    "messageId": "selftest",
+    "approvedAt": "2026-11-29T18:00:00+07:00"
+  }
+}

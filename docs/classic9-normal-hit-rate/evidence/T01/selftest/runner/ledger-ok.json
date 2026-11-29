@@ -1,0 +1,40 @@
+{
+  "families": {
+    "OK": {
+      "runs": [
+        {
+          "admission": {
+            "remainder": 60.0,
+            "need": 30.0
+          },
+          "note": null,
+          "state": "done",
+          "exit": 0,
+          "endedAt": "2026-11-29T19:38:56.486+07:00",
+          "startedAt": "2026-11-29T19:38:56.190+07:00",
+          "label": "ok-1",
+          "overrun": false,
+          "seconds": 0.181,
+          "n": 1
+        },
+        {
+          "admission": {
+            "remainder": 59.819,
+            "need": 30.0
+          },
+          "note": null,
+          "state": "done",
+          "exit": 0,
+          "endedAt": "2026-11-29T19:38:56.680+07:00",
+          "startedAt": "2026-11-29T19:38:56.502+07:00",
+          "label": "ok-2",
+          "overrun": false,
+          "seconds": 0.171,
+          "n": 2
+        }
+      ],
+      "used": 0.352
+    }
+  },
+  "schema": "c9n-allowance-2"
+}

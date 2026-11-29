@@ -1,0 +1,7 @@
+=== OK 1/2 ok-1 (bound 30 s; remainder 60.0 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/ok-1.txt --sleep=100 --exit=0 --tag=ok-1
+fake-child ok-1: sleeping 100 ms, then exit 0
+ok-1 exit=0 seconds=0.181
+=== OK 2/2 ok-2 (bound 30 s; remainder 59.8 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/ok-2.txt --sleep=100 --exit=0 --tag=ok-2
+fake-child ok-2: sleeping 100 ms, then exit 0
+ok-2 exit=0 seconds=0.171
+FAMILY OK: 2 invocation(s) ran; used 0.4 s of 60 s; command exits: 0 x 2

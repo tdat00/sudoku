@@ -1,0 +1,17 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "SELF",
+ "index": 24,
+ "label": "ROOT-LIST-2",
+ "results": "docs/classic9-normal-hit-rate/evidence/T01/selftest/heavy/res/case-24.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/T01/selftest/heavy/lists/ROOT-LIST-2.json",
+ "timeFactor": 2,
+ "tests": null,
+ "integrity": [
+  "the inventory must be a JSON object"
+ ],
+ "failures": [],
+ "status": "blocking",
+ "exit": 1
+}

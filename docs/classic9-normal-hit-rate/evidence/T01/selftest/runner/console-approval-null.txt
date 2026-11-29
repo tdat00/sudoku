@@ -1,0 +1,1 @@
+STOP the manifest is not approved (approval is null; it needs status 'approved', owner, messageId and approvedAt)

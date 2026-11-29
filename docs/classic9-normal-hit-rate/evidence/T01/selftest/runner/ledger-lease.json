@@ -1,0 +1,25 @@
+{
+  "schema": "c9n-allowance-2",
+  "families": {
+    "LA": {
+      "used": 6.09,
+      "runs": [
+        {
+          "endedAt": "2026-11-29T19:39:17.981+07:00",
+          "seconds": 6.09,
+          "overrun": false,
+          "state": "done",
+          "admission": {
+            "need": 30.0,
+            "remainder": 30.0
+          },
+          "label": "lease-a",
+          "note": null,
+          "startedAt": "2026-11-29T19:39:11.775+07:00",
+          "n": 1,
+          "exit": 0
+        }
+      ]
+    }
+  }
+}

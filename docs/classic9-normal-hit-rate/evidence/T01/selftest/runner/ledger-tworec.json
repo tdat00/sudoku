@@ -1,0 +1,25 @@
+{
+  "schema": "c9n-allowance-2",
+  "families": {
+    "TR": {
+      "used": 0.136,
+      "runs": [
+        {
+          "label": "tworec-1",
+          "note": "2 receipts for one command",
+          "startedAt": "2026-11-29T19:39:01.921+07:00",
+          "state": "unknown",
+          "admission": {
+            "remainder": 30.0,
+            "need": 30.0
+          },
+          "overrun": false,
+          "exit": null,
+          "seconds": 0.136,
+          "n": 1,
+          "endedAt": "2026-11-29T19:39:02.102+07:00"
+        }
+      ]
+    }
+  }
+}

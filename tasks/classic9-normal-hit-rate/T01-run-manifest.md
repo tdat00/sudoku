@@ -210,13 +210,13 @@ row with its evidence; questions and rulings; deviations; named items for later.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | start 2026-11-29T19:37:46+07:00 (dispatch; first call), end 2026-11-29T19:42:02+07:00 (acceptance), duration about 10 min (developer 19:37:55-19:40:30) |
+| Waiting for rulings | 0 |
+| Agent id, model | 49495854-5a1d-4286-b5ca-ce4a502f464e, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 15 calls; input 821,464, output 10,598, cache-read 756,133 |
+| AI credits | 34.49 |
+| Questions and rulings | none |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | FMT ormat ok: 360 files; SCOPE scope ok: 360 paths; GUARD-HEAD both outputs empty; build.txt MANIFEST 22 families, 285 invocations, locked bound 17324 s, file-only bound 1020 s, total 18344 s; argv.txt rgv check: 0 problems |
+| Commit | this commit (classic9-normal-hit-rate T01: Priced run manifest) |
+| Issues and named items | none new; the manifest approval is pending (owner, check-list 4.5) |

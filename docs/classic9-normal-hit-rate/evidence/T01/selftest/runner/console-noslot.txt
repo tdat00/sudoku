@@ -1,0 +1,2 @@
+=== NS 1/1 noslot-1 (bound 30 s; remainder 30.0 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/noslot-1.txt --sleep=0 --exit=0 --tag=noslot-1
+STOP noslot-1 is not-started (helper: No timing slot; report to the orchestrator); charged 0 s

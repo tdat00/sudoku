@@ -1,0 +1,3 @@
+=== DL 1/1 deadline-1 (bound 1 s; remainder 1.0 s, needs 1.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/deadline-1.txt --sleep=4000 --exit=0 --tag=deadline-1
+fake-child deadline-1: sleeping 4000 ms, then exit 0
+STOP deadline-1 is failed (deadline of 1 s reached; the process tree was stopped); charged 1.226 s

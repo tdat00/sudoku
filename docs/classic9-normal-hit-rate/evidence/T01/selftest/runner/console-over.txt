@@ -1,0 +1,7 @@
+=== OV 1/2 over-1 (bound 30 s; remainder 32.0 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/over-1.txt --sleep=0 --exit=0 --tag=over-1
+fake-child over-1: sleeping 0 ms, then exit 0
+over-1 exit=0 seconds=0.073
+=== OV 2/2 over-2 (bound 2 s; remainder 31.9 s, needs 2.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/over-2.txt --sleep=3500 --exit=0 --tag=over-2
+fake-child over-2: sleeping 3500 ms, then exit 0
+over-2 exit=0 seconds=3.585
+STOP overrun: over-2 used 3.585 s, above its bound of 2 s

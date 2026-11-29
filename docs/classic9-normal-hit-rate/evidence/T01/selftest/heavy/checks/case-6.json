@@ -1,0 +1,17 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "SELF",
+ "index": 6,
+ "label": "C9N-T03-GD-normal",
+ "results": "docs/classic9-normal-hit-rate/evidence/T01/selftest/heavy/res/case-6.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/T01/selftest/heavy/lists/C9N-T03-GD-normal.json",
+ "timeFactor": 2,
+ "tests": null,
+ "integrity": [
+  "no results record docs/classic9-normal-hit-rate/evidence/T01/selftest/heavy/res/case-6.json"
+ ],
+ "failures": [],
+ "status": "blocking",
+ "exit": 1
+}
