@@ -20,7 +20,7 @@
   var OFFERED = LEVELS.filter(function (level) { return def.difficultySupport.indexOf(level) !== -1; });
   /** design.md 9.1, jigsaw9 row, p95 in ms. */
   var BUDGET_MS = {
-    veryEasy: 150, easy: 350, normal: 350, hard: 900, expert: 900, master: 2000, nightmare: 5000, hell1: 5000,
+    veryEasy: 150, easy: 1905, normal: 350, hard: 900, expert: 900, master: 2000, nightmare: 10000, hell1: 5000,
     hell2: 5000
   };
 

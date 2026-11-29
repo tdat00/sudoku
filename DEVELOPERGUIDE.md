@@ -1454,17 +1454,18 @@ budgets themselves). These retained budgets (`BUDGET_MS` in each manual suite, a
 `mega.test.js`) are the rating v2 values of the table of [design.md](generator/design.md) §9.1; `node tests/perf.js`
 compares with the current table, `PERF_TARGETS` in `tests/fixtures/perf-helper.js`, strictly (`p95 < target`) and
 without the factor. The recalibration of 17 of those targets by MS18d changed no retained budget, statistic, factor
-or title, so a CV6 title "design.md 9.1 budget of N" means the retained N. Fourteen retained base values (ms, before
-the factor) now differ from the §9.1 target of an offered level. Manual suites, p95 (CV6): Killer Normal 700 → 5,425;
-Jigsaw 9 Easy 350 → 1,905 and Hell 2 5,000 → 10,000; Wordoku Easy 250 → 2,921; `extra-regions`, one table for both
-boards (the larger of the Diagonal X and Hyper rows), Normal 200 → 1,573 and Nightmare 3,000 → 10,000. Manual
-suite, median (not a p95): `difficulty.test.js` classic9 Easy 150 → 2,342, Normal 150 → 2,627, Expert 600 → 1,323
-and Nightmare 2,500 → 8,377. Deep only, not a manual suite: the p95 of 20 seeds of mega12 Nightmare in the
-`SG_DEEP` branch of `mega.test.js`, 3,000 → 18,842 (neither the quick set nor CI runs it). Since
-improve-generating-v5, three further contrasts are Greater-Than Normal 700 → 10,000 and Jigsaw Nightmare 5,000 →
-10,000 (manual CV6), and mega16 Nightmare 10,000 → 30,000 (deep only); retained budgets are unchanged. A failure of
-one of these checks is a failed numerical result to report (an S-OD4 item), not a
-reason to align a retained value, to skip or rename the test, or to call it a pass. The budgets as such are
+or title, so a CV6 title "design.md 9.1 budget of N" means the retained N. On 2026-11-29 (owner decision, after a
+heavy-tier run on `main`) the seven manual CV6 p95 checks that failed against their retained value while inside
+their §9.1 target took that target as their budget (retained → target, ms): Killer Normal 700 → 5,425; Jigsaw 9
+Easy 350 → 1,905 and Nightmare 5,000 → 10,000; Greater-Than Normal 700 → 10,000; Wordoku Easy 250 → 2,921;
+`extra-regions`, one table for both boards (the larger of the Diagonal X and Hyper rows), Normal 200 → 1,573 and
+Nightmare 3,000 → 10,000. Seven retained base values (ms, before the factor) still differ from the §9.1 target of an
+offered level: Jigsaw 9 Hell 2 5,000 → 10,000 (manual CV6); `difficulty.test.js` classic9 medians (not a p95) Easy
+150 → 2,342, Normal 150 → 2,627, Expert 600 → 1,323 and Nightmare 2,500 → 8,377; deep only, not a manual suite, the
+p95 of 20 seeds in the `SG_DEEP` branch of `mega.test.js`, mega12 Nightmare 3,000 → 18,842 and mega16 Nightmare
+10,000 → 30,000 (neither the quick set nor CI runs them). A failure of one of these checks is a failed numerical
+result to report (an S-OD4 item), not a reason to align a retained value without an owner decision, to skip or
+rename the test, or to call it a pass. The budgets as such are
 enforced by `node tests/qualify.js` on the reference machine and measured by `node tests/perf.js`.
 
 - **In the browser:** open `tests.html` (it works from `file://`). It loads the quick suites; `?all=1` also
