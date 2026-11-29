@@ -1,0 +1,19 @@
+| Seed | Class | Achieved, score | Clues | Hardest (uses) | Attempts / samples | ms | Warnings | Target | Dig samples: exact / shallow / easy | Local searches (end: count) | Patched (netSwap) |
+|---|---|---|---:|---|---|---:|---|---:|---|---|---|
+| 7001 | shallow (floor solves; certified) | normal 215 | 29 | nakedPair (1) | 8 / 96 | 988 | approximate, shallow | 211.6 | 0 / 4 / 92 | proposals 7, shallow 1 (26 ratings: 6) | exact 278 (hiddenPair), attempt 6, 1125 ms |
+| 7009 | shallow (floor solves; certified) | normal 229 | 30 | nakedPair (2) | 8 / 96 | 972 | approximate, shallow | 382.9 | 0 / 4 / 92 | proposals 8 (26 ratings: 7) | exact 273 (hiddenPair), attempt 4, 802 ms |
+| 7010 | shallow (floor solves; certified) | normal 214 | 30 | nakedPair (1) | 8 / 96 | 787 | approximate, shallow | 222.6 | 0 / 2 / 94 | proposals 8 (26 ratings: 8) | exact 277 (hiddenPair), attempt 2, 162 ms |
+| 7013 | shallow (floor solves; certified) | normal 233 | 30 | nakedPair (2) | 8 / 96 | 641 | approximate, shallow | 213.5 | 0 / 1 / 95 | proposals 7, shallow 1 (26 ratings: 6) | exact 267 (hiddenPair), attempt 3, 491 ms |
+| 7043 | off-band (easy) | easy 129 | 30 | boxLine (3) | 8 / 96 | 528 | approximate | 200.6 | 0 / 0 / 96 | proposals 8 (26 ratings: 8) | exact 260 (hiddenPair), attempt 5, 881 ms |
+| 7053 | shallow (floor solves; certified) | normal 204 | 30 | nakedPair (1) | 8 / 96 | 884 | approximate, shallow | 359 | 0 / 3 / 93 | proposals 8 (26 ratings: 5) | exact 252 (hiddenPair), attempt 3, 607 ms |
+| 7055 | shallow (floor solves; certified) | normal 215 | 29 | nakedPair (1) | 8 / 96 | 1360 | approximate, shallow | 361.7 | 0 / 7 / 89 | proposals 8 (26 ratings: 5) | exact 264 (hiddenPair), attempt 4, 824 ms |
+| 7059 | shallow (floor solves; certified) | normal 214 | 31 | nakedPair (1) | 8 / 96 | 1394 | approximate, shallow | 245.6 | 0 / 7 / 89 | proposals 8 (26 ratings: 6) | exact 275 (hiddenPair), attempt 1, 44 ms |
+| 7061 | shallow (floor solves; certified) | normal 214 | 30 | nakedPair (1) | 8 / 96 | 921 | approximate, shallow | 222.7 | 0 / 3 / 93 | proposals 8 (26 ratings: 6) | exact 270 (hiddenPair), attempt 1, 102 ms |
+| 7069 | shallow (floor solves; certified) | normal 223 | 29 | nakedPair (1) | 8 / 96 | 1059 | approximate, shallow | 378.5 | 0 / 5 / 91 | proposals 8 (26 ratings: 7) | exact 247 (hiddenPair), attempt 2, 290 ms |
+| 7076 | shallow (floor solves; certified) | normal 214 | 30 | nakedPair (1) | 8 / 96 | 1145 | approximate, shallow | 315.2 | 0 / 4 / 92 | proposals 8 (26 ratings: 5) | exact 272 (hiddenPair), attempt 4, 396 ms |
+| 7080 | shallow (floor solves; certified) | normal 224 | 30 | nakedPair (1) | 8 / 96 | 950 | approximate, shallow | 273.7 | 0 / 2 / 94 | proposals 8 (26 ratings: 4) | exact 258 (hiddenPair), attempt 1, 49 ms |
+| 7081 | shallow (floor solves; certified) | normal 219 | 30 | nakedPair (1) | 8 / 96 | 922 | approximate, shallow | 271 | 0 / 4 / 92 | proposals 8 (26 ratings: 5) | exact 293 (hiddenPair), attempt 2, 197 ms |
+| 7082 | shallow (floor solves; certified) | normal 209 | 30 | nakedPair (1) | 8 / 96 | 1098 | approximate, shallow | 196.3 | 0 / 5 / 91 | proposals 8 (26 ratings: 6) | exact 236 (hiddenPair), attempt 4, 717 ms |
+| 7087 | shallow (floor solves; certified) | normal 214 | 30 | nakedPair (1) | 8 / 96 | 1146 | approximate, shallow | 251 | 0 / 7 / 89 | proposals 7, shallow 1 (26 ratings: 6) | exact 255 (hiddenPair), attempt 1, 34 ms |
+| 7092 | shallow (floor solves; certified) | normal 216 | 30 | nakedPair (1) | 8 / 96 | 1095 | approximate, shallow | 394.6 | 0 / 5 / 91 | proposals 8 (26 ratings: 7) | exact 252 (hiddenPair), attempt 3, 296 ms |
+| 7099 | shallow (floor solves; certified) | normal 209 | 30 | nakedPair (1) | 8 / 96 | 1285 | approximate, shallow | 212.1 | 0 / 5 / 91 | proposals 8 (26 ratings: 7) | exact 290 (hiddenPair), attempt 2, 280 ms |

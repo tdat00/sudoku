@@ -1,0 +1,74 @@
+git --no-pager diff --name-only 00647f9f 091a44b6 -- core\js generator\js
+generator/js/engine/digger.js
+generator/js/engine/explain-data.js
+generator/js/engine/pipeline.js
+generator/js/ui/help.js
+generator/js/ui/locale.en.js
+generator/js/ui/locale.vi.js
+
+git --no-pager diff --stat 709fe3f9 HEAD -- core\js generator\js
+ generator/js/variants/greater-than.js | 2 +-
+ generator/js/variants/jigsaw.js       | 2 +-
+ generator/js/variants/mega.js         | 3 ++-
+ generator/js/variants/multigrid.js    | 4 ++--
+ 4 files changed, 6 insertions(+), 5 deletions(-)
+
+git --no-pager diff 709fe3f9 HEAD -- generator\js\variants
+diff --git a/generator/js/variants/greater-than.js b/generator/js/variants/greater-than.js
+index 815bb8d9..3dedb003 100644
+--- a/generator/js/variants/greater-than.js
++++ b/generator/js/variants/greater-than.js
+@@ -431,7 +431,7 @@
+     i18nKey: 'variant.greaterThan',
+     group: 'inequality',
+     digits: SIZE,
+-    difficultySupport: ['veryEasy', 'easy', 'hard', 'master', 'hell2'],
++    difficultySupport: ['veryEasy', 'easy', 'normal', 'hard', 'expert', 'master', 'hell2'],
+     // The signs do part of the work of the clues, so the classic9 floors (29 / 25 / 22) kept the dig from
+     // reaching the level; 83 % / 80 % / 80 % of them fit better (js/engine/difficulty.js, "Calibration log").
+     // expert takes the factor of hard.
+diff --git a/generator/js/variants/jigsaw.js b/generator/js/variants/jigsaw.js
+index 1b2f4f60..6b7d7d56 100644
+--- a/generator/js/variants/jigsaw.js
++++ b/generator/js/variants/jigsaw.js
+@@ -723,7 +723,7 @@
+     i18nKey: 'variant.jigsaw9',
+     group: 'regions',
+     digits: SIZE,
+-    difficultySupport: ['veryEasy', 'easy', 'normal', 'hard', 'master', 'hell2'],
++    difficultySupport: ['veryEasy', 'easy', 'normal', 'hard', 'master', 'nightmare', 'hell2'],
+     // The classic9 floors (29 / 25 / 22) kept the dig from reaching normal; 83 % / 80 % / 80 % of them
+     // (24 / 20 / 17) do not. Same calibration as extra-regions.js; expert takes the factor of hard.
+     clueFloorScale: Object.freeze({ normal: 0.83, hard: 0.8, expert: 0.8, master: 0.8 }),
+diff --git a/generator/js/variants/mega.js b/generator/js/variants/mega.js
+index 8ee48ed4..0a8ff0e9 100644
+--- a/generator/js/variants/mega.js
++++ b/generator/js/variants/mega.js
+@@ -74,7 +74,8 @@
+       id: 'mega16',
+       boxRows: 4,
+       boxCols: 4,
+-      difficultySupport: Object.freeze(['veryEasy', 'easy', 'normal', 'hard', 'master', 'hell2']),
++      difficultySupport: Object.freeze(['veryEasy', 'easy', 'normal', 'hard', 'master', 'nightmare',
++        'hell2']),
+       restartThreshold: 400,
+       symbolSets: Object.freeze([
+         Object.freeze({ value: 'hex', make: hexadecimal }),
+diff --git a/generator/js/variants/multigrid.js b/generator/js/variants/multigrid.js
+index 16e01d6e..205dfd03 100644
+--- a/generator/js/variants/multigrid.js
++++ b/generator/js/variants/multigrid.js
+@@ -318,8 +318,8 @@
+   }
+ 
+   const DEFINITIONS = [
+-    definition('samurai', ['veryEasy', 'normal', 'hard', 'expert', 'master']),
+-    definition('sohei', ['veryEasy', 'normal', 'hard', 'expert', 'master', 'hell2']),
++    definition('samurai', ['veryEasy', 'normal', 'hard', 'expert', 'master', 'hell2']),
++    definition('sohei', ['veryEasy', 'normal', 'hard', 'expert', 'master', 'nightmare', 'hell2']),
+     definition('butterfly', ['veryEasy', 'normal', 'hard', 'expert', 'master', 'nightmare', 'hell2']),
+     definition('flower', ['veryEasy', 'normal', 'hard', 'master', 'hell2'],
+       { clueFloorScale: FLOWER_CLUE_FLOOR_SCALE })
+
+git --no-pager diff --stat 21821238 HEAD -- core\js generator\js
+

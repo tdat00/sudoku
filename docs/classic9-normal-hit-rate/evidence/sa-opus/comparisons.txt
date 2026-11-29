@@ -1,0 +1,60 @@
+levels/veryEasy-baseline-7000-7099.json -> levels/veryEasy-netswap-7000-7099.json
+  level veryEasy, seeds compared 100, identical puzzles 100, changed 0
+  transitions {"exact->exact":100,"exact->miss":0,"miss->exact":0,"miss->miss":0}
+  attempts 100 -> 100, generation ms 100 -> 103, median 0.8 -> 0.8, p95 1.6 -> 1.8, max 11.2 -> 11.4
+levels/easy-baseline-7000-7099.json -> levels/easy-netswap-7000-7099.json
+  level easy, seeds compared 100, identical puzzles 68, changed 32
+  transitions {"exact->exact":97,"exact->miss":0,"miss->exact":3,"miss->miss":0}
+  attempts 269 -> 180, generation ms 33085 -> 21668, median 201.9 -> 37.5, p95 1144.4 -> 812.9, max 1560.9 -> 1562.6
+levels/hard-baseline-7000-7099.json -> levels/hard-netswap-7000-7099.json
+  level hard, seeds compared 100, identical puzzles 99, changed 1
+  transitions {"exact->exact":100,"exact->miss":0,"miss->exact":0,"miss->miss":0}
+  attempts 102 -> 101, generation ms 3830 -> 3660, median 29.1 -> 28.9, p95 89.3 -> 85.1, max 287.1 -> 182.2
+levels/expert-baseline-7000-7099.json -> levels/expert-netswap-7000-7099.json
+  level expert, seeds compared 100, identical puzzles 89, changed 11
+  transitions {"exact->exact":100,"exact->miss":0,"miss->exact":0,"miss->miss":0}
+  attempts 118 -> 113, generation ms 11025 -> 9850, median 53 -> 53.4, p95 476 -> 374.1, max 933.4 -> 634.8
+levels/master-baseline-7000-7099.json -> levels/master-netswap-7000-7099.json
+  level master, seeds compared 100, identical puzzles 100, changed 0
+  transitions {"exact->exact":100,"exact->miss":0,"miss->exact":0,"miss->miss":0}
+  attempts 105 -> 105, generation ms 10037 -> 10089, median 71.8 -> 73, p95 278.3 -> 278.7, max 593.1 -> 594.3
+levels/nightmare-baseline-7000-7099.json -> levels/nightmare-netswap-7000-7099.json
+  level nightmare, seeds compared 100, identical puzzles 100, changed 0
+  transitions {"exact->exact":100,"exact->miss":0,"miss->exact":0,"miss->miss":0}
+  attempts 151 -> 151, generation ms 62696 -> 64003, median 409.6 -> 419.8, p95 1619.9 -> 1679.5, max 3056.7 -> 3099.5
+baseline-plain-7000-7099.json -> netswap-diag-7000-7099.json
+  level normal, seeds compared 100, identical puzzles 36, changed 64
+  transitions {"exact->exact":83,"exact->miss":0,"miss->exact":17,"miss->miss":0}
+  attempts 404 -> 186, generation ms 41934 -> 23272, median 331 -> 131.4, p95 1114.8 -> 801.7, max 1402.8 -> 1201.2
+pop-baseline-7100-7499.json -> pop-netswap-7100-7499.json
+  level normal, seeds compared 400, identical puzzles 174, changed 226
+  transitions {"exact->exact":350,"exact->miss":1,"miss->exact":49,"miss->miss":0} lost 7130
+  attempts 1560 -> 802, generation ms 147226 -> 101978, median 308.9 -> 138.7, p95 915.6 -> 805.8, max 1325.2 -> 1897.3
+baseline-plain-7000-7099.json -> alternatives/attempts16-7000-7099.json
+  level normal, seeds compared 100, identical puzzles 84, changed 16
+  transitions {"exact->exact":83,"exact->miss":0,"miss->exact":15,"miss->miss":2}
+  attempts 404 -> 471, generation ms 41934 -> 48637, median 331 -> 344.3, p95 1114.8 -> 1564.3, max 1402.8 -> 2148.1
+baseline-plain-7000-7099.json -> alternatives/tries24-7000-7099.json
+  level normal, seeds compared 100, identical puzzles 55, changed 45
+  transitions {"exact->exact":82,"exact->miss":1,"miss->exact":15,"miss->miss":2} lost 7050
+  attempts 404 -> 275, generation ms 41934 -> 36044, median 331 -> 232.3, p95 1114.8 -> 1106.7, max 1402.8 -> 1640.5
+baseline-plain-7000-7099.json -> alternatives/allowance-inf-7000-7099.json
+  level normal, seeds compared 100, identical puzzles 99, changed 1
+  transitions {"exact->exact":83,"exact->miss":0,"miss->exact":0,"miss->miss":17}
+  attempts 404 -> 399, generation ms 41934 -> 42040, median 331 -> 301.5, p95 1114.8 -> 1129.4, max 1402.8 -> 1386.4
+baseline-plain-7000-7099.json -> alternatives/netswapall-7000-7099.json
+  level normal, seeds compared 100, identical puzzles 35, changed 65
+  transitions {"exact->exact":83,"exact->miss":0,"miss->exact":17,"miss->miss":0}
+  attempts 404 -> 204, generation ms 41934 -> 28926, median 331 -> 201.2, p95 1114.8 -> 886.7, max 1402.8 -> 1708.5
+baseline-plain-7000-7099.json -> alternatives/minclues27-7000-7099.json
+  level normal, seeds compared 100, identical puzzles 33, changed 67
+  transitions {"exact->exact":83,"exact->miss":0,"miss->exact":15,"miss->miss":2}
+  attempts 404 -> 254, generation ms 41934 -> 26533, median 331 -> 172.2, p95 1114.8 -> 863.9, max 1402.8 -> 1446.5
+baseline-plain-7000-7099.json -> alternatives/nptier-7000-7099.json
+  level normal, seeds compared 100, identical puzzles 40, changed 60
+  transitions {"exact->exact":83,"exact->miss":0,"miss->exact":16,"miss->miss":1}
+  attempts 404 -> 183, generation ms 41934 -> 7635, median 331 -> 32.8, p95 1114.8 -> 226.5, max 1402.8 -> 535
+baseline-plain-7000-7099.json -> alternatives/guidedstart060-7000-7099.json
+  level normal, seeds compared 100, identical puzzles 0, changed 100
+  transitions {"exact->exact":74,"exact->miss":9,"miss->exact":17,"miss->miss":0} lost 7018,7027,7036,7052,7057,7058,7074,7090,7091
+  attempts 404 -> 332, generation ms 41934 -> 43139, median 331 -> 306.4, p95 1114.8 -> 1180.1, max 1402.8 -> 1554.4

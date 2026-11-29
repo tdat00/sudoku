@@ -1,0 +1,941 @@
+{
+  "meta": {
+    "command": [
+      "node",
+      "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\summarize.cjs"
+    ],
+    "fileOnly": true,
+    "source": "ff78fc07177577cac2e91f27c0ca0f585b61cbfa",
+    "currentSourceHash": "429ef657025a8f05b66facc00819f8e92d894cbcbc6a6bed9f04760023ba581b",
+    "allGeometryAndContracts": true
+  },
+  "original": {
+    "n": 100,
+    "hits": 83,
+    "classifications": {
+      "exact": 83,
+      "shallow": 16,
+      "below-band": 1
+    },
+    "scoreHits": 99,
+    "attempts": 404,
+    "fullRatings": 18260,
+    "proposals": 10333488,
+    "localSearches": 338,
+    "capHits": {
+      "exact-end": 17,
+      "proposals": 315,
+      "shallow": 6
+    },
+    "ms": {
+      "sum": 86561.43420000002,
+      "median": 679.5627999999997,
+      "p95": 2321.497000000003,
+      "max": 2919.776700000002
+    }
+  },
+  "originalMisses": {
+    "summary": {
+      "n": 17,
+      "hits": 0,
+      "classifications": {
+        "shallow": 16,
+        "below-band": 1
+      },
+      "scoreHits": 16,
+      "attempts": 136,
+      "fullRatings": 7871,
+      "proposals": 4361537,
+      "localSearches": 136,
+      "capHits": {
+        "proposals": 133,
+        "shallow": 3
+      },
+      "ms": {
+        "sum": 35408.77740000001,
+        "median": 2076.518299999999,
+        "p95": 2919.776700000002,
+        "max": 2919.776700000002
+      }
+    },
+    "rows": [
+      {
+        "seed": 7001,
+        "class": "shallow",
+        "score": 215,
+        "achieved": "normal",
+        "clues": 29,
+        "attempts": 8,
+        "samples": 96,
+        "warnings": [
+          "difficulty.approximate",
+          "difficulty.shallow"
+        ],
+        "elapsedMs": 2015.7393000000002,
+        "hardest": "nakedPair",
+        "floorRequired": false,
+        "termination": "attempt-limit",
+        "localCapHits": [
+          "proposals",
+          "shallow",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals"
+        ]
+      },
+      {
+        "seed": 7009,
+        "class": "shallow",
+        "score": 229,
+        "achieved": "normal",
+        "clues": 30,
+        "attempts": 8,
+        "samples": 96,
+        "warnings": [
+          "difficulty.approximate",
+          "difficulty.shallow"
+        ],
+        "elapsedMs": 2076.518299999999,
+        "hardest": "nakedPair",
+        "floorRequired": false,
+        "termination": "attempt-limit",
+        "localCapHits": [
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals"
+        ]
+      },
+      {
+        "seed": 7010,
+        "class": "shallow",
+        "score": 214,
+        "achieved": "normal",
+        "clues": 30,
+        "attempts": 8,
+        "samples": 96,
+        "warnings": [
+          "difficulty.approximate",
+          "difficulty.shallow"
+        ],
+        "elapsedMs": 1633.2758000000013,
+        "hardest": "nakedPair",
+        "floorRequired": false,
+        "termination": "attempt-limit",
+        "localCapHits": [
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals"
+        ]
+      },
+      {
+        "seed": 7013,
+        "class": "shallow",
+        "score": 233,
+        "achieved": "normal",
+        "clues": 30,
+        "attempts": 8,
+        "samples": 96,
+        "warnings": [
+          "difficulty.approximate",
+          "difficulty.shallow"
+        ],
+        "elapsedMs": 1250.2235,
+        "hardest": "nakedPair",
+        "floorRequired": false,
+        "termination": "attempt-limit",
+        "localCapHits": [
+          "proposals",
+          "shallow",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals"
+        ]
+      },
+      {
+        "seed": 7043,
+        "class": "below-band",
+        "score": 129,
+        "achieved": "easy",
+        "clues": 30,
+        "attempts": 8,
+        "samples": 96,
+        "warnings": [
+          "difficulty.approximate"
+        ],
+        "elapsedMs": 1031.3533000000025,
+        "hardest": "boxLine",
+        "floorRequired": false,
+        "termination": "attempt-limit",
+        "localCapHits": [
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals"
+        ]
+      },
+      {
+        "seed": 7053,
+        "class": "shallow",
+        "score": 204,
+        "achieved": "normal",
+        "clues": 30,
+        "attempts": 8,
+        "samples": 96,
+        "warnings": [
+          "difficulty.approximate",
+          "difficulty.shallow"
+        ],
+        "elapsedMs": 1829.3965000000026,
+        "hardest": "nakedPair",
+        "floorRequired": false,
+        "termination": "attempt-limit",
+        "localCapHits": [
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals"
+        ]
+      },
+      {
+        "seed": 7055,
+        "class": "shallow",
+        "score": 215,
+        "achieved": "normal",
+        "clues": 29,
+        "attempts": 8,
+        "samples": 96,
+        "warnings": [
+          "difficulty.approximate",
+          "difficulty.shallow"
+        ],
+        "elapsedMs": 2834.0622000000003,
+        "hardest": "nakedPair",
+        "floorRequired": false,
+        "termination": "attempt-limit",
+        "localCapHits": [
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals"
+        ]
+      },
+      {
+        "seed": 7059,
+        "class": "shallow",
+        "score": 214,
+        "achieved": "normal",
+        "clues": 31,
+        "attempts": 8,
+        "samples": 96,
+        "warnings": [
+          "difficulty.approximate",
+          "difficulty.shallow"
+        ],
+        "elapsedMs": 2919.776700000002,
+        "hardest": "nakedPair",
+        "floorRequired": false,
+        "termination": "attempt-limit",
+        "localCapHits": [
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals"
+        ]
+      },
+      {
+        "seed": 7061,
+        "class": "shallow",
+        "score": 214,
+        "achieved": "normal",
+        "clues": 30,
+        "attempts": 8,
+        "samples": 96,
+        "warnings": [
+          "difficulty.approximate",
+          "difficulty.shallow"
+        ],
+        "elapsedMs": 1824.3035999999993,
+        "hardest": "nakedPair",
+        "floorRequired": false,
+        "termination": "attempt-limit",
+        "localCapHits": [
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals"
+        ]
+      },
+      {
+        "seed": 7069,
+        "class": "shallow",
+        "score": 223,
+        "achieved": "normal",
+        "clues": 29,
+        "attempts": 8,
+        "samples": 96,
+        "warnings": [
+          "difficulty.approximate",
+          "difficulty.shallow"
+        ],
+        "elapsedMs": 2115.346400000002,
+        "hardest": "nakedPair",
+        "floorRequired": false,
+        "termination": "attempt-limit",
+        "localCapHits": [
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals"
+        ]
+      },
+      {
+        "seed": 7076,
+        "class": "shallow",
+        "score": 214,
+        "achieved": "normal",
+        "clues": 30,
+        "attempts": 8,
+        "samples": 96,
+        "warnings": [
+          "difficulty.approximate",
+          "difficulty.shallow"
+        ],
+        "elapsedMs": 2433.3156000000017,
+        "hardest": "nakedPair",
+        "floorRequired": false,
+        "termination": "attempt-limit",
+        "localCapHits": [
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals"
+        ]
+      },
+      {
+        "seed": 7080,
+        "class": "shallow",
+        "score": 224,
+        "achieved": "normal",
+        "clues": 30,
+        "attempts": 8,
+        "samples": 96,
+        "warnings": [
+          "difficulty.approximate",
+          "difficulty.shallow"
+        ],
+        "elapsedMs": 1951.0296000000017,
+        "hardest": "nakedPair",
+        "floorRequired": false,
+        "termination": "attempt-limit",
+        "localCapHits": [
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals"
+        ]
+      },
+      {
+        "seed": 7081,
+        "class": "shallow",
+        "score": 219,
+        "achieved": "normal",
+        "clues": 30,
+        "attempts": 8,
+        "samples": 96,
+        "warnings": [
+          "difficulty.approximate",
+          "difficulty.shallow"
+        ],
+        "elapsedMs": 1851.8488999999972,
+        "hardest": "nakedPair",
+        "floorRequired": false,
+        "termination": "attempt-limit",
+        "localCapHits": [
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals"
+        ]
+      },
+      {
+        "seed": 7082,
+        "class": "shallow",
+        "score": 209,
+        "achieved": "normal",
+        "clues": 30,
+        "attempts": 8,
+        "samples": 96,
+        "warnings": [
+          "difficulty.approximate",
+          "difficulty.shallow"
+        ],
+        "elapsedMs": 2321.497000000003,
+        "hardest": "nakedPair",
+        "floorRequired": false,
+        "termination": "attempt-limit",
+        "localCapHits": [
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals"
+        ]
+      },
+      {
+        "seed": 7087,
+        "class": "shallow",
+        "score": 214,
+        "achieved": "normal",
+        "clues": 30,
+        "attempts": 8,
+        "samples": 96,
+        "warnings": [
+          "difficulty.approximate",
+          "difficulty.shallow"
+        ],
+        "elapsedMs": 2403.764599999995,
+        "hardest": "nakedPair",
+        "floorRequired": false,
+        "termination": "attempt-limit",
+        "localCapHits": [
+          "proposals",
+          "proposals",
+          "proposals",
+          "shallow",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals"
+        ]
+      },
+      {
+        "seed": 7092,
+        "class": "shallow",
+        "score": 216,
+        "achieved": "normal",
+        "clues": 30,
+        "attempts": 8,
+        "samples": 96,
+        "warnings": [
+          "difficulty.approximate",
+          "difficulty.shallow"
+        ],
+        "elapsedMs": 2274.2694000000047,
+        "hardest": "nakedPair",
+        "floorRequired": false,
+        "termination": "attempt-limit",
+        "localCapHits": [
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals"
+        ]
+      },
+      {
+        "seed": 7099,
+        "class": "shallow",
+        "score": 209,
+        "achieved": "normal",
+        "clues": 30,
+        "attempts": 8,
+        "samples": 96,
+        "warnings": [
+          "difficulty.approximate",
+          "difficulty.shallow"
+        ],
+        "elapsedMs": 2643.056700000001,
+        "hardest": "nakedPair",
+        "floorRequired": false,
+        "termination": "attempt-limit",
+        "localCapHits": [
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals",
+          "proposals"
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "summary": {
+      "n": 100,
+      "hits": 100,
+      "classifications": {
+        "exact": 100
+      },
+      "scoreHits": 100,
+      "attempts": 186,
+      "fullRatings": 22692,
+      "proposals": 2625660,
+      "localSearches": 154,
+      "capHits": {
+        "exact-end": 68,
+        "proposals": 77,
+        "shallow": 9
+      },
+      "ms": {
+        "sum": 33561.7102,
+        "median": 210.38390000000027,
+        "p95": 963.7055999999993,
+        "max": 2474.8689999999997
+      }
+    },
+    "comparison": {
+      "samePuzzles": 36,
+      "lostExact": [],
+      "gainedExact": [
+        7001,
+        7009,
+        7010,
+        7013,
+        7043,
+        7053,
+        7055,
+        7059,
+        7061,
+        7069,
+        7076,
+        7080,
+        7081,
+        7082,
+        7087,
+        7092,
+        7099
+      ]
+    }
+  },
+  "holdout": {
+    "baseline": {
+      "n": 100,
+      "hits": 91,
+      "classifications": {
+        "exact": 91,
+        "shallow": 8,
+        "below-band": 1
+      },
+      "scoreHits": 99,
+      "attempts": 340,
+      "fullRatings": 15187,
+      "proposals": 7984702,
+      "localSearches": 261,
+      "capHits": {
+        "proposals": 243,
+        "exact-end": 12,
+        "shallow": 6
+      },
+      "ms": {
+        "sum": 31346.51530000001,
+        "median": 241.0814,
+        "p95": 977.3362000000016,
+        "max": 1196.0733999999993
+      }
+    },
+    "candidate": {
+      "n": 100,
+      "hits": 100,
+      "classifications": {
+        "exact": 100
+      },
+      "scoreHits": 100,
+      "attempts": 182,
+      "fullRatings": 20963,
+      "proposals": 2554071,
+      "localSearches": 137,
+      "capHits": {
+        "exact-end": 55,
+        "proposals": 76,
+        "shallow": 6
+      },
+      "ms": {
+        "sum": 22628.275000000005,
+        "median": 107.77270000000135,
+        "p95": 762.9914999999996,
+        "max": 1042.5283
+      }
+    },
+    "comparison": {
+      "samePuzzles": 46,
+      "lostExact": [],
+      "gainedExact": [
+        8005,
+        8007,
+        8014,
+        8035,
+        8039,
+        8043,
+        8055,
+        8058,
+        8071
+      ]
+    }
+  },
+  "qualificationInputs": {
+    "baselinePath": "generator\\tests\\artifacts\\improve-generating-v5\\evidence\\T22b\\qualification.json",
+    "baseline": {
+      "n": 40,
+      "hits": 36,
+      "rate": 0.9,
+      "p50": 449.8626,
+      "p95": 974.0766,
+      "max": 1073.7713,
+      "verdict": "offered",
+      "stopped": null,
+      "errors": 0,
+      "approximate": 4,
+      "invalid": 0
+    },
+    "candidate": {
+      "n": 40,
+      "hits": 39,
+      "classifications": {
+        "exact": 39,
+        "shallow": 1
+      },
+      "scoreHits": 40,
+      "attempts": 94,
+      "fullRatings": 12478,
+      "proposals": 1611832,
+      "localSearches": 82,
+      "capHits": {
+        "proposals": 48,
+        "exact-end": 27,
+        "shallow": 7
+      },
+      "ms": {
+        "sum": 12676.396500000003,
+        "median": 231.6436,
+        "p95": 1046.9951,
+        "max": 1177.2411000000002
+      }
+    },
+    "gains": [
+      3562788497,
+      1046395910,
+      1130431100
+    ],
+    "losses": [],
+    "remainingMisses": [
+      3579566116
+    ],
+    "note": "Candidate is a serial pipeline diagnostic on identical inputs, not the jobs=4 qualifier or a new offer"
+  },
+  "attempts16": {
+    "measuredMissSubset": {
+      "n": 17,
+      "hits": 15,
+      "classifications": {
+        "exact": 15,
+        "shallow": 2
+      },
+      "scoreHits": 17,
+      "attempts": 203,
+      "fullRatings": 10907,
+      "proposals": 6036992,
+      "localSearches": 193,
+      "capHits": {
+        "proposals": 184,
+        "shallow": 4,
+        "exact-end": 5
+      },
+      "ms": {
+        "sum": 22814.094300000004,
+        "median": 1300.5120000000024,
+        "p95": 2108.3001000000004,
+        "max": 2108.3001000000004
+      }
+    },
+    "recoveredSeeds": [
+      7001,
+      7009,
+      7010,
+      7013,
+      7053,
+      7055,
+      7059,
+      7061,
+      7069,
+      7080,
+      7081,
+      7082,
+      7087,
+      7092,
+      7099
+    ],
+    "remainingMisses": [
+      7043,
+      7076
+    ],
+    "derivedWholeBatchHits": 98,
+    "note": "83 prior exact requests retain their early exit; only the 17 original misses were regenerated at 16 attempts"
+  },
+  "history": {
+    "before": {
+      "commit": "00647f9fefb423d80031b281ce8650f17e6774ab",
+      "hits": 86
+    },
+    "after": {
+      "commit": "091a44b6096a1312722f6113e3d3e8f17716ed2c",
+      "hits": 83
+    },
+    "comparison": {
+      "losses": [
+        7009,
+        7010,
+        7053,
+        7059,
+        7092
+      ],
+      "gains": [
+        7035,
+        7057
+      ],
+      "changedPuzzles": [
+        7000,
+        7004,
+        7005,
+        7006,
+        7008,
+        7009,
+        7010,
+        7012,
+        7017,
+        7019,
+        7020,
+        7021,
+        7028,
+        7035,
+        7042,
+        7045,
+        7046,
+        7052,
+        7053,
+        7056,
+        7057,
+        7059,
+        7062,
+        7067,
+        7068,
+        7070,
+        7073,
+        7078,
+        7079,
+        7083,
+        7089,
+        7090,
+        7092,
+        7094,
+        7098
+      ]
+    },
+    "afterVersusCurrent": {
+      "samePuzzles": 100,
+      "sameScores": 100,
+      "sameAttempts": 100,
+      "sameCounts": 100
+    }
+  },
+  "regressionInputs": {
+    "count": 20,
+    "hits": 20,
+    "classifications": {
+      "exact": 20
+    },
+    "ms": {
+      "sum": 5883.188199999999,
+      "median": 198.839,
+      "p95": 891.8305,
+      "max": 1285.2124
+    },
+    "totalRatings": 5165,
+    "totalAttempts": 37,
+    "missedSeeds": [],
+    "validationAllPassed": true,
+    "hashesSame": 2,
+    "hashesChanged": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      13,
+      21,
+      34,
+      55,
+      89,
+      144,
+      233,
+      377,
+      987,
+      1597,
+      2584,
+      6765,
+      10946
+    ]
+  },
+  "negativeWitness": [
+    {
+      "seed": 7043,
+      "tested": 331,
+      "found": false
+    },
+    {
+      "seed": 7001,
+      "tested": 364,
+      "found": false
+    },
+    {
+      "seed": 7009,
+      "tested": 358,
+      "found": false
+    }
+  ],
+  "lockedRuns": {
+    "payloads": [
+      {
+        "task": "S-AV14-astra-baseline-7000-7099",
+        "exit": 0,
+        "seconds": 88.322
+      },
+      {
+        "task": "S-AV14-astra-net-swap-pilot",
+        "exit": 0,
+        "seconds": 6.91
+      },
+      {
+        "task": "S-AV14-astra-net-swap-7010-7099",
+        "exit": 0,
+        "seconds": 28.497
+      },
+      {
+        "task": "S-AV14-astra-swap-witness",
+        "exit": 1,
+        "seconds": 0.316
+      },
+      {
+        "task": "S-AV14-astra-baseline-holdout8000",
+        "exit": 0,
+        "seconds": 31.832
+      },
+      {
+        "task": "S-AV14-astra-net-swap-holdout8000",
+        "exit": 0,
+        "seconds": 23.085
+      },
+      {
+        "task": "S-AV14-astra-historical-target-isolation",
+        "exit": 0,
+        "seconds": 199.328
+      },
+      {
+        "task": "S-AV14-astra-net-swap-qualification-inputs",
+        "exit": 0,
+        "seconds": 13.02
+      },
+      {
+        "task": "S-AV14-astra-attempts16-original-misses",
+        "exit": 0,
+        "seconds": 23.13
+      },
+      {
+        "task": "S-AV14-astra-net-swap-regression-inputs",
+        "exit": 0,
+        "seconds": 6.166
+      }
+    ],
+    "seconds": 420.606,
+    "maximumSeconds": 199.328
+  },
+  "scriptSnapshots": [
+    {
+      "name": "history-compare.cjs",
+      "sha256": "5bd13916bda01ea87370232aff0832e4464e96800e6ae5f4b81270e02877b040"
+    },
+    {
+      "name": "measure-v1.cjs",
+      "sha256": "0cf3cd807ab2fe34eb3d3e18b03634b5a256978e224d71b480ce070230cc0911"
+    },
+    {
+      "name": "measure-v2.cjs",
+      "sha256": "c02f942f55bbffd80281744e69b68ea1727fe5c55d48dde5825ce1c9c88c0bdf"
+    },
+    {
+      "name": "measure-v3.cjs",
+      "sha256": "11ab166dd16fb43040571addb4047ca1103da44f8494ddb771a462f9e4a9ced2"
+    },
+    {
+      "name": "measure.cjs",
+      "sha256": "a7220942955e49f934e6b71abac1906587e719ba646564c12c1125530c1e1d3b"
+    },
+    {
+      "name": "summarize.cjs",
+      "sha256": "2a6633d5b69d083122861e9551583cb81370155b5044379de5a7b1f64de85f5c"
+    },
+    {
+      "name": "swap-witness.cjs",
+      "sha256": "cb1703ba85d153f9fa1fb5bd0b835fd6ed985ce2308843365052c3359105aee9"
+    }
+  ]
+}

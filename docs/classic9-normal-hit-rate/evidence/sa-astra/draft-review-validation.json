@@ -1,0 +1,145 @@
+{
+  "fileOnly": true,
+  "ok": true,
+  "currentTextChecks": [
+    {
+      "section": "### R1a. `plan.md`, 4.6 Tests, cases 2-3",
+      "file": "plan.md",
+      "occurrences": 1,
+      "characters": 411
+    },
+    {
+      "section": "### R1b. `plan.md`, 4.1 table, change-description cell for the `searchStrategy` comment",
+      "file": "plan.md",
+      "occurrences": 1,
+      "characters": 253
+    },
+    {
+      "section": "### R2a. `plan.md`, 6 Technical, T10 row",
+      "file": "plan.md",
+      "occurrences": 1,
+      "characters": 183
+    },
+    {
+      "section": "### R2b. `plan.md`, 8 Phases, table and order paragraph",
+      "file": "plan.md",
+      "occurrences": 1,
+      "characters": 1085
+    },
+    {
+      "section": "### `plan.md`, 6 Technical, T1 row",
+      "file": "plan.md",
+      "occurrences": 1,
+      "characters": 282
+    },
+    {
+      "section": "### R4a. `plan.md`, 2 Out of scope",
+      "file": "plan.md",
+      "occurrences": 1,
+      "characters": 63
+    },
+    {
+      "section": "### R4b. `plan.md`, 6 Technical, T9 row",
+      "file": "plan.md",
+      "occurrences": 1,
+      "characters": 195
+    },
+    {
+      "section": "### R4c. `plan.md`, 6 Business, B3 and B5 rows",
+      "file": "plan.md",
+      "occurrences": 1,
+      "characters": 136
+    },
+    {
+      "section": "### R4c. `plan.md`, 6 Business, B3 and B5 rows",
+      "file": "plan.md",
+      "occurrences": 1,
+      "characters": 147
+    },
+    {
+      "section": "### R4d. `report.md`, Q-c9n-2, Context paragraph",
+      "file": "report.md",
+      "occurrences": 1,
+      "characters": 724
+    },
+    {
+      "section": "### R5a. `plan.md`, 5 Decisions, introductory paragraph",
+      "file": "plan.md",
+      "occurrences": 1,
+      "characters": 132
+    },
+    {
+      "section": "### R6a. `report.md`, Q-c9n-2, Blocked meanwhile",
+      "file": "report.md",
+      "occurrences": 1,
+      "characters": 192
+    },
+    {
+      "section": "### R6b. `report.md`, Q-c9n-2, Normal-only conditional option",
+      "file": "report.md",
+      "occurrences": 1,
+      "characters": 199
+    },
+    {
+      "section": "### R6c. `plan.md`, 9 Named open items, N10 row",
+      "file": "plan.md",
+      "occurrences": 1,
+      "characters": 340
+    },
+    {
+      "section": "### R6d. `report.md`, Q-c9n-2, GP cost phrase in option (a) and option (c)",
+      "file": "report.md",
+      "occurrences": 1,
+      "characters": 120
+    },
+    {
+      "section": "### R6d. `report.md`, Q-c9n-2, GP cost phrase in option (a) and option (c)",
+      "file": "report.md",
+      "occurrences": 1,
+      "characters": 146
+    },
+    {
+      "section": "### R6e. `report.md`, Q-c9n-2, Vietnamese text",
+      "file": "report.md",
+      "occurrences": 1,
+      "characters": 561
+    },
+    {
+      "section": "### M1. `report.md`, 2.1 naked-pair bound",
+      "file": "report.md",
+      "occurrences": 1,
+      "characters": 116
+    },
+    {
+      "section": "### M2. `report.md`, 3.1 final bullet",
+      "file": "report.md",
+      "occurrences": 1,
+      "characters": 118
+    },
+    {
+      "section": "### M3. `report.md`, Q-c9n-1, Vietnamese evidence/risk sentence",
+      "file": "report.md",
+      "occurrences": 1,
+      "characters": 119
+    }
+  ],
+  "decisionSourceCells": 10,
+  "files": [
+    {
+      "path": "docs\\classic9-normal-hit-rate\\sa-astra\\round-1-draft-review.md",
+      "sha256": "3b9b2cc9c3b6f9ed6d1f4c4656669c715db531c06d8074bb664a3afdb023f92a",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\draft-check.cjs",
+      "sha256": "6c40ea56d1e964d3993caf90a902f4237fc5e77426d6f6994b305784e4c2b8a2",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\draft-check.json",
+      "sha256": "d9a344edf0f5c6f75f667f29fcae34630903bc1de6c3056cd94e58edc120c3e9",
+      "problems": []
+    }
+  ],
+  "errors": []
+}

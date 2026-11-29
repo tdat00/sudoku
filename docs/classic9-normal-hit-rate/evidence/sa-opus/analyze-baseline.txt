@@ -1,0 +1,320 @@
+$ node analyze.cjs baseline-diag-7000-7099.json --misses
+record baseline-diag-7000-7099.json patches [] options {}
+summary {"requests":100,"exact":83,"totalMs":42060,"medianMs":334.9,"p95Ms":1097.6,"maxMs":1394.4}
+misses 17 {"shallow (nakedPair)":16,"off-band easy (boxLine)":1}
+attempts of the exact results {"1":23,"2":17,"3":10,"4":8,"5":9,"6":9,"7":6,"8":1}
+hardest technique of the exact results {"hiddenPair":67,"nakedTriple":13,"hiddenTriple":3}
+clues (E exact, M miss) {"E34":3,"M29":3,"E30":31,"E32":11,"E29":21,"M30":13,"E33":7,"E31":10,"M31":1}
+exact scores min 234 median 264 max 385
+exact found by {"keeper":17,"sample":66}
+dig-sample outcomes (all) {"easy":4163,"shallow":188,"exact":66}
+dig-sample outcomes (hit seeds) {"easy":2599,"shallow":120,"exact":66}
+dig-sample outcomes (miss seeds) {"easy":1564,"shallow":68}
+attempts in all 404, successful attempts 83, per-attempt success 0.205
+attempt outcomes {"sampleHit":66,"searchOrKeeperHit":17,"missed":321}
+local-search ends (capHit) {"null":17,"proposals":315,"shallow":6}
+
+MISS seed 7001: achieved normal score 215 clues 29 hardest nakedPair counts {"nakedSingle":38,"hiddenSingleBox":9,"hiddenSingleLine":5,"pointing":2,"nakedPair":1} attempts 8 samples 96 ms 987.9 warnings difficulty.approximate,difficulty.shallow target 211.6 floorRequired false
+  work ratings [38,268,38,38,38,77,38,38] proposals [32768,1652,32768,32768,32768,32768,32768,32768]
+  local [["proposals/26r/32768p/fsnull"],["shallow/256r/1652p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fs0"],["proposals/65r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fs0"]]
+  attempt 1 samples {"easy":12} scores ["48e/30","48e/29","49e/29","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30"] best q 1000.7277777777778 49 hiddenSingleLine
+  attempt 2 samples {"easy":11,"shallow":1} scores ["48e/30","48e/30","48e/29","48e/30","48e/29","48e/30","107e/29","49e/29","48e/29","48e/30","48e/29","215/29"] best q 0.5 215 nakedPair
+  attempt 3 samples {"easy":12} scores ["48e/30","48e/30","49e/29","49e/29","109e/30","102e/30","48e/30","48e/30","48e/30","48e/30","49e/29","48e/30"] best q 1000.3944444444444 109 pointing
+  attempt 4 samples {"easy":12} scores ["48e/30","48e/30","48e/30","48e/30","48e/30","135e/30","48e/30","48e/30","48e/30","48e/30","48e/30","119e/30"] best q 1000.25 135 boxLine
+  attempt 5 samples {"easy":10,"shallow":2} scores ["109e/30","48e/30","233/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/29","220/29","48e/30","48e/30"] best q 0.5 233 nakedPair
+  attempt 6 samples {"easy":12} scores ["48e/30","108e/32","115e/31","49e/29","48e/30","48e/30","48e/30","48e/30","47e/30","115e/30","106e/29","48e/29"] best q 1000.3333333333334 120 boxLine
+  attempt 7 samples {"easy":12} scores ["48e/30","48e/30","48e/30","48e/30","48e/30","48e/29","47e/30","48e/30","48e/30","48e/30","48e/29","48e/30"] best q 1000.7333333333333 48 hiddenSingleBox
+  attempt 8 samples {"easy":11,"shallow":1} scores ["48e/30","48e/30","105e/32","48e/30","47e/30","204/30","48e/30","48e/30","48e/30","129e/30","49e/29","48e/30"] best q 0.5 204 nakedPair
+
+MISS seed 7009: achieved normal score 229 clues 30 hardest nakedPair counts {"nakedSingle":40,"hiddenSingleBox":9,"hiddenSingleLine":2,"pointing":3,"nakedPair":2} attempts 8 samples 96 ms 972.1 warnings difficulty.approximate,difficulty.shallow target 382.9 floorRequired false
+  work ratings [38,51,38,38,38,38,38,38] proposals [32768,32768,32768,32768,32768,32768,32768,32768]
+  local [["proposals/26r/32768p/fsnull"],["proposals/39r/32768p/fsnull"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"]]
+  attempt 1 samples {"easy":12} scores ["48e/29","47e/30","48e/30","48e/30","47e/32","48e/30","48e/30","48e/30","48e/30","48e/29","48e/29","48e/30"] best q 1000.7333333333333 48 hiddenSingleBox
+  attempt 2 samples {"easy":12} scores ["102e/30","48e/29","48e/30","48e/30","48e/30","48e/29","49e/29","129e/30","48e/30","49e/29","48e/30","48e/30"] best q 1000.2722222222222 131 boxLine
+  attempt 3 samples {"easy":11,"shallow":1} scores ["102e/30","48e/30","47e/32","47e/30","48e/30","48e/30","47e/30","229/30","110e/29","48e/30","49e/29","48e/30"] best q 0.5 229 nakedPair
+  attempt 4 samples {"easy":11,"shallow":1} scores ["48e/29","48e/30","49e/29","48e/30","229/30","48e/30","48e/30","115e/30","48e/29","48e/30","48e/30","49e/29"] best q 0.5 229 nakedPair
+  attempt 5 samples {"easy":12} scores ["48e/30","48e/30","48e/30","48e/30","49e/29","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30"] best q 1000.7277777777778 49 hiddenSingleLine
+  attempt 6 samples {"easy":10,"shallow":2} scores ["48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","103e/29","48e/30","48e/30","227/30","111e/31","208/32"] best q 0.5 227 nakedPair
+  attempt 7 samples {"easy":12} scores ["48e/30","48e/30","102e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/29"] best q 1000.4333333333333 102 pointing
+  attempt 8 samples {"easy":12} scores ["48e/30","49e/29","48e/29","48e/30","48e/30","48e/29","48e/30","48e/30","102e/30","48e/30","48e/29","106e/30"] best q 1000.4111111111112 106 pointing
+
+MISS seed 7010: achieved normal score 214 clues 30 hardest nakedPair counts {"nakedSingle":39,"hiddenSingleBox":11,"hiddenSingleLine":1,"pointing":2,"nakedPair":1} attempts 8 samples 96 ms 787.3 warnings difficulty.approximate,difficulty.shallow target 222.6 floorRequired false
+  work ratings [38,38,38,38,38,38,38,38] proposals [32768,32768,32768,32768,32768,32768,32768,32768]
+  local [["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fs0"]]
+  attempt 1 samples {"easy":11,"shallow":1} scores ["48e/30","48e/30","47e/30","48e/30","47e/30","48e/30","48e/30","48e/30","48e/30","48e/30","214/30","48e/30"] best q 0.5 214 nakedPair
+  attempt 2 samples {"easy":12} scores ["47e/30","47e/30","48e/30","48e/30","48e/30","48e/29","48e/30","47e/30","109e/30","47e/30","47e/32","48e/30"] best q 1000.3944444444444 109 pointing
+  attempt 3 samples {"easy":12} scores ["48e/30","102e/30","48e/30","48e/30","48e/30","48e/30","49e/29","109e/30","48e/30","106e/30","48e/30","48e/30"] best q 1000.3944444444444 109 pointing
+  attempt 4 samples {"easy":12} scores ["106e/30","48e/30","48e/30","48e/30","49e/29","48e/30","47e/30","48e/30","48e/30","49e/29","48e/30","48e/30"] best q 1000.4111111111112 106 pointing
+  attempt 5 samples {"easy":12} scores ["48e/30","102e/30","133e/29","48e/30","48e/30","48e/29","106e/30","123e/30","48e/30","48e/29","47e/30","48e/30"] best q 1000.2611111111111 133 boxLine
+  attempt 6 samples {"easy":12} scores ["48e/30","106e/30","48e/30","48e/30","106e/31","48e/30","48e/29","48e/30","48e/30","126e/29","48e/30","48e/30"] best q 1000.3 126 boxLine
+  attempt 7 samples {"easy":12} scores ["49e/29","48e/30","48e/29","48e/30","48e/30","48e/29","48e/30","48e/30","106e/30","109e/29","48e/29","47e/30"] best q 1000.3944444444444 109 pointing
+  attempt 8 samples {"easy":11,"shallow":1} scores ["48e/30","48e/30","48e/29","48e/30","46e/32","48e/30","48e/30","102e/30","48e/30","48e/30","219/30","47e/30"] best q 0.5 219 nakedPair
+
+MISS seed 7013: achieved normal score 233 clues 30 hardest nakedPair counts {"nakedSingle":42,"hiddenSingleBox":7,"hiddenSingleLine":2,"pointing":3,"boxLine":1,"nakedPair":2} attempts 8 samples 96 ms 640.8 warnings difficulty.approximate,difficulty.shallow target 213.5 floorRequired false
+  work ratings [38,268,38,38,38,38,191,38] proposals [32768,1221,32768,32768,32768,32768,32768,32768]
+  local [["proposals/26r/32768p/fsnull"],["shallow/256r/1221p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/179r/32768p/fsnull"],["proposals/26r/32768p/fsnull"]]
+  attempt 1 samples {"easy":12} scores ["48e/30","103e/29","103e/29","106e/30","49e/29","48e/29","48e/30","48e/30","48e/29","48e/30","48e/30","102e/30"] best q 1000.4111111111112 106 pointing
+  attempt 2 samples {"easy":11,"shallow":1} scores ["48e/30","47e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/29","48e/30","233/30","102e/30"] best q 0.5 233 nakedPair
+  attempt 3 samples {"easy":12} scores ["48e/30","123e/30","48e/30","49e/29","103e/30","47e/30","48e/30","48e/30","47e/31","48e/30","48e/30","107e/29"] best q 1000.3166666666667 123 boxLine
+  attempt 4 samples {"easy":12} scores ["48e/30","48e/30","48e/30","48e/30","47e/31","48e/29","49e/29","49e/29","48e/30","47e/32","47e/30","48e/30"] best q 1000.7277777777778 49 hiddenSingleLine
+  attempt 5 samples {"easy":12} scores ["48e/30","48e/29","48e/30","48e/30","48e/30","109e/30","102e/30","48e/30","48e/30","48e/31","48e/30","48e/30"] best q 1000.3944444444444 109 pointing
+  attempt 6 samples {"easy":12} scores ["48e/30","48e/30","48e/30","103e/29","47e/30","48e/29","47e/32","48e/30","49e/29","48e/30","48e/30","48e/30"] best q 1000.4277777777778 103 pointing
+  attempt 7 samples {"easy":12} scores ["110e/33","48e/30","109e/29","48e/30","109e/30","47e/30","48e/30","47e/31","46e/32","48e/29","103e/29","48e/30"] best q 1000.3888888888889 110 pointing
+  attempt 8 samples {"easy":12} scores ["48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","49e/29","48e/30","48e/30","48e/30","48e/30","48e/30"] best q 1000.7277777777778 49 hiddenSingleLine
+
+MISS seed 7043: achieved easy score 129 clues 30 hardest boxLine counts {"nakedSingle":39,"hiddenSingleBox":9,"hiddenSingleLine":3,"pointing":2,"boxLine":3} attempts 8 samples 96 ms 527.7 warnings difficulty.approximate target 200.6 floorRequired false
+  work ratings [38,38,38,38,38,38,38,38] proposals [32768,32768,32768,32768,32768,32768,32768,32768]
+  local [["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"]]
+  attempt 1 samples {"easy":12} scores ["48e/30","48e/29","48e/30","48e/30","48e/30","101e/33","47e/30","48e/30","47e/30","48e/29","123e/30","48e/30"] best q 1000.3166666666667 123 boxLine
+  attempt 2 samples {"easy":12} scores ["48e/29","48e/30","48e/30","49e/29","103e/29","48e/30","48e/30","48e/30","47e/32","47e/30","48e/30","48e/30"] best q 1000.4277777777778 103 pointing
+  attempt 3 samples {"easy":12} scores ["48e/30","48e/30","48e/30","48e/29","48e/30","48e/29","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30"] best q 1000.7333333333333 48 hiddenSingleBox
+  attempt 4 samples {"easy":12} scores ["48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","49e/29","48e/30","48e/30","48e/30","48e/30","48e/30"] best q 1000.7277777777778 49 hiddenSingleLine
+  attempt 5 samples {"easy":12} scores ["48e/30","48e/30","109e/29","129e/30","49e/29","48e/30","48e/29","48e/30","48e/29","107e/29","48e/29","48e/30"] best q 1000.2833333333333 129 boxLine
+  attempt 6 samples {"easy":12} scores ["106e/30","48e/30","48e/30","102e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30"] best q 1000.4111111111112 106 pointing
+  attempt 7 samples {"easy":12} scores ["48e/30","48e/30","48e/30","47e/30","47e/32","48e/30","48e/30","48e/31","49e/29","129e/29","48e/30","49e/29"] best q 1000.2833333333333 129 boxLine
+  attempt 8 samples {"easy":12} scores ["48e/30","46e/32","48e/30","47e/30","47e/30","48e/30","48e/30","48e/30","48e/30","47e/30","48e/30","48e/30"] best q 1000.7333333333333 48 hiddenSingleBox
+
+MISS seed 7053: achieved normal score 204 clues 30 hardest nakedPair counts {"nakedSingle":40,"hiddenSingleBox":10,"hiddenSingleLine":1,"nakedPair":1} attempts 8 samples 96 ms 883.7 warnings difficulty.approximate,difficulty.shallow target 359 floorRequired false
+  work ratings [38,79,38,38,199,38,109,38] proposals [32768,32768,32768,32768,32768,32768,32768,32768]
+  local [["proposals/26r/32768p/fsnull"],["proposals/67r/32768p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/187r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/97r/32768p/fs0"],["proposals/26r/32768p/fsnull"]]
+  attempt 1 samples {"easy":12} scores ["106e/30","106e/30","102e/30","48e/30","48e/30","48e/30","48e/30","48e/30","109e/30","48e/30","48e/30","48e/30"] best q 1000.3944444444444 109 pointing
+  attempt 2 samples {"easy":11,"shallow":1} scores ["48e/29","48e/30","48e/30","110e/29","48e/30","47e/31","102e/30","204/30","49e/29","48e/29","48e/30","49e/29"] best q 0.5 204 nakedPair
+  attempt 3 samples {"easy":12} scores ["102e/30","48e/30","48e/30","48e/30","47e/32","48e/30","103e/29","48e/30","48e/30","49e/29","48e/30","48e/30"] best q 1000.4277777777778 103 pointing
+  attempt 4 samples {"easy":12} scores ["48e/30","47e/30","48e/30","48e/30","47e/33","47e/32","47e/31","48e/30","48e/30","48e/30","109e/30","49e/29"] best q 1000.3944444444444 109 pointing
+  attempt 5 samples {"easy":12} scores ["48e/29","48e/30","48e/30","48e/30","48e/30","48e/32","48e/30","48e/30","48e/30","126e/29","48e/31","47e/30"] best q 1000.2888888888889 128 boxLine
+  attempt 6 samples {"easy":12} scores ["48e/30","48e/30","48e/29","48e/30","48e/30","48e/30","47e/30","48e/30","48e/29","49e/29","48e/30","48e/30"] best q 1000.7277777777778 49 hiddenSingleLine
+  attempt 7 samples {"easy":10,"shallow":2} scores ["49e/29","106e/30","48e/30","49e/29","48e/30","48e/30","221/30","48e/30","48e/30","46e/32","48e/30","214/30"] best q 0.5 221 nakedPair
+  attempt 8 samples {"easy":12} scores ["48e/29","48e/30","47e/30","48e/30","114e/30","102e/30","48e/30","48e/30","48e/29","112e/29","48e/29","47e/30"] best q 1000.3666666666667 114 pointing
+
+MISS seed 7055: achieved normal score 215 clues 29 hardest nakedPair counts {"nakedSingle":41,"hiddenSingleBox":11,"pointing":2,"nakedPair":1} attempts 8 samples 96 ms 1359.6 warnings difficulty.approximate,difficulty.shallow target 361.7 floorRequired false
+  work ratings [38,195,142,43,38,38,38,38] proposals [32768,32768,32768,32768,32768,32768,32768,32768]
+  local [["proposals/26r/32768p/fs0"],["proposals/183r/32768p/fsnull"],["proposals/130r/32768p/fs0"],["proposals/31r/32768p/fs0"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"]]
+  attempt 1 samples {"shallow":2,"easy":10} scores ["215/29","48e/30","49e/29","218/30","48e/30","102e/30","48e/30","48e/30","48e/30","48e/30","106e/30","48e/30"] best q 0.5 215 nakedPair
+  attempt 2 samples {"easy":12} scores ["48e/30","48e/30","49e/29","48e/30","48e/30","49e/29","48e/30","102e/30","48e/30","127e/32","48e/30","48e/30"] best q 1000.2777777777778 130 boxLine
+  attempt 3 samples {"easy":10,"shallow":2} scores ["126e/29","48e/29","102e/30","103e/29","48e/30","48e/30","214/30","226/30","102e/30","48e/30","49e/29","103e/30"] best q 0.5 214 nakedPair
+  attempt 4 samples {"easy":11,"shallow":1} scores ["49e/29","47e/30","48e/29","124e/29","211/29","49e/29","49e/29","48e/30","108e/32","105e/32","48e/30","48e/30"] best q 0.5 211 nakedPair
+  attempt 5 samples {"shallow":1,"easy":11} scores ["209/30","48e/30","48e/30","48e/29","48e/30","48e/30","48e/30","48e/30","123e/30","47e/30","47e/32","48e/29"] best q 0.5 209 nakedPair
+  attempt 6 samples {"easy":11,"shallow":1} scores ["48e/30","48e/29","47e/32","48e/30","209/30","48e/30","48e/31","48e/30","48e/30","48e/30","48e/29","48e/30"] best q 0.5 209 nakedPair
+  attempt 7 samples {"easy":12} scores ["48e/30","48e/30","48e/30","48e/30","129e/30","48e/29","48e/30","47e/30","48e/30","48e/30","48e/30","48e/30"] best q 1000.2833333333333 129 boxLine
+  attempt 8 samples {"easy":12} scores ["48e/30","48e/30","48e/30","48e/29","48e/30","103e/29","48e/30","102e/30","48e/29","48e/30","48e/30","48e/29"] best q 1000.4277777777778 103 pointing
+
+MISS seed 7059: achieved normal score 214 clues 31 hardest nakedPair counts {"nakedSingle":46,"hiddenSingleBox":4,"pointing":1,"boxLine":1,"nakedPair":1} attempts 8 samples 96 ms 1394.4 warnings difficulty.approximate,difficulty.shallow target 245.6 floorRequired false
+  work ratings [38,165,38,38,38,38,88,38] proposals [32768,32768,32768,32768,32768,32768,32768,32768]
+  local [["proposals/26r/32768p/fsnull"],["proposals/153r/32768p/fs0"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fs0"],["proposals/76r/32768p/fs0"],["proposals/26r/32768p/fs0"]]
+  attempt 1 samples {"easy":12} scores ["47e/30","48e/30","47e/30","48e/30","123e/29","106e/30","126e/30","114e/30","48e/30","47e/30","48e/30","48e/30"] best q 1000.3 126 boxLine
+  attempt 2 samples {"easy":11,"shallow":1} scores ["48e/30","48e/30","49e/29","48e/30","48e/30","48e/30","48e/30","48e/30","214/31","47e/32","48e/30","47e/30"] best q 0.5 214 nakedPair
+  attempt 3 samples {"easy":11,"shallow":1} scores ["48e/29","48e/30","106e/30","48e/30","48e/30","49e/29","48e/29","48e/30","236/30","48e/30","47e/32","49e/29"] best q 0.5 236 nakedPair
+  attempt 4 samples {"easy":11,"shallow":1} scores ["48e/29","49e/29","109e/30","48e/29","221/30","48e/30","49e/29","48e/30","105e/32","49e/29","48e/30","102e/30"] best q 0.5 221 nakedPair
+  attempt 5 samples {"easy":12} scores ["48e/30","48e/30","48e/30","48e/29","48e/30","102e/30","48e/30","48e/29","49e/29","48e/30","47e/30","48e/30"] best q 1000.4333333333333 102 pointing
+  attempt 6 samples {"easy":11,"shallow":1} scores ["48e/30","48e/30","49e/29","48e/30","48e/30","48e/30","48e/30","48e/30","107e/29","102e/30","210/30","48e/30"] best q 0.5 210 nakedPair
+  attempt 7 samples {"easy":10,"shallow":2} scores ["48e/31","48e/29","217/32","49e/29","48e/30","48e/30","48e/30","227/30","48e/29","48e/30","119e/30","48e/30"] best q 0.5 217 nakedPair
+  attempt 8 samples {"shallow":1,"easy":11} scores ["236/30","48e/30","48e/30","49e/29","48e/30","48e/29","48e/30","49e/29","49e/29","48e/30","126e/29","49e/29"] best q 0.5 236 nakedPair
+
+MISS seed 7061: achieved normal score 214 clues 30 hardest nakedPair counts {"nakedSingle":45,"hiddenSingleBox":5,"hiddenSingleLine":1,"pointing":2,"nakedPair":1} attempts 8 samples 96 ms 921.4 warnings difficulty.approximate,difficulty.shallow target 222.7 floorRequired false
+  work ratings [38,38,38,43,59,38,38,38] proposals [32768,32768,32768,32768,32768,32768,32768,32768]
+  local [["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/31r/32768p/fs0"],["proposals/47r/32768p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"]]
+  attempt 1 samples {"easy":11,"shallow":1} scores ["110e/29","48e/29","48e/30","48e/29","48e/29","48e/30","214/30","48e/30","109e/30","48e/30","48e/29","112e/29"] best q 0.5 214 nakedPair
+  attempt 2 samples {"easy":12} scores ["48e/30","48e/30","48e/29","48e/30","48e/30","48e/30","47e/30","48e/30","48e/30","48e/30","103e/29","48e/29"] best q 1000.4277777777778 103 pointing
+  attempt 3 samples {"easy":12} scores ["102e/30","48e/30","109e/30","48e/30","48e/30","48e/29","48e/30","49e/29","48e/30","48e/29","107e/29","48e/30"] best q 1000.3944444444444 109 pointing
+  attempt 4 samples {"easy":11,"shallow":1} scores ["48e/30","47e/32","48e/30","48e/30","48e/30","48e/30","47e/32","48e/30","48e/30","48e/30","48e/29","209/30"] best q 0.5 209 nakedPair
+  attempt 5 samples {"easy":11,"shallow":1} scores ["114e/30","48e/30","47e/33","48e/30","48e/30","103e/29","48e/30","48e/30","48e/30","243/29","48e/29","48e/30"] best q 0.5 243 nakedPair
+  attempt 6 samples {"easy":12} scores ["48e/30","48e/30","48e/30","48e/30","48e/30","49e/29","102e/30","48e/30","103e/30","49e/29","48e/30","48e/30"] best q 1000.4277777777778 103 pointing
+  attempt 7 samples {"easy":12} scores ["48e/30","48e/30","47e/30","48e/30","48e/30","47e/30","48e/30","48e/30","48e/30","48e/30","47e/30","48e/30"] best q 1000.7333333333333 48 hiddenSingleBox
+  attempt 8 samples {"easy":12} scores ["48e/30","48e/30","48e/30","48e/29","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30"] best q 1000.7333333333333 48 hiddenSingleBox
+
+MISS seed 7069: achieved normal score 223 clues 29 hardest nakedPair counts {"nakedSingle":43,"hiddenSingleBox":9,"pointing":4,"nakedPair":1} attempts 8 samples 96 ms 1058.5 warnings difficulty.approximate,difficulty.shallow target 378.5 floorRequired false
+  work ratings [38,38,38,38,38,38,38,64] proposals [32768,32768,32768,32768,32768,32768,32768,32768]
+  local [["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fs0"],["proposals/52r/32768p/fs0"]]
+  attempt 1 samples {"easy":11,"shallow":1} scores ["48e/30","48e/30","48e/29","48e/30","102e/30","48e/30","48e/30","223/29","48e/29","48e/30","48e/30","48e/30"] best q 0.5 223 nakedPair
+  attempt 2 samples {"easy":12} scores ["119e/30","48e/30","49e/29","49e/29","48e/30","49e/29","48e/30","117e/30","48e/29","48e/30","106e/30","48e/30"] best q 1000.3388888888888 119 boxLine
+  attempt 3 samples {"easy":12} scores ["48e/30","48e/30","48e/30","48e/30","47e/30","48e/29","49e/29","103e/29","48e/32","48e/30","48e/30","49e/29"] best q 1000.4277777777778 103 pointing
+  attempt 4 samples {"easy":12} scores ["49e/29","48e/30","49e/29","126e/29","48e/29","48e/30","49e/29","48e/30","48e/30","47e/30","46e/32","48e/30"] best q 1000.3 126 boxLine
+  attempt 5 samples {"easy":12} scores ["48e/30","48e/30","48e/30","47e/30","48e/30","48e/30","48e/30","49e/29","48e/30","48e/30","48e/30","48e/30"] best q 1000.7277777777778 49 hiddenSingleLine
+  attempt 6 samples {"easy":11,"shallow":1} scores ["48e/30","47e/30","48e/30","48e/29","226/30","106e/30","48e/30","48e/30","48e/30","48e/30","47e/30","48e/30"] best q 0.5 226 nakedPair
+  attempt 7 samples {"easy":11,"shallow":1} scores ["48e/30","112e/29","48e/30","219/30","48e/30","48e/30","102e/30","48e/30","48e/30","48e/30","48e/30","48e/30"] best q 0.5 219 nakedPair
+  attempt 8 samples {"easy":10,"shallow":2} scores ["48e/30","49e/29","48e/30","220/30","48e/30","48e/30","48e/30","209/30","48e/30","49e/29","48e/30","49e/29"] best q 0.5 220 nakedPair
+
+MISS seed 7076: achieved normal score 214 clues 30 hardest nakedPair counts {"nakedSingle":44,"hiddenSingleBox":7,"pointing":2,"nakedPair":1} attempts 8 samples 96 ms 1145.3 warnings difficulty.approximate,difficulty.shallow target 315.2 floorRequired false
+  work ratings [224,38,77,64,38,38,38,38] proposals [32768,32768,32768,32768,32768,32768,32768,32768]
+  local [["proposals/212r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/65r/32768p/fsnull"],["proposals/52r/32768p/fs0"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fsnull"]]
+  attempt 1 samples {"easy":12} scores ["107e/29","48e/30","103e/29","49e/29","48e/30","48e/29","47e/30","49e/29","49e/29","47e/30","48e/30","111e/30"] best q 1000.3611111111111 115 pointing
+  attempt 2 samples {"easy":12} scores ["48e/30","47e/30","48e/30","48e/30","47e/34","48e/30","48e/30","106e/30","48e/30","48e/30","48e/30","48e/30"] best q 1000.4111111111112 106 pointing
+  attempt 3 samples {"easy":12} scores ["47e/30","47e/30","48e/30","48e/30","48e/29","48e/30","48e/30","102e/31","49e/29","102e/31","49e/29","48e/30"] best q 1000.4333333333333 102 pointing
+  attempt 4 samples {"shallow":1,"easy":11} scores ["214/30","114e/30","48e/30","47e/30","48e/30","48e/30","47e/30","48e/29","49e/29","48e/30","126e/30","48e/30"] best q 0.5 214 nakedPair
+  attempt 5 samples {"easy":11,"shallow":1} scores ["49e/29","230/30","48e/30","48e/30","48e/30","48e/31","48e/29","48e/30","48e/30","106e/30","48e/30","48e/30"] best q 0.5 230 nakedPair
+  attempt 6 samples {"easy":11,"shallow":1} scores ["48e/30","47e/30","48e/30","48e/30","48e/30","47e/33","222/30","48e/30","112e/29","48e/30","48e/30","48e/30"] best q 0.5 222 nakedPair
+  attempt 7 samples {"easy":11,"shallow":1} scores ["48e/30","48e/30","106e/30","48e/30","211/30","49e/29","48e/30","49e/29","48e/30","48e/29","111e/30","48e/30"] best q 0.5 211 nakedPair
+  attempt 8 samples {"easy":12} scores ["48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","109e/30"] best q 1000.3944444444444 109 pointing
+
+MISS seed 7080: achieved normal score 224 clues 30 hardest nakedPair counts {"nakedSingle":43,"hiddenSingleBox":5,"hiddenSingleLine":3,"pointing":2,"boxLine":2,"nakedPair":1} attempts 8 samples 96 ms 949.8 warnings difficulty.approximate,difficulty.shallow target 273.7 floorRequired false
+  work ratings [38,38,60,38,70,38,66,147] proposals [32768,32768,32768,32768,32768,32768,32768,32768]
+  local [["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/48r/32768p/fsnull"],["proposals/26r/32768p/fs0"],["proposals/58r/32768p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/54r/32768p/fsnull"],["proposals/135r/32768p/fsnull"]]
+  attempt 1 samples {"easy":12} scores ["48e/30","48e/29","48e/30","48e/30","48e/30","49e/29","48e/30","48e/30","48e/30","123e/29","47e/30","48e/30"] best q 1000.3166666666667 123 boxLine
+  attempt 2 samples {"easy":12} scores ["48e/30","49e/29","48e/30","48e/30","48e/30","48e/29","48e/30","48e/29","48e/30","48e/30","48e/30","47e/32"] best q 1000.7277777777778 49 hiddenSingleLine
+  attempt 3 samples {"easy":12} scores ["47e/30","48e/30","49e/29","48e/30","46e/32","108e/32","48e/30","48e/30","111e/30","48e/30","48e/31","48e/30"] best q 1000.35 117 pointing
+  attempt 4 samples {"easy":11,"shallow":1} scores ["49e/29","48e/30","115e/31","48e/30","106e/30","48e/30","48e/30","224/30","48e/30","49e/29","48e/30","48e/30"] best q 0.5 224 nakedPair
+  attempt 5 samples {"easy":11,"shallow":1} scores ["48e/30","109e/30","48e/30","49e/29","48e/30","48e/30","48e/30","214/30","48e/30","48e/30","49e/29","48e/30"] best q 0.5 214 nakedPair
+  attempt 6 samples {"easy":12} scores ["48e/30","48e/30","123e/30","48e/29","48e/30","48e/30","48e/30","118e/32","49e/29","48e/30","49e/29","48e/30"] best q 1000.3166666666667 123 boxLine
+  attempt 7 samples {"easy":12} scores ["102e/30","48e/30","48e/30","48e/30","48e/30","48e/30","114e/30","48e/30","105e/32","48e/30","47e/30","48e/30"] best q 1000.2722222222222 131 boxLine
+  attempt 8 samples {"easy":12} scores ["48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","130e/32","48e/30","48e/30","48e/30","48e/30","47e/30"] best q 1000.2777777777778 130 boxLine
+
+MISS seed 7081: achieved normal score 219 clues 30 hardest nakedPair counts {"nakedSingle":40,"hiddenSingleBox":9,"hiddenSingleLine":2,"pointing":2,"boxLine":1,"nakedPair":1} attempts 8 samples 96 ms 922.4 warnings difficulty.approximate,difficulty.shallow target 271 floorRequired false
+  work ratings [38,38,38,129,66,38,60,38] proposals [32768,32768,32768,32768,32768,32768,32768,32768]
+  local [["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/117r/32768p/fsnull"],["proposals/54r/32768p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/48r/32768p/fs0"],["proposals/26r/32768p/fsnull"]]
+  attempt 1 samples {"easy":12} scores ["47e/30","48e/30","47e/30","48e/30","48e/30","128e/30","48e/30","48e/30","48e/29","48e/30","48e/30","48e/30"] best q 1000.2888888888889 128 boxLine
+  attempt 2 samples {"easy":11,"shallow":1} scores ["106e/29","48e/30","48e/30","107e/29","48e/30","48e/30","48e/29","106e/30","47e/30","48e/30","48e/30","219/30"] best q 0.5 219 nakedPair
+  attempt 3 samples {"easy":12} scores ["48e/30","111e/30","106e/30","48e/30","47e/30","47e/30","48e/30","109e/30","48e/30","48e/30","48e/30","48e/30"] best q 1000.3833333333333 111 pointing
+  attempt 4 samples {"easy":12} scores ["49e/29","48e/30","48e/30","48e/30","48e/30","101e/32","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30"] best q 1000.3333333333334 120 boxLine
+  attempt 5 samples {"easy":11,"shallow":1} scores ["48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","218/30","106e/30","48e/30","48e/29","48e/30","48e/30"] best q 0.5 218 nakedPair
+  attempt 6 samples {"easy":12} scores ["123e/30","48e/30","48e/30","48e/29","102e/30","48e/30","106e/30","47e/30","48e/30","48e/30","48e/30","48e/30"] best q 1000.3166666666667 123 boxLine
+  attempt 7 samples {"easy":10,"shallow":2} scores ["47e/30","48e/30","48e/30","109e/30","103e/29","219/30","48e/30","204/30","48e/30","48e/30","48e/30","108e/32"] best q 0.5 219 nakedPair
+  attempt 8 samples {"easy":12} scores ["123e/30","47e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/29","49e/29","106e/30","49e/29","48e/30"] best q 1000.3166666666667 123 boxLine
+
+MISS seed 7082: achieved normal score 209 clues 30 hardest nakedPair counts {"nakedSingle":47,"hiddenSingleBox":3,"hiddenSingleLine":1,"pointing":1,"nakedPair":1} attempts 8 samples 96 ms 1097.6 warnings difficulty.approximate,difficulty.shallow target 196.3 floorRequired false
+  work ratings [121,38,38,38,38,38,75,38] proposals [32768,32768,32768,32768,32768,32768,32768,32768]
+  local [["proposals/109r/32768p/fs0"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/63r/32768p/fs0"],["proposals/26r/32768p/fs0"]]
+  attempt 1 samples {"easy":11,"shallow":1} scores ["49e/29","209/30","48e/30","48e/31","48e/30","48e/29","48e/30","102e/31","48e/30","48e/30","48e/30","47e/32"] best q 0.5 209 nakedPair
+  attempt 2 samples {"shallow":2,"easy":10} scores ["226/30","204/30","48e/30","102e/30","48e/30","48e/30","48e/30","129e/29","48e/30","47e/31","46e/32","48e/30"] best q 0.5 226 nakedPair
+  attempt 3 samples {"easy":12} scores ["47e/34","48e/29","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","47e/33"] best q 1000.7333333333333 48 nakedSingle
+  attempt 4 samples {"easy":12} scores ["48e/29","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","47e/30","48e/30","48e/30"] best q 1000.7333333333333 48 hiddenSingleBox
+  attempt 5 samples {"easy":12} scores ["47e/30","48e/29","48e/30","48e/30","48e/30","49e/29","48e/30","48e/29","48e/29","48e/30","46e/33","48e/30"] best q 1000.7277777777778 49 hiddenSingleLine
+  attempt 6 samples {"easy":12} scores ["48e/30","48e/30","47e/30","48e/30","48e/30","48e/30","48e/30","102e/30","48e/30","49e/29","48e/30","48e/30"] best q 1000.4333333333333 102 pointing
+  attempt 7 samples {"easy":11,"shallow":1} scores ["47e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","102e/30","48e/30","48e/30","48e/30","222/30"] best q 0.5 222 nakedPair
+  attempt 8 samples {"shallow":1,"easy":11} scores ["221/29","48e/30","48e/30","102e/30","48e/30","48e/30","48e/29","49e/29","48e/30","48e/30","48e/30","48e/30"] best q 0.5 221 nakedPair
+
+MISS seed 7087: achieved normal score 214 clues 30 hardest nakedPair counts {"nakedSingle":38,"hiddenSingleBox":10,"hiddenSingleLine":3,"pointing":2,"nakedPair":1} attempts 8 samples 96 ms 1146.4 warnings difficulty.approximate,difficulty.shallow target 251 floorRequired false
+  work ratings [38,44,38,268,38,38,38,38] proposals [32768,32768,32768,520,32768,32768,32768,32768]
+  local [["proposals/26r/32768p/fs0"],["proposals/32r/32768p/fs0"],["proposals/26r/32768p/fs0"],["shallow/256r/520p/fs0"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"]]
+  attempt 1 samples {"easy":11,"shallow":1} scores ["47e/32","47e/30","48e/30","48e/30","49e/29","48e/30","48e/30","48e/29","109e/30","49e/29","214/30","48e/30"] best q 0.5 214 nakedPair
+  attempt 2 samples {"shallow":1,"easy":11} scores ["226/30","49e/29","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","47e/30","48e/30","47e/30"] best q 0.5 226 nakedPair
+  attempt 3 samples {"easy":11,"shallow":1} scores ["47e/30","48e/30","47e/32","48e/30","48e/30","49e/29","48e/30","48e/30","48e/30","48e/29","222/30","109e/30"] best q 0.5 222 nakedPair
+  attempt 4 samples {"easy":11,"shallow":1} scores ["48e/29","48e/30","47e/30","214/30","128e/30","48e/30","48e/30","48e/30","48e/30","49e/29","48e/30","48e/30"] best q 0.5 214 nakedPair
+  attempt 5 samples {"easy":10,"shallow":2} scores ["48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","47e/30","204/30","47e/33","203/31"] best q 0.5 204 nakedPair
+  attempt 6 samples {"easy":11,"shallow":1} scores ["48e/30","228/29","48e/30","48e/30","48e/29","48e/30","110e/29","48e/30","48e/30","111e/32","49e/29","49e/29"] best q 0.5 228 nakedPair
+  attempt 7 samples {"easy":12} scores ["47e/32","48e/30","48e/30","48e/30","48e/29","48e/30","48e/30","48e/30","48e/31","48e/30","48e/30","47e/30"] best q 1000.7333333333333 48 hiddenSingleLine
+  attempt 8 samples {"easy":12} scores ["47e/30","48e/29","48e/30","48e/30","47e/32","48e/30","49e/29","48e/30","48e/30","46e/32","49e/29","48e/30"] best q 1000.7277777777778 49 hiddenSingleLine
+
+MISS seed 7092: achieved normal score 216 clues 30 hardest nakedPair counts {"nakedSingle":29,"hiddenSingleBox":20,"hiddenSingleLine":2,"pointing":1,"boxLine":1,"nakedPair":1} attempts 8 samples 96 ms 1095.4 warnings difficulty.approximate,difficulty.shallow target 394.6 floorRequired false
+  work ratings [144,38,38,38,38,38,38,38] proposals [32768,32768,32768,32768,32768,32768,32768,32768]
+  local [["proposals/132r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fs0"]]
+  attempt 1 samples {"easy":12} scores ["48e/30","107e/29","48e/29","128e/29","48e/32","48e/30","48e/30","48e/29","48e/30","48e/29","48e/30","48e/30"] best q 1000.2666666666667 132 boxLine
+  attempt 2 samples {"easy":12} scores ["48e/30","47e/34","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","49e/29","48e/30","48e/30","48e/30"] best q 1000.7277777777778 49 hiddenSingleLine
+  attempt 3 samples {"easy":11,"shallow":1} scores ["48e/29","48e/30","48e/30","48e/30","216/30","48e/30","48e/30","48e/30","114e/30","48e/30","48e/30","47e/30"] best q 0.5 216 nakedPair
+  attempt 4 samples {"easy":12} scores ["48e/30","107e/29","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/30","48e/29","48e/30","105e/32"] best q 1000.4055555555556 107 pointing
+  attempt 5 samples {"easy":12} scores ["48e/30","48e/30","109e/30","48e/30","107e/29","48e/30","48e/30","48e/30","47e/30","48e/30","48e/30","106e/30"] best q 1000.3944444444444 109 pointing
+  attempt 6 samples {"easy":11,"shallow":1} scores ["112e/29","48e/29","48e/30","228/30","48e/30","128e/30","48e/30","48e/29","134e/30","48e/30","48e/30","47e/30"] best q 0.5 228 nakedPair
+  attempt 7 samples {"easy":11,"shallow":1} scores ["48e/29","48e/30","112e/29","48e/30","48e/30","48e/30","48e/30","215/30","48e/30","48e/30","48e/29","48e/30"] best q 0.5 215 nakedPair
+  attempt 8 samples {"easy":10,"shallow":2} scores ["48e/30","48e/30","48e/30","48e/30","215/30","106e/30","48e/31","48e/30","48e/30","48e/30","48e/30","227/31"] best q 0.5 215 nakedPair
+
+MISS seed 7099: achieved normal score 209 clues 30 hardest nakedPair counts {"nakedSingle":46,"hiddenSingleBox":3,"hiddenSingleLine":2,"pointing":1,"nakedPair":1} attempts 8 samples 96 ms 1284.5 warnings difficulty.approximate,difficulty.shallow target 212.1 floorRequired false
+  work ratings [38,38,38,38,38,38,38,263] proposals [32768,32768,32768,32768,32768,32768,32768,32768]
+  local [["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fs0"],["proposals/26r/32768p/fsnull"],["proposals/26r/32768p/fsnull"],["proposals/251r/32768p/fs0"]]
+  attempt 1 samples {"easy":11,"shallow":1} scores ["102e/30","209/30","48e/30","111e/30","48e/30","48e/30","48e/30","48e/30","47e/30","48e/30","48e/30","48e/30"] best q 0.5 209 nakedPair
+  attempt 2 samples {"easy":11,"shallow":1} scores ["48e/29","47e/30","49e/29","48e/30","48e/30","48e/30","48e/30","47e/30","48e/30","48e/30","219/30","48e/30"] best q 0.5 219 nakedPair
+  attempt 3 samples {"easy":11,"shallow":1} scores ["102e/30","48e/29","113e/31","48e/30","48e/29","48e/30","49e/29","48e/29","48e/30","226/30","48e/30","123e/30"] best q 0.5 226 nakedPair
+  attempt 4 samples {"easy":12} scores ["48e/30","48e/29","48e/30","48e/30","48e/30","48e/30","48e/30","48e/29","48e/30","48e/30","48e/30","49e/29"] best q 1000.7277777777778 49 hiddenSingleLine
+  attempt 5 samples {"easy":11,"shallow":1} scores ["48e/30","48e/30","48e/30","234/30","130e/30","48e/30","48e/30","48e/30","48e/30","106e/30","106e/30","102e/30"] best q 0.5 234 nakedPair
+  attempt 6 samples {"easy":12} scores ["48e/30","105e/32","48e/30","48e/30","47e/30","102e/30","48e/30","48e/31","47e/30","107e/29","48e/30","48e/30"] best q 1000.4055555555556 107 pointing
+  attempt 7 samples {"easy":12} scores ["118e/32","48e/30","48e/30","106e/30","48e/30","48e/30","119e/30","48e/30","48e/30","48e/31","48e/30","48e/30"] best q 1000.3388888888888 119 boxLine
+  attempt 8 samples {"easy":11,"shallow":1} scores ["48e/30","102e/30","48e/30","219/29","102e/30","48e/30","48e/30","48e/30","48e/30","48e/29","102e/30","48e/30"] best q 0.5 219 nakedPair
+
+$ node local-count.cjs baseline-diag-7000-7099.json
+{
+ "record": "baseline-diag-7000-7099.json",
+ "attempts": 404,
+ "attemptsWithLocalSearch": 338,
+ "localSearches": 338,
+ "localSearchEnds": {
+  "exact (null)": 17,
+  "proposals": 315,
+  "shallow": 6
+ },
+ "proposalCapped": 315,
+ "proposalCappedWith26Ratings": 259,
+ "proposalCappedRatings": {
+  "<=26": 259,
+  "51-100": 16,
+  ">100": 19,
+  "27-50": 21
+ },
+ "cluesOfTheSearchStart": {
+  "29": 98,
+  "30": 219,
+  "31": 8,
+  "32": 12,
+  "33": 1
+ },
+ "digSamples": 4417,
+ "cluesOfTheDigSamples": {
+  "29": 821,
+  "30": 3355,
+  "31": 103,
+  "32": 112,
+  "33": 17,
+  "34": 9
+ },
+ "hardestOfTheEasySamples": {
+  "pointing": 433,
+  "hiddenSingleLine": 1157,
+  "hiddenSingleBox": 2203,
+  "boxLine": 114,
+  "nakedSingle": 256
+ }
+}
+
+$ node analyze.cjs netswap-diag-7000-7099.json
+record netswap-diag-7000-7099.json patches [{"name":"netSwap","value":null}] options {}
+summary {"requests":100,"exact":100,"totalMs":23272,"medianMs":131.4,"p95Ms":801.7,"maxMs":1201.2}
+misses 0 {}
+attempts of the exact results {"1":54,"2":23,"3":12,"4":6,"5":4,"6":1}
+hardest technique of the exact results {"hiddenPair":90,"nakedTriple":9,"hiddenTriple":1}
+clues (E exact, M miss) {"E32":6,"E29":43,"E30":42,"E34":3,"E31":1,"E36":1,"E33":4}
+exact scores min 235 median 262 max 351
+exact found by {"keeper":68,"sample":32}
+dig-sample outcomes (all) {"easy":1892,"shallow":83,"exact":32}
+dig-sample outcomes (hit seeds) {"easy":1892,"shallow":83,"exact":32}
+dig-sample outcomes (miss seeds) {}
+attempts in all 186, successful attempts 100, per-attempt success 0.538
+attempt outcomes {"sampleHit":32,"searchOrKeeperHit":68,"missed":86}
+local-search ends (capHit) {"null":68,"proposals":77,"shallow":9}
+
+$ node local-count.cjs netswap-diag-7000-7099.json
+{
+ "record": "netswap-diag-7000-7099.json",
+ "attempts": 186,
+ "attemptsWithLocalSearch": 154,
+ "localSearches": 154,
+ "localSearchEnds": {
+  "exact (null)": 68,
+  "proposals": 77,
+  "shallow": 9
+ },
+ "proposalCapped": 77,
+ "proposalCappedWith26Ratings": 0,
+ "proposalCappedRatings": {
+  "51-100": 19,
+  ">100": 58
+ },
+ "cluesOfTheSearchStart": {
+  "29": 47,
+  "30": 97,
+  "31": 5,
+  "32": 5
+ },
+ "digSamples": 2007,
+ "cluesOfTheDigSamples": {
+  "29": 388,
+  "30": 1513,
+  "31": 44,
+  "32": 47,
+  "33": 7,
+  "34": 8
+ },
+ "hardestOfTheEasySamples": {
+  "pointing": 198,
+  "hiddenSingleLine": 536,
+  "hiddenSingleBox": 991,
+  "boxLine": 58,
+  "nakedSingle": 109
+ }
+}

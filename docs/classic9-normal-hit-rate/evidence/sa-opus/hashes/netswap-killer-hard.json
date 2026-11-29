@@ -1,0 +1,312 @@
+{
+ "schema": 1,
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/hashes.cjs",
+ "argv": [
+  "--out=docs/classic9-normal-hit-rate/evidence/sa-opus/hashes/netswap-killer-hard.json",
+  "--keys=killer/hard",
+  "--patch=netSwap"
+ ],
+ "sourceHash": "7f7cfcacf4af2749982883e5217c73e24d0d7b3abab6b3ce976908c147404c6e",
+ "patches": [
+  {
+   "name": "netSwap",
+   "value": null
+  }
+ ],
+ "startedAt": "2026-11-29T06:20:07.654Z",
+ "combos": [
+  {
+   "key": "killer/hard",
+   "seeds": [
+    {
+     "seed": 1,
+     "hash": "3ebeef31b34a35cd",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 567,
+     "level": "hard",
+     "ms": 7300
+    },
+    {
+     "seed": 2,
+     "hash": "6ba5d6665fa90f42",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 546,
+     "level": "hard",
+     "ms": 6387
+    },
+    {
+     "seed": 3,
+     "hash": "c48225dfed2eccdb",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 570,
+     "level": "hard",
+     "ms": 5454
+    },
+    {
+     "seed": 5,
+     "hash": "f29839e4029eb9c8",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 575,
+     "level": "hard",
+     "ms": 6713
+    },
+    {
+     "seed": 8,
+     "hash": "45e0878d343f0811",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 650,
+     "level": "hard",
+     "ms": 7712
+    },
+    {
+     "seed": 13,
+     "hash": "25197193440b59df",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 599,
+     "level": "hard",
+     "ms": 5974
+    },
+    {
+     "seed": 21,
+     "hash": "910dd7a96f77fe35",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 555,
+     "level": "hard",
+     "ms": 6461
+    },
+    {
+     "seed": 34,
+     "hash": "79aeeefba7f3d077",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 607,
+     "level": "hard",
+     "ms": 7251
+    },
+    {
+     "seed": 55,
+     "hash": "6bdea7abf96ae5f7",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 587,
+     "level": "hard",
+     "ms": 7894
+    },
+    {
+     "seed": 89,
+     "hash": "6acbbdd97936928d",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 577,
+     "level": "hard",
+     "ms": 7248
+    },
+    {
+     "seed": 144,
+     "hash": "3f4c9bcd90045409",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 539,
+     "level": "hard",
+     "ms": 7051
+    },
+    {
+     "seed": 233,
+     "hash": "8125d02969965045",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 618,
+     "level": "hard",
+     "ms": 5966
+    },
+    {
+     "seed": 377,
+     "hash": "aba201f7e7b2ffcb",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 544,
+     "level": "hard",
+     "ms": 7479
+    },
+    {
+     "seed": 610,
+     "hash": "9fab0bacd7a2fee8",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 631,
+     "level": "hard",
+     "ms": 6196
+    },
+    {
+     "seed": 987,
+     "hash": "0e4c9ada552b858e",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 541,
+     "level": "hard",
+     "ms": 6931
+    },
+    {
+     "seed": 1597,
+     "hash": "e4a84af6314fd34a",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 581,
+     "level": "hard",
+     "ms": 7479
+    },
+    {
+     "seed": 2584,
+     "hash": "bfefdca26b175dd6",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 633,
+     "level": "hard",
+     "ms": 6745
+    },
+    {
+     "seed": 4181,
+     "hash": "30fde1e1bc69becd",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 585,
+     "level": "hard",
+     "ms": 6371
+    },
+    {
+     "seed": 6765,
+     "hash": "744737bca394c788",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 602,
+     "level": "hard",
+     "ms": 5833
+    },
+    {
+     "seed": 10946,
+     "hash": "47d25178effcb3a4",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 620,
+     "level": "hard",
+     "ms": 6829
+    }
+   ],
+   "changed": [],
+   "exact": 0,
+   "ms": 135274
+  }
+ ],
+ "summary": {
+  "records": 20,
+  "changed": 0
+ },
+ "endedAt": "2026-11-29T06:22:22.934Z"
+}

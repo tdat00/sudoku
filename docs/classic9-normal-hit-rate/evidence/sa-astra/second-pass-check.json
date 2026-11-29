@@ -1,0 +1,83 @@
+{
+  "fileOnly": true,
+  "verdict": "accept",
+  "checks": {
+    "netCheckTests": true,
+    "legacyDeficientMovesPreserved": true,
+    "coherentImplementationTask": true,
+    "fullIdentityReference": true,
+    "decisionProvenance": true,
+    "hiddenCellsIncluded": true,
+    "bothQuickSets": true,
+    "manualTierCorrect": true,
+    "gapsNotPasses": true,
+    "scopePackageExplicit": true,
+    "bothAnswersBeforeRelease": true,
+    "gpEstimateAssumed": true,
+    "greaterThanOmissionQualified": true,
+    "singleSeedRiskInVietnamese": true
+  },
+  "reportHash": "9c2b25dffd26b95ffa3ebf2cb720e22b5ba67c8dcf051c712f65dcf8bb48b1e4",
+  "planHash": "7112c4aa7f684d5de1720becd75a77cc0cbdc5290fc2793da03a0bb2448351da",
+  "editorialChangesAccepted": [
+    "P1-P4 phase names",
+    "assumed GP generation estimate, not admission bound",
+    "neutral Vietnamese address",
+    "Greater-Than manual omission as targeted coverage, not an all-model no-change theorem"
+  ],
+  "gpProjection": {
+    "generationSeconds": 61.07429999999999,
+    "records": [
+      {
+        "cell": "classic6/hard",
+        "source": "evidence\\sa-opus\\qualification\\classic6-hard-netswap.json",
+        "n": 40,
+        "meanMs": 87.025,
+        "projected50Ms": 4351.25
+      },
+      {
+        "cell": "classic9/easy",
+        "source": "evidence\\sa-opus\\levels\\easy-netswap-7000-7099.json",
+        "n": 100,
+        "meanMs": 216.67899999999983,
+        "projected50Ms": 10833.949999999992
+      },
+      {
+        "cell": "classic9/normal",
+        "source": "evidence\\sa-opus\\netswap-check-7000-7099.json",
+        "n": 100,
+        "meanMs": 228.73199999999994,
+        "projected50Ms": 11436.599999999997
+      },
+      {
+        "cell": "classic9/expert",
+        "source": "evidence\\sa-opus\\levels\\expert-netswap-7000-7099.json",
+        "n": 100,
+        "meanMs": 98.49999999999993,
+        "projected50Ms": 4924.999999999996
+      },
+      {
+        "cell": "butterfly/normal",
+        "source": "evidence\\sa-opus\\qualification\\butterfly-normal-netswap.json",
+        "n": 40,
+        "meanMs": 193.725,
+        "projected50Ms": 9686.25
+      },
+      {
+        "cell": "flower/normal",
+        "source": "evidence\\sa-opus\\qualification\\flower-normal-netswap.json",
+        "n": 40,
+        "meanMs": 351.05,
+        "projected50Ms": 17552.5
+      },
+      {
+        "cell": "diagonalX/normal",
+        "source": "evidence\\sa-opus\\qualification\\diagonalX-normal-netswap.json",
+        "n": 40,
+        "meanMs": 45.775,
+        "projected50Ms": 2288.75
+      }
+    ],
+    "note": "Mixed retained serial cohorts; excludes startup/validation and is not a GP measurement or command bound"
+  }
+}

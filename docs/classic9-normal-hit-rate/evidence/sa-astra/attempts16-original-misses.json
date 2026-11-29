@@ -1,0 +1,7112 @@
+{
+  "meta": {
+    "command": [
+      "node",
+      "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\measure.cjs",
+      "attempts16",
+      "misses",
+      "17",
+      "attempts16-original-misses.json"
+    ],
+    "mode": "attempts16",
+    "first": "misses",
+    "count": 17,
+    "route": "direct",
+    "selectedSeeds": [
+      7001,
+      7009,
+      7010,
+      7013,
+      7043,
+      7053,
+      7055,
+      7059,
+      7061,
+      7069,
+      7076,
+      7080,
+      7081,
+      7082,
+      7087,
+      7092,
+      7099
+    ],
+    "inputRoute": "SG.digger.generate(model9, normal, SG.rng.create(seed), options)",
+    "options": {
+      "maxAttempts": 16
+    },
+    "node": "v26.13.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "AMD EPYC 7763 64-Core Processor                ",
+    "started": "2026-11-29T06:03:42.946Z",
+    "commit": "ff78fc07177577cac2e91f27c0ca0f585b61cbfa",
+    "sourceHash": "429ef657025a8f05b66facc00819f8e92d894cbcbc6a6bed9f04760023ba581b",
+    "executedSourceHash": "429ef657025a8f05b66facc00819f8e92d894cbcbc6a6bed9f04760023ba581b",
+    "patches": [],
+    "scriptHash": "11ab166dd16fb43040571addb4047ca1103da44f8494ddb771a462f9e4a9ced2",
+    "generatorVersion": 2,
+    "ratingVersion": 3,
+    "spec": {
+      "level": "normal",
+      "min": 180,
+      "max": 400,
+      "minClues": 29,
+      "maxClues": 34,
+      "minCluesPerUnit": 1,
+      "allowedGroups": [
+        "basic",
+        "locked",
+        "subset"
+      ],
+      "allowedTechniques": [
+        "nakedSingle",
+        "hiddenSingleBox",
+        "hiddenSingleLine",
+        "pointing",
+        "boxLine",
+        "nakedPair",
+        "hiddenPair",
+        "nakedTriple",
+        "hiddenTriple",
+        "nakedQuad",
+        "hiddenQuad"
+      ],
+      "floorTechniques": [
+        "nakedSingle",
+        "hiddenSingleBox",
+        "hiddenSingleLine",
+        "pointing",
+        "boxLine",
+        "nakedPair"
+      ],
+      "tierTechniques": [
+        "hiddenPair",
+        "nakedTriple",
+        "hiddenTriple",
+        "nakedQuad",
+        "hiddenQuad"
+      ],
+      "symmetryDefault": "rotational180",
+      "extraPasses": 1,
+      "oracle": "techniques",
+      "proposal": false,
+      "scale": 1
+    },
+    "shallowSearchRatings": 256,
+    "validation": "After every generation has finished, independent DFS, canonical re-rating with steps and floor solve",
+    "complete": true,
+    "finished": "2026-11-29T06:04:05.871Z"
+  },
+  "rows": [
+    {
+      "index": 0,
+      "seed": 7001,
+      "classification": "exact",
+      "exact": true,
+      "achieved": "normal",
+      "score": 279,
+      "clues": 29,
+      "attempts": 10,
+      "samples": 114,
+      "warnings": [],
+      "elapsedMs": 1091.4558,
+      "wallMs": 1092,
+      "target": 385.46777326148003,
+      "required": {
+        "required": true,
+        "vacuous": false,
+        "floorLevel": "easy"
+      },
+      "rating": {
+        "level": "normal",
+        "score": 279,
+        "rawScore": 279,
+        "confidence": 0.9,
+        "hardestTechnique": "hiddenPair",
+        "hardestGroup": "subset",
+        "solved": true,
+        "empties": 52,
+        "techniqueCounts": {
+          "nakedSingle": 44,
+          "hiddenSingleBox": 5,
+          "hiddenSingleLine": 3,
+          "pointing": 2,
+          "nakedPair": 3,
+          "hiddenPair": 1
+        },
+        "ratingVersion": 3
+      },
+      "termination": "exact",
+      "givens": [
+        4,
+        0,
+        0,
+        2,
+        0,
+        5,
+        0,
+        0,
+        9,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        2,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        6,
+        3,
+        0,
+        0,
+        0,
+        7,
+        3,
+        8,
+        5,
+        2,
+        1,
+        4,
+        0,
+        0,
+        0,
+        4,
+        1,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        8,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        3,
+        0,
+        0,
+        5,
+        0,
+        9,
+        0,
+        0,
+        1
+      ],
+      "solution": [
+        4,
+        3,
+        6,
+        2,
+        7,
+        5,
+        8,
+        1,
+        9,
+        1,
+        9,
+        7,
+        3,
+        8,
+        4,
+        5,
+        6,
+        2,
+        5,
+        2,
+        8,
+        9,
+        6,
+        1,
+        4,
+        3,
+        7,
+        2,
+        1,
+        5,
+        4,
+        9,
+        6,
+        3,
+        7,
+        8,
+        9,
+        7,
+        3,
+        8,
+        5,
+        2,
+        1,
+        4,
+        6,
+        6,
+        8,
+        4,
+        1,
+        3,
+        7,
+        9,
+        2,
+        5,
+        7,
+        4,
+        9,
+        6,
+        1,
+        8,
+        2,
+        5,
+        3,
+        8,
+        5,
+        1,
+        7,
+        2,
+        3,
+        6,
+        9,
+        4,
+        3,
+        6,
+        2,
+        5,
+        4,
+        9,
+        7,
+        8,
+        1
+      ],
+      "work": [
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 268,
+          "proposals": 1652,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 256,
+              "proposals": 1652,
+              "firstShallowAt": 0,
+              "shallowRatings": 256,
+              "shallowLimit": 256,
+              "capHit": "shallow"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 77,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 65,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 6,
+          "proposals": 0,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": []
+        }
+      ],
+      "validation": {
+        "unique": true,
+        "validSolution": true,
+        "givenMatch": true,
+        "minClues": true,
+        "unitFloors": true,
+        "symmetry": true,
+        "ratingSame": true,
+        "floor": {
+          "required": true,
+          "vacuous": false,
+          "floorLevel": "easy",
+          "unsolvedCount": 35
+        },
+        "requiredSame": true,
+        "sound": true
+      }
+    },
+    {
+      "index": 1,
+      "seed": 7009,
+      "classification": "exact",
+      "exact": true,
+      "achieved": "normal",
+      "score": 246,
+      "clues": 30,
+      "attempts": 14,
+      "samples": 165,
+      "warnings": [],
+      "elapsedMs": 1476.6450999999997,
+      "wallMs": 1477,
+      "target": 247.940015043132,
+      "required": {
+        "required": true,
+        "vacuous": false,
+        "floorLevel": "easy"
+      },
+      "rating": {
+        "level": "normal",
+        "score": 246,
+        "rawScore": 246,
+        "confidence": 0.6,
+        "hardestTechnique": "hiddenPair",
+        "hardestGroup": "subset",
+        "solved": true,
+        "empties": 51,
+        "techniqueCounts": {
+          "nakedSingle": 44,
+          "hiddenSingleBox": 6,
+          "hiddenSingleLine": 1,
+          "pointing": 2,
+          "hiddenPair": 1
+        },
+        "ratingVersion": 3
+      },
+      "termination": "exact",
+      "givens": [
+        1,
+        2,
+        0,
+        0,
+        7,
+        0,
+        0,
+        4,
+        9,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        9,
+        0,
+        4,
+        8,
+        0,
+        0,
+        1,
+        0,
+        6,
+        0,
+        0,
+        0,
+        2,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        6,
+        0,
+        0,
+        0,
+        2,
+        0,
+        7,
+        0,
+        0,
+        5,
+        3,
+        0,
+        6,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        8,
+        6,
+        0,
+        0,
+        4,
+        0,
+        0,
+        7,
+        3
+      ],
+      "solution": [
+        1,
+        2,
+        8,
+        3,
+        7,
+        5,
+        6,
+        4,
+        9,
+        5,
+        4,
+        6,
+        1,
+        9,
+        2,
+        7,
+        3,
+        8,
+        3,
+        9,
+        7,
+        4,
+        8,
+        6,
+        2,
+        1,
+        5,
+        6,
+        1,
+        4,
+        5,
+        2,
+        8,
+        3,
+        9,
+        7,
+        2,
+        8,
+        9,
+        7,
+        3,
+        4,
+        1,
+        5,
+        6,
+        7,
+        3,
+        5,
+        9,
+        6,
+        1,
+        4,
+        8,
+        2,
+        4,
+        7,
+        2,
+        8,
+        5,
+        3,
+        9,
+        6,
+        1,
+        9,
+        5,
+        3,
+        6,
+        1,
+        7,
+        8,
+        2,
+        4,
+        8,
+        6,
+        1,
+        2,
+        4,
+        9,
+        5,
+        7,
+        3
+      ],
+      "work": [
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 51,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 39,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 55,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 43,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 43,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 9,
+          "proposals": 0,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": []
+        }
+      ],
+      "validation": {
+        "unique": true,
+        "validSolution": true,
+        "givenMatch": true,
+        "minClues": true,
+        "unitFloors": true,
+        "symmetry": true,
+        "ratingSame": true,
+        "floor": {
+          "required": true,
+          "vacuous": false,
+          "floorLevel": "easy",
+          "unsolvedCount": 40
+        },
+        "requiredSame": true,
+        "sound": true
+      }
+    },
+    {
+      "index": 2,
+      "seed": 7010,
+      "classification": "exact",
+      "exact": true,
+      "achieved": "normal",
+      "score": 255,
+      "clues": 30,
+      "attempts": 12,
+      "samples": 134,
+      "warnings": [],
+      "elapsedMs": 1113.6795000000002,
+      "wallMs": 1114,
+      "target": 334.65041714254767,
+      "required": {
+        "required": true,
+        "vacuous": false,
+        "floorLevel": "easy"
+      },
+      "rating": {
+        "level": "normal",
+        "score": 255,
+        "rawScore": 255,
+        "confidence": 0.6818181818181818,
+        "hardestTechnique": "hiddenPair",
+        "hardestGroup": "subset",
+        "solved": true,
+        "empties": 51,
+        "techniqueCounts": {
+          "nakedSingle": 34,
+          "hiddenSingleBox": 13,
+          "hiddenSingleLine": 4,
+          "pointing": 1,
+          "nakedPair": 1,
+          "hiddenPair": 1
+        },
+        "ratingVersion": 3
+      },
+      "termination": "exact",
+      "givens": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        8,
+        8,
+        0,
+        0,
+        0,
+        2,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        9,
+        0,
+        0,
+        4,
+        7,
+        0,
+        0,
+        7,
+        2,
+        5,
+        4,
+        8,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        2,
+        3,
+        6,
+        7,
+        9,
+        0,
+        0,
+        7,
+        5,
+        0,
+        0,
+        4,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        8,
+        0,
+        0,
+        0,
+        5,
+        6,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solution": [
+        4,
+        9,
+        5,
+        7,
+        3,
+        1,
+        2,
+        6,
+        8,
+        8,
+        7,
+        1,
+        4,
+        2,
+        6,
+        5,
+        9,
+        3,
+        2,
+        3,
+        6,
+        8,
+        9,
+        5,
+        1,
+        4,
+        7,
+        9,
+        1,
+        7,
+        2,
+        5,
+        4,
+        8,
+        3,
+        6,
+        3,
+        6,
+        4,
+        9,
+        1,
+        8,
+        7,
+        5,
+        2,
+        5,
+        8,
+        2,
+        3,
+        6,
+        7,
+        9,
+        1,
+        4,
+        7,
+        5,
+        8,
+        1,
+        4,
+        3,
+        6,
+        2,
+        9,
+        1,
+        2,
+        3,
+        6,
+        8,
+        9,
+        4,
+        7,
+        5,
+        6,
+        4,
+        9,
+        5,
+        7,
+        2,
+        3,
+        8,
+        1
+      ],
+      "work": [
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 2,
+          "proposals": 0,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": []
+        }
+      ],
+      "validation": {
+        "unique": true,
+        "validSolution": true,
+        "givenMatch": true,
+        "minClues": true,
+        "unitFloors": true,
+        "symmetry": true,
+        "ratingSame": true,
+        "floor": {
+          "required": true,
+          "vacuous": false,
+          "floorLevel": "easy",
+          "unsolvedCount": 39
+        },
+        "requiredSame": true,
+        "sound": true
+      }
+    },
+    {
+      "index": 3,
+      "seed": 7013,
+      "classification": "exact",
+      "exact": true,
+      "achieved": "normal",
+      "score": 248,
+      "clues": 30,
+      "attempts": 9,
+      "samples": 107,
+      "warnings": [],
+      "elapsedMs": 692.6992999999998,
+      "wallMs": 692,
+      "target": 364.49217710644007,
+      "required": {
+        "required": true,
+        "vacuous": false,
+        "floorLevel": "easy"
+      },
+      "rating": {
+        "level": "normal",
+        "score": 248,
+        "rawScore": 248,
+        "confidence": 0.6181818181818182,
+        "hardestTechnique": "hiddenPair",
+        "hardestGroup": "subset",
+        "solved": true,
+        "empties": 51,
+        "techniqueCounts": {
+          "nakedSingle": 32,
+          "hiddenSingleBox": 15,
+          "hiddenSingleLine": 4,
+          "pointing": 1,
+          "boxLine": 1,
+          "hiddenPair": 1
+        },
+        "ratingVersion": 3
+      },
+      "termination": "exact",
+      "givens": [
+        0,
+        5,
+        1,
+        0,
+        2,
+        0,
+        0,
+        8,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        7,
+        9,
+        1,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        3,
+        0,
+        0,
+        0,
+        2,
+        4,
+        0,
+        3,
+        5,
+        0,
+        0,
+        0,
+        3,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        2,
+        9,
+        2,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        3,
+        0,
+        9,
+        6,
+        0
+      ],
+      "solution": [
+        4,
+        5,
+        1,
+        7,
+        2,
+        9,
+        3,
+        8,
+        6,
+        7,
+        6,
+        9,
+        3,
+        4,
+        8,
+        2,
+        1,
+        5,
+        2,
+        8,
+        3,
+        5,
+        6,
+        1,
+        4,
+        7,
+        9,
+        1,
+        9,
+        4,
+        2,
+        5,
+        7,
+        6,
+        3,
+        8,
+        6,
+        7,
+        2,
+        4,
+        8,
+        3,
+        5,
+        9,
+        1,
+        8,
+        3,
+        5,
+        9,
+        1,
+        6,
+        7,
+        4,
+        2,
+        9,
+        2,
+        8,
+        6,
+        7,
+        4,
+        1,
+        5,
+        3,
+        3,
+        4,
+        6,
+        1,
+        9,
+        5,
+        8,
+        2,
+        7,
+        5,
+        1,
+        7,
+        8,
+        3,
+        2,
+        9,
+        6,
+        4
+      ],
+      "work": [
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 268,
+          "proposals": 1221,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 256,
+              "proposals": 1221,
+              "firstShallowAt": 0,
+              "shallowRatings": 256,
+              "shallowLimit": 256,
+              "capHit": "shallow"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 191,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 179,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 11,
+          "proposals": 0,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": []
+        }
+      ],
+      "validation": {
+        "unique": true,
+        "validSolution": true,
+        "givenMatch": true,
+        "minClues": true,
+        "unitFloors": true,
+        "symmetry": true,
+        "ratingSame": true,
+        "floor": {
+          "required": true,
+          "vacuous": false,
+          "floorLevel": "easy",
+          "unsolvedCount": 37
+        },
+        "requiredSame": true,
+        "sound": true
+      }
+    },
+    {
+      "index": 4,
+      "seed": 7043,
+      "classification": "shallow",
+      "exact": false,
+      "achieved": "normal",
+      "score": 224,
+      "clues": 30,
+      "attempts": 16,
+      "samples": 192,
+      "warnings": [
+        "difficulty.approximate",
+        "difficulty.shallow"
+      ],
+      "elapsedMs": 1189.1542,
+      "wallMs": 1189,
+      "target": 307.103500389494,
+      "required": {
+        "required": false,
+        "vacuous": false,
+        "floorLevel": "easy"
+      },
+      "rating": {
+        "level": "normal",
+        "score": 224,
+        "rawScore": 224,
+        "confidence": 0.4,
+        "hardestTechnique": "nakedPair",
+        "hardestGroup": "subset",
+        "solved": true,
+        "empties": 51,
+        "techniqueCounts": {
+          "nakedSingle": 40,
+          "hiddenSingleBox": 10,
+          "hiddenSingleLine": 1,
+          "pointing": 2,
+          "boxLine": 2,
+          "nakedPair": 1
+        },
+        "ratingVersion": 3
+      },
+      "termination": "attempt-limit",
+      "givens": [
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        2,
+        0,
+        9,
+        0,
+        6,
+        0,
+        0,
+        0,
+        9,
+        5,
+        0,
+        8,
+        0,
+        0,
+        2,
+        6,
+        0,
+        8,
+        0,
+        0,
+        5,
+        0,
+        2,
+        0,
+        9,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        4,
+        0,
+        1,
+        0,
+        4,
+        0,
+        0,
+        6,
+        0,
+        5,
+        4,
+        0,
+        0,
+        1,
+        0,
+        7,
+        3,
+        0,
+        0,
+        0,
+        2,
+        0,
+        8,
+        0,
+        6,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solution": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        4,
+        9,
+        8,
+        1,
+        8,
+        7,
+        4,
+        2,
+        1,
+        9,
+        5,
+        6,
+        3,
+        1,
+        6,
+        9,
+        5,
+        3,
+        8,
+        4,
+        7,
+        2,
+        6,
+        4,
+        8,
+        3,
+        9,
+        5,
+        1,
+        2,
+        7,
+        9,
+        5,
+        2,
+        7,
+        6,
+        1,
+        8,
+        3,
+        4,
+        3,
+        1,
+        7,
+        4,
+        8,
+        2,
+        6,
+        9,
+        5,
+        4,
+        9,
+        6,
+        1,
+        2,
+        7,
+        3,
+        5,
+        8,
+        5,
+        2,
+        3,
+        8,
+        4,
+        6,
+        7,
+        1,
+        9,
+        7,
+        8,
+        1,
+        9,
+        5,
+        3,
+        2,
+        4,
+        6
+      ],
+      "work": [
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 49,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 37,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        }
+      ],
+      "validation": {
+        "unique": true,
+        "validSolution": true,
+        "givenMatch": true,
+        "minClues": true,
+        "unitFloors": true,
+        "symmetry": true,
+        "ratingSame": true,
+        "floor": {
+          "required": false,
+          "vacuous": false,
+          "floorLevel": "easy",
+          "unsolvedCount": 0
+        },
+        "requiredSame": true,
+        "sound": true
+      }
+    },
+    {
+      "index": 5,
+      "seed": 7053,
+      "classification": "exact",
+      "exact": true,
+      "achieved": "normal",
+      "score": 306,
+      "clues": 30,
+      "attempts": 11,
+      "samples": 132,
+      "warnings": [],
+      "elapsedMs": 1179.4714999999997,
+      "wallMs": 1179,
+      "target": 236.94675189908594,
+      "required": {
+        "required": true,
+        "vacuous": false,
+        "floorLevel": "easy"
+      },
+      "rating": {
+        "level": "normal",
+        "score": 306,
+        "rawScore": 306,
+        "confidence": 0.8545454545454545,
+        "hardestTechnique": "nakedTriple",
+        "hardestGroup": "subset",
+        "solved": true,
+        "empties": 51,
+        "techniqueCounts": {
+          "nakedSingle": 36,
+          "hiddenSingleBox": 10,
+          "hiddenSingleLine": 5,
+          "pointing": 1,
+          "boxLine": 1,
+          "nakedPair": 1,
+          "nakedTriple": 1
+        },
+        "ratingVersion": 3
+      },
+      "termination": "exact",
+      "givens": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        5,
+        9,
+        0,
+        0,
+        3,
+        8,
+        0,
+        9,
+        4,
+        0,
+        0,
+        4,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        3,
+        5,
+        0,
+        0,
+        0,
+        3,
+        0,
+        5,
+        0,
+        0,
+        0,
+        9,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2,
+        9,
+        0,
+        0,
+        0,
+        0,
+        5,
+        8,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        7,
+        0,
+        0,
+        7,
+        4,
+        0,
+        8,
+        1,
+        0,
+        0,
+        6,
+        4,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solution": [
+        1,
+        6,
+        8,
+        3,
+        4,
+        2,
+        7,
+        5,
+        9,
+        7,
+        2,
+        3,
+        8,
+        5,
+        9,
+        4,
+        1,
+        6,
+        4,
+        5,
+        9,
+        1,
+        7,
+        6,
+        8,
+        2,
+        3,
+        2,
+        9,
+        4,
+        7,
+        3,
+        5,
+        6,
+        8,
+        1,
+        3,
+        1,
+        5,
+        6,
+        8,
+        4,
+        9,
+        7,
+        2,
+        8,
+        7,
+        6,
+        2,
+        9,
+        1,
+        5,
+        3,
+        4,
+        5,
+        8,
+        1,
+        9,
+        6,
+        3,
+        2,
+        4,
+        7,
+        9,
+        3,
+        7,
+        4,
+        2,
+        8,
+        1,
+        6,
+        5,
+        6,
+        4,
+        2,
+        5,
+        1,
+        7,
+        3,
+        9,
+        8
+      ],
+      "work": [
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 79,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 67,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 67,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 199,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 187,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 109,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 97,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 97,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 12,
+          "proposals": 0,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": []
+        }
+      ],
+      "validation": {
+        "unique": true,
+        "validSolution": true,
+        "givenMatch": true,
+        "minClues": true,
+        "unitFloors": true,
+        "symmetry": true,
+        "ratingSame": true,
+        "floor": {
+          "required": true,
+          "vacuous": false,
+          "floorLevel": "easy",
+          "unsolvedCount": 26
+        },
+        "requiredSame": true,
+        "sound": true
+      }
+    },
+    {
+      "index": 6,
+      "seed": 7055,
+      "classification": "exact",
+      "exact": true,
+      "achieved": "normal",
+      "score": 255,
+      "clues": 30,
+      "attempts": 11,
+      "samples": 121,
+      "warnings": [],
+      "elapsedMs": 1646.2573000000002,
+      "wallMs": 1646,
+      "target": 291.44550622906536,
+      "required": {
+        "required": true,
+        "vacuous": false,
+        "floorLevel": "easy"
+      },
+      "rating": {
+        "level": "normal",
+        "score": 255,
+        "rawScore": 255,
+        "confidence": 0.6818181818181818,
+        "hardestTechnique": "hiddenPair",
+        "hardestGroup": "subset",
+        "solved": true,
+        "empties": 51,
+        "techniqueCounts": {
+          "nakedSingle": 38,
+          "hiddenSingleBox": 10,
+          "hiddenSingleLine": 3,
+          "pointing": 4,
+          "hiddenPair": 1
+        },
+        "ratingVersion": 3
+      },
+      "termination": "exact",
+      "givens": [
+        5,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        6,
+        0,
+        0,
+        7,
+        0,
+        3,
+        8,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        4,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        4,
+        0,
+        0,
+        3,
+        5,
+        0,
+        0,
+        0,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0,
+        3,
+        9,
+        0,
+        0,
+        5,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        4,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        5,
+        0,
+        3,
+        0,
+        0,
+        9,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        6
+      ],
+      "solution": [
+        5,
+        7,
+        1,
+        8,
+        6,
+        3,
+        9,
+        4,
+        2,
+        2,
+        6,
+        4,
+        9,
+        7,
+        5,
+        3,
+        8,
+        1,
+        8,
+        3,
+        9,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7,
+        6,
+        1,
+        8,
+        7,
+        4,
+        9,
+        2,
+        3,
+        5,
+        4,
+        5,
+        7,
+        3,
+        8,
+        2,
+        6,
+        1,
+        9,
+        3,
+        9,
+        2,
+        1,
+        5,
+        6,
+        4,
+        7,
+        8,
+        9,
+        8,
+        6,
+        4,
+        2,
+        1,
+        7,
+        5,
+        3,
+        7,
+        2,
+        5,
+        6,
+        3,
+        8,
+        1,
+        9,
+        4,
+        1,
+        4,
+        3,
+        5,
+        9,
+        7,
+        8,
+        2,
+        6
+      ],
+      "work": [
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 195,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 183,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 142,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 130,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 130,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 43,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 31,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 31,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 1,
+          "proposals": 0,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": []
+        }
+      ],
+      "validation": {
+        "unique": true,
+        "validSolution": true,
+        "givenMatch": true,
+        "minClues": true,
+        "unitFloors": true,
+        "symmetry": true,
+        "ratingSame": true,
+        "floor": {
+          "required": true,
+          "vacuous": false,
+          "floorLevel": "easy",
+          "unsolvedCount": 30
+        },
+        "requiredSame": true,
+        "sound": true
+      }
+    },
+    {
+      "index": 7,
+      "seed": 7059,
+      "classification": "exact",
+      "exact": true,
+      "achieved": "normal",
+      "score": 276,
+      "clues": 34,
+      "attempts": 15,
+      "samples": 180,
+      "warnings": [],
+      "elapsedMs": 2108.3001000000004,
+      "wallMs": 2109,
+      "target": 218.1440438563004,
+      "required": {
+        "required": true,
+        "vacuous": false,
+        "floorLevel": "easy"
+      },
+      "rating": {
+        "level": "normal",
+        "score": 276,
+        "rawScore": 276,
+        "confidence": 0.8727272727272727,
+        "hardestTechnique": "hiddenPair",
+        "hardestGroup": "subset",
+        "solved": true,
+        "empties": 47,
+        "techniqueCounts": {
+          "nakedSingle": 37,
+          "hiddenSingleBox": 9,
+          "hiddenSingleLine": 1,
+          "pointing": 5,
+          "nakedPair": 2,
+          "hiddenPair": 1
+        },
+        "ratingVersion": 3
+      },
+      "termination": "exact",
+      "givens": [
+        0,
+        4,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        8,
+        5,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        7,
+        2,
+        0,
+        4,
+        9,
+        0,
+        1,
+        0,
+        2,
+        0,
+        6,
+        4,
+        0,
+        0,
+        0,
+        7,
+        0,
+        6,
+        4,
+        0,
+        0,
+        0,
+        1,
+        8,
+        0,
+        5,
+        0,
+        0,
+        0,
+        8,
+        3,
+        0,
+        4,
+        0,
+        1,
+        0,
+        6,
+        4,
+        0,
+        8,
+        3,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        1,
+        5,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        1,
+        0
+      ],
+      "solution": [
+        2,
+        4,
+        3,
+        1,
+        9,
+        6,
+        7,
+        5,
+        8,
+        6,
+        1,
+        9,
+        8,
+        5,
+        7,
+        4,
+        2,
+        3,
+        8,
+        5,
+        7,
+        2,
+        3,
+        4,
+        9,
+        6,
+        1,
+        9,
+        2,
+        8,
+        6,
+        4,
+        1,
+        5,
+        3,
+        7,
+        3,
+        6,
+        4,
+        5,
+        7,
+        2,
+        1,
+        8,
+        9,
+        5,
+        7,
+        1,
+        9,
+        8,
+        3,
+        2,
+        4,
+        6,
+        1,
+        9,
+        6,
+        4,
+        2,
+        8,
+        3,
+        7,
+        5,
+        7,
+        8,
+        2,
+        3,
+        1,
+        5,
+        6,
+        9,
+        4,
+        4,
+        3,
+        5,
+        7,
+        6,
+        9,
+        8,
+        1,
+        2
+      ],
+      "work": [
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 165,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 153,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 153,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 88,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 76,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 76,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 131,
+          "proposals": 498,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 119,
+              "proposals": 498,
+              "firstShallowAt": 0,
+              "shallowRatings": 119,
+              "shallowLimit": 256,
+              "capHit": null
+            }
+          ]
+        }
+      ],
+      "validation": {
+        "unique": true,
+        "validSolution": true,
+        "givenMatch": true,
+        "minClues": true,
+        "unitFloors": true,
+        "symmetry": true,
+        "ratingSame": true,
+        "floor": {
+          "required": true,
+          "vacuous": false,
+          "floorLevel": "easy",
+          "unsolvedCount": 36
+        },
+        "requiredSame": true,
+        "sound": true
+      }
+    },
+    {
+      "index": 8,
+      "seed": 7061,
+      "classification": "exact",
+      "exact": true,
+      "achieved": "normal",
+      "score": 268,
+      "clues": 30,
+      "attempts": 9,
+      "samples": 108,
+      "warnings": [],
+      "elapsedMs": 935.5661,
+      "wallMs": 935,
+      "target": 368.6012968374416,
+      "required": {
+        "required": true,
+        "vacuous": false,
+        "floorLevel": "easy"
+      },
+      "rating": {
+        "level": "normal",
+        "score": 268,
+        "rawScore": 268,
+        "confidence": 0.8,
+        "hardestTechnique": "hiddenPair",
+        "hardestGroup": "subset",
+        "solved": true,
+        "empties": 51,
+        "techniqueCounts": {
+          "nakedSingle": 40,
+          "hiddenSingleBox": 10,
+          "hiddenSingleLine": 1,
+          "pointing": 2,
+          "boxLine": 2,
+          "nakedPair": 1,
+          "hiddenPair": 1
+        },
+        "ratingVersion": 3
+      },
+      "termination": "exact",
+      "givens": [
+        0,
+        0,
+        0,
+        3,
+        8,
+        7,
+        0,
+        0,
+        2,
+        0,
+        3,
+        0,
+        0,
+        0,
+        6,
+        0,
+        8,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        7,
+        2,
+        0,
+        4,
+        0,
+        0,
+        9,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        9,
+        0,
+        8,
+        4,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        2,
+        6,
+        0,
+        0,
+        0,
+        7,
+        0,
+        6,
+        0,
+        0,
+        0,
+        9,
+        0,
+        6,
+        0,
+        0,
+        8,
+        9,
+        3,
+        0,
+        0,
+        0
+      ],
+      "solution": [
+        5,
+        4,
+        6,
+        3,
+        8,
+        7,
+        9,
+        1,
+        2,
+        9,
+        3,
+        1,
+        4,
+        2,
+        6,
+        7,
+        8,
+        5,
+        7,
+        8,
+        2,
+        1,
+        5,
+        9,
+        3,
+        6,
+        4,
+        3,
+        6,
+        7,
+        2,
+        1,
+        4,
+        8,
+        5,
+        9,
+        4,
+        9,
+        8,
+        7,
+        3,
+        5,
+        1,
+        2,
+        6,
+        1,
+        2,
+        5,
+        9,
+        6,
+        8,
+        4,
+        3,
+        7,
+        8,
+        1,
+        9,
+        5,
+        7,
+        2,
+        6,
+        4,
+        3,
+        2,
+        7,
+        3,
+        6,
+        4,
+        1,
+        5,
+        9,
+        8,
+        6,
+        5,
+        4,
+        8,
+        9,
+        3,
+        2,
+        7,
+        1
+      ],
+      "work": [
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 43,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 31,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 31,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 59,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 47,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 47,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 102,
+          "proposals": 631,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 90,
+              "proposals": 631,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": null
+            }
+          ]
+        }
+      ],
+      "validation": {
+        "unique": true,
+        "validSolution": true,
+        "givenMatch": true,
+        "minClues": true,
+        "unitFloors": true,
+        "symmetry": true,
+        "ratingSame": true,
+        "floor": {
+          "required": true,
+          "vacuous": false,
+          "floorLevel": "easy",
+          "unsolvedCount": 31
+        },
+        "requiredSame": true,
+        "sound": true
+      }
+    },
+    {
+      "index": 9,
+      "seed": 7069,
+      "classification": "exact",
+      "exact": true,
+      "achieved": "normal",
+      "score": 251,
+      "clues": 30,
+      "attempts": 13,
+      "samples": 153,
+      "warnings": [],
+      "elapsedMs": 1549.4056999999993,
+      "wallMs": 1550,
+      "target": 371.8144093686715,
+      "required": {
+        "required": true,
+        "vacuous": false,
+        "floorLevel": "easy"
+      },
+      "rating": {
+        "level": "normal",
+        "score": 251,
+        "rawScore": 251,
+        "confidence": 0.6454545454545455,
+        "hardestTechnique": "hiddenPair",
+        "hardestGroup": "subset",
+        "solved": true,
+        "empties": 51,
+        "techniqueCounts": {
+          "nakedSingle": 42,
+          "hiddenSingleBox": 8,
+          "hiddenSingleLine": 1,
+          "pointing": 3,
+          "hiddenPair": 1
+        },
+        "ratingVersion": 3
+      },
+      "termination": "exact",
+      "givens": [
+        0,
+        1,
+        0,
+        6,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        1,
+        2,
+        0,
+        0,
+        4,
+        2,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        5,
+        0,
+        6,
+        9,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        4,
+        5,
+        0,
+        0,
+        0,
+        2,
+        6,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        9,
+        7,
+        0,
+        6,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        2,
+        4,
+        0,
+        0,
+        5,
+        3,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        7,
+        0
+      ],
+      "solution": [
+        8,
+        1,
+        4,
+        6,
+        9,
+        5,
+        7,
+        2,
+        3,
+        9,
+        5,
+        3,
+        7,
+        1,
+        2,
+        6,
+        8,
+        4,
+        2,
+        7,
+        6,
+        3,
+        4,
+        8,
+        1,
+        5,
+        9,
+        6,
+        9,
+        2,
+        1,
+        5,
+        7,
+        3,
+        4,
+        8,
+        7,
+        4,
+        5,
+        9,
+        8,
+        3,
+        2,
+        6,
+        1,
+        1,
+        3,
+        8,
+        4,
+        2,
+        6,
+        5,
+        9,
+        7,
+        5,
+        6,
+        1,
+        8,
+        7,
+        4,
+        9,
+        3,
+        2,
+        4,
+        2,
+        7,
+        5,
+        3,
+        9,
+        8,
+        1,
+        6,
+        3,
+        8,
+        9,
+        2,
+        6,
+        1,
+        4,
+        7,
+        5
+      ],
+      "work": [
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 64,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 52,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 52,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 9,
+          "proposals": 0,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": []
+        }
+      ],
+      "validation": {
+        "unique": true,
+        "validSolution": true,
+        "givenMatch": true,
+        "minClues": true,
+        "unitFloors": true,
+        "symmetry": true,
+        "ratingSame": true,
+        "floor": {
+          "required": true,
+          "vacuous": false,
+          "floorLevel": "easy",
+          "unsolvedCount": 37
+        },
+        "requiredSame": true,
+        "sound": true
+      }
+    },
+    {
+      "index": 10,
+      "seed": 7076,
+      "classification": "shallow",
+      "exact": false,
+      "achieved": "normal",
+      "score": 214,
+      "clues": 30,
+      "attempts": 16,
+      "samples": 192,
+      "warnings": [
+        "difficulty.approximate",
+        "difficulty.shallow"
+      ],
+      "elapsedMs": 1998.8412000000008,
+      "wallMs": 1999,
+      "target": 315.2485735435039,
+      "required": {
+        "required": false,
+        "vacuous": false,
+        "floorLevel": "easy"
+      },
+      "rating": {
+        "level": "normal",
+        "score": 214,
+        "rawScore": 214,
+        "confidence": 0.3090909090909091,
+        "hardestTechnique": "nakedPair",
+        "hardestGroup": "subset",
+        "solved": true,
+        "empties": 51,
+        "techniqueCounts": {
+          "nakedSingle": 44,
+          "hiddenSingleBox": 7,
+          "pointing": 2,
+          "nakedPair": 1
+        },
+        "ratingVersion": 3
+      },
+      "termination": "attempt-limit",
+      "givens": [
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        9,
+        4,
+        2,
+        1,
+        0,
+        0,
+        0,
+        8,
+        1,
+        0,
+        9,
+        5,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        3,
+        5,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        6,
+        3,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        9,
+        2,
+        0,
+        1,
+        5,
+        0,
+        0,
+        0,
+        1,
+        4,
+        3,
+        8,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0
+      ],
+      "solution": [
+        2,
+        4,
+        7,
+        3,
+        6,
+        8,
+        9,
+        5,
+        1,
+        3,
+        5,
+        9,
+        4,
+        2,
+        1,
+        6,
+        7,
+        8,
+        8,
+        1,
+        6,
+        9,
+        5,
+        7,
+        2,
+        3,
+        4,
+        9,
+        6,
+        3,
+        5,
+        7,
+        4,
+        1,
+        8,
+        2,
+        7,
+        8,
+        1,
+        2,
+        3,
+        9,
+        5,
+        4,
+        6,
+        4,
+        2,
+        5,
+        8,
+        1,
+        6,
+        3,
+        9,
+        7,
+        6,
+        3,
+        8,
+        7,
+        9,
+        2,
+        4,
+        1,
+        5,
+        5,
+        7,
+        2,
+        1,
+        4,
+        3,
+        8,
+        6,
+        9,
+        1,
+        9,
+        4,
+        6,
+        8,
+        5,
+        7,
+        2,
+        3
+      ],
+      "work": [
+        {
+          "ratings": 224,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 212,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 77,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 65,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 64,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 52,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 52,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        }
+      ],
+      "validation": {
+        "unique": true,
+        "validSolution": true,
+        "givenMatch": true,
+        "minClues": true,
+        "unitFloors": true,
+        "symmetry": true,
+        "ratingSame": true,
+        "floor": {
+          "required": false,
+          "vacuous": false,
+          "floorLevel": "easy",
+          "unsolvedCount": 0
+        },
+        "requiredSame": true,
+        "sound": true
+      }
+    },
+    {
+      "index": 11,
+      "seed": 7080,
+      "classification": "exact",
+      "exact": true,
+      "achieved": "normal",
+      "score": 282,
+      "clues": 32,
+      "attempts": 9,
+      "samples": 108,
+      "warnings": [],
+      "elapsedMs": 1019.0501999999997,
+      "wallMs": 1019,
+      "target": 351.56790040433407,
+      "required": {
+        "required": true,
+        "vacuous": false,
+        "floorLevel": "easy"
+      },
+      "rating": {
+        "level": "normal",
+        "score": 282,
+        "rawScore": 282,
+        "confidence": 0.9272727272727272,
+        "hardestTechnique": "hiddenPair",
+        "hardestGroup": "subset",
+        "solved": true,
+        "empties": 49,
+        "techniqueCounts": {
+          "nakedSingle": 31,
+          "hiddenSingleBox": 16,
+          "hiddenSingleLine": 2,
+          "pointing": 5,
+          "boxLine": 4,
+          "nakedPair": 1,
+          "hiddenPair": 1
+        },
+        "ratingVersion": 3
+      },
+      "termination": "exact",
+      "givens": [
+        4,
+        0,
+        0,
+        3,
+        5,
+        0,
+        1,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        8,
+        9,
+        6,
+        1,
+        7,
+        0,
+        0,
+        3,
+        0,
+        9,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        9,
+        0,
+        7,
+        0,
+        0,
+        2,
+        1,
+        3,
+        3,
+        4,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        1,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        5,
+        0,
+        1,
+        7,
+        0,
+        0,
+        8
+      ],
+      "solution": [
+        4,
+        2,
+        9,
+        3,
+        5,
+        8,
+        1,
+        7,
+        6,
+        7,
+        5,
+        8,
+        9,
+        6,
+        1,
+        3,
+        4,
+        2,
+        1,
+        3,
+        6,
+        4,
+        7,
+        2,
+        5,
+        8,
+        9,
+        6,
+        1,
+        7,
+        5,
+        2,
+        3,
+        8,
+        9,
+        4,
+        2,
+        8,
+        3,
+        1,
+        4,
+        9,
+        6,
+        5,
+        7,
+        5,
+        9,
+        4,
+        7,
+        8,
+        6,
+        2,
+        1,
+        3,
+        3,
+        4,
+        2,
+        8,
+        9,
+        5,
+        7,
+        6,
+        1,
+        8,
+        7,
+        1,
+        6,
+        3,
+        4,
+        9,
+        2,
+        5,
+        9,
+        6,
+        5,
+        2,
+        1,
+        7,
+        4,
+        3,
+        8
+      ],
+      "work": [
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 60,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 48,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 70,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 58,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 58,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 66,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 54,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 147,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 135,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 139,
+          "proposals": 928,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 127,
+              "proposals": 928,
+              "firstShallowAt": 0,
+              "shallowRatings": 127,
+              "shallowLimit": 256,
+              "capHit": null
+            }
+          ]
+        }
+      ],
+      "validation": {
+        "unique": true,
+        "validSolution": true,
+        "givenMatch": true,
+        "minClues": true,
+        "unitFloors": true,
+        "symmetry": true,
+        "ratingSame": true,
+        "floor": {
+          "required": true,
+          "vacuous": false,
+          "floorLevel": "easy",
+          "unsolvedCount": 37
+        },
+        "requiredSame": true,
+        "sound": true
+      }
+    },
+    {
+      "index": 12,
+      "seed": 7081,
+      "classification": "exact",
+      "exact": true,
+      "achieved": "normal",
+      "score": 353,
+      "clues": 31,
+      "attempts": 13,
+      "samples": 146,
+      "warnings": [],
+      "elapsedMs": 1312.059799999999,
+      "wallMs": 1312,
+      "target": 336.3291887147352,
+      "required": {
+        "required": true,
+        "vacuous": false,
+        "floorLevel": "easy"
+      },
+      "rating": {
+        "level": "normal",
+        "score": 353,
+        "rawScore": 353,
+        "confidence": 0.42727272727272725,
+        "hardestTechnique": "hiddenTriple",
+        "hardestGroup": "subset",
+        "solved": true,
+        "empties": 50,
+        "techniqueCounts": {
+          "nakedSingle": 44,
+          "hiddenSingleBox": 5,
+          "hiddenSingleLine": 1,
+          "pointing": 2,
+          "boxLine": 2,
+          "hiddenTriple": 1
+        },
+        "ratingVersion": 3
+      },
+      "termination": "exact",
+      "givens": [
+        0,
+        0,
+        0,
+        5,
+        7,
+        0,
+        8,
+        4,
+        0,
+        0,
+        0,
+        7,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        9,
+        0,
+        0,
+        7,
+        0,
+        9,
+        6,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4,
+        3,
+        0,
+        8,
+        0,
+        5,
+        6,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        2,
+        9,
+        0,
+        5,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        6,
+        0,
+        3,
+        0,
+        0,
+        0,
+        7,
+        8,
+        0,
+        4,
+        5,
+        0,
+        0,
+        0
+      ],
+      "solution": [
+        2,
+        9,
+        1,
+        5,
+        7,
+        6,
+        8,
+        4,
+        3,
+        5,
+        8,
+        7,
+        4,
+        1,
+        3,
+        2,
+        9,
+        6,
+        4,
+        3,
+        6,
+        2,
+        9,
+        8,
+        1,
+        7,
+        5,
+        9,
+        6,
+        2,
+        1,
+        5,
+        7,
+        4,
+        3,
+        8,
+        7,
+        4,
+        3,
+        9,
+        8,
+        2,
+        5,
+        6,
+        1,
+        8,
+        1,
+        5,
+        6,
+        3,
+        4,
+        7,
+        2,
+        9,
+        3,
+        5,
+        9,
+        7,
+        2,
+        1,
+        6,
+        8,
+        4,
+        1,
+        2,
+        4,
+        8,
+        6,
+        9,
+        3,
+        5,
+        7,
+        6,
+        7,
+        8,
+        3,
+        4,
+        5,
+        9,
+        1,
+        2
+      ],
+      "work": [
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 129,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 117,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 66,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 54,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 54,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 60,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 48,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 48,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 68,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 56,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 2,
+          "proposals": 0,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": []
+        }
+      ],
+      "validation": {
+        "unique": true,
+        "validSolution": true,
+        "givenMatch": true,
+        "minClues": true,
+        "unitFloors": true,
+        "symmetry": true,
+        "ratingSame": true,
+        "floor": {
+          "required": true,
+          "vacuous": false,
+          "floorLevel": "easy",
+          "unsolvedCount": 40
+        },
+        "requiredSame": true,
+        "sound": true
+      }
+    },
+    {
+      "index": 13,
+      "seed": 7082,
+      "classification": "exact",
+      "exact": true,
+      "achieved": "normal",
+      "score": 247,
+      "clues": 31,
+      "attempts": 10,
+      "samples": 120,
+      "warnings": [],
+      "elapsedMs": 1401.8127999999997,
+      "wallMs": 1401,
+      "target": 346.6708417283371,
+      "required": {
+        "required": true,
+        "vacuous": false,
+        "floorLevel": "easy"
+      },
+      "rating": {
+        "level": "normal",
+        "score": 247,
+        "rawScore": 247,
+        "confidence": 0.6090909090909091,
+        "hardestTechnique": "hiddenPair",
+        "hardestGroup": "subset",
+        "solved": true,
+        "empties": 50,
+        "techniqueCounts": {
+          "nakedSingle": 38,
+          "hiddenSingleBox": 11,
+          "hiddenSingleLine": 1,
+          "pointing": 1,
+          "boxLine": 1,
+          "hiddenPair": 1
+        },
+        "ratingVersion": 3
+      },
+      "termination": "exact",
+      "givens": [
+        9,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        8,
+        6,
+        1,
+        0,
+        5,
+        0,
+        0,
+        7,
+        0,
+        0,
+        2,
+        5,
+        8,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2,
+        0,
+        9,
+        0,
+        6,
+        0,
+        1,
+        0,
+        5,
+        0,
+        0,
+        0,
+        9,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        5,
+        3,
+        1,
+        0,
+        0,
+        5,
+        0,
+        0,
+        3,
+        0,
+        9,
+        4,
+        8,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        7
+      ],
+      "solution": [
+        9,
+        3,
+        4,
+        2,
+        7,
+        1,
+        8,
+        5,
+        6,
+        8,
+        6,
+        1,
+        3,
+        5,
+        4,
+        2,
+        7,
+        9,
+        7,
+        2,
+        5,
+        8,
+        9,
+        6,
+        4,
+        3,
+        1,
+        1,
+        8,
+        6,
+        5,
+        4,
+        2,
+        7,
+        9,
+        3,
+        2,
+        4,
+        9,
+        7,
+        6,
+        3,
+        1,
+        8,
+        5,
+        5,
+        7,
+        3,
+        9,
+        1,
+        8,
+        6,
+        2,
+        4,
+        4,
+        9,
+        7,
+        6,
+        8,
+        5,
+        3,
+        1,
+        2,
+        6,
+        5,
+        2,
+        1,
+        3,
+        7,
+        9,
+        4,
+        8,
+        3,
+        1,
+        8,
+        4,
+        2,
+        9,
+        5,
+        6,
+        7
+      ],
+      "work": [
+        {
+          "ratings": 121,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 109,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 109,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 75,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 63,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 63,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 189,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 177,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 177,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 82,
+          "proposals": 483,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 70,
+              "proposals": 483,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": null
+            }
+          ]
+        }
+      ],
+      "validation": {
+        "unique": true,
+        "validSolution": true,
+        "givenMatch": true,
+        "minClues": true,
+        "unitFloors": true,
+        "symmetry": true,
+        "ratingSame": true,
+        "floor": {
+          "required": true,
+          "vacuous": false,
+          "floorLevel": "easy",
+          "unsolvedCount": 38
+        },
+        "requiredSame": true,
+        "sound": true
+      }
+    },
+    {
+      "index": 14,
+      "seed": 7087,
+      "classification": "exact",
+      "exact": true,
+      "achieved": "normal",
+      "score": 321,
+      "clues": 32,
+      "attempts": 16,
+      "samples": 181,
+      "warnings": [],
+      "elapsedMs": 1669.6833000000006,
+      "wallMs": 1669,
+      "target": 258.6230163043365,
+      "required": {
+        "required": true,
+        "vacuous": false,
+        "floorLevel": "easy"
+      },
+      "rating": {
+        "level": "normal",
+        "score": 321,
+        "rawScore": 321,
+        "confidence": 0.7181818181818181,
+        "hardestTechnique": "nakedTriple",
+        "hardestGroup": "subset",
+        "solved": true,
+        "empties": 49,
+        "techniqueCounts": {
+          "nakedSingle": 44,
+          "hiddenSingleBox": 4,
+          "hiddenSingleLine": 1,
+          "pointing": 3,
+          "nakedPair": 1,
+          "hiddenPair": 1,
+          "nakedTriple": 1
+        },
+        "ratingVersion": 3
+      },
+      "termination": "exact",
+      "givens": [
+        0,
+        9,
+        6,
+        0,
+        3,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        1,
+        0,
+        5,
+        0,
+        0,
+        2,
+        7,
+        0,
+        0,
+        0,
+        1,
+        3,
+        6,
+        0,
+        3,
+        0,
+        0,
+        2,
+        0,
+        4,
+        0,
+        0,
+        9,
+        0,
+        6,
+        4,
+        3,
+        0,
+        0,
+        0,
+        1,
+        8,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        9,
+        0,
+        8,
+        4,
+        0
+      ],
+      "solution": [
+        5,
+        9,
+        6,
+        4,
+        3,
+        2,
+        1,
+        8,
+        7,
+        1,
+        3,
+        2,
+        7,
+        5,
+        8,
+        4,
+        9,
+        6,
+        8,
+        4,
+        7,
+        6,
+        1,
+        9,
+        5,
+        3,
+        2,
+        2,
+        7,
+        5,
+        9,
+        8,
+        1,
+        3,
+        6,
+        4,
+        3,
+        1,
+        8,
+        2,
+        6,
+        4,
+        7,
+        5,
+        9,
+        9,
+        6,
+        4,
+        3,
+        7,
+        5,
+        2,
+        1,
+        8,
+        4,
+        5,
+        1,
+        8,
+        2,
+        6,
+        9,
+        7,
+        3,
+        7,
+        8,
+        9,
+        5,
+        4,
+        3,
+        6,
+        2,
+        1,
+        6,
+        2,
+        3,
+        1,
+        9,
+        7,
+        8,
+        4,
+        5
+      ],
+      "work": [
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 44,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 32,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 32,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 268,
+          "proposals": 520,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 256,
+              "proposals": 520,
+              "firstShallowAt": 0,
+              "shallowRatings": 256,
+              "shallowLimit": 256,
+              "capHit": "shallow"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 268,
+          "proposals": 978,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 256,
+              "proposals": 978,
+              "firstShallowAt": 0,
+              "shallowRatings": 256,
+              "shallowLimit": 256,
+              "capHit": "shallow"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 1,
+          "proposals": 0,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": []
+        }
+      ],
+      "validation": {
+        "unique": true,
+        "validSolution": true,
+        "givenMatch": true,
+        "minClues": true,
+        "unitFloors": true,
+        "symmetry": true,
+        "ratingSame": true,
+        "floor": {
+          "required": true,
+          "vacuous": false,
+          "floorLevel": "easy",
+          "unsolvedCount": 39
+        },
+        "requiredSame": true,
+        "sound": true
+      }
+    },
+    {
+      "index": 15,
+      "seed": 7092,
+      "classification": "exact",
+      "exact": true,
+      "achieved": "normal",
+      "score": 333,
+      "clues": 30,
+      "attempts": 10,
+      "samples": 109,
+      "warnings": [],
+      "elapsedMs": 1129.5004000000008,
+      "wallMs": 1130,
+      "target": 391.1555697442964,
+      "required": {
+        "required": true,
+        "vacuous": false,
+        "floorLevel": "easy"
+      },
+      "rating": {
+        "level": "normal",
+        "score": 333,
+        "rawScore": 333,
+        "confidence": 0.6090909090909091,
+        "hardestTechnique": "nakedTriple",
+        "hardestGroup": "subset",
+        "solved": true,
+        "empties": 51,
+        "techniqueCounts": {
+          "nakedSingle": 42,
+          "hiddenSingleBox": 8,
+          "hiddenSingleLine": 1,
+          "pointing": 2,
+          "boxLine": 1,
+          "nakedPair": 1,
+          "hiddenPair": 2,
+          "nakedTriple": 1
+        },
+        "ratingVersion": 3
+      },
+      "termination": "exact",
+      "givens": [
+        4,
+        3,
+        0,
+        0,
+        7,
+        0,
+        0,
+        1,
+        6,
+        0,
+        8,
+        6,
+        2,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        6,
+        1,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        3,
+        2,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        2,
+        6,
+        8,
+        0,
+        8,
+        2,
+        0,
+        0,
+        3,
+        0,
+        0,
+        5,
+        7
+      ],
+      "solution": [
+        4,
+        3,
+        2,
+        8,
+        7,
+        9,
+        5,
+        1,
+        6,
+        5,
+        8,
+        6,
+        2,
+        1,
+        3,
+        7,
+        4,
+        9,
+        9,
+        7,
+        1,
+        6,
+        5,
+        4,
+        2,
+        3,
+        8,
+        3,
+        4,
+        8,
+        7,
+        6,
+        1,
+        9,
+        2,
+        5,
+        2,
+        6,
+        5,
+        4,
+        9,
+        8,
+        1,
+        7,
+        3,
+        1,
+        9,
+        7,
+        3,
+        2,
+        5,
+        8,
+        6,
+        4,
+        6,
+        1,
+        4,
+        5,
+        8,
+        7,
+        3,
+        9,
+        2,
+        7,
+        5,
+        3,
+        9,
+        4,
+        2,
+        6,
+        8,
+        1,
+        8,
+        2,
+        9,
+        1,
+        3,
+        6,
+        4,
+        5,
+        7
+      ],
+      "work": [
+        {
+          "ratings": 144,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 132,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 1,
+          "proposals": 0,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": []
+        }
+      ],
+      "validation": {
+        "unique": true,
+        "validSolution": true,
+        "givenMatch": true,
+        "minClues": true,
+        "unitFloors": true,
+        "symmetry": true,
+        "ratingSame": true,
+        "floor": {
+          "required": true,
+          "vacuous": false,
+          "floorLevel": "easy",
+          "unsolvedCount": 42
+        },
+        "requiredSame": true,
+        "sound": true
+      }
+    },
+    {
+      "index": 16,
+      "seed": 7099,
+      "classification": "exact",
+      "exact": true,
+      "achieved": "normal",
+      "score": 233,
+      "clues": 33,
+      "attempts": 9,
+      "samples": 108,
+      "warnings": [],
+      "elapsedMs": 1300.5120000000024,
+      "wallMs": 1301,
+      "target": 264.4579150248319,
+      "required": {
+        "required": true,
+        "vacuous": false,
+        "floorLevel": "easy"
+      },
+      "rating": {
+        "level": "normal",
+        "score": 233,
+        "rawScore": 233,
+        "confidence": 0.4818181818181818,
+        "hardestTechnique": "hiddenPair",
+        "hardestGroup": "subset",
+        "solved": true,
+        "empties": 48,
+        "techniqueCounts": {
+          "nakedSingle": 42,
+          "hiddenSingleBox": 5,
+          "hiddenSingleLine": 1,
+          "hiddenPair": 1
+        },
+        "ratingVersion": 3
+      },
+      "termination": "exact",
+      "givens": [
+        0,
+        0,
+        4,
+        6,
+        0,
+        0,
+        5,
+        8,
+        0,
+        0,
+        3,
+        0,
+        0,
+        5,
+        0,
+        2,
+        4,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        4,
+        7,
+        0,
+        1,
+        6,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        4,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        2,
+        3,
+        0,
+        6,
+        4,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        8,
+        0,
+        7,
+        0,
+        0,
+        5,
+        0,
+        0,
+        9,
+        2,
+        0,
+        0,
+        4,
+        6,
+        0,
+        0
+      ],
+      "solution": [
+        7,
+        2,
+        4,
+        6,
+        3,
+        1,
+        5,
+        8,
+        9,
+        9,
+        3,
+        1,
+        8,
+        5,
+        7,
+        2,
+        4,
+        6,
+        8,
+        5,
+        6,
+        4,
+        9,
+        2,
+        7,
+        3,
+        1,
+        4,
+        7,
+        9,
+        1,
+        6,
+        8,
+        3,
+        2,
+        5,
+        2,
+        6,
+        3,
+        5,
+        4,
+        9,
+        8,
+        1,
+        7,
+        1,
+        8,
+        5,
+        7,
+        2,
+        3,
+        9,
+        6,
+        4,
+        6,
+        4,
+        7,
+        2,
+        8,
+        5,
+        1,
+        9,
+        3,
+        3,
+        1,
+        8,
+        9,
+        7,
+        6,
+        4,
+        5,
+        2,
+        5,
+        9,
+        2,
+        3,
+        1,
+        4,
+        6,
+        7,
+        8
+      ],
+      "work": [
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 26,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 38,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 26,
+              "proposals": 32768,
+              "firstShallowAt": null,
+              "shallowRatings": 0,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 263,
+          "proposals": 32768,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 251,
+              "proposals": 32768,
+              "firstShallowAt": 0,
+              "shallowRatings": 251,
+              "shallowLimit": 256,
+              "capHit": "proposals"
+            }
+          ]
+        },
+        {
+          "ratings": 113,
+          "proposals": 769,
+          "maxRatings": 1024,
+          "maxProposals": 32768,
+          "localSearches": [
+            {
+              "ratings": 101,
+              "proposals": 769,
+              "firstShallowAt": 0,
+              "shallowRatings": 101,
+              "shallowLimit": 256,
+              "capHit": null
+            }
+          ]
+        }
+      ],
+      "validation": {
+        "unique": true,
+        "validSolution": true,
+        "givenMatch": true,
+        "minClues": true,
+        "unitFloors": true,
+        "symmetry": true,
+        "ratingSame": true,
+        "floor": {
+          "required": true,
+          "vacuous": false,
+          "floorLevel": "easy",
+          "unsolvedCount": 33
+        },
+        "requiredSame": true,
+        "sound": true
+      }
+    }
+  ],
+  "summary": {
+    "count": 17,
+    "hits": 15,
+    "classifications": {
+      "exact": 15,
+      "shallow": 2
+    },
+    "ms": {
+      "sum": 22814.094300000004,
+      "median": 1300.5120000000024,
+      "p95": 2108.3001000000004,
+      "max": 2108.3001000000004
+    },
+    "totalRatings": 10907,
+    "totalAttempts": 203,
+    "missedSeeds": [
+      7043,
+      7076
+    ],
+    "validationAllPassed": true
+  }
+}

@@ -1,0 +1,69 @@
+{
+ "schema": 1,
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/wires.cjs",
+ "argv": [
+  "--out=docs/classic9-normal-hit-rate/evidence/sa-opus/wires/baseline.json",
+  "--patch="
+ ],
+ "patches": [],
+ "budgetMs": 120000,
+ "startedAt": "2026-11-29T07:20:50.013Z",
+ "wires": [
+  {
+   "id": "G09",
+   "request": {
+    "variantId": "killer",
+    "difficulty": "expert",
+    "seed": "3514204290"
+   },
+   "ms": 27564,
+   "differences": 0,
+   "paths": []
+  },
+  {
+   "id": "G10",
+   "request": {
+    "variantId": "killer",
+    "difficulty": "nightmare",
+    "seed": "42"
+   },
+   "ms": 9392,
+   "differences": 0,
+   "paths": []
+  },
+  {
+   "id": "G11",
+   "request": {
+    "variantId": "greaterThan",
+    "difficulty": "expert",
+    "seed": "42"
+   },
+   "ms": 7079,
+   "differences": 0,
+   "paths": []
+  },
+  {
+   "id": "G12",
+   "request": {
+    "variantId": "greaterThan",
+    "difficulty": "hard",
+    "seed": "3115968914"
+   },
+   "ms": 232,
+   "differences": 0,
+   "paths": []
+  },
+  {
+   "id": "G13",
+   "request": {
+    "variantId": "samurai",
+    "difficulty": "nightmare",
+    "seed": "42"
+   },
+   "ms": 11286,
+   "differences": 0,
+   "paths": []
+  }
+ ],
+ "endedAt": "2026-11-29T07:21:45.576Z"
+}

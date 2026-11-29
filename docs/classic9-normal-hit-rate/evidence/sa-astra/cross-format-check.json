@@ -1,0 +1,49 @@
+{
+  "fileOnly": true,
+  "ok": true,
+  "files": [
+    {
+      "path": "docs\\classic9-normal-hit-rate\\sa-astra\\round-1-cross-review.md",
+      "bytes": 28356,
+      "lines": 410,
+      "sha256": "c82dcd0d34ffce43277680bd7f3a3d04c1dd0a79cbede89dc648bcf6dceb7a79",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\cross-blame.txt",
+      "bytes": 2497,
+      "lines": 20,
+      "sha256": "1f057ba86c2caea4308b2189f2e774f85c83b7b8294e985d85951d60d4c389fc",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\cross-check.cjs",
+      "bytes": 14794,
+      "lines": 265,
+      "sha256": "6142d1a81ebb7dde605c858637a7bf0fd95e6d963540013775d69bcce4a9c16f",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\cross-check.json",
+      "bytes": 15429,
+      "lines": 757,
+      "sha256": "63f16e4b0826d2a00bbe1f187955de159c3ac94f1e34f25b12be952f5d9e6453",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\cross-killer.cjs",
+      "bytes": 6186,
+      "lines": 129,
+      "sha256": "75972f558e22982772ef87a0461045a95bce354ca20f1b434ff3dfbb869745c7",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\cross-killer.json",
+      "bytes": 154184,
+      "lines": 7925,
+      "sha256": "f458ee49f18d85a6a4d806d85f4b751b9416cca2cbb21392356495d9cceb3ee4",
+      "problems": []
+    }
+  ],
+  "errors": []
+}

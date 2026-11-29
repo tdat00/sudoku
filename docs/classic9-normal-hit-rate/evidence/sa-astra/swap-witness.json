@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "command": [
+      "node",
+      "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\swap-witness.cjs"
+    ],
+    "source": "ff78fc07177577cac2e91f27c0ca0f585b61cbfa",
+    "sourceHash": "429ef657025a8f05b66facc00819f8e92d894cbcbc6a6bed9f04760023ba581b",
+    "scriptHash": "cb1703ba85d153f9fa1fb5bd0b835fd6ed985ce2308843365052c3359105aee9",
+    "completed": "2026-11-29T05:53:47.658Z",
+    "note": "Unmodified production engine; zero-based cell indexes"
+  },
+  "rows": [
+    {
+      "seed": 7043,
+      "tested": 331,
+      "witness": null
+    },
+    {
+      "seed": 7001,
+      "tested": 364,
+      "witness": null
+    },
+    {
+      "seed": 7009,
+      "tested": 358,
+      "witness": null
+    }
+  ]
+}
