@@ -1,0 +1,16 @@
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   ui-contract: 68 passed  (353 ms)
+
+Suites: 1
+Tests:  68 total, 68 passed, 0 failed, 0 skipped
+Time:   353 ms running tests, 458 ms total
+Sudoku Player tests  (node v26.13.0)
+Sources: 40 loaded, 0 listed but not present (--verbose lists them)
+
+ok   ui-contract: 63 passed  (188 ms)
+
+Suites: 1
+Tests:  63 total, 63 passed, 0 failed, 0 skipped
+Time:   188 ms running tests, 249 ms total

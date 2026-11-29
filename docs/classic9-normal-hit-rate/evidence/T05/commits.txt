@@ -1,0 +1,5 @@
+b3bba47c11455d0915439f1979820189d1a7a97f classic9-normal-hit-rate T01: Priced run manifest
+3b2390f4a03efc0ac290d494fbacf0034474fb89 classic9-normal-hit-rate T02a: Swap rule staged under generator version 3, with its focused tests
+28b4b8dd6caa96036d368624e4d2fda22cadf999 classic9-normal-hit-rate T02b: Generator version 3: activation, pins, documents and artefact refresh
+33dd934b10e8afcfb90c0197757ef922420a50a4 classic9-normal-hit-rate T03: Heavy validation
+490d00cb232053e43c1716576e04eb5143bb0260 classic9-normal-hit-rate T04: Requalification of the 135 cells

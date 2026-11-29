@@ -272,13 +272,13 @@ items for later.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | start 2026-11-29T23:31:11+07:00 (dispatch), end 2026-11-29T23:34:43+07:00 (acceptance), duration about 3 min (developer 23:31-23:33) |
+| Waiting for rulings | 0 |
+| Agent id, model | 49dccb37-ba14-4c9d-b16d-8764697d558d, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 21 calls; input 1,401,309, output 15,202, cache-read 1,343,492 |
+| AI credits | 43.09 |
+| Questions and rulings | none |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `precondition.txt` `S-AV14 assertion passed`; `commits.txt` five task commits T01-T04; workflow diff comment lines only (P1, P2); `generator-quick.selftest.js` `67 checks, 0 failed`; QT-G ui-contract 68 passed; QT-P ui-contract 63 passed; SCOPE `scope ok: 10 paths`; FMT `format ok: 10 files` |
+| Commit | this commit (`classic9-normal-hit-rate T05: Closure of S-AV14`) |
+| Issues and named items | carried: N1, N2, N3, N4/N9 (three gained hidden cells, owner publication decision), N5, N6, N7, N12 |

@@ -16,7 +16,8 @@ name: Test pull request
 #  - The manual suites of generator/tests/manual and --all (variants, killer, greater-than, perf, difficulty,
 #    extra-regions, wordoku, jigsaw): GD of MS05r6b (evidence/MS05r6b/gd) and b3's manual corpora, E of MS05r6a
 #    (evidence/MS05r6a), and the final gates of MS07e (GD, GQ-first), MS17b, MS18c (qualification), MS18d (performance)
-#    and MS18e (evidence/MS18e): GD ran (one assertion fails, S-AV14: classic9 Normal 83 of 100), 32 selectors of the
+#    and MS18e (evidence/MS18e): GD ran (one assertion failed there, S-AV14: classic9 Normal 83 of 100; closed by
+#    generator version 3, docs/classic9-normal-hit-rate/closure.md), 32 selectors of the
 #    other suites ran, the three S-OD8 ratio tests ran and passed (owner decision A), the rest of those suites did not run, and the variants suite is
 #    reused from MS18c (reused-compatible); MS18e audits the final tree and keeps the remote CI status separately.
 #  - soak.js, perf.js and qualify.js are measuring tools. A suite added later has its group in generator-quick.json.
