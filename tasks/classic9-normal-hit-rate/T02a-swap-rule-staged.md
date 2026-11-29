@@ -553,13 +553,13 @@ family); each AC row with its evidence; questions and rulings; deviations; named
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | start 2026-11-29T20:27:47+07:00 (dispatch; first call), end 2026-11-29T21:01:08+07:00 (acceptance), duration about 34 min (developer 20:27-20:48; orchestrator re-runs about 11 min) |
+| Waiting for rulings | 0 |
+| Agent id, model | c7c9ad5e-a051-4e37-826c-4faeeb39b3f4, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 34 calls; input 2,639,099, output 20,181, cache-read 2,539,904 |
+| AI credits | 70.38 |
+| Questions and rulings | none |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | focused `--suite=pipeline --filter=S-AV14` 5 of 5 passed; family VERIFY-T02a `regression hashes: all 520 puzzles unchanged`, 0.7 s of 60 s (`console-VERIFY-T02a.txt`); QS-G eight shards 4,953 passed, 0 failed (2444+59+159+108+1864+75+174+70), 500 s; QS-P 3,014 passed, 0 failed, 111 s; FMT `format ok: 53 files`; diff limited to the five Allowlist files plus evidence |
+| Commit | this commit (`classic9-normal-hit-rate T02a: Swap rule staged under generator version 3, with its focused tests`) |
+| Issues and named items | N11 (staged `netSwaps` gate, removed by T02b); local Node v26.13.0 (CI uses 24) |

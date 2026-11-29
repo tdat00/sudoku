@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "regression-hashes",
+  "sourceHash": "d0bc9ef94f43276d442fe35060256a953d3db7b33147b0d51276ba01a906d8e8",
+  "manifestHash": "b022818aa3fb6736595d5280e80e9e3320e0fca83c1658e18ea8fcacef094304",
+  "node": "v26.13.0",
+  "commit": "1acfff390c56dc3dbed8bacacd821da27aaba907",
+  "dirty": true,
+  "generatedAt": "2026-11-29T13:44:08.339Z",
+  "argv": ["--hash-key=sohei/veryEasy","--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/sohei-veryEasy.json"],
+  "records": [
+    {"key":"sohei/veryEasy#1","variant":"sohei","level":"veryEasy","seed":1,"hash":"a0b73b38900c816c","ms":25,"overrides":[]},
+    {"key":"sohei/veryEasy#2","variant":"sohei","level":"veryEasy","seed":2,"hash":"1f9632340b3289b0","ms":8,"overrides":[]},
+    {"key":"sohei/veryEasy#3","variant":"sohei","level":"veryEasy","seed":3,"hash":"2d1421dfc3fd477b","ms":7,"overrides":[]},
+    {"key":"sohei/veryEasy#5","variant":"sohei","level":"veryEasy","seed":5,"hash":"b232e83338e13cc7","ms":8,"overrides":[]},
+    {"key":"sohei/veryEasy#8","variant":"sohei","level":"veryEasy","seed":8,"hash":"6bb27729406ed46d","ms":7,"overrides":[]},
+    {"key":"sohei/veryEasy#13","variant":"sohei","level":"veryEasy","seed":13,"hash":"ef0dd7cdf30c2179","ms":5,"overrides":[]},
+    {"key":"sohei/veryEasy#21","variant":"sohei","level":"veryEasy","seed":21,"hash":"02ef82980a0d56fc","ms":6,"overrides":[]},
+    {"key":"sohei/veryEasy#34","variant":"sohei","level":"veryEasy","seed":34,"hash":"95cdfe67491a0fd3","ms":6,"overrides":[]},
+    {"key":"sohei/veryEasy#55","variant":"sohei","level":"veryEasy","seed":55,"hash":"85e79e4572f1a3f1","ms":6,"overrides":[]},
+    {"key":"sohei/veryEasy#89","variant":"sohei","level":"veryEasy","seed":89,"hash":"f7b23bd86c4e0a8c","ms":6,"overrides":[]},
+    {"key":"sohei/veryEasy#144","variant":"sohei","level":"veryEasy","seed":144,"hash":"19434e6df9b68c69","ms":5,"overrides":[]},
+    {"key":"sohei/veryEasy#233","variant":"sohei","level":"veryEasy","seed":233,"hash":"c62bda95e241daf1","ms":7,"overrides":[]},
+    {"key":"sohei/veryEasy#377","variant":"sohei","level":"veryEasy","seed":377,"hash":"07550a1e621f5682","ms":5,"overrides":[]},
+    {"key":"sohei/veryEasy#610","variant":"sohei","level":"veryEasy","seed":610,"hash":"df82d5a102579495","ms":4,"overrides":[]},
+    {"key":"sohei/veryEasy#987","variant":"sohei","level":"veryEasy","seed":987,"hash":"8f489f862f61874a","ms":5,"overrides":[]},
+    {"key":"sohei/veryEasy#1597","variant":"sohei","level":"veryEasy","seed":1597,"hash":"3b1caccba1d276df","ms":5,"overrides":[]},
+    {"key":"sohei/veryEasy#2584","variant":"sohei","level":"veryEasy","seed":2584,"hash":"b83d163c35a2db28","ms":4,"overrides":[]},
+    {"key":"sohei/veryEasy#4181","variant":"sohei","level":"veryEasy","seed":4181,"hash":"60f3a0f33b123ad7","ms":5,"overrides":[]},
+    {"key":"sohei/veryEasy#6765","variant":"sohei","level":"veryEasy","seed":6765,"hash":"4dbb4d036c950357","ms":5,"overrides":[]},
+    {"key":"sohei/veryEasy#10946","variant":"sohei","level":"veryEasy","seed":10946,"hash":"c3ef4a82a5063d7e","ms":4,"overrides":[]}
+  ]
+}

@@ -1,0 +1,490 @@
+{
+  "families": {
+    "H520-T02a": {
+      "runs": [
+        {
+          "seconds": 0.675,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-classic4-veryEasy",
+          "endedAt": "2026-11-29T20:39:36.750+07:00",
+          "startedAt": "2026-11-29T20:39:35.927+07:00",
+          "n": 1,
+          "overrun": false,
+          "admission": {
+            "remainder": 1200.0,
+            "need": 32.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 0.606,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-classic6-veryEasy",
+          "endedAt": "2026-11-29T20:39:37.400+07:00",
+          "startedAt": "2026-11-29T20:39:36.780+07:00",
+          "n": 2,
+          "overrun": false,
+          "admission": {
+            "remainder": 1199.325,
+            "need": 31.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 3.395,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-classic6-hard",
+          "endedAt": "2026-11-29T20:39:40.811+07:00",
+          "startedAt": "2026-11-29T20:39:37.405+07:00",
+          "n": 3,
+          "overrun": false,
+          "admission": {
+            "remainder": 1198.719,
+            "need": 35.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 0.649,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-classic9-veryEasy",
+          "endedAt": "2026-11-29T20:39:41.474+07:00",
+          "startedAt": "2026-11-29T20:39:40.815+07:00",
+          "n": 4,
+          "overrun": false,
+          "admission": {
+            "remainder": 1195.324,
+            "need": 31.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 8.412,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-classic9-easy",
+          "endedAt": "2026-11-29T20:39:49.900+07:00",
+          "startedAt": "2026-11-29T20:39:41.477+07:00",
+          "n": 5,
+          "overrun": false,
+          "admission": {
+            "remainder": 1194.675,
+            "need": 40.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 11.252,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-classic9-normal",
+          "endedAt": "2026-11-29T20:40:01.163+07:00",
+          "startedAt": "2026-11-29T20:39:49.903+07:00",
+          "n": 6,
+          "overrun": false,
+          "admission": {
+            "remainder": 1186.263,
+            "need": 40.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 1.356,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-classic9-hard",
+          "endedAt": "2026-11-29T20:40:02.531+07:00",
+          "startedAt": "2026-11-29T20:40:01.166+07:00",
+          "n": 7,
+          "overrun": false,
+          "admission": {
+            "remainder": 1175.011,
+            "need": 33.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 4.124,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-classic9-expert",
+          "endedAt": "2026-11-29T20:40:06.665+07:00",
+          "startedAt": "2026-11-29T20:40:02.533+07:00",
+          "n": 8,
+          "overrun": false,
+          "admission": {
+            "remainder": 1173.655,
+            "need": 36.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 2.679,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-classic9-master",
+          "endedAt": "2026-11-29T20:40:09.355+07:00",
+          "startedAt": "2026-11-29T20:40:06.668+07:00",
+          "n": 9,
+          "overrun": false,
+          "admission": {
+            "remainder": 1169.531,
+            "need": 35.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 10.42,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-classic9-nightmare",
+          "endedAt": "2026-11-29T20:40:19.785+07:00",
+          "startedAt": "2026-11-29T20:40:09.357+07:00",
+          "n": 10,
+          "overrun": false,
+          "admission": {
+            "remainder": 1166.852,
+            "need": 46.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 0.99,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-mega12-normal",
+          "endedAt": "2026-11-29T20:40:20.787+07:00",
+          "startedAt": "2026-11-29T20:40:19.788+07:00",
+          "n": 11,
+          "overrun": false,
+          "admission": {
+            "remainder": 1156.432,
+            "need": 32.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 0.938,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-mega16-easy",
+          "endedAt": "2026-11-29T20:40:21.736+07:00",
+          "startedAt": "2026-11-29T20:40:20.790+07:00",
+          "n": 12,
+          "overrun": false,
+          "admission": {
+            "remainder": 1155.442,
+            "need": 32.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 15.387,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-diagonalX-easy",
+          "endedAt": "2026-11-29T20:40:37.155+07:00",
+          "startedAt": "2026-11-29T20:40:21.739+07:00",
+          "n": 13,
+          "overrun": false,
+          "admission": {
+            "remainder": 1154.504,
+            "need": 38.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 20.34,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-diagonalX-nightmare",
+          "endedAt": "2026-11-29T20:40:57.507+07:00",
+          "startedAt": "2026-11-29T20:40:37.158+07:00",
+          "n": 14,
+          "overrun": false,
+          "admission": {
+            "remainder": 1139.117,
+            "need": 61.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 1.11,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-hyper-hard",
+          "endedAt": "2026-11-29T20:40:58.627+07:00",
+          "startedAt": "2026-11-29T20:40:57.509+07:00",
+          "n": 15,
+          "overrun": false,
+          "admission": {
+            "remainder": 1118.777,
+            "need": 32.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 1.385,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-jigsaw9-normal",
+          "endedAt": "2026-11-29T20:41:00.028+07:00",
+          "startedAt": "2026-11-29T20:40:58.630+07:00",
+          "n": 16,
+          "overrun": false,
+          "admission": {
+            "remainder": 1117.667,
+            "need": 33.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 4.708,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-jigsaw9-master",
+          "endedAt": "2026-11-29T20:41:04.750+07:00",
+          "startedAt": "2026-11-29T20:41:00.032+07:00",
+          "n": 17,
+          "overrun": false,
+          "admission": {
+            "remainder": 1116.282,
+            "need": 38.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 0.87,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-killer-easy",
+          "endedAt": "2026-11-29T20:41:05.630+07:00",
+          "startedAt": "2026-11-29T20:41:04.752+07:00",
+          "n": 18,
+          "overrun": false,
+          "admission": {
+            "remainder": 1111.574,
+            "need": 32.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 135.863,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-killer-hard",
+          "endedAt": "2026-11-29T20:43:21.503+07:00",
+          "startedAt": "2026-11-29T20:41:05.632+07:00",
+          "n": 19,
+          "overrun": false,
+          "admission": {
+            "remainder": 1110.704,
+            "need": 236.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 16.398,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-greaterThan-normal",
+          "endedAt": "2026-11-29T20:43:37.911+07:00",
+          "startedAt": "2026-11-29T20:43:21.505+07:00",
+          "n": 20,
+          "overrun": false,
+          "admission": {
+            "remainder": 974.841,
+            "need": 55.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 16.336,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-greaterThan-hard",
+          "endedAt": "2026-11-29T20:43:54.259+07:00",
+          "startedAt": "2026-11-29T20:43:37.914+07:00",
+          "n": 21,
+          "overrun": false,
+          "admission": {
+            "remainder": 958.443,
+            "need": 55.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 13.496,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-samurai-easy",
+          "endedAt": "2026-11-29T20:44:07.765+07:00",
+          "startedAt": "2026-11-29T20:43:54.262+07:00",
+          "n": 22,
+          "overrun": false,
+          "admission": {
+            "remainder": 942.107,
+            "need": 44.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 0.716,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-sohei-veryEasy",
+          "endedAt": "2026-11-29T20:44:08.493+07:00",
+          "startedAt": "2026-11-29T20:44:07.768+07:00",
+          "n": 23,
+          "overrun": false,
+          "admission": {
+            "remainder": 928.611,
+            "need": 32.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 6.883,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-butterfly-normal",
+          "endedAt": "2026-11-29T20:44:15.385+07:00",
+          "startedAt": "2026-11-29T20:44:08.495+07:00",
+          "n": 24,
+          "overrun": false,
+          "admission": {
+            "remainder": 927.895,
+            "need": 39.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 8.562,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-flower-normal",
+          "endedAt": "2026-11-29T20:44:23.961+07:00",
+          "startedAt": "2026-11-29T20:44:15.387+07:00",
+          "n": 25,
+          "overrun": false,
+          "admission": {
+            "remainder": 921.012,
+            "need": 43.0
+          },
+          "state": "done"
+        },
+        {
+          "seconds": 7.75,
+          "exit": 0,
+          "note": null,
+          "label": "C9N-T02a-h520-wordoku-normal",
+          "endedAt": "2026-11-29T20:44:31.721+07:00",
+          "startedAt": "2026-11-29T20:44:23.964+07:00",
+          "n": 26,
+          "overrun": false,
+          "admission": {
+            "remainder": 912.45,
+            "need": 39.0
+          },
+          "state": "done"
+        }
+      ],
+      "used": 295.3
+    },
+    "H520-T02a-merge": {
+      "used": 0.631,
+      "runs": [
+        {
+          "label": "C9N-T02a-h520-merge",
+          "seconds": 0.631,
+          "admission": {
+            "remainder": 60.0,
+            "need": 60.0
+          },
+          "n": 1,
+          "note": null,
+          "overrun": false,
+          "endedAt": "2026-11-29T20:44:40.288+07:00",
+          "exit": 0,
+          "startedAt": "2026-11-29T20:44:39.615+07:00",
+          "state": "done"
+        }
+      ]
+    },
+    "IDENT-T02a": {
+      "used": 138.554,
+      "runs": [
+        {
+          "state": "done",
+          "label": "C9N-T02a-ident-batch",
+          "endedAt": "2026-11-29T20:45:07.030+07:00",
+          "n": 1,
+          "note": null,
+          "seconds": 22.337,
+          "startedAt": "2026-11-29T20:44:44.578+07:00",
+          "admission": {
+            "remainder": 311.0,
+            "need": 65.0
+          },
+          "overrun": false,
+          "exit": 0
+        },
+        {
+          "state": "done",
+          "label": "C9N-T02a-ident-7100",
+          "endedAt": "2026-11-29T20:46:42.727+07:00",
+          "n": 2,
+          "note": null,
+          "seconds": 95.667,
+          "startedAt": "2026-11-29T20:45:07.047+07:00",
+          "admission": {
+            "remainder": 288.663,
+            "need": 182.0
+          },
+          "overrun": false,
+          "exit": 0
+        },
+        {
+          "state": "done",
+          "label": "C9N-T02a-ident-8000",
+          "endedAt": "2026-11-29T20:47:03.295+07:00",
+          "n": 3,
+          "note": null,
+          "seconds": 20.55,
+          "startedAt": "2026-11-29T20:46:42.733+07:00",
+          "admission": {
+            "remainder": 192.99599999999998,
+            "need": 64.0
+          },
+          "overrun": false,
+          "exit": 0
+        }
+      ]
+    },
+    "VERIFY-T02a": {
+      "used": 0.652,
+      "runs": [
+        {
+          "seconds": 0.652,
+          "label": "C9N-VERIFY-T02a-h520",
+          "note": null,
+          "n": 1,
+          "overrun": false,
+          "endedAt": "2026-11-29T20:49:21.004+07:00",
+          "admission": {
+            "need": 60.0,
+            "remainder": 60.0
+          },
+          "startedAt": "2026-11-29T20:49:20.311+07:00",
+          "state": "done",
+          "exit": 0
+        }
+      ]
+    }
+  },
+  "schema": "c9n-allowance-2"
+}

@@ -21,7 +21,7 @@
 Execution order; every task starts only when the one before it is committed.
 
 - [x] T01 Priced run manifest (depends on: the Final plan at `009920c3` and the pack-input commit of check-list 4.3)
-- [ ] T02a Swap rule staged under generator version 3, with its focused tests (depends on: T01 and the owner's approval recorded in `M`)
+- [x] T02a Swap rule staged under generator version 3, with its focused tests (depends on: T01 and the owner's approval recorded in `M`)
 - [ ] T02b Generator version 3: activation, pins, documents and artefact refresh (depends on: T02a)
 - [ ] T03 Heavy validation: the difficulty suite, the manual selections and the targeted GP check (depends on: T02b)
 - [ ] T04 Requalification of the 135 cells (depends on: T03, and the pack-author ruling on any T03 failure)
@@ -353,7 +353,7 @@ Pack-author decisions (SA-Opus, 2026-11-29, this pack; technical details inside 
 | ID | Start | End | Duration | AI credits | Commit |
 |---|---|---|---|---|---|
 | T01 | 2026-11-29 19:37 +07:00 | 19:42 +07:00 | about 10 min | 34.49 | see git log --grep "T01: Priced run manifest" |
-| T02a | | | | | |
+| T02a | 2026-11-29 20:27 +07:00 | 21:01 +07:00 | dev 21 min, accepted after orchestrator re-runs | 70.38 | see `git log --grep "T02a:"` |
 | T02b | | | | | |
 | T03 | | | | | |
 | T04 | | | | | |
