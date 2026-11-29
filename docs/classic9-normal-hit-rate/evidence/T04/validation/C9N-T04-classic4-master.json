@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 6,
+ "label": "C9N-T04-classic4-master",
+ "cell": "classic4/master",
+ "shard": "docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-master.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "6ecac0da89dfd593",
+ "summary": {
+  "n": 14,
+  "hits": 0,
+  "rate": 0,
+  "p50": 282.4252,
+  "p95": 389.069,
+  "max": 389.069,
+  "verdict": "hidden",
+  "stopped": "misses",
+  "errors": 0,
+  "approximate": 14,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

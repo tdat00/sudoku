@@ -267,13 +267,13 @@ rulings; deviations; named items for later.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | start 2026-11-29T21:57:40+07:00 (dispatch; first call), end 2026-11-29T23:30:53+07:00 (acceptance), duration about 93 min (developer 21:57-23:29; the 135-cell loop about 80 min) |
+| Waiting for rulings | about 7 min (QUESTION 1 at 23:22, ruling T04-R1 relayed at about 23:29) |
+| Agent id, model | feca3927-5c9a-4922-97c5-797938511472, claude-sonnet-5.5; ruling by SA-Opus 1989744e-85a8-4f92-8a8f-d8f675be0bd6, claude-opus-5.5 |
+| Calls; input, output and cache-read tokens | developer 40 calls; input 2,787,178, output 17,625, cache-read 2,638,931. SA ruling 16 calls; input 6,368,655, output 32,465, cache-read 5,955,419 |
+| AI credits | developer 81.07; SA ruling 390.65 |
+| Questions and rulings | QUESTION 1 (FMT refuses the empty `identity.txt` that step 2 expected) -> ruling T04-R1 (neither option; step 2 amended to write an explicit never-empty record), pack amendment `d96c66fb` |
+| Fix rounds | 0 (one ruling round) |
+| Gates re-run by the orchestrator | `identity.txt` the two expected lines, `diff lines: 0`; `merged-check.txt` `135 cells, totals.invalid 0, problems 0` (budget.exceeded x 9, mega16/hell1, hidden); `verdicts.txt` `cells 135; offered 85 -> 88; lost 0; gained 3`; classic9/normal 36/40 -> 39/40; `loop.txt` 135 of 135 `runner=0 gate=0`; SCOPE `scope ok: 282 paths`; FMT `format ok: 282 files`; production, tests, tasks and guides unchanged |
+| Commit | this commit (`classic9-normal-hit-rate T04: Requalification of the 135 cells`) |
+| Issues and named items | N4/N9: three hidden cells now qualify (diagonalX/easy 36/40, jigsaw9/expert 36/40, wordoku/normal 40/40), reported only; their publication is a separate owner decision |

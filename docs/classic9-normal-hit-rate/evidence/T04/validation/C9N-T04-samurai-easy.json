@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 92,
+ "label": "C9N-T04-samurai-easy",
+ "cell": "samurai/easy",
+ "shard": "docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-easy.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "6ecac0da89dfd593",
+ "summary": {
+  "n": 31,
+  "hits": 18,
+  "rate": 0.5806451612903226,
+  "p50": 624.6302,
+  "p95": 887.711,
+  "max": 902.4344,
+  "verdict": "hidden",
+  "stopped": "misses",
+  "errors": 0,
+  "approximate": 13,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

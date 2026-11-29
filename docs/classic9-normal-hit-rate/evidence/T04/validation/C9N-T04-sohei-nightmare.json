@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 106,
+ "label": "C9N-T04-sohei-nightmare",
+ "cell": "sohei/nightmare",
+ "shard": "docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-nightmare.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "6ecac0da89dfd593",
+ "summary": {
+  "n": 40,
+  "hits": 39,
+  "rate": 0.975,
+  "p50": 7271.3537,
+  "p95": 29348.6174,
+  "max": 36610.1314,
+  "verdict": "offered",
+  "stopped": null,
+  "errors": 0,
+  "approximate": 1,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

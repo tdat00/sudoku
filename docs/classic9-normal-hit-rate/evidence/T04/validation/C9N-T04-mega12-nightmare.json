@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 34,
+ "label": "C9N-T04-mega12-nightmare",
+ "cell": "mega12/nightmare",
+ "shard": "docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-nightmare.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "6ecac0da89dfd593",
+ "summary": {
+  "n": 40,
+  "hits": 40,
+  "rate": 1,
+  "p50": 1289.9513,
+  "p95": 2929.8773,
+  "max": 4725.9794,
+  "verdict": "offered",
+  "stopped": null,
+  "errors": 0,
+  "approximate": 0,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

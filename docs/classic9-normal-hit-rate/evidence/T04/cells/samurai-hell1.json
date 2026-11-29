@@ -1,0 +1,38 @@
+{
+  "protocol": "docs/difficulty-rating/report-detailed.md section 6",
+  "seedBase": 20260601,
+  "machine": {"cpu":"AMD EPYC 7763 64-Core Processor","logicalProcessors":16,"memoryGb":64,"platform":"win32 10.0.26300","node":"v26.13.0","jobs":4},
+  "engine": {"sources":"6ecac0da89dfd593","commit":"33dd934b","dirty":true},
+  "qualifierHash": "c0ef0d25f28518692bdccbde547814daf74f5834d35f9e117108d6321876fd77",
+  "acceptance": "canonical-required-tier",
+  "ratingVersion": 3,
+  "probe": 0,
+  "earlyStop": true,
+  "guardMs": 120000,
+  "attemptPolicy": {"function":"SG.digger.defaultMaxAttempts","explicitMaxAttempts":false,"sources":{"js/engine/digger.js":"d0d6d68e1c944d4d161311e3199d9d0b217c75fd8490998244d998158c788ade","js/engine/pipeline.js":"be1611d4ec0aeb12e058b111ed46450ea20b022e0beb6a618af3172bde6b97ee","js/variants/registry.js":"967402f0e9e2a8e6a5b9743eae93f8304798ac9a96d24c62e6093cdf1f3f241c"}},
+  "started": "2026-11-29T15:49:52.268Z",
+  "finished": "2026-11-29T15:54:02.791Z",
+  "seconds": 251,
+  "cells": [
+    {
+      "variant": "samurai",
+      "level": "hell1",
+      "cellCount": 369,
+      "budget": 30000,
+      "attempts": 2,
+      "summary": {"n":9,"hits":0,"rate":0,"p50":85329.4021,"p95":111976.1703,"max":111976.1703,"verdict":"hidden","stopped":"time","errors":0,"approximate":9,"invalid":0},
+      "requests": [
+        {"key":"samurai/hell1","index":0,"seed":2465926200,"hit":false,"ms":75828.8374,"achieved":"hell1","score":2536,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/hell1","index":1,"seed":2482703819,"hit":false,"ms":81960.2154,"achieved":"hell1","score":2686,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/hell1","index":2,"seed":2499481438,"hit":false,"ms":86456.1252,"achieved":"hell1","score":3271,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/hell1","index":3,"seed":2516259057,"hit":false,"ms":85245.366,"achieved":"hell1","score":3450,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/hell1","index":4,"seed":2533036676,"hit":false,"ms":111976.1703,"achieved":"hell1","score":2408,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/hell1","index":5,"seed":2549814295,"hit":false,"ms":101505.8003,"achieved":"hell1","score":3543,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/hell1","index":6,"seed":2566591914,"hit":false,"ms":85329.4021,"achieved":"hell1","score":3392,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/hell1","index":7,"seed":2583369533,"hit":false,"ms":101764.6417,"achieved":"hell1","score":3467,"solved":true,"approximate":true,"exact":false,"valid":true},
+        {"key":"samurai/hell1","index":8,"seed":2331705248,"hit":false,"ms":79431.9165,"achieved":"hell1","score":3564,"solved":true,"approximate":true,"exact":false,"valid":true}
+      ]
+    }
+  ],
+  "support": {"samurai":[]}
+}

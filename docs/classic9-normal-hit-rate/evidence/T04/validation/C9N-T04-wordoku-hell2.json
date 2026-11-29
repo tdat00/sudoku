@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 135,
+ "label": "C9N-T04-wordoku-hell2",
+ "cell": "wordoku/hell2",
+ "shard": "docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-hell2.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "6ecac0da89dfd593",
+ "summary": {
+  "n": 14,
+  "hits": 1,
+  "rate": 0.07142857142857142,
+  "p50": 9977.0506,
+  "p95": 13521.121,
+  "max": 13521.121,
+  "verdict": "hidden",
+  "stopped": "time",
+  "errors": 0,
+  "approximate": 13,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

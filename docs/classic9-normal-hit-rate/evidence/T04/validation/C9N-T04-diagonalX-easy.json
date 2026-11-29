@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 47,
+ "label": "C9N-T04-diagonalX-easy",
+ "cell": "diagonalX/easy",
+ "shard": "docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-easy.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "6ecac0da89dfd593",
+ "summary": {
+  "n": 40,
+  "hits": 36,
+  "rate": 0.9,
+  "p50": 179.9213,
+  "p95": 728.2621,
+  "max": 932.0259,
+  "verdict": "offered",
+  "stopped": null,
+  "errors": 0,
+  "approximate": 4,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

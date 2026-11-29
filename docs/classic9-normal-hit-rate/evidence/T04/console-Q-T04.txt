@@ -1,0 +1,1215 @@
+=== Q-T04 1/135 C9N-T04-classic4-veryEasy (bound 31 s; remainder 9,819.0 s, needs 840.0 s): node tests/qualify.js --variant=classic4 --level=veryEasy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-veryEasy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic4 | veryEasy | 40 | 40 | 100 % | 1 ms | 10 ms | 12 ms | 2.00 s | offered |
+
+classic4: ["veryEasy"]
+C9N-T04-classic4-veryEasy exit=0 seconds=0.632
+FAMILY Q-T04: 1 invocation(s) ran; used 0.6 s of 9519 s; command exits: 0 x 1
+=== Q-T04 2/135 C9N-T04-classic4-easy (bound 31 s; remainder 9,818.4 s, needs 840.0 s): node tests/qualify.js --variant=classic4 --level=easy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-easy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic4 | easy | 14 | 0 | 0 % | 276 ms | 307 ms | 307 ms | 2.00 s | hidden (stopped: misses) |
+
+classic4: []
+C9N-T04-classic4-easy exit=0 seconds=1.697
+FAMILY Q-T04: 1 invocation(s) ran; used 2.3 s of 9519 s; command exits: 0 x 1
+=== Q-T04 3/135 C9N-T04-classic4-normal (bound 31 s; remainder 9,816.7 s, needs 840.0 s): node tests/qualify.js --variant=classic4 --level=normal --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-normal.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic4 | normal | 14 | 0 | 0 % | 268 ms | 312 ms | 312 ms | 2.00 s | hidden (stopped: misses) |
+
+classic4: []
+C9N-T04-classic4-normal exit=0 seconds=1.672
+FAMILY Q-T04: 1 invocation(s) ran; used 4.0 s of 9519 s; command exits: 0 x 1
+=== Q-T04 4/135 C9N-T04-classic4-hard (bound 32 s; remainder 9,815.0 s, needs 840.0 s): node tests/qualify.js --variant=classic4 --level=hard --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-hard.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic4 | hard | 14 | 0 | 0 % | 262 ms | 343 ms | 343 ms | 2.00 s | hidden (stopped: misses) |
+
+classic4: []
+C9N-T04-classic4-hard exit=0 seconds=1.655
+FAMILY Q-T04: 1 invocation(s) ran; used 5.7 s of 9519 s; command exits: 0 x 1
+=== Q-T04 5/135 C9N-T04-classic4-expert (bound 32 s; remainder 9,813.3 s, needs 840.0 s): node tests/qualify.js --variant=classic4 --level=expert --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-expert.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic4 | expert | 14 | 0 | 0 % | 270 ms | 325 ms | 325 ms | 2.00 s | hidden (stopped: misses) |
+
+classic4: []
+C9N-T04-classic4-expert exit=0 seconds=1.658
+FAMILY Q-T04: 1 invocation(s) ran; used 7.3 s of 9519 s; command exits: 0 x 1
+=== Q-T04 6/135 C9N-T04-classic4-master (bound 32 s; remainder 9,811.7 s, needs 840.0 s): node tests/qualify.js --variant=classic4 --level=master --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-master.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic4 | master | 14 | 0 | 0 % | 282 ms | 389 ms | 389 ms | 2.00 s | hidden (stopped: misses) |
+
+classic4: []
+C9N-T04-classic4-master exit=0 seconds=1.812
+FAMILY Q-T04: 1 invocation(s) ran; used 9.1 s of 9519 s; command exits: 0 x 1
+=== Q-T04 7/135 C9N-T04-classic4-nightmare (bound 32 s; remainder 9,809.9 s, needs 840.0 s): node tests/qualify.js --variant=classic4 --level=nightmare --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-nightmare.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic4 | nightmare | 14 | 0 | 0 % | 309 ms | 395 ms | 395 ms | 2.00 s | hidden (stopped: misses) |
+
+classic4: []
+C9N-T04-classic4-nightmare exit=0 seconds=1.848
+FAMILY Q-T04: 1 invocation(s) ran; used 11.0 s of 9519 s; command exits: 0 x 1
+=== Q-T04 8/135 C9N-T04-classic4-hell1 (bound 32 s; remainder 9,808.0 s, needs 840.0 s): node tests/qualify.js --variant=classic4 --level=hell1 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-hell1.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic4 | hell1 | 14 | 0 | 0 % | 317 ms | 441 ms | 441 ms | 2.00 s | hidden (stopped: misses) |
+
+classic4: []
+C9N-T04-classic4-hell1 exit=0 seconds=1.921
+FAMILY Q-T04: 1 invocation(s) ran; used 12.9 s of 9519 s; command exits: 0 x 1
+=== Q-T04 9/135 C9N-T04-classic4-hell2 (bound 32 s; remainder 9,806.1 s, needs 840.0 s): node tests/qualify.js --variant=classic4 --level=hell2 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-hell2.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic4 | hell2 | 14 | 0 | 0 % | 312 ms | 427 ms | 427 ms | 2.00 s | hidden (stopped: misses) |
+
+classic4: []
+C9N-T04-classic4-hell2 exit=0 seconds=1.858
+FAMILY Q-T04: 1 invocation(s) ran; used 14.8 s of 9519 s; command exits: 0 x 1
+=== Q-T04 10/135 C9N-T04-classic6-veryEasy (bound 31 s; remainder 9,804.2 s, needs 840.0 s): node tests/qualify.js --variant=classic6 --level=veryEasy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-veryEasy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic6 | veryEasy | 40 | 40 | 100 % | 2 ms | 14 ms | 16 ms | 2.00 s | offered |
+
+classic6: ["veryEasy"]
+C9N-T04-classic6-veryEasy exit=0 seconds=0.651
+FAMILY Q-T04: 1 invocation(s) ran; used 15.4 s of 9519 s; command exits: 0 x 1
+=== Q-T04 11/135 C9N-T04-classic6-easy (bound 32 s; remainder 9,803.6 s, needs 840.0 s): node tests/qualify.js --variant=classic6 --level=easy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-easy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic6 | easy | 14 | 0 | 0 % | 515 ms | 560 ms | 560 ms | 2.00 s | hidden (stopped: misses) |
+
+classic6: []
+C9N-T04-classic6-easy exit=0 seconds=2.591
+FAMILY Q-T04: 1 invocation(s) ran; used 18.0 s of 9519 s; command exits: 0 x 1
+=== Q-T04 12/135 C9N-T04-classic6-normal (bound 32 s; remainder 9,801.0 s, needs 840.0 s): node tests/qualify.js --variant=classic6 --level=normal --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-normal.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic6 | normal | 14 | 0 | 0 % | 486 ms | 554 ms | 554 ms | 2.00 s | hidden (stopped: misses) |
+
+classic6: []
+C9N-T04-classic6-normal exit=0 seconds=2.524
+FAMILY Q-T04: 1 invocation(s) ran; used 20.5 s of 9519 s; command exits: 0 x 1
+=== Q-T04 13/135 C9N-T04-classic6-hard (bound 32 s; remainder 9,798.5 s, needs 840.0 s): node tests/qualify.js --variant=classic6 --level=hard --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-hard.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic6 | hard | 40 | 40 | 100 % | 86 ms | 349 ms | 614 ms | 2.00 s | offered |
+
+classic6: ["hard"]
+C9N-T04-classic6-hard exit=0 seconds=1.986
+FAMILY Q-T04: 1 invocation(s) ran; used 22.5 s of 9519 s; command exits: 0 x 1
+=== Q-T04 14/135 C9N-T04-classic6-expert (bound 34 s; remainder 9,796.5 s, needs 840.0 s): node tests/qualify.js --variant=classic6 --level=expert --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-expert.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic6 | expert | 40 | 28 | 70 % | 308 ms | 596 ms | 704 ms | 2.00 s | hidden (stopped: misses) |
+
+classic6: []
+C9N-T04-classic6-expert exit=0 seconds=3.972
+FAMILY Q-T04: 1 invocation(s) ran; used 26.5 s of 9519 s; command exits: 0 x 1
+=== Q-T04 15/135 C9N-T04-classic6-master (bound 34 s; remainder 9,792.5 s, needs 840.0 s): node tests/qualify.js --variant=classic6 --level=master --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-master.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic6 | master | 19 | 5 | 26 % | 610 ms | 1.08 s | 1.08 s | 2.00 s | hidden (stopped: misses) |
+
+classic6: []
+C9N-T04-classic6-master exit=0 seconds=3.709
+FAMILY Q-T04: 1 invocation(s) ran; used 30.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 16/135 C9N-T04-classic6-nightmare (bound 35 s; remainder 9,788.8 s, needs 840.0 s): node tests/qualify.js --variant=classic6 --level=nightmare --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-nightmare.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic6 | nightmare | 14 | 0 | 0 % | 712 ms | 1.30 s | 1.30 s | 2.00 s | hidden (stopped: misses) |
+
+classic6: []
+C9N-T04-classic6-nightmare exit=0 seconds=3.812
+FAMILY Q-T04: 1 invocation(s) ran; used 34.0 s of 9519 s; command exits: 0 x 1
+=== Q-T04 17/135 C9N-T04-classic6-hell1 (bound 35 s; remainder 9,785.0 s, needs 840.0 s): node tests/qualify.js --variant=classic6 --level=hell1 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-hell1.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic6 | hell1 | 14 | 0 | 0 % | 867 ms | 1.19 s | 1.19 s | 2.00 s | hidden (stopped: misses) |
+
+classic6: []
+C9N-T04-classic6-hell1 exit=0 seconds=4.113
+FAMILY Q-T04: 1 invocation(s) ran; used 38.1 s of 9519 s; command exits: 0 x 1
+=== Q-T04 18/135 C9N-T04-classic6-hell2 (bound 35 s; remainder 9,780.9 s, needs 840.0 s): node tests/qualify.js --variant=classic6 --level=hell2 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-hell2.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic6 | hell2 | 14 | 0 | 0 % | 786 ms | 1.25 s | 1.25 s | 2.00 s | hidden (stopped: misses) |
+
+classic6: []
+C9N-T04-classic6-hell2 exit=0 seconds=4.063
+FAMILY Q-T04: 1 invocation(s) ran; used 42.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 19/135 C9N-T04-classic9-veryEasy (bound 31 s; remainder 9,776.8 s, needs 840.0 s): node tests/qualify.js --variant=classic9 --level=veryEasy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-veryEasy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic9 | veryEasy | 40 | 40 | 100 % | 3 ms | 19 ms | 22 ms | 10.0 s | offered |
+
+classic9: ["veryEasy"]
+C9N-T04-classic9-veryEasy exit=0 seconds=0.683
+FAMILY Q-T04: 1 invocation(s) ran; used 42.9 s of 9519 s; command exits: 0 x 1
+=== Q-T04 20/135 C9N-T04-classic9-easy (bound 36 s; remainder 9,776.1 s, needs 840.0 s): node tests/qualify.js --variant=classic9 --level=easy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-easy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic9 | easy | 40 | 40 | 100 % | 291 ms | 956 ms | 1.13 s | 10.0 s | offered |
+
+classic9: ["easy"]
+C9N-T04-classic9-easy exit=0 seconds=4.125
+FAMILY Q-T04: 1 invocation(s) ran; used 47.0 s of 9519 s; command exits: 0 x 1
+=== Q-T04 21/135 C9N-T04-classic9-normal (bound 37 s; remainder 9,772.0 s, needs 840.0 s): node tests/qualify.js --variant=classic9 --level=normal --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-normal.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic9 | normal | 40 | 39 | 98 % | 223 ms | 1.06 s | 1.30 s | 10.0 s | offered |
+
+classic9: ["normal"]
+C9N-T04-classic9-normal exit=0 seconds=4.577
+FAMILY Q-T04: 1 invocation(s) ran; used 51.6 s of 9519 s; command exits: 0 x 1
+=== Q-T04 22/135 C9N-T04-classic9-hard (bound 31 s; remainder 9,767.4 s, needs 840.0 s): node tests/qualify.js --variant=classic9 --level=hard --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-hard.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic9 | hard | 40 | 40 | 100 % | 40 ms | 225 ms | 510 ms | 10.0 s | offered |
+
+classic9: ["hard"]
+C9N-T04-classic9-hard exit=0 seconds=1.591
+FAMILY Q-T04: 1 invocation(s) ran; used 53.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 23/135 C9N-T04-classic9-expert (bound 32 s; remainder 9,765.9 s, needs 840.0 s): node tests/qualify.js --variant=classic9 --level=expert --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-expert.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic9 | expert | 40 | 40 | 100 % | 58 ms | 465 ms | 609 ms | 10.0 s | offered |
+
+classic9: ["expert"]
+C9N-T04-classic9-expert exit=0 seconds=1.91
+FAMILY Q-T04: 1 invocation(s) ran; used 55.1 s of 9519 s; command exits: 0 x 1
+=== Q-T04 24/135 C9N-T04-classic9-master (bound 32 s; remainder 9,763.9 s, needs 840.0 s): node tests/qualify.js --variant=classic9 --level=master --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-master.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic9 | master | 40 | 40 | 100 % | 95 ms | 308 ms | 376 ms | 10.0 s | offered |
+
+classic9: ["master"]
+C9N-T04-classic9-master exit=0 seconds=1.898
+FAMILY Q-T04: 1 invocation(s) ran; used 57.0 s of 9519 s; command exits: 0 x 1
+=== Q-T04 25/135 C9N-T04-classic9-nightmare (bound 42 s; remainder 9,762.0 s, needs 840.0 s): node tests/qualify.js --variant=classic9 --level=nightmare --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-nightmare.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic9 | nightmare | 40 | 40 | 100 % | 562 ms | 1.92 s | 2.17 s | 10.0 s | offered |
+
+classic9: ["nightmare"]
+C9N-T04-classic9-nightmare exit=0 seconds=8.611
+FAMILY Q-T04: 1 invocation(s) ran; used 65.6 s of 9519 s; command exits: 0 x 1
+=== Q-T04 26/135 C9N-T04-classic9-hell1 (bound 72 s; remainder 9,753.4 s, needs 840.0 s): node tests/qualify.js --variant=classic9 --level=hell1 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-hell1.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic9 | hell1 | 10 | 0 | 0 % | 10.6 s | 13.6 s | 13.6 s | 10.0 s | hidden (stopped: time) |
+
+classic9: []
+C9N-T04-classic9-hell1 exit=0 seconds=33.638
+FAMILY Q-T04: 1 invocation(s) ran; used 99.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 27/135 C9N-T04-classic9-hell2 (bound 91 s; remainder 9,719.8 s, needs 840.0 s): node tests/qualify.js --variant=classic9 --level=hell2 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-hell2.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| classic9 | hell2 | 17 | 3 | 18 % | 9.51 s | 10.8 s | 10.8 s | 10.0 s | hidden (stopped: misses) |
+
+classic9: []
+C9N-T04-classic9-hell2 exit=0 seconds=44.952
+FAMILY Q-T04: 1 invocation(s) ran; used 144.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 28/135 C9N-T04-mega12-veryEasy (bound 31 s; remainder 9,674.8 s, needs 840.0 s): node tests/qualify.js --variant=mega12 --level=veryEasy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-veryEasy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega12 | veryEasy | 40 | 40 | 100 % | 5 ms | 25 ms | 27 ms | 30.0 s | offered |
+
+mega12: ["veryEasy"]
+C9N-T04-mega12-veryEasy exit=0 seconds=0.69
+FAMILY Q-T04: 1 invocation(s) ran; used 144.8 s of 9519 s; command exits: 0 x 1
+=== Q-T04 29/135 C9N-T04-mega12-easy (bound 31 s; remainder 9,674.2 s, needs 840.0 s): node tests/qualify.js --variant=mega12 --level=easy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-easy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega12 | easy | 40 | 40 | 100 % | 15 ms | 57 ms | 60 ms | 30.0 s | offered |
+
+mega12: ["easy"]
+C9N-T04-mega12-easy exit=0 seconds=0.858
+FAMILY Q-T04: 1 invocation(s) ran; used 145.7 s of 9519 s; command exits: 0 x 1
+=== Q-T04 30/135 C9N-T04-mega12-normal (bound 31 s; remainder 9,673.3 s, needs 840.0 s): node tests/qualify.js --variant=mega12 --level=normal --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-normal.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega12 | normal | 40 | 40 | 100 % | 27 ms | 100 ms | 151 ms | 30.0 s | offered |
+
+mega12: ["normal"]
+C9N-T04-mega12-normal exit=0 seconds=1.102
+FAMILY Q-T04: 1 invocation(s) ran; used 146.8 s of 9519 s; command exits: 0 x 1
+=== Q-T04 31/135 C9N-T04-mega12-hard (bound 32 s; remainder 9,672.2 s, needs 840.0 s): node tests/qualify.js --variant=mega12 --level=hard --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-hard.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega12 | hard | 40 | 40 | 100 % | 40 ms | 205 ms | 304 ms | 30.0 s | offered |
+
+mega12: ["hard"]
+C9N-T04-mega12-hard exit=0 seconds=1.427
+FAMILY Q-T04: 1 invocation(s) ran; used 148.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 32/135 C9N-T04-mega12-expert (bound 39 s; remainder 9,670.8 s, needs 840.0 s): node tests/qualify.js --variant=mega12 --level=expert --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-expert.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega12 | expert | 40 | 40 | 100 % | 264 ms | 2.35 s | 6.99 s | 30.0 s | offered |
+
+mega12: ["expert"]
+C9N-T04-mega12-expert exit=0 seconds=10.414
+FAMILY Q-T04: 1 invocation(s) ran; used 158.6 s of 9519 s; command exits: 0 x 1
+=== Q-T04 33/135 C9N-T04-mega12-master (bound 33 s; remainder 9,660.4 s, needs 840.0 s): node tests/qualify.js --variant=mega12 --level=master --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-master.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega12 | master | 40 | 40 | 100 % | 147 ms | 425 ms | 655 ms | 30.0 s | offered |
+
+mega12: ["master"]
+C9N-T04-mega12-master exit=0 seconds=2.719
+FAMILY Q-T04: 1 invocation(s) ran; used 161.4 s of 9519 s; command exits: 0 x 1
+=== Q-T04 34/135 C9N-T04-mega12-nightmare (bound 52 s; remainder 9,657.6 s, needs 840.0 s): node tests/qualify.js --variant=mega12 --level=nightmare --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-nightmare.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega12 | nightmare | 40 | 40 | 100 % | 1.29 s | 2.93 s | 4.73 s | 30.0 s | offered |
+
+mega12: ["nightmare"]
+C9N-T04-mega12-nightmare exit=0 seconds=15.818
+FAMILY Q-T04: 1 invocation(s) ran; used 177.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 35/135 C9N-T04-mega12-hell1 (bound 255 s; remainder 9,641.8 s, needs 840.0 s): node tests/qualify.js --variant=mega12 --level=hell1 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-hell1.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega12 | hell1 | 9 | 0 | 0 % | 68.3 s | 75.5 s | 75.5 s | 30.0 s | hidden (stopped: time) |
+
+mega12: []
+C9N-T04-mega12-hell1 exit=0 seconds=181.393
+FAMILY Q-T04: 1 invocation(s) ran; used 358.6 s of 9519 s; command exits: 0 x 1
+=== Q-T04 36/135 C9N-T04-mega12-hell2 (bound 96 s; remainder 9,460.4 s, needs 840.0 s): node tests/qualify.js --variant=mega12 --level=hell2 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-hell2.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega12 | hell2 | 40 | 40 | 100 % | 4.54 s | 8.81 s | 10.3 s | 30.0 s | offered |
+
+mega12: ["hell2"]
+C9N-T04-mega12-hell2 exit=0 seconds=49.537
+FAMILY Q-T04: 1 invocation(s) ran; used 408.1 s of 9519 s; command exits: 0 x 1
+=== Q-T04 37/135 C9N-T04-mega16-veryEasy (bound 31 s; remainder 9,410.9 s, needs 840.0 s): node tests/qualify.js --variant=mega16 --level=veryEasy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-veryEasy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega16 | veryEasy | 40 | 40 | 100 % | 9 ms | 33 ms | 35 ms | 30.0 s | offered |
+
+mega16: ["veryEasy"]
+C9N-T04-mega16-veryEasy exit=0 seconds=0.743
+FAMILY Q-T04: 1 invocation(s) ran; used 408.9 s of 9519 s; command exits: 0 x 1
+=== Q-T04 38/135 C9N-T04-mega16-easy (bound 31 s; remainder 9,410.1 s, needs 840.0 s): node tests/qualify.js --variant=mega16 --level=easy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-easy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega16 | easy | 40 | 40 | 100 % | 21 ms | 60 ms | 62 ms | 30.0 s | offered |
+
+mega16: ["easy"]
+C9N-T04-mega16-easy exit=0 seconds=0.893
+FAMILY Q-T04: 1 invocation(s) ran; used 409.8 s of 9519 s; command exits: 0 x 1
+=== Q-T04 39/135 C9N-T04-mega16-normal (bound 31 s; remainder 9,409.2 s, needs 840.0 s): node tests/qualify.js --variant=mega16 --level=normal --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-normal.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega16 | normal | 40 | 40 | 100 % | 37 ms | 98 ms | 135 ms | 30.0 s | offered |
+
+mega16: ["normal"]
+C9N-T04-mega16-normal exit=0 seconds=1.105
+FAMILY Q-T04: 1 invocation(s) ran; used 410.9 s of 9519 s; command exits: 0 x 1
+=== Q-T04 40/135 C9N-T04-mega16-hard (bound 33 s; remainder 9,408.1 s, needs 840.0 s): node tests/qualify.js --variant=mega16 --level=hard --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-hard.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega16 | hard | 40 | 40 | 100 % | 129 ms | 344 ms | 613 ms | 30.0 s | offered |
+
+mega16: ["hard"]
+C9N-T04-mega16-hard exit=0 seconds=2.3
+FAMILY Q-T04: 1 invocation(s) ran; used 413.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 41/135 C9N-T04-mega16-expert (bound 264 s; remainder 9,405.8 s, needs 840.0 s): node tests/qualify.js --variant=mega16 --level=expert --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-expert.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega16 | expert | 57 | 46 | 81 % | 1.90 s | 35.6 s | 39.6 s | 30.0 s | hidden (stopped: misses) |
+
+mega16: []
+C9N-T04-mega16-expert exit=0 seconds=379.848
+FAMILY Q-T04: 1 invocation(s) ran; used 793.0 s of 9519 s; command exits: 0 x 1
+=== Q-T04 42/135 C9N-T04-mega16-master (bound 40 s; remainder 9,026.0 s, needs 840.0 s): node tests/qualify.js --variant=mega16 --level=master --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-master.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega16 | master | 40 | 40 | 100 % | 587 ms | 1.45 s | 1.68 s | 30.0 s | offered |
+
+mega16: ["master"]
+C9N-T04-mega16-master exit=0 seconds=7.546
+FAMILY Q-T04: 1 invocation(s) ran; used 800.6 s of 9519 s; command exits: 0 x 1
+=== Q-T04 43/135 C9N-T04-mega16-nightmare (bound 118 s; remainder 9,018.4 s, needs 840.0 s): node tests/qualify.js --variant=mega16 --level=nightmare --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-nightmare.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega16 | nightmare | 40 | 40 | 100 % | 3.39 s | 16.7 s | 17.6 s | 30.0 s | offered |
+
+mega16: ["nightmare"]
+C9N-T04-mega16-nightmare exit=0 seconds=61.138
+FAMILY Q-T04: 1 invocation(s) ran; used 861.7 s of 9519 s; command exits: 0 x 1
+=== Q-T04 44/135 C9N-T04-mega16-hell1 (bound 436 s; remainder 8,957.3 s, needs 840.0 s): node tests/qualify.js --variant=mega16 --level=hell1 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-hell1.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega16 | hell1 | 9 | 0 | 0 % | 120.0 s | 120.0 s | 120.0 s | 30.0 s | hidden (stopped: time) |
+
+mega16: []
+C9N-T04-mega16-hell1 exit=0 seconds=360.607
+FAMILY Q-T04: 1 invocation(s) ran; used 1,222.3 s of 9519 s; command exits: 0 x 1
+=== Q-T04 45/135 C9N-T04-mega16-hell2 (bound 76 s; remainder 8,596.7 s, needs 840.0 s): node tests/qualify.js --variant=mega16 --level=hell2 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-hell2.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| mega16 | hell2 | 40 | 40 | 100 % | 1.19 s | 21.2 s | 28.6 s | 30.0 s | offered |
+
+mega16: ["hell2"]
+C9N-T04-mega16-hell2 exit=0 seconds=33.316
+FAMILY Q-T04: 1 invocation(s) ran; used 1,255.6 s of 9519 s; command exits: 0 x 1
+=== Q-T04 46/135 C9N-T04-diagonalX-veryEasy (bound 31 s; remainder 8,563.4 s, needs 840.0 s): node tests/qualify.js --variant=diagonalX --level=veryEasy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-veryEasy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| diagonalX | veryEasy | 40 | 40 | 100 % | 3 ms | 19 ms | 19 ms | 10.0 s | offered |
+
+diagonalX: ["veryEasy"]
+C9N-T04-diagonalX-veryEasy exit=0 seconds=0.674
+FAMILY Q-T04: 1 invocation(s) ran; used 1,256.3 s of 9519 s; command exits: 0 x 1
+=== Q-T04 47/135 C9N-T04-diagonalX-easy (bound 43 s; remainder 8,562.7 s, needs 840.0 s): node tests/qualify.js --variant=diagonalX --level=easy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-easy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| diagonalX | easy | 40 | 36 | 90 % | 180 ms | 728 ms | 932 ms | 10.0 s | offered |
+
+diagonalX: ["easy"]
+C9N-T04-diagonalX-easy exit=0 seconds=3.17
+FAMILY Q-T04: 1 invocation(s) ran; used 1,259.5 s of 9519 s; command exits: 0 x 1
+=== Q-T04 48/135 C9N-T04-diagonalX-normal (bound 31 s; remainder 8,559.5 s, needs 840.0 s): node tests/qualify.js --variant=diagonalX --level=normal --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-normal.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| diagonalX | normal | 40 | 40 | 100 % | 32 ms | 289 ms | 617 ms | 10.0 s | offered |
+
+diagonalX: ["normal"]
+C9N-T04-diagonalX-normal exit=0 seconds=1.551
+FAMILY Q-T04: 1 invocation(s) ran; used 1,261.0 s of 9519 s; command exits: 0 x 1
+=== Q-T04 49/135 C9N-T04-diagonalX-hard (bound 31 s; remainder 8,558.0 s, needs 840.0 s): node tests/qualify.js --variant=diagonalX --level=hard --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-hard.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| diagonalX | hard | 40 | 40 | 100 % | 23 ms | 71 ms | 78 ms | 10.0 s | offered |
+
+diagonalX: ["hard"]
+C9N-T04-diagonalX-hard exit=0 seconds=0.929
+FAMILY Q-T04: 1 invocation(s) ran; used 1,261.9 s of 9519 s; command exits: 0 x 1
+=== Q-T04 50/135 C9N-T04-diagonalX-expert (bound 93 s; remainder 8,557.1 s, needs 840.0 s): node tests/qualify.js --variant=diagonalX --level=expert --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-expert.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| diagonalX | expert | 40 | 38 | 95 % | 2.82 s | 12.0 s | 15.6 s | 10.0 s | hidden |
+
+diagonalX: []
+C9N-T04-diagonalX-expert exit=0 seconds=49.022
+FAMILY Q-T04: 1 invocation(s) ran; used 1,311.0 s of 9519 s; command exits: 0 x 1
+=== Q-T04 51/135 C9N-T04-diagonalX-master (bound 32 s; remainder 8,508.0 s, needs 840.0 s): node tests/qualify.js --variant=diagonalX --level=master --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-master.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| diagonalX | master | 40 | 40 | 100 % | 64 ms | 340 ms | 496 ms | 10.0 s | offered |
+
+diagonalX: ["master"]
+C9N-T04-diagonalX-master exit=0 seconds=1.918
+FAMILY Q-T04: 1 invocation(s) ran; used 1,312.9 s of 9519 s; command exits: 0 x 1
+=== Q-T04 52/135 C9N-T04-diagonalX-nightmare (bound 49 s; remainder 8,506.1 s, needs 840.0 s): node tests/qualify.js --variant=diagonalX --level=nightmare --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-nightmare.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| diagonalX | nightmare | 40 | 40 | 100 % | 953 ms | 2.96 s | 5.11 s | 10.0 s | offered |
+
+diagonalX: ["nightmare"]
+C9N-T04-diagonalX-nightmare exit=0 seconds=13.618
+FAMILY Q-T04: 1 invocation(s) ran; used 1,326.5 s of 9519 s; command exits: 0 x 1
+=== Q-T04 53/135 C9N-T04-diagonalX-hell1 (bound 253 s; remainder 8,492.5 s, needs 840.0 s): node tests/qualify.js --variant=diagonalX --level=hell1 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-hell1.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| diagonalX | hell1 | 9 | 0 | 0 % | 66.3 s | 69.9 s | 69.9 s | 10.0 s | hidden (stopped: time) |
+
+diagonalX: []
+C9N-T04-diagonalX-hell1 exit=0 seconds=185.925
+FAMILY Q-T04: 1 invocation(s) ran; used 1,512.4 s of 9519 s; command exits: 0 x 1
+=== Q-T04 54/135 C9N-T04-diagonalX-hell2 (bound 46 s; remainder 8,306.6 s, needs 840.0 s): node tests/qualify.js --variant=diagonalX --level=hell2 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-hell2.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| diagonalX | hell2 | 40 | 40 | 100 % | 299 ms | 2.71 s | 3.16 s | 10.0 s | offered |
+
+diagonalX: ["hell2"]
+C9N-T04-diagonalX-hell2 exit=0 seconds=11.682
+FAMILY Q-T04: 1 invocation(s) ran; used 1,524.1 s of 9519 s; command exits: 0 x 1
+=== Q-T04 55/135 C9N-T04-hyper-veryEasy (bound 31 s; remainder 8,294.9 s, needs 840.0 s): node tests/qualify.js --variant=hyper --level=veryEasy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-veryEasy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| hyper | veryEasy | 40 | 40 | 100 % | 3 ms | 18 ms | 19 ms | 10.0 s | offered |
+
+hyper: ["veryEasy"]
+C9N-T04-hyper-veryEasy exit=0 seconds=0.668
+FAMILY Q-T04: 1 invocation(s) ran; used 1,524.8 s of 9519 s; command exits: 0 x 1
+=== Q-T04 56/135 C9N-T04-hyper-easy (bound 44 s; remainder 8,294.2 s, needs 840.0 s): node tests/qualify.js --variant=hyper --level=easy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-easy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| hyper | easy | 68 | 57 | 84 % | 397 ms | 1.06 s | 1.38 s | 10.0 s | hidden (stopped: misses) |
+
+hyper: []
+C9N-T04-hyper-easy exit=0 seconds=17.086
+FAMILY Q-T04: 1 invocation(s) ran; used 1,541.9 s of 9519 s; command exits: 0 x 1
+=== Q-T04 57/135 C9N-T04-hyper-normal (bound 34 s; remainder 8,277.1 s, needs 840.0 s): node tests/qualify.js --variant=hyper --level=normal --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-normal.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| hyper | normal | 40 | 40 | 100 % | 135 ms | 605 ms | 1.03 s | 10.0 s | offered |
+
+hyper: ["normal"]
+C9N-T04-hyper-normal exit=0 seconds=2.913
+FAMILY Q-T04: 1 invocation(s) ran; used 1,544.8 s of 9519 s; command exits: 0 x 1
+=== Q-T04 58/135 C9N-T04-hyper-hard (bound 31 s; remainder 8,274.2 s, needs 840.0 s): node tests/qualify.js --variant=hyper --level=hard --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-hard.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| hyper | hard | 40 | 40 | 100 % | 32 ms | 110 ms | 147 ms | 10.0 s | offered |
+
+hyper: ["hard"]
+C9N-T04-hyper-hard exit=0 seconds=1.055
+FAMILY Q-T04: 1 invocation(s) ran; used 1,545.8 s of 9519 s; command exits: 0 x 1
+=== Q-T04 59/135 C9N-T04-hyper-expert (bound 70 s; remainder 8,273.2 s, needs 840.0 s): node tests/qualify.js --variant=hyper --level=expert --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-expert.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| hyper | expert | 58 | 47 | 81 % | 1.65 s | 7.33 s | 7.41 s | 10.0 s | hidden (stopped: misses) |
+
+hyper: []
+C9N-T04-hyper-expert exit=0 seconds=81.338
+FAMILY Q-T04: 1 invocation(s) ran; used 1,627.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 60/135 C9N-T04-hyper-master (bound 33 s; remainder 8,191.8 s, needs 840.0 s): node tests/qualify.js --variant=hyper --level=master --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-master.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| hyper | master | 40 | 40 | 100 % | 109 ms | 366 ms | 1.30 s | 10.0 s | offered |
+
+hyper: ["master"]
+C9N-T04-hyper-master exit=0 seconds=2.211
+FAMILY Q-T04: 1 invocation(s) ran; used 1,629.4 s of 9519 s; command exits: 0 x 1
+=== Q-T04 61/135 C9N-T04-hyper-nightmare (bound 54 s; remainder 8,189.6 s, needs 840.0 s): node tests/qualify.js --variant=hyper --level=nightmare --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-nightmare.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| hyper | nightmare | 40 | 40 | 100 % | 925 ms | 4.92 s | 6.73 s | 10.0 s | offered |
+
+hyper: ["nightmare"]
+C9N-T04-hyper-nightmare exit=0 seconds=21.784
+FAMILY Q-T04: 1 invocation(s) ran; used 1,651.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 62/135 C9N-T04-hyper-hell1 (bound 138 s; remainder 8,167.8 s, needs 840.0 s): node tests/qualify.js --variant=hyper --level=hell1 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-hell1.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| hyper | hell1 | 9 | 0 | 0 % | 32.4 s | 38.3 s | 38.3 s | 10.0 s | hidden (stopped: time) |
+
+hyper: []
+C9N-T04-hyper-hell1 exit=0 seconds=93.518
+FAMILY Q-T04: 1 invocation(s) ran; used 1,744.7 s of 9519 s; command exits: 0 x 1
+=== Q-T04 63/135 C9N-T04-hyper-hell2 (bound 57 s; remainder 8,074.3 s, needs 840.0 s): node tests/qualify.js --variant=hyper --level=hell2 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-hell2.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| hyper | hell2 | 40 | 40 | 100 % | 1.40 s | 4.62 s | 6.24 s | 10.0 s | offered |
+
+hyper: ["hell2"]
+C9N-T04-hyper-hell2 exit=0 seconds=19.547
+FAMILY Q-T04: 1 invocation(s) ran; used 1,764.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 64/135 C9N-T04-jigsaw9-veryEasy (bound 31 s; remainder 8,054.8 s, needs 840.0 s): node tests/qualify.js --variant=jigsaw9 --level=veryEasy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-veryEasy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| jigsaw9 | veryEasy | 40 | 40 | 100 % | 17 ms | 64 ms | 85 ms | 10.0 s | offered |
+
+jigsaw9: ["veryEasy"]
+C9N-T04-jigsaw9-veryEasy exit=0 seconds=0.869
+FAMILY Q-T04: 1 invocation(s) ran; used 1,765.1 s of 9519 s; command exits: 0 x 1
+=== Q-T04 65/135 C9N-T04-jigsaw9-easy (bound 34 s; remainder 8,053.9 s, needs 840.0 s): node tests/qualify.js --variant=jigsaw9 --level=easy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-easy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| jigsaw9 | easy | 40 | 40 | 100 % | 63 ms | 325 ms | 780 ms | 10.0 s | offered |
+
+jigsaw9: ["easy"]
+C9N-T04-jigsaw9-easy exit=0 seconds=1.939
+FAMILY Q-T04: 1 invocation(s) ran; used 1,767.0 s of 9519 s; command exits: 0 x 1
+=== Q-T04 66/135 C9N-T04-jigsaw9-normal (bound 31 s; remainder 8,052.0 s, needs 840.0 s): node tests/qualify.js --variant=jigsaw9 --level=normal --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-normal.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| jigsaw9 | normal | 40 | 40 | 100 % | 39 ms | 149 ms | 197 ms | 10.0 s | offered |
+
+jigsaw9: ["normal"]
+C9N-T04-jigsaw9-normal exit=0 seconds=1.212
+FAMILY Q-T04: 1 invocation(s) ran; used 1,768.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 67/135 C9N-T04-jigsaw9-hard (bound 31 s; remainder 8,050.8 s, needs 840.0 s): node tests/qualify.js --variant=jigsaw9 --level=hard --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-hard.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| jigsaw9 | hard | 40 | 40 | 100 % | 40 ms | 103 ms | 115 ms | 10.0 s | offered |
+
+jigsaw9: ["hard"]
+C9N-T04-jigsaw9-hard exit=0 seconds=1.136
+FAMILY Q-T04: 1 invocation(s) ran; used 1,769.4 s of 9519 s; command exits: 0 x 1
+=== Q-T04 68/135 C9N-T04-jigsaw9-expert (bound 94 s; remainder 8,049.6 s, needs 840.0 s): node tests/qualify.js --variant=jigsaw9 --level=expert --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-expert.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| jigsaw9 | expert | 40 | 36 | 90 % | 2.16 s | 9.09 s | 9.79 s | 10.0 s | offered |
+
+jigsaw9: ["expert"]
+C9N-T04-jigsaw9-expert exit=0 seconds=33.617
+FAMILY Q-T04: 1 invocation(s) ran; used 1,803.0 s of 9519 s; command exits: 0 x 1
+=== Q-T04 69/135 C9N-T04-jigsaw9-master (bound 34 s; remainder 8,016.0 s, needs 840.0 s): node tests/qualify.js --variant=jigsaw9 --level=master --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-master.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| jigsaw9 | master | 40 | 40 | 100 % | 155 ms | 576 ms | 1.26 s | 10.0 s | offered |
+
+jigsaw9: ["master"]
+C9N-T04-jigsaw9-master exit=0 seconds=3.625
+FAMILY Q-T04: 1 invocation(s) ran; used 1,806.6 s of 9519 s; command exits: 0 x 1
+=== Q-T04 70/135 C9N-T04-jigsaw9-nightmare (bound 71 s; remainder 8,012.4 s, needs 840.0 s): node tests/qualify.js --variant=jigsaw9 --level=nightmare --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-nightmare.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| jigsaw9 | nightmare | 40 | 40 | 100 % | 1.88 s | 7.54 s | 8.78 s | 10.0 s | offered |
+
+jigsaw9: ["nightmare"]
+C9N-T04-jigsaw9-nightmare exit=0 seconds=30.233
+FAMILY Q-T04: 1 invocation(s) ran; used 1,836.9 s of 9519 s; command exits: 0 x 1
+=== Q-T04 71/135 C9N-T04-jigsaw9-hell1 (bound 142 s; remainder 7,982.1 s, needs 840.0 s): node tests/qualify.js --variant=jigsaw9 --level=hell1 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-hell1.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| jigsaw9 | hell1 | 9 | 0 | 0 % | 35.5 s | 43.4 s | 43.4 s | 10.0 s | hidden (stopped: time) |
+
+jigsaw9: []
+C9N-T04-jigsaw9-hell1 exit=0 seconds=90.129
+FAMILY Q-T04: 1 invocation(s) ran; used 1,927.0 s of 9519 s; command exits: 0 x 1
+=== Q-T04 72/135 C9N-T04-jigsaw9-hell2 (bound 63 s; remainder 7,892.0 s, needs 840.0 s): node tests/qualify.js --variant=jigsaw9 --level=hell2 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-hell2.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| jigsaw9 | hell2 | 40 | 40 | 100 % | 1.97 s | 3.72 s | 6.54 s | 10.0 s | offered |
+
+jigsaw9: ["hell2"]
+C9N-T04-jigsaw9-hell2 exit=0 seconds=22.62
+FAMILY Q-T04: 1 invocation(s) ran; used 1,949.6 s of 9519 s; command exits: 0 x 1
+=== Q-T04 73/135 C9N-T04-killer-veryEasy (bound 31 s; remainder 7,869.4 s, needs 840.0 s): node tests/qualify.js --variant=killer --level=veryEasy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-veryEasy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| killer | veryEasy | 40 | 40 | 100 % | 4 ms | 23 ms | 26 ms | 10.0 s | offered |
+
+killer: ["veryEasy"]
+C9N-T04-killer-veryEasy exit=0 seconds=0.699
+FAMILY Q-T04: 1 invocation(s) ran; used 1,950.3 s of 9519 s; command exits: 0 x 1
+=== Q-T04 74/135 C9N-T04-killer-easy (bound 31 s; remainder 7,868.7 s, needs 840.0 s): node tests/qualify.js --variant=killer --level=easy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-easy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| killer | easy | 40 | 40 | 100 % | 16 ms | 44 ms | 77 ms | 10.0 s | offered |
+
+killer: ["easy"]
+C9N-T04-killer-easy exit=0 seconds=0.885
+FAMILY Q-T04: 1 invocation(s) ran; used 1,951.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 75/135 C9N-T04-killer-normal (bound 42 s; remainder 7,867.8 s, needs 840.0 s): node tests/qualify.js --variant=killer --level=normal --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-normal.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| killer | normal | 40 | 37 | 93 % | 491 ms | 2.67 s | 2.89 s | 10.0 s | offered |
+
+killer: ["normal"]
+C9N-T04-killer-normal exit=0 seconds=9.018
+FAMILY Q-T04: 1 invocation(s) ran; used 1,960.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 76/135 C9N-T04-killer-hard (bound 67 s; remainder 7,858.8 s, needs 840.0 s): node tests/qualify.js --variant=killer --level=hard --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-hard.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| killer | hard | 14 | 0 | 0 % | 7.05 s | 8.30 s | 8.30 s | 10.0 s | hidden (stopped: misses) |
+
+killer: []
+C9N-T04-killer-hard exit=0 seconds=28.762
+FAMILY Q-T04: 1 invocation(s) ran; used 1,989.0 s of 9519 s; command exits: 0 x 1
+=== Q-T04 77/135 C9N-T04-killer-expert (bound 96 s; remainder 7,830.0 s, needs 840.0 s): node tests/qualify.js --variant=killer --level=expert --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-expert.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| killer | expert | 12 | 2 | 17 % | 14.1 s | 30.1 s | 30.1 s | 10.0 s | hidden (stopped: time) |
+
+killer: []
+C9N-T04-killer-expert exit=0 seconds=48.379
+FAMILY Q-T04: 1 invocation(s) ran; used 2,037.3 s of 9519 s; command exits: 0 x 1
+=== Q-T04 78/135 C9N-T04-killer-master (bound 112 s; remainder 7,781.7 s, needs 840.0 s): node tests/qualify.js --variant=killer --level=master --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-master.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| killer | master | 14 | 11 | 79 % | 15.8 s | 38.0 s | 38.0 s | 10.0 s | hidden (stopped: time) |
+
+killer: []
+C9N-T04-killer-master exit=0 seconds=64.47
+FAMILY Q-T04: 1 invocation(s) ran; used 2,101.8 s of 9519 s; command exits: 0 x 1
+=== Q-T04 79/135 C9N-T04-killer-nightmare (bound 120 s; remainder 7,717.2 s, needs 840.0 s): node tests/qualify.js --variant=killer --level=nightmare --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-nightmare.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| killer | nightmare | 21 | 17 | 81 % | 5.82 s | 26.6 s | 57.9 s | 10.0 s | hidden (stopped: time) |
+
+killer: []
+C9N-T04-killer-nightmare exit=0 seconds=73.309
+FAMILY Q-T04: 1 invocation(s) ran; used 2,175.1 s of 9519 s; command exits: 0 x 1
+=== Q-T04 80/135 C9N-T04-killer-hell1 (bound 181 s; remainder 7,643.9 s, needs 840.0 s): node tests/qualify.js --variant=killer --level=hell1 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-hell1.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| killer | hell1 | 9 | 0 | 0 % | 38.1 s | 87.6 s | 87.6 s | 10.0 s | hidden (stopped: time) |
+
+killer: []
+C9N-T04-killer-hell1 exit=0 seconds=131.019
+FAMILY Q-T04: 1 invocation(s) ran; used 2,306.1 s of 9519 s; command exits: 0 x 1
+=== Q-T04 81/135 C9N-T04-killer-hell2 (bound 115 s; remainder 7,512.9 s, needs 840.0 s): node tests/qualify.js --variant=killer --level=hell2 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-hell2.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| killer | hell2 | 40 | 40 | 100 % | 2.77 s | 17.5 s | 33.2 s | 10.0 s | hidden (stopped: time) |
+
+killer: []
+C9N-T04-killer-hell2 exit=0 seconds=59.329
+FAMILY Q-T04: 1 invocation(s) ran; used 2,365.5 s of 9519 s; command exits: 0 x 1
+=== Q-T04 82/135 C9N-T04-greaterThan-veryEasy (bound 31 s; remainder 7,453.5 s, needs 840.0 s): node tests/qualify.js --variant=greaterThan --level=veryEasy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-veryEasy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| greaterThan | veryEasy | 40 | 40 | 100 % | 11 ms | 38 ms | 39 ms | 10.0 s | offered |
+
+greaterThan: ["veryEasy"]
+C9N-T04-greaterThan-veryEasy exit=0 seconds=0.752
+FAMILY Q-T04: 1 invocation(s) ran; used 2,366.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 83/135 C9N-T04-greaterThan-easy (bound 31 s; remainder 7,452.8 s, needs 840.0 s): node tests/qualify.js --variant=greaterThan --level=easy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-easy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| greaterThan | easy | 40 | 40 | 100 % | 17 ms | 50 ms | 57 ms | 10.0 s | offered |
+
+greaterThan: ["easy"]
+C9N-T04-greaterThan-easy exit=0 seconds=0.836
+FAMILY Q-T04: 1 invocation(s) ran; used 2,367.1 s of 9519 s; command exits: 0 x 1
+=== Q-T04 84/135 C9N-T04-greaterThan-normal (bound 46 s; remainder 7,451.9 s, needs 840.0 s): node tests/qualify.js --variant=greaterThan --level=normal --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-normal.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| greaterThan | normal | 40 | 40 | 100 % | 706 ms | 3.36 s | 4.04 s | 10.0 s | offered |
+
+greaterThan: ["normal"]
+C9N-T04-greaterThan-normal exit=0 seconds=11.914
+FAMILY Q-T04: 1 invocation(s) ran; used 2,379.0 s of 9519 s; command exits: 0 x 1
+=== Q-T04 85/135 C9N-T04-greaterThan-hard (bound 36 s; remainder 7,440.0 s, needs 840.0 s): node tests/qualify.js --variant=greaterThan --level=hard --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-hard.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| greaterThan | hard | 40 | 40 | 100 % | 103 ms | 1.30 s | 1.58 s | 10.0 s | offered |
+
+greaterThan: ["hard"]
+C9N-T04-greaterThan-hard exit=0 seconds=4.581
+FAMILY Q-T04: 1 invocation(s) ran; used 2,383.6 s of 9519 s; command exits: 0 x 1
+=== Q-T04 86/135 C9N-T04-greaterThan-expert (bound 65 s; remainder 7,435.4 s, needs 840.0 s): node tests/qualify.js --variant=greaterThan --level=expert --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-expert.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| greaterThan | expert | 40 | 38 | 95 % | 1.65 s | 5.95 s | 8.93 s | 10.0 s | offered |
+
+greaterThan: ["expert"]
+C9N-T04-greaterThan-expert exit=0 seconds=25.134
+FAMILY Q-T04: 1 invocation(s) ran; used 2,408.7 s of 9519 s; command exits: 0 x 1
+=== Q-T04 87/135 C9N-T04-greaterThan-master (bound 51 s; remainder 7,410.3 s, needs 840.0 s): node tests/qualify.js --variant=greaterThan --level=master --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-master.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| greaterThan | master | 40 | 40 | 100 % | 791 ms | 4.11 s | 5.03 s | 10.0 s | offered |
+
+greaterThan: ["master"]
+C9N-T04-greaterThan-master exit=0 seconds=16.092
+FAMILY Q-T04: 1 invocation(s) ran; used 2,424.8 s of 9519 s; command exits: 0 x 1
+=== Q-T04 88/135 C9N-T04-greaterThan-nightmare (bound 112 s; remainder 7,394.2 s, needs 840.0 s): node tests/qualify.js --variant=greaterThan --level=nightmare --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-nightmare.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| greaterThan | nightmare | 13 | 13 | 100 % | 11.9 s | 39.4 s | 39.4 s | 10.0 s | hidden (stopped: time) |
+
+greaterThan: []
+C9N-T04-greaterThan-nightmare exit=0 seconds=70.497
+FAMILY Q-T04: 1 invocation(s) ran; used 2,495.3 s of 9519 s; command exits: 0 x 1
+=== Q-T04 89/135 C9N-T04-greaterThan-hell1 (bound 352 s; remainder 7,323.7 s, needs 840.0 s): node tests/qualify.js --variant=greaterThan --level=hell1 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-hell1.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| greaterThan | hell1 | 9 | 0 | 0 % | 94.1 s | 109.8 s | 109.8 s | 10.0 s | hidden (stopped: time) |
+
+greaterThan: []
+C9N-T04-greaterThan-hell1 exit=0 seconds=274.265
+FAMILY Q-T04: 1 invocation(s) ran; used 2,769.5 s of 9519 s; command exits: 0 x 1
+=== Q-T04 90/135 C9N-T04-greaterThan-hell2 (bound 91 s; remainder 7,049.5 s, needs 840.0 s): node tests/qualify.js --variant=greaterThan --level=hell2 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-hell2.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| greaterThan | hell2 | 40 | 40 | 100 % | 3.44 s | 8.28 s | 16.9 s | 10.0 s | offered |
+
+greaterThan: ["hell2"]
+C9N-T04-greaterThan-hell2 exit=0 seconds=42.841
+FAMILY Q-T04: 1 invocation(s) ran; used 2,812.4 s of 9519 s; command exits: 0 x 1
+=== Q-T04 91/135 C9N-T04-samurai-veryEasy (bound 31 s; remainder 7,006.6 s, needs 840.0 s): node tests/qualify.js --variant=samurai --level=veryEasy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-veryEasy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| samurai | veryEasy | 40 | 40 | 100 % | 11 ms | 41 ms | 49 ms | 30.0 s | offered |
+
+samurai: ["veryEasy"]
+C9N-T04-samurai-veryEasy exit=0 seconds=0.805
+FAMILY Q-T04: 1 invocation(s) ran; used 2,813.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 92/135 C9N-T04-samurai-easy (bound 37 s; remainder 7,005.8 s, needs 840.0 s): node tests/qualify.js --variant=samurai --level=easy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-easy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| samurai | easy | 31 | 18 | 58 % | 625 ms | 888 ms | 902 ms | 30.0 s | hidden (stopped: misses) |
+
+samurai: []
+C9N-T04-samurai-easy exit=0 seconds=5.183
+FAMILY Q-T04: 1 invocation(s) ran; used 2,818.4 s of 9519 s; command exits: 0 x 1
+=== Q-T04 93/135 C9N-T04-samurai-normal (bound 38 s; remainder 7,000.6 s, needs 840.0 s): node tests/qualify.js --variant=samurai --level=normal --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-normal.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| samurai | normal | 40 | 40 | 100 % | 343 ms | 1.00 s | 2.67 s | 30.0 s | offered |
+
+samurai: ["normal"]
+C9N-T04-samurai-normal exit=0 seconds=6.417
+FAMILY Q-T04: 1 invocation(s) ran; used 2,824.8 s of 9519 s; command exits: 0 x 1
+=== Q-T04 94/135 C9N-T04-samurai-hard (bound 35 s; remainder 6,994.2 s, needs 840.0 s): node tests/qualify.js --variant=samurai --level=hard --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-hard.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| samurai | hard | 40 | 40 | 100 % | 226 ms | 808 ms | 1.19 s | 30.0 s | offered |
+
+samurai: ["hard"]
+C9N-T04-samurai-hard exit=0 seconds=3.919
+FAMILY Q-T04: 1 invocation(s) ran; used 2,828.7 s of 9519 s; command exits: 0 x 1
+=== Q-T04 95/135 C9N-T04-samurai-expert (bound 45 s; remainder 6,990.3 s, needs 840.0 s): node tests/qualify.js --variant=samurai --level=expert --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-expert.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| samurai | expert | 40 | 40 | 100 % | 483 ms | 2.52 s | 5.74 s | 30.0 s | offered |
+
+samurai: ["expert"]
+C9N-T04-samurai-expert exit=0 seconds=13.366
+FAMILY Q-T04: 1 invocation(s) ran; used 2,842.1 s of 9519 s; command exits: 0 x 1
+=== Q-T04 96/135 C9N-T04-samurai-master (bound 54 s; remainder 6,976.9 s, needs 840.0 s): node tests/qualify.js --variant=samurai --level=master --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-master.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| samurai | master | 40 | 40 | 100 % | 892 ms | 2.85 s | 21.8 s | 30.0 s | offered |
+
+samurai: ["master"]
+C9N-T04-samurai-master exit=0 seconds=28.639
+FAMILY Q-T04: 1 invocation(s) ran; used 2,870.7 s of 9519 s; command exits: 0 x 1
+=== Q-T04 97/135 C9N-T04-samurai-nightmare (bound 232 s; remainder 6,948.3 s, needs 840.0 s): node tests/qualify.js --variant=samurai --level=nightmare --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-nightmare.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| samurai | nightmare | 28 | 22 | 79 % | 12.3 s | 56.6 s | 59.1 s | 30.0 s | hidden (stopped: time) |
+
+samurai: []
+C9N-T04-samurai-nightmare exit=0 seconds=144.721
+FAMILY Q-T04: 1 invocation(s) ran; used 3,015.4 s of 9519 s; command exits: 0 x 1
+=== Q-T04 98/135 C9N-T04-samurai-hell1 (bound 334 s; remainder 6,803.6 s, needs 840.0 s): node tests/qualify.js --variant=samurai --level=hell1 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-hell1.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| samurai | hell1 | 9 | 0 | 0 % | 85.3 s | 112.0 s | 112.0 s | 30.0 s | hidden (stopped: time) |
+
+samurai: []
+C9N-T04-samurai-hell1 exit=0 seconds=250.673
+FAMILY Q-T04: 1 invocation(s) ran; used 3,266.1 s of 9519 s; command exits: 0 x 1
+=== Q-T04 99/135 C9N-T04-samurai-hell2 (bound 170 s; remainder 6,552.9 s, needs 840.0 s): node tests/qualify.js --variant=samurai --level=hell2 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-hell2.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| samurai | hell2 | 40 | 40 | 100 % | 7.58 s | 22.1 s | 25.1 s | 30.0 s | offered |
+
+samurai: ["hell2"]
+C9N-T04-samurai-hell2 exit=0 seconds=101.76
+FAMILY Q-T04: 1 invocation(s) ran; used 3,367.9 s of 9519 s; command exits: 0 x 1
+=== Q-T04 100/135 C9N-T04-sohei-veryEasy (bound 31 s; remainder 6,451.1 s, needs 840.0 s): node tests/qualify.js --variant=sohei --level=veryEasy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-veryEasy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| sohei | veryEasy | 40 | 40 | 100 % | 10 ms | 37 ms | 40 ms | 30.0 s | offered |
+
+sohei: ["veryEasy"]
+C9N-T04-sohei-veryEasy exit=0 seconds=0.74
+FAMILY Q-T04: 1 invocation(s) ran; used 3,368.6 s of 9519 s; command exits: 0 x 1
+=== Q-T04 101/135 C9N-T04-sohei-easy (bound 36 s; remainder 6,450.4 s, needs 840.0 s): node tests/qualify.js --variant=sohei --level=easy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-easy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| sohei | easy | 19 | 5 | 26 % | 529 ms | 693 ms | 693 ms | 30.0 s | hidden (stopped: misses) |
+
+sohei: []
+C9N-T04-sohei-easy exit=0 seconds=3.095
+FAMILY Q-T04: 1 invocation(s) ran; used 3,371.7 s of 9519 s; command exits: 0 x 1
+=== Q-T04 102/135 C9N-T04-sohei-normal (bound 41 s; remainder 6,447.3 s, needs 840.0 s): node tests/qualify.js --variant=sohei --level=normal --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-normal.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| sohei | normal | 40 | 39 | 98 % | 348 ms | 2.26 s | 6.08 s | 30.0 s | offered |
+
+sohei: ["normal"]
+C9N-T04-sohei-normal exit=0 seconds=10.237
+FAMILY Q-T04: 1 invocation(s) ran; used 3,381.9 s of 9519 s; command exits: 0 x 1
+=== Q-T04 103/135 C9N-T04-sohei-hard (bound 34 s; remainder 6,437.1 s, needs 840.0 s): node tests/qualify.js --variant=sohei --level=hard --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-hard.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| sohei | hard | 40 | 40 | 100 % | 184 ms | 581 ms | 846 ms | 30.0 s | offered |
+
+sohei: ["hard"]
+C9N-T04-sohei-hard exit=0 seconds=3.455
+FAMILY Q-T04: 1 invocation(s) ran; used 3,385.4 s of 9519 s; command exits: 0 x 1
+=== Q-T04 104/135 C9N-T04-sohei-expert (bound 43 s; remainder 6,433.6 s, needs 840.0 s): node tests/qualify.js --variant=sohei --level=expert --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-expert.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| sohei | expert | 40 | 39 | 98 % | 413 ms | 5.08 s | 7.69 s | 30.0 s | offered |
+
+sohei: ["expert"]
+C9N-T04-sohei-expert exit=0 seconds=11.598
+FAMILY Q-T04: 1 invocation(s) ran; used 3,397.0 s of 9519 s; command exits: 0 x 1
+=== Q-T04 105/135 C9N-T04-sohei-master (bound 41 s; remainder 6,422.0 s, needs 840.0 s): node tests/qualify.js --variant=sohei --level=master --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-master.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| sohei | master | 40 | 40 | 100 % | 472 ms | 2.31 s | 3.61 s | 30.0 s | offered |
+
+sohei: ["master"]
+C9N-T04-sohei-master exit=0 seconds=8.57
+FAMILY Q-T04: 1 invocation(s) ran; used 3,405.6 s of 9519 s; command exits: 0 x 1
+=== Q-T04 106/135 C9N-T04-sohei-nightmare (bound 189 s; remainder 6,413.4 s, needs 840.0 s): node tests/qualify.js --variant=sohei --level=nightmare --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-nightmare.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| sohei | nightmare | 40 | 39 | 98 % | 7.27 s | 29.3 s | 36.6 s | 30.0 s | offered |
+
+sohei: ["nightmare"]
+C9N-T04-sohei-nightmare exit=0 seconds=124.68
+FAMILY Q-T04: 1 invocation(s) ran; used 3,530.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 107/135 C9N-T04-sohei-hell1 (bound 257 s; remainder 6,288.8 s, needs 840.0 s): node tests/qualify.js --variant=sohei --level=hell1 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-hell1.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| sohei | hell1 | 9 | 0 | 0 % | 64.7 s | 92.6 s | 92.6 s | 30.0 s | hidden (stopped: time) |
+
+sohei: []
+C9N-T04-sohei-hell1 exit=0 seconds=190.045
+FAMILY Q-T04: 1 invocation(s) ran; used 3,720.3 s of 9519 s; command exits: 0 x 1
+=== Q-T04 108/135 C9N-T04-sohei-hell2 (bound 111 s; remainder 6,098.7 s, needs 840.0 s): node tests/qualify.js --variant=sohei --level=hell2 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-hell2.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| sohei | hell2 | 40 | 40 | 100 % | 4.17 s | 15.3 s | 24.4 s | 30.0 s | offered |
+
+sohei: ["hell2"]
+C9N-T04-sohei-hell2 exit=0 seconds=58.443
+FAMILY Q-T04: 1 invocation(s) ran; used 3,778.7 s of 9519 s; command exits: 0 x 1
+=== Q-T04 109/135 C9N-T04-butterfly-veryEasy (bound 31 s; remainder 6,040.3 s, needs 840.0 s): node tests/qualify.js --variant=butterfly --level=veryEasy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-veryEasy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| butterfly | veryEasy | 40 | 40 | 100 % | 5 ms | 26 ms | 34 ms | 30.0 s | offered |
+
+butterfly: ["veryEasy"]
+C9N-T04-butterfly-veryEasy exit=0 seconds=0.684
+FAMILY Q-T04: 1 invocation(s) ran; used 3,779.4 s of 9519 s; command exits: 0 x 1
+=== Q-T04 110/135 C9N-T04-butterfly-easy (bound 36 s; remainder 6,039.6 s, needs 840.0 s): node tests/qualify.js --variant=butterfly --level=easy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-easy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| butterfly | easy | 15 | 1 | 7 % | 462 ms | 574 ms | 574 ms | 30.0 s | hidden (stopped: misses) |
+
+butterfly: []
+C9N-T04-butterfly-easy exit=0 seconds=2.573
+FAMILY Q-T04: 1 invocation(s) ran; used 3,782.0 s of 9519 s; command exits: 0 x 1
+=== Q-T04 111/135 C9N-T04-butterfly-normal (bound 34 s; remainder 6,037.0 s, needs 840.0 s): node tests/qualify.js --variant=butterfly --level=normal --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-normal.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| butterfly | normal | 40 | 40 | 100 % | 165 ms | 950 ms | 1.49 s | 30.0 s | offered |
+
+butterfly: ["normal"]
+C9N-T04-butterfly-normal exit=0 seconds=3.009
+FAMILY Q-T04: 1 invocation(s) ran; used 3,785.0 s of 9519 s; command exits: 0 x 1
+=== Q-T04 112/135 C9N-T04-butterfly-hard (bound 32 s; remainder 6,034.0 s, needs 840.0 s): node tests/qualify.js --variant=butterfly --level=hard --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-hard.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| butterfly | hard | 40 | 40 | 100 % | 110 ms | 280 ms | 491 ms | 30.0 s | offered |
+
+butterfly: ["hard"]
+C9N-T04-butterfly-hard exit=0 seconds=2.127
+FAMILY Q-T04: 1 invocation(s) ran; used 3,787.1 s of 9519 s; command exits: 0 x 1
+=== Q-T04 113/135 C9N-T04-butterfly-expert (bound 53 s; remainder 6,031.9 s, needs 840.0 s): node tests/qualify.js --variant=butterfly --level=expert --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-expert.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| butterfly | expert | 40 | 39 | 98 % | 479 ms | 4.85 s | 8.18 s | 30.0 s | offered |
+
+butterfly: ["expert"]
+C9N-T04-butterfly-expert exit=0 seconds=19.075
+FAMILY Q-T04: 1 invocation(s) ran; used 3,806.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 114/135 C9N-T04-butterfly-master (bound 36 s; remainder 6,012.8 s, needs 840.0 s): node tests/qualify.js --variant=butterfly --level=master --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-master.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| butterfly | master | 40 | 40 | 100 % | 271 ms | 770 ms | 824 ms | 30.0 s | offered |
+
+butterfly: ["master"]
+C9N-T04-butterfly-master exit=0 seconds=4.166
+FAMILY Q-T04: 1 invocation(s) ran; used 3,810.4 s of 9519 s; command exits: 0 x 1
+=== Q-T04 115/135 C9N-T04-butterfly-nightmare (bound 90 s; remainder 6,008.6 s, needs 840.0 s): node tests/qualify.js --variant=butterfly --level=nightmare --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-nightmare.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| butterfly | nightmare | 40 | 40 | 100 % | 2.87 s | 11.5 s | 14.6 s | 30.0 s | offered |
+
+butterfly: ["nightmare"]
+C9N-T04-butterfly-nightmare exit=0 seconds=41.745
+FAMILY Q-T04: 1 invocation(s) ran; used 3,852.1 s of 9519 s; command exits: 0 x 1
+=== Q-T04 116/135 C9N-T04-butterfly-hell1 (bound 254 s; remainder 5,966.9 s, needs 840.0 s): node tests/qualify.js --variant=butterfly --level=hell1 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-hell1.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| butterfly | hell1 | 9 | 0 | 0 % | 69.0 s | 74.9 s | 74.9 s | 30.0 s | hidden (stopped: time) |
+
+butterfly: []
+C9N-T04-butterfly-hell1 exit=0 seconds=203.299
+FAMILY Q-T04: 1 invocation(s) ran; used 4,055.4 s of 9519 s; command exits: 0 x 1
+=== Q-T04 117/135 C9N-T04-butterfly-hell2 (bound 98 s; remainder 5,763.6 s, needs 840.0 s): node tests/qualify.js --variant=butterfly --level=hell2 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-hell2.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| butterfly | hell2 | 40 | 40 | 100 % | 3.42 s | 11.0 s | 14.3 s | 30.0 s | offered |
+
+butterfly: ["hell2"]
+C9N-T04-butterfly-hell2 exit=0 seconds=51.499
+FAMILY Q-T04: 1 invocation(s) ran; used 4,106.9 s of 9519 s; command exits: 0 x 1
+=== Q-T04 118/135 C9N-T04-flower-veryEasy (bound 31 s; remainder 5,712.1 s, needs 840.0 s): node tests/qualify.js --variant=flower --level=veryEasy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-veryEasy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| flower | veryEasy | 40 | 40 | 100 % | 6 ms | 30 ms | 32 ms | 30.0 s | offered |
+
+flower: ["veryEasy"]
+C9N-T04-flower-veryEasy exit=0 seconds=0.731
+FAMILY Q-T04: 1 invocation(s) ran; used 4,107.6 s of 9519 s; command exits: 0 x 1
+=== Q-T04 119/135 C9N-T04-flower-easy (bound 35 s; remainder 5,711.4 s, needs 840.0 s): node tests/qualify.js --variant=flower --level=easy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-easy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| flower | easy | 14 | 0 | 0 % | 594 ms | 725 ms | 725 ms | 30.0 s | hidden (stopped: misses) |
+
+flower: []
+C9N-T04-flower-easy exit=0 seconds=3.152
+FAMILY Q-T04: 1 invocation(s) ran; used 4,110.8 s of 9519 s; command exits: 0 x 1
+=== Q-T04 120/135 C9N-T04-flower-normal (bound 36 s; remainder 5,708.2 s, needs 840.0 s): node tests/qualify.js --variant=flower --level=normal --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-normal.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| flower | normal | 40 | 40 | 100 % | 217 ms | 1.33 s | 2.59 s | 30.0 s | offered |
+
+flower: ["normal"]
+C9N-T04-flower-normal exit=0 seconds=5.707
+FAMILY Q-T04: 1 invocation(s) ran; used 4,116.5 s of 9519 s; command exits: 0 x 1
+=== Q-T04 121/135 C9N-T04-flower-hard (bound 37 s; remainder 5,702.5 s, needs 840.0 s): node tests/qualify.js --variant=flower --level=hard --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-hard.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| flower | hard | 40 | 40 | 100 % | 283 ms | 799 ms | 2.60 s | 30.0 s | offered |
+
+flower: ["hard"]
+C9N-T04-flower-hard exit=0 seconds=4.649
+FAMILY Q-T04: 1 invocation(s) ran; used 4,121.1 s of 9519 s; command exits: 0 x 1
+=== Q-T04 122/135 C9N-T04-flower-expert (bound 69 s; remainder 5,697.9 s, needs 840.0 s): node tests/qualify.js --variant=flower --level=expert --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-expert.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| flower | expert | 38 | 25 | 66 % | 3.05 s | 8.69 s | 8.78 s | 30.0 s | hidden (stopped: misses) |
+
+flower: []
+C9N-T04-flower-expert exit=0 seconds=36.132
+FAMILY Q-T04: 1 invocation(s) ran; used 4,157.3 s of 9519 s; command exits: 0 x 1
+=== Q-T04 123/135 C9N-T04-flower-master (bound 41 s; remainder 5,661.7 s, needs 840.0 s): node tests/qualify.js --variant=flower --level=master --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-master.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| flower | master | 40 | 40 | 100 % | 519 ms | 1.37 s | 1.45 s | 30.0 s | offered |
+
+flower: ["master"]
+C9N-T04-flower-master exit=0 seconds=7.24
+FAMILY Q-T04: 1 invocation(s) ran; used 4,164.5 s of 9519 s; command exits: 0 x 1
+=== Q-T04 124/135 C9N-T04-flower-nightmare (bound 260 s; remainder 5,654.5 s, needs 840.0 s): node tests/qualify.js --variant=flower --level=nightmare --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-nightmare.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| flower | nightmare | 65 | 54 | 83 % | 6.96 s | 22.7 s | 27.8 s | 30.0 s | hidden (stopped: misses) |
+
+flower: []
+C9N-T04-flower-nightmare exit=0 seconds=325.012
+FAMILY Q-T04: 1 invocation(s) ran; used 4,489.5 s of 9519 s; command exits: 0 x 1
+=== Q-T04 125/135 C9N-T04-flower-hell1 (bound 210 s; remainder 5,329.5 s, needs 840.0 s): node tests/qualify.js --variant=flower --level=hell1 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-hell1.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| flower | hell1 | 9 | 0 | 0 % | 50.9 s | 61.3 s | 61.3 s | 30.0 s | hidden (stopped: time) |
+
+flower: []
+C9N-T04-flower-hell1 exit=0 seconds=131.627
+FAMILY Q-T04: 1 invocation(s) ran; used 4,621.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 126/135 C9N-T04-flower-hell2 (bound 77 s; remainder 5,197.8 s, needs 840.0 s): node tests/qualify.js --variant=flower --level=hell2 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-hell2.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| flower | hell2 | 40 | 40 | 100 % | 1.26 s | 9.44 s | 13.8 s | 30.0 s | offered |
+
+flower: ["hell2"]
+C9N-T04-flower-hell2 exit=0 seconds=34.399
+FAMILY Q-T04: 1 invocation(s) ran; used 4,655.6 s of 9519 s; command exits: 0 x 1
+=== Q-T04 127/135 C9N-T04-wordoku-veryEasy (bound 31 s; remainder 5,163.4 s, needs 840.0 s): node tests/qualify.js --variant=wordoku --level=veryEasy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-veryEasy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| wordoku | veryEasy | 40 | 40 | 100 % | 4 ms | 19 ms | 20 ms | 10.0 s | offered |
+
+wordoku: ["veryEasy"]
+C9N-T04-wordoku-veryEasy exit=0 seconds=0.723
+FAMILY Q-T04: 1 invocation(s) ran; used 4,656.3 s of 9519 s; command exits: 0 x 1
+=== Q-T04 128/135 C9N-T04-wordoku-easy (bound 36 s; remainder 5,162.7 s, needs 840.0 s): node tests/qualify.js --variant=wordoku --level=easy --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-easy.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| wordoku | easy | 40 | 40 | 100 % | 70 ms | 712 ms | 1.26 s | 10.0 s | offered |
+
+wordoku: ["easy"]
+C9N-T04-wordoku-easy exit=0 seconds=3.335
+FAMILY Q-T04: 1 invocation(s) ran; used 4,659.6 s of 9519 s; command exits: 0 x 1
+=== Q-T04 129/135 C9N-T04-wordoku-normal (bound 38 s; remainder 5,159.4 s, needs 840.0 s): node tests/qualify.js --variant=wordoku --level=normal --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-normal.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| wordoku | normal | 40 | 40 | 100 % | 79 ms | 946 ms | 1.23 s | 10.0 s | offered |
+
+wordoku: ["normal"]
+C9N-T04-wordoku-normal exit=0 seconds=4.331
+FAMILY Q-T04: 1 invocation(s) ran; used 4,663.9 s of 9519 s; command exits: 0 x 1
+=== Q-T04 130/135 C9N-T04-wordoku-hard (bound 32 s; remainder 5,155.1 s, needs 840.0 s): node tests/qualify.js --variant=wordoku --level=hard --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-hard.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| wordoku | hard | 40 | 40 | 100 % | 38 ms | 283 ms | 490 ms | 10.0 s | offered |
+
+wordoku: ["hard"]
+C9N-T04-wordoku-hard exit=0 seconds=1.563
+FAMILY Q-T04: 1 invocation(s) ran; used 4,665.5 s of 9519 s; command exits: 0 x 1
+=== Q-T04 131/135 C9N-T04-wordoku-expert (bound 33 s; remainder 5,153.5 s, needs 840.0 s): node tests/qualify.js --variant=wordoku --level=expert --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-expert.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| wordoku | expert | 40 | 40 | 100 % | 96 ms | 495 ms | 715 ms | 10.0 s | offered |
+
+wordoku: ["expert"]
+C9N-T04-wordoku-expert exit=0 seconds=2.632
+FAMILY Q-T04: 1 invocation(s) ran; used 4,668.1 s of 9519 s; command exits: 0 x 1
+=== Q-T04 132/135 C9N-T04-wordoku-master (bound 32 s; remainder 5,150.9 s, needs 840.0 s): node tests/qualify.js --variant=wordoku --level=master --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-master.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| wordoku | master | 40 | 40 | 100 % | 89 ms | 289 ms | 369 ms | 10.0 s | offered |
+
+wordoku: ["master"]
+C9N-T04-wordoku-master exit=0 seconds=2.067
+FAMILY Q-T04: 1 invocation(s) ran; used 4,670.2 s of 9519 s; command exits: 0 x 1
+=== Q-T04 133/135 C9N-T04-wordoku-nightmare (bound 38 s; remainder 5,148.8 s, needs 840.0 s): node tests/qualify.js --variant=wordoku --level=nightmare --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-nightmare.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| wordoku | nightmare | 40 | 40 | 100 % | 387 ms | 917 ms | 3.44 s | 10.0 s | offered |
+
+wordoku: ["nightmare"]
+C9N-T04-wordoku-nightmare exit=0 seconds=5.69
+FAMILY Q-T04: 1 invocation(s) ran; used 4,675.9 s of 9519 s; command exits: 0 x 1
+=== Q-T04 134/135 C9N-T04-wordoku-hell1 (bound 84 s; remainder 5,143.1 s, needs 840.0 s): node tests/qualify.js --variant=wordoku --level=hell1 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-hell1.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| wordoku | hell1 | 14 | 0 | 0 % | 9.69 s | 13.6 s | 13.6 s | 10.0 s | hidden (stopped: misses) |
+
+wordoku: []
+C9N-T04-wordoku-hell1 exit=0 seconds=37.665
+FAMILY Q-T04: 1 invocation(s) ran; used 4,713.6 s of 9519 s; command exits: 0 x 1
+=== Q-T04 135/135 C9N-T04-wordoku-hell2 (bound 85 s; remainder 5,105.4 s, needs 840.0 s): node tests/qualify.js --variant=wordoku --level=hell2 --jobs=4 --quiet --json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-hell2.json
+
+| variant | level | n | hits | rate | p50 | p95 | max | budget | verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| wordoku | hell2 | 14 | 1 | 7 % | 9.98 s | 13.5 s | 13.5 s | 10.0 s | hidden (stopped: time) |
+
+wordoku: []
+C9N-T04-wordoku-hell2 exit=0 seconds=41.823
+FAMILY Q-T04: 1 invocation(s) ran; used 4,755.4 s of 9519 s; command exits: 0 x 1

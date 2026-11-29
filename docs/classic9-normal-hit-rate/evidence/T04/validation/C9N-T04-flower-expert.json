@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 122,
+ "label": "C9N-T04-flower-expert",
+ "cell": "flower/expert",
+ "shard": "docs/classic9-normal-hit-rate/evidence/T04/cells/flower-expert.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "6ecac0da89dfd593",
+ "summary": {
+  "n": 38,
+  "hits": 25,
+  "rate": 0.6578947368421053,
+  "p50": 3045.1427,
+  "p95": 8693.221,
+  "max": 8778.428,
+  "verdict": "hidden",
+  "stopped": "misses",
+  "errors": 0,
+  "approximate": 13,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

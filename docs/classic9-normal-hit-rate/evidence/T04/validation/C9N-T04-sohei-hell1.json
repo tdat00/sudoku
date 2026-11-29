@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 107,
+ "label": "C9N-T04-sohei-hell1",
+ "cell": "sohei/hell1",
+ "shard": "docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-hell1.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "6ecac0da89dfd593",
+ "summary": {
+  "n": 9,
+  "hits": 0,
+  "rate": 0,
+  "p50": 64706.642,
+  "p95": 92569.8586,
+  "max": 92569.8586,
+  "verdict": "hidden",
+  "stopped": "time",
+  "errors": 0,
+  "approximate": 9,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}
