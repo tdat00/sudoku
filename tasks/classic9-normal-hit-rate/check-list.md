@@ -270,7 +270,9 @@ Every task writes its evidence under `docs/classic9-normal-hit-rate/evidence/<ID
 the task entry of 4.3), `runs.txt` (the runner's lines), the console files of its families, the outputs of its gates
 (redirect a console-only gate with `*> <file>.txt` and then `NORM` it), and `report.md` (the final report, which
 cites `entry.txt`). Never alter an unrelated file because `FMT` reports it: a format problem outside the task's own
-files is a `QUESTION:`.
+files is a `QUESTION:`. An evidence file is never empty: a check whose result is "nothing" (an empty diff, no
+problem) writes an explicit line instead, for example `diff lines: 0`, because `FMT` refuses an empty file
+(`O/pack-tools/check-format.cjs:85-86`; ruling T04-R1).
 
 ### 4.7 The pack author's tools (read-only for the developer)
 

@@ -55,14 +55,23 @@ the task until the owner decides (plan B3); a hidden cell that now qualifies is 
    ```powershell
    $ErrorActionPreference = 'Stop'
    Set-Location Q:\git\sudoku
+   $ev = 'docs\classic9-normal-hit-rate\evidence\T04'
    $t02b = @(git --no-pager log --format=%H --grep="^classic9-normal-hit-rate T02b:" 009920c3..HEAD)
    if ($t02b.Count -ne 1) { throw "QUESTION: $($t02b.Count) commits of T02b" }
-   git --no-pager diff --stat $t02b[0] HEAD -- core generator/js generator/tests/qualify.js `
-     generator/tests/fixtures/qualification-records.js *> docs\classic9-normal-hit-rate\evidence\T04\identity.txt
+   $entry = (Get-Content "$ev\entry.txt" -Raw).Trim()
+   $paths = @('core', 'generator/js', 'generator/tests/qualify.js', 'generator/tests/fixtures/qualification-records.js')
+   $diff = @(git --no-pager diff --stat $t02b[0] $entry -- $paths)
+   if ($LASTEXITCODE -ne 0) { throw "QUESTION: git diff exit $LASTEXITCODE" }
+   @("source identity: git --no-pager diff --stat $($t02b[0]) $entry -- $($paths -join ' ')") + $diff +
+     @("diff lines: $($diff.Count)") | Set-Content -Encoding utf8NoBOM "$ev\identity.txt"
+   Get-Content "$ev\identity.txt"
    ```
 
-   Expected: an empty `identity.txt` (the qualified source is the one T03 validated). A non-empty diff is a
-   `QUESTION:`.
+   Expected: no throw; `identity.txt` holds exactly two lines, `source identity: git --no-pager diff --stat <the T02b
+   commit> <the entry commit of entry.txt> -- core generator/js generator/tests/qualify.js
+   generator/tests/fixtures/qualification-records.js` and `diff lines: 0` (the qualified source is the one T03
+   validated). A `diff lines:` value other than 0 is a `QUESTION:`. The record is never empty: `FMT` refuses an empty
+   file (check-list 4.6; ruling T04-R1, `ruling-T04-1.md`).
 3. **The 135 cells, one at a time, each validated before the next.** Drive the same `Q-T04` invocations (locked, in
    `M`, pooled) with the runner's `-From n -To n`, and after each cell its correctness gate
    `check-qualification-cell.cjs` (file-only, check-list 4.4 and 4.7, PA-15). These are the same 135 invocations, not a
@@ -204,7 +213,7 @@ None in this task: T05 cites the record in the closure. Publication of a changed
 
 | Command | Where | Expected | Time limit |
 |---|---|---|---|
-| the identity diff of step 2 | `Q:\git\sudoku` | empty `identity.txt` | 1 min |
+| the identity diff of step 2 | `Q:\git\sudoku` | no throw; `identity.txt`: two lines, the second `diff lines: 0` | 1 min |
 | the loop of step 3: `Q-T04` one cell at a time, each with its gate | `Q:\git\sudoku` | `QUALIFICATION LOOP COMPLETE`; 135 lines `runner=0 gate=0` in `loop.txt` | pool bound 9,819 s with the merge |
 | family `Q-T04-merge` (step 5) | `Q:\git\sudoku` | exit 0; the merge line; no `CORRECTNESS` line | bound 300 s |
 | the merged-record gate of step 6 | `Q:\git\sudoku` | `merged record: 135 cells, totals.invalid 0, problems 0` | 1 min |
@@ -213,7 +222,7 @@ None in this task: T05 cites the record in the closure. Publication of a changed
 
 ## Stop points and questions
 
-- Stop with a `QUESTION:` when the identity diff is not empty (step 2), the loop prints `STOP` (SP-1: a runner stop,
+- Stop with a `QUESTION:` when step 2 throws or `identity.txt` does not end with `diff lines: 0`, the loop prints `STOP` (SP-1: a runner stop,
   an integrity, correctness or unexpected-error result of a cell gate; nothing more runs), the merge stops or prints a
   `CORRECTNESS` line, the merged-record gate finds a problem, or the verdict script throws.
 - SP-2: any `LOST` verdict goes to the owner (plan B3); the task waits for the decision.
