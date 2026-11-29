@@ -1,0 +1,25 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "SELF",
+ "index": 14,
+ "label": "C9N-T03-killer-cv6",
+ "results": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-14.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/lists/C9N-T03-killer-cv6.json",
+ "timeFactor": 2,
+ "tests": 1,
+ "integrity": [],
+ "failures": [
+  {
+   "cls": "contract",
+   "blocking": true,
+   "sav14": false,
+   "fullName": "killer > killer: generated puzzles (20 per level, 8 from expert on), CV3 - CV6 and invariants I1 - I7 > CV6: the 95th percentile of the generation time stays inside the killer row of design.md 9.1",
+   "error": "Error",
+   "message": "expected 3 to have length 4",
+   "numbers": null
+  }
+ ],
+ "status": "blocking",
+ "exit": 1
+}

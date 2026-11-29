@@ -1,0 +1,4 @@
+=== MANUAL-T03 1/2 SIM-MAN-1 (bound 30 s; remainder 60.0 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/markers/SIM-MAN-1.txt --copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/fixtures/contract.json --results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/res/SIM-MAN-1.json
+fake-child : sleeping 0 ms, then exit 0
+SIM-MAN-1 exit=0 seconds=0.084
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 0.1 s of 60 s; command exits: 0 x 1

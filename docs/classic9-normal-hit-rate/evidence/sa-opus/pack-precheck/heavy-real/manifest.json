@@ -1,0 +1,53 @@
+{
+  "families": [
+    {
+      "id": "REAL",
+      "invocations": [
+        {
+          "label": "C9N-T03-GD-rest-01",
+          "boundSeconds": 31,
+          "argv": [
+            "tests/node-runner.js",
+            "--suite=difficulty",
+            "--filter=difficulty > difficulty: levels >",
+            "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-real/GD-rest-01.json"
+          ],
+          "exitCodes": [
+            0,
+            1
+          ]
+        },
+        {
+          "label": "C9N-T03-killer-veryEasy",
+          "boundSeconds": 31,
+          "argv": [
+            "tests/node-runner.js",
+            "--suite=killer",
+            "--filter=> veryEasy: 20 puzzles >",
+            "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-real/killer-veryEasy.json"
+          ],
+          "exitCodes": [
+            0,
+            1
+          ]
+        },
+        {
+          "label": "C9N-T03-variants-classic6",
+          "boundSeconds": 32,
+          "argv": [
+            "tests/node-runner.js",
+            "--suite=variants",
+            "--filter=> variants: classic6 >",
+            "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-real/classic6.json"
+          ],
+          "exitCodes": [
+            0,
+            1
+          ]
+        }
+      ],
+      "cwd": "generator",
+      "locked": true
+    }
+  ]
+}

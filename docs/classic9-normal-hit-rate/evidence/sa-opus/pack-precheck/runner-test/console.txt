@@ -1,0 +1,16 @@
+=== T-LOCK 1/2 S-AV14-opus-runner-a (bound 31 s; remainder 62.0 s, needs 31.0 s): node -e "console.log('child a')"
+=== T-LOCK 2/2 S-AV14-opus-runner-b (bound 31 s; remainder 62.0 s, needs 31.0 s): node -e process.exit(1)
+FAMILY T-LOCK: 2 invocation(s) planned (dry run); used 0.0 s of 62 s
+=== T-LOCK 1/2 S-AV14-opus-runner-a (bound 31 s; remainder 62.0 s, needs 31.0 s): node -e "console.log('child a')"
+child a
+S-AV14-opus-runner-a exit=0 seconds=0.072
+=== T-LOCK 2/2 S-AV14-opus-runner-b (bound 31 s; remainder 61.9 s, needs 31.0 s): node -e process.exit(1)
+S-AV14-opus-runner-b exit=1 seconds=0.063
+FAMILY T-LOCK: 2 invocation(s) ran; used 0.1 s of 62 s
+STOP T-LOCK invocation 1 (S-AV14-opus-runner-a) ran already
+=== T-FILE 1/1 S-AV14-opus-runner-f (bound 10 s; remainder 10.0 s, needs 10.0 s): node -e console.log(process.cwd())
+Q:\git\sudoku\generator
+S-AV14-opus-runner-f exit=0 seconds=0.073 (file-only)
+FAMILY T-FILE: 1 invocation(s) ran; used 0.1 s of 10 s
+=== T-POOL 1/1 S-AV14-opus-runner-p (bound 31 s; remainder 500.0 s, needs 550.0 s): node -e 1
+STOP S-AV14-opus-runner-p is not admitted: remainder 500 s < 550 s

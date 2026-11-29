@@ -1,0 +1,17 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "SELF",
+ "index": 27,
+ "label": "EMPTY-LIST",
+ "results": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-27.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/lists/EMPTY-LIST.json",
+ "timeFactor": 2,
+ "tests": 0,
+ "integrity": [
+  "the inventory lists no tests"
+ ],
+ "failures": [],
+ "status": "blocking",
+ "exit": 1
+}

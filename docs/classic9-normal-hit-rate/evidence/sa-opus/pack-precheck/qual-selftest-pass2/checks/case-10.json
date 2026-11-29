@@ -1,0 +1,20 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 10,
+ "label": "C9N-T04-classic9-normal",
+ "cell": "classic9/normal",
+ "shard": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/qual-selftest-pass2/cells/case-10.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": null,
+ "summary": null,
+ "errors": {},
+ "integrity": [
+  "no shard docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/qual-selftest-pass2/cells/case-10.json"
+ ],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "blocking",
+ "exit": 1
+}

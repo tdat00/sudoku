@@ -1,0 +1,5 @@
+SIM-GD-1 exit=0 seconds=0.08
+SIM-GD-2 exit=0 seconds=0.08
+SIM-MAN-1 exit=0 seconds=0.079
+SIM-MAN-2 exit=0 seconds=0.077
+SIM-VAR-1 exit=0 seconds=0.082

@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 75,
+ "label": "C9N-T04-killer-normal",
+ "cell": "killer/normal",
+ "shard": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/killer-normal.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "4400c6feff29f8f7",
+ "summary": {
+  "n": 40,
+  "hits": 38,
+  "rate": 0.95,
+  "p50": 462.7689,
+  "p95": 2205.5022,
+  "max": 2886.8504,
+  "verdict": "offered",
+  "stopped": null,
+  "errors": 0,
+  "approximate": 2,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

@@ -1,0 +1,19 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "SELF",
+ "index": 7,
+ "label": "C9N-T03-GD-normal",
+ "results": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-7.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/lists/C9N-T03-GD-normal.json",
+ "timeFactor": 2,
+ "tests": 9,
+ "integrity": [
+  "test difficulty#82 appears twice",
+  "test name appears twice: difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal > hits the requested level in at least 90 % of the puzzles",
+  "the selection counts 8 tests, the record has 9"
+ ],
+ "failures": [],
+ "status": "blocking",
+ "exit": 1
+}

@@ -1,0 +1,190 @@
+{
+ "patch": "netSwap",
+ "sourceHash": "7f7cfcacf4af2749982883e5217c73e24d0d7b3abab6b3ce976908c147404c6e",
+ "scenarios": [
+  {
+   "name": "p4c-floor29-a400",
+   "digFloor": 29,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 20000,
+    "minClues": 29
+   },
+   "allowance": 400,
+   "minClues": 29,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 30,
+    "centre": false,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "fe08fe2a13eda2e7"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 78,
+    "proposals": 20000,
+    "firstShallowAt": 0,
+    "shallowRatings": 78,
+    "shallowLimit": 400,
+    "capHit": "proposals"
+   },
+   "ratedCount": 78,
+   "tally": {
+    "addition:32": 25,
+    "swap-crossing:30": 52,
+    "addition:31": 1
+   },
+   "swapsRated": 52,
+   "crossingSwapsRated": 52,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "checked29": 14,
+   "checked29p4c": 14,
+   "additionsRated": 26,
+   "nonCrossingMovesRated": 0,
+   "legacyLowRated": 0,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "p4c-floor30-a400",
+   "digFloor": 29,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 20000,
+    "minClues": 30
+   },
+   "allowance": 400,
+   "minClues": 30,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 30,
+    "centre": false,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "fe08fe2a13eda2e7"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 78,
+    "proposals": 20000,
+    "firstShallowAt": 0,
+    "shallowRatings": 78,
+    "shallowLimit": 400,
+    "capHit": "proposals"
+   },
+   "ratedCount": 78,
+   "tally": {
+    "addition:32": 25,
+    "swap-crossing:30": 52,
+    "addition:31": 1
+   },
+   "swapsRated": 52,
+   "crossingSwapsRated": 52,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "checked29": 0,
+   "checked29p4c": 0,
+   "additionsRated": 26,
+   "nonCrossingMovesRated": 0,
+   "legacyLowRated": 0,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "p4c-floor29-a40",
+   "digFloor": 29,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 4000,
+    "minClues": 29
+   },
+   "allowance": 40,
+   "minClues": 29,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 30,
+    "centre": false,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "fe08fe2a13eda2e7"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 40,
+    "proposals": 285,
+    "firstShallowAt": 0,
+    "shallowRatings": 40,
+    "shallowLimit": 40,
+    "capHit": "shallow"
+   },
+   "ratedCount": 40,
+   "tally": {
+    "addition:32": 21,
+    "swap-crossing:30": 18,
+    "addition:31": 1
+   },
+   "swapsRated": 18,
+   "crossingSwapsRated": 18,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "checked29": 7,
+   "checked29p4c": 7,
+   "additionsRated": 22,
+   "nonCrossingMovesRated": 0,
+   "legacyLowRated": 0,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "p4c-floor30-a40",
+   "digFloor": 29,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 4000,
+    "minClues": 30
+   },
+   "allowance": 40,
+   "minClues": 30,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 30,
+    "centre": false,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "fe08fe2a13eda2e7"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 40,
+    "proposals": 285,
+    "firstShallowAt": 0,
+    "shallowRatings": 40,
+    "shallowLimit": 40,
+    "capHit": "shallow"
+   },
+   "ratedCount": 40,
+   "tally": {
+    "addition:32": 21,
+    "swap-crossing:30": 18,
+    "addition:31": 1
+   },
+   "swapsRated": 18,
+   "crossingSwapsRated": 18,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "checked29": 0,
+   "checked29p4c": 0,
+   "additionsRated": 22,
+   "nonCrossingMovesRated": 0,
+   "legacyLowRated": 0,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  }
+ ]
+}

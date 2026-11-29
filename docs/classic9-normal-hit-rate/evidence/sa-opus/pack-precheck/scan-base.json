@@ -1,0 +1,634 @@
+{
+ "patch": "none",
+ "sourceHash": "7f7cfcacf4af2749982883e5217c73e24d0d7b3abab6b3ce976908c147404c6e",
+ "scenarios": [
+  {
+   "name": "base-dig24",
+   "digFloor": 24,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 29,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 29,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "8d2960179cf9e24b"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 26,
+    "proposals": 4000,
+    "firstShallowAt": 0,
+    "shallowRatings": 26,
+    "shallowLimit": 40,
+    "capHit": "proposals"
+   },
+   "ratedCount": 26,
+   "tally": {
+    "addition:31": 26
+   },
+   "swapsRated": 0,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 26,
+   "nonCrossingMovesRated": 0,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "base-dig25",
+   "digFloor": 25,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 29,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 29,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "8d2960179cf9e24b"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 26,
+    "proposals": 4000,
+    "firstShallowAt": 0,
+    "shallowRatings": 26,
+    "shallowLimit": 40,
+    "capHit": "proposals"
+   },
+   "ratedCount": 26,
+   "tally": {
+    "addition:31": 26
+   },
+   "swapsRated": 0,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 26,
+   "nonCrossingMovesRated": 0,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "base-dig26",
+   "digFloor": 26,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 29,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 29,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "8d2960179cf9e24b"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 26,
+    "proposals": 4000,
+    "firstShallowAt": 0,
+    "shallowRatings": 26,
+    "shallowLimit": 40,
+    "capHit": "proposals"
+   },
+   "ratedCount": 26,
+   "tally": {
+    "addition:31": 26
+   },
+   "swapsRated": 0,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 26,
+   "nonCrossingMovesRated": 0,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "base-dig27",
+   "digFloor": 27,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 29,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 29,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "8d2960179cf9e24b"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 26,
+    "proposals": 4000,
+    "firstShallowAt": 0,
+    "shallowRatings": 26,
+    "shallowLimit": 40,
+    "capHit": "proposals"
+   },
+   "ratedCount": 26,
+   "tally": {
+    "addition:31": 26
+   },
+   "swapsRated": 0,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 26,
+   "nonCrossingMovesRated": 0,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "base-dig28",
+   "digFloor": 28,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 29,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 29,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "8d2960179cf9e24b"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 26,
+    "proposals": 4000,
+    "firstShallowAt": 0,
+    "shallowRatings": 26,
+    "shallowLimit": 40,
+    "capHit": "proposals"
+   },
+   "ratedCount": 26,
+   "tally": {
+    "addition:31": 26
+   },
+   "swapsRated": 0,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 26,
+   "nonCrossingMovesRated": 0,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "base-dig29",
+   "digFloor": 29,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 29,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 29,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "8d2960179cf9e24b"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 26,
+    "proposals": 4000,
+    "firstShallowAt": 0,
+    "shallowRatings": 26,
+    "shallowLimit": 40,
+    "capHit": "proposals"
+   },
+   "ratedCount": 26,
+   "tally": {
+    "addition:31": 26
+   },
+   "swapsRated": 0,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 26,
+   "nonCrossingMovesRated": 0,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "base-dig30",
+   "digFloor": 30,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 29,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 31,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "8ae509e4ed07cf7e"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 40,
+    "proposals": 199,
+    "firstShallowAt": 0,
+    "shallowRatings": 40,
+    "shallowLimit": 40,
+    "capHit": "shallow"
+   },
+   "ratedCount": 40,
+   "tally": {
+    "swap:31": 23,
+    "addition:33": 16,
+    "removal:29": 1
+   },
+   "swapsRated": 23,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 16,
+   "nonCrossingMovesRated": 24,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "base-dig31",
+   "digFloor": 31,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 29,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 31,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "8ae509e4ed07cf7e"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 40,
+    "proposals": 199,
+    "firstShallowAt": 0,
+    "shallowRatings": 40,
+    "shallowLimit": 40,
+    "capHit": "shallow"
+   },
+   "ratedCount": 40,
+   "tally": {
+    "swap:31": 23,
+    "addition:33": 16,
+    "removal:29": 1
+   },
+   "swapsRated": 23,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 16,
+   "nonCrossingMovesRated": 24,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "base-dig32",
+   "digFloor": 32,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 29,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 33,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "124a6a76d3c57fd3"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 40,
+    "proposals": 143,
+    "firstShallowAt": 0,
+    "shallowRatings": 40,
+    "shallowLimit": 40,
+    "capHit": "shallow"
+   },
+   "ratedCount": 40,
+   "tally": {
+    "addition:35": 9,
+    "swap:33": 28,
+    "removal:31": 3
+   },
+   "swapsRated": 28,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 9,
+   "nonCrossingMovesRated": 31,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "base-dig33",
+   "digFloor": 33,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 29,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 33,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "124a6a76d3c57fd3"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 40,
+    "proposals": 143,
+    "firstShallowAt": 0,
+    "shallowRatings": 40,
+    "shallowLimit": 40,
+    "capHit": "shallow"
+   },
+   "ratedCount": 40,
+   "tally": {
+    "addition:35": 9,
+    "swap:33": 28,
+    "removal:31": 3
+   },
+   "swapsRated": 28,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 9,
+   "nonCrossingMovesRated": 31,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "base-dig34",
+   "digFloor": 34,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 29,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 35,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "66186b73c4e9566b"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 40,
+    "proposals": 96,
+    "firstShallowAt": 0,
+    "shallowRatings": 40,
+    "shallowLimit": 40,
+    "capHit": "shallow"
+   },
+   "ratedCount": 40,
+   "tally": {
+    "removal:33": 7,
+    "swap:35": 26,
+    "addition:37": 7
+   },
+   "swapsRated": 26,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 7,
+   "nonCrossingMovesRated": 33,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "units1-dig29",
+   "digFloor": 29,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 20000,
+    "minClues": 0,
+    "minCluesPerUnit": 1
+   },
+   "allowance": 400,
+   "minClues": 0,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 29,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "8d2960179cf9e24b"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 67,
+    "proposals": 20000,
+    "firstShallowAt": 0,
+    "shallowRatings": 67,
+    "shallowLimit": 400,
+    "capHit": "proposals"
+   },
+   "ratedCount": 67,
+   "tally": {
+    "swap:29": 41,
+    "addition:31": 26
+   },
+   "swapsRated": 41,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 26,
+   "nonCrossingMovesRated": 41,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "units2-dig29",
+   "digFloor": 29,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 20000,
+    "minClues": 0,
+    "minCluesPerUnit": 2
+   },
+   "allowance": 400,
+   "minClues": 0,
+   "minPerUnit": 2,
+   "base": {
+    "clues": 29,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 1,
+    "digest": "8d2960179cf9e24b"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 59,
+    "proposals": 20000,
+    "firstShallowAt": 0,
+    "shallowRatings": 59,
+    "shallowLimit": 400,
+    "capHit": "proposals"
+   },
+   "ratedCount": 59,
+   "tally": {
+    "swap:29:unitLow": 26,
+    "addition:31:unitLow": 22,
+    "addition:31": 4,
+    "swap:29": 7
+   },
+   "swapsRated": 33,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 26,
+   "nonCrossingMovesRated": 33,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "units1-dig31",
+   "digFloor": 31,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 20000,
+    "minClues": 0,
+    "minCluesPerUnit": 1
+   },
+   "allowance": 400,
+   "minClues": 0,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 31,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "8ae509e4ed07cf7e"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 124,
+    "proposals": 20000,
+    "firstShallowAt": 0,
+    "shallowRatings": 124,
+    "shallowLimit": 400,
+    "capHit": "proposals"
+   },
+   "ratedCount": 124,
+   "tally": {
+    "swap:31": 98,
+    "addition:33": 25,
+    "removal:29": 1
+   },
+   "swapsRated": 98,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 25,
+   "nonCrossingMovesRated": 99,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "units2-dig31",
+   "digFloor": 31,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 20000,
+    "minClues": 0,
+    "minCluesPerUnit": 2
+   },
+   "allowance": 400,
+   "minClues": 0,
+   "minPerUnit": 2,
+   "base": {
+    "clues": 31,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 1,
+    "digest": "8ae509e4ed07cf7e"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 104,
+    "proposals": 20000,
+    "firstShallowAt": 0,
+    "shallowRatings": 104,
+    "shallowLimit": 400,
+    "capHit": "proposals"
+   },
+   "ratedCount": 104,
+   "tally": {
+    "swap:31:unitLow": 64,
+    "addition:33:unitLow": 21,
+    "swap:31": 14,
+    "removal:29:unitLow": 1,
+    "addition:33": 4
+   },
+   "swapsRated": 78,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 25,
+   "nonCrossingMovesRated": 79,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  }
+ ]
+}

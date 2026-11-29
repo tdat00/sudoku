@@ -1,0 +1,44 @@
+task blocks: loop 24 lines, merged gate 25 lines, verdicts 26 lines
+=== scenario complete
+--- the loop block's output (exit 0)
+QUALIFICATION LOOP COMPLETE
+--- loop.txt
+Q-T04 1 C9N-T04-classic9-normal-classic9-normal runner=0 gate=0 QUALIFICATION classic9/normal: ok (offered, 36/40)
+Q-T04 2 C9N-T04-mega16-hell1-mega16-hell1 runner=0 gate=0 QUALIFICATION mega16/hell1: ok (hidden, 0/9, stopped time; bounded misses: budget.exceeded 9)
+Q-T04 3 C9N-T04-classic9-easy-classic9-easy runner=0 gate=0 QUALIFICATION classic9/easy: ok (offered, 40/40)
+commands started: C9N-T04-classic9-easy-classic9-easy.txt, C9N-T04-classic9-normal-classic9-normal.txt, C9N-T04-mega16-hell1-mega16-hell1.txt
+=== scenario stop
+--- the loop block's output (exit 0)
+STOP gate exit 1 at Q-T04 3 (C9N-T04-classic9-normal-classic9-normal-invalid): QUALIFICATION classic9/normal: BLOCKING (0 integrity, 1 correctness, 0 unexpected error(s); request #13 (seed 3579566116): valid is false)
+--- loop.txt
+Q-T04 1 C9N-T04-classic9-normal-classic9-normal runner=0 gate=0 QUALIFICATION classic9/normal: ok (offered, 36/40)
+Q-T04 2 C9N-T04-mega16-hell1-mega16-hell1 runner=0 gate=0 QUALIFICATION mega16/hell1: ok (hidden, 0/9, stopped time; bounded misses: budget.exceeded 9)
+Q-T04 3 C9N-T04-classic9-normal-classic9-normal-invalid runner=0 gate=1 QUALIFICATION classic9/normal: BLOCKING (0 integrity, 1 correctness, 0 unexpected error(s); request #13 (seed 3579566116): valid is false)
+STOP gate exit 1 at Q-T04 3 (C9N-T04-classic9-normal-classic9-normal-invalid): QUALIFICATION classic9/normal: BLOCKING (0 integrity, 1 correctness, 0 unexpected error(s); request #13 (seed 3579566116): valid is false)
+commands started: C9N-T04-classic9-normal-classic9-normal-invalid.txt, C9N-T04-classic9-normal-classic9-normal.txt, C9N-T04-mega16-hell1-mega16-hell1.txt
+=== merged record: good
+--- step 6 output (exit 0)
+merged record: 135 cells, totals.invalid 0, problems 0
+--- step 7 output (exit 0)
+cells 135; offered 85 -> 85; lost 0; gained 0
+=== merged record: invalid
+--- step 6 output (exit 0)
+merged record: 135 cells, totals.invalid 0, problems 1
+--- step 7 output (exit 0)
+cells 135; offered 85 -> 85; lost 0; gained 0
+=== merged record: short
+--- step 6 output (exit 0)
+merged record: 134 cells, totals.invalid 0, problems 0
+--- step 7 output (exit 1)
+[31;1m[0m[36;1m[36;1m  11 | [0m   [36;1mthrow 'QUESTION: qualification key coverage differs'[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mQUESTION: qualification key coverage differs[0m
+--- observations
+files outside the simulation folder: none
+the three merged-record copies deleted: True
+loop complete: True (QUALIFICATION LOOP COMPLETE; 3 cells, each runner=0 gate=0)
+loop stop: True (STOP at cell 3, the invalid puzzle under its offered verdict; cell 4 never started)
+merged good: True (135 cells, totals.invalid 0, problems 0; 135 same; cells 135; offered 85 -> 85)
+merged invalid: True (the invalid returned puzzle is a problem although the record's totals.invalid is 0)
+merged short: True (134 cells: the key coverage throws before verdicts.txt is written)
+LOOP SIMULATION PASS

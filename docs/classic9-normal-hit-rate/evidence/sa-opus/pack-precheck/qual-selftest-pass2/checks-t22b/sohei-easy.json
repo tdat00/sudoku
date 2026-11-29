@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 101,
+ "label": "C9N-T04-sohei-easy",
+ "cell": "sohei/easy",
+ "shard": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/sohei-easy.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "4400c6feff29f8f7",
+ "summary": {
+  "n": 18,
+  "hits": 4,
+  "rate": 0.2222222222222222,
+  "p50": 891.3708,
+  "p95": 1017.8256,
+  "max": 1017.8256,
+  "verdict": "hidden",
+  "stopped": "misses",
+  "errors": 0,
+  "approximate": 14,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

@@ -1,0 +1,7156 @@
+{
+ "schema": 1,
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/identity.cjs",
+ "argv": [
+  "--reference=docs/classic9-normal-hit-rate/evidence/sa-opus/baseline-plain-7000-7099.json",
+  "--out=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t02a-ident-default.json"
+ ],
+ "reference": {
+  "file": "docs/classic9-normal-hit-rate/evidence/sa-opus/baseline-plain-7000-7099.json",
+  "shape": "O",
+  "route": "digger",
+  "sha256": "969f2bc8c9cd167f8614004643e906b60c6d369939ea7fcc6a98f4a7fc54c3d4"
+ },
+ "sourceHash": "f9c3576652a6121c02c2c5fae20168f649c78cf75fff25187da4f2e4b99dc314",
+ "generatorVersion": 2,
+ "options": {},
+ "seconds": 41.8,
+ "rows": [
+  {
+   "seed": 7000,
+   "exact": true,
+   "achieved": "normal",
+   "score": 255,
+   "clues": 34,
+   "attempts": 1,
+   "samples": 12,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 38,
+    "hiddenSingleBox": 9,
+    "pointing": 2,
+    "boxLine": 2,
+    "hiddenPair": 1
+   },
+   "empties": 47,
+   "target": 183.2,
+   "digest": "71d5c8211d03435d",
+   "work": [
+    {
+     "ratings": 40,
+     "proposals": 97,
+     "local": [
+      {
+       "ratings": 28,
+       "proposals": 97,
+       "firstShallowAt": 0,
+       "shallowRatings": 28,
+       "capHit": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7001,
+   "exact": false,
+   "achieved": "normal",
+   "score": 215,
+   "clues": 29,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "hardest": "nakedPair",
+   "counts": {
+    "nakedSingle": 38,
+    "hiddenSingleBox": 9,
+    "hiddenSingleLine": 5,
+    "pointing": 2,
+    "nakedPair": 1
+   },
+   "empties": 52,
+   "target": 211.6,
+   "digest": "b4ca2c1116d4130a",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 268,
+     "proposals": 1652,
+     "local": [
+      {
+       "ratings": 256,
+       "proposals": 1652,
+       "firstShallowAt": 0,
+       "shallowRatings": 256,
+       "capHit": "shallow"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 77,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 65,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7002,
+   "exact": true,
+   "achieved": "normal",
+   "score": 260,
+   "clues": 30,
+   "attempts": 4,
+   "samples": 42,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 44,
+    "hiddenSingleBox": 1,
+    "hiddenSingleLine": 6,
+    "pointing": 4,
+    "boxLine": 1,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 304.6,
+   "digest": "ef2a4cd4ffe3b15c",
+   "work": [
+    {
+     "ratings": 158,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 146,
+       "proposals": 32768,
+       "firstShallowAt": 28,
+       "shallowRatings": 118,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 45,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 33,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 6,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7003,
+   "exact": true,
+   "achieved": "normal",
+   "score": 260,
+   "clues": 30,
+   "attempts": 3,
+   "samples": 26,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 39,
+    "hiddenSingleBox": 8,
+    "hiddenSingleLine": 4,
+    "pointing": 1,
+    "boxLine": 1,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 267.7,
+   "digest": "5fb42d2adb781f11",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 2,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7004,
+   "exact": true,
+   "achieved": "normal",
+   "score": 267,
+   "clues": 34,
+   "attempts": 1,
+   "samples": 2,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 41,
+    "hiddenSingleBox": 5,
+    "hiddenSingleLine": 1,
+    "pointing": 5,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 47,
+   "target": 217.4,
+   "digest": "b2c96409f391714d",
+   "work": [
+    {
+     "ratings": 2,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7005,
+   "exact": true,
+   "achieved": "normal",
+   "score": 262,
+   "clues": 32,
+   "attempts": 1,
+   "samples": 12,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 36,
+    "hiddenSingleBox": 12,
+    "hiddenSingleLine": 1,
+    "pointing": 3,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 49,
+   "target": 237,
+   "digest": "c9898cde88cd6df1",
+   "work": [
+    {
+     "ratings": 12,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7006,
+   "exact": true,
+   "achieved": "normal",
+   "score": 240,
+   "clues": 32,
+   "attempts": 3,
+   "samples": 34,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 36,
+    "hiddenSingleBox": 11,
+    "hiddenSingleLine": 2,
+    "pointing": 1,
+    "hiddenPair": 1
+   },
+   "empties": 49,
+   "target": 234.2,
+   "digest": "2f32e685fa14cfbf",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 60,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 48,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 48,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 10,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7007,
+   "exact": true,
+   "achieved": "normal",
+   "score": 260,
+   "clues": 29,
+   "attempts": 1,
+   "samples": 1,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 49,
+    "hiddenSingleBox": 1,
+    "hiddenSingleLine": 2,
+    "pointing": 4,
+    "boxLine": 1,
+    "hiddenPair": 1
+   },
+   "empties": 52,
+   "target": 283.3,
+   "digest": "8b60c62b146fd163",
+   "work": [
+    {
+     "ratings": 1,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7008,
+   "exact": true,
+   "achieved": "normal",
+   "score": 311,
+   "clues": 32,
+   "attempts": 2,
+   "samples": 24,
+   "warnings": [],
+   "hardest": "nakedTriple",
+   "counts": {
+    "nakedSingle": 46,
+    "hiddenSingleBox": 2,
+    "hiddenSingleLine": 1,
+    "pointing": 1,
+    "nakedPair": 2,
+    "nakedTriple": 1
+   },
+   "empties": 49,
+   "target": 395.7,
+   "digest": "afcd6aadf6c6feb2",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 42,
+     "proposals": 209,
+     "local": [
+      {
+       "ratings": 30,
+       "proposals": 209,
+       "firstShallowAt": 0,
+       "shallowRatings": 30,
+       "capHit": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7009,
+   "exact": false,
+   "achieved": "normal",
+   "score": 229,
+   "clues": 30,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "hardest": "nakedPair",
+   "counts": {
+    "nakedSingle": 40,
+    "hiddenSingleBox": 9,
+    "hiddenSingleLine": 2,
+    "pointing": 3,
+    "nakedPair": 2
+   },
+   "empties": 51,
+   "target": 382.9,
+   "digest": "27efc51facc4858e",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 51,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 39,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7010,
+   "exact": false,
+   "achieved": "normal",
+   "score": 214,
+   "clues": 30,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "hardest": "nakedPair",
+   "counts": {
+    "nakedSingle": 39,
+    "hiddenSingleBox": 11,
+    "hiddenSingleLine": 1,
+    "pointing": 2,
+    "nakedPair": 1
+   },
+   "empties": 51,
+   "target": 222.6,
+   "digest": "0a1c43a659e1f5b6",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7011,
+   "exact": true,
+   "achieved": "normal",
+   "score": 255,
+   "clues": 29,
+   "attempts": 1,
+   "samples": 4,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 43,
+    "hiddenSingleBox": 7,
+    "hiddenSingleLine": 2,
+    "pointing": 1,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 52,
+   "target": 374.1,
+   "digest": "ceeda0520fd934c2",
+   "work": [
+    {
+     "ratings": 4,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7012,
+   "exact": true,
+   "achieved": "normal",
+   "score": 250,
+   "clues": 32,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 41,
+    "hiddenSingleBox": 8,
+    "pointing": 3,
+    "hiddenPair": 1
+   },
+   "empties": 49,
+   "target": 211.3,
+   "digest": "d701204826cb2b34",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 151,
+     "proposals": 976,
+     "local": [
+      {
+       "ratings": 139,
+       "proposals": 976,
+       "firstShallowAt": 0,
+       "shallowRatings": 139,
+       "capHit": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7013,
+   "exact": false,
+   "achieved": "normal",
+   "score": 233,
+   "clues": 30,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "hardest": "nakedPair",
+   "counts": {
+    "nakedSingle": 42,
+    "hiddenSingleBox": 7,
+    "hiddenSingleLine": 2,
+    "pointing": 3,
+    "boxLine": 1,
+    "nakedPair": 2
+   },
+   "empties": 51,
+   "target": 213.5,
+   "digest": "65c2a57c8be3466e",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 268,
+     "proposals": 1221,
+     "local": [
+      {
+       "ratings": 256,
+       "proposals": 1221,
+       "firstShallowAt": 0,
+       "shallowRatings": 256,
+       "capHit": "shallow"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 191,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 179,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7014,
+   "exact": true,
+   "achieved": "normal",
+   "score": 278,
+   "clues": 30,
+   "attempts": 2,
+   "samples": 20,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 34,
+    "hiddenSingleBox": 14,
+    "hiddenSingleLine": 3,
+    "pointing": 5,
+    "nakedPair": 2,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 344.8,
+   "digest": "9d2c6eb30875fcd6",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 8,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7015,
+   "exact": true,
+   "achieved": "normal",
+   "score": 259,
+   "clues": 29,
+   "attempts": 2,
+   "samples": 14,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 43,
+    "hiddenSingleBox": 6,
+    "hiddenSingleLine": 3,
+    "pointing": 5,
+    "hiddenPair": 1
+   },
+   "empties": 52,
+   "target": 244.1,
+   "digest": "947ff631ed354bf3",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 2,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7016,
+   "exact": true,
+   "achieved": "normal",
+   "score": 241,
+   "clues": 30,
+   "attempts": 1,
+   "samples": 9,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 38,
+    "hiddenSingleBox": 12,
+    "hiddenSingleLine": 1,
+    "pointing": 1,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 362.1,
+   "digest": "3833ddc525a3f8f7",
+   "work": [
+    {
+     "ratings": 9,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7017,
+   "exact": true,
+   "achieved": "normal",
+   "score": 283,
+   "clues": 33,
+   "attempts": 5,
+   "samples": 57,
+   "warnings": [],
+   "hardest": "nakedTriple",
+   "counts": {
+    "nakedSingle": 40,
+    "hiddenSingleBox": 6,
+    "hiddenSingleLine": 2,
+    "pointing": 1,
+    "nakedTriple": 1
+   },
+   "empties": 48,
+   "target": 180.1,
+   "digest": "438b7ab188fd2700",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 48,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 36,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 9,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7018,
+   "exact": true,
+   "achieved": "normal",
+   "score": 267,
+   "clues": 29,
+   "attempts": 5,
+   "samples": 52,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 43,
+    "hiddenSingleBox": 6,
+    "hiddenSingleLine": 3,
+    "pointing": 6,
+    "boxLine": 1,
+    "hiddenPair": 1
+   },
+   "empties": 52,
+   "target": 317.5,
+   "digest": "1dba143af4aa3772",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 4,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7019,
+   "exact": true,
+   "achieved": "normal",
+   "score": 285,
+   "clues": 31,
+   "attempts": 1,
+   "samples": 6,
+   "warnings": [],
+   "hardest": "nakedTriple",
+   "counts": {
+    "nakedSingle": 30,
+    "hiddenSingleBox": 17,
+    "hiddenSingleLine": 3,
+    "pointing": 1,
+    "nakedTriple": 1
+   },
+   "empties": 50,
+   "target": 281.6,
+   "digest": "8614d9e25442c29f",
+   "work": [
+    {
+     "ratings": 6,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7020,
+   "exact": true,
+   "achieved": "normal",
+   "score": 262,
+   "clues": 31,
+   "attempts": 2,
+   "samples": 16,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 38,
+    "hiddenSingleBox": 11,
+    "hiddenSingleLine": 1,
+    "pointing": 3,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 50,
+   "target": 181.9,
+   "digest": "2d181ec2d58a652f",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 4,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7021,
+   "exact": true,
+   "achieved": "normal",
+   "score": 235,
+   "clues": 29,
+   "attempts": 2,
+   "samples": 18,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 48,
+    "hiddenSingleBox": 3,
+    "hiddenSingleLine": 1,
+    "hiddenPair": 1
+   },
+   "empties": 52,
+   "target": 237.5,
+   "digest": "fa3cba6cd9098a51",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 6,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7022,
+   "exact": true,
+   "achieved": "normal",
+   "score": 270,
+   "clues": 31,
+   "attempts": 2,
+   "samples": 24,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 36,
+    "hiddenSingleBox": 12,
+    "hiddenSingleLine": 2,
+    "pointing": 4,
+    "boxLine": 1,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 50,
+   "target": 252.8,
+   "digest": "2626afed317e24af",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 126,
+     "proposals": 859,
+     "local": [
+      {
+       "ratings": 114,
+       "proposals": 859,
+       "firstShallowAt": 107,
+       "shallowRatings": 7,
+       "capHit": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7023,
+   "exact": true,
+   "achieved": "normal",
+   "score": 268,
+   "clues": 29,
+   "attempts": 7,
+   "samples": 76,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 35,
+    "hiddenSingleBox": 15,
+    "hiddenSingleLine": 2,
+    "pointing": 3,
+    "boxLine": 1,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 52,
+   "target": 386.9,
+   "digest": "0735fc73fc0e91fc",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 55,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 43,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 43,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 55,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 43,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 4,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7024,
+   "exact": true,
+   "achieved": "normal",
+   "score": 293,
+   "clues": 30,
+   "attempts": 1,
+   "samples": 7,
+   "warnings": [],
+   "hardest": "nakedTriple",
+   "counts": {
+    "nakedSingle": 39,
+    "hiddenSingleBox": 8,
+    "hiddenSingleLine": 4,
+    "boxLine": 2,
+    "nakedTriple": 1
+   },
+   "empties": 51,
+   "target": 233.9,
+   "digest": "1e79c517661ab9d4",
+   "work": [
+    {
+     "ratings": 7,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7025,
+   "exact": true,
+   "achieved": "normal",
+   "score": 234,
+   "clues": 32,
+   "attempts": 7,
+   "samples": 83,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 39,
+    "hiddenSingleBox": 8,
+    "hiddenSingleLine": 2,
+    "hiddenPair": 1
+   },
+   "empties": 49,
+   "target": 373.8,
+   "digest": "e9efdafcc879edee",
+   "work": [
+    {
+     "ratings": 55,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 43,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 43,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 11,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7026,
+   "exact": true,
+   "achieved": "normal",
+   "score": 251,
+   "clues": 30,
+   "attempts": 1,
+   "samples": 12,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 34,
+    "hiddenSingleBox": 16,
+    "hiddenSingleLine": 1,
+    "pointing": 3,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 252.5,
+   "digest": "92150807db3a9310",
+   "work": [
+    {
+     "ratings": 18,
+     "proposals": 60,
+     "local": [
+      {
+       "ratings": 6,
+       "proposals": 60,
+       "firstShallowAt": 0,
+       "shallowRatings": 6,
+       "capHit": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7027,
+   "exact": true,
+   "achieved": "normal",
+   "score": 292,
+   "clues": 29,
+   "attempts": 3,
+   "samples": 26,
+   "warnings": [],
+   "hardest": "nakedTriple",
+   "counts": {
+    "nakedSingle": 38,
+    "hiddenSingleBox": 11,
+    "hiddenSingleLine": 3,
+    "pointing": 1,
+    "boxLine": 1,
+    "nakedTriple": 1
+   },
+   "empties": 52,
+   "target": 319.2,
+   "digest": "e7f1beb384bb0108",
+   "work": [
+    {
+     "ratings": 135,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 123,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 2,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7028,
+   "exact": true,
+   "achieved": "normal",
+   "score": 246,
+   "clues": 32,
+   "attempts": 7,
+   "samples": 83,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 34,
+    "hiddenSingleBox": 13,
+    "hiddenSingleLine": 2,
+    "pointing": 1,
+    "boxLine": 1,
+    "hiddenPair": 1
+   },
+   "empties": 49,
+   "target": 193.9,
+   "digest": "7e2f812cc7f6b8b3",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 85,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 73,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 73,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 62,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 50,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 11,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7029,
+   "exact": true,
+   "achieved": "normal",
+   "score": 278,
+   "clues": 30,
+   "attempts": 3,
+   "samples": 26,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 41,
+    "hiddenSingleBox": 7,
+    "hiddenSingleLine": 3,
+    "pointing": 5,
+    "nakedPair": 2,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 357.2,
+   "digest": "a540b20c73938412",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 2,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7030,
+   "exact": true,
+   "achieved": "normal",
+   "score": 267,
+   "clues": 31,
+   "attempts": 5,
+   "samples": 60,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 39,
+    "hiddenSingleBox": 10,
+    "hiddenSingleLine": 1,
+    "pointing": 3,
+    "boxLine": 1,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 50,
+   "target": 279.4,
+   "digest": "9fe1fc68d7b33b7b",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 141,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 129,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 129,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 154,
+     "proposals": 1720,
+     "local": [
+      {
+       "ratings": 142,
+       "proposals": 1720,
+       "firstShallowAt": 0,
+       "shallowRatings": 142,
+       "capHit": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7031,
+   "exact": true,
+   "achieved": "normal",
+   "score": 254,
+   "clues": 31,
+   "attempts": 4,
+   "samples": 38,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 42,
+    "hiddenSingleBox": 8,
+    "pointing": 4,
+    "hiddenPair": 1
+   },
+   "empties": 50,
+   "target": 262.6,
+   "digest": "34da2c6753645c76",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 2,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7032,
+   "exact": true,
+   "achieved": "normal",
+   "score": 270,
+   "clues": 30,
+   "attempts": 2,
+   "samples": 21,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 43,
+    "hiddenSingleBox": 7,
+    "hiddenSingleLine": 1,
+    "pointing": 2,
+    "boxLine": 2,
+    "hiddenPair": 2
+   },
+   "empties": 51,
+   "target": 368.7,
+   "digest": "c18c7d30dee2e395",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 9,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7033,
+   "exact": true,
+   "achieved": "normal",
+   "score": 313,
+   "clues": 30,
+   "attempts": 4,
+   "samples": 43,
+   "warnings": [],
+   "hardest": "nakedTriple",
+   "counts": {
+    "nakedSingle": 42,
+    "hiddenSingleBox": 7,
+    "hiddenSingleLine": 2,
+    "pointing": 3,
+    "boxLine": 1,
+    "nakedPair": 1,
+    "nakedTriple": 1
+   },
+   "empties": 51,
+   "target": 382.2,
+   "digest": "ea7fa93a0c739703",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 7,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7034,
+   "exact": true,
+   "achieved": "normal",
+   "score": 257,
+   "clues": 30,
+   "attempts": 1,
+   "samples": 3,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 40,
+    "hiddenSingleBox": 11,
+    "pointing": 2,
+    "boxLine": 2,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 228,
+   "digest": "27fde54650c1b4ff",
+   "work": [
+    {
+     "ratings": 3,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7035,
+   "exact": true,
+   "achieved": "normal",
+   "score": 283,
+   "clues": 29,
+   "attempts": 4,
+   "samples": 48,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 38,
+    "hiddenSingleBox": 10,
+    "hiddenSingleLine": 4,
+    "pointing": 2,
+    "hiddenPair": 4
+   },
+   "empties": 52,
+   "target": 188.6,
+   "digest": "a2bfc174f2afcf45",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 46,
+     "proposals": 256,
+     "local": [
+      {
+       "ratings": 34,
+       "proposals": 256,
+       "firstShallowAt": 0,
+       "shallowRatings": 34,
+       "capHit": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7036,
+   "exact": true,
+   "achieved": "normal",
+   "score": 251,
+   "clues": 30,
+   "attempts": 6,
+   "samples": 67,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 40,
+    "hiddenSingleBox": 10,
+    "hiddenSingleLine": 1,
+    "pointing": 3,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 369,
+   "digest": "30763037fb09719f",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 7,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7037,
+   "exact": true,
+   "achieved": "normal",
+   "score": 251,
+   "clues": 32,
+   "attempts": 3,
+   "samples": 36,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 42,
+    "hiddenSingleBox": 4,
+    "hiddenSingleLine": 3,
+    "pointing": 2,
+    "boxLine": 1,
+    "hiddenPair": 1
+   },
+   "empties": 49,
+   "target": 354.3,
+   "digest": "fb35de2a0f016e12",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 19,
+     "proposals": 47,
+     "local": [
+      {
+       "ratings": 7,
+       "proposals": 47,
+       "firstShallowAt": 0,
+       "shallowRatings": 7,
+       "capHit": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7038,
+   "exact": true,
+   "achieved": "normal",
+   "score": 250,
+   "clues": 32,
+   "attempts": 1,
+   "samples": 1,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 40,
+    "hiddenSingleBox": 6,
+    "hiddenSingleLine": 3,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 49,
+   "target": 253.8,
+   "digest": "ee1ba32bf0094605",
+   "work": [
+    {
+     "ratings": 1,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7039,
+   "exact": true,
+   "achieved": "normal",
+   "score": 324,
+   "clues": 29,
+   "attempts": 1,
+   "samples": 5,
+   "warnings": [],
+   "hardest": "nakedTriple",
+   "counts": {
+    "nakedSingle": 43,
+    "hiddenSingleBox": 6,
+    "hiddenSingleLine": 3,
+    "pointing": 3,
+    "boxLine": 1,
+    "nakedPair": 2,
+    "nakedTriple": 1
+   },
+   "empties": 52,
+   "target": 376.5,
+   "digest": "3f7976c5814ca0a1",
+   "work": [
+    {
+     "ratings": 5,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7040,
+   "exact": true,
+   "achieved": "normal",
+   "score": 309,
+   "clues": 29,
+   "attempts": 6,
+   "samples": 72,
+   "warnings": [],
+   "hardest": "nakedTriple",
+   "counts": {
+    "nakedSingle": 37,
+    "hiddenSingleBox": 11,
+    "hiddenSingleLine": 4,
+    "pointing": 3,
+    "nakedPair": 1,
+    "nakedTriple": 1
+   },
+   "empties": 52,
+   "target": 235.3,
+   "digest": "e180cdc12726efff",
+   "work": [
+    {
+     "ratings": 268,
+     "proposals": 619,
+     "local": [
+      {
+       "ratings": 256,
+       "proposals": 619,
+       "firstShallowAt": 0,
+       "shallowRatings": 256,
+       "capHit": "shallow"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 18,
+     "proposals": 18,
+     "local": [
+      {
+       "ratings": 6,
+       "proposals": 18,
+       "firstShallowAt": 0,
+       "shallowRatings": 6,
+       "capHit": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7041,
+   "exact": true,
+   "achieved": "normal",
+   "score": 271,
+   "clues": 30,
+   "attempts": 2,
+   "samples": 15,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 42,
+    "hiddenSingleBox": 9,
+    "pointing": 3,
+    "boxLine": 2,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 356.1,
+   "digest": "5aa5c9efc2e98a2d",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 3,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7042,
+   "exact": true,
+   "achieved": "normal",
+   "score": 269,
+   "clues": 30,
+   "attempts": 6,
+   "samples": 62,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 45,
+    "hiddenSingleBox": 4,
+    "hiddenSingleLine": 2,
+    "pointing": 3,
+    "boxLine": 1,
+    "hiddenPair": 2
+   },
+   "empties": 51,
+   "target": 382.4,
+   "digest": "46ad2a3bf1e93736",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 45,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 33,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 194,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 182,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 182,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 2,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7043,
+   "exact": false,
+   "achieved": "easy",
+   "score": 129,
+   "clues": 30,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [
+    "difficulty.approximate"
+   ],
+   "hardest": "boxLine",
+   "counts": {
+    "nakedSingle": 39,
+    "hiddenSingleBox": 9,
+    "hiddenSingleLine": 3,
+    "pointing": 2,
+    "boxLine": 3
+   },
+   "empties": 51,
+   "target": 200.6,
+   "digest": "f1005393bf1791b4",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7044,
+   "exact": true,
+   "achieved": "normal",
+   "score": 252,
+   "clues": 29,
+   "attempts": 7,
+   "samples": 76,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 36,
+    "hiddenSingleBox": 14,
+    "hiddenSingleLine": 2,
+    "pointing": 2,
+    "boxLine": 1,
+    "hiddenPair": 1
+   },
+   "empties": 52,
+   "target": 387.8,
+   "digest": "7373725c0fc57be7",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 139,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 127,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 127,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 4,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7045,
+   "exact": true,
+   "achieved": "normal",
+   "score": 239,
+   "clues": 32,
+   "attempts": 2,
+   "samples": 14,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 44,
+    "hiddenSingleBox": 4,
+    "hiddenSingleLine": 1,
+    "pointing": 1,
+    "hiddenPair": 1
+   },
+   "empties": 49,
+   "target": 183.4,
+   "digest": "0d56ea65fb548522",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 2,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7046,
+   "exact": true,
+   "achieved": "normal",
+   "score": 264,
+   "clues": 30,
+   "attempts": 2,
+   "samples": 24,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 44,
+    "hiddenSingleBox": 6,
+    "hiddenSingleLine": 1,
+    "pointing": 1,
+    "boxLine": 2,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 202.1,
+   "digest": "2d9ffdf83240a5b5",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 22,
+     "proposals": 24,
+     "local": [
+      {
+       "ratings": 10,
+       "proposals": 24,
+       "firstShallowAt": 0,
+       "shallowRatings": 10,
+       "capHit": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7047,
+   "exact": true,
+   "achieved": "normal",
+   "score": 247,
+   "clues": 29,
+   "attempts": 1,
+   "samples": 1,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 36,
+    "hiddenSingleBox": 11,
+    "hiddenSingleLine": 5,
+    "pointing": 2,
+    "hiddenPair": 1
+   },
+   "empties": 52,
+   "target": 214.1,
+   "digest": "02d42d1afe411b83",
+   "work": [
+    {
+     "ratings": 1,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7048,
+   "exact": true,
+   "achieved": "normal",
+   "score": 283,
+   "clues": 29,
+   "attempts": 4,
+   "samples": 46,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 44,
+    "hiddenSingleBox": 6,
+    "hiddenSingleLine": 2,
+    "pointing": 5,
+    "boxLine": 1,
+    "nakedPair": 1,
+    "hiddenPair": 2
+   },
+   "empties": 52,
+   "target": 314.8,
+   "digest": "9e89114c355fa9a2",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 10,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7049,
+   "exact": true,
+   "achieved": "normal",
+   "score": 246,
+   "clues": 30,
+   "attempts": 3,
+   "samples": 31,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 38,
+    "hiddenSingleBox": 13,
+    "pointing": 2,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 350.9,
+   "digest": "1d1bf51a09beefb0",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 7,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7050,
+   "exact": true,
+   "achieved": "normal",
+   "score": 385,
+   "clues": 31,
+   "attempts": 7,
+   "samples": 84,
+   "warnings": [],
+   "hardest": "hiddenTriple",
+   "counts": {
+    "nakedSingle": 47,
+    "hiddenSingleBox": 2,
+    "hiddenSingleLine": 1,
+    "pointing": 7,
+    "nakedPair": 2,
+    "hiddenTriple": 1
+   },
+   "empties": 50,
+   "target": 335.9,
+   "digest": "081aeb7e72e61058",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 18,
+     "proposals": 24,
+     "local": [
+      {
+       "ratings": 6,
+       "proposals": 24,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7051,
+   "exact": true,
+   "achieved": "normal",
+   "score": 329,
+   "clues": 30,
+   "attempts": 6,
+   "samples": 65,
+   "warnings": [],
+   "hardest": "hiddenTriple",
+   "counts": {
+    "nakedSingle": 47,
+    "hiddenSingleBox": 2,
+    "hiddenSingleLine": 2,
+    "hiddenTriple": 1
+   },
+   "empties": 51,
+   "target": 284.9,
+   "digest": "17d95c8ca53d01cc",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 50,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 38,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 5,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7052,
+   "exact": true,
+   "achieved": "normal",
+   "score": 249,
+   "clues": 33,
+   "attempts": 1,
+   "samples": 2,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 37,
+    "hiddenSingleBox": 9,
+    "hiddenSingleLine": 2,
+    "pointing": 3,
+    "hiddenPair": 1
+   },
+   "empties": 48,
+   "target": 243.4,
+   "digest": "c148e83766f9f6ef",
+   "work": [
+    {
+     "ratings": 2,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7053,
+   "exact": false,
+   "achieved": "normal",
+   "score": 204,
+   "clues": 30,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "hardest": "nakedPair",
+   "counts": {
+    "nakedSingle": 40,
+    "hiddenSingleBox": 10,
+    "hiddenSingleLine": 1,
+    "nakedPair": 1
+   },
+   "empties": 51,
+   "target": 359,
+   "digest": "2b2b93341917aa7c",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 79,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 67,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 67,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 199,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 187,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 109,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 97,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 97,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7054,
+   "exact": true,
+   "achieved": "normal",
+   "score": 263,
+   "clues": 30,
+   "attempts": 1,
+   "samples": 5,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 43,
+    "hiddenSingleBox": 7,
+    "hiddenSingleLine": 1,
+    "pointing": 3,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 387,
+   "digest": "9a83a73550213123",
+   "work": [
+    {
+     "ratings": 5,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7055,
+   "exact": false,
+   "achieved": "normal",
+   "score": 215,
+   "clues": 29,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "hardest": "nakedPair",
+   "counts": {
+    "nakedSingle": 41,
+    "hiddenSingleBox": 11,
+    "pointing": 2,
+    "nakedPair": 1
+   },
+   "empties": 52,
+   "target": 361.7,
+   "digest": "a245b83fb0f305c4",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 195,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 183,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 142,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 130,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 130,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 43,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 31,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 31,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7056,
+   "exact": true,
+   "achieved": "normal",
+   "score": 268,
+   "clues": 29,
+   "attempts": 3,
+   "samples": 36,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 36,
+    "hiddenSingleBox": 14,
+    "hiddenSingleLine": 2,
+    "pointing": 6,
+    "boxLine": 1,
+    "hiddenPair": 1
+   },
+   "empties": 52,
+   "target": 239.8,
+   "digest": "2870231934f6a2e0",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 27,
+     "proposals": 81,
+     "local": [
+      {
+       "ratings": 15,
+       "proposals": 81,
+       "firstShallowAt": 9,
+       "shallowRatings": 6,
+       "capHit": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7057,
+   "exact": true,
+   "achieved": "normal",
+   "score": 284,
+   "clues": 30,
+   "attempts": 4,
+   "samples": 48,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 40,
+    "hiddenSingleBox": 7,
+    "hiddenSingleLine": 4,
+    "pointing": 6,
+    "hiddenPair": 3
+   },
+   "empties": 51,
+   "target": 185.4,
+   "digest": "001e16a403b5b2b4",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 300,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 300,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7058,
+   "exact": true,
+   "achieved": "normal",
+   "score": 252,
+   "clues": 30,
+   "attempts": 6,
+   "samples": 67,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 39,
+    "hiddenSingleBox": 12,
+    "pointing": 2,
+    "boxLine": 1,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 321.5,
+   "digest": "0c133f9f759055c4",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 56,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 44,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 7,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7059,
+   "exact": false,
+   "achieved": "normal",
+   "score": 214,
+   "clues": 31,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "hardest": "nakedPair",
+   "counts": {
+    "nakedSingle": 46,
+    "hiddenSingleBox": 4,
+    "pointing": 1,
+    "boxLine": 1,
+    "nakedPair": 1
+   },
+   "empties": 50,
+   "target": 245.6,
+   "digest": "393580becbce6e6c",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 165,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 153,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 153,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 88,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 76,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 76,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7060,
+   "exact": true,
+   "achieved": "normal",
+   "score": 277,
+   "clues": 29,
+   "attempts": 2,
+   "samples": 16,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 38,
+    "hiddenSingleBox": 10,
+    "hiddenSingleLine": 4,
+    "pointing": 5,
+    "boxLine": 2,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 52,
+   "target": 303.6,
+   "digest": "cb92ca3b0b66b9e5",
+   "work": [
+    {
+     "ratings": 150,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 138,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 138,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 4,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7061,
+   "exact": false,
+   "achieved": "normal",
+   "score": 214,
+   "clues": 30,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "hardest": "nakedPair",
+   "counts": {
+    "nakedSingle": 45,
+    "hiddenSingleBox": 5,
+    "hiddenSingleLine": 1,
+    "pointing": 2,
+    "nakedPair": 1
+   },
+   "empties": 51,
+   "target": 222.7,
+   "digest": "2e1292d3411da113",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 43,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 31,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 31,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 59,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 47,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 47,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7062,
+   "exact": true,
+   "achieved": "normal",
+   "score": 264,
+   "clues": 29,
+   "attempts": 1,
+   "samples": 12,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 42,
+    "hiddenSingleBox": 8,
+    "hiddenSingleLine": 2,
+    "pointing": 2,
+    "boxLine": 1,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 52,
+   "target": 222.7,
+   "digest": "228ad980c8e8948e",
+   "work": [
+    {
+     "ratings": 29,
+     "proposals": 160,
+     "local": [
+      {
+       "ratings": 17,
+       "proposals": 160,
+       "firstShallowAt": 0,
+       "shallowRatings": 17,
+       "capHit": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7063,
+   "exact": true,
+   "achieved": "normal",
+   "score": 300,
+   "clues": 30,
+   "attempts": 5,
+   "samples": 52,
+   "warnings": [],
+   "hardest": "nakedTriple",
+   "counts": {
+    "nakedSingle": 43,
+    "hiddenSingleBox": 4,
+    "hiddenSingleLine": 4,
+    "pointing": 4,
+    "nakedTriple": 1
+   },
+   "empties": 51,
+   "target": 380.6,
+   "digest": "e61cbec0e7b652d0",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 62,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 50,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 4,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7064,
+   "exact": true,
+   "achieved": "normal",
+   "score": 283,
+   "clues": 30,
+   "attempts": 1,
+   "samples": 5,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 42,
+    "hiddenSingleBox": 8,
+    "hiddenSingleLine": 1,
+    "pointing": 2,
+    "boxLine": 1,
+    "nakedPair": 2,
+    "hiddenPair": 2
+   },
+   "empties": 51,
+   "target": 318.3,
+   "digest": "4beda0b3127144ce",
+   "work": [
+    {
+     "ratings": 5,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7065,
+   "exact": true,
+   "achieved": "normal",
+   "score": 276,
+   "clues": 29,
+   "attempts": 2,
+   "samples": 23,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 42,
+    "hiddenSingleBox": 9,
+    "hiddenSingleLine": 1,
+    "pointing": 4,
+    "nakedPair": 2,
+    "hiddenPair": 1
+   },
+   "empties": 52,
+   "target": 344.9,
+   "digest": "a636e793ab224f62",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 11,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7066,
+   "exact": true,
+   "achieved": "normal",
+   "score": 263,
+   "clues": 30,
+   "attempts": 1,
+   "samples": 12,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 42,
+    "hiddenSingleBox": 9,
+    "pointing": 3,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 315.5,
+   "digest": "7ea52ec07f4bc15a",
+   "work": [
+    {
+     "ratings": 12,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7067,
+   "exact": true,
+   "achieved": "normal",
+   "score": 239,
+   "clues": 33,
+   "attempts": 2,
+   "samples": 14,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 34,
+    "hiddenSingleBox": 13,
+    "hiddenSingleLine": 1,
+    "pointing": 1,
+    "hiddenPair": 1
+   },
+   "empties": 48,
+   "target": 218.6,
+   "digest": "9b60865661c4967c",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 2,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7068,
+   "exact": true,
+   "achieved": "normal",
+   "score": 273,
+   "clues": 34,
+   "attempts": 1,
+   "samples": 4,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 36,
+    "hiddenSingleBox": 10,
+    "hiddenSingleLine": 1,
+    "pointing": 2,
+    "boxLine": 1,
+    "nakedPair": 1,
+    "hiddenPair": 2
+   },
+   "empties": 47,
+   "target": 265.4,
+   "digest": "a0d1d9f9ef2adc14",
+   "work": [
+    {
+     "ratings": 4,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7069,
+   "exact": false,
+   "achieved": "normal",
+   "score": 223,
+   "clues": 29,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "hardest": "nakedPair",
+   "counts": {
+    "nakedSingle": 43,
+    "hiddenSingleBox": 9,
+    "pointing": 4,
+    "nakedPair": 1
+   },
+   "empties": 52,
+   "target": 378.5,
+   "digest": "5ea6719150274f30",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 64,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 52,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 52,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7070,
+   "exact": true,
+   "achieved": "normal",
+   "score": 259,
+   "clues": 31,
+   "attempts": 5,
+   "samples": 59,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 43,
+    "hiddenSingleBox": 4,
+    "hiddenSingleLine": 3,
+    "pointing": 4,
+    "boxLine": 1,
+    "hiddenPair": 1
+   },
+   "empties": 50,
+   "target": 180.9,
+   "digest": "a2e1976bfbf4d036",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 11,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7071,
+   "exact": true,
+   "achieved": "normal",
+   "score": 277,
+   "clues": 29,
+   "attempts": 7,
+   "samples": 78,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 46,
+    "hiddenSingleBox": 3,
+    "hiddenSingleLine": 3,
+    "pointing": 5,
+    "boxLine": 2,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 52,
+   "target": 199.7,
+   "digest": "2d041369d30d88c6",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 268,
+     "proposals": 986,
+     "local": [
+      {
+       "ratings": 256,
+       "proposals": 986,
+       "firstShallowAt": 0,
+       "shallowRatings": 256,
+       "capHit": "shallow"
+      }
+     ]
+    },
+    {
+     "ratings": 6,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7072,
+   "exact": true,
+   "achieved": "normal",
+   "score": 286,
+   "clues": 30,
+   "attempts": 5,
+   "samples": 58,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 42,
+    "hiddenSingleBox": 7,
+    "hiddenSingleLine": 2,
+    "pointing": 7,
+    "boxLine": 1,
+    "nakedPair": 2,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 321.7,
+   "digest": "84600287a1969ef3",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 10,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7073,
+   "exact": true,
+   "achieved": "normal",
+   "score": 239,
+   "clues": 33,
+   "attempts": 4,
+   "samples": 41,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 38,
+    "hiddenSingleBox": 8,
+    "hiddenSingleLine": 2,
+    "pointing": 1,
+    "hiddenPair": 1
+   },
+   "empties": 48,
+   "target": 210.4,
+   "digest": "ac0563245a14795b",
+   "work": [
+    {
+     "ratings": 89,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 77,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 77,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 53,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 41,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 41,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 48,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 36,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 5,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7074,
+   "exact": true,
+   "achieved": "normal",
+   "score": 252,
+   "clues": 29,
+   "attempts": 1,
+   "samples": 11,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 41,
+    "hiddenSingleBox": 11,
+    "pointing": 2,
+    "boxLine": 1,
+    "hiddenPair": 1
+   },
+   "empties": 52,
+   "target": 383.5,
+   "digest": "e30a1d408cfc4d52",
+   "work": [
+    {
+     "ratings": 11,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7075,
+   "exact": true,
+   "achieved": "normal",
+   "score": 257,
+   "clues": 31,
+   "attempts": 2,
+   "samples": 24,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 34,
+    "hiddenSingleBox": 13,
+    "hiddenSingleLine": 3,
+    "pointing": 2,
+    "boxLine": 2,
+    "hiddenPair": 1
+   },
+   "empties": 50,
+   "target": 250.3,
+   "digest": "20ce054d4247050b",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 84,
+     "proposals": 535,
+     "local": [
+      {
+       "ratings": 72,
+       "proposals": 535,
+       "firstShallowAt": 0,
+       "shallowRatings": 72,
+       "capHit": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7076,
+   "exact": false,
+   "achieved": "normal",
+   "score": 214,
+   "clues": 30,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "hardest": "nakedPair",
+   "counts": {
+    "nakedSingle": 44,
+    "hiddenSingleBox": 7,
+    "pointing": 2,
+    "nakedPair": 1
+   },
+   "empties": 51,
+   "target": 315.2,
+   "digest": "9bd5a513399f488c",
+   "work": [
+    {
+     "ratings": 224,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 212,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 77,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 65,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 64,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 52,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 52,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7077,
+   "exact": true,
+   "achieved": "normal",
+   "score": 260,
+   "clues": 30,
+   "attempts": 2,
+   "samples": 16,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 33,
+    "hiddenSingleBox": 15,
+    "hiddenSingleLine": 3,
+    "pointing": 4,
+    "boxLine": 1,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 201.3,
+   "digest": "b04658d9ae912cdd",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 4,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7078,
+   "exact": true,
+   "achieved": "normal",
+   "score": 239,
+   "clues": 33,
+   "attempts": 3,
+   "samples": 36,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 47,
+    "hiddenSingleBox": 1,
+    "pointing": 1,
+    "hiddenPair": 1
+   },
+   "empties": 48,
+   "target": 192,
+   "digest": "1dc842b23a52950e",
+   "work": [
+    {
+     "ratings": 90,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 78,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 76,
+     "proposals": 311,
+     "local": [
+      {
+       "ratings": 64,
+       "proposals": 311,
+       "firstShallowAt": 0,
+       "shallowRatings": 64,
+       "capHit": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7079,
+   "exact": true,
+   "achieved": "normal",
+   "score": 301,
+   "clues": 31,
+   "attempts": 6,
+   "samples": 65,
+   "warnings": [],
+   "hardest": "nakedTriple",
+   "counts": {
+    "nakedSingle": 37,
+    "hiddenSingleBox": 11,
+    "hiddenSingleLine": 2,
+    "pointing": 3,
+    "boxLine": 1,
+    "nakedTriple": 1
+   },
+   "empties": 50,
+   "target": 376.2,
+   "digest": "e7bc96c68d541354",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 80,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 68,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 68,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 5,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7080,
+   "exact": false,
+   "achieved": "normal",
+   "score": 224,
+   "clues": 30,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "hardest": "nakedPair",
+   "counts": {
+    "nakedSingle": 43,
+    "hiddenSingleBox": 5,
+    "hiddenSingleLine": 3,
+    "pointing": 2,
+    "boxLine": 2,
+    "nakedPair": 1
+   },
+   "empties": 51,
+   "target": 273.7,
+   "digest": "7395be24b5e292f4",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 60,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 48,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 70,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 58,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 58,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 66,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 54,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 147,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 135,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7081,
+   "exact": false,
+   "achieved": "normal",
+   "score": 219,
+   "clues": 30,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "hardest": "nakedPair",
+   "counts": {
+    "nakedSingle": 40,
+    "hiddenSingleBox": 9,
+    "hiddenSingleLine": 2,
+    "pointing": 2,
+    "boxLine": 1,
+    "nakedPair": 1
+   },
+   "empties": 51,
+   "target": 271,
+   "digest": "f98f534547584fc3",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 129,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 117,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 66,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 54,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 54,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 60,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 48,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 48,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7082,
+   "exact": false,
+   "achieved": "normal",
+   "score": 209,
+   "clues": 30,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "hardest": "nakedPair",
+   "counts": {
+    "nakedSingle": 47,
+    "hiddenSingleBox": 3,
+    "hiddenSingleLine": 1,
+    "pointing": 1,
+    "nakedPair": 1
+   },
+   "empties": 51,
+   "target": 196.3,
+   "digest": "7319409b4d253412",
+   "work": [
+    {
+     "ratings": 121,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 109,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 109,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 75,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 63,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 63,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7083,
+   "exact": true,
+   "achieved": "normal",
+   "score": 270,
+   "clues": 33,
+   "attempts": 6,
+   "samples": 62,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 41,
+    "hiddenSingleBox": 7,
+    "pointing": 2,
+    "boxLine": 3,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 48,
+   "target": 221.8,
+   "digest": "ec6ee53a87319d57",
+   "work": [
+    {
+     "ratings": 45,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 33,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 119,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 107,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 154,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 142,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 142,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 2,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7084,
+   "exact": true,
+   "achieved": "normal",
+   "score": 332,
+   "clues": 30,
+   "attempts": 6,
+   "samples": 69,
+   "warnings": [],
+   "hardest": "nakedTriple",
+   "counts": {
+    "nakedSingle": 38,
+    "hiddenSingleBox": 11,
+    "hiddenSingleLine": 2,
+    "pointing": 4,
+    "nakedPair": 3,
+    "nakedTriple": 1
+   },
+   "empties": 51,
+   "target": 298.6,
+   "digest": "c16420c06e69e7fc",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 84,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 72,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 72,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 9,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7085,
+   "exact": true,
+   "achieved": "normal",
+   "score": 267,
+   "clues": 30,
+   "attempts": 2,
+   "samples": 21,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 42,
+    "hiddenSingleBox": 8,
+    "hiddenSingleLine": 1,
+    "pointing": 3,
+    "boxLine": 1,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 242.7,
+   "digest": "ed25537abbec375c",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 9,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7086,
+   "exact": true,
+   "achieved": "normal",
+   "score": 279,
+   "clues": 30,
+   "attempts": 5,
+   "samples": 53,
+   "warnings": [],
+   "hardest": "nakedTriple",
+   "counts": {
+    "nakedSingle": 37,
+    "hiddenSingleBox": 7,
+    "hiddenSingleLine": 7,
+    "nakedTriple": 1
+   },
+   "empties": 51,
+   "target": 336.1,
+   "digest": "69b70439c9fe3c74",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 268,
+     "proposals": 613,
+     "local": [
+      {
+       "ratings": 256,
+       "proposals": 613,
+       "firstShallowAt": 0,
+       "shallowRatings": 256,
+       "capHit": "shallow"
+      }
+     ]
+    },
+    {
+     "ratings": 5,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7087,
+   "exact": false,
+   "achieved": "normal",
+   "score": 214,
+   "clues": 30,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "hardest": "nakedPair",
+   "counts": {
+    "nakedSingle": 38,
+    "hiddenSingleBox": 10,
+    "hiddenSingleLine": 3,
+    "pointing": 2,
+    "nakedPair": 1
+   },
+   "empties": 51,
+   "target": 251,
+   "digest": "ac1b2d8894f8e5eb",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 44,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 32,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 32,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 268,
+     "proposals": 520,
+     "local": [
+      {
+       "ratings": 256,
+       "proposals": 520,
+       "firstShallowAt": 0,
+       "shallowRatings": 256,
+       "capHit": "shallow"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7088,
+   "exact": true,
+   "achieved": "normal",
+   "score": 382,
+   "clues": 30,
+   "attempts": 3,
+   "samples": 33,
+   "warnings": [],
+   "hardest": "hiddenTriple",
+   "counts": {
+    "nakedSingle": 40,
+    "hiddenSingleBox": 10,
+    "hiddenSingleLine": 1,
+    "pointing": 2,
+    "boxLine": 2,
+    "hiddenPair": 2,
+    "hiddenTriple": 1
+   },
+   "empties": 51,
+   "target": 319.4,
+   "digest": "d6cd759ec89c4ff3",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 9,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7089,
+   "exact": true,
+   "achieved": "normal",
+   "score": 259,
+   "clues": 31,
+   "attempts": 5,
+   "samples": 56,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 39,
+    "hiddenSingleBox": 8,
+    "hiddenSingleLine": 3,
+    "pointing": 5,
+    "hiddenPair": 1
+   },
+   "empties": 50,
+   "target": 188.6,
+   "digest": "00b54499405d85f7",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 8,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7090,
+   "exact": true,
+   "achieved": "normal",
+   "score": 278,
+   "clues": 32,
+   "attempts": 1,
+   "samples": 5,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 37,
+    "hiddenSingleBox": 10,
+    "hiddenSingleLine": 2,
+    "pointing": 4,
+    "boxLine": 1,
+    "nakedPair": 2,
+    "hiddenPair": 1
+   },
+   "empties": 49,
+   "target": 247.2,
+   "digest": "1b3972b994d110e5",
+   "work": [
+    {
+     "ratings": 5,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7091,
+   "exact": true,
+   "achieved": "normal",
+   "score": 246,
+   "clues": 30,
+   "attempts": 5,
+   "samples": 49,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 38,
+    "hiddenSingleBox": 9,
+    "hiddenSingleLine": 4,
+    "pointing": 2,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 347.8,
+   "digest": "fec095f33a97398e",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 1,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7092,
+   "exact": false,
+   "achieved": "normal",
+   "score": 216,
+   "clues": 30,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "hardest": "nakedPair",
+   "counts": {
+    "nakedSingle": 29,
+    "hiddenSingleBox": 20,
+    "hiddenSingleLine": 2,
+    "pointing": 1,
+    "boxLine": 1,
+    "nakedPair": 1
+   },
+   "empties": 51,
+   "target": 394.6,
+   "digest": "83aa30aea31b3d31",
+   "work": [
+    {
+     "ratings": 144,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 132,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7093,
+   "exact": true,
+   "achieved": "normal",
+   "score": 270,
+   "clues": 30,
+   "attempts": 1,
+   "samples": 2,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 48,
+    "hiddenSingleBox": 3,
+    "pointing": 1,
+    "boxLine": 1,
+    "nakedPair": 2,
+    "hiddenPair": 1
+   },
+   "empties": 51,
+   "target": 388.7,
+   "digest": "51c80c6bce503e5a",
+   "work": [
+    {
+     "ratings": 2,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7094,
+   "exact": true,
+   "achieved": "normal",
+   "score": 249,
+   "clues": 33,
+   "attempts": 3,
+   "samples": 29,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 43,
+    "hiddenSingleBox": 3,
+    "hiddenSingleLine": 2,
+    "nakedPair": 1,
+    "hiddenPair": 1
+   },
+   "empties": 48,
+   "target": 242.1,
+   "digest": "6a2d706d2f89283f",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 5,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7095,
+   "exact": true,
+   "achieved": "normal",
+   "score": 258,
+   "clues": 29,
+   "attempts": 4,
+   "samples": 38,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 42,
+    "hiddenSingleBox": 5,
+    "hiddenSingleLine": 5,
+    "pointing": 1,
+    "hiddenPair": 2
+   },
+   "empties": 52,
+   "target": 275.8,
+   "digest": "6deea2fdd6ebf6fa",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 2,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7096,
+   "exact": true,
+   "achieved": "normal",
+   "score": 273,
+   "clues": 32,
+   "attempts": 1,
+   "samples": 12,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 40,
+    "hiddenSingleBox": 8,
+    "hiddenSingleLine": 1,
+    "pointing": 3,
+    "nakedPair": 1,
+    "hiddenPair": 2
+   },
+   "empties": 49,
+   "target": 215.4,
+   "digest": "fde9deec96efb770",
+   "work": [
+    {
+     "ratings": 69,
+     "proposals": 280,
+     "local": [
+      {
+       "ratings": 57,
+       "proposals": 280,
+       "firstShallowAt": 54,
+       "shallowRatings": 3,
+       "capHit": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 7097,
+   "exact": true,
+   "achieved": "normal",
+   "score": 292,
+   "clues": 30,
+   "attempts": 2,
+   "samples": 17,
+   "warnings": [],
+   "hardest": "nakedTriple",
+   "counts": {
+    "nakedSingle": 43,
+    "hiddenSingleBox": 7,
+    "hiddenSingleLine": 1,
+    "pointing": 1,
+    "boxLine": 1,
+    "nakedTriple": 1
+   },
+   "empties": 51,
+   "target": 234.2,
+   "digest": "5be5c25469376d22",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 5,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7098,
+   "exact": true,
+   "achieved": "normal",
+   "score": 242,
+   "clues": 29,
+   "attempts": 6,
+   "samples": 61,
+   "warnings": [],
+   "hardest": "hiddenPair",
+   "counts": {
+    "nakedSingle": 36,
+    "hiddenSingleBox": 13,
+    "hiddenSingleLine": 3,
+    "pointing": 1,
+    "hiddenPair": 1
+   },
+   "empties": 52,
+   "target": 311.7,
+   "digest": "6de8381eda568b1e",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 1,
+     "proposals": 0,
+     "local": []
+    }
+   ]
+  },
+  {
+   "seed": 7099,
+   "exact": false,
+   "achieved": "normal",
+   "score": 209,
+   "clues": 30,
+   "attempts": 8,
+   "samples": 96,
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "hardest": "nakedPair",
+   "counts": {
+    "nakedSingle": 46,
+    "hiddenSingleBox": 3,
+    "hiddenSingleLine": 2,
+    "pointing": 1,
+    "nakedPair": 1
+   },
+   "empties": 51,
+   "target": 212.1,
+   "digest": "fe579d56dc464085",
+   "work": [
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 26,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 38,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 26,
+       "proposals": 32768,
+       "firstShallowAt": null,
+       "shallowRatings": 0,
+       "capHit": "proposals"
+      }
+     ]
+    },
+    {
+     "ratings": 263,
+     "proposals": 32768,
+     "local": [
+      {
+       "ratings": 251,
+       "proposals": 32768,
+       "firstShallowAt": 0,
+       "shallowRatings": 251,
+       "capHit": "proposals"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "rows": 100,
+  "differing": 0,
+  "exact": 83
+ }
+}

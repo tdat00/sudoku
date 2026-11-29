@@ -1,0 +1,9 @@
+=== T-POOL 1/1 S-AV14-opus-runner-p (bound 31 s; remainder 600.0 s, needs 550.0 s): node -e 1
+S-AV14-opus-runner-p exit=0 seconds=0.066
+FAMILY T-POOL: 1 invocation(s) ran; used 0.1 s of 31 s
+=== T-POOL-merge 1/1 S-AV14-opus-runner-pm (bound 10 s; remainder 599.9 s, needs 10.0 s): node -e 1
+S-AV14-opus-runner-pm exit=0 seconds=0.065 (file-only)
+FAMILY T-POOL-merge: 1 invocation(s) ran; used 0.1 s of 10 s
+=== T-BAD 1/1 S-AV14-opus-runner-bad (bound 31 s; remainder 31.0 s, needs 31.0 s): node -e process.exit(3)
+S-AV14-opus-runner-bad exit=3 seconds=0.067
+STOP S-AV14-opus-runner-bad: S-AV14-opus-runner-bad command failed: 3

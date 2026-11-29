@@ -1,0 +1,27 @@
+=== a. the block as it was (no error setting, no location) (started from Q:\git): exit 0
+[31;1mGet-Content: [0mQ:\git\sudoku\docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\cwd-demo\block-1.ps1:1[0m
+[31;1m[0m[36;1mLine |[0m
+[31;1m[0m[36;1m[36;1m   1 | [0m $m = [36;1mGet-Content docs\classic9-normal-hit-rate\evidence\sa-opus\pack-[0m …[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mCannot find path[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m[31;1m[36;1m     | [31;1m'Q:\git\docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\manifest-trial\run-manifest.json' because[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m[31;1m[36;1m[31;1m[36;1m     | [31;1mit does not exist.[0m
+[31;1mout-file: [0mQ:\git\sudoku\docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\cwd-demo\block-1.ps1:7[0m
+[31;1m[0m[36;1mLine |[0m
+[31;1m[0m[36;1m[36;1m   7 | [0m [36;1m"argv check: $bad problems" | Tee-Object docs\classic9-normal-hit-rat[0m …[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mCould not find a part of the path[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m[31;1m[36;1m     | [31;1m'Q:\git\docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\cwd-demo\argv-old.txt'.[0m
+=== b. the block as it is now (started from Q:\git): exit 0
+argv check: 0 problems
+=== c. the block as it is now, its manifest missing (started from Q:\git): exit 1
+[31;1mGet-Content: [0mQ:\git\sudoku\docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\cwd-demo\block-3.ps1:3[0m
+[31;1m[0m[36;1mLine |[0m
+[31;1m[0m[36;1m[36;1m   3 | [0m $m = [36;1mGet-Content docs\classic9-normal-hit-rate\evidence\sa-opus\pack-[0m …[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mCannot find path[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m[31;1m[36;1m     | [31;1m'Q:\git\sudoku\docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\cwd-demo\no-such-manifest.json'[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m[31;1m[36;1m[31;1m[36;1m     | [31;1mbecause it does not exist.[0m
+--- observations
+files written: argv-new.txt
+Q:\git\docs exists afterwards: False

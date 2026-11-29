@@ -1,0 +1,7 @@
+S-AV14-opus-runner-a exit=0 seconds=0.072
+S-AV14-opus-runner-b exit=1 seconds=0.063
+S-AV14-opus-runner-f exit=0 seconds=0.073 (file-only)
+S-AV14-opus-runner-p exit=0 seconds=0.066
+S-AV14-opus-runner-pm exit=0 seconds=0.065 (file-only)
+S-AV14-opus-runner-bad exit=3 seconds=0.067
+S-AV14-opus-runner-bad THROWN: S-AV14-opus-runner-bad command failed: 3

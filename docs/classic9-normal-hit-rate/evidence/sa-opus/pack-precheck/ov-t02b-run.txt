@@ -1,0 +1,431 @@
+== overlay Q:\git\sudoku\docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\ov-t02b-engine
+== step 5: development check
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   cache: 129 passed  (13.64 s)
+ok   digger: 80 passed  (1.10 s)
+ok   digger-target: 75 passed  (1.80 s)
+(node:26208) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok   export: 87 passed  (5.69 s)
+ok   help: 30 passed  (4.31 s)
+ok   history: 59 passed  (1.59 s)
+ok   pipeline: 174 passed  (37.65 s)
+ok   player: 70 passed  (45.28 s)
+
+Suites: 8
+Tests:  704 total, 704 passed, 0 failed, 0 skipped
+Time:   111.06 s running tests, 111.39 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/pins.json
+S-AV14-opus-pack-t02b-pins exit=0 seconds=111.641
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+FAIL smoke: 43 passed, 1 failed  (2.88 s)
+
+Failures:
+  FAIL smoke > smoke: every variant makes a valid puzzle > the puzzle of classic9/normal with the first fixed seed is unchanged (regression hash)
+       AssertionError: expected "41c0f39904829b75" to be "643c9fdcc775c3a0"
+       at Object.<anonymous> (Q:\git\sudoku\generator\tests\suites\smoke.test.js:73:55)
+       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+       at async main (Q:\git\sudoku\generator\tests\node-runner.js:357:19)
+
+Suites: 1
+Tests:  44 total, 43 passed, 1 failed, 0 skipped
+Time:   2.88 s running tests, 3.08 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/smoke-before.json
+S-AV14-opus-pack-t02b-smoke-before exit=1 seconds=3.281
+== step 6: identity
+IDENTITY EQUAL 40 rows (E pipeline), exact 39 of 40
+S-AV14-opus-pack-t02b-ident-qual40 exit=0 seconds=12.01
+IDENTITY EQUAL 100 rows (O digger), exact 100 of 100
+S-AV14-opus-pack-t02b-ident-batch exit=0 seconds=22.12
+== step 7: the 520 records
+  classic4/veryEasy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.0 s)
+recorded 20 of 520 keys (classic4/veryEasy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/classic4-veryEasy.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-classic4-veryEasy exit=0 seconds=0.655
+  classic6/veryEasy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.0 s)
+recorded 20 of 520 keys (classic6/veryEasy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/classic6-veryEasy.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-classic6-veryEasy exit=0 seconds=0.634
+  classic6/hard: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (2.6 s)
+recorded 20 of 520 keys (classic6/hard, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/classic6-hard.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-classic6-hard exit=0 seconds=3.158
+  classic9/veryEasy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.0 s)
+recorded 20 of 520 keys (classic9/veryEasy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/classic9-veryEasy.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-classic9-veryEasy exit=0 seconds=0.647
+  classic9/easy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (5.5 s)
+recorded 20 of 520 keys (classic9/easy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/classic9-easy.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-classic9-easy exit=0 seconds=6.109
+  classic9/normal: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (5.3 s)
+recorded 20 of 520 keys (classic9/normal, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/classic9-normal.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-classic9-normal exit=0 seconds=5.899
+  classic9/hard: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.8 s)
+recorded 20 of 520 keys (classic9/hard, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/classic9-hard.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-classic9-hard exit=0 seconds=1.337
+  classic9/expert: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (3.0 s)
+recorded 20 of 520 keys (classic9/expert, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/classic9-expert.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-classic9-expert exit=0 seconds=3.577
+  classic9/master: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (2.1 s)
+recorded 20 of 520 keys (classic9/master, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/classic9-master.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-classic9-master exit=0 seconds=2.673
+  classic9/nightmare: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (9.9 s)
+recorded 20 of 520 keys (classic9/nightmare, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/classic9-nightmare.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-classic9-nightmare exit=0 seconds=10.449
+  mega12/normal: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.4 s)
+recorded 20 of 520 keys (mega12/normal, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/mega12-normal.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-mega12-normal exit=0 seconds=1.045
+  mega16/easy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.4 s)
+recorded 20 of 520 keys (mega16/easy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/mega16-easy.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-mega16-easy exit=0 seconds=0.987
+  diagonalX/easy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (4.5 s) (level offered for these records only)
+recorded 20 of 520 keys (diagonalX/easy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/diagonalX-easy.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-diagonalX-easy exit=0 seconds=5.02
+  diagonalX/nightmare: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (19.7 s)
+recorded 20 of 520 keys (diagonalX/nightmare, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/diagonalX-nightmare.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-diagonalX-nightmare exit=0 seconds=20.236
+  hyper/hard: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.5 s)
+recorded 20 of 520 keys (hyper/hard, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/hyper-hard.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-hyper-hard exit=0 seconds=1.107
+  jigsaw9/normal: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.8 s)
+recorded 20 of 520 keys (jigsaw9/normal, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/jigsaw9-normal.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-jigsaw9-normal exit=0 seconds=1.368
+  jigsaw9/master: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (4.1 s)
+recorded 20 of 520 keys (jigsaw9/master, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/jigsaw9-master.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-jigsaw9-master exit=0 seconds=4.662
+  killer/easy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.3 s)
+recorded 20 of 520 keys (killer/easy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/killer-easy.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-killer-easy exit=0 seconds=0.865
+  killer/hard: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (136.4 s) (level offered for these records only)
+recorded 20 of 520 keys (killer/hard, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/killer-hard.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-killer-hard exit=0 seconds=137.039
+  greaterThan/normal: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (17.0 s)
+recorded 20 of 520 keys (greaterThan/normal, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/greaterThan-normal.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-greaterThan-normal exit=0 seconds=17.71
+  greaterThan/hard: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (15.6 s)
+recorded 20 of 520 keys (greaterThan/hard, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/greaterThan-hard.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-greaterThan-hard exit=0 seconds=16.237
+  samurai/easy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (8.4 s) (level offered for these records only)
+recorded 20 of 520 keys (samurai/easy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/samurai-easy.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-samurai-easy exit=0 seconds=8.953
+  sohei/veryEasy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.1 s)
+recorded 20 of 520 keys (sohei/veryEasy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/sohei-veryEasy.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-sohei-veryEasy exit=0 seconds=0.733
+  butterfly/normal: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (4.9 s)
+recorded 20 of 520 keys (butterfly/normal, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/butterfly-normal.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-butterfly-normal exit=0 seconds=5.522
+  flower/normal: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (7.8 s)
+recorded 20 of 520 keys (flower/normal, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/flower-normal.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-flower-normal exit=0 seconds=8.432
+  wordoku/normal: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (5.1 s) (level offered for these records only)
+recorded 20 of 520 keys (wordoku/normal, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/h520/wordoku-normal.json; a ledger is one shard, merge them all with --hash-merge
+S-AV14-opus-pack-t02b-h520-wordoku-normal exit=0 seconds=5.715
+== step 7: check (file-only)
+merged 26 ledgers: all 520 keys exactly once, recorded from the current sources
+CHANGED classic6/hard: seeds 21, 89, 144, 233, 4181, 6765
+CHANGED classic9/easy: seeds 3, 5, 21, 34, 987, 1597, 2584
+CHANGED classic9/normal: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 987, 1597, 2584, 6765, 10946
+CHANGED classic9/expert: seeds 13, 89, 233, 10946
+CHANGED diagonalX/easy: seeds 3, 8, 55, 89, 233, 1597, 4181
+CHANGED samurai/easy: seeds 8, 987
+CHANGED butterfly/normal: seeds 3, 610, 1597, 10946
+CHANGED flower/normal: seeds 2, 1597
+CHANGED wordoku/normal: seeds 3, 5, 8, 13, 21, 55, 233, 610, 2584, 4181, 6765, 10946
+regression hashes: 62 of 520 puzzles changed (merged ledgers, nothing generated)
+h520-check exit=1
+== step 8: update into a copy (file-only)
+merged 26 ledgers: all 520 keys exactly once, recorded from the current sources
+CHANGED classic6/hard: seeds 21, 89, 144, 233, 4181, 6765
+CHANGED classic9/easy: seeds 3, 5, 21, 34, 987, 1597, 2584
+CHANGED classic9/normal: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 987, 1597, 2584, 6765, 10946
+CHANGED classic9/expert: seeds 13, 89, 233, 10946
+CHANGED diagonalX/easy: seeds 3, 8, 55, 89, 233, 1597, 4181
+CHANGED samurai/easy: seeds 8, 987
+CHANGED butterfly/normal: seeds 3, 610, 1597, 10946
+CHANGED flower/normal: seeds 2, 1597
+CHANGED wordoku/normal: seeds 3, 5, 8, 13, 21, 55, 233, 610, 2584, 4181, 6765, 10946
+62 of 520 hashes differ from the current fixture
+wrote docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/regression.js: 26 combinations x 20 seeds (merged ledgers, nothing generated)
+h520-update exit=0
+== step 9: the five wires
+G09 killer expert 3514204290: 27.7 s (level offered for this request only: killer:expert)
+recorded 1 of 5 keys (G09) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/wire/G09.json; a ledger is one shard, merge them all with --merge
+S-AV14-opus-pack-t02b-wire-G09 exit=0 seconds=28.29
+G10 killer nightmare 42: 10.2 s (level offered for this request only: killer:nightmare)
+recorded 1 of 5 keys (G10) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/wire/G10.json; a ledger is one shard, merge them all with --merge
+S-AV14-opus-pack-t02b-wire-G10 exit=0 seconds=10.853
+G11 greaterThan expert 42: 7.2 s
+recorded 1 of 5 keys (G11) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/wire/G11.json; a ledger is one shard, merge them all with --merge
+S-AV14-opus-pack-t02b-wire-G11 exit=0 seconds=7.784
+G12 greaterThan hard 3115968914: 0.3 s
+recorded 1 of 5 keys (G12) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/wire/G12.json; a ledger is one shard, merge them all with --merge
+S-AV14-opus-pack-t02b-wire-G12 exit=0 seconds=0.881
+G13 samurai nightmare 42: 11.6 s (level offered for this request only: samurai:nightmare)
+recorded 1 of 5 keys (G13) in docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/wire/G13.json; a ledger is one shard, merge them all with --merge
+S-AV14-opus-pack-t02b-wire-G13 exit=0 seconds=12.193
+== step 9: check (file-only)
+merged 5 ledgers: all 5 keys exactly once, recorded from the current sources
+G09: 11 fields differ from replay-wire.js
+  generatorVersion: saved 2, fresh 3
+  config.generatorVersion: saved 2, fresh 3
+  work[4].ratings: saved 337, fresh 341
+  work[4].localSearches[0].ratings: saved 69, fresh 73
+  work[4].localSearches[0].shallowRatings: saved 69, fresh 73
+  work[6].ratings: saved 253, fresh 257
+  work[6].localSearches[0].ratings: saved 41, fresh 45
+  work[6].localSearches[0].shallowRatings: saved 41, fresh 45
+  work[7].ratings: saved 466, fresh 454
+  work[7].localSearches[0].ratings: saved 198, fresh 186
+  work[7].localSearches[0].shallowRatings: saved 198, fresh 186
+G10: 2 fields differ from replay-wire.js
+  generatorVersion: saved 2, fresh 3
+  config.generatorVersion: saved 2, fresh 3
+G11: 2 fields differ from replay-wire.js
+  generatorVersion: saved 2, fresh 3
+  config.generatorVersion: saved 2, fresh 3
+G12: 2 fields differ from replay-wire.js
+  generatorVersion: saved 2, fresh 3
+  config.generatorVersion: saved 2, fresh 3
+G13: 2 fields differ from replay-wire.js
+  generatorVersion: saved 2, fresh 3
+  config.generatorVersion: saved 2, fresh 3
+replay-wire.js differs; regenerate it with node tests/replay-fixtures.js --write only if the generator changed on purpose
+wire-check exit=1
+== step 10: write into a copy (file-only)
+merged 5 ledgers: all 5 keys exactly once, recorded from the current sources
+wrote docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/ov-t02b-run/replay-wire.js (21 lines) from the merged ledgers
+wire-write exit=0
+== byte comparisons
+regression.js equal: True
+replay-wire.js equal: True
+== step 11: the golden merge-check on the pre-check ledgers (preload-v3, file-only)
+merged 14 ledgers: all 14 keys exactly once, recorded from the current sources
+G01: matches replay-goldens.js
+G02: matches replay-goldens.js
+G03: matches replay-goldens.js
+G04: matches replay-goldens.js
+G05: matches replay-goldens.js
+G06: matches replay-goldens.js
+G07: matches replay-goldens.js
+G08: matches replay-goldens.js
+G09: matches replay-goldens.js
+G10: matches replay-goldens.js
+G11: matches replay-goldens.js
+G12: matches replay-goldens.js
+G13: matches replay-goldens.js
+G14: matches replay-goldens.js
+replay-goldens.js is up to date
+golden-check exit=0
+merged 5 ledgers: all 5 keys exactly once, recorded from the current sources
+G09: 11 fields differ from replay-wire.js
+  generatorVersion: saved 2, fresh 3
+  config.generatorVersion: saved 2, fresh 3
+  work[4].ratings: saved 337, fresh 341
+  work[4].localSearches[0].ratings: saved 69, fresh 73
+  work[4].localSearches[0].shallowRatings: saved 69, fresh 73
+  work[6].ratings: saved 253, fresh 257
+  work[6].localSearches[0].ratings: saved 41, fresh 45
+  work[6].localSearches[0].shallowRatings: saved 41, fresh 45
+  work[7].ratings: saved 466, fresh 454
+  work[7].localSearches[0].ratings: saved 198, fresh 186
+  work[7].localSearches[0].shallowRatings: saved 198, fresh 186
+G10: 2 fields differ from replay-wire.js
+  generatorVersion: saved 2, fresh 3
+  config.generatorVersion: saved 2, fresh 3
+G11: 2 fields differ from replay-wire.js
+  generatorVersion: saved 2, fresh 3
+  config.generatorVersion: saved 2, fresh 3
+G12: 2 fields differ from replay-wire.js
+  generatorVersion: saved 2, fresh 3
+  config.generatorVersion: saved 2, fresh 3
+G13: 2 fields differ from replay-wire.js
+  generatorVersion: saved 2, fresh 3
+  config.generatorVersion: saved 2, fresh 3
+replay-wire.js differs; regenerate it with node tests/replay-fixtures.js --write only if the generator changed on purpose
+wire-v3-check exit=1
+== step 12: quick sets on the refreshed state
+-- after the refresh: the recheck of the 520 records and of the wires (file-only)
+merged 26 ledgers: all 520 keys exactly once, recorded from the current sources
+regression hashes: all 520 puzzles unchanged (merged ledgers, nothing generated)
+h520-recheck exit=0
+merged 5 ledgers: all 5 keys exactly once, recorded from the current sources
+G09: matches replay-wire.js
+G10: matches replay-wire.js
+G11: matches replay-wire.js
+G12: matches replay-wire.js
+G13: matches replay-wire.js
+replay-wire.js is up to date
+wire-recheck exit=0
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   bits: 32 passed  (63 ms)
+ok   board-view: 37 passed  (56 ms)
+ok   constraints: 43 passed  (80 ms)
+ok   exchange: 20 passed  (219 ms)
+ok   harness: 25 passed  (2.14 s)
+ok   logical-solver: 105 passed  (346 ms)
+ok   model: 55 passed  (41 ms)
+ok   solver: 53 passed  (2.68 s)
+ok   symbols: 12 passed  (2 ms)
+ok   tech-als: 174 passed  (16.30 s)
+ok   tech-basic: 167 passed  (1.84 s)
+ok   tech-cage: 33 passed  (27 ms)
+ok   tech-chain: 239 passed  (25.93 s)
+ok   tech-fish: 488 passed  (21.70 s)
+ok   tech-subset: 172 passed  (8.78 s)
+ok   tech-wing: 496 passed  (11.53 s)
+ok   techniques: 286 passed  (6.72 s)
+ok   wordbook: 7 passed  (8 ms)
+
+Suites: 18
+Tests:  2444 total, 2444 passed, 0 failed, 0 skipped
+Time:   98.47 s running tests, 98.84 s total
+Results: generator/@{id=shared-small; name=shared and small suites; shards=System.Object[]}/qs-g/core-shared.json
+S-AV14-opus-pack-t02b-qs-core-shared exit=0 seconds=99.096
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   steps: 59 passed  (32.18 s)
+
+Suites: 1
+Tests:  59 total, 59 passed, 0 failed, 0 skipped
+Time:   32.18 s running tests, 32.37 s total
+Results: generator/@{id=shared-small; name=shared and small suites; shards=System.Object[]}/qs-g/steps.json
+S-AV14-opus-pack-t02b-qs-steps exit=0 seconds=32.575
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   replay: 159 passed  (31.23 s)
+
+Suites: 1
+Tests:  159 total, 159 passed, 0 failed, 0 skipped
+Time:   31.23 s running tests, 31.43 s total
+Results: generator/@{id=shared-small; name=shared and small suites; shards=System.Object[]}/qs-g/replay.json
+S-AV14-opus-pack-t02b-qs-replay exit=0 seconds=31.624
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   mega: 108 passed  (21.27 s)
+
+Suites: 1
+Tests:  108 total, 108 passed, 0 failed, 0 skipped
+Time:   21.27 s running tests, 21.48 s total
+Results: generator/@{id=shared-small; name=shared and small suites; shards=System.Object[]}/qs-g/mega.json
+S-AV14-opus-pack-t02b-qs-mega exit=0 seconds=21.681
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   a11y: 31 passed  (66 ms)
+ok   cache: 129 passed  (13.62 s)
+(node:8072) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok   controls: 52 passed  (160 ms)
+ok   difficulty-diagnostics: 94 passed  (13.65 s)
+ok   difficulty-floor: 48 passed  (19.96 s)
+ok   digger: 80 passed  (1.06 s)
+ok   events: 68 passed  (602 ms)
+ok   export: 87 passed  (4.92 s)
+ok   format: 18 passed  (150 ms)
+ok   full-grid: 51 passed  (2.63 s)
+ok   help: 30 passed  (4.34 s)
+ok   history: 59 passed  (1.61 s)
+ok   i18n: 97 passed  (1.46 s)
+ok   manual-corpus: 53 passed  (5.02 s)
+ok   mega-contract: 44 passed  (3.01 s)
+ok   multigrid: 184 passed  (24.54 s)
+ok   pattern-cost-tools: 44 passed  (6.06 s)
+ok   perf-tooling: 31 passed  (13.95 s)
+ok   purity: 42 passed  (26 ms)
+ok   qualification-records: 46 passed  (2.25 s)
+ok   recovery-profile: 28 passed  (978 ms)
+ok   replay-recorders: 39 passed  (13.26 s)
+ok   result-view: 23 passed  (1.23 s)
+ok   rng: 28 passed  (31 ms)
+ok   smoke: 44 passed  (2.84 s)
+ok   store: 91 passed  (119 ms)
+ok   technique-weights: 20 passed  (7 ms)
+ok   theme: 57 passed  (37 ms)
+ok   ui-contract: 68 passed  (377 ms)
+ok   variants-registry: 12 passed  (10 ms)
+ok   worker: 166 passed  (48.45 s)
+
+Suites: 31
+Tests:  1864 total, 1864 passed, 0 failed, 0 skipped
+Time:   186.41 s running tests, 186.79 s total
+Results: generator/@{id=own-suites; name=own suites; shards=System.Object[]}/qs-g/own-fast.json
+S-AV14-opus-pack-t02b-qs-own-fast exit=0 seconds=187.073
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   digger-target: 75 passed  (2.10 s)
+
+Suites: 1
+Tests:  75 total, 75 passed, 0 failed, 0 skipped
+Time:   2.10 s running tests, 2.33 s total
+Results: generator/@{id=own-suites; name=own suites; shards=System.Object[]}/qs-g/digger-target.json
+S-AV14-opus-pack-t02b-qs-digger-target exit=0 seconds=2.551
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   pipeline: 174 passed  (38.53 s)
+
+Suites: 1
+Tests:  174 total, 174 passed, 0 failed, 0 skipped
+Time:   38.54 s running tests, 38.75 s total
+Results: generator/@{id=pipeline; name=pipeline; shards=System.Object[]}/qs-g/pipeline.json
+S-AV14-opus-pack-t02b-qs-pipeline exit=0 seconds=38.964
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   player: 70 passed  (42.94 s)
+
+Suites: 1
+Tests:  70 total, 70 passed, 0 failed, 0 skipped
+Time:   42.94 s running tests, 43.12 s total
+Results: generator/@{id=replay-player; name=replay player; shards=System.Object[]}/qs-g/player.json
+S-AV14-opus-pack-t02b-qs-player exit=0 seconds=43.317
+Sudoku Player tests  (node v26.13.0)
+Sources: 40 loaded, 0 listed but not present (--verbose lists them)
+
+ok   bits: 32 passed  (63 ms)
+ok   board-view: 37 passed  (66 ms)
+ok   constraints: 43 passed  (73 ms)
+ok   exchange: 20 passed  (217 ms)
+ok   harness: 25 passed  (1.86 s)
+ok   logical-solver: 105 passed  (333 ms)
+ok   model: 55 passed  (50 ms)
+ok   solver: 53 passed  (2.71 s)
+ok   symbols: 12 passed  (2 ms)
+ok   tech-als: 174 passed  (16.32 s)
+ok   tech-basic: 167 passed  (1.84 s)
+ok   tech-cage: 33 passed  (27 ms)
+ok   tech-chain: 239 passed  (25.86 s)
+ok   tech-fish: 488 passed  (21.41 s)
+ok   tech-subset: 172 passed  (8.96 s)
+ok   tech-wing: 496 passed  (11.39 s)
+ok   techniques: 286 passed  (7.01 s)
+ok   wordbook: 7 passed  (8 ms)
+ok   a11y: 24 passed  (19 ms)
+ok   app: 15 passed  (13 ms)
+ok   fixtures: 21 passed  (13 ms)
+ok   help-example-tools: 51 passed  (4.97 s)
+ok   help: 28 passed  (6.49 s)
+ok   i18n: 77 passed  (214 ms)
+ok   importer: 97 passed  (333 ms)
+ok   model-aids: 7 passed  (2 ms)
+ok   play: 75 passed  (539 ms)
+ok   progress: 27 passed  (51 ms)
+ok   store: 17 passed  (3 ms)
+ok   text-boards: 14 passed  (14 ms)
+ok   theme: 54 passed  (37 ms)
+ok   ui-contract: 63 passed  (154 ms)
+
+Suites: 32
+Tests:  3014 total, 3014 passed, 0 failed, 0 skipped
+Time:   111.05 s running tests, 111.37 s total
+Results: player/@{id=replay-player; name=replay player; shards=System.Object[]}/qs-p.json
+(node:24308) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+S-AV14-opus-pack-t02b-qs-p exit=0 seconds=111.593
+== done

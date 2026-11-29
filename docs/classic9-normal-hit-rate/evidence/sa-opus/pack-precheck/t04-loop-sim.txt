@@ -1,0 +1,8 @@
+STOP gate exit 1 at Q-T04 3 (C9N-T04-classic9-normal-invalid): QUALIFICATION classic9/normal: BLOCKING (0 integrity, 1 correctness, 0 unexpected error(s); request #13 (seed 3579566116): valid is false)
+--- loop.txt
+Q-T04 1 C9N-T04-classic9-normal runner=0 gate=0 QUALIFICATION classic9/normal: ok (offered, 36/40)
+Q-T04 2 C9N-T04-mega16-hell1 runner=0 gate=0 QUALIFICATION mega16/hell1: ok (hidden, 0/9, stopped time; bounded misses: budget.exceeded 9)
+Q-T04 3 C9N-T04-classic9-normal-invalid runner=0 gate=1 QUALIFICATION classic9/normal: BLOCKING (0 integrity, 1 correctness, 0 unexpected error(s); request #13 (seed 3579566116): valid is false)
+STOP gate exit 1 at Q-T04 3 (C9N-T04-classic9-normal-invalid): QUALIFICATION classic9/normal: BLOCKING (0 integrity, 1 correctness, 0 unexpected error(s); request #13 (seed 3579566116): valid is false)
+--- observations
+LOOP SIMULATION PASS (two valid cells pass: True; stops at the invalid puzzle under its offered verdict: True; the next cell never starts: True)

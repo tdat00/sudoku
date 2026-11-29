@@ -1,0 +1,6 @@
+HEAVY C9N-T03-GD-rest-01: pass (4 tests)
+exit=0
+HEAVY C9N-T03-killer-veryEasy: pass (1 tests)
+exit=0
+HEAVY C9N-T03-variants-classic6: pass (10 tests)
+exit=0

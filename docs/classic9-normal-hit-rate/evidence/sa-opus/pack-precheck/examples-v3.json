@@ -1,0 +1,528 @@
+{
+ "generatorVersion": 3,
+ "example": {
+  "exact": true,
+  "attempts": 1,
+  "score": 104,
+  "compactScores": [
+   0,
+   17,
+   28,
+   44,
+   46,
+   47,
+   104,
+   104
+  ],
+  "compactChanges": [
+   null,
+   17,
+   11,
+   16,
+   2,
+   1,
+   57,
+   0
+  ],
+  "kinds": [
+   "solution",
+   "random",
+   "random",
+   "random",
+   "guided",
+   "search",
+   "search",
+   "final"
+  ],
+  "details": 28,
+  "finalClues": 34,
+  "texts": {
+   "en": [
+    {
+     "title": "Full solution",
+     "text": "Fill the whole grid with a random solution that follows every rule (81 cells).",
+     "meta": "81 cells"
+    },
+    {
+     "title": "Random removals",
+     "text": "Clear 9 cells chosen at random: the puzzle can still be solved without their clues.",
+     "meta": "9 cells removed · 72 clues left"
+    },
+    {
+     "title": "Random removals",
+     "text": "Clear 10 cells chosen at random: the puzzle can still be solved without their clues.",
+     "meta": "10 cells removed · 62 clues left"
+    },
+    {
+     "title": "Random removals",
+     "text": "Clear 24 cells chosen at random: the puzzle can still be solved without their clues.",
+     "meta": "24 cells removed · 38 clues left"
+    },
+    {
+     "title": "Choosing clues to remove",
+     "text": "Across 2 accepted removals, compare 23 possible removals (7 rejected); the removed clues are at R2C8, R8C2, R4C9 and R6C1.",
+     "meta": "4 cells removed · 14 cells put back · 34 clues left"
+    },
+    {
+     "title": "Adjusting the puzzle",
+     "text": "Adjust the clues to look for a higher-scoring puzzle: clear 2 cells and restore 2 clues.",
+     "meta": "2 cells cleared · 2 clues restored · 34 clues left"
+    },
+    {
+     "title": "Adjusting the puzzle",
+     "text": "Adjust the clues to look for a higher-scoring puzzle: clear 2 cells and restore 2 clues.",
+     "meta": "2 cells cleared · 2 clues restored · 34 clues left"
+    },
+    {
+     "title": "Finished puzzle",
+     "text": "The finished puzzle: 34 clues.",
+     "meta": "34 clues"
+    }
+   ],
+   "vi": [
+    {
+     "title": "Lời giải đầy đủ",
+     "text": "Điền kín lưới bằng một lời giải ngẫu nhiên tuân theo mọi luật (81 ô).",
+     "meta": "81 ô"
+    },
+    {
+     "title": "Xóa ngẫu nhiên",
+     "text": "Bỏ số ở 9 ô được chọn ngẫu nhiên: đề vẫn giải được khi thiếu các số đó.",
+     "meta": "xóa 9 ô · còn 72 số cho sẵn"
+    },
+    {
+     "title": "Xóa ngẫu nhiên",
+     "text": "Bỏ số ở 10 ô được chọn ngẫu nhiên: đề vẫn giải được khi thiếu các số đó.",
+     "meta": "xóa 10 ô · còn 62 số cho sẵn"
+    },
+    {
+     "title": "Xóa ngẫu nhiên",
+     "text": "Bỏ số ở 24 ô được chọn ngẫu nhiên: đề vẫn giải được khi thiếu các số đó.",
+     "meta": "xóa 24 ô · còn 38 số cho sẵn"
+    },
+    {
+     "title": "Chọn số cho sẵn để bỏ",
+     "text": "Qua 2 lần chọn phương án bỏ số, đã xét 23 cách bỏ số (7 bị loại); các ô được bỏ số là R2C8, R8C2, R4C9 và R6C1.",
+     "meta": "xóa 4 ô · trả lại 14 ô · còn 34 số cho sẵn"
+    },
+    {
+     "title": "Điều chỉnh đề",
+     "text": "Qua 1 thay đổi trọn vẹn nhằm tìm đề có điểm cao hơn, tổng cộng bỏ số ở 2 ô và khôi phục 2 số cho sẵn.",
+     "meta": "bỏ số ở 2 ô · khôi phục 2 số cho sẵn · còn 34 số cho sẵn"
+    },
+    {
+     "title": "Điều chỉnh đề",
+     "text": "Qua 1 thay đổi trọn vẹn nhằm tìm đề có điểm cao hơn, tổng cộng bỏ số ở 2 ô và khôi phục 2 số cho sẵn.",
+     "meta": "bỏ số ở 2 ô · khôi phục 2 số cho sẵn · còn 34 số cho sẵn"
+    },
+    {
+     "title": "Đề hoàn chỉnh",
+     "text": "Đề hoàn chỉnh: 34 số cho sẵn.",
+     "meta": "34 số cho sẵn"
+    }
+   ]
+  }
+ },
+ "target": [
+  {
+   "seed": 1,
+   "exact": true,
+   "attempt": 3,
+   "sample": 9,
+   "attempts": 3,
+   "target": 133.75114149064757,
+   "expected": 133.75114149064757,
+   "holds": true
+  },
+  {
+   "seed": 2,
+   "exact": true,
+   "attempt": 1,
+   "sample": 4,
+   "attempts": 1,
+   "target": 97.77547343051992,
+   "expected": 97.77547343051992,
+   "holds": true
+  },
+  {
+   "seed": 3,
+   "exact": true,
+   "attempt": 1,
+   "sample": 12,
+   "attempts": 1,
+   "target": 161.0221448109951,
+   "expected": 105.41766615584493,
+   "holds": false
+  },
+  {
+   "seed": 4,
+   "exact": true,
+   "attempt": 4,
+   "sample": 5,
+   "attempts": 4,
+   "target": 151.88453894108534,
+   "expected": 151.88453894108534,
+   "holds": true
+  },
+  {
+   "seed": 5,
+   "exact": true,
+   "attempt": 1,
+   "sample": 12,
+   "attempts": 1,
+   "target": 46.855856428155676,
+   "expected": 46.204646044643596,
+   "holds": false
+  },
+  {
+   "seed": 6,
+   "exact": true,
+   "attempt": 4,
+   "sample": 12,
+   "attempts": 4,
+   "target": 57.17258412740193,
+   "expected": 57.17258412740193,
+   "holds": true
+  },
+  {
+   "seed": 7,
+   "exact": true,
+   "attempt": 5,
+   "sample": 1,
+   "attempts": 5,
+   "target": 89.69452214660123,
+   "expected": 89.69452214660123,
+   "holds": true
+  },
+  {
+   "seed": 8,
+   "exact": true,
+   "attempt": 1,
+   "sample": 10,
+   "attempts": 1,
+   "target": 49.6757625520695,
+   "expected": 49.6757625520695,
+   "holds": true
+  },
+  {
+   "seed": 9,
+   "exact": true,
+   "attempt": 4,
+   "sample": 12,
+   "attempts": 4,
+   "target": 91.8179206259083,
+   "expected": 96.74681686330587,
+   "holds": false
+  },
+  {
+   "seed": 10,
+   "exact": true,
+   "attempt": 1,
+   "sample": 3,
+   "attempts": 1,
+   "target": 70.88758089928888,
+   "expected": 70.88758089928888,
+   "holds": true
+  },
+  {
+   "seed": 11,
+   "exact": true,
+   "attempt": 3,
+   "sample": 12,
+   "attempts": 3,
+   "target": 132.58516646688804,
+   "expected": 48.76375199644826,
+   "holds": false
+  },
+  {
+   "seed": 12,
+   "exact": true,
+   "attempt": 4,
+   "sample": 5,
+   "attempts": 4,
+   "target": 122.95059629017487,
+   "expected": 122.95059629017487,
+   "holds": true
+  },
+  {
+   "seed": 13,
+   "exact": true,
+   "attempt": 2,
+   "sample": 2,
+   "attempts": 2,
+   "target": 119.51731518027373,
+   "expected": 119.51731518027373,
+   "holds": true
+  },
+  {
+   "seed": 14,
+   "exact": true,
+   "attempt": 1,
+   "sample": 12,
+   "attempts": 1,
+   "target": 159.85907747992314,
+   "expected": 67.60179685195908,
+   "holds": false
+  },
+  {
+   "seed": 15,
+   "exact": true,
+   "attempt": 1,
+   "sample": 12,
+   "attempts": 1,
+   "target": 145.85443922434933,
+   "expected": 164.41499881795608,
+   "holds": false
+  },
+  {
+   "seed": 16,
+   "exact": true,
+   "attempt": 1,
+   "sample": 1,
+   "attempts": 1,
+   "target": 58.00198901561089,
+   "expected": 58.00198901561089,
+   "holds": true
+  },
+  {
+   "seed": 17,
+   "exact": true,
+   "attempt": 2,
+   "sample": 12,
+   "attempts": 2,
+   "target": 123.8864873489365,
+   "expected": 73.45589310396463,
+   "holds": false
+  },
+  {
+   "seed": 18,
+   "exact": true,
+   "attempt": 1,
+   "sample": 12,
+   "attempts": 1,
+   "target": 53.80293967318721,
+   "expected": 53.80293967318721,
+   "holds": true
+  },
+  {
+   "seed": 19,
+   "exact": true,
+   "attempt": 1,
+   "sample": 1,
+   "attempts": 1,
+   "target": 145.19342217128724,
+   "expected": 145.19342217128724,
+   "holds": true
+  },
+  {
+   "seed": 20,
+   "exact": true,
+   "attempt": 1,
+   "sample": 2,
+   "attempts": 1,
+   "target": 110.7354673196096,
+   "expected": 110.7354673196096,
+   "holds": true
+  },
+  {
+   "seed": 21,
+   "exact": true,
+   "attempt": 4,
+   "sample": 12,
+   "attempts": 4,
+   "target": 62.64525737031363,
+   "expected": 81.57022277126089,
+   "holds": false
+  },
+  {
+   "seed": 22,
+   "exact": true,
+   "attempt": 1,
+   "sample": 2,
+   "attempts": 1,
+   "target": 162.5959756365046,
+   "expected": 162.5959756365046,
+   "holds": true
+  },
+  {
+   "seed": 23,
+   "exact": true,
+   "attempt": 1,
+   "sample": 12,
+   "attempts": 1,
+   "target": 55.111767378402874,
+   "expected": 130.0669998046942,
+   "holds": false
+  },
+  {
+   "seed": 24,
+   "exact": true,
+   "attempt": 1,
+   "sample": 10,
+   "attempts": 1,
+   "target": 92.38144157105125,
+   "expected": 92.38144157105125,
+   "holds": true
+  },
+  {
+   "seed": 25,
+   "exact": true,
+   "attempt": 4,
+   "sample": 4,
+   "attempts": 4,
+   "target": 161.72424310119823,
+   "expected": 161.72424310119823,
+   "holds": true
+  },
+  {
+   "seed": 26,
+   "exact": true,
+   "attempt": 1,
+   "sample": 1,
+   "attempts": 1,
+   "target": 164.0852558996994,
+   "expected": 164.0852558996994,
+   "holds": true
+  },
+  {
+   "seed": 27,
+   "exact": true,
+   "attempt": 6,
+   "sample": 2,
+   "attempts": 6,
+   "target": 84.55278130830266,
+   "expected": 84.55278130830266,
+   "holds": true
+  },
+  {
+   "seed": 28,
+   "exact": true,
+   "attempt": 1,
+   "sample": 12,
+   "attempts": 1,
+   "target": 84.02747055748478,
+   "expected": 137.6171133108437,
+   "holds": false
+  },
+  {
+   "seed": 29,
+   "exact": true,
+   "attempt": 3,
+   "sample": 3,
+   "attempts": 3,
+   "target": 168.8309007359203,
+   "expected": 168.8309007359203,
+   "holds": true
+  },
+  {
+   "seed": 30,
+   "exact": true,
+   "attempt": 3,
+   "sample": 11,
+   "attempts": 3,
+   "target": 128.81432353751734,
+   "expected": 128.81432353751734,
+   "holds": true
+  },
+  {
+   "seed": 31,
+   "exact": true,
+   "attempt": 1,
+   "sample": 12,
+   "attempts": 1,
+   "target": 132.51670218072832,
+   "expected": 103.29321683733724,
+   "holds": false
+  },
+  {
+   "seed": 32,
+   "exact": true,
+   "attempt": 1,
+   "sample": 3,
+   "attempts": 1,
+   "target": 144.05775448540226,
+   "expected": 144.05775448540226,
+   "holds": true
+  },
+  {
+   "seed": 33,
+   "exact": true,
+   "attempt": 1,
+   "sample": 12,
+   "attempts": 1,
+   "target": 106.28520360100083,
+   "expected": 106.28520360100083,
+   "holds": true
+  },
+  {
+   "seed": 34,
+   "exact": true,
+   "attempt": 2,
+   "sample": 12,
+   "attempts": 2,
+   "target": 76.31071420270018,
+   "expected": 72.99569088150747,
+   "holds": false
+  },
+  {
+   "seed": 35,
+   "exact": true,
+   "attempt": 3,
+   "sample": 7,
+   "attempts": 3,
+   "target": 144.39105168683454,
+   "expected": 144.39105168683454,
+   "holds": true
+  },
+  {
+   "seed": 36,
+   "exact": true,
+   "attempt": 1,
+   "sample": 4,
+   "attempts": 1,
+   "target": 82.3427123890724,
+   "expected": 82.3427123890724,
+   "holds": true
+  },
+  {
+   "seed": 37,
+   "exact": true,
+   "attempt": 1,
+   "sample": 1,
+   "attempts": 1,
+   "target": 174.93031997582875,
+   "expected": 174.93031997582875,
+   "holds": true
+  },
+  {
+   "seed": 38,
+   "exact": true,
+   "attempt": 3,
+   "sample": 12,
+   "attempts": 3,
+   "target": 156.05534421396442,
+   "expected": 108.13006041571498,
+   "holds": false
+  },
+  {
+   "seed": 39,
+   "exact": true,
+   "attempt": 3,
+   "sample": 3,
+   "attempts": 3,
+   "target": 168.0078353639692,
+   "expected": 168.0078353639692,
+   "holds": true
+  },
+  {
+   "seed": 40,
+   "exact": true,
+   "attempt": 4,
+   "sample": 10,
+   "attempts": 4,
+   "target": 165.05836072261445,
+   "expected": 165.05836072261445,
+   "holds": true
+  }
+ ]
+}
