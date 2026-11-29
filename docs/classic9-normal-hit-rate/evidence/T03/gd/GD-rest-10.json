@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "app": "generator",
+  "node": "v26.13.0",
+  "sourceHash": "f75704a5bbabc468a040213b287a955f8b162d51fdd66bd7581a14dda1405514",
+  "timeFactor": 2,
+  "selection": {"set":"suites","suites":["difficulty"],"filter":"difficulty > digger: technique-bounded oracle >","exact":null,"count":7},
+  "complete": true,
+  "sourceStable": true,
+  "wallMs": 1685.2,
+  "results": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "bailed": false,
+    "ms": 1477.6,
+    "tests": [
+      {"suite":"difficulty","name":"keeps the puzzle solvable with the allowed techniques only, which also makes it unique","fullName":"difficulty > digger: technique-bounded oracle > keeps the puzzle solvable with the allowed techniques only, which also makes it unique","status":"pass","ms":41.98,"reason":"","error":null,"ordinal":59},
+      {"suite":"difficulty","name":"stops at the upper edge of a band: no accepted removal takes the score to maxScore","fullName":"difficulty > digger: technique-bounded oracle > stops at the upper edge of a band: no accepted removal takes the score to maxScore","status":"pass","ms":49.789,"reason":"","error":null,"ordinal":60},
+      {"suite":"difficulty","name":"digs less deep with fewer techniques: singles only never beats more techniques","fullName":"difficulty > digger: technique-bounded oracle > digs less deep with fewer techniques: singles only never beats more techniques","status":"pass","ms":881.308,"reason":"","error":null,"ordinal":61},
+      {"suite":"difficulty","name":"never uses a technique that assumes uniqueness: it is listed, but the oracle skips it","fullName":"difficulty > digger: technique-bounded oracle > never uses a technique that assumes uniqueness: it is listed, but the oracle skips it","status":"pass","ms":498.759,"reason":"","error":null,"ordinal":62},
+      {"suite":"difficulty","name":"reports the groups it removed, in order, and they account for every removed clue","fullName":"difficulty > digger: technique-bounded oracle > reports the groups it removed, in order, and they account for every removed clue","status":"pass","ms":1.107,"reason":"","error":null,"ordinal":63},
+      {"suite":"difficulty","name":"continues a dug puzzle from startGivens without touching the clues that were kept","fullName":"difficulty > digger: technique-bounded oracle > continues a dug puzzle from startGivens without touching the clues that were kept","status":"pass","ms":3.509,"reason":"","error":null,"ordinal":64},
+      {"suite":"difficulty","name":"rejects options it cannot use","fullName":"difficulty > digger: technique-bounded oracle > rejects options it cannot use","status":"pass","ms":0.579,"reason":"","error":null,"ordinal":65}
+    ],
+    "suites": [
+      {"name":"difficulty","total":7,"passed":7,"failed":0,"skipped":0,"ms":1477.407}
+    ],
+    "benches": []
+  },
+  "registrationErrors": [],
+  "argv": ["--suite=difficulty","--filter=difficulty > digger: technique-bounded oracle >","--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-10.json"],
+  "machine": {"platform":"win32","arch":"x64","cpu":"AMD EPYC 7763 64-Core Processor","cores":16,"memoryGiB":64}
+}

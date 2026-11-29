@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "app": "generator",
+  "node": "v26.13.0",
+  "sourceHash": "f75704a5bbabc468a040213b287a955f8b162d51fdd66bd7581a14dda1405514",
+  "timeFactor": 2,
+  "selection": {"set":"suites","suites":["variants"],"filter":"> variants: classic6 >","exact":null,"count":10},
+  "complete": true,
+  "sourceStable": true,
+  "wallMs": 1011.7,
+  "results": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "bailed": false,
+    "ms": 816,
+    "tests": [
+      {"suite":"variants","name":"CV0 the definition and its difficulty spec are sound","fullName":"variants > variants: classic6 > CV0 the definition and its difficulty spec are sound","status":"pass","ms":2.616,"reason":"","error":null,"ordinal":9},
+      {"suite":"variants","name":"CV1 every model passes model.validate (all option values too)","fullName":"variants > variants: classic6 > CV1 every model passes model.validate (all option values too)","status":"pass","ms":2.091,"reason":"","error":null,"ordinal":10},
+      {"suite":"variants","name":"CV2 full grids are valid for every seed","fullName":"variants > variants: classic6 > CV2 full grids are valid for every seed","status":"pass","ms":2.835,"reason":"","error":null,"ordinal":11},
+      {"suite":"variants","name":"CV3 veryEasy: puzzles at the supported level","fullName":"variants > variants: classic6 > CV3 veryEasy: puzzles at the supported level","status":"pass","ms":10.476,"reason":"","error":null,"ordinal":12},
+      {"suite":"variants","name":"CV3 hard: puzzles at the supported level","fullName":"variants > variants: classic6 > CV3 hard: puzzles at the supported level","status":"pass","ms":544.991,"reason":"","error":null,"ordinal":13},
+      {"suite":"variants","name":"CV3 unsupported: other levels are refused","fullName":"variants > variants: classic6 > CV3 unsupported: other levels are refused","status":"pass","ms":0.526,"reason":"","error":null,"ordinal":14},
+      {"suite":"variants","name":"CV4 invariants I1-I7 hold (I6 with the variant's clue floor)","fullName":"variants > variants: classic6 > CV4 invariants I1-I7 hold (I6 with the variant's clue floor)","status":"pass","ms":1.192,"reason":"","error":null,"ordinal":15},
+      {"suite":"variants","name":"CV5 the same seed gives the same puzzle","fullName":"variants > variants: classic6 > CV5 the same seed gives the same puzzle","status":"pass","ms":249.444,"reason":"","error":null,"ordinal":16},
+      {"suite":"variants","name":"CV6 soft: generation never hangs (milestones: perf.test.js)","fullName":"variants > variants: classic6 > CV6 soft: generation never hangs (milestones: perf.test.js)","status":"pass","ms":0.098,"reason":"","error":null,"ordinal":17},
+      {"suite":"variants","name":"CV7 name, options and levels exist in both locale packs","fullName":"variants > variants: classic6 > CV7 name, options and levels exist in both locale packs","status":"pass","ms":0.96,"reason":"","error":null,"ordinal":18}
+    ],
+    "suites": [
+      {"name":"variants","total":10,"passed":10,"failed":0,"skipped":0,"ms":815.758}
+    ],
+    "benches": []
+  },
+  "registrationErrors": [],
+  "argv": ["--suite=variants","--filter=> variants: classic6 >","--results=../docs/classic9-normal-hit-rate/evidence/T03/variants/classic6.json"],
+  "machine": {"platform":"win32","arch":"x64","cpu":"AMD EPYC 7763 64-Core Processor","cores":16,"memoryGiB":64}
+}

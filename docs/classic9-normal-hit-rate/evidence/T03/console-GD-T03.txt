@@ -1,0 +1,264 @@
+=== GD-T03 1/22 C9N-T03-GD-normal (bound 86 s; remainder 1,351.0 s, needs 86.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-normal.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 8 passed  (22.06 s)
+
+Suites: 1
+Tests:  8 total, 8 passed, 0 failed, 0 skipped
+Time:   22.06 s running tests, 22.29 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-normal.json
+C9N-T03-GD-normal exit=0 seconds=22.505
+FAMILY GD-T03: 1 invocation(s) ran; used 22.5 s of 1351 s; command exits: 0 x 1
+=== GD-T03 2/22 C9N-T03-GD-veryEasy (bound 32 s; remainder 1,328.5 s, needs 32.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > veryEasy >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-veryEasy.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 8 passed  (123 ms)
+
+Suites: 1
+Tests:  8 total, 8 passed, 0 failed, 0 skipped
+Time:   123 ms running tests, 324 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-veryEasy.json
+C9N-T03-GD-veryEasy exit=0 seconds=0.522
+FAMILY GD-T03: 1 invocation(s) ran; used 23.0 s of 1351 s; command exits: 0 x 1
+=== GD-T03 3/22 C9N-T03-GD-easy (bound 78 s; remainder 1,328.0 s, needs 78.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > easy >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-easy.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 8 passed  (20.34 s)
+
+Suites: 1
+Tests:  8 total, 8 passed, 0 failed, 0 skipped
+Time:   20.34 s running tests, 20.54 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-easy.json
+C9N-T03-GD-easy exit=0 seconds=20.734
+FAMILY GD-T03: 1 invocation(s) ran; used 43.8 s of 1351 s; command exits: 0 x 1
+=== GD-T03 4/22 C9N-T03-GD-hard (bound 36 s; remainder 1,307.2 s, needs 36.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > hard >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-hard.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 8 passed  (3.60 s)
+
+Suites: 1
+Tests:  8 total, 8 passed, 0 failed, 0 skipped
+Time:   3.60 s running tests, 3.80 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-hard.json
+C9N-T03-GD-hard exit=0 seconds=3.995
+FAMILY GD-T03: 1 invocation(s) ran; used 47.8 s of 1351 s; command exits: 0 x 1
+=== GD-T03 5/22 C9N-T03-GD-expert (bound 46 s; remainder 1,303.2 s, needs 46.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > expert >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-expert.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 8 passed  (9.82 s)
+
+Suites: 1
+Tests:  8 total, 8 passed, 0 failed, 0 skipped
+Time:   9.82 s running tests, 10.02 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-expert.json
+C9N-T03-GD-expert exit=0 seconds=10.221
+FAMILY GD-T03: 1 invocation(s) ran; used 58.0 s of 1351 s; command exits: 0 x 1
+=== GD-T03 6/22 C9N-T03-GD-master (bound 50 s; remainder 1,293.0 s, needs 50.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > master >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-master.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 8 passed  (10.22 s)
+
+Suites: 1
+Tests:  8 total, 8 passed, 0 failed, 0 skipped
+Time:   10.22 s running tests, 10.42 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-master.json
+C9N-T03-GD-master exit=0 seconds=10.605
+FAMILY GD-T03: 1 invocation(s) ran; used 68.6 s of 1351 s; command exits: 0 x 1
+=== GD-T03 7/22 C9N-T03-GD-nightmare (bound 174 s; remainder 1,282.4 s, needs 174.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > nightmare >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-nightmare.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 8 passed  (64.90 s)
+
+Suites: 1
+Tests:  8 total, 8 passed, 0 failed, 0 skipped
+Time:   64.90 s running tests, 65.10 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-nightmare.json
+C9N-T03-GD-nightmare exit=0 seconds=65.291
+FAMILY GD-T03: 1 invocation(s) ran; used 133.9 s of 1351 s; command exits: 0 x 1
+=== GD-T03 8/22 C9N-T03-GD-confusion (bound 303 s; remainder 1,217.1 s, needs 303.0 s): node tests/node-runner.js --suite=difficulty "--exact=difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > is a confusion matrix with its diagonal as the most common cell of every row" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-confusion.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 1 passed  (126.45 s)
+
+Suites: 1
+Tests:  1 total, 1 passed, 0 failed, 0 skipped
+Time:   126.45 s running tests, 126.65 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-confusion.json
+C9N-T03-GD-confusion exit=0 seconds=126.855
+FAMILY GD-T03: 1 invocation(s) ran; used 260.7 s of 1351 s; command exits: 0 x 1
+=== GD-T03 9/22 C9N-T03-GD-rest-01 (bound 31 s; remainder 1,090.3 s, needs 31.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > difficulty: levels >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-01.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 4 passed  (3 ms)
+
+Suites: 1
+Tests:  4 total, 4 passed, 0 failed, 0 skipped
+Time:   3 ms running tests, 206 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-01.json
+C9N-T03-GD-rest-01 exit=0 seconds=0.383
+FAMILY GD-T03: 1 invocation(s) ran; used 261.1 s of 1351 s; command exits: 0 x 1
+=== GD-T03 10/22 C9N-T03-GD-rest-02 (bound 31 s; remainder 1,089.9 s, needs 31.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > difficulty: spec(level, model) on a 9x9 board >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-02.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 8 passed  (4 ms)
+
+Suites: 1
+Tests:  8 total, 8 passed, 0 failed, 0 skipped
+Time:   4 ms running tests, 212 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-02.json
+C9N-T03-GD-rest-02 exit=0 seconds=0.392
+FAMILY GD-T03: 1 invocation(s) ran; used 261.5 s of 1351 s; command exits: 0 x 1
+=== GD-T03 11/22 C9N-T03-GD-rest-03 (bound 31 s; remainder 1,089.5 s, needs 31.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > difficulty: spec on other boards, and difficultySupport >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-03.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 4 passed  (11 ms)
+
+Suites: 1
+Tests:  4 total, 4 passed, 0 failed, 0 skipped
+Time:   12 ms running tests, 221 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-03.json
+C9N-T03-GD-rest-03 exit=0 seconds=0.406
+FAMILY GD-T03: 1 invocation(s) ran; used 261.9 s of 1351 s; command exits: 0 x 1
+=== GD-T03 12/22 C9N-T03-GD-rest-04 (bound 36 s; remainder 1,089.1 s, needs 36.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > qualification: tests/qualify.js counts every request (Node only, fake workers) >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-04.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 6 passed  (3.35 s)
+
+Suites: 1
+Tests:  6 total, 6 passed, 0 failed, 0 skipped
+Time:   3.35 s running tests, 3.56 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-04.json
+C9N-T03-GD-rest-04 exit=0 seconds=3.748
+FAMILY GD-T03: 1 invocation(s) ran; used 265.7 s of 1351 s; command exits: 0 x 1
+=== GD-T03 13/22 C9N-T03-GD-rest-05 (bound 31 s; remainder 1,085.3 s, needs 31.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > difficulty: the clue floor of a variant (clueFloor) >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-05.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 9 passed  (29 ms)
+
+Suites: 1
+Tests:  9 total, 9 passed, 0 failed, 0 skipped
+Time:   30 ms running tests, 243 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-05.json
+C9N-T03-GD-rest-05 exit=0 seconds=0.432
+FAMILY GD-T03: 1 invocation(s) ran; used 266.1 s of 1351 s; command exits: 0 x 1
+=== GD-T03 14/22 C9N-T03-GD-rest-06 (bound 32 s; remainder 1,084.9 s, needs 32.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > difficulty: the score of rating v3 >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-06.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 15 passed  (597 ms)
+
+Suites: 1
+Tests:  15 total, 15 passed, 0 failed, 0 skipped
+Time:   597 ms running tests, 800 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-06.json
+C9N-T03-GD-rest-06 exit=0 seconds=0.978
+FAMILY GD-T03: 1 invocation(s) ran; used 267.1 s of 1351 s; command exits: 0 x 1
+=== GD-T03 15/22 C9N-T03-GD-rest-07 (bound 31 s; remainder 1,083.9 s, needs 31.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > difficulty: the Difficulty Score table (section 5.6) >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-07.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 4 passed  (41 ms)
+
+Suites: 1
+Tests:  4 total, 4 passed, 0 failed, 0 skipped
+Time:   41 ms running tests, 243 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-07.json
+C9N-T03-GD-rest-07 exit=0 seconds=0.434
+FAMILY GD-T03: 1 invocation(s) ran; used 267.5 s of 1351 s; command exits: 0 x 1
+=== GD-T03 16/22 C9N-T03-GD-rest-08 (bound 36 s; remainder 1,083.5 s, needs 36.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > difficulty: labelled puzzles (fixtures/rated.js) >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-08.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 7 passed  (2.95 s)
+
+Suites: 1
+Tests:  7 total, 7 passed, 0 failed, 0 skipped
+Time:   2.95 s running tests, 3.16 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-08.json
+C9N-T03-GD-rest-08 exit=0 seconds=3.337
+FAMILY GD-T03: 1 invocation(s) ran; used 270.8 s of 1351 s; command exits: 0 x 1
+=== GD-T03 17/22 C9N-T03-GD-rest-09 (bound 32 s; remainder 1,080.2 s, needs 32.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > difficulty: removing a clue (the score is not monotone under clue removal, section 5.1) >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-09.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 2 passed  (549 ms)
+
+Suites: 1
+Tests:  2 total, 2 passed, 0 failed, 0 skipped
+Time:   550 ms running tests, 759 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-09.json
+C9N-T03-GD-rest-09 exit=0 seconds=0.943
+FAMILY GD-T03: 1 invocation(s) ran; used 271.8 s of 1351 s; command exits: 0 x 1
+=== GD-T03 18/22 C9N-T03-GD-rest-10 (bound 34 s; remainder 1,079.2 s, needs 34.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > digger: technique-bounded oracle >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-10.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 7 passed  (1.48 s)
+
+Suites: 1
+Tests:  7 total, 7 passed, 0 failed, 0 skipped
+Time:   1.48 s running tests, 1.69 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-10.json
+C9N-T03-GD-rest-10 exit=0 seconds=1.878
+FAMILY GD-T03: 1 invocation(s) ran; used 273.7 s of 1351 s; command exits: 0 x 1
+=== GD-T03 19/22 C9N-T03-GD-rest-11 (bound 110 s; remainder 1,077.3 s, needs 110.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > digger.generate: guarantees >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-11.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 10 passed  (42.48 s)
+
+Suites: 1
+Tests:  10 total, 10 passed, 0 failed, 0 skipped
+Time:   42.48 s running tests, 42.69 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-11.json
+C9N-T03-GD-rest-11 exit=0 seconds=42.896
+FAMILY GD-T03: 1 invocation(s) ran; used 316.6 s of 1351 s; command exits: 0 x 1
+=== GD-T03 20/22 C9N-T03-GD-rest-12 (bound 40 s; remainder 1,034.4 s, needs 40.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > digger.generate: the full-rating cap of an attempt (section 5.7 (9)) >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-12.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 5 passed  (4.34 s)
+
+Suites: 1
+Tests:  5 total, 5 passed, 0 failed, 0 skipped
+Time:   4.34 s running tests, 4.54 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-12.json
+C9N-T03-GD-rest-12 exit=0 seconds=4.761
+FAMILY GD-T03: 1 invocation(s) ran; used 321.3 s of 1351 s; command exits: 0 x 1
+=== GD-T03 21/22 C9N-T03-GD-rest-13 (bound 32 s; remainder 1,029.7 s, needs 32.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > digger.generate: when the level cannot be reached >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-13.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 5 passed  (384 ms)
+
+Suites: 1
+Tests:  5 total, 5 passed, 0 failed, 0 skipped
+Time:   384 ms running tests, 590 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-13.json
+C9N-T03-GD-rest-13 exit=0 seconds=0.79
+FAMILY GD-T03: 1 invocation(s) ran; used 322.1 s of 1351 s; command exits: 0 x 1
+=== GD-T03 22/22 C9N-T03-GD-rest-14 (bound 39 s; remainder 1,028.9 s, needs 39.0 s): node tests/node-runner.js --suite=difficulty "--filter=difficulty > digger.generate: safety net against a technique bug (risk R3) >" --results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-14.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   difficulty: 3 passed  (5.11 s)
+
+Suites: 1
+Tests:  3 total, 3 passed, 0 failed, 0 skipped
+Time:   5.11 s running tests, 5.34 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-14.json
+C9N-T03-GD-rest-14 exit=0 seconds=5.534
+FAMILY GD-T03: 1 invocation(s) ran; used 327.6 s of 1351 s; command exits: 0 x 1

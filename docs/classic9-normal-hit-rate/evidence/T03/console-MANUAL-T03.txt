@@ -1,0 +1,348 @@
+=== MANUAL-T03 1/29 C9N-T03-killer-veryEasy (bound 31 s; remainder 1,318.0 s, needs 31.0 s): node tests/node-runner.js --suite=killer "--filter=> veryEasy: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/killer-veryEasy.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   killer: 1 passed  (59 ms)
+
+Suites: 1
+Tests:  1 total, 1 passed, 0 failed, 0 skipped
+Time:   60 ms running tests, 263 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/killer-veryEasy.json
+C9N-T03-killer-veryEasy exit=0 seconds=0.447
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 0.4 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 2/29 C9N-T03-killer-easy (bound 32 s; remainder 1,317.6 s, needs 32.0 s): node tests/node-runner.js --suite=killer "--filter=> easy: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/killer-easy.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   killer: 1 passed  (273 ms)
+
+Suites: 1
+Tests:  1 total, 1 passed, 0 failed, 0 skipped
+Time:   273 ms running tests, 489 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/killer-easy.json
+C9N-T03-killer-easy exit=0 seconds=0.696
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 1.1 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 3/29 C9N-T03-killer-normal (bound 46 s; remainder 1,316.9 s, needs 46.0 s): node tests/node-runner.js --suite=killer "--filter=> normal: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/killer-normal.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   killer: 1 passed  (13.01 s)
+
+Suites: 1
+Tests:  1 total, 1 passed, 0 failed, 0 skipped
+Time:   13.01 s running tests, 13.21 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/killer-normal.json
+C9N-T03-killer-normal exit=0 seconds=13.403
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 14.5 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 4/29 C9N-T03-killer-cv6 (bound 48 s; remainder 1,303.5 s, needs 48.0 s): node tests/node-runner.js --suite=killer "--filter=killer: generated puzzles (20 per level, 8 from expert on), CV3 - CV6 and invariants I1 - I7 > CV6:" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/killer-cv6.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   killer: 1 passed  (13.11 s)
+
+Suites: 1
+Tests:  1 total, 1 passed, 0 failed, 0 skipped
+Time:   13.11 s running tests, 13.32 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/killer-cv6.json
+C9N-T03-killer-cv6 exit=0 seconds=13.536
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 28.1 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 5/29 C9N-T03-jigsaw-veryEasy (bound 32 s; remainder 1,289.9 s, needs 32.0 s): node tests/node-runner.js --suite=jigsaw "--filter=> veryEasy: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-veryEasy.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   jigsaw: 4 passed  (300 ms)
+
+Suites: 1
+Tests:  4 total, 4 passed, 0 failed, 0 skipped
+Time:   301 ms running tests, 515 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-veryEasy.json
+C9N-T03-jigsaw-veryEasy exit=0 seconds=0.714
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 28.8 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 6/29 C9N-T03-jigsaw-easy (bound 40 s; remainder 1,289.2 s, needs 40.0 s): node tests/node-runner.js --suite=jigsaw "--filter=> easy: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-easy.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   jigsaw: 4 passed  (2.95 s)
+
+Suites: 1
+Tests:  4 total, 4 passed, 0 failed, 0 skipped
+Time:   2.95 s running tests, 3.16 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-easy.json
+C9N-T03-jigsaw-easy exit=0 seconds=3.366
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 32.2 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 7/29 C9N-T03-jigsaw-normal (bound 34 s; remainder 1,285.8 s, needs 34.0 s): node tests/node-runner.js --suite=jigsaw "--filter=> normal: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-normal.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   jigsaw: 4 passed  (1.18 s)
+
+Suites: 1
+Tests:  4 total, 4 passed, 0 failed, 0 skipped
+Time:   1.18 s running tests, 1.38 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-normal.json
+C9N-T03-jigsaw-normal exit=0 seconds=1.583
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 33.7 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 8/29 C9N-T03-jigsaw-hard (bound 34 s; remainder 1,284.3 s, needs 34.0 s): node tests/node-runner.js --suite=jigsaw "--filter=> hard: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-hard.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   jigsaw: 4 passed  (848 ms)
+
+Suites: 1
+Tests:  4 total, 4 passed, 0 failed, 0 skipped
+Time:   848 ms running tests, 1.06 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-hard.json
+C9N-T03-jigsaw-hard exit=0 seconds=1.264
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 35.0 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 9/29 C9N-T03-jigsaw-master (bound 53 s; remainder 1,283.0 s, needs 53.0 s): node tests/node-runner.js --suite=jigsaw "--filter=> master: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-master.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   jigsaw: 4 passed  (3.60 s)
+
+Suites: 1
+Tests:  4 total, 4 passed, 0 failed, 0 skipped
+Time:   3.60 s running tests, 3.83 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-master.json
+C9N-T03-jigsaw-master exit=0 seconds=4.029
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 39.0 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 10/29 C9N-T03-jigsaw-nightmare (bound 112 s; remainder 1,279.0 s, needs 112.0 s): node tests/node-runner.js --suite=jigsaw "--filter=> nightmare: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-nightmare.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   jigsaw: 4 passed  (55.23 s)
+
+Suites: 1
+Tests:  4 total, 4 passed, 0 failed, 0 skipped
+Time:   55.23 s running tests, 55.45 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-nightmare.json
+C9N-T03-jigsaw-nightmare exit=0 seconds=55.644
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 94.7 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 11/29 C9N-T03-jigsaw-hell2 (bound 60 s; remainder 1,223.3 s, needs 60.0 s): node tests/node-runner.js --suite=jigsaw "--filter=> hell2: 8 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-hell2.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   jigsaw: 4 passed  (13.94 s)
+
+Suites: 1
+Tests:  4 total, 4 passed, 0 failed, 0 skipped
+Time:   13.94 s running tests, 14.14 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-hell2.json
+C9N-T03-jigsaw-hell2 exit=0 seconds=14.33
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 109.0 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 12/29 C9N-T03-wordoku-veryEasy (bound 31 s; remainder 1,209.0 s, needs 31.0 s): node tests/node-runner.js --suite=wordoku "--filter=> veryEasy: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-veryEasy.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   wordoku: 6 passed  (71 ms)
+
+Suites: 1
+Tests:  6 total, 6 passed, 0 failed, 0 skipped
+Time:   71 ms running tests, 268 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-veryEasy.json
+C9N-T03-wordoku-veryEasy exit=0 seconds=0.448
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 109.5 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 13/29 C9N-T03-wordoku-easy (bound 44 s; remainder 1,208.5 s, needs 44.0 s): node tests/node-runner.js --suite=wordoku "--filter=> easy: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-easy.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   wordoku: 6 passed  (5.25 s)
+
+Suites: 1
+Tests:  6 total, 6 passed, 0 failed, 0 skipped
+Time:   5.25 s running tests, 5.45 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-easy.json
+C9N-T03-wordoku-easy exit=0 seconds=5.644
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 115.1 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 14/29 C9N-T03-wordoku-hard (bound 32 s; remainder 1,202.9 s, needs 32.0 s): node tests/node-runner.js --suite=wordoku "--filter=> hard: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-hard.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   wordoku: 6 passed  (866 ms)
+
+Suites: 1
+Tests:  6 total, 6 passed, 0 failed, 0 skipped
+Time:   866 ms running tests, 1.07 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-hard.json
+C9N-T03-wordoku-hard exit=0 seconds=1.264
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 116.4 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 15/29 C9N-T03-wordoku-expert (bound 35 s; remainder 1,201.6 s, needs 35.0 s): node tests/node-runner.js --suite=wordoku "--filter=> expert: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-expert.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   wordoku: 6 passed  (2.81 s)
+
+Suites: 1
+Tests:  6 total, 6 passed, 0 failed, 0 skipped
+Time:   2.81 s running tests, 3.01 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-expert.json
+C9N-T03-wordoku-expert exit=0 seconds=3.207
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 119.6 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 16/29 C9N-T03-wordoku-master (bound 36 s; remainder 1,198.4 s, needs 36.0 s): node tests/node-runner.js --suite=wordoku "--filter=> master: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-master.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   wordoku: 6 passed  (2.53 s)
+
+Suites: 1
+Tests:  6 total, 6 passed, 0 failed, 0 skipped
+Time:   2.53 s running tests, 2.75 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-master.json
+C9N-T03-wordoku-master exit=0 seconds=2.932
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 122.5 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 17/29 C9N-T03-wordoku-nightmare (bound 53 s; remainder 1,195.5 s, needs 53.0 s): node tests/node-runner.js --suite=wordoku "--filter=> nightmare: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-nightmare.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   wordoku: 6 passed  (10.36 s)
+
+Suites: 1
+Tests:  6 total, 6 passed, 0 failed, 0 skipped
+Time:   10.36 s running tests, 10.58 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-nightmare.json
+C9N-T03-wordoku-nightmare exit=0 seconds=10.771
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 133.3 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 18/29 C9N-T03-extra-regions-diagonalX-veryEasy (bound 31 s; remainder 1,184.7 s, needs 31.0 s): node tests/node-runner.js --suite=extra-regions "--filter=> diagonalX veryEasy: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-veryEasy.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   extra-regions: 3 passed  (49 ms)
+
+Suites: 1
+Tests:  3 total, 3 passed, 0 failed, 0 skipped
+Time:   49 ms running tests, 254 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-veryEasy.json
+C9N-T03-extra-regions-diagonalX-veryEasy exit=0 seconds=0.437
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 133.7 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 19/29 C9N-T03-extra-regions-diagonalX-normal (bound 32 s; remainder 1,184.3 s, needs 32.0 s): node tests/node-runner.js --suite=extra-regions "--filter=> diagonalX normal: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-normal.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   extra-regions: 3 passed  (732 ms)
+
+Suites: 1
+Tests:  3 total, 3 passed, 0 failed, 0 skipped
+Time:   733 ms running tests, 935 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-normal.json
+C9N-T03-extra-regions-diagonalX-normal exit=0 seconds=1.123
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 134.8 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 20/29 C9N-T03-extra-regions-diagonalX-hard (bound 32 s; remainder 1,183.2 s, needs 32.0 s): node tests/node-runner.js --suite=extra-regions "--filter=> diagonalX hard: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-hard.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   extra-regions: 3 passed  (337 ms)
+
+Suites: 1
+Tests:  3 total, 3 passed, 0 failed, 0 skipped
+Time:   338 ms running tests, 542 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-hard.json
+C9N-T03-extra-regions-diagonalX-hard exit=0 seconds=0.726
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 135.6 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 21/29 C9N-T03-extra-regions-diagonalX-master (bound 37 s; remainder 1,182.4 s, needs 37.0 s): node tests/node-runner.js --suite=extra-regions "--filter=> diagonalX master: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-master.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   extra-regions: 3 passed  (1.93 s)
+
+Suites: 1
+Tests:  3 total, 3 passed, 0 failed, 0 skipped
+Time:   1.93 s running tests, 2.14 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-master.json
+C9N-T03-extra-regions-diagonalX-master exit=0 seconds=2.331
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 137.9 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 22/29 C9N-T03-extra-regions-diagonalX-nightmare (bound 71 s; remainder 1,180.1 s, needs 71.0 s): node tests/node-runner.js --suite=extra-regions "--filter=> diagonalX nightmare: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-nightmare.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   extra-regions: 3 passed  (14.68 s)
+
+Suites: 1
+Tests:  3 total, 3 passed, 0 failed, 0 skipped
+Time:   14.68 s running tests, 14.90 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-nightmare.json
+C9N-T03-extra-regions-diagonalX-nightmare exit=0 seconds=15.107
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 153.0 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 23/29 C9N-T03-extra-regions-diagonalX-hell2 (bound 36 s; remainder 1,165.0 s, needs 36.0 s): node tests/node-runner.js --suite=extra-regions "--filter=> diagonalX hell2: 8 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-hell2.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   extra-regions: 3 passed  (3.15 s)
+
+Suites: 1
+Tests:  3 total, 3 passed, 0 failed, 0 skipped
+Time:   3.15 s running tests, 3.37 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-hell2.json
+C9N-T03-extra-regions-diagonalX-hell2 exit=0 seconds=3.563
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 156.6 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 24/29 C9N-T03-extra-regions-hyper-veryEasy (bound 32 s; remainder 1,161.4 s, needs 32.0 s): node tests/node-runner.js --suite=extra-regions "--filter=> hyper veryEasy: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-veryEasy.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   extra-regions: 3 passed  (60 ms)
+
+Suites: 1
+Tests:  3 total, 3 passed, 0 failed, 0 skipped
+Time:   60 ms running tests, 280 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-veryEasy.json
+C9N-T03-extra-regions-hyper-veryEasy exit=0 seconds=0.48
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 157.0 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 25/29 C9N-T03-extra-regions-hyper-normal (bound 35 s; remainder 1,161.0 s, needs 35.0 s): node tests/node-runner.js --suite=extra-regions "--filter=> hyper normal: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-normal.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   extra-regions: 3 passed  (1.43 s)
+
+Suites: 1
+Tests:  3 total, 3 passed, 0 failed, 0 skipped
+Time:   1.43 s running tests, 1.65 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-normal.json
+C9N-T03-extra-regions-hyper-normal exit=0 seconds=1.84
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 158.9 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 26/29 C9N-T03-extra-regions-hyper-hard (bound 32 s; remainder 1,159.1 s, needs 32.0 s): node tests/node-runner.js --suite=extra-regions "--filter=> hyper hard: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-hard.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   extra-regions: 3 passed  (458 ms)
+
+Suites: 1
+Tests:  3 total, 3 passed, 0 failed, 0 skipped
+Time:   458 ms running tests, 695 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-hard.json
+C9N-T03-extra-regions-hyper-hard exit=0 seconds=0.885
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 159.8 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 27/29 C9N-T03-extra-regions-hyper-master (bound 38 s; remainder 1,158.2 s, needs 38.0 s): node tests/node-runner.js --suite=extra-regions "--filter=> hyper master: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-master.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   extra-regions: 3 passed  (2.05 s)
+
+Suites: 1
+Tests:  3 total, 3 passed, 0 failed, 0 skipped
+Time:   2.05 s running tests, 2.26 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-master.json
+C9N-T03-extra-regions-hyper-master exit=0 seconds=2.456
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 162.2 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 28/29 C9N-T03-extra-regions-hyper-nightmare (bound 141 s; remainder 1,155.8 s, needs 141.0 s): node tests/node-runner.js --suite=extra-regions "--filter=> hyper nightmare: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-nightmare.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   extra-regions: 3 passed  (41.13 s)
+
+Suites: 1
+Tests:  3 total, 3 passed, 0 failed, 0 skipped
+Time:   41.13 s running tests, 41.35 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-nightmare.json
+C9N-T03-extra-regions-hyper-nightmare exit=0 seconds=41.547
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 203.8 s of 1318 s; command exits: 0 x 1
+=== MANUAL-T03 29/29 C9N-T03-extra-regions-hyper-hell2 (bound 48 s; remainder 1,114.2 s, needs 48.0 s): node tests/node-runner.js --suite=extra-regions "--filter=> hyper hell2: 8 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-hell2.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   extra-regions: 3 passed  (9.62 s)
+
+Suites: 1
+Tests:  3 total, 3 passed, 0 failed, 0 skipped
+Time:   9.62 s running tests, 9.82 s total
+Results: docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-hell2.json
+C9N-T03-extra-regions-hyper-hell2 exit=0 seconds=10.018
+FAMILY MANUAL-T03: 1 invocation(s) ran; used 213.8 s of 1318 s; command exits: 0 x 1

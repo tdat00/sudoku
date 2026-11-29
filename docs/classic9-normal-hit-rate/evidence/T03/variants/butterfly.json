@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "app": "generator",
+  "node": "v26.13.0",
+  "sourceHash": "f75704a5bbabc468a040213b287a955f8b162d51fdd66bd7581a14dda1405514",
+  "timeFactor": 2,
+  "selection": {"set":"suites","suites":["variants"],"filter":"> variants: butterfly >","exact":null,"count":15},
+  "complete": true,
+  "sourceStable": true,
+  "wallMs": 18162.8,
+  "results": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "bailed": false,
+    "ms": 17963.2,
+    "tests": [
+      {"suite":"variants","name":"CV0 the definition and its difficulty spec are sound","fullName":"variants > variants: butterfly > CV0 the definition and its difficulty spec are sound","status":"pass","ms":4.38,"reason":"","error":null,"ordinal":163},
+      {"suite":"variants","name":"CV1 every model passes model.validate (all option values too)","fullName":"variants > variants: butterfly > CV1 every model passes model.validate (all option values too)","status":"pass","ms":7.006,"reason":"","error":null,"ordinal":164},
+      {"suite":"variants","name":"CV2 full grids are valid for every seed","fullName":"variants > variants: butterfly > CV2 full grids are valid for every seed","status":"pass","ms":6.23,"reason":"","error":null,"ordinal":165},
+      {"suite":"variants","name":"CV3 veryEasy: puzzles at the supported level","fullName":"variants > variants: butterfly > CV3 veryEasy: puzzles at the supported level","status":"pass","ms":18.723,"reason":"","error":null,"ordinal":166},
+      {"suite":"variants","name":"CV3 normal: puzzles at the supported level","fullName":"variants > variants: butterfly > CV3 normal: puzzles at the supported level","status":"pass","ms":96.843,"reason":"","error":null,"ordinal":167},
+      {"suite":"variants","name":"CV3 hard: puzzles at the supported level","fullName":"variants > variants: butterfly > CV3 hard: puzzles at the supported level","status":"pass","ms":203.477,"reason":"","error":null,"ordinal":168},
+      {"suite":"variants","name":"CV3 expert: puzzles at the supported level","fullName":"variants > variants: butterfly > CV3 expert: puzzles at the supported level","status":"pass","ms":844.813,"reason":"","error":null,"ordinal":169},
+      {"suite":"variants","name":"CV3 master: puzzles at the supported level","fullName":"variants > variants: butterfly > CV3 master: puzzles at the supported level","status":"pass","ms":560.68,"reason":"","error":null,"ordinal":170},
+      {"suite":"variants","name":"CV3 nightmare: puzzles at the supported level","fullName":"variants > variants: butterfly > CV3 nightmare: puzzles at the supported level","status":"pass","ms":9094.324,"reason":"","error":null,"ordinal":171},
+      {"suite":"variants","name":"CV3 hell2: puzzles at the supported level","fullName":"variants > variants: butterfly > CV3 hell2: puzzles at the supported level","status":"pass","ms":2734.447,"reason":"","error":null,"ordinal":172},
+      {"suite":"variants","name":"CV3 unsupported: other levels are refused","fullName":"variants > variants: butterfly > CV3 unsupported: other levels are refused","status":"pass","ms":0.421,"reason":"","error":null,"ordinal":173},
+      {"suite":"variants","name":"CV4 invariants I1-I7 hold (I6 with the variant's clue floor)","fullName":"variants > variants: butterfly > CV4 invariants I1-I7 hold (I6 with the variant's clue floor)","status":"pass","ms":163.948,"reason":"","error":null,"ordinal":174},
+      {"suite":"variants","name":"CV5 the same seed gives the same puzzle","fullName":"variants > variants: butterfly > CV5 the same seed gives the same puzzle","status":"pass","ms":4225.885,"reason":"","error":null,"ordinal":175},
+      {"suite":"variants","name":"CV6 soft: generation never hangs (milestones: perf.test.js)","fullName":"variants > variants: butterfly > CV6 soft: generation never hangs (milestones: perf.test.js)","status":"pass","ms":0.116,"reason":"","error":null,"ordinal":176},
+      {"suite":"variants","name":"CV7 name, options and levels exist in both locale packs","fullName":"variants > variants: butterfly > CV7 name, options and levels exist in both locale packs","status":"pass","ms":1.008,"reason":"","error":null,"ordinal":177}
+    ],
+    "suites": [
+      {"name":"variants","total":15,"passed":15,"failed":0,"skipped":0,"ms":17962.996}
+    ],
+    "benches": []
+  },
+  "registrationErrors": [],
+  "argv": ["--suite=variants","--filter=> variants: butterfly >","--results=../docs/classic9-normal-hit-rate/evidence/T03/variants/butterfly.json"],
+  "machine": {"platform":"win32","arch":"x64","cpu":"AMD EPYC 7763 64-Core Processor","cores":16,"memoryGiB":64}
+}

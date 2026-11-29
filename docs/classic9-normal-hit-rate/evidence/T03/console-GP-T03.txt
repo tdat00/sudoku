@@ -1,0 +1,48 @@
+=== GP-T03 1/5 C9N-T03-gp-classic9 (bound 76 s; remainder 267.0 s, needs 76.0 s): node tests/perf.js --variant=classic9 --level=easy,normal,expert --runs=50 --ascii
+Sudoku Generator performance  (node v26.13.0, AMD EPYC 7763 64-Core Processor, 50 runs per cell, trace summary, seed 7000)
+p95 target = design.md section 9.1; cells = variant x level the variant offers
+
+variant     level        target      p50      p95      max     mean   result
+classic9    easy        2.342 s      253     1027     1434      309   ok
+            normal      2.627 s      126      759      842      246   ok
+            expert      1.323 s     73.1      549      779      128   ok
+
+3 of 3 cells meet their p95 target (100 %, acceptance: at least 90 %)
+C9N-T03-gp-classic9 exit=0 seconds=34.298
+=== GP-T03 2/5 C9N-T03-gp-classic6 (bound 42 s; remainder 232.7 s, needs 42.0 s): node tests/perf.js --variant=classic6 --level=hard --runs=50 --ascii
+Sudoku Generator performance  (node v26.13.0, AMD EPYC 7763 64-Core Processor, 50 runs per cell, trace summary, seed 7000)
+p95 target = design.md section 9.1; cells = variant x level the variant offers
+
+variant     level        target      p50      p95      max     mean   result
+classic6    hard         350 ms     66.0      321      411      109   ok
+
+1 of 1 cells meet their p95 target (100 %, acceptance: at least 90 %)
+C9N-T03-gp-classic6 exit=0 seconds=5.564
+=== GP-T03 3/5 C9N-T03-gp-butterfly (bound 50 s; remainder 227.1 s, needs 50.0 s): node tests/perf.js --variant=butterfly --level=normal --runs=50 --ascii
+Sudoku Generator performance  (node v26.13.0, AMD EPYC 7763 64-Core Processor, 50 runs per cell, trace summary, seed 7000)
+p95 target = design.md section 9.1; cells = variant x level the variant offers
+
+variant     level        target      p50      p95      max     mean   result
+butterfly   normal          3 s      124     1497     4629      358   ok
+
+1 of 1 cells meet their p95 target (100 %, acceptance: at least 90 %)
+C9N-T03-gp-butterfly exit=0 seconds=18.046
+=== GP-T03 4/5 C9N-T03-gp-flower (bound 61 s; remainder 209.1 s, needs 61.0 s): node tests/perf.js --variant=flower --level=normal --runs=50 --ascii
+Sudoku Generator performance  (node v26.13.0, AMD EPYC 7763 64-Core Processor, 50 runs per cell, trace summary, seed 7000)
+p95 target = design.md section 9.1; cells = variant x level the variant offers
+
+variant     level        target      p50      p95      max     mean   result
+flower      normal          8 s      372     2652     4921      693   ok
+
+1 of 1 cells meet their p95 target (100 %, acceptance: at least 90 %)
+C9N-T03-gp-flower exit=0 seconds=34.803
+=== GP-T03 5/5 C9N-T03-gp-diagonalX (bound 38 s; remainder 174.3 s, needs 38.0 s): node tests/perf.js --variant=diagonalX --level=normal --runs=50 --ascii
+Sudoku Generator performance  (node v26.13.0, AMD EPYC 7763 64-Core Processor, 50 runs per cell, trace summary, seed 7000)
+p95 target = design.md section 9.1; cells = variant x level the variant offers
+
+variant     level        target      p50      p95      max     mean   result
+diagonalX   normal       200 ms     14.4     61.2      142     24.7   ok
+
+1 of 1 cells meet their p95 target (100 %, acceptance: at least 90 %)
+C9N-T03-gp-diagonalX exit=0 seconds=1.376
+FAMILY GP-T03: 5 invocation(s) ran; used 94.1 s of 267 s; command exits: 0 x 5

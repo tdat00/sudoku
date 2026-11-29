@@ -230,13 +230,13 @@ rulings; deviations; named items for later.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | start 2026-11-29T21:39:18+07:00 (dispatch; first call), end 2026-11-29T21:57:24+07:00 (acceptance), duration about 18 min (developer 21:39-21:55) |
+| Waiting for rulings | 0 |
+| Agent id, model | 83154454-9ee4-486b-ad56-9e6e8df94dc2, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 21 calls; input 1,366,598, output 14,810, cache-read 1,279,445 |
+| AI credits | 49.39 |
+| Questions and rulings | none |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | `outcomes.txt` ends `not passed: 0`; `loop.txt` 56 of 56 lines `runner=0 gate=0`, no STOP; `gd/GD-normal.json` 8 of 8 passed, the S-AV14 assertion `hits the requested level in at least 90 % of the puzzles` status pass (the exact count, 100 of 100 on seeds 7000-7099 with default options, is IDENT-T02b of T02b); `gp.txt` 7 of 7 cells ok; SCOPE `scope ok: 123 paths`; FMT `format ok: 123 files`; production, tests, tasks and guides unchanged |
+| Commit | this commit (`classic9-normal-hit-rate T03: Heavy validation`) |
+| Issues and named items | N7 recorded raw as passed (Normal median check); the heavy-suite record keeps only the pass status of the hit-rate assertion, not the count |
