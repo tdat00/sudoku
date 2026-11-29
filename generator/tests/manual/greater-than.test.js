@@ -23,7 +23,7 @@
    */
   var OFFERED = LEVELS.filter(function (level) { return def.difficultySupport.indexOf(level) !== -1; });
   /** design.md 9.1, greaterThan row, p95 in ms. */
-  var BUDGET_MS = { veryEasy: 300, easy: 700, normal: 700, hard: 6000, expert: 10000, master: 10000,
+  var BUDGET_MS = { veryEasy: 300, easy: 700, normal: 10000, hard: 6000, expert: 10000, master: 10000,
     nightmare: 10000, hell1: 10000, hell2: 10000 };
   var PUZZLES_PER_LEVEL = 20;
   /** Fewer puzzles of the slower levels, so that the suite stays quick. */

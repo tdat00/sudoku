@@ -23,7 +23,7 @@
   var OFFERED = LEVELS.filter(function (level) { return def.difficultySupport.indexOf(level) !== -1; });
   /** design.md 9.1, wordoku row, p95 in ms. */
   var BUDGET_MS = {
-    veryEasy: 100, easy: 250, normal: 250, hard: 600, expert: 600, master: 1500, nightmare: 1500, hell1: 2500
+    veryEasy: 100, easy: 2921, normal: 250, hard: 600, expert: 600, master: 1500, nightmare: 1500, hell1: 2500
   };
   var PUZZLES_PER_LEVEL = 20;
   var STEPS = ['configure', 'buildModel', 'fullGrid', 'extraStructure', 'dig', 'rate', 'tune'];

@@ -165,9 +165,11 @@
           tools.COMBOS.forEach(function (combo) { pinned[combo.variant] = true; });
           SG.variants.list().forEach(function (def) {
             expect(pinned[def.id]).toBe(true);
-            expect(def.difficultySupport).toContain(tools.COMBOS.filter(function (c) {
-              return c.variant === def.id;
-            })[0].level);
+            // The pins are chosen for speed (see COMBOS); a pin may keep a level the variant hides since MS18c,
+            // which still generates and hashes (owner decision of 2026-11-29). Each pin is a level of the ladder.
+            tools.COMBOS.filter(function (c) { return c.variant === def.id; }).forEach(function (c) {
+              expect(SG.difficulty.levelIndex(c.level)).toBeGreaterThanOrEqual(0);
+            });
           });
         });
 

@@ -1209,17 +1209,18 @@ ngân sách giữ lại này (`BUDGET_MS` trong từng suite thủ công, và b�
 trị theo bản xếp hạng v2 của bảng ở [design.md](generator/design.md) §9.1; `node tests/perf.js` so với bảng hiện tại,
 `PERF_TARGETS` trong `tests/fixtures/perf-helper.js`, theo đúng `p95 < mục tiêu` và không nhân hệ số. Việc MS18d hiệu
 chỉnh lại 17 mục tiêu đó không đổi ngân sách giữ lại, thống kê, hệ số hay tiêu đề nào, nên tiêu đề CV6 "design.md 9.1
-budget of N" nghĩa là giá trị N giữ lại. Mười bốn giá trị gốc giữ lại (ms, trước khi nhân hệ số) hiện khác mục tiêu
-§9.1 của một mức được cung cấp. Các suite thủ công, p95 (CV6): Killer Normal 700 → 5.425; Jigsaw 9 Easy 350 → 1.905 và
-Hell 2 5.000 → 10.000; Wordoku Easy 250 → 2.921; `extra-regions`, một bảng chung cho hai bàn (lấy giá trị lớn hơn của
-hàng Diagonal X và Hyper), Normal 200 → 1.573 và Nightmare 3.000 → 10.000. Suite thủ công, trung vị (không phải
-p95): `difficulty.test.js` classic9 Easy 150 → 2.342, Normal 150 → 2.627, Expert 600 → 1.323 và
-Nightmare 2.500 → 8.377. Chỉ ở lần chạy sâu, không phải suite thủ công: p95 của 20 seed của mega12 Nightmare trong
-nhánh `SG_DEEP` của `mega.test.js`, 3.000 → 18.842 (bộ kiểm thử nhanh và CI không chạy nó). Từ
-improve-generating-v5 có thêm ba đối chiếu: Greater-Than Normal 700 → 10.000 và Jigsaw Nightmare 5.000 → 10.000 (CV6
-thủ công), cùng mega16 Nightmare 10.000 → 30.000 (chỉ ở lần chạy sâu); các ngân sách giữ lại không đổi. Một kiểm tra
-thất bại là một kết quả số thất bại phải báo cáo (một mục S-OD4), không phải lý do để
-chỉnh một giá trị giữ lại, bỏ qua hay đổi tên bài kiểm tra, hay coi là đã đạt. Bản thân các ngân sách do
+budget of N" nghĩa là giá trị N giữ lại. Ngày 2026-11-29 (quyết định của chủ dự án, sau một lần chạy bộ kiểm thử nặng
+trên `main`), bảy kiểm tra p95 CV6 thủ công đã thất bại so với giá trị giữ lại nhưng vẫn nằm trong mục tiêu §9.1 của
+chúng được lấy mục tiêu đó làm ngân sách (giữ lại → mục tiêu, ms): Killer Normal 700 → 5.425; Jigsaw 9 Easy 350 →
+1.905 và Nightmare 5.000 → 10.000; Greater-Than Normal 700 → 10.000; Wordoku Easy 250 → 2.921; `extra-regions`, một
+bảng chung cho hai bàn (lấy giá trị lớn hơn của hàng Diagonal X và Hyper), Normal 200 → 1.573 và Nightmare 3.000 →
+10.000. Còn bảy giá trị gốc giữ lại (ms, trước khi nhân hệ số) khác mục tiêu §9.1 của một mức được cung cấp: Jigsaw 9
+Hell 2 5.000 → 10.000 (CV6 thủ công); trung vị (không phải p95) classic9 của `difficulty.test.js` Easy 150 → 2.342,
+Normal 150 → 2.627, Expert 600 → 1.323 và Nightmare 2.500 → 8.377; chỉ ở lần chạy sâu, không phải suite thủ công, p95
+của 20 seed trong nhánh `SG_DEEP` của `mega.test.js`, mega12 Nightmare 3.000 → 18.842 và mega16 Nightmare 10.000 →
+30.000 (bộ kiểm thử nhanh và CI không chạy chúng). Một kiểm tra thất bại là một kết quả số thất bại phải báo cáo (một
+mục S-OD4), không phải lý do để chỉnh một giá trị giữ lại khi chưa có quyết định của chủ dự án, bỏ qua hay đổi tên
+bài kiểm tra, hay coi là đã đạt. Bản thân các ngân sách do
 `node tests/qualify.js` bảo đảm trên máy tham chiếu và do `node tests/perf.js` đo.
 
 - **Trong trình duyệt:** mở `tests.html` (chạy được từ `file://`). Trang nạp các suite nhanh; `?all=1` nạp thêm
