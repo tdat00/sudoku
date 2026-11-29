@@ -1,0 +1,21 @@
+=== WIRE-T02b 1/5 C9N-T02b-wire-G09 (bound 73 s; remainder 242.0 s, needs 73.0 s): node tests/replay-fixtures.js --ids=G09 --record=../docs/classic9-normal-hit-rate/evidence/T02b/wire/G09.json
+G09 killer expert 3514204290: 28.0 s (level offered for this request only: killer:expert)
+recorded 1 of 5 keys (G09) in docs/classic9-normal-hit-rate/evidence/T02b/wire/G09.json; a ledger is one shard, merge them all with --merge
+C9N-T02b-wire-G09 exit=0 seconds=28.65
+=== WIRE-T02b 2/5 C9N-T02b-wire-G10 (bound 46 s; remainder 213.3 s, needs 46.0 s): node tests/replay-fixtures.js --ids=G10 --record=../docs/classic9-normal-hit-rate/evidence/T02b/wire/G10.json
+G10 killer nightmare 42: 9.8 s (level offered for this request only: killer:nightmare)
+recorded 1 of 5 keys (G10) in docs/classic9-normal-hit-rate/evidence/T02b/wire/G10.json; a ledger is one shard, merge them all with --merge
+C9N-T02b-wire-G10 exit=0 seconds=10.424
+=== WIRE-T02b 3/5 C9N-T02b-wire-G11 (bound 42 s; remainder 202.9 s, needs 42.0 s): node tests/replay-fixtures.js --ids=G11 --record=../docs/classic9-normal-hit-rate/evidence/T02b/wire/G11.json
+G11 greaterThan expert 42: 7.3 s
+recorded 1 of 5 keys (G11) in docs/classic9-normal-hit-rate/evidence/T02b/wire/G11.json; a ledger is one shard, merge them all with --merge
+C9N-T02b-wire-G11 exit=0 seconds=7.863
+=== WIRE-T02b 4/5 C9N-T02b-wire-G12 (bound 32 s; remainder 195.1 s, needs 32.0 s): node tests/replay-fixtures.js --ids=G12 --record=../docs/classic9-normal-hit-rate/evidence/T02b/wire/G12.json
+G12 greaterThan hard 3115968914: 0.3 s
+recorded 1 of 5 keys (G12) in docs/classic9-normal-hit-rate/evidence/T02b/wire/G12.json; a ledger is one shard, merge them all with --merge
+C9N-T02b-wire-G12 exit=0 seconds=0.886
+=== WIRE-T02b 5/5 C9N-T02b-wire-G13 (bound 49 s; remainder 194.2 s, needs 49.0 s): node tests/replay-fixtures.js --ids=G13 --record=../docs/classic9-normal-hit-rate/evidence/T02b/wire/G13.json
+G13 samurai nightmare 42: 11.6 s (level offered for this request only: samurai:nightmare)
+recorded 1 of 5 keys (G13) in docs/classic9-normal-hit-rate/evidence/T02b/wire/G13.json; a ledger is one shard, merge them all with --merge
+C9N-T02b-wire-G13 exit=0 seconds=12.175
+FAMILY WIRE-T02b: 5 invocation(s) ran; used 60.0 s of 242 s; command exits: 0 x 5

@@ -1,0 +1,7 @@
+=== IDENT-T02b 1/2 C9N-T02b-ident-qual40 (bound 49 s; remainder 114.0 s, needs 49.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/identity.cjs --reference=docs/classic9-normal-hit-rate/evidence/sa-astra/net-swap-qualification40.json --out=docs/classic9-normal-hit-rate/evidence/T02b/identity-qualification40.json
+IDENTITY EQUAL 40 rows (E pipeline), exact 39 of 40
+C9N-T02b-ident-qual40 exit=0 seconds=11.473
+=== IDENT-T02b 2/2 C9N-T02b-ident-batch (bound 65 s; remainder 102.5 s, needs 65.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/identity.cjs --reference=docs/classic9-normal-hit-rate/evidence/sa-opus/netswap-check-7000-7099.json --out=docs/classic9-normal-hit-rate/evidence/T02b/identity-7000-7099.json --check
+IDENTITY EQUAL 100 rows (O digger), exact 100 of 100
+C9N-T02b-ident-batch exit=0 seconds=22.344
+FAMILY IDENT-T02b: 2 invocation(s) ran; used 33.8 s of 114 s; command exits: 0 x 2

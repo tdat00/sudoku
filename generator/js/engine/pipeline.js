@@ -27,8 +27,8 @@
   // `SG.digger.defaultMaxAttempts`; a request without `maxAttempts` takes the number of its own board.
   const DEFAULT_MAX_ATTEMPTS = SG.digger.defaultMaxAttempts(SG.digger.SMALL_BOARD_CELLS);
   const DEFAULT_TRACE = 'summary';
-  const GENERATOR_VERSION = 2;
-  const SUPPORTED_GENERATOR_VERSIONS = Object.freeze([2]);
+  const GENERATOR_VERSION = 3;
+  const SUPPORTED_GENERATOR_VERSIONS = Object.freeze([3]);
   const WIRE_VERSION = 2;
   const LEGACY_WIRE_VERSION = 1;
 

@@ -950,8 +950,7 @@
         return originalGenerate.apply(this, arguments);
       };
       try {
-        SG.pipeline.run({ variantId: 'jigsaw9', difficulty: 'normal', seed: 1, trace: 'off', generatorVersion: 2 },
-          null);
+        SG.pipeline.run({ variantId: 'jigsaw9', difficulty: 'normal', seed: 1, trace: 'off' }, null);
       } finally {
         SG.fullGrid.generate = originalGenerate;
         SG.budget.create = originalCreate;

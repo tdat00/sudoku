@@ -1682,7 +1682,11 @@
   // better than the state the search is in: a lower `qualityOf` (0 exact, 0.5 shallow, else the distance of
   // the level), then the nearer score to the finite target of the search, or the higher score without one; an
   // equal pair is not followed. The target is the one of the candidate the search continues (`ctx.target`),
-  // never a draw of the search stream. The clue floor and the unit minimum of the level are kept. Where the
+  // never a draw of the search stream. A removal that alone would leave fewer clues than the floor of the
+  // level (`minClues`) or a unit below its minimum (`minCluesPerUnit`) is not made; drawn as part of a swap,
+  // it still shows its group, and the swap is made only when the candidate it gives keeps the floor and the
+  // minimum in every unit of the model (generator version 3, S-AV14; a state may hold a unit below the
+  // minimum already, as Killer's do, and then no such swap is made). Other moves keep their checks. Where the
   // signs were dug to a minimal set (Greater-Than) no clue is added, so the signs stay minimal. A candidate
   // that comes up again is judged from a memo, not checked or rated twice (it still counts as a proposal).
   // Every unique, completely rated candidate is offered to the keeper before the search decides whether it
@@ -1794,8 +1798,6 @@
     // Clue additions are left out where the structure was dug to a minimal set (Greater-Than's signs): an
     // added clue can make a sign redundant, and the sign set of a puzzle stays minimal.
     const additions = model.inequalities.length === 0;
-    // Generator version 3 (S-AV14), staged until it is the current version: see the swap below.
-    const netSwaps = ctx.generatorVersion === 3;
     // The candidates judged so far (key: the givens; reset when a sign goes, since the model changes then).
     // Near the end of a search, and on a Killer with no clue left, the same candidates come up again and
     // again; they are not checked or rated twice. A repeated candidate still counts as a proposal.
@@ -1840,7 +1842,7 @@
           removed = full[rng.int(full.length)];
           if (clues - removed.length < ctx.minClues ||
               (ctx.minCluesPerUnit > 0 && !unitsStayFilled(model, unitClues, removed, ctx.minCluesPerUnit))) {
-            if (!(netSwaps && additions && kind >= 0.45)) {
+            if (!(additions && kind >= 0.45)) {
               stats.skipped++;
               continue;
             }

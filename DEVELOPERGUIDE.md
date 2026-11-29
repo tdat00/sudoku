@@ -234,13 +234,16 @@ every machine. If every attempt is used, the best puzzle is returned with a noti
 a puzzle with a complete logical proof is ever returned). `SG.pipeline.runSteps` is the same algorithm as a
 generator that yields at natural boundaries (what the worker and the main-thread mode run), and
 `SG.pipeline.toWire` / `fromWire` carry a result across `postMessage`. Every result carries `generatorVersion`, the
-version of the search that made it (`SG.pipeline.GENERATOR_VERSION`, 2 since improve-generating-v5 T18a; it is the only
-value of `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`), and `timed`, false unless
-the result was returned at the time limit. Version 2 refuses a bounded
+version of the search that made it (`SG.pipeline.GENERATOR_VERSION`, 3 since classic9-normal-hit-rate T02b, 2 before
+it since improve-generating-v5 T18a; it is the only value of `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`), and `timed`,
+false unless the result was returned at the time limit. Since version 2 the digger refuses a bounded
 removal as too hard as soon as its score is bound to reach the band's upper edge (B1). It also bounds the full-grid
 search after its 50 restarts (a Luby schedule under a total ceiling; the outcome `fullGrid.workLimit` means
 unknown): the digger then tries two more grids (`fullGrid.retry`) and skips the attempt (`fullGrid.skipped`) when
-all three end so; a request whose every attempt is skipped fails with `fullGrid.workLimit`. `result.exact` is a
+all three end so; a request whose every attempt is skipped fails with `fullGrid.workLimit`. Version 3 also judges a
+swap of the local search whose removal alone would leave fewer clues than the level's floor, or a unit below its
+minimum, on the puzzle the swap gives: it is made when that puzzle keeps the floor and the minimum of every unit
+(before, it was skipped, so a puzzle dug to its floor could only gain clues; S-AV14). `result.exact` is a
 boolean, the digger's
 verdict for the returned puzzle and the `exact` of the `done` event: a complete proof whose level is the requested
 one **and** that needs a technique of that level's tier (`SG.difficulty.requiredOf`; nothing is required of Very
@@ -366,9 +369,10 @@ never shown.
 The numbers of the examples are the ones of the tests. Classic 9×9 *expert* with seed 3275974478 has 28 positions
 and 29 steps with every move shown; its compact view has 7 steps with the scores 0, 23, 44, 47, 593, 925 and
 925, and the step 47 → 593 (×12.6) is a jump caused by the clue at R2C4 (alone it gives 593; the other removal
-of the move, R8C6, alone gives 47), which is framed. A Classic 9×9 *easy* puzzle with seed 3 replays in 7 steps
-(26 with every move shown): the full solution, three steps of random removals (scores 15, 26 and 44), two
-steps of the guided dig (46 and 100) and the finished puzzle with 34 clues.
+of the move, R8C6, alone gives 47), which is framed. A Classic 9×9 *easy* puzzle with seed 3 replays in 8 steps
+(28 with every move shown): the full solution, three steps of random removals (scores 17, 28 and 44), one
+step of the guided dig (46), two steps of the local search that adjusts the puzzle (47 and 104) and the finished
+puzzle with 34 clues.
 
 **Preparation.** The page asks for the analysis after the puzzle is on screen, through
 `SG.player.createPreparation()` (a controller without DOM: `start(result)`, `press()`, `unavailable(result)`,

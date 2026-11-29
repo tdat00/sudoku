@@ -912,13 +912,13 @@ rulings; deviations; named items for later.
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | start 2026-11-29T21:01:22+07:00 (dispatch; first call), end 2026-11-29T21:39:02+07:00 (acceptance), duration about 38 min (developer 21:01-21:26; orchestrator stop-point checks and re-runs) |
+| Waiting for rulings | about 1 min in total (SP-1 at 21:10, SP-2 at about 21:18: "continue" given by the orchestrator after checking the exact expected lines) |
+| Agent id, model | 89f734e7-25cd-4296-8bdf-ecafc84aa9ac, claude-sonnet-5.5 |
+| Calls; input, output and cache-read tokens | 43 calls; input 3,525,937, output 29,930, cache-read 3,419,675 |
+| AI credits | 90.69 |
+| Questions and rulings | none; SP-1 and SP-2 continued on the exact expected change reports (verified line by line by the orchestrator) |
+| Fix rounds | 0 |
+| Gates re-run by the orchestrator | SP-1 console 62 of 520 exact match; SP-2 console G09 11 fields, G10-G13 version only, exact match; family VERIFY-T02b 3 of 3 exit 0 (hashes all 520 unchanged, wires up to date, goldens up to date), 1.7 s of 180 s; SCOPE `scope ok: 100 paths`; GUARD-HEAD both empty; FMT `format ok: 100 files`; `netSwaps` 0 occurrences in digger.js; QS-G 4,953 passed, 0 failed, 450 s; QS-P 3,014 passed, 0 failed, 111 s |
+| Commit | this commit (`classic9-normal-hit-rate T02b: Generator version 3: activation, pins, documents and artefact refresh`) |
+| Issues and named items | N12 unchanged (Killer hell 2 example); developer disclosures: check families print runner exit=0 with command exit 1 (permitted), extra console files of the quick shards |

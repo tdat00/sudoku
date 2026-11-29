@@ -1595,7 +1595,9 @@
     it('the pipeline result carries the target of the sample that is the result, and its wire the same value',
       function () {
         var events = [];
-        var result = SG.pipeline.run({ variantId: 'classic9', difficulty: 'easy', seed: 3, trace: 'summary' },
+        // seed 4: attempt 4, sample 5 under generator versions 2 and 3. Under version 3 the result of seed 3
+        // comes from a local search that continues an earlier sample, so it carries that sample's target
+        var result = SG.pipeline.run({ variantId: 'classic9', difficulty: 'easy', seed: 4, trace: 'summary' },
           function (e) { events.push(e); });
         var spec = D.spec('easy', model9);
         // the last dig that started before the verdict is the sample the result comes from
@@ -1603,7 +1605,7 @@
         var at = starts[starts.length - 1].i18nArgs;
         var verdict = events.filter(function (e) { return /^tune\.(hit|miss|shallow)$/.test(e.i18nKey); }).pop();
         expect(result.exact).toBe(true);
-        var expected = P.targetFor(spec, SG.rng.create(3).fork('dig#' + at.attempt + '.' + at.sample));
+        var expected = P.targetFor(spec, SG.rng.create(4).fork('dig#' + at.attempt + '.' + at.sample));
         expect(result.target).toBe(expected);
         expect(verdict.i18nArgs.target).toBe(expected);
         expect(SG.pipeline.toWire(result).target).toBe(expected);

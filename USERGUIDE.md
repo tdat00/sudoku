@@ -104,7 +104,11 @@ version may regenerate a different puzzle, the puzzles an older version cached a
 stored in the history are not re-rated (what
 changed in the stored data is in the [developer guide](DEVELOPERGUIDE.md#cache-and-pre-generation)). This version
 also changes how the generator searches (generator version 2), so a link to a seed made before it may give another
-puzzle; puzzles saved in the history since the previous version keep opening as they were saved. The history
+puzzle; puzzles saved in the history since the previous version keep opening as they were saved. Generator version 3
+changes the search once more: when a puzzle has as few clues as its level allows, the generator may now exchange
+clues (clear some and show others) as long as the puzzle keeps that minimum, so Classic 9×9 at the normal level
+reaches its level far more often. A link to a seed, or a history entry that keeps only its recipe, may therefore give
+another puzzle in some variants and levels; puzzles saved in the history keep opening as they were saved. The history
 now keeps the puzzles themselves: an entry saved since this version opens exactly the puzzle it saved, without
 generating it again; its replay shows the solution, the structure and the finished puzzle, but not the original
 step-by-step generation record. An entry saved by an older version keeps only its recipe (seed and settings): it

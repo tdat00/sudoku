@@ -104,6 +104,11 @@ và điểm đã lưu trong lịch sử không được tính lại (những gì
 thay đổi trong dữ liệu đã lưu nằm trong [hướng dẫn cho lập trình viên](DEVELOPERGUIDE.vn.md#bộ-nhớ-đệm-và-tạo-sẵn-đề)).
 Phiên bản này cũng đổi cách trình sinh đề tìm kiếm (trình sinh đề phiên bản 2), nên một liên kết tới một seed tạo
 trước nó có thể cho ra đề khác; các đề đã lưu trong lịch sử từ phiên bản trước vẫn mở đúng như khi lưu.
+Trình sinh đề phiên bản 3 lại đổi cách tìm kiếm một lần nữa: khi một đề chỉ còn ít số cho sẵn nhất mà mức của nó cho
+phép, trình sinh đề giờ có thể đổi số cho sẵn (bỏ số ở một số ô và hiện số ở một số ô khác) miễn là đề vẫn giữ được
+mức tối thiểu đó, nhờ vậy Sudoku Cổ điển 9×9 ở mức trung bình đạt đúng mức thường xuyên hơn nhiều. Vì thế một liên
+kết tới một seed, hay một mục lịch sử chỉ giữ công thức, có thể cho ra đề khác ở một số biến thể và mức độ; các đề đã
+lưu trong lịch sử vẫn mở đúng như khi lưu.
 Giờ đây lịch sử giữ chính các đề: một mục được lưu từ phiên bản này mở đúng đề nó đã lưu mà không tạo lại; phần phát
 lại của nó cho thấy lời giải, cấu trúc và đề hoàn chỉnh, nhưng không có bản ghi từng bước của lần tạo đề ban đầu. Một
 mục do phiên bản cũ hơn lưu chỉ giữ công thức (seed và tùy chọn): nó có ghi chú "Do phiên bản cũ hơn tạo", vì chọn nó

@@ -1,0 +1,17 @@
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   cache: 129 passed  (13.52 s)
+ok   digger: 80 passed  (1.11 s)
+ok   digger-target: 75 passed  (1.81 s)
+(node:15896) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok   export: 87 passed  (5.67 s)
+ok   help: 30 passed  (4.53 s)
+ok   history: 59 passed  (1.61 s)
+ok   pipeline: 174 passed  (37.58 s)
+ok   player: 70 passed  (44.61 s)
+
+Suites: 8
+Tests:  704 total, 704 passed, 0 failed, 0 skipped
+Time:   110.44 s running tests, 110.68 s total

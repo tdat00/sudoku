@@ -1,0 +1,9 @@
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   pipeline: 174 passed  (38.41 s)
+
+Suites: 1
+Tests:  174 total, 174 passed, 0 failed, 0 skipped
+Time:   38.41 s running tests, 38.63 s total
+Results: docs/classic9-normal-hit-rate/evidence/T02b/qs-g/pipeline.json

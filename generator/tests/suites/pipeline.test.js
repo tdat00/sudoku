@@ -1248,18 +1248,18 @@
     }
 
     it('the configuration carries the current generator version by default', function () {
-      expect(P.normalizeConfig(base()).generatorVersion).toBe(2);
-      expect(P.GENERATOR_VERSION).toBe(2);
-      expect(P.SUPPORTED_GENERATOR_VERSIONS).toEqual([2]);
+      expect(P.normalizeConfig(base()).generatorVersion).toBe(3);
+      expect(P.GENERATOR_VERSION).toBe(3);
+      expect(P.SUPPORTED_GENERATOR_VERSIONS).toEqual([3]);
       expect(P.WIRE_VERSION).toBe(2);
     });
 
-    it('tests may ask for version 2', function () {
-      expect(P.normalizeConfig(base({ generatorVersion: 2 })).generatorVersion).toBe(2);
+    it('tests may ask for version 3', function () {
+      expect(P.normalizeConfig(base({ generatorVersion: 3 })).generatorVersion).toBe(3);
     });
 
     it('an unsupported version is refused', function () {
-      [0, 1, 3, '1', 1.5, null].forEach(function (value) {
+      [0, 1, 2, 4, '3', 1.5, null].forEach(function (value) {
         var err = expectCode(function () {
           P.normalizeConfig(base({ generatorVersion: value }));
         }, 'pipeline.invalidOption');
@@ -1268,19 +1268,19 @@
     });
 
     it('a result carries its generator version and is not timed', function () {
-      expect(result().generatorVersion).toBe(2);
+      expect(result().generatorVersion).toBe(3);
       expect(result().timed).toBe(false);
-      expect(result().config.generatorVersion).toBe(2);
+      expect(result().config.generatorVersion).toBe(3);
     });
 
     it('wire v2 carries the provenance and reads it back', function () {
       var wire = wireV2();
       expect(wire.v).toBe(2);
-      expect(wire.generatorVersion).toBe(2);
+      expect(wire.generatorVersion).toBe(3);
       expect(wire.timed).toBe(false);
       expect(typeof wire.exact).toBe('boolean');
       var back = P.fromWire(wire);
-      expect(back.generatorVersion).toBe(2);
+      expect(back.generatorVersion).toBe(3);
       expect(back.timed).toBe(false);
       expect(back.exact).toBe(wire.exact);
     });
@@ -3234,20 +3234,27 @@
         expect(count(two.rated, function (m) { return !(m.swap && m.crossing) && !m.unitsOk; })).toBe(48);
       });
 
-      it('S-AV14-T05: the same seed gives the same puzzle through the direct call and the cooperative stepper',
-        function () {
-          // seed 7010 of the S-AV14 batch: a shallow miss after 8 attempts before generator version 3
-          var direct = Z.generate(model9, 'normal', SG.rng.create(7010), { generatorVersion: 3 });
-          var stepped = SG.budget.drive(Z.generateSteps(model9, 'normal', SG.rng.create(7010),
-            { generatorVersion: 3, cooperative: true }));
-          expect(direct.exact).toBe(true);
-          expect(direct.attempts).toBe(2);
-          expect(direct.rating.score).toBe(277);
-          expect(Array.from(stepped.givens)).toEqual(Array.from(direct.givens));
-          expect(stepped.attempts).toBe(direct.attempts);
-          expect(stepped.work).toEqual(direct.work);
-          expect(stepped.rating).toEqual(direct.rating);
-        });
+      it('S-AV14-T05: the same seed gives the same puzzle through the direct call, the pipeline and the ' +
+        'cooperative stepper', function () {
+        // seed 7010 of the S-AV14 batch: a shallow miss after 8 attempts before generator version 3
+        var direct = Z.generate(model9, 'normal', SG.rng.create(7010), { generatorVersion: 3 });
+        var stepped = SG.budget.drive(Z.generateSteps(model9, 'normal', SG.rng.create(7010),
+          { generatorVersion: 3, cooperative: true }));
+        var piped = P.run({ variantId: 'classic9', difficulty: 'normal', seed: 7010, trace: 'off' }, null);
+        expect(direct.exact).toBe(true);
+        expect(direct.attempts).toBe(2);
+        expect(direct.rating.score).toBe(277);
+        expect(Array.from(stepped.givens)).toEqual(Array.from(direct.givens));
+        expect(stepped.attempts).toBe(direct.attempts);
+        expect(stepped.work).toEqual(direct.work);
+        expect(stepped.rating).toEqual(direct.rating);
+        expect(piped.generatorVersion).toBe(3);
+        expect(piped.exact).toBe(true);
+        expect(Array.from(piped.givens)).toEqual(Array.from(direct.givens));
+        expect(piped.attempts).toBe(direct.attempts);
+        expect(piped.work).toEqual(direct.work);
+        expect(piped.rating).toEqual(direct.rating);
+      });
     });
   });
 

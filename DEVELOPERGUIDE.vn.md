@@ -218,13 +218,17 @@ dưới). Các mức cao nhất
 về kèm thông báo thay vì báo lỗi (chỉ đề có lời giải logic trọn vẹn mới được trả về). `SG.pipeline.runSteps` là
 cùng thuật toán đó dưới dạng generator, nhường quyền ở những ranh giới tự nhiên (là cái worker và chế độ luồng
 chính chạy), còn `SG.pipeline.toWire` / `fromWire` chuyển kết quả qua `postMessage`. Mọi kết quả đều mang `generatorVersion`, phiên bản
-của thuật toán tìm kiếm đã tạo ra nó (`SG.pipeline.GENERATOR_VERSION`, là 2 kể từ improve-generating-v5 T18a; đó là giá trị
-duy nhất của `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`), và `timed`, là false trừ khi kết quả được trả về khi hết thời gian. Phiên bản 2
+của thuật toán tìm kiếm đã tạo ra nó (`SG.pipeline.GENERATOR_VERSION`, là 3 kể từ classic9-normal-hit-rate T02b, trước đó
+là 2 kể từ improve-generating-v5 T18a; đó là giá trị duy nhất của `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`), và
+`timed`, là false trừ khi kết quả được trả về khi hết thời gian. Từ phiên bản 2, bộ đào đề
 từ chối một lần bỏ ô có giới hạn là quá khó ngay khi điểm của nó chắc chắn chạm cận
 trên của dải (B1). Nó cũng giới hạn việc tìm lưới đầy đủ sau 50 lần khởi động lại (lịch Luby dưới một trần tổng;
 kết quả `fullGrid.workLimit` nghĩa là chưa biết): khi đó bộ đào đề thử thêm hai lưới nữa (`fullGrid.retry`) và bỏ
 qua lần thử (`fullGrid.skipped`) khi cả ba đều kết thúc như vậy; một yêu cầu mà mọi lần thử đều bị bỏ qua sẽ thất
-bại với `fullGrid.workLimit`. `result.exact` là một giá trị
+bại với `fullGrid.workLimit`. Phiên bản 3 còn đánh giá một lần đổi chỗ của tìm kiếm cục bộ mà riêng phần bỏ số đã làm
+số cho sẵn ít hơn sàn của mức, hay làm một đơn vị thấp hơn mức tối thiểu của nó, trên chính đề mà lần đổi chỗ tạo ra:
+lần đổi chỗ được thực hiện khi đề đó giữ được sàn và mức tối thiểu của mọi đơn vị (trước đây nó bị bỏ qua, nên một đề
+đã đào tới sàn chỉ có thể thêm số cho sẵn; S-AV14). `result.exact` là một giá trị
 boolean, kết luận của bộ đào cho đề được trả về và cũng là `exact` của sự kiện `done`: đề có lời giải logic trọn
 vẹn, mức độ đúng bằng mức yêu cầu **và** cần một kỹ thuật thuộc tầng của mức đó (`SG.difficulty.requiredOf`; mức
 rất dễ không đòi gì). Nó đi qua wire như một cờ
@@ -354,8 +358,8 @@ Các con số của ví dụ là những con số của các bài kiểm thử. 
 có 28 vị trí và 29 bước khi hiện từng thay đổi; chế độ xem gọn của nó có 7 bước với điểm 0, 23, 44, 47, 593, 925 và
 925, và bước 47 → 593 (×12,6) là một bước tăng vọt do số cho sẵn ở R2C4 gây ra (bỏ riêng nó cho 593 điểm; lần bỏ còn
 lại của nước đi, R8C6, bỏ riêng cho 47), được đánh khung. Một đề Sudoku Cổ điển 9×9 mức *dễ* với seed 3 phát lại
-trong 7 bước (26 bước khi hiện từng thay đổi): lời giải đầy đủ, ba bước xóa ngẫu nhiên (điểm 15, 26 và 44), hai
-bước đào có định hướng (46 và 100) và đề hoàn chỉnh với 34 số cho sẵn.
+trong 8 bước (28 bước khi hiện từng thay đổi): lời giải đầy đủ, ba bước xóa ngẫu nhiên (điểm 17, 28 và 44), một
+bước đào có định hướng (46), hai bước tìm kiếm cục bộ điều chỉnh đề (47 và 104) và đề hoàn chỉnh với 34 số cho sẵn.
 
 **Chuẩn bị.** Trang yêu cầu bản phân tích sau khi đề đã hiện trên màn hình, qua `SG.player.createPreparation()` (một
 bộ điều khiển không có DOM: `start(result)`, `press()`, `unavailable(result)`, `cancel()`, `state()`; các trạng thái

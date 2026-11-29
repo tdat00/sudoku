@@ -36,10 +36,10 @@
       ],
       'classic6/hard': [
         '0be384c7147fa983', 'ebf80364c8038d30', 'deebe99ca53c1b08', '16699f94c0182fc0',
-        'f04dcdb2a7033d2e', '0417bf9be8da844f', '3934a44d0a2ebb31', '365b85297cef7075',
-        '41782667eea6f043', '704b503d56ad1e41', 'b8f358daf51c2836', '33ef8b3c6916a3a8',
+        'f04dcdb2a7033d2e', '0417bf9be8da844f', 'e908aaf98e53e565', '365b85297cef7075',
+        '41782667eea6f043', 'f3511a67589d3f63', '8efcecf42b4cbce0', 'd3b7f4f62577c12a',
         '1e1ea32b2c78521f', 'b80a9a434f75e457', '1f3b5c169454b6ca', '86176e23cf286857',
-        '15e21332252d6f6e', '0be944fd5d3fe141', 'd7355e2086317a44', '082d399365587347'
+        '15e21332252d6f6e', '1c27292dcead79d1', '7b863529da5b4715', '082d399365587347'
       ],
       'classic9/veryEasy': [
         'b69ed95547eb4f09', '5fff9ba28713275e', '8c0e84aa5609f656', '54f5331c2b6491e0',
@@ -49,18 +49,18 @@
         'd763b71e39a8e842', '34def9b0aad43b7c', '84a0fb3b1f761def', '0ddd320e8abd7072'
       ],
       'classic9/easy': [
-        'f13dafc7eb9b47c3', 'c48cdb30a2a694ac', 'c1f0fd63fe3f73c7', '2c0b5c6c3a821bf0',
-        '2f596729e6d3a325', 'fc0995d0d9374fec', 'bbacee62d5a81fce', 'bf89a2b6caf77e1a',
+        'f13dafc7eb9b47c3', 'c48cdb30a2a694ac', '5e5270611c607dcd', 'cd95202d34b18e01',
+        '2f596729e6d3a325', 'fc0995d0d9374fec', '4c3e2d70d21c83ac', '117c27b1e71b78fd',
         '5fdcad385fc3ac04', 'a8ed11845212cc68', 'c8e2457ecd3602a2', 'c5a71fae38bc99d2',
-        'b7802c520e72e3fe', 'c439920c7e01d2d0', '3865e7e9a3e498d5', '2c65f22aeb883086',
-        '89b52757515f80a3', 'cdafa4e21cb63f1e', 'a6084cccb0ead5d0', '38c28c06ab4590ea'
+        'b7802c520e72e3fe', 'c439920c7e01d2d0', '9338d74f8d8f131b', '75a976886bea40c4',
+        '0e8b583355da4a17', 'cdafa4e21cb63f1e', 'a6084cccb0ead5d0', '38c28c06ab4590ea'
       ],
       'classic9/normal': [
-        '643c9fdcc775c3a0', 'e0d7048ab913bf86', 'eeef3f6077a69a4c', 'd33e53a7f63629a3',
-        '5a7ac7a01edc6bec', '02274b8f8570a9db', 'ef28fdca396a4496', 'fec22b176a036943',
-        '344f5121108da81d', '36d8675075c3c7fc', 'fc2a91bd85977a61', '76c1a22ec8217a02',
-        '2179010bc7bb4d1f', 'e3d6a5dd7b803ac1', '2eece18b3a87671f', '62032a6281b0860e',
-        '2c954e8784927b33', 'e1f6061474401c98', '1f9b7aa5ee1db7b9', 'a451447f751e433b'
+        '41c0f39904829b75', 'dfd19a505baf203c', '05342753fbfbfc97', 'ad0af77985218435',
+        'f50ca5e229f0763e', 'b322865fd094bb6b', '41e6ef035a0c90f7', '281c6540901cbc3c',
+        '38f7ebc57523b049', '2459800e09f1e102', 'cd66e8338261dd57', '2932230e21ab98a2',
+        'c9e48cdc73294a90', 'e3d6a5dd7b803ac1', '7b9473a00802a6fc', 'a403093c080458f0',
+        '5abd2680daeb6bdc', 'e1f6061474401c98', 'f93d97b28b39bc2e', 'e8f445afc91fc9bb'
       ],
       'classic9/hard': [
         '40fdd3618f9fe1cd', '1ad080e6bdf5df2a', '7a9837af6ccfc94b', 'dce72ce6a0b55cea',
@@ -71,10 +71,10 @@
       ],
       'classic9/expert': [
         'ae1ff214cc133948', '63335b832060f687', 'c9d05e1ca3693320', 'bd4993516e41b57d',
-        'dbbfb715c1d1ee99', '5eebd5fa52f7bcd6', '5644f604055dd378', '6efce395604475b9',
-        '2b6a04f781a72363', '2b24125181b5be0d', '8d70a6b459b91bc8', 'e834db009b444f2c',
+        'dbbfb715c1d1ee99', 'b1f80385188b9f89', '5644f604055dd378', '6efce395604475b9',
+        '2b6a04f781a72363', '1ff218e5f4a17ee9', '8d70a6b459b91bc8', '0d1f3ec65a4432ea',
         'd7c4eb94aa5c8c78', 'f25baa1de162d051', '44cd56a81d024b74', '89b4883b5e3d9eaf',
-        '73ddf9b6eb5a8c3a', '18983241bdd625ed', 'd230944fcb0b146b', 'df8b639b69bd474f'
+        '73ddf9b6eb5a8c3a', '18983241bdd625ed', 'd230944fcb0b146b', '4fcba17fd7439ccb'
       ],
       'classic9/master': [
         '2cd3877fdddcd4bb', 'b2617ee032a4016c', '5390975283b0ddbe', 'c217cd662641592a',
@@ -105,11 +105,11 @@
         '7815271420b2d6d0', '36a08aabc4a1278f', '3b6475c95eb7cda5', '9980015af8ba472e'
       ],
       'diagonalX/easy': [
-        '9c8e49f05ea7285c', 'b3d6628e39c5c302', '825ad7840cbd1898', 'ed2fd97eda3a5b52',
-        'ca3467193eb70335', '4fc5878d57bebaf1', '5062e511d91b361d', 'b8fa35efceb9ed4b',
-        '3369c38bed0e84ef', 'afa27c106add2eac', 'a4a739ace99ed790', '5864997927d7ac75',
-        '07436df731180c13', '13f62fa2978df49e', '3cb099b3595569d7', '18c13b85be101b29',
-        '69ce6a82fd52539e', 'e9142c88dff360d4', 'd5f4aeb7c4373de3', '21d0e09cd4e738d0'
+        '9c8e49f05ea7285c', 'b3d6628e39c5c302', '01d7aad3be256797', 'ed2fd97eda3a5b52',
+        'f1a52cf3daa0e647', '4fc5878d57bebaf1', '5062e511d91b361d', 'b8fa35efceb9ed4b',
+        '15c63705f9f638c9', '5d2f7554df981098', 'a4a739ace99ed790', '81b5b04b01e4b4cf',
+        '07436df731180c13', '13f62fa2978df49e', '3cb099b3595569d7', 'e07919deeabdf542',
+        '69ce6a82fd52539e', '506e6f92308672ce', 'd5f4aeb7c4373de3', '21d0e09cd4e738d0'
       ],
       'diagonalX/nightmare': [
         'abbc240d07061241', 'd5c182afdb25e61b', '8695b729132c2205', '6ed179affa21228b',
@@ -169,9 +169,9 @@
       ],
       'samurai/easy': [
         'f96c08e07851e634', '29ea510982b8b605', 'e24a3783fba0d16f', 'a6601c579efce54b',
-        '7d34145019b7ac24', '1c56198290a5dc1e', '6884c5e08ca17884', '3d4bf69d87e8da41',
+        'ce776dfc5455e498', '1c56198290a5dc1e', '6884c5e08ca17884', '3d4bf69d87e8da41',
         '523df76d67685d01', 'b0c0d49b868f03c7', 'ebf2becb52c91c17', 'b13e2b24692b1260',
-        '6474c0651399c159', '54dd5532a2eb258e', '36644920ccde7f24', 'f476d1e95733e335',
+        '6474c0651399c159', '54dd5532a2eb258e', '1b5bf575e5d094f9', 'f476d1e95733e335',
         '957046eee4d64972', '3dbccc48460dd0ec', 'f4a6bcf48c804820', 'ec0517d97ac2dbb5'
       ],
       'sohei/veryEasy': [
@@ -182,25 +182,25 @@
         'b83d163c35a2db28', '60f3a0f33b123ad7', '4dbb4d036c950357', 'c3ef4a82a5063d7e'
       ],
       'butterfly/normal': [
-        'd90cdd3552337f59', '7a94e011a87fdc5d', 'a968f74fca20834b', '69efd16ff1dd2d8b',
+        'd90cdd3552337f59', '7a94e011a87fdc5d', 'f543b304843d0610', '69efd16ff1dd2d8b',
         '906a5592a83a0d36', 'b45089011ed8de0d', '3ba9f2026059a496', '3c2344ed83a6fb51',
         '5952f46a00628fde', 'a91195c46f34c300', '6d3d197dddd10e11', '6abd8b19b72a3e35',
-        '5b5c80220693f996', '4cb84b28fd608b3c', '06fd8974a3e39bb0', '1bf06aee594aaaca',
-        '81465f298bc85355', '2726b974691b9950', '09bc863295882686', '30c22595f31fc269'
+        '5b5c80220693f996', 'b63a74b64666f162', '06fd8974a3e39bb0', '95f08a34b7d2f440',
+        '81465f298bc85355', '2726b974691b9950', '09bc863295882686', 'f2cef36a628ce23e'
       ],
       'flower/normal': [
-        '29a1ca2796eb3c73', '71f71e28281a0bbc', '0a7de5eb063a148f', 'a2184c82f74fdb3e',
+        '29a1ca2796eb3c73', '826819c91accd285', '0a7de5eb063a148f', 'a2184c82f74fdb3e',
         '3d2c0b66ff7ae11a', 'a5c4ed87e8936ed3', '1ff85c5f07fbd8db', 'eb6fbf557bafcbc9',
         '383a5fe938e475a5', '90c3c8866706070a', '7177d52ac3569496', '50cccfec506e1678',
-        '636b4127f4d6f523', 'e9cfaba77d3d95c3', '039353de203380e2', '21a8bd7c9608a558',
+        '636b4127f4d6f523', 'e9cfaba77d3d95c3', '039353de203380e2', 'e73e475abad64dc6',
         '3820f5bd7b062201', '338b95d9e6741be5', '95d5de7fb560f24b', 'db8a67f2b521764e'
       ],
       'wordoku/normal': [
-        '106d019f85ac4e3b', '84c18ad36aa77cf7', 'b759edc0722cbfe4', 'cdb6125093a657cc',
-        '3749ae2311557287', 'e5e9ffb1f77da01d', '13c404cb2d2927c7', 'fece246665d97f82',
-        'ae8755effe00e4ab', 'e8bd112ddf6387e1', 'c5bc5f5b181d99bf', '796cb18ce3db12e0',
-        '53105a2fdb847f13', '9af316182f69aa0c', '0a64915ebe8dac5a', '48d651654af67b51',
-        '9bd86cc4381884b0', '9acdf3ec4b782cb0', '9881e4742566e8b8', 'a779152d916fb241'
+        '106d019f85ac4e3b', '84c18ad36aa77cf7', '19fa8e5667f6f70a', '070a128c46f6c370',
+        'ff46cb725b3c2b76', '26af85ae6f02a9ca', '4302de98ab350d34', 'fece246665d97f82',
+        'd7bc00633595f677', 'e8bd112ddf6387e1', 'c5bc5f5b181d99bf', '03e8c3c7a164f14b',
+        '53105a2fdb847f13', 'f3e3f00f81325d43', '0a64915ebe8dac5a', '48d651654af67b51',
+        'e9e5052288e3a5d6', '76f47854a0c1c158', '3ee7a06a3df1ac1e', 'c62d23eb650c56df'
       ]
     }
   };

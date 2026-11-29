@@ -1,0 +1,15 @@
+=== H520-T02b-update 1/1 C9N-T02b-h520-update (bound 60 s; remainder 60.0 s, needs 60.0 s): node tests/perf.js --hash-merge=../docs/classic9-normal-hit-rate/evidence/T02b/h520 --update-hashes
+merged 26 ledgers: all 520 keys exactly once, recorded from the current sources
+CHANGED classic6/hard: seeds 21, 89, 144, 233, 4181, 6765
+CHANGED classic9/easy: seeds 3, 5, 21, 34, 987, 1597, 2584
+CHANGED classic9/normal: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 987, 1597, 2584, 6765, 10946
+CHANGED classic9/expert: seeds 13, 89, 233, 10946
+CHANGED diagonalX/easy: seeds 3, 8, 55, 89, 233, 1597, 4181
+CHANGED samurai/easy: seeds 8, 987
+CHANGED butterfly/normal: seeds 3, 610, 1597, 10946
+CHANGED flower/normal: seeds 2, 1597
+CHANGED wordoku/normal: seeds 3, 5, 8, 13, 21, 55, 233, 610, 2584, 4181, 6765, 10946
+62 of 520 hashes differ from the current fixture
+wrote generator/tests/fixtures/regression.js: 26 combinations x 20 seeds (merged ledgers, nothing generated)
+C9N-T02b-h520-update exit=0 seconds=0.948 (file-only)
+FAMILY H520-T02b-update: 1 invocation(s) ran; used 0.9 s of 60 s; command exits: 0 x 1

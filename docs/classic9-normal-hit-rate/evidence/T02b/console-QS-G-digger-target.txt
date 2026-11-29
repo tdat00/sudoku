@@ -1,0 +1,9 @@
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   digger-target: 75 passed  (1.94 s)
+
+Suites: 1
+Tests:  75 total, 75 passed, 0 failed, 0 skipped
+Time:   1.94 s running tests, 2.15 s total
+Results: docs/classic9-normal-hit-rate/evidence/T02b/qs-g/digger-target.json
