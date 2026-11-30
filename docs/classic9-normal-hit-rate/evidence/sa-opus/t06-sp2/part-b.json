@@ -1,0 +1,233 @@
+{
+ "tool": "widened-checks.cjs",
+ "part": "B",
+ "node": "v26.13.0",
+ "engineFiles": 40,
+ "sourceHash": "2ce1520cb164d397",
+ "ms": 36500,
+ "results": [
+  {
+   "name": "B1 variants: diagonalX easy CV4, CV5, CV6",
+   "status": "pass",
+   "detail": {
+    "cell": "diagonalX/easy",
+    "puzzles": [
+     {
+      "seed": 1,
+      "ms": 81,
+      "exact": true,
+      "level": "easy",
+      "score": 113,
+      "clues": 34,
+      "warnings": []
+     },
+     {
+      "seed": 2,
+      "ms": 292,
+      "exact": true,
+      "level": "easy",
+      "score": 100,
+      "clues": 34,
+      "warnings": []
+     },
+     {
+      "seed": 3,
+      "ms": 441,
+      "exact": true,
+      "level": "easy",
+      "score": 113,
+      "clues": 34,
+      "warnings": []
+     }
+    ],
+    "checks": [
+     {
+      "name": "CV4 invariants I1-I7",
+      "status": "pass",
+      "detail": null
+     },
+     {
+      "name": "CV5 the same seed gives the same puzzle",
+      "status": "pass",
+      "detail": null
+     },
+     {
+      "name": "CV6 soft: no generation above 60000 ms",
+      "status": "pass",
+      "detail": 441
+     }
+    ]
+   }
+  },
+  {
+   "name": "B1 variants: jigsaw9 expert CV4, CV5, CV6",
+   "status": "pass",
+   "detail": {
+    "cell": "jigsaw9/expert",
+    "puzzles": [
+     {
+      "seed": 1,
+      "ms": 2194,
+      "exact": true,
+      "level": "expert",
+      "score": 982,
+      "clues": 24,
+      "warnings": []
+     },
+     {
+      "seed": 2,
+      "ms": 134,
+      "exact": true,
+      "level": "expert",
+      "score": 995,
+      "clues": 24,
+      "warnings": []
+     },
+     {
+      "seed": 3,
+      "ms": 5502,
+      "exact": true,
+      "level": "expert",
+      "score": 945,
+      "clues": 30,
+      "warnings": []
+     }
+    ],
+    "checks": [
+     {
+      "name": "CV4 invariants I1-I7",
+      "status": "pass",
+      "detail": null
+     },
+     {
+      "name": "CV5 the same seed gives the same puzzle",
+      "status": "pass",
+      "detail": null
+     },
+     {
+      "name": "CV6 soft: no generation above 60000 ms",
+      "status": "pass",
+      "detail": 5502
+     }
+    ]
+   }
+  },
+  {
+   "name": "B1 variants: wordoku normal CV4, CV5, CV6",
+   "status": "pass",
+   "detail": {
+    "cell": "wordoku/normal",
+    "puzzles": [
+     {
+      "seed": 1,
+      "ms": 678,
+      "exact": true,
+      "level": "normal",
+      "score": 251,
+      "clues": 31,
+      "warnings": []
+     },
+     {
+      "seed": 2,
+      "ms": 10,
+      "exact": true,
+      "level": "normal",
+      "score": 269,
+      "clues": 30,
+      "warnings": []
+     },
+     {
+      "seed": 3,
+      "ms": 196,
+      "exact": true,
+      "level": "normal",
+      "score": 255,
+      "clues": 29,
+      "warnings": []
+     }
+    ],
+    "checks": [
+     {
+      "name": "CV4 invariants I1-I7",
+      "status": "pass",
+      "detail": null
+     },
+     {
+      "name": "CV5 the same seed gives the same puzzle",
+      "status": "pass",
+      "detail": null
+     },
+     {
+      "name": "CV6 soft: no generation above 60000 ms",
+      "status": "pass",
+      "detail": 678
+     }
+    ]
+   }
+  },
+  {
+   "name": "B2 extra-regions: diagonalX: most puzzles reach the level that was asked for",
+   "status": "pass",
+   "detail": {
+    "offered": [
+     "veryEasy",
+     "easy",
+     "normal",
+     "hard",
+     "master",
+     "nightmare",
+     "hell2"
+    ],
+    "perLevel": {
+     "veryEasy": {
+      "n": 20,
+      "exact": 20,
+      "maxMs": 2
+     },
+     "easy": {
+      "n": 20,
+      "exact": 18,
+      "maxMs": 782
+     },
+     "normal": {
+      "n": 20,
+      "exact": 20,
+      "maxMs": 59
+     },
+     "hard": {
+      "n": 20,
+      "exact": 20,
+      "maxMs": 21
+     },
+     "master": {
+      "n": 20,
+      "exact": 20,
+      "maxMs": 185
+     },
+     "nightmare": {
+      "n": 20,
+      "exact": 20,
+      "maxMs": 2296
+     },
+     "hell2": {
+      "n": 8,
+      "exact": 8,
+      "maxMs": 1555
+     }
+    },
+    "withEasy": {
+     "n": 128,
+     "exact": 126,
+     "rate": 0.9844,
+     "passes": true
+    },
+    "withoutEasy": {
+     "n": 108,
+     "exact": 108,
+     "rate": 1,
+     "passes": true
+    }
+   }
+  }
+ ]
+}

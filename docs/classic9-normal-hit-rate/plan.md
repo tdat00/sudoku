@@ -8,9 +8,12 @@
   (N4, N13, N14), §10. Drafted by SA-Opus (pack author); SA-Astra reviews it with T06.
 - **Amendment status:** Q-c9n-pub-1 was answered (a) on 2026-11-30 (Discord message 1576794152044208269), and the
   answer also approved the manifest amendment of `MANUAL-T06` (7 invocations, bound 365 s). T06 is the task of that
-  answer, with edit G2 for T06-R1 (`tasks/classic9-normal-hit-rate/response-2.md`). The amendment is a draft until
-  SA-Astra accepts the re-reviewed package; dispatch waits for that and for the approval recorded in
-  `manifest/amendment-t06/run-manifest.json`. The completed T01-T05 plan remains Final.
+  answer, with edit G2 for T06-R1 (`tasks/classic9-normal-hit-rate/response-2.md`). SA-Astra accepted the re-reviewed
+  package, the approval is recorded in `manifest/amendment-t06/run-manifest.json`, and T06 was dispatched at
+  `ae34db83`. On 2026-11-30 T06 stopped at SP-2: `MANUAL-T06` ran (13 of 17 tests passed, 95.7 s of 365 s), and its
+  four failures are numerical, one availability and three timing (ruling T06-SP2,
+  `tasks/classic9-normal-hit-rate/ruling-T06-1.md`). Their disposition is the open owner questions Q-c9n-pub-2 and
+  Q-c9n-pub-3. The completed T01-T05 plan remains Final.
 - **Sign-offs:** SA-Opus accept, SA-Astra accept (2026-11-29, on the revision with the owner's answers)
 - **Revision:** SA-Astra's draft review ([round-1-draft-review](sa-astra/round-1-draft-review.md), R1-R6) applied;
   response in [round-1-draft-response](sa-opus/round-1-draft-response.md); the owner's answers applied (2026-11-29,
@@ -26,7 +29,8 @@
   cells run once, in the family `MANUAL-T06`, before T06 is accepted. The answer also approved the manifest
   amendment: 7 invocations, bound 365 s (Discord message 1576794152044208269, 2026-11-30 09:57 +07:00). The question
   is in `tasks/classic9-normal-hit-rate/review-2.md` §3; the priced package was posted in the orchestrator's addendum,
-  message 1576791177578029100; see 5.1. No owner question is open.
+  message 1576791177578029100; see 5.1. Open: Q-c9n-pub-2 (Jigsaw 9 Expert, publish or withhold) and Q-c9n-pub-3
+  (the CV6 budgets of Diagonal X Easy and Wordoku Normal), asked on 2026-11-30 after `MANUAL-T06` (ruling T06-SP2).
 
 ## 1. Goal
 
@@ -343,8 +347,9 @@ the technical criteria T1-T10.)
 | N8 | Independence: SA-Opus saw SA-Astra's file names and three report lines before its round-1 analysis was written | disclosed in both analyses and the report |
 | N9 | Hidden large-board levels were not measured with the fix | not offered; the 135-cell requalification (Q-c9n-2 (a)) covers their verdicts |
 | N10 | The classic9-Normal-only opt-in and the scoped validation package (d) | closed 2026-11-29: the owner chose Q-c9n-1 (a) and Q-c9n-2 (a) (5.1); out of scope (section 2) |
-| N13 | The manual tests that the publication newly registers for the three cells (inventory: 13 per-level tests, 3 `CV3` tests of the `variants` sweep and the renamed Wordoku refusal; `O/pack-precheck/t06/inventory-diff.txt`) have not run yet. Among them the CV6 checks keep their retained budgets (Jigsaw Expert 900 ms, Wordoku Normal 250 ms, the extra-regions Easy row 200 ms), below their new §9.1 targets (10,000, 2,921 and 2,185 ms) and below the record's p95 (9,088, 946 and 728 ms): an unverified risk of failure, not a measured one; the per-level hit-rate assertions of Jigsaw and Wordoku (at least 18 of 20 exact) are unverified too | Q-c9n-pub-1 (a): they run once in `MANUAL-T06` (T06 steps 10 to 12, T12); a correctness failure blocks acceptance, a verified numerical failure gets the owner's disposition; budgets change only on the owner's authorization (D12, D14) |
+| N13 | The manual tests that the publication newly registers for the three cells (inventory: 13 per-level tests, 3 `CV3` tests of the `variants` sweep and the renamed Wordoku refusal; `O/pack-precheck/t06/inventory-diff.txt`) have not run yet. Among them the CV6 checks keep their retained budgets (Jigsaw Expert 900 ms, Wordoku Normal 250 ms, the extra-regions Easy row 200 ms), below their new §9.1 targets (10,000, 2,921 and 2,185 ms) and below the record's p95 (9,088, 946 and 728 ms): an unverified risk of failure, not a measured one; the per-level hit-rate assertions of Jigsaw and Wordoku (at least 18 of 20 exact) are unverified too | Q-c9n-pub-1 (a): they run once in `MANUAL-T06` (T06 steps 10 to 12, T12); a correctness failure blocks acceptance, a verified numerical failure gets the owner's disposition; budgets change only on the owner's authorization (D12, D14). Ran on 2026-11-30: 13 of 17 passed, no correctness failure; four numerical failures (Jigsaw Expert I5 16 of 20 and CV6 10,636 ms; Diagonal X Easy CV6 559 ms; Wordoku Normal CV6 601 ms), classified by ruling T06-SP2; their disposition: Q-c9n-pub-2 and Q-c9n-pub-3 (open) |
 | N14 | The manual `perf` suite keeps its smoke substitution `wordoku/normal` → `wordoku/easy` (pinned by the quick `manual-corpus` test) although `wordoku/normal` is offered now | kept (D14), as `greaterThan/normal` in improve-generating-v5; a later review of the smoke cells |
+| N15 | Existing manual tests whose input the publication widens (their names are unchanged, so they are not among the 17 of N13): the `variants` tests CV0, CV4, CV5, CV6 (sanity) and CV7 of diagonalX, jigsaw9 and wordoku; the `extra-regions` test "diagonalX: most puzzles reach the level that was asked for"; the `difficulty` tests of the published offers, the support order and the derived floors | not run by `MANUAL-T06` (outside Q-c9n-pub-1 (a)). The pack author's replay of their assertions on the published cells passed 13 of 13 (`evidence/sa-opus/t06-sp2/`: 9 of 9 without generation, 4 of 4 through the lock in 36.6 s; the `extra-regions` share is 126 of 128). The tests themselves run at the next heavy-tier run (ruling T06-SP2) |
 
 (N11 and N12 are items of the task pack, `tasks/classic9-normal-hit-rate/check-list.md` §6.)
 
@@ -371,4 +376,6 @@ the technical criteria T1-T10.)
   its pre-check `evidence/sa-opus/pack-precheck/t06/`; SA-Astra's review `tasks/classic9-normal-hit-rate/review-2.md`
   (T06-R1, Q-c9n-pub-1) and SA-Opus's response `response-2.md`; for Q-c9n-pub-1 (a), the manifest amendment
   `manifest/amendment-t06/run-manifest.json` (built by `evidence/sa-opus/pack-tools/build-amendment-t06.cjs`; its
-  draft, calibration, preflight, gate and loop simulations in `evidence/sa-opus/pack-precheck/t06/option-a/`).
+  draft, calibration, preflight, gate and loop simulations in `evidence/sa-opus/pack-precheck/t06/option-a/`); the
+  outcomes of `MANUAL-T06` (`evidence/T06/`), the ruling T06-SP2 with Q-c9n-pub-2 and Q-c9n-pub-3
+  (`tasks/classic9-normal-hit-rate/ruling-T06-1.md`) and its replay of N15 (`evidence/sa-opus/t06-sp2/`).

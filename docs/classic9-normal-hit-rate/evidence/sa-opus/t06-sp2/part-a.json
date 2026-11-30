@@ -1,0 +1,62 @@
+{
+ "tool": "widened-checks.cjs",
+ "part": "A",
+ "node": "v26.13.0",
+ "engineFiles": 40,
+ "sourceHash": "a05b9074eac20e16",
+ "ms": 44,
+ "results": [
+  {
+   "name": "A1 difficulty: offers in every variant exactly the levels the qualification published",
+   "status": "pass",
+   "detail": {
+    "rows": 135,
+    "variants": 15,
+    "cells": 88
+   }
+  },
+  {
+   "name": "A2 difficulty: the support lists are in ladder order",
+   "status": "pass",
+   "detail": null
+  },
+  {
+   "name": "A3 difficulty: Greater-Than and the 9x9 hybrids keep the derived floor",
+   "status": "pass",
+   "detail": [
+    "diagonalX/easy minClues 34",
+    "jigsaw9/expert minClues 20"
+   ]
+  },
+  {
+   "name": "A4 variants: diagonalX CV0",
+   "status": "pass",
+   "detail": "veryEasy,easy,normal,hard,master,nightmare,hell2"
+  },
+  {
+   "name": "A4 variants: jigsaw9 CV0",
+   "status": "pass",
+   "detail": "veryEasy,easy,normal,hard,expert,master,nightmare,hell2"
+  },
+  {
+   "name": "A4 variants: wordoku CV0",
+   "status": "pass",
+   "detail": "veryEasy,easy,normal,hard,expert,master,nightmare"
+  },
+  {
+   "name": "A5 variants: diagonalX CV7",
+   "status": "pass",
+   "detail": null
+  },
+  {
+   "name": "A5 variants: jigsaw9 CV7",
+   "status": "pass",
+   "detail": null
+  },
+  {
+   "name": "A5 variants: wordoku CV7",
+   "status": "pass",
+   "detail": null
+  }
+ ]
+}

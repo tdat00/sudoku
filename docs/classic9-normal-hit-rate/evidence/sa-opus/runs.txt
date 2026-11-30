@@ -211,3 +211,4 @@ S-AV14-opus-t06-run-2-qs-pipeline exit=0 seconds=38.882
 S-AV14-opus-t06-run-2-qs-player exit=0 seconds=43.18
 S-AV14-opus-t06-run-2-qs-p exit=0 seconds=111.725
 S-AV14-opus-t06-g2-manual-corpus exit=0 seconds=5.203
+S-AV14-opus-t06-sp2-widened-b exit=0 seconds=36.634
