@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "app": "generator",
+  "node": "v26.13.0",
+  "sourceHash": "53ea1fcdcbe3fad40b38ffa98fafa4387cc4fc382756a62905c32260f01ed153",
+  "timeFactor": 2,
+  "selection": {"set":"suites","suites":["variants"],"filter":"> variants: wordoku > CV3 normal:","exact":null,"count":1},
+  "complete": true,
+  "sourceStable": true,
+  "wallMs": 1235,
+  "results": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "bailed": false,
+    "ms": 1038.1,
+    "tests": [
+      {"suite":"variants","name":"CV3 normal: puzzles at the supported level","fullName":"variants > variants: wordoku > CV3 normal: puzzles at the supported level","status":"pass","ms":1037.41,"reason":"","error":null,"ordinal":198}
+    ],
+    "suites": [
+      {"name":"variants","total":1,"passed":1,"failed":0,"skipped":0,"ms":1037.862}
+    ],
+    "benches": []
+  },
+  "registrationErrors": [],
+  "argv": ["--suite=variants","--filter=> variants: wordoku > CV3 normal:","--results=../docs/classic9-normal-hit-rate/evidence/T06/manual/variants-wordoku-normal.json"],
+  "machine": {"platform":"win32","arch":"x64","cpu":"AMD EPYC 7763 64-Core Processor","cores":16,"memoryGiB":64}
+}

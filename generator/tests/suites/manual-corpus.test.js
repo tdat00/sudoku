@@ -504,7 +504,8 @@
           ladder: NINE, count: function (b, level) {
             return ['veryEasy', 'easy', 'normal'].indexOf(level) !== -1 ? 20 : 10;
           }, tests: ['I5:', 'CV6:'] },
-        { suite: 'wordoku', id: 'wordoku', published: ['veryEasy', 'easy', 'hard', 'expert', 'master', 'nightmare'],
+        { suite: 'wordoku', id: 'wordoku',
+          published: ['veryEasy', 'easy', 'normal', 'hard', 'expert', 'master', 'nightmare'],
           ladder: EIGHT, count: function () { return 20; }, tests: ['I5:', 'CV6:'] }
       ];
 
@@ -526,14 +527,17 @@
       it('extra-regions: "> <variant> <level>: <count> puzzles > I5:" selects one test per variant and published ' +
         'level, none for a hidden one', function () {
         var b = registry();
-        var published = ['veryEasy', 'normal', 'hard', 'master', 'nightmare', 'hell2'];
+        var published = {
+          diagonalX: ['veryEasy', 'easy', 'normal', 'hard', 'master', 'nightmare', 'hell2'],
+          hyper: ['veryEasy', 'normal', 'hard', 'master', 'nightmare', 'hell2']
+        };
         ['diagonalX', 'hyper'].forEach(function (id) {
-          expect(levelsOf(b, id)).toEqual(published);
+          expect(levelsOf(b, id)).toEqual(published[id]);
           NINE.forEach(function (level) {
             ['I5:', 'CV6:'].forEach(function (name) {
               var count = level === 'hell2' ? 8 : 20;
               var filter = '> ' + id + ' ' + level + ': ' + count + ' puzzles > ' + name;
-              if (published.indexOf(level) !== -1) expectOne('extra-regions', filter, name);
+              if (published[id].indexOf(level) !== -1) expectOne('extra-regions', filter, name);
               else expect(select('extra-regions', filter)).toHaveLength(0);
             });
           });
@@ -579,8 +583,11 @@
         killer: ['veryEasy', 'easy', 'normal'],
         jigsaw: ['veryEasy', 'easy', 'normal', 'hard', 'master', 'nightmare', 'hell2'],
         'greater-than': ['veryEasy', 'easy', 'normal', 'hard', 'expert', 'master', 'hell2'],
-        'extra-regions': ['veryEasy', 'normal', 'hard', 'master', 'nightmare', 'hell2'],
-        wordoku: ['veryEasy', 'easy', 'hard', 'expert', 'master', 'nightmare']
+        'extra-regions': {
+          diagonalX: ['veryEasy', 'easy', 'normal', 'hard', 'master', 'nightmare', 'hell2'],
+          hyper: ['veryEasy', 'normal', 'hard', 'master', 'nightmare', 'hell2']
+        },
+        wordoku: ['veryEasy', 'easy', 'normal', 'hard', 'expert', 'master', 'nightmare']
       };
 
       function range(first, n) {
@@ -608,7 +615,10 @@
           var p = probeOf(a.file, ['LEVELS', 'PUBLISHED'].concat(a.names));
           expect(p.LEVELS).toEqual(a.ladder);
           expect(p.PUBLISHED).toEqual(PUBLISHED[a.name]);
-          expect(levelsOf(b, a.groups(b)[0].id)).toEqual(PUBLISHED[a.name]);
+          a.groups(b).forEach(function (g) {
+            var published = a.name === 'extra-regions' ? PUBLISHED[a.name][g.id] : PUBLISHED[a.name];
+            expect(levelsOf(b, g.id)).toEqual(published);
+          });
           if (a.name !== 'killer') {
             var listed = recorded(function () {
               var corpus = p.puzzleRun();
@@ -759,7 +769,8 @@
       // The table of design.md 9.1 as it was before the final qualification, one row per variant, the nine levels
       // in order (null: never offered). Of the offered cells 62 keep these numbers; the 39 hidden ones lose theirs
       // (MS18c), the 17 listed in RECALIBRATED below take a new one (MS18d), and the 6 of those 39 listed in ADDED
-      // are offered again with a new one (improve-generating-v5).
+      // (improve-generating-v5) and the 2 listed in ADDED_C9N (classic9-normal-hit-rate) are offered again with a
+      // new one.
       var OLD = {
         classic4: [10, null, null, null, null, null, null, null, null],
         classic6: [10, null, null, 350, null, null, null, null, null],
@@ -797,19 +808,27 @@
         'greaterThan/normal': 10000, 'greaterThan/expert': 10000, 'jigsaw9/nightmare': 10000,
         'mega16/nightmare': 30000, 'sohei/nightmare': 30000, 'samurai/hell2': 30000
       };
+      // The 2 targets of the cells that classic9-normal-hit-rate offers again (T06: the rule of design.md 9.1 applied
+      // to the raw p95 of docs/classic9-normal-hit-rate/evidence/T04/qualification.json, the requalification of
+      // generator version 3; the task is tasks/classic9-normal-hit-rate/T06-publish-gained-levels.md), written out
+      // here and never read from the table under test: key -> p95 target in ms. Each key is a cell that MS18c hid
+      // and that had a target in OLD. The record's third gained cell, jigsaw9/expert, is withheld by owner decision
+      // (Q-c9n-pub-2): it stays hidden, without a target.
+      var ADDED_C9N = { 'diagonalX/easy': 2185, 'wordoku/normal': 2921 };
       var SMOKE_BEFORE = ['classic4/veryEasy', 'classic9/veryEasy', 'classic9/normal', 'classic9/hard',
         'classic9/master', 'classic9/nightmare', 'diagonalX/normal', 'hyper/normal', 'jigsaw9/normal',
         'wordoku/normal', 'killer/veryEasy', 'killer/normal', 'greaterThan/normal', 'mega12/normal',
         'mega16/veryEasy', 'butterfly/veryEasy', 'samurai/veryEasy', 'flower/veryEasy', 'sohei/veryEasy'];
 
-      it('has one positive target for each of the 85 offered cells of the registry, 62 unchanged, 17 ' +
-        'recalibrated (MS18d) and 6 added (improve-generating-v5), and none for the 50 others (33 removed, 17 ' +
-        'never offered)', function () {
+      it('has one positive target for each of the 87 offered cells of the registry, 62 unchanged, 17 ' +
+        'recalibrated (MS18d), 6 added (improve-generating-v5) and 2 added (classic9-normal-hit-rate), and none ' +
+        'for the 48 others (31 removed, 17 never offered)', function () {
         var tools = SG.fixtures.perfTools;
         if (!tools) SG.test.skip('tests/fixtures/perf-helper.js is not loaded');
         var offered = [];
         var updated = [];
         var added = [];
+        var addedC9n = [];
         var removed = 0;
         var never = 0;
         SG.variants.list().forEach(function (def) {
@@ -820,10 +839,12 @@
               offered.push(key);
               var recalibrated = Object.prototype.hasOwnProperty.call(RECALIBRATED, key);
               var again = Object.prototype.hasOwnProperty.call(ADDED, key);
+              var gained = Object.prototype.hasOwnProperty.call(ADDED_C9N, key);
               if (recalibrated) updated.push(key);
               if (again) added.push(key);
+              if (gained) addedC9n.push(key);
               expect([key, target]).toEqual([key, recalibrated ? RECALIBRATED[key] : again ? ADDED[key] :
-                OLD[def.id][i]]);
+                gained ? ADDED_C9N[key] : OLD[def.id][i]]);
               expect(OLD[def.id][i]).toBeGreaterThan(0);
             } else {
               expect([key, target]).toEqual([key, undefined]);
@@ -833,15 +854,17 @@
           });
         });
         expect(SG.variants.list()).toHaveLength(15);
-        expect(offered).toHaveLength(85);
-        expect([removed, never]).toEqual([33, 17]);
-        // The 17 updates are all used on offered cells, positive whole numbers and real changes; the 6 additions
-        // are used on offered cells and positive whole numbers; 62 are kept.
+        expect(offered).toHaveLength(87);
+        expect([removed, never]).toEqual([31, 17]);
+        // The 17 updates are all used on offered cells, positive whole numbers and real changes; the 6 and the 2
+        // additions are used on offered cells and positive whole numbers; 62 are kept.
         expect(Object.keys(RECALIBRATED)).toHaveLength(17);
         expect(updated.slice().sort()).toEqual(Object.keys(RECALIBRATED).sort());
         expect(Object.keys(ADDED)).toHaveLength(6);
         expect(added.slice().sort()).toEqual(Object.keys(ADDED).sort());
-        expect(offered.length - updated.length - added.length).toBe(62);
+        expect(Object.keys(ADDED_C9N)).toHaveLength(2);
+        expect(addedC9n.slice().sort()).toEqual(Object.keys(ADDED_C9N).sort());
+        expect(offered.length - updated.length - added.length - addedC9n.length).toBe(62);
         Object.keys(RECALIBRATED).forEach(function (key) {
           var parts = key.split('/');
           var old = OLD[parts[0]][SG.difficulty.LEVELS.indexOf(parts[1])];
@@ -853,8 +876,12 @@
           var value = ADDED[key];
           expect([key, value > 0 && Math.floor(value) === value]).toEqual([key, true]);
         });
+        Object.keys(ADDED_C9N).forEach(function (key) {
+          var value = ADDED_C9N[key];
+          expect([key, value > 0 && Math.floor(value) === value]).toEqual([key, true]);
+        });
         var cells = tools.cells().map(function (c) { return c.key; });
-        expect(cells).toHaveLength(85);
+        expect(cells).toHaveLength(87);
         expect(cells.slice().sort()).toEqual(offered.slice().sort());
       });
 

@@ -1463,8 +1463,12 @@ heavy-tier run on `main`) the seven manual CV6 p95 checks that failed against th
 their §9.1 target took that target as their budget (retained → target, ms): Killer Normal 700 → 5,425; Jigsaw 9
 Easy 350 → 1,905 and Nightmare 5,000 → 10,000; Greater-Than Normal 700 → 10,000; Wordoku Easy 250 → 2,921;
 `extra-regions`, one table for both boards (the larger of the Diagonal X and Hyper rows), Normal 200 → 1,573 and
-Nightmare 3,000 → 10,000. Seven retained base values (ms, before the factor) still differ from the §9.1 target of an
-offered level: Jigsaw 9 Hell 2 5,000 → 10,000 (manual CV6); `difficulty.test.js` classic9 medians (not a p95) Easy
+Nightmare 3,000 → 10,000. On 2026-11-30 (owner decision Q-c9n-pub-3, after the manual run `MANUAL-T06` of
+classic9-normal-hit-rate) the two manual CV6 p95 checks of the levels that it publishes, which failed against their
+retained value while inside their §9.1 target, took that target in the same way: Diagonal X Easy 200 → 2,185
+(`extra-regions`, one table for both boards; Hyper does not offer Easy) and Wordoku Normal 250 → 2,921. Seven
+retained base values (ms, before the factor) still differ from the §9.1 target of an offered level: Jigsaw 9 Hell 2
+5,000 → 10,000 (manual CV6); `difficulty.test.js` classic9 medians (not a p95) Easy
 150 → 2,342, Normal 150 → 2,627, Expert 600 → 1,323 and Nightmare 2,500 → 8,377; deep only, not a manual suite, the
 p95 of 20 seeds in the `SG_DEEP` branch of `mega.test.js`, mega12 Nightmare 3,000 → 18,842 and mega16 Nightmare
 10,000 → 30,000 (neither the quick set nor CI runs them). A failure of one of these checks is a failed numerical
@@ -1717,7 +1721,8 @@ enforced by `node tests/qualify.js` on the reference machine and measured by `no
   stay valid commands, but their stdout is not the source of that campaign. The six cells that
   improve-generating-v5 offers again (Greater-Than normal and expert, Jigsaw nightmare, Monster 16×16 nightmare,
   Samurai hell 2, Sohei nightmare) take their targets from the rule of `generator/design.md` §9.1 and have no GP
-  measurement.
+  measurement. The same holds for the two cells that classic9-normal-hit-rate offers (Diagonal X easy, Wordoku
+  normal).
 - **Deep statistical runs** in the mega, multigrid and variants suites are off by default; enable them with the
   environment variable `SG_DEEP=1` (`SG_DEEP=1 node tests/node-runner.js --suite=mega,multigrid,variants`; in
   PowerShell `$env:SG_DEEP = 1`). The per-level deep tests of the mega and multigrid suites are registered only for

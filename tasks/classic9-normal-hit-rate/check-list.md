@@ -28,7 +28,7 @@ Execution order; every task starts only when the one before it is committed.
 - [x] T03 Heavy validation: the difficulty suite, the manual selections and the targeted GP check (depends on: T02b)
 - [x] T04 Requalification of the 135 cells (depends on: T03, and the pack-author ruling on any T03 failure)
 - [x] T05 Closure of S-AV14 (depends on: T04 and the owner's decision on every lost verdict of T04)
-- [ ] T06 Publish two gained levels (depends on: T05 at `1d32d05c`, the owner's decision N4, the owner's answer (a) to Q-c9n-pub-1 with the approval recorded in `MA`, SA-Astra's re-review of the package, and the pack-input commit of the amendment of 2026-11-30; plan P5. Resumed after stop point SP-2: ruling T06-SP2, the owner's answers (a) to Q-c9n-pub-2 and Q-c9n-pub-3, SA-Astra's review of the amendment, its commit and the resume ruling T06-SP2-R)
+- [x] T06 Publish two gained levels (depends on: T05 at `1d32d05c`, the owner's decision N4, the owner's answer (a) to Q-c9n-pub-1 with the approval recorded in `MA`, SA-Astra's re-review of the package, and the pack-input commit of the amendment of 2026-11-30; plan P5. Resumed after stop point SP-2: ruling T06-SP2, the owner's answers (a) to Q-c9n-pub-2 and Q-c9n-pub-3, SA-Astra's review of the amendment, its commit and the resume ruling T06-SP2-R)
 
 ## 3. Traceability matrix
 
@@ -408,4 +408,4 @@ Pack-author decisions (SA-Opus, 2026-11-29, this pack; technical details inside 
 | T03 | 2026-11-29 21:39 +07:00 | 21:57 +07:00 | dev 16 min, about 18 min to acceptance | 49.39 | see `git log --grep "T03:"` |
 | T04 | 2026-11-29 21:57 +07:00 | 23:30 +07:00 | about 93 min (loop 80 min; ruling wait 7 min) | 81.07 dev + 390.65 SA ruling | see `git log --grep "T04:"` |
 | T05 | 2026-11-29 23:31 +07:00 | 23:34 +07:00 | about 3 min | 43.09 | see `git log --grep "T05:"` |
-| T06 | | | | | |
+| T06 | 2026-11-30 10:37 +07:00 | 13:38 +07:00 | dev 18 min; about 2 h 30 min waiting for rulings and owner answers | 210.34 dev + SA rulings/reviews | see `git log --grep "T06:"` |

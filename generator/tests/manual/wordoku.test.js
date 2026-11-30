@@ -14,7 +14,7 @@
 
   var LEVELS = ['veryEasy', 'easy', 'normal', 'hard', 'expert', 'master', 'nightmare', 'hell1'];
   /** The levels of the final qualification (docs/difficulty-rating/qualification.md): what the variant offers. */
-  var PUBLISHED = ['veryEasy', 'easy', 'hard', 'expert', 'master', 'nightmare'];
+  var PUBLISHED = ['veryEasy', 'easy', 'normal', 'hard', 'expert', 'master', 'nightmare'];
   /**
    * The levels with a public per-level registration below: the offered ones. The fixed diagnostic corpus
    * (`puzzleRun`, `allPuzzles`) keeps the eight levels of LEVELS, the hidden ones included (MS18c), with the
@@ -23,7 +23,7 @@
   var OFFERED = LEVELS.filter(function (level) { return def.difficultySupport.indexOf(level) !== -1; });
   /** design.md 9.1, wordoku row, p95 in ms. */
   var BUDGET_MS = {
-    veryEasy: 100, easy: 2921, normal: 250, hard: 600, expert: 600, master: 1500, nightmare: 1500, hell1: 2500
+    veryEasy: 100, easy: 2921, normal: 2921, hard: 600, expert: 600, master: 1500, nightmare: 1500, hell1: 2500
   };
   var PUZZLES_PER_LEVEL = 20;
   var STEPS = ['configure', 'buildModel', 'fullGrid', 'extraStructure', 'dig', 'rate', 'tune'];
@@ -503,9 +503,9 @@
       expect(def.digStrategy === undefined || def.digStrategy === null).toBe(true);
     });
 
-    it('refuses every level that the final qualification does not offer: normal, hell1 and hell2', function () {
+    it('refuses every level that the final qualification does not offer: hell1 and hell2', function () {
       var refused = SG.difficulty.LEVELS.filter(function (level) { return PUBLISHED.indexOf(level) === -1; });
-      expect(refused).toEqual(['normal', 'hell1', 'hell2']);
+      expect(refused).toEqual(['hell1', 'hell2']);
       refused.forEach(function (level) {
         expectCode(function () {
           SG.pipeline.run({ variantId: 'wordoku', difficulty: level, seed: 1, trace: 'off' }, null);

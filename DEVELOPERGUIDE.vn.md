@@ -1218,8 +1218,12 @@ trên `main`), bảy kiểm tra p95 CV6 thủ công đã thất bại so với g
 chúng được lấy mục tiêu đó làm ngân sách (giữ lại → mục tiêu, ms): Killer Normal 700 → 5.425; Jigsaw 9 Easy 350 →
 1.905 và Nightmare 5.000 → 10.000; Greater-Than Normal 700 → 10.000; Wordoku Easy 250 → 2.921; `extra-regions`, một
 bảng chung cho hai bàn (lấy giá trị lớn hơn của hàng Diagonal X và Hyper), Normal 200 → 1.573 và Nightmare 3.000 →
-10.000. Còn bảy giá trị gốc giữ lại (ms, trước khi nhân hệ số) khác mục tiêu §9.1 của một mức được cung cấp: Jigsaw 9
-Hell 2 5.000 → 10.000 (CV6 thủ công); trung vị (không phải p95) classic9 của `difficulty.test.js` Easy 150 → 2.342,
+10.000. Ngày 2026-11-30 (quyết định Q-c9n-pub-3 của chủ dự án, sau lần chạy thủ công `MANUAL-T06` của
+classic9-normal-hit-rate), hai kiểm tra p95 CV6 thủ công của các mức mà classic9-normal-hit-rate cung cấp, đã thất bại
+so với giá trị giữ lại nhưng vẫn nằm trong mục tiêu §9.1, cũng được lấy mục tiêu đó làm ngân sách: Diagonal X Easy
+200 → 2.185 (`extra-regions`, một bảng chung cho hai bàn; Hyper không có mức Easy) và Wordoku Normal 250 → 2.921.
+Còn bảy giá trị gốc giữ lại (ms, trước khi nhân hệ số) khác mục tiêu §9.1 của một mức được cung cấp: Jigsaw 9 Hell 2
+5.000 → 10.000 (CV6 thủ công); trung vị (không phải p95) classic9 của `difficulty.test.js` Easy 150 → 2.342,
 Normal 150 → 2.627, Expert 600 → 1.323 và Nightmare 2.500 → 8.377; chỉ ở lần chạy sâu, không phải suite thủ công, p95
 của 20 seed trong nhánh `SG_DEEP` của `mega.test.js`, mega12 Nightmare 3.000 → 18.842 và mega16 Nightmare 10.000 →
 30.000 (bộ kiểm thử nhanh và CI không chạy chúng). Một kiểm tra thất bại là một kết quả số thất bại phải báo cáo (một
@@ -1464,7 +1468,8 @@ bài kiểm tra, hay coi là đã đạt. Bản thân các ngân sách do
   [docs/difficulty-v3/performance-v3.md](docs/difficulty-v3/performance-v3.md); các ví dụ `perf.js` có sẵn ở trên vẫn
   là lệnh hợp lệ, nhưng stdout của chúng không phải nguồn của chiến dịch đó. Sáu ô mà improve-generating-v5 cung cấp
   lại (So sánh trung bình và chuyên gia, Ghép hình ác mộng, Quái vật 16×16 ác mộng, Samurai địa ngục 2, Sohei ác
-  mộng) lấy mục tiêu theo quy tắc của `generator/design.md` §9.1 và chưa có số đo GP.
+  mộng) lấy mục tiêu theo quy tắc của `generator/design.md` §9.1 và chưa có số đo GP. Hai ô mà
+  classic9-normal-hit-rate cung cấp (Đường chéo (X) dễ, Chữ (Wordoku) trung bình) cũng vậy.
 - **Các lần chạy thống kê sâu** trong các suite mega, multigrid và variants mặc định tắt; bật bằng biến môi
   trường `SG_DEEP=1` (`SG_DEEP=1 node tests/node-runner.js --suite=mega,multigrid,variants`; trong PowerShell dùng
   `$env:SG_DEEP = 1`). Các bài kiểm thử sâu theo từng mức của suite mega và multigrid chỉ được đăng ký cho những mức

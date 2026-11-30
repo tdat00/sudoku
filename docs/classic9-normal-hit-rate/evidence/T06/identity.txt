@@ -1,0 +1,6 @@
+measured (T04 record): engine.sources 6ecac0da89dfd593 at 33dd934b, qualifierHash c0ef0d25f28518692bdccbde547814daf74f5834d35f9e117108d6321876fd77, ratingVersion 3
+publication (check-identity.cjs --print): {"sourceBaseCommit":"c7156d9fd4092a228c86e0aba1140d2546d35bec","engine":{"sources":"24ace0984a0a2c59","commit":"c7156d9f","dirty":true},"qualifierHash":"c0ef0d25f28518692bdccbde547814daf74f5834d35f9e117108d6321876fd77","attemptPolicy":{"function":"SG.digger.defaultMaxAttempts","explicitMaxAttempts":false,"sources":{"js/engine/digger.js":"d0d6d68e1c944d4d161311e3199d9d0b217c75fd8490998244d998158c788ade","js/engine/pipeline.js":"be1611d4ec0aeb12e058b111ed46450ea20b022e0beb6a618af3172bde6b97ee","js/variants/registry.js":"967402f0e9e2a8e6a5b9743eae93f8304798ac9a96d24c62e6093cdf1f3f241c"}},"ratingVersion":3,"protocol":{"jobs":4,"earlyStop":true,"quiet":true}}
+engine.sources: measured 6ecac0da89dfd593, publication 24ace0984a0a2c59
+qualifierHash equal: True
+attemptPolicy equal: True
+ratingVersion: 3

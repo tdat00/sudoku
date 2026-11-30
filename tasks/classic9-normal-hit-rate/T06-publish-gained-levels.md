@@ -2227,13 +2227,13 @@ and any new one).
 
 | Field | Value |
 |---|---|
-| Start, end, duration | |
-| Waiting for rulings | |
-| Agent id, model | |
-| Calls; input, output and cache-read tokens | |
-| AI credits | |
-| Questions and rulings | |
-| Fix rounds | |
-| Gates re-run by the orchestrator | |
-| Commit | |
-| Issues and named items | |
+| Start, end, duration | start 2026-11-30T10:37:58+07:00 (dispatch), end 2026-11-30T13:38:54+07:00 (acceptance); developer 10:37-10:42 (to SP-2) and 13:13-13:26 (resume) |
+| Waiting for rulings | about 2 h 30 min (SP-2 at 10:43; ruling T06-SP2 at 11:05; owner answers Q-c9n-pub-2 a, Q-c9n-pub-3 a at 12:06; amendment and ruling T06-SP2-R reviewed and relayed at about 13:02) |
+| Agent id, model | b218df33-4e77-4002-ba7d-3ac680526ecc, claude-sonnet-5.5; rulings and amendment SA-Opus (claude-opus-5.5); reviews SA-Astra (gpt-6-astra) |
+| Calls; input, output and cache-read tokens | developer 46 calls; input 5,296,568, output 59,607, cache-read 4,889,183. SA-Opus (T06 pack, rulings, amendment, 2026-11-30 from 10:40) 228 calls; input 88,027,614, output 368,178. SA-Astra (reviews 2 and 3) 12 calls; input 7,600,259, output 51,453 |
+| AI credits | developer 210.34; SA-Opus 3,290.72; SA-Astra 3,445.78 (whole 2026-11-30 publication cycle, pack writing included) |
+| Questions and rulings | SP-2 QUESTION (4 of 17 MANUAL-T06 tests not passed) -> ruling T06-SP2 (`a5f9c446`: Jigsaw I5 availability, three CV6 timing; owner questions) -> owner Q-c9n-pub-2 (a) withhold jigsaw9/expert, Q-c9n-pub-3 (a) align the two CV6 budgets (Discord 1576826681115676864) -> amendment and ruling T06-SP2-R (`c7156d9f`, review-3 accept) |
+| Fix rounds | 0 (one amendment round after SP-2) |
+| Gates re-run by the orchestrator | `support-after-2.txt` and a fresh `check-support.cjs --withhold=jigsaw9/expert`: `SUPPORT EQUAL 15 variants, 87 cells`; `hashes-2.txt` 14 of 14; identity publication `24ace0984a0a2c59`; jigsaw.js and jigsaw.test.js unchanged; BUDGET_MS extra-regions easy 2185 and wordoku normal 2921; SCOPE `scope ok: 62 paths`; GUARD-HEAD both empty; FMT `format ok: 62 files`; QS-G 4,953 passed, 0 failed, 449 s; QS-P 3,014 passed, 0 failed, 110 s |
+| Commit | this commit (`classic9-normal-hit-rate T06: Publish two gained levels`) |
+| Issues and named items | MANUAL-T06 13 of 17 (dispositions Q-c9n-pub-2 a, Q-c9n-pub-3 a); N13 disposed of; N14; N15; N16 (Jigsaw 9 Expert withheld until a later calibration); the aligned CV6 checks were not run again |

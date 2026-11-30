@@ -188,7 +188,7 @@ Các biến thể (cột `id` là giá trị của tham số URL `v`):
 | `classic9` | Sudoku Cổ điển 9×9 | 9 | 81 | veryEasy–nightmare |
 | `mega12` | Sudoku Khổng lồ 12×12 | 12 | 144 | veryEasy–nightmare, hell2 |
 | `mega16` | Sudoku Quái vật 16×16 | 16 | 256 | veryEasy–hard, master–nightmare, hell2 |
-| `diagonalX` | Sudoku Đường chéo (X) | 9 | 81 | veryEasy, normal–hard, master–nightmare, hell2 |
+| `diagonalX` | Sudoku Đường chéo (X) | 9 | 81 | veryEasy–hard, master–nightmare, hell2 |
 | `hyper` | Sudoku Siêu vùng (Windoku) | 9 | 81 | veryEasy, normal–hard, master–nightmare, hell2 |
 | `jigsaw9` | Sudoku Ghép hình | 9 | 81 | veryEasy–hard, master–nightmare, hell2 |
 | `killer` | Sudoku Sát thủ | 9 | 81 | veryEasy–normal |
@@ -197,7 +197,7 @@ Các biến thể (cột `id` là giá trị của tham số URL `v`):
 | `sohei` | Sudoku Sohei | 9 | 288 | veryEasy, normal–nightmare, hell2 |
 | `butterfly` | Sudoku Cánh bướm | 9 | 144 | veryEasy, normal–nightmare, hell2 |
 | `flower` | Sudoku Bông hoa | 9 | 189 | veryEasy, normal–hard, master, hell2 |
-| `wordoku` | Sudoku Chữ (Wordoku) | 9 | 81 | veryEasy–easy, hard–nightmare |
+| `wordoku` | Sudoku Chữ (Wordoku) | 9 | 81 | veryEasy–nightmare |
 
 ## Ảnh chụp màn hình
 
@@ -303,18 +303,19 @@ thông báo cảnh báo rằng một số ứng dụng và máy chủ cắt bớ
   nhưng mức của nó có thể khác, thường gặp nhất ở các mức khó nhất. Mức nào được cung cấp trên bàn lớn do bước kiểm
   định quyết định, không phải do mặc định này; bạn có thể tăng số lần thử trong tùy chọn nâng cao, đổi lại phải chờ
   lâu hơn.
-- **Không phải mức nào cũng có ở mọi nơi**: chỉ có các mức trong bảng trên, 85 trong 135 tổ hợp biến thể và mức.
+- **Không phải mức nào cũng có ở mọi nơi**: chỉ có các mức trong bảng trên, 87 trong 135 tổ hợp biến thể và mức.
   Sudoku Cổ điển 4×4 chỉ có mức rất dễ và Cổ điển 6×6 có rất dễ và khó; Sát thủ có từ rất dễ đến trung bình, và
   không biến thể nào có đủ chín mức. Một mức chỉ được cung cấp khi nó vượt qua bước kiểm định
   ([docs/difficulty-rating/qualification.md](docs/difficulty-rating/qualification.md)); mức khó và chuyên gia của
   Sát thủ còn bị giữ lại có chủ ý (quyết định S-OD7) cho đến khi hiệu chuẩn lại, bất kể kết quả của một lần kiểm
-  định sau. Một thiết lập đã lưu hoặc một liên kết nêu một mức mà biến thể không còn cung cấp sẽ được chuyển sang
-  mức gần nhất mà nó có (mức dễ hơn nếu hai mức cách đều) và trang có thông báo.
-- **Các mức khó nhất chậm nhất**: trong 85 mức được cung cấp, 49 mức có phân vị 95 dưới một giây. Chậm nhất là các
-  mức địa ngục và ác mộng của bàn cờ lớn: Sohei ác mộng (phân vị 95 là 29,5 giây), Samurai địa ngục 2 (22,0 giây),
-  Quái vật 16×16 địa ngục 2 (21,6 giây) và ác mộng (16,5 giây), Sohei địa ngục 2 (15,1 giây), Cánh bướm ác mộng
-  (11,5 giây) và địa ngục 2 (11,0 giây), rồi Khổng lồ 12×12 địa ngục 2, Bông hoa địa ngục 2 và So sánh địa ngục 2
-  (8,1 đến 8,7 giây). Có yêu cầu đơn lẻ mất đến 36,5 giây (Sohei ác mộng); trang dừng một lần tạo đề sau 120 giây
+  định sau; mức chuyên gia của Ghép hình cũng vậy (quyết định Q-c9n-pub-2), vì nó chỉ vừa đạt ngưỡng ở lần kiểm
+  định gần nhất. Một thiết lập đã lưu hoặc một liên kết nêu một mức mà biến thể không còn cung cấp sẽ được chuyển
+  sang mức gần nhất mà nó có (mức dễ hơn nếu hai mức cách đều) và trang có thông báo.
+- **Các mức khó nhất chậm nhất**: trong 87 mức được cung cấp, 52 mức có phân vị 95 dưới một giây. Chậm nhất là các
+  mức địa ngục và ác mộng của bàn cờ lớn: Sohei ác mộng (phân vị 95 là 29,3 giây), Samurai địa ngục 2 (22,1 giây),
+  Quái vật 16×16 địa ngục 2 (21,2 giây) và ác mộng (16,7 giây), Sohei địa ngục 2 (15,3 giây), Cánh bướm ác mộng
+  (11,5 giây) và địa ngục 2 (11,0 giây), rồi Bông hoa địa ngục 2, Khổng lồ 12×12 địa ngục 2 và So sánh địa ngục 2
+  (8,3 đến 9,4 giây). Có yêu cầu đơn lẻ mất đến 36,6 giây (Sohei ác mộng); trang dừng một lần tạo đề sau 120 giây
   (xem **Giới hạn thời gian** ở trên). Các thời gian này lấy từ lần kiểm định gần nhất, và qualification.md liệt kê
   đủ. Lần kiểm định này không ghi lại số đo tải nền của máy; đây không phải bằng chứng về thời gian trên máy hoàn
   toàn yên tĩnh hay bảo đảm cho lần chạy hoặc thiết bị khác.

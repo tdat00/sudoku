@@ -1,0 +1,1 @@
+SUPPORT EQUAL 15 variants, 88 cells (docs/classic9-normal-hit-rate/evidence/T04/qualification.json)

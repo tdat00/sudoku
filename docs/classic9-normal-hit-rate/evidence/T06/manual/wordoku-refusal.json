@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "app": "generator",
+  "node": "v26.13.0",
+  "sourceHash": "53ea1fcdcbe3fad40b38ffa98fafa4387cc4fc382756a62905c32260f01ed153",
+  "timeFactor": 2,
+  "selection": {"set":"suites","suites":["wordoku"],"filter":null,"exact":"wordoku > wordoku: variant definition and model (CV1, CV2) > refuses every level that the final qualification does not offer: hell1 and hell2","count":1},
+  "complete": true,
+  "sourceStable": true,
+  "wallMs": 204.1,
+  "results": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "bailed": false,
+    "ms": 1.8,
+    "tests": [
+      {"suite":"wordoku","name":"refuses every level that the final qualification does not offer: hell1 and hell2","fullName":"wordoku > wordoku: variant definition and model (CV1, CV2) > refuses every level that the final qualification does not offer: hell1 and hell2","status":"pass","ms":1.386,"reason":"","error":null,"ordinal":41}
+    ],
+    "suites": [
+      {"name":"wordoku","total":1,"passed":1,"failed":0,"skipped":0,"ms":1.602}
+    ],
+    "benches": []
+  },
+  "registrationErrors": [],
+  "argv": ["--suite=wordoku","--exact=wordoku > wordoku: variant definition and model (CV1, CV2) > refuses every level that the final qualification does not offer: hell1 and hell2","--results=../docs/classic9-normal-hit-rate/evidence/T06/manual/wordoku-refusal.json"],
+  "machine": {"platform":"win32","arch":"x64","cpu":"AMD EPYC 7763 64-Core Processor","cores":16,"memoryGiB":64}
+}

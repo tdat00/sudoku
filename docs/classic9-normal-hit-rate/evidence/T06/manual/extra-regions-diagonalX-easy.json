@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "app": "generator",
+  "node": "v26.13.0",
+  "sourceHash": "53ea1fcdcbe3fad40b38ffa98fafa4387cc4fc382756a62905c32260f01ed153",
+  "timeFactor": 2,
+  "selection": {"set":"suites","suites":["extra-regions"],"filter":"> diagonalX easy: 20 puzzles >","exact":null,"count":3},
+  "complete": true,
+  "sourceStable": true,
+  "wallMs": 4814,
+  "results": {
+    "total": 3,
+    "passed": 2,
+    "failed": 1,
+    "skipped": 0,
+    "bailed": false,
+    "ms": 4598.9,
+    "tests": [
+      {"suite":"extra-regions","name":"I1: exactly one solution; I2: givens are part of the solution; I3: it obeys every rule","fullName":"extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > diagonalX easy: 20 puzzles > I1: exactly one solution; I2: givens are part of the solution; I3: it obeys every rule","status":"pass","ms":4597.079,"reason":"","error":null,"ordinal":55},
+      {"suite":"extra-regions","name":"I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: the clue count respects the spec","fullName":"extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > diagonalX easy: 20 puzzles > I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: the clue count respects the spec","status":"pass","ms":0.946,"reason":"","error":null,"ordinal":56},
+      {"suite":"extra-regions","name":"CV6: p95 of the generation time is within the design.md 9.1 budget of 200 ms","fullName":"extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > diagonalX easy: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 200 ms","status":"fail","ms":0.196,"reason":"","error":{"name":"AssertionError","message":"expected 559.0473000000002 to be < 400","stack":"AssertionError: expected 559.0473000000002 to be < 400\n    at api.<computed> [as toBeLessThan] (<repo>\\core\\tests\\harness.js:286:17)\n    at Object.<anonymous> (<repo>\\generator\\tests\\manual\\extra-regions.test.js:589:45)\n    at invoke (<repo>\\core\\tests\\harness.js:416:18)\n    at runTest (<repo>\\core\\tests\\harness.js:457:18)\n    at Object.run (<repo>\\core\\tests\\harness.js:621:27)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async main (<repo>\\generator\\tests\\node-runner.js:357:19)"},"ordinal":57}
+    ],
+    "suites": [
+      {"name":"extra-regions","total":3,"passed":2,"failed":1,"skipped":0,"ms":4598.737}
+    ],
+    "benches": []
+  },
+  "registrationErrors": [],
+  "argv": ["--suite=extra-regions","--filter=> diagonalX easy: 20 puzzles >","--results=../docs/classic9-normal-hit-rate/evidence/T06/manual/extra-regions-diagonalX-easy.json"],
+  "machine": {"platform":"win32","arch":"x64","cpu":"AMD EPYC 7763 64-Core Processor","cores":16,"memoryGiB":64}
+}

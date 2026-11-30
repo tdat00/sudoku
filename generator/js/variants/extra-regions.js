@@ -24,8 +24,14 @@
   const KIND_DIAG = 'diag';
   const KIND_WINDOW = 'window';
 
-  /** Levels both boards offer (final qualification, docs/difficulty-rating/qualification.md). */
-  const LEVELS = ['veryEasy', 'normal', 'hard', 'master', 'nightmare', 'hell2'];
+  /**
+   * Levels each board offers (docs/difficulty-rating/qualification.md): the final qualification's, with
+   * diagonalX easy added by the requalification of generator version 3 (classic9-normal-hit-rate).
+   */
+  const LEVELS = Object.freeze({
+    diagonalX: ['veryEasy', 'easy', 'normal', 'hard', 'master', 'nightmare', 'hell2'],
+    hyper: ['veryEasy', 'normal', 'hard', 'master', 'nightmare', 'hell2']
+  });
 
   function fail(code, args) {
     return new SG.errors.GenerationError(code, args);
@@ -162,7 +168,7 @@
       i18nKey: 'variant.' + id,
       group: 'extraRegions',
       digits: SIZE,
-      difficultySupport: LEVELS.slice(),
+      difficultySupport: LEVELS[id].slice(),
       clueFloorScale: CLUE_FLOOR_SCALE,
       defaultSymbolMode: 'digits',
       symbolModes: ['digits', 'letters', 'colors', 'shapes'],

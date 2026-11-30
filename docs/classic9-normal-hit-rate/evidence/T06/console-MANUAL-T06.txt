@@ -1,0 +1,110 @@
+=== MANUAL-T06 1/7 C9N-T06-extra-regions-diagonalX-easy (bound 40 s; remainder 365.0 s, needs 40.0 s): node tests/node-runner.js --suite=extra-regions "--filter=> diagonalX easy: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T06/manual/extra-regions-diagonalX-easy.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+FAIL extra-regions: 2 passed, 1 failed  (4.60 s)
+
+Failures:
+  FAIL extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > diagonalX easy: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 200 ms
+       AssertionError: expected 559.0473000000002 to be < 400
+       at Object.<anonymous> (Q:\git\sudoku\generator\tests\manual\extra-regions.test.js:589:45)
+       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+       at async main (Q:\git\sudoku\generator\tests\node-runner.js:357:19)
+
+Suites: 1
+Tests:  3 total, 2 passed, 1 failed, 0 skipped
+Time:   4.60 s running tests, 4.81 s total
+Results: docs/classic9-normal-hit-rate/evidence/T06/manual/extra-regions-diagonalX-easy.json
+C9N-T06-extra-regions-diagonalX-easy exit=1 seconds=5.005
+FAMILY MANUAL-T06: 1 invocation(s) ran; used 5.0 s of 365 s; command exits: 1 x 1
+=== MANUAL-T06 2/7 C9N-T06-jigsaw-expert (bound 140 s; remainder 360.0 s, needs 140.0 s): node tests/node-runner.js --suite=jigsaw "--filter=> expert: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T06/manual/jigsaw-expert.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+FAIL jigsaw: 2 passed, 2 failed  (73.50 s)
+
+Failures:
+  FAIL jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: at least minClues givens
+       AssertionError: expected 0.8 to be >= 0.9
+       at Object.<anonymous> (Q:\git\sudoku\generator\tests\manual\jigsaw.test.js:878:42)
+       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+       at async main (Q:\git\sudoku\generator\tests\node-runner.js:357:19)
+  FAIL jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 900 ms
+       AssertionError: expected 10636.0743 to be < 1800
+       at Object.<anonymous> (Q:\git\sudoku\generator\tests\manual\jigsaw.test.js:904:45)
+       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+       at async main (Q:\git\sudoku\generator\tests\node-runner.js:357:19)
+
+Suites: 1
+Tests:  4 total, 2 passed, 2 failed, 0 skipped
+Time:   73.50 s running tests, 73.70 s total
+Results: docs/classic9-normal-hit-rate/evidence/T06/manual/jigsaw-expert.json
+C9N-T06-jigsaw-expert exit=1 seconds=73.908
+FAMILY MANUAL-T06: 1 invocation(s) ran; used 78.9 s of 365 s; command exits: 1 x 1
+=== MANUAL-T06 3/7 C9N-T06-wordoku-normal (bound 42 s; remainder 286.1 s, needs 42.0 s): node tests/node-runner.js --suite=wordoku "--filter=> normal: 20 puzzles >" --results=../docs/classic9-normal-hit-rate/evidence/T06/manual/wordoku-normal.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+FAIL wordoku: 5 passed, 1 failed  (5.15 s)
+
+Failures:
+  FAIL wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 250 ms
+       AssertionError: expected 600.8294999999998 to be < 500
+       at Object.<anonymous> (Q:\git\sudoku\generator\tests\manual\wordoku.test.js:824:45)
+       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+       at async main (Q:\git\sudoku\generator\tests\node-runner.js:357:19)
+
+Suites: 1
+Tests:  6 total, 5 passed, 1 failed, 0 skipped
+Time:   5.15 s running tests, 5.35 s total
+Results: docs/classic9-normal-hit-rate/evidence/T06/manual/wordoku-normal.json
+C9N-T06-wordoku-normal exit=1 seconds=5.549
+FAMILY MANUAL-T06: 1 invocation(s) ran; used 84.5 s of 365 s; command exits: 1 x 1
+=== MANUAL-T06 4/7 C9N-T06-variants-diagonalX-easy (bound 32 s; remainder 280.5 s, needs 32.0 s): node tests/node-runner.js --suite=variants "--filter=> variants: diagonalX > CV3 easy:" --results=../docs/classic9-normal-hit-rate/evidence/T06/manual/variants-diagonalX-easy.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   variants: 1 passed  (791 ms)
+
+Suites: 1
+Tests:  1 total, 1 passed, 0 failed, 0 skipped
+Time:   792 ms running tests, 997 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T06/manual/variants-diagonalX-easy.json
+C9N-T06-variants-diagonalX-easy exit=0 seconds=1.187
+FAMILY MANUAL-T06: 1 invocation(s) ran; used 85.6 s of 365 s; command exits: 0 x 1
+=== MANUAL-T06 5/7 C9N-T06-variants-jigsaw9-expert (bound 47 s; remainder 279.4 s, needs 47.0 s): node tests/node-runner.js --suite=variants "--filter=> variants: jigsaw9 > CV3 expert:" --results=../docs/classic9-normal-hit-rate/evidence/T06/manual/variants-jigsaw9-expert.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   variants: 1 passed  (7.90 s)
+
+Suites: 1
+Tests:  1 total, 1 passed, 0 failed, 0 skipped
+Time:   7.90 s running tests, 8.10 s total
+Results: docs/classic9-normal-hit-rate/evidence/T06/manual/variants-jigsaw9-expert.json
+C9N-T06-variants-jigsaw9-expert exit=0 seconds=8.289
+FAMILY MANUAL-T06: 1 invocation(s) ran; used 93.9 s of 365 s; command exits: 0 x 1
+=== MANUAL-T06 6/7 C9N-T06-variants-wordoku-normal (bound 32 s; remainder 271.1 s, needs 32.0 s): node tests/node-runner.js --suite=variants "--filter=> variants: wordoku > CV3 normal:" --results=../docs/classic9-normal-hit-rate/evidence/T06/manual/variants-wordoku-normal.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   variants: 1 passed  (1.04 s)
+
+Suites: 1
+Tests:  1 total, 1 passed, 0 failed, 0 skipped
+Time:   1.04 s running tests, 1.23 s total
+Results: docs/classic9-normal-hit-rate/evidence/T06/manual/variants-wordoku-normal.json
+C9N-T06-variants-wordoku-normal exit=0 seconds=1.419
+FAMILY MANUAL-T06: 1 invocation(s) ran; used 95.4 s of 365 s; command exits: 0 x 1
+=== MANUAL-T06 7/7 C9N-T06-wordoku-refusal (bound 32 s; remainder 269.6 s, needs 32.0 s): node tests/node-runner.js --suite=wordoku "--exact=wordoku > wordoku: variant definition and model (CV1, CV2) > refuses every level that the final qualification does not offer: hell1 and hell2" --results=../docs/classic9-normal-hit-rate/evidence/T06/manual/wordoku-refusal.json
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   wordoku: 1 passed  (2 ms)
+
+Suites: 1
+Tests:  1 total, 1 passed, 0 failed, 0 skipped
+Time:   2 ms running tests, 204 ms total
+Results: docs/classic9-normal-hit-rate/evidence/T06/manual/wordoku-refusal.json
+C9N-T06-wordoku-refusal exit=0 seconds=0.385
+FAMILY MANUAL-T06: 1 invocation(s) ran; used 95.7 s of 365 s; command exits: 0 x 1
