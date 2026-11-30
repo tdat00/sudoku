@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "app": "generator",
+  "node": "v26.13.0",
+  "sourceHash": "f75704a5bbabc468a040213b287a955f8b162d51fdd66bd7581a14dda1405514",
+  "timeFactor": 2,
+  "selection": {"set":"suites","suites":["difficulty"],"filter":"difficulty > digger.generate: when the level cannot be reached >","exact":null,"count":5},
+  "complete": true,
+  "sourceStable": true,
+  "wallMs": 590.1,
+  "results": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "bailed": false,
+    "ms": 384.4,
+    "tests": [
+      {"suite":"difficulty","name":"returns the closest completely rated puzzle with difficulty.approximate and does not throw","fullName":"difficulty > digger.generate: when the level cannot be reached > returns the closest completely rated puzzle with difficulty.approximate and does not throw","status":"pass","ms":112.372,"reason":"","error":null,"ordinal":138},
+      {"suite":"difficulty","name":"prefers the closest result: a puzzle one level off beats one several levels off","fullName":"difficulty > digger.generate: when the level cannot be reached > prefers the closest result: a puzzle one level off beats one several levels off","status":"pass","ms":131.002,"reason":"","error":null,"ordinal":139},
+      {"suite":"difficulty","name":"stops after maxAttempts x digTries dig samples and never more","fullName":"difficulty > digger.generate: when the level cannot be reached > stops after maxAttempts x digTries dig samples and never more","status":"pass","ms":51.388,"reason":"","error":null,"ordinal":140},
+      {"suite":"difficulty","name":"tries more dig samples per grid when the symmetry digs in groups of four","fullName":"difficulty > digger.generate: when the level cannot be reached > tries more dig samples per grid when the symmetry digs in groups of four","status":"pass","ms":87.524,"reason":"","error":null,"ordinal":141},
+      {"suite":"difficulty","name":"throws digger.noRatedPuzzle when not one sample has a complete proof","fullName":"difficulty > digger.generate: when the level cannot be reached > throws digger.noRatedPuzzle when not one sample has a complete proof","status":"pass","ms":1.615,"reason":"","error":null,"ordinal":142}
+    ],
+    "suites": [
+      {"name":"difficulty","total":5,"passed":5,"failed":0,"skipped":0,"ms":384.242}
+    ],
+    "benches": []
+  },
+  "registrationErrors": [],
+  "argv": ["--suite=difficulty","--filter=difficulty > digger.generate: when the level cannot be reached >","--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-13.json"],
+  "machine": {"platform":"win32","arch":"x64","cpu":"AMD EPYC 7763 64-Core Processor","cores":16,"memoryGiB":64}
+}

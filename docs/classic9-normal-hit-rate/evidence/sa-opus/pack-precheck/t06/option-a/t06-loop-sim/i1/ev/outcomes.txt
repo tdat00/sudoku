@@ -1,0 +1,9 @@
+C9N-T06-extra-regions-diagonalX-easy: pass (3 tests)
+C9N-T06-jigsaw-expert: blocking (4 tests)
+  contract BLOCKING jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > I1: exactly one solution; I2: givens are part of the solution; I3: the solution is valid :: puzzle 0 is not unique
+C9N-T06-wordoku-normal: pass (6 tests)
+C9N-T06-variants-diagonalX-easy: pass (1 tests)
+C9N-T06-variants-jigsaw9-expert: pass (1 tests)
+C9N-T06-variants-wordoku-normal: pass (1 tests)
+C9N-T06-wordoku-refusal: pass (1 tests)
+not passed: 1

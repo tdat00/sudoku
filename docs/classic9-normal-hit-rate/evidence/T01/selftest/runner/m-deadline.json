@@ -1,0 +1,40 @@
+{
+  "schema": "c9n-manifest-1",
+  "commandCeilingSeconds": 540,
+  "pools": null,
+  "families": [
+    {
+      "id": "DL",
+      "task": "selftest",
+      "what": "selftest",
+      "locked": false,
+      "cwd": ".",
+      "pool": null,
+      "invocations": [
+        {
+          "label": "deadline-1",
+          "exitCodes": [
+            0
+          ],
+          "referenceSeconds": 1,
+          "reference": "selftest",
+          "boundSeconds": 1,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/deadline-1.txt",
+            "--sleep=4000",
+            "--exit=0",
+            "--tag=deadline-1"
+          ]
+        }
+      ],
+      "aggregateBoundSeconds": 1
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "owner": "tdat00",
+    "messageId": "selftest",
+    "approvedAt": "2026-11-29T18:00:00+07:00"
+  }
+}

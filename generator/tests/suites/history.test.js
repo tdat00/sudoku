@@ -1116,11 +1116,11 @@
       var r = realResult('classic9', 'easy', 3);
       var e = H.entryOf(r);
       expect(e.kind).toBe('stored');
-      expect(e.generatorVersion).toBe(2);
+      expect(e.generatorVersion).toBe(3);
       expect(e.ratingVersion).toBe(3);
       expect(e.mode).toBe('canonical');
       expect(/^[0-9a-f]{16}$/.test(e.digest)).toBe(true);
-      expect(e.id).toBe(['stored', H.keyOf(r.config, r.seed), 'g2', 'r3', 'canonical', e.digest].join('|'));
+      expect(e.id).toBe(['stored', H.keyOf(r.config, r.seed), 'g3', 'r3', 'canonical', e.digest].join('|'));
     });
 
     it('a stored entry restores the puzzle without generating', function () {
@@ -1133,7 +1133,7 @@
       expect(back.rating).toEqual(r.rating);
       expect(back.exact).toBe(r.exact);
       expect(back.seed).toBe(r.seed);
-      expect(back.generatorVersion).toBe(2);
+      expect(back.generatorVersion).toBe(3);
       expect(back.timed).toBe(false);
       expect(back.digLog).toBeUndefined();
       expect(back.timings).toBeUndefined();
@@ -1260,22 +1260,27 @@
     it('a saved puzzle of an earlier generator and rating version restores as it was', function () {
       ready();
       var base = realResult('classic4', 'veryEasy', 3);
-      var old = Object.assign({}, base, {
-        generatorVersion: 1,
-        config: Object.assign({}, base.config, { generatorVersion: 1 }),
-        rating: Object.assign({}, base.rating, { ratingVersion: 2 })
+      [
+        { generator: 1, rating: 2 },
+        { generator: 2, rating: 3 }
+      ].forEach(function (version) {
+        var old = Object.assign({}, base, {
+          generatorVersion: version.generator,
+          config: Object.assign({}, base.config, { generatorVersion: version.generator }),
+          rating: Object.assign({}, base.rating, { ratingVersion: version.rating })
+        });
+        var storage = fakeStorage();
+        H.createList({ storage: storage }).add(H.entryOf(old));
+        var saved = H.createList({ storage: storage }).list()[0];
+        var back = withoutEngine(function () { return H.restore(saved); });
+        expect(back.generatorVersion).toBe(version.generator);
+        expect(back.rating).toEqual(old.rating);
+        expect(back.rating.ratingVersion).toBe(version.rating);
+        expect(back.exact).toBe(old.exact);
+        expect(givensOf(back)).toEqual(givensOf(old));
+        expect(Array.from(back.solution)).toEqual(Array.from(old.solution));
+        expect(SG.pipeline.toWire(back).model).toEqual(SG.pipeline.toWire(old).model);
       });
-      var storage = fakeStorage();
-      H.createList({ storage: storage }).add(H.entryOf(old));
-      var saved = H.createList({ storage: storage }).list()[0];
-      var back = withoutEngine(function () { return H.restore(saved); });
-      expect(back.generatorVersion).toBe(1);
-      expect(back.rating).toEqual(old.rating);
-      expect(back.rating.ratingVersion).toBe(2);
-      expect(back.exact).toBe(old.exact);
-      expect(givensOf(back)).toEqual(givensOf(old));
-      expect(Array.from(back.solution)).toEqual(Array.from(old.solution));
-      expect(SG.pipeline.toWire(back).model).toEqual(SG.pipeline.toWire(old).model);
     });
   });
 })();

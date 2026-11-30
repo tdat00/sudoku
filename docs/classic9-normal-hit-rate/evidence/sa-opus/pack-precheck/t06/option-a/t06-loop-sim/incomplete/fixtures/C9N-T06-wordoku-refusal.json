@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "app": "generator",
+ "timeFactor": 2,
+ "selection": {
+  "set": "suites",
+  "suites": [
+   "wordoku"
+  ],
+  "filter": null,
+  "exact": "wordoku > wordoku: variant definition and model (CV1, CV2) > refuses every level that the final qualification does not offer: hell1 and hell2",
+  "count": 1
+ },
+ "complete": true,
+ "sourceStable": true,
+ "registrationErrors": [],
+ "results": {
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "bailed": false,
+  "ms": 1,
+  "tests": [
+   {
+    "suite": "wordoku",
+    "name": "refuses every level that the final qualification does not offer: hell1 and hell2",
+    "fullName": "wordoku > wordoku: variant definition and model (CV1, CV2) > refuses every level that the final qualification does not offer: hell1 and hell2",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 41
+   }
+  ],
+  "suites": [],
+  "benches": []
+ }
+}

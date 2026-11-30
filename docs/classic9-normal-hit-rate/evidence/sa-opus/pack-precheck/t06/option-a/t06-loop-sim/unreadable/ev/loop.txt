@@ -1,0 +1,3 @@
+MANUAL-T06 1 C9N-T06-extra-regions-diagonalX-easy runner=0 gate=0 HEAVY C9N-T06-extra-regions-diagonalX-easy: pass (3 tests)
+MANUAL-T06 2 C9N-T06-jigsaw-expert runner=0 gate=0 HEAVY fake: an unreadable validation record (simulated)
+STOP unreadable validation at MANUAL-T06 2 (C9N-T06-jigsaw-expert): Conversion from JSON failed with error: Invalid character after parsing property name. Expected ':' but got: j. Path '', line 1, position 6.

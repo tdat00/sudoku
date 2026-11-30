@@ -1,0 +1,2 @@
+=== IA 1/1 int-a (bound 60 s; remainder 60.0 s, needs 60.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/int-a.txt --sleep=30000 --exit=0 --tag=int-a
+fake-child int-a: sleeping 30000 ms, then exit 0

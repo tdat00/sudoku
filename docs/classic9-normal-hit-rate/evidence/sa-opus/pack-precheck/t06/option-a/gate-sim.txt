@@ -1,0 +1,41 @@
+all-pass:
+  1 C9N-T06-extra-regions-diagonalX-easy: exit 0 (pass; 3 tests)
+  2 C9N-T06-jigsaw-expert: exit 0 (pass; 4 tests)
+  3 C9N-T06-wordoku-normal: exit 0 (pass; 6 tests)
+  4 C9N-T06-variants-diagonalX-easy: exit 0 (pass; 1 tests)
+  5 C9N-T06-variants-jigsaw9-expert: exit 0 (pass; 1 tests)
+  6 C9N-T06-variants-wordoku-normal: exit 0 (pass; 1 tests)
+  7 C9N-T06-wordoku-refusal: exit 0 (pass; 1 tests)
+cv6-fail:
+  1 C9N-T06-extra-regions-diagonalX-easy: exit 10 (numerical; 3 tests) timing :: CV6: p95 of the generation time is withi :: expected 812.4 to be < 400
+  2 C9N-T06-jigsaw-expert: exit 10 (numerical; 4 tests) timing :: CV6: p95 of the generation time is withi :: expected 9411.2 to be < 1800
+  3 C9N-T06-wordoku-normal: exit 10 (numerical; 6 tests) timing :: CV6: p95 of the generation time is withi :: expected 1003.7 to be < 500
+  4 C9N-T06-variants-diagonalX-easy: exit 0 (pass; 1 tests)
+  5 C9N-T06-variants-jigsaw9-expert: exit 0 (pass; 1 tests)
+  6 C9N-T06-variants-wordoku-normal: exit 0 (pass; 1 tests)
+  7 C9N-T06-wordoku-refusal: exit 0 (pass; 1 tests)
+jigsaw-hit-rate-fail:
+  1 C9N-T06-extra-regions-diagonalX-easy: exit 0 (pass; 3 tests)
+  2 C9N-T06-jigsaw-expert: exit 1 (blocking; 4 tests) contract blocking :: I5: every puzzle has a complete proof, a :: expected 0.85 to be >= 0.9
+  3 C9N-T06-wordoku-normal: exit 0 (pass; 6 tests)
+  4 C9N-T06-variants-diagonalX-easy: exit 0 (pass; 1 tests)
+  5 C9N-T06-variants-jigsaw9-expert: exit 0 (pass; 1 tests)
+  6 C9N-T06-variants-wordoku-normal: exit 0 (pass; 1 tests)
+  7 C9N-T06-wordoku-refusal: exit 0 (pass; 1 tests)
+cv3-no-hit:
+  1 C9N-T06-extra-regions-diagonalX-easy: exit 0 (pass; 3 tests)
+  2 C9N-T06-jigsaw-expert: exit 0 (pass; 4 tests)
+  3 C9N-T06-wordoku-normal: exit 0 (pass; 6 tests)
+  4 C9N-T06-variants-diagonalX-easy: exit 0 (pass; 1 tests)
+  5 C9N-T06-variants-jigsaw9-expert: exit 10 (numerical; 1 tests) availability :: CV3 expert: puzzles at the supported lev :: jigsaw9 expert: none of 3 puzzles hit it
+  6 C9N-T06-variants-wordoku-normal: exit 0 (pass; 1 tests)
+  7 C9N-T06-wordoku-refusal: exit 0 (pass; 1 tests)
+incomplete:
+  1 C9N-T06-extra-regions-diagonalX-easy: exit 0 (pass; 3 tests)
+  2 C9N-T06-jigsaw-expert: exit 0 (pass; 4 tests)
+  3 C9N-T06-wordoku-normal: exit 1 (blocking; 6 tests; integrity: complete is false)
+  4 C9N-T06-variants-diagonalX-easy: exit 0 (pass; 1 tests)
+  5 C9N-T06-variants-jigsaw9-expert: exit 0 (pass; 1 tests)
+  6 C9N-T06-variants-wordoku-normal: exit 0 (pass; 1 tests)
+  7 C9N-T06-wordoku-refusal: exit 0 (pass; 1 tests)
+scratch removed: true

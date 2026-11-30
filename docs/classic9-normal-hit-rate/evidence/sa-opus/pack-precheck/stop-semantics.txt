@@ -1,0 +1,7 @@
+pwsh 7.6.10; PSNativeCommandUseErrorActionPreference=False
+1. native exit 3 without output: continues, exit=3
+2. native stderr through 2>&1 and -join: continues, exit=2, text=boom on stderr
+3. native stdout and stderr appended with *>>: continues, exit=1, file lines=2
+4. Get-Content of a missing file: throws (ItemNotFoundException)
+5. Select-String on a missing file: throws (ItemNotFoundException)
+6. Set-Content into a missing folder: throws (DirectoryNotFoundException)

@@ -1,0 +1,18 @@
+PASS the retained classic9 normal cell (offered, 36 of 40): exit 0 (expected 0) | QUALIFICATION classic9/normal: ok (offered, 36/40)
+PASS the retained mega16 hell1 cell (nine budget.exceeded: bounded misses): exit 0 (expected 0) | QUALIFICATION mega16/hell1: ok (hidden, 0/9, stopped time; bounded misses: budget.exceeded 9)
+PASS a returned invalid puzzle under an unchanged offered verdict (36 of 40): exit 1 (expected 1) | QUALIFICATION classic9/normal: BLOCKING (0 integrity, 1 correctness, 0 unexpected error(s); request #13 (seed 3579566116): valid is false)
+PASS a returned puzzle without a complete proof: exit 1 (expected 1) | QUALIFICATION classic9/normal: BLOCKING (0 integrity, 1 correctness, 0 unexpected error(s); request #13 (seed 3579566116): solved is false)
+PASS an exact request with the approximate warning: exit 1 (expected 1) | QUALIFICATION classic9/normal: BLOCKING (0 integrity, 1 correctness, 0 unexpected error(s); request #13 (seed 3579566116): exact with achieved "normal" and approximate true)
+PASS an unexpected error code: exit 1 (expected 1) | QUALIFICATION classic9/normal: BLOCKING (0 integrity, 0 correctness, 1 unexpected error(s); request #13 (seed 3579566116): error digger.noRatedPuzzle)
+PASS a shard of another job count: exit 1 (expected 1) | QUALIFICATION classic9/normal: BLOCKING (1 integrity, 0 correctness, 0 unexpected error(s); machine.jobs is 2, not 4)
+PASS a summary that its requests do not give: exit 1 (expected 1) | QUALIFICATION classic9/normal: BLOCKING (1 integrity, 0 correctness, 0 unexpected error(s); checkCell: summary.hits is 37, but its requests give 36)
+PASS the shard of another cell: exit 1 (expected 1) | QUALIFICATION classic9/normal: BLOCKING (1 integrity, 0 correctness, 0 unexpected error(s); the shard holds ["classic9/easy"], not classic9/normal)
+PASS a missing shard: exit 1 (expected 1) | QUALIFICATION classic9/normal: BLOCKING (1 integrity, 0 correctness, 0 unexpected error(s); no shard docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/qual-selftest-pass2/cells/case-10.json)
+PASS a non-object shard: null: exit 1 (expected 1) | QUALIFICATION classic9/normal: BLOCKING (1 integrity, 0 correctness, 0 unexpected error(s); the shard must be a JSON object)
+PASS a non-object shard: false: exit 1 (expected 1) | QUALIFICATION classic9/normal: BLOCKING (1 integrity, 0 correctness, 0 unexpected error(s); the shard must be a JSON object)
+PASS a non-object shard: 0: exit 1 (expected 1) | QUALIFICATION classic9/normal: BLOCKING (1 integrity, 0 correctness, 0 unexpected error(s); the shard must be a JSON object)
+PASS a non-object shard: "": exit 1 (expected 1) | QUALIFICATION classic9/normal: BLOCKING (1 integrity, 0 correctness, 0 unexpected error(s); the shard must be a JSON object)
+PASS an index outside the family is a usage error: exit 2
+PASS an existing --out is a usage error: exit 2
+PASS the 135 retained T22b shards pass the gate: 135 of 135
+QUALIFICATION SELFTEST 17 passed, 0 failed

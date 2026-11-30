@@ -1,0 +1,15 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "REAL",
+ "index": 3,
+ "label": "C9N-T03-variants-classic6",
+ "results": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-real/classic6.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/lists/t03/C9N-T03-variants-classic6.json",
+ "timeFactor": 2,
+ "tests": 10,
+ "integrity": [],
+ "failures": [],
+ "status": "pass",
+ "exit": 0
+}

@@ -1,0 +1,15 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "MANUAL-T03",
+ "index": 2,
+ "label": "C9N-T03-killer-easy",
+ "results": "docs/classic9-normal-hit-rate/evidence/T03/manual/killer-easy.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/T01/lists/C9N-T03-killer-easy.json",
+ "timeFactor": 2,
+ "tests": 1,
+ "integrity": [],
+ "failures": [],
+ "status": "pass",
+ "exit": 0
+}

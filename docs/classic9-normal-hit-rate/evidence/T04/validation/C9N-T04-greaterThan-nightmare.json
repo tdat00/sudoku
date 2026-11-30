@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 88,
+ "label": "C9N-T04-greaterThan-nightmare",
+ "cell": "greaterThan/nightmare",
+ "shard": "docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-nightmare.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "6ecac0da89dfd593",
+ "summary": {
+  "n": 13,
+  "hits": 13,
+  "rate": 1,
+  "p50": 11850.2783,
+  "p95": 39362.9494,
+  "max": 39362.9494,
+  "verdict": "hidden",
+  "stopped": "time",
+  "errors": 0,
+  "approximate": 0,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

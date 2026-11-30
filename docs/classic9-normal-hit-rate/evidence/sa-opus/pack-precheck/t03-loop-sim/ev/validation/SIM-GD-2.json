@@ -1,0 +1,29 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "GD-T03",
+ "index": 2,
+ "label": "SIM-GD-2",
+ "results": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/res/SIM-GD-2.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/lists/SIM-GD-2.json",
+ "timeFactor": 2,
+ "tests": 8,
+ "integrity": [],
+ "failures": [
+  {
+   "cls": "timing",
+   "blocking": false,
+   "sav14": false,
+   "fullName": "difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal > is generated well inside the budget of design.md section 9.1 (median time)",
+   "error": "AssertionError",
+   "message": "expected 326 to be < 300",
+   "numbers": {
+    "measured": 326,
+    "limit": 300,
+    "relation": "<"
+   }
+  }
+ ],
+ "status": "numerical",
+ "exit": 10
+}

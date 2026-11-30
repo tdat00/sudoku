@@ -1,0 +1,263 @@
+{
+ "schema": 1,
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/goldens.cjs",
+ "argv": [
+  "--out=docs/classic9-normal-hit-rate/evidence/sa-opus/goldens/baseline.json",
+  "--patch="
+ ],
+ "patches": [],
+ "startedAt": "2026-11-29T06:24:41.071Z",
+ "goldens": [
+  {
+   "id": "G01",
+   "request": {
+    "variantId": "classic9",
+    "difficulty": "expert",
+    "seed": "3275974478"
+   },
+   "digest": "d14e78e6920c9550",
+   "exact": true,
+   "attempts": 2,
+   "score": 925,
+   "level": "expert",
+   "warnings": [],
+   "digLogLength": 72,
+   "digLogDigest": "6387fb15881830f9",
+   "ms": 434
+  },
+  {
+   "id": "G02",
+   "request": {
+    "variantId": "classic9",
+    "difficulty": "veryEasy",
+    "seed": "1"
+   },
+   "digest": "236a7e1ec267bc37",
+   "exact": true,
+   "attempts": 1,
+   "score": 43,
+   "level": "veryEasy",
+   "warnings": [],
+   "digLogLength": 23,
+   "digLogDigest": "cb9679c8b201dc13",
+   "ms": 2
+  },
+  {
+   "id": "G03",
+   "request": {
+    "variantId": "classic9",
+    "difficulty": "nightmare",
+    "seed": "42"
+   },
+   "digest": "d8c7931e6f2f4b40",
+   "exact": true,
+   "attempts": 2,
+   "score": 2227,
+   "level": "nightmare",
+   "warnings": [],
+   "digLogLength": 85,
+   "digLogDigest": "2bf894c73a8a21d4",
+   "ms": 783
+  },
+  {
+   "id": "G04",
+   "request": {
+    "variantId": "classic9",
+    "difficulty": "hell1",
+    "seed": "2400651925"
+   },
+   "digest": "340c8cc22b2e1371",
+   "exact": false,
+   "attempts": 8,
+   "score": 3530,
+   "level": "hell1",
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "digLogLength": 94,
+   "digLogDigest": "3f70561aa1d60a74",
+   "ms": 9359
+  },
+  {
+   "id": "G05",
+   "request": {
+    "variantId": "classic9",
+    "difficulty": "hell1",
+    "seed": "2299986211"
+   },
+   "digest": "c319dd586f67ab8b",
+   "exact": false,
+   "attempts": 8,
+   "score": 2495,
+   "level": "hell1",
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "digLogLength": 68,
+   "digLogDigest": "ccd6ec609771b36d",
+   "ms": 10414
+  },
+  {
+   "id": "G06",
+   "request": {
+    "variantId": "jigsaw9",
+    "difficulty": "nightmare",
+    "seed": "42"
+   },
+   "digest": "4f64db24beff0609",
+   "exact": true,
+   "attempts": 1,
+   "score": 2258,
+   "level": "nightmare",
+   "warnings": [],
+   "digLogLength": 131,
+   "digLogDigest": "8ad943746c091f43",
+   "ms": 482
+  },
+  {
+   "id": "G07",
+   "request": {
+    "variantId": "jigsaw9",
+    "difficulty": "nightmare",
+    "seed": "3962167687"
+   },
+   "digest": "1c9ec8d77499539a",
+   "exact": true,
+   "attempts": 1,
+   "score": 2260,
+   "level": "nightmare",
+   "warnings": [],
+   "digLogLength": 106,
+   "digLogDigest": "7a9c3be52ebedb77",
+   "ms": 468
+  },
+  {
+   "id": "G08",
+   "request": {
+    "variantId": "killer",
+    "difficulty": "veryEasy",
+    "seed": "1"
+   },
+   "digest": "f8c43bd2aef74f2e",
+   "exact": true,
+   "attempts": 1,
+   "score": 43,
+   "level": "veryEasy",
+   "warnings": [],
+   "digLogLength": 23,
+   "digLogDigest": "cb9679c8b201dc13",
+   "ms": 5
+  },
+  {
+   "id": "G09",
+   "request": {
+    "variantId": "killer",
+    "difficulty": "expert",
+    "seed": "3514204290"
+   },
+   "digest": "74e9620050994c21",
+   "exact": false,
+   "attempts": 8,
+   "score": 809,
+   "level": "expert",
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "digLogLength": 204,
+   "digLogDigest": "b5c3ae4bc7d3e5cf",
+   "ms": 27407
+  },
+  {
+   "id": "G10",
+   "request": {
+    "variantId": "killer",
+    "difficulty": "nightmare",
+    "seed": "42"
+   },
+   "digest": "e27caea78bc7048e",
+   "exact": true,
+   "attempts": 4,
+   "score": 2079,
+   "level": "nightmare",
+   "warnings": [],
+   "digLogLength": 232,
+   "digLogDigest": "1fc857b9772285ba",
+   "ms": 9372
+  },
+  {
+   "id": "G11",
+   "request": {
+    "variantId": "greaterThan",
+    "difficulty": "expert",
+    "seed": "42"
+   },
+   "digest": "30b34078d804a62f",
+   "exact": false,
+   "attempts": 8,
+   "score": 740,
+   "level": "expert",
+   "warnings": [
+    "difficulty.approximate",
+    "difficulty.shallow"
+   ],
+   "digLogLength": 122,
+   "digLogDigest": "17267418b612381a",
+   "ms": 7041
+  },
+  {
+   "id": "G12",
+   "request": {
+    "variantId": "greaterThan",
+    "difficulty": "hard",
+    "seed": "3115968914"
+   },
+   "digest": "ebe84a460c6ae095",
+   "exact": true,
+   "attempts": 1,
+   "score": 647,
+   "level": "hard",
+   "warnings": [],
+   "digLogLength": 165,
+   "digLogDigest": "9b329277e21c53e3",
+   "ms": 246
+  },
+  {
+   "id": "G13",
+   "request": {
+    "variantId": "samurai",
+    "difficulty": "nightmare",
+    "seed": "42"
+   },
+   "digest": "0393a7b131b9001f",
+   "exact": true,
+   "attempts": 1,
+   "score": 1876,
+   "level": "nightmare",
+   "warnings": [],
+   "digLogLength": 387,
+   "digLogDigest": "768aec5da0bdb8f8",
+   "ms": 11325
+  },
+  {
+   "id": "G14",
+   "request": {
+    "variantId": "mega16",
+    "difficulty": "hell2",
+    "seed": "12"
+   },
+   "digest": "729f8fef62f43f9b",
+   "exact": true,
+   "attempts": 1,
+   "score": 6496,
+   "level": "hell2",
+   "warnings": [],
+   "digLogLength": 179,
+   "digLogDigest": "0e830113078506dc",
+   "ms": 1647
+  }
+ ],
+ "endedAt": "2026-11-29T06:26:00.060Z"
+}

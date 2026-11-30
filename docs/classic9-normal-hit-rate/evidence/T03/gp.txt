@@ -1,0 +1,12 @@
+classic9    easy        2.342 s      253     1027     1434      309   ok
+            normal      2.627 s      126      759      842      246   ok
+            expert      1.323 s     73.1      549      779      128   ok
+3 of 3 cells meet their p95 target (100 %, acceptance: at least 90 %)
+classic6    hard         350 ms     66.0      321      411      109   ok
+1 of 1 cells meet their p95 target (100 %, acceptance: at least 90 %)
+butterfly   normal          3 s      124     1497     4629      358   ok
+1 of 1 cells meet their p95 target (100 %, acceptance: at least 90 %)
+flower      normal          8 s      372     2652     4921      693   ok
+1 of 1 cells meet their p95 target (100 %, acceptance: at least 90 %)
+diagonalX   normal       200 ms     14.4     61.2      142     24.7   ok
+1 of 1 cells meet their p95 target (100 %, acceptance: at least 90 %)

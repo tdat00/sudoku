@@ -1,0 +1,15 @@
+ok-1 exit=0 seconds=0.181
+ok-2 exit=0 seconds=0.171
+exit1-1 exit=1 seconds=0.09
+exit3-1 exit=3 seconds=0.073
+norec-1 STATE unknown seconds=0.429: no receipt line from the helper
+tworec-1 exit=0 seconds=0.079
+tworec-1 exit=0 seconds=0.079
+tworec-1 STATE unknown seconds=0.136: 2 receipts for one command
+noslot-1 STATE not-started seconds=0: helper: No timing slot; report to the orchestrator
+over-1 exit=0 seconds=0.073
+over-2 exit=0 seconds=3.585
+over-2 OVERRUN: over-2 used 3.585 s, above its bound of 2 s
+deadline-1 STATE failed seconds=1.226: deadline of 1 s reached; the process tree was stopped
+pool-1 exit=0 seconds=0.088
+lease-a exit=0 seconds=6.09

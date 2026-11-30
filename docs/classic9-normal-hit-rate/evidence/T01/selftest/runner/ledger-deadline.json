@@ -1,0 +1,25 @@
+{
+  "schema": "c9n-allowance-2",
+  "families": {
+    "DL": {
+      "used": 1.226,
+      "runs": [
+        {
+          "seconds": 1.226,
+          "note": "deadline of 1 s reached; the process tree was stopped",
+          "state": "failed",
+          "startedAt": "2026-11-29T19:39:08.136+07:00",
+          "overrun": true,
+          "n": 1,
+          "exit": null,
+          "endedAt": "2026-11-29T19:39:09.390+07:00",
+          "label": "deadline-1",
+          "admission": {
+            "remainder": 1.0,
+            "need": 1.0
+          }
+        }
+      ]
+    }
+  }
+}

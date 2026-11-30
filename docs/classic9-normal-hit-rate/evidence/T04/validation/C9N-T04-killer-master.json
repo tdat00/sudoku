@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 78,
+ "label": "C9N-T04-killer-master",
+ "cell": "killer/master",
+ "shard": "docs/classic9-normal-hit-rate/evidence/T04/cells/killer-master.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "6ecac0da89dfd593",
+ "summary": {
+  "n": 14,
+  "hits": 11,
+  "rate": 0.7857142857142857,
+  "p50": 15848.8681,
+  "p95": 38007.6364,
+  "max": 38007.6364,
+  "verdict": "hidden",
+  "stopped": "time",
+  "errors": 0,
+  "approximate": 3,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

@@ -1,0 +1,15 @@
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+FAIL smoke: 43 passed, 1 failed  (2.84 s)
+
+Failures:
+  FAIL smoke > smoke: every variant makes a valid puzzle > the puzzle of classic9/normal with the first fixed seed is unchanged (regression hash)
+       AssertionError: expected "41c0f39904829b75" to be "643c9fdcc775c3a0"
+       at Object.<anonymous> (Q:\git\sudoku\generator\tests\suites\smoke.test.js:73:55)
+       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+       at async main (Q:\git\sudoku\generator\tests\node-runner.js:357:19)
+
+Suites: 1
+Tests:  44 total, 43 passed, 1 failed, 0 skipped
+Time:   2.84 s running tests, 2.94 s total

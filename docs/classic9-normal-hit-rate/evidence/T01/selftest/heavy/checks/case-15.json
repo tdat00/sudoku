@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "SELF",
+ "index": 15,
+ "label": "C9N-T03-variants-samurai",
+ "results": "docs/classic9-normal-hit-rate/evidence/T01/selftest/heavy/res/case-15.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/T01/selftest/heavy/lists/C9N-T03-variants-samurai.json",
+ "timeFactor": 2,
+ "tests": 14,
+ "integrity": [],
+ "failures": [
+  {
+   "cls": "timing",
+   "blocking": false,
+   "sav14": false,
+   "fullName": "variants > variants: samurai > CV6 soft: generation never hangs (milestones: perf.test.js)",
+   "error": "Error",
+   "message": "samurai hard seed 12: 65000 ms",
+   "numbers": {
+    "variant": "samurai",
+    "level": "hard",
+    "seed": 12,
+    "measured": 65000
+   }
+  }
+ ],
+ "status": "numerical",
+ "exit": 10
+}

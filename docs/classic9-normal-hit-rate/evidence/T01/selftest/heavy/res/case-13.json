@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "app": "generator",
+ "node": "v26.13.0",
+ "sourceHash": "selftest",
+ "timeFactor": 2,
+ "selection": {
+  "set": "suites",
+  "suites": [
+   "killer"
+  ],
+  "filter": "killer: generated puzzles (20 per level, 8 from expert on), CV3 - CV6 and invariants I1 - I7 > CV6:",
+  "exact": null,
+  "count": 1
+ },
+ "complete": true,
+ "sourceStable": true,
+ "wallMs": 1,
+ "results": {
+  "total": 1,
+  "passed": 0,
+  "failed": 1,
+  "skipped": 0,
+  "bailed": false,
+  "ms": 1,
+  "tests": [
+   {
+    "suite": "killer",
+    "name": "CV6: the 95th percentile of the generation time stays inside the killer row of design.md 9.1",
+    "fullName": "killer > killer: generated puzzles (20 per level, 8 from expert on), CV3 - CV6 and invariants I1 - I7 > CV6: the 95th percentile of the generation time stays inside the killer row of design.md 9.1",
+    "status": "fail",
+    "ms": 1,
+    "reason": "",
+    "error": {
+     "name": "Error",
+     "message": "normal: p95 12000 ms >= 10850 (x2)",
+     "stack": "Error: normal: p95 12000 ms >= 10850 (x2)"
+    },
+    "ordinal": 58
+   }
+  ],
+  "suites": [],
+  "benches": []
+ },
+ "registrationErrors": [],
+ "argv": [],
+ "machine": {}
+}

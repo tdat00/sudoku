@@ -1,0 +1,36 @@
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+FAIL pipeline: 0 passed, 5 failed  (2.03 s)
+
+Failures:
+  FAIL pipeline > digger: exactness needs the tier of the level (MS05b1) > recovery: swaps at the clue floor (S-AV14) > S-AV14-T01: at the clue floor the search rates swaps, and every rated candidate keeps the floor and the unit minimum
+       AssertionError: expected Array(6)[26, 4000, 0, 26, 40, "proposals"] to equal Array(6)[40, 406, 0, 40, 40, "shallow"]
+       at Object.<anonymous> (Q:\git\sudoku\generator\tests\suites\pipeline.test.js:3171:36)
+       at main (Q:\git\sudoku\generator\tests\node-runner.js:357:33)
+       at Object.<anonymous> (Q:\git\sudoku\generator\tests\node-runner.js:410:1)
+       at Module._compile (node:internal/modules/cjs/loader:1968:14)
+  FAIL pipeline > digger: exactness needs the tier of the level (MS05b1) > recovery: swaps at the clue floor (S-AV14) > S-AV14-T02: a swap whose candidate breaks the clue floor is skipped before the uniqueness check and the rating; the centre for a pair raises the count by one
+       AssertionError: expected Array(6)[26, 4000, 0, 26, 40, "proposals"] to equal Array(6)[27, 4000, 0, 27, 40, "proposals"]
+       at Object.<anonymous> (Q:\git\sudoku\generator\tests\suites\pipeline.test.js:3187:36)
+       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+       at async main (Q:\git\sudoku\generator\tests\node-runner.js:357:19)
+  FAIL pipeline > digger: exactness needs the tier of the level (MS05b1) > recovery: swaps at the clue floor (S-AV14) > S-AV14-T03: a pair for the empty centre lowers the count by one: checked at a floor it keeps, skipped before the check at a floor it breaks
+       AssertionError: expected 0 to be 7
+       at Object.<anonymous> (Q:\git\sudoku\generator\tests\suites\pipeline.test.js:3204:53)
+       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+       at async main (Q:\git\sudoku\generator\tests\node-runner.js:357:19)
+  FAIL pipeline > digger: exactness needs the tier of the level (MS05b1) > recovery: swaps at the clue floor (S-AV14) > S-AV14-T04: a swap that alone breaks the unit minimum is made only when every unit of its candidate keeps it; additions and other moves keep their checks
+       AssertionError: expected Array(6)[67, 20000, 0, 67, 400, "proposals"] to equal Array(6)[68, 20000, 0, 68, 400, "proposals"]
+       at Object.<anonymous> (Q:\git\sudoku\generator\tests\suites\pipeline.test.js:3217:38)
+       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+       at async main (Q:\git\sudoku\generator\tests\node-runner.js:357:19)
+  FAIL pipeline > digger: exactness needs the tier of the level (MS05b1) > recovery: swaps at the clue floor (S-AV14) > S-AV14-T05: the same seed gives the same puzzle through the direct call and the cooperative stepper
+       AssertionError: expected false to be true
+       at Object.<anonymous> (Q:\git\sudoku\generator\tests\suites\pipeline.test.js:3243:32)
+       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+       at async main (Q:\git\sudoku\generator\tests\node-runner.js:357:19)
+
+Suites: 1
+Tests:  5 total, 0 passed, 5 failed, 0 skipped
+Time:   2.03 s running tests, 2.15 s total

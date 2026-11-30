@@ -63,15 +63,20 @@
    * min(budget, max(the target already selected for the level before, 0 when it has none, ceil(3 q))) from the
    * raw q of generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json, which is the
    * budget in all six cases; the other 79 targets are kept, without a refit or a cascade.
+   * classic9-normal-hit-rate (T06): two of the three cells that the requalification of generator version 3 offers
+   * (diagonalX easy, wordoku normal) take the same rule from the raw q of
+   * docs/classic9-normal-hit-rate/evidence/T04/qualification.json: 2185 and 2921 (the target of the level before);
+   * the third, jigsaw9 expert, is withheld by owner decision (Q-c9n-pub-2) and has no target; the other 85 targets
+   * are kept, without a refit or a cascade.
    */
   var PERF_TARGETS = {
     classic4: row(31, null, null, null, null, null, null, null, null),
     classic6: row(39, null, null, 350, null, null, null, null, null),
     classic9: row(60, 2342, 2627, 400, 1323, 900, 8377, null, null),
-    diagonalX: row(80, null, 200, 500, null, 1200, 10000, null, 3000),
+    diagonalX: row(80, 2185, 200, 500, null, 1200, 10000, null, 3000),
     hyper: row(80, null, 1573, 500, null, 1200, 10000, null, 5000),
     jigsaw9: row(150, 1905, 350, 900, null, 2000, 10000, null, 10000),
-    wordoku: row(100, 2921, null, 600, 600, 1500, 1500, null, null),
+    wordoku: row(100, 2921, 2921, 600, 600, 1500, 1500, null, null),
     killer: row(300, 700, 5425, null, null, null, null, null, null),
     greaterThan: row(300, 700, 10000, 6000, 10000, 10000, null, null, 10000),
     mega12: row(400, 1000, 1000, 3000, 3000, 3000, 18842, null, 16000),

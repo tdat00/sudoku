@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 96,
+ "label": "C9N-T04-samurai-master",
+ "cell": "samurai/master",
+ "shard": "docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-master.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "6ecac0da89dfd593",
+ "summary": {
+  "n": 40,
+  "hits": 40,
+  "rate": 1,
+  "p50": 892.2793,
+  "p95": 2848.3951,
+  "max": 21808.0357,
+  "verdict": "offered",
+  "stopped": null,
+  "errors": 0,
+  "approximate": 0,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

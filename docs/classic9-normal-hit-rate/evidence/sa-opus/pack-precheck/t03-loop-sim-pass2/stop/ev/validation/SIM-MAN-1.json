@@ -1,0 +1,25 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "MANUAL-T03",
+ "index": 1,
+ "label": "SIM-MAN-1",
+ "results": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim-pass2/stop/res/SIM-MAN-1.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim-pass2/lists/SIM-MAN-1.json",
+ "timeFactor": 2,
+ "tests": 8,
+ "integrity": [],
+ "failures": [
+  {
+   "cls": "contract",
+   "blocking": true,
+   "sav14": false,
+   "fullName": "difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal > is generated well inside the budget of design.md section 9.1 (median time)",
+   "error": "TypeError",
+   "message": "x is undefined",
+   "numbers": null
+  }
+ ],
+ "status": "blocking",
+ "exit": 1
+}

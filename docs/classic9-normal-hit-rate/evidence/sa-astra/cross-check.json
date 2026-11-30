@@ -1,0 +1,757 @@
+{
+  "meta": {
+    "fileOnly": true,
+    "command": [
+      "node",
+      "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\cross-check.cjs"
+    ],
+    "opusSourceHashComputed": "7f7cfcacf4af2749982883e5217c73e24d0d7b3abab6b3ce976908c147404c6e",
+    "astraSourceHashComputed": "429ef657025a8f05b66facc00819f8e92d894cbcbc6a6bed9f04760023ba581b",
+    "opusSourceMatches": true,
+    "astraSourceMatches": true
+  },
+  "baselineAgreement": {
+    "n": 100,
+    "peerN": 100,
+    "equal": 100,
+    "differences": []
+  },
+  "candidateAgreement": {
+    "n": 100,
+    "peerN": 100,
+    "equal": 100,
+    "differences": []
+  },
+  "normalHashAgreement": {
+    "n": 20,
+    "peerN": 20,
+    "equal": 20,
+    "differences": []
+  },
+  "qualificationInputAgreement": {
+    "n": 40,
+    "peerN": 40,
+    "equal": 40,
+    "differences": []
+  },
+  "samples": {
+    "n": 4417,
+    "easy": 4163,
+    "singles": 3616,
+    "atFloor": 4176,
+    "easyAtFloor": 3955,
+    "singlesAtFloor": 3455,
+    "easyPercent": 94.24949060448267,
+    "singlesPercent": 81.86551958342767,
+    "easyAtFloorPercent": 89.54041204437401
+  },
+  "extraPopulation": {
+    "before": 351,
+    "after": 399,
+    "n": 400,
+    "gains": [
+      7108,
+      7126,
+      7129,
+      7134,
+      7136,
+      7144,
+      7145,
+      7168,
+      7175,
+      7179,
+      7180,
+      7183,
+      7191,
+      7199,
+      7204,
+      7219,
+      7267,
+      7272,
+      7274,
+      7286,
+      7294,
+      7296,
+      7297,
+      7299,
+      7306,
+      7316,
+      7344,
+      7349,
+      7375,
+      7376,
+      7381,
+      7386,
+      7390,
+      7400,
+      7403,
+      7412,
+      7415,
+      7420,
+      7424,
+      7428,
+      7430,
+      7438,
+      7444,
+      7451,
+      7452,
+      7463,
+      7470,
+      7484,
+      7497
+    ],
+    "losses": [
+      7130
+    ]
+  },
+  "originalAndExtra": {
+    "baseline": 434,
+    "candidate": 499,
+    "n": 500
+  },
+  "samplingArithmetic": {
+    "baselineWilson95": [
+      0.8355052092686175,
+      0.8948832761516801
+    ],
+    "candidateMissRateWithQualification": 0.003703703703703704,
+    "candidateMissWilson95WithQualification": [
+      0.00101627743362256,
+      0.013402371041059971
+    ],
+    "assumption": "Intervals require an IID Bernoulli/random-seed interpretation; fixed cohorts alone do not prove it"
+  },
+  "hashes": {
+    "cells": 26,
+    "uniqueCells": 26,
+    "records": 520,
+    "changed": 62,
+    "changedCells": [
+      {
+        "key": "classic6/hard",
+        "changed": [
+          21,
+          89,
+          144,
+          233,
+          4181,
+          6765
+        ],
+        "exact": 20
+      },
+      {
+        "key": "classic9/easy",
+        "changed": [
+          3,
+          5,
+          21,
+          34,
+          987,
+          1597,
+          2584
+        ],
+        "exact": 20
+      },
+      {
+        "key": "classic9/normal",
+        "changed": [
+          1,
+          2,
+          3,
+          5,
+          8,
+          13,
+          21,
+          34,
+          55,
+          89,
+          144,
+          233,
+          377,
+          987,
+          1597,
+          2584,
+          6765,
+          10946
+        ],
+        "exact": 20
+      },
+      {
+        "key": "classic9/expert",
+        "changed": [
+          13,
+          89,
+          233,
+          10946
+        ],
+        "exact": 20
+      },
+      {
+        "key": "diagonalX/easy",
+        "changed": [
+          3,
+          8,
+          55,
+          89,
+          233,
+          1597,
+          4181
+        ],
+        "exact": 17
+      },
+      {
+        "key": "samurai/easy",
+        "changed": [
+          8,
+          987
+        ],
+        "exact": 13
+      },
+      {
+        "key": "butterfly/normal",
+        "changed": [
+          3,
+          610,
+          1597,
+          10946
+        ],
+        "exact": 20
+      },
+      {
+        "key": "flower/normal",
+        "changed": [
+          2,
+          1597
+        ],
+        "exact": 20
+      },
+      {
+        "key": "wordoku/normal",
+        "changed": [
+          3,
+          5,
+          8,
+          13,
+          21,
+          55,
+          233,
+          610,
+          2584,
+          4181,
+          6765,
+          10946
+        ],
+        "exact": 20
+      }
+    ],
+    "pairedBaselineRecords": 200,
+    "pairedGains": 15,
+    "pairedLosses": 0,
+    "pairedHashes": [
+      {
+        "key": "classic9/easy",
+        "before": 19,
+        "after": 20,
+        "n": 20,
+        "gains": [
+          987
+        ],
+        "losses": [],
+        "baselineEqualsFixture": true
+      },
+      {
+        "key": "classic9/normal",
+        "before": 16,
+        "after": 20,
+        "n": 20,
+        "gains": [
+          1,
+          13,
+          34,
+          55
+        ],
+        "losses": [],
+        "baselineEqualsFixture": true
+      },
+      {
+        "key": "classic9/expert",
+        "before": 20,
+        "after": 20,
+        "n": 20,
+        "gains": [],
+        "losses": [],
+        "baselineEqualsFixture": true
+      },
+      {
+        "key": "jigsaw9/normal",
+        "before": 20,
+        "after": 20,
+        "n": 20,
+        "gains": [],
+        "losses": [],
+        "baselineEqualsFixture": true
+      },
+      {
+        "key": "wordoku/normal",
+        "before": 17,
+        "after": 20,
+        "n": 20,
+        "gains": [
+          233,
+          6765,
+          10946
+        ],
+        "losses": [],
+        "baselineEqualsFixture": true
+      },
+      {
+        "key": "classic6/hard",
+        "before": 18,
+        "after": 20,
+        "n": 20,
+        "gains": [
+          144,
+          233
+        ],
+        "losses": [],
+        "baselineEqualsFixture": true
+      },
+      {
+        "key": "diagonalX/easy",
+        "before": 14,
+        "after": 17,
+        "n": 20,
+        "gains": [
+          3,
+          55,
+          1597
+        ],
+        "losses": [],
+        "baselineEqualsFixture": true
+      },
+      {
+        "key": "samurai/easy",
+        "before": 11,
+        "after": 13,
+        "n": 20,
+        "gains": [
+          8,
+          987
+        ],
+        "losses": [],
+        "baselineEqualsFixture": true
+      },
+      {
+        "key": "butterfly/normal",
+        "before": 20,
+        "after": 20,
+        "n": 20,
+        "gains": [],
+        "losses": [],
+        "baselineEqualsFixture": true
+      },
+      {
+        "key": "flower/normal",
+        "before": 20,
+        "after": 20,
+        "n": 20,
+        "gains": [],
+        "losses": [],
+        "baselineEqualsFixture": true
+      }
+    ]
+  },
+  "goldens": {
+    "beforeN": 14,
+    "afterN": 14,
+    "comparedFields": [
+      "digest",
+      "exact",
+      "attempts",
+      "score",
+      "level",
+      "warnings",
+      "digLogLength",
+      "digLogDigest"
+    ],
+    "goldenDifferences": [
+      {
+        "id": "G01",
+        "differingFields": []
+      },
+      {
+        "id": "G02",
+        "differingFields": []
+      },
+      {
+        "id": "G03",
+        "differingFields": []
+      },
+      {
+        "id": "G04",
+        "differingFields": []
+      },
+      {
+        "id": "G05",
+        "differingFields": []
+      },
+      {
+        "id": "G06",
+        "differingFields": []
+      },
+      {
+        "id": "G07",
+        "differingFields": []
+      },
+      {
+        "id": "G08",
+        "differingFields": []
+      },
+      {
+        "id": "G09",
+        "differingFields": []
+      },
+      {
+        "id": "G10",
+        "differingFields": []
+      },
+      {
+        "id": "G11",
+        "differingFields": []
+      },
+      {
+        "id": "G12",
+        "differingFields": []
+      },
+      {
+        "id": "G13",
+        "differingFields": []
+      },
+      {
+        "id": "G14",
+        "differingFields": []
+      }
+    ],
+    "notRecorded": [
+      "full model",
+      "full rating/techniqueCounts",
+      "work",
+      "target",
+      "full wire",
+      "replay analysis"
+    ]
+  },
+  "otherQualification": {
+    "cells": 11,
+    "requests": 440,
+    "hitsBefore": 438,
+    "hitsAfter": 439,
+    "totalBeforeMs": 102353,
+    "totalAfterMs": 90441,
+    "details": [
+      {
+        "cell": "butterfly-normal",
+        "before": 40,
+        "after": 40,
+        "n": 40,
+        "gains": [],
+        "losses": [],
+        "totalBeforeMs": 8744,
+        "totalAfterMs": 7749,
+        "ratio": 0.8862076852698993,
+        "wrongAchievedOnHit": []
+      },
+      {
+        "cell": "classic6-hard",
+        "before": 39,
+        "after": 40,
+        "n": 40,
+        "gains": [
+          1101378241
+        ],
+        "losses": [],
+        "totalBeforeMs": 3350,
+        "totalAfterMs": 3481,
+        "ratio": 1.0391044776119402,
+        "wrongAchievedOnHit": []
+      },
+      {
+        "cell": "diagonalX-normal",
+        "before": 40,
+        "after": 40,
+        "n": 40,
+        "gains": [],
+        "losses": [],
+        "totalBeforeMs": 1706,
+        "totalAfterMs": 1831,
+        "ratio": 1.0732708089097303,
+        "wrongAchievedOnHit": []
+      },
+      {
+        "cell": "flower-normal",
+        "before": 40,
+        "after": 40,
+        "n": 40,
+        "gains": [],
+        "losses": [],
+        "totalBeforeMs": 13732,
+        "totalAfterMs": 14042,
+        "ratio": 1.0225750072822604,
+        "wrongAchievedOnHit": []
+      },
+      {
+        "cell": "hyper-normal",
+        "before": 40,
+        "after": 40,
+        "n": 40,
+        "gains": [],
+        "losses": [],
+        "totalBeforeMs": 8044,
+        "totalAfterMs": 6142,
+        "ratio": 0.7635504724017902,
+        "wrongAchievedOnHit": []
+      },
+      {
+        "cell": "jigsaw9-easy",
+        "before": 40,
+        "after": 40,
+        "n": 40,
+        "gains": [],
+        "losses": [],
+        "totalBeforeMs": 7271,
+        "totalAfterMs": 3095,
+        "ratio": 0.42566359510383717,
+        "wrongAchievedOnHit": []
+      },
+      {
+        "cell": "mega12-easy",
+        "before": 40,
+        "after": 40,
+        "n": 40,
+        "gains": [],
+        "losses": [],
+        "totalBeforeMs": 523,
+        "totalAfterMs": 522,
+        "ratio": 0.9980879541108987,
+        "wrongAchievedOnHit": []
+      },
+      {
+        "cell": "samurai-normal",
+        "before": 40,
+        "after": 40,
+        "n": 40,
+        "gains": [],
+        "losses": [],
+        "totalBeforeMs": 17721,
+        "totalAfterMs": 18042,
+        "ratio": 1.0181141019129847,
+        "wrongAchievedOnHit": []
+      },
+      {
+        "cell": "sohei-normal",
+        "before": 39,
+        "after": 39,
+        "n": 40,
+        "gains": [
+          4150848634
+        ],
+        "losses": [
+          3899037254
+        ],
+        "totalBeforeMs": 25755,
+        "totalAfterMs": 24511,
+        "ratio": 0.9516986992816929,
+        "wrongAchievedOnHit": []
+      },
+      {
+        "cell": "wordoku-easy",
+        "before": 40,
+        "after": 40,
+        "n": 40,
+        "gains": [],
+        "losses": [],
+        "totalBeforeMs": 13058,
+        "totalAfterMs": 8781,
+        "ratio": 0.6724613263899525,
+        "wrongAchievedOnHit": []
+      },
+      {
+        "cell": "wordoku-hard",
+        "before": 40,
+        "after": 40,
+        "n": 40,
+        "gains": [],
+        "losses": [],
+        "totalBeforeMs": 2449,
+        "totalAfterMs": 2245,
+        "ratio": 0.916700694160882,
+        "wrongAchievedOnHit": []
+      }
+    ]
+  },
+  "manualReference": {
+    "complete": true,
+    "sourceStable": true,
+    "timeFactor": 2,
+    "total": 8,
+    "passed": 6,
+    "failed": 2,
+    "failures": [
+      {
+        "name": "hits the requested level in at least 90 % of the puzzles",
+        "message": "expected 83 to be >= 90"
+      },
+      {
+        "name": "is generated well inside the budget of design.md section 9.1 (median time)",
+        "message": "expected 326 to be < 300"
+      }
+    ]
+  },
+  "history": {
+    "historicalRows": [
+      {
+        "commit": "50eeec5d",
+        "n": 100,
+        "hits": 99,
+        "inBandNakedPair": 73
+      },
+      {
+        "commit": "00647f9f",
+        "n": 100,
+        "hits": 86,
+        "inBandNakedPair": 13
+      },
+      {
+        "commit": "091a44b6",
+        "n": 100,
+        "hits": 83,
+        "inBandNakedPair": 16
+      },
+      {
+        "commit": "1ee14fcf",
+        "n": 100,
+        "hits": 83,
+        "inBandNakedPair": 16
+      }
+    ],
+    "ms05HasNumericBoundedObjective": true,
+    "ms05HasHighestScorePoolComparison": true,
+    "ms05HasTypedTierObjective": false,
+    "ms06c2HasTypedTierObjective": true
+  },
+  "qualificationCostReference": {
+    "allCells": 135,
+    "allRoundedSeconds": 4754,
+    "offeredCells": 85,
+    "offeredRoundedSeconds": 1021
+  },
+  "killerFollowup": {
+    "source": "cross-killer.json",
+    "request": {
+      "variantId": "killer",
+      "difficulty": "expert",
+      "seed": "3514204290"
+    },
+    "baselineEqualsSavedWire": true,
+    "localEntries": 8,
+    "entriesWithPreexistingUnitViolations": 8,
+    "witness": {
+      "removed": [
+        27,
+        53
+      ],
+      "added": [
+        37,
+        43
+      ],
+      "minClues": 0,
+      "minCluesPerUnit": 1,
+      "touchedUnitsPass": true,
+      "allUnitsPass": false,
+      "untouchedUnitsStillBelow": [
+        0,
+        8,
+        12,
+        14,
+        18,
+        19,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        38,
+        39,
+        41,
+        42,
+        44,
+        45,
+        46
+      ]
+    },
+    "wireDifferences": [
+      {
+        "path": "work.4.ratings",
+        "before": 337,
+        "after": 341
+      },
+      {
+        "path": "work.4.localSearches.0.ratings",
+        "before": 69,
+        "after": 73
+      },
+      {
+        "path": "work.4.localSearches.0.shallowRatings",
+        "before": 69,
+        "after": 73
+      },
+      {
+        "path": "work.6.ratings",
+        "before": 253,
+        "after": 257
+      },
+      {
+        "path": "work.6.localSearches.0.ratings",
+        "before": 41,
+        "after": 45
+      },
+      {
+        "path": "work.6.localSearches.0.shallowRatings",
+        "before": 41,
+        "after": 45
+      },
+      {
+        "path": "work.7.ratings",
+        "before": 466,
+        "after": 454
+      },
+      {
+        "path": "work.7.localSearches.0.ratings",
+        "before": 198,
+        "after": 186
+      },
+      {
+        "path": "work.7.localSearches.0.shallowRatings",
+        "before": 198,
+        "after": 186
+      }
+    ],
+    "validation": [
+      {
+        "arm": "baseline",
+        "unique": true,
+        "solution": true,
+        "givens": true
+      },
+      {
+        "arm": "netSwap",
+        "unique": true,
+        "solution": true,
+        "givens": true
+      }
+    ]
+  }
+}

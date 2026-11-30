@@ -1,0 +1,42 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "SELF",
+ "index": 1,
+ "label": "C9N-T03-GD-normal",
+ "results": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-1.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/lists/C9N-T03-GD-normal.json",
+ "timeFactor": 2,
+ "tests": 8,
+ "integrity": [],
+ "failures": [
+  {
+   "cls": "availability",
+   "blocking": true,
+   "sav14": true,
+   "fullName": "difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal > hits the requested level in at least 90 % of the puzzles",
+   "error": "AssertionError",
+   "message": "expected 83 to be >= 90",
+   "numbers": {
+    "measured": 83,
+    "limit": 90,
+    "relation": ">="
+   }
+  },
+  {
+   "cls": "timing",
+   "blocking": false,
+   "sav14": false,
+   "fullName": "difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal > is generated well inside the budget of design.md section 9.1 (median time)",
+   "error": "AssertionError",
+   "message": "expected 326 to be < 300",
+   "numbers": {
+    "measured": 326,
+    "limit": 300,
+    "relation": "<"
+   }
+  }
+ ],
+ "status": "blocking",
+ "exit": 1
+}

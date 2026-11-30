@@ -1,0 +1,3 @@
+=== D 1/2 dry-1 (bound 30 s; remainder 60.0 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/dry-1.txt --sleep=0 --exit=0 --tag=dry-1
+=== D 2/2 dry-2 (bound 30 s; remainder 60.0 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/dry-2.txt --sleep=0 --exit=0 --tag=dry-2
+FAMILY D: 2 invocation(s) planned (dry run); used 0.0 s of 60 s

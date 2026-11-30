@@ -1,0 +1,15 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "GD-T03",
+ "index": 6,
+ "label": "C9N-T03-GD-master",
+ "results": "docs/classic9-normal-hit-rate/evidence/T03/gd/GD-master.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/T01/lists/C9N-T03-GD-master.json",
+ "timeFactor": 2,
+ "tests": 8,
+ "integrity": [],
+ "failures": [],
+ "status": "pass",
+ "exit": 0
+}

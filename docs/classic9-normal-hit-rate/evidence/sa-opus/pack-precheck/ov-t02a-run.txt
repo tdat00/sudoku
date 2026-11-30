@@ -1,0 +1,41 @@
+SA-Opus pack pre-check (break-tasks, S-AV14): transcript of the validation of task T02a with its edits applied in
+memory (overlays ov-t02a-red: edit B1 only; ov-t02a-green: B1 and A1 to A3; ov-t02a-full: B1, A1 to A3 and C1 to
+C4; made by apply-edits.cjs from tasks/classic9-normal-hit-rate/T02a-swap-rule-staged.md and served by
+preload-overlay.cjs; the overlays were removed after the runs). The lock lines are in ../runs.txt with the labels
+S-AV14-opus-pack-t02a-*; the lines below were copied from the console of the runs (2026-11-29).
+
+red (ov-t02a-red, node tests/node-runner.js --suite=pipeline --filter=S-AV14):
+  5 failed: S-AV14-T01, S-AV14-T02, S-AV14-T03, S-AV14-T04, S-AV14-T05
+  S-AV14-opus-pack-t02a-red exit=1 seconds=2.216
+green (ov-t02a-green, the same command):
+  5 passed
+  S-AV14-opus-pack-t02a-green exit=0 seconds=1.019
+
+complete quick sets (ov-t02a-full), the eight shards of .github/scripts/generator-quick.json, then the Player:
+  core-shared:   Tests:  2444 total, 2444 passed, 0 failed, 0 skipped
+  S-AV14-opus-pack-t02a-qs-core-shared exit=0 seconds=98.868
+  steps:         Tests:  59 total, 59 passed, 0 failed, 0 skipped
+  S-AV14-opus-pack-t02a-qs-steps exit=0 seconds=32.854
+  replay:        Tests:  159 total, 159 passed, 0 failed, 0 skipped
+  S-AV14-opus-pack-t02a-qs-replay exit=0 seconds=31.461
+  mega:          Tests:  108 total, 108 passed, 0 failed, 0 skipped
+  S-AV14-opus-pack-t02a-qs-mega exit=0 seconds=21.381
+  own-fast:      Tests:  1864 total, 1864 passed, 0 failed, 0 skipped
+  S-AV14-opus-pack-t02a-qs-own-fast exit=0 seconds=222.215
+  digger-target: Tests:  75 total, 75 passed, 0 failed, 0 skipped
+  S-AV14-opus-pack-t02a-qs-digger-target exit=0 seconds=2.351
+  pipeline:      Tests:  174 total, 174 passed, 0 failed, 0 skipped
+  S-AV14-opus-pack-t02a-qs-pipeline exit=0 seconds=41.745
+  player:        Tests:  70 total, 70 passed, 0 failed, 0 skipped
+  S-AV14-opus-pack-t02a-qs-player exit=0 seconds=44.381
+  Generator quick set: 4953 tests, 0 failed
+  Player:        Tests:  3014 total, 3014 passed, 0 failed, 0 skipped
+  S-AV14-opus-pack-t02a-qs-p exit=0 seconds=111.181
+
+identity with the T02a digger (identity.cjs, outputs t02a-ident-v3.json and t02a-ident-default.json):
+  --options={"generatorVersion":3} --check against netswap-check-7000-7099.json:
+    IDENTITY EQUAL 100 rows (O digger), exact 100 of 100
+    S-AV14-opus-pack-t02a-ident-v3 exit=0 seconds=22.353
+  default options (version 2) against baseline-plain-7000-7099.json:
+    IDENTITY EQUAL 100 rows (O digger), exact 83 of 100
+    S-AV14-opus-pack-t02a-ident-default exit=0 seconds=41.974

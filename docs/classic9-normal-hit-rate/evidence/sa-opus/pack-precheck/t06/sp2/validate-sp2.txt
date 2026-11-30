@@ -1,0 +1,64 @@
+== (1) the entry bytes (ae34db83) + A1 to P5 + step 7 + S1 to S39
+EXPORTED 14 files of ae34db83 to docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\sp2\scratch-entry
+edits A1 to P5: 55; amendment edits: 39
+OVERLAY 14 files in docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\sp2\ov-1
+copied from the overlay of A1 to P5: 14
+step 7 on the scratch page, exit 0: table rows replaced: 135; lines: 352
+OVERLAY 12 files in docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\sp2\ov-2
+copied from the overlay of S1 to S39: 12
+normalized 14 files
+  from the entry: listed 14, the same paths as the edited ones: True
+  from the entry: files equal to the expected bytes of step 8: 14 of 14
+  generator/js/variants/jigsaw.js equal to the entry bytes: True
+  generator/tests/manual/jigsaw.test.js equal to the entry bytes: True
+  written: out\qualification-expected.md, out\expected-hashes.txt
+== (2) the resume on the developer's tree
+R1 on the developer's tree, exit 0:
+  records of steps 8 to 12 present: 7 of 7
+  start state: 14 of 14 files equal the bytes of the 55 edits
+OVERLAY 12 files in docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\sp2\ov-resume
+copied from the overlay of S1 to S39: 12
+normalized 14 files
+  resumed: listed 14, the same paths as the edited ones: True
+  resumed: files equal to the expected bytes of step 8: 14 of 14
+== (3) the final bytes in memory
+OVERLAY 14 files in docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\sp2\ov-final
+OVERLAY 14 files in docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\sp2\ov-entry
+step 1 (its record; the entry bytes in memory), exit 0:
+  exit=1
+  DIFFERS diagonalX: registry ["veryEasy","normal","hard","master","nightmare","hell2"] record ["veryEasy","easy","normal","hard","master","nightmare","hell2"] (+easy)
+  DIFFERS jigsaw9: registry ["veryEasy","easy","normal","hard","master","nightmare","hell2"] record ["veryEasy","easy","normal","hard","expert","master","nightmare","hell2"] (+expert)
+  DIFFERS wordoku: registry ["veryEasy","easy","hard","expert","master","nightmare"] record ["veryEasy","easy","normal","hard","expert","master","nightmare"] (+normal)
+  SUPPORT DIFFERS 3 of 15 variants: diagonalX +easy; jigsaw9 +expert; wordoku +normal
+step 9, the offers, exit 0:
+  exit=0
+  SUPPORT EQUAL 15 variants, 87 cells (docs/classic9-normal-hit-rate/evidence/T04/qualification.json; withheld: jigsaw9/expert)
+step 14, exit 0:
+  measured (T04 record): engine.sources 6ecac0da89dfd593 at 33dd934b, qualifierHash c0ef0d25f28518692bdccbde547814daf74f5834d35f9e117108d6321876fd77, ra
+  publication (check-identity.cjs --print): {"sourceBaseCommit":"a5f9c4460990db1c12fbcc854ca8a808aee0989e","engine":{"sources":"24ace0984a0a2c59","commi
+  engine.sources: measured 6ecac0da89dfd593, publication 24ace0984a0a2c59
+  qualifierHash equal: True
+  attemptPolicy equal: True
+  ratingVersion: 3
+manual-static (the final page):
+  support: classic4 1, classic6 2, classic9 7, mega12 8, mega16 7, diagonalX 7, hyper 6, jigsaw9 7, killer 3, greaterThan 7, samurai 6, sohei 7, butterfly 7, flower 5, wordoku 7; cells 87
+  MANUAL STATIC 45 checks, 0 failed
+  exit 0
+manual inventory (--list-tests, file-only):
+  base 1051 tests, final 1062; added 12, removed 1
+  + extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > diagonalX easy: 20 puzzles > I1: exactly one solution; I2: givens are part of the solution; I3: it obeys every rule
+  + extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > diagonalX easy: 20 puzzles > I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: the clue count respects the spec
+  + extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > diagonalX easy: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 2185 ms
+  + variants > variants: diagonalX > CV3 easy: puzzles at the supported level
+  + variants > variants: wordoku > CV3 normal: puzzles at the supported level
+  + wordoku > wordoku: variant definition and model (CV1, CV2) > refuses every level that the final qualification does not offer: hell1 and hell2
+  + wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > I1: exactly one solution (from the givens alone); I2: givens are part of the solution; I3: it satisfies every unit
+  + wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > the word appears on the chosen line of the solution, letter by letter
+  + wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > solving it reveals the word: the solver, from the givens alone, ends with the word on its line
+  + wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: at least minClues givens, every unit its minimum
+  + wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > the clues follow the symmetry of the configuration (rotational180), the word line included
+  + wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 2921 ms
+  - wordoku > wordoku: variant definition and model (CV1, CV2) > refuses every level that the final qualification does not offer: normal, hell1 and hell2
+== (4) the focused count of step 9 from run-3
+  manual-corpus 53, help 30, variants-registry 12, perf-tooling 31, controls 52, store 91; total 269, not passed 0
+scratch removed: True

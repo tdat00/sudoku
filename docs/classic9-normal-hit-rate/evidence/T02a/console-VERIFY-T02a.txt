@@ -1,0 +1,5 @@
+=== VERIFY-T02a 1/1 C9N-VERIFY-T02a-h520 (bound 60 s; remainder 60.0 s, needs 60.0 s): node tests/perf.js --hash-merge=../docs/classic9-normal-hit-rate/evidence/T02a/h520 --check-hashes
+merged 26 ledgers: all 520 keys exactly once, recorded from the current sources
+regression hashes: all 520 puzzles unchanged (merged ledgers, nothing generated)
+C9N-VERIFY-T02a-h520 exit=0 seconds=0.652 (file-only)
+FAMILY VERIFY-T02a: 1 invocation(s) ran; used 0.7 s of 60 s; command exits: 0 x 1

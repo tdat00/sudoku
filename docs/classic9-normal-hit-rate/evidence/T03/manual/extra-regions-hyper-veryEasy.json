@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "app": "generator",
+  "node": "v26.13.0",
+  "sourceHash": "f75704a5bbabc468a040213b287a955f8b162d51fdd66bd7581a14dda1405514",
+  "timeFactor": 2,
+  "selection": {"set":"suites","suites":["extra-regions"],"filter":"> hyper veryEasy: 20 puzzles >","exact":null,"count":3},
+  "complete": true,
+  "sourceStable": true,
+  "wallMs": 280.4,
+  "results": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "bailed": false,
+    "ms": 60.3,
+    "tests": [
+      {"suite":"extra-regions","name":"I1: exactly one solution; I2: givens are part of the solution; I3: it obeys every rule","fullName":"extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > hyper veryEasy: 20 puzzles > I1: exactly one solution; I2: givens are part of the solution; I3: it obeys every rule","status":"pass","ms":58.984,"reason":"","error":null,"ordinal":72},
+      {"suite":"extra-regions","name":"I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: the clue count respects the spec","fullName":"extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > hyper veryEasy: 20 puzzles > I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: the clue count respects the spec","status":"pass","ms":0.483,"reason":"","error":null,"ordinal":73},
+      {"suite":"extra-regions","name":"CV6: p95 of the generation time is within the design.md 9.1 budget of 80 ms","fullName":"extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > hyper veryEasy: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 80 ms","status":"pass","ms":0.348,"reason":"","error":null,"ordinal":74}
+    ],
+    "suites": [
+      {"name":"extra-regions","total":3,"passed":3,"failed":0,"skipped":0,"ms":60.116}
+    ],
+    "benches": []
+  },
+  "registrationErrors": [],
+  "argv": ["--suite=extra-regions","--filter=> hyper veryEasy: 20 puzzles >","--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-veryEasy.json"],
+  "machine": {"platform":"win32","arch":"x64","cpu":"AMD EPYC 7763 64-Core Processor","cores":16,"memoryGiB":64}
+}

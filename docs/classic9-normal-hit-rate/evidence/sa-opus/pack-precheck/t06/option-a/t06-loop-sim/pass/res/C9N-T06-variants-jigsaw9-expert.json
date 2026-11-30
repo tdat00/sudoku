@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "app": "generator",
+ "timeFactor": 2,
+ "selection": {
+  "set": "suites",
+  "suites": [
+   "variants"
+  ],
+  "filter": "> variants: jigsaw9 > CV3 expert:",
+  "exact": null,
+  "count": 1
+ },
+ "complete": true,
+ "sourceStable": true,
+ "registrationErrors": [],
+ "results": {
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "bailed": false,
+  "ms": 1,
+  "tests": [
+   {
+    "suite": "variants",
+    "name": "CV3 expert: puzzles at the supported level",
+    "fullName": "variants > variants: jigsaw9 > CV3 expert: puzzles at the supported level",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 101
+   }
+  ],
+  "suites": [],
+  "benches": []
+ }
+}

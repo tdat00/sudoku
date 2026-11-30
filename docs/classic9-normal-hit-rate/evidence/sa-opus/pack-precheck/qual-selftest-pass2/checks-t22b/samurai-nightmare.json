@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 97,
+ "label": "C9N-T04-samurai-nightmare",
+ "cell": "samurai/nightmare",
+ "shard": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/samurai-nightmare.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "4400c6feff29f8f7",
+ "summary": {
+  "n": 28,
+  "hits": 22,
+  "rate": 0.7857142857142857,
+  "p50": 12318.0093,
+  "p95": 56007.2949,
+  "max": 59445.114,
+  "verdict": "hidden",
+  "stopped": "time",
+  "errors": 0,
+  "approximate": 6,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

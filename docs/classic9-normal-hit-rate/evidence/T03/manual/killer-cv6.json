@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "app": "generator",
+  "node": "v26.13.0",
+  "sourceHash": "f75704a5bbabc468a040213b287a955f8b162d51fdd66bd7581a14dda1405514",
+  "timeFactor": 2,
+  "selection": {"set":"suites","suites":["killer"],"filter":"killer: generated puzzles (20 per level, 8 from expert on), CV3 - CV6 and invariants I1 - I7 > CV6:","exact":null,"count":1},
+  "complete": true,
+  "sourceStable": true,
+  "wallMs": 13320.9,
+  "results": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "bailed": false,
+    "ms": 13114.1,
+    "tests": [
+      {"suite":"killer","name":"CV6: the 95th percentile of the generation time stays inside the killer row of design.md 9.1","fullName":"killer > killer: generated puzzles (20 per level, 8 from expert on), CV3 - CV6 and invariants I1 - I7 > CV6: the 95th percentile of the generation time stays inside the killer row of design.md 9.1","status":"pass","ms":13113.658,"reason":"","error":null,"ordinal":58}
+    ],
+    "suites": [
+      {"name":"killer","total":1,"passed":1,"failed":0,"skipped":0,"ms":13113.857}
+    ],
+    "benches": []
+  },
+  "registrationErrors": [],
+  "argv": ["--suite=killer","--filter=killer: generated puzzles (20 per level, 8 from expert on), CV3 - CV6 and invariants I1 - I7 > CV6:","--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/killer-cv6.json"],
+  "machine": {"platform":"win32","arch":"x64","cpu":"AMD EPYC 7763 64-Core Processor","cores":16,"memoryGiB":64}
+}

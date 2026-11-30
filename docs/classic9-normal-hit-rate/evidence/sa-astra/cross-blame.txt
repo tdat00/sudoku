@@ -1,0 +1,20 @@
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1799)       } else {
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1800)         const kind = rng.next();
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1801)         const full = groups.filter(function (g) { return isFull(g, cand); });
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1802)         if (kind < 0.9 && full.length > 0) {
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1803)           removed = full[rng.int(full.length)];
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1804)           if (clues - removed.length < ctx.minClues ||
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1805)               (ctx.minCluesPerUnit > 0 && !unitsStayFilled(model, unitClues, removed, ctx.minCluesPerUnit))) {
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1806)             stats.skipped++;
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1807)             continue;
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1808)           }
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1809)           for (let i = 0; i < removed.length; i++) cand[removed[i]] = 0;
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1810)         }
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1811)         if (additions && (kind >= 0.45 || removed === null)) {
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1812)           const empty = groups.filter(function (g) { return g !== removed && isEmpty(g, cand); });
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1813)           if (empty.length > 0) {
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1814)             added = empty[rng.int(empty.length)];
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1815)             for (let i = 0; i < added.length; i++) cand[added[i]] = solution[added[i]];
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1816)           }
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1817)         }
+6255b1ff generator/js/core/digger.js (Dat Le 2026-10-19 20:38:16 +0700 1818)         if (removed === null && added === null) {

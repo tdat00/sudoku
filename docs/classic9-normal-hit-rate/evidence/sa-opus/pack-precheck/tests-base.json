@@ -1,0 +1,360 @@
+{
+ "patch": "none",
+ "sourceHash": "7f7cfcacf4af2749982883e5217c73e24d0d7b3abab6b3ce976908c147404c6e",
+ "scenarios": [
+  {
+   "name": "floor-default-dig29",
+   "digFloor": 29,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 29,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 29,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "8d2960179cf9e24b"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 26,
+    "proposals": 4000,
+    "firstShallowAt": 0,
+    "shallowRatings": 26,
+    "shallowLimit": 40,
+    "capHit": "proposals"
+   },
+   "ratedCount": 26,
+   "tally": {
+    "addition:31": 26
+   },
+   "swapsRated": 0,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 26,
+   "nonCrossingMovesRated": 0,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "floor30-dig29",
+   "digFloor": 29,
+   "extra": {
+    "minClues": 30,
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 30,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 29,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "8d2960179cf9e24b"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 26,
+    "proposals": 4000,
+    "firstShallowAt": 0,
+    "shallowRatings": 26,
+    "shallowLimit": 40,
+    "capHit": "proposals"
+   },
+   "ratedCount": 26,
+   "tally": {
+    "addition:31": 26
+   },
+   "swapsRated": 0,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 3,
+   "additionsRated": 26,
+   "nonCrossingMovesRated": 0,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "floor-default-dig30",
+   "digFloor": 30,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 29,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 31,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "8ae509e4ed07cf7e"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 40,
+    "proposals": 199,
+    "firstShallowAt": 0,
+    "shallowRatings": 40,
+    "shallowLimit": 40,
+    "capHit": "shallow"
+   },
+   "ratedCount": 40,
+   "tally": {
+    "swap:31": 23,
+    "addition:33": 16,
+    "removal:29": 1
+   },
+   "swapsRated": 23,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 16,
+   "nonCrossingMovesRated": 24,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "floor30-dig30",
+   "digFloor": 30,
+   "extra": {
+    "minClues": 30,
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 30,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 31,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "8ae509e4ed07cf7e"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 25,
+    "proposals": 4000,
+    "firstShallowAt": 0,
+    "shallowRatings": 25,
+    "shallowLimit": 40,
+    "capHit": "proposals"
+   },
+   "ratedCount": 25,
+   "tally": {
+    "addition:33": 25
+   },
+   "swapsRated": 0,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 25,
+   "nonCrossingMovesRated": 0,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "floor-default-dig31",
+   "digFloor": 31,
+   "extra": {
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 29,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 31,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "8ae509e4ed07cf7e"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 40,
+    "proposals": 199,
+    "firstShallowAt": 0,
+    "shallowRatings": 40,
+    "shallowLimit": 40,
+    "capHit": "shallow"
+   },
+   "ratedCount": 40,
+   "tally": {
+    "swap:31": 23,
+    "addition:33": 16,
+    "removal:29": 1
+   },
+   "swapsRated": 23,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 16,
+   "nonCrossingMovesRated": 24,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "floor30-dig31",
+   "digFloor": 31,
+   "extra": {
+    "minClues": 30,
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 30,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 31,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "8ae509e4ed07cf7e"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 25,
+    "proposals": 4000,
+    "firstShallowAt": 0,
+    "shallowRatings": 25,
+    "shallowLimit": 40,
+    "capHit": "proposals"
+   },
+   "ratedCount": 25,
+   "tally": {
+    "addition:33": 25
+   },
+   "swapsRated": 0,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 25,
+   "nonCrossingMovesRated": 0,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "units-min1",
+   "digFloor": 30,
+   "extra": {
+    "minClues": 0,
+    "minCluesPerUnit": 1,
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 0,
+   "minPerUnit": 1,
+   "base": {
+    "clues": 31,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 0,
+    "digest": "8ae509e4ed07cf7e"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 40,
+    "proposals": 199,
+    "firstShallowAt": 0,
+    "shallowRatings": 40,
+    "shallowLimit": 40,
+    "capHit": "shallow"
+   },
+   "ratedCount": 40,
+   "tally": {
+    "swap:31": 23,
+    "addition:33": 16,
+    "removal:29": 1
+   },
+   "swapsRated": 23,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 16,
+   "nonCrossingMovesRated": 24,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  },
+  {
+   "name": "units-min2",
+   "digFloor": 30,
+   "extra": {
+    "minClues": 0,
+    "minCluesPerUnit": 2,
+    "generatorVersion": 3,
+    "maxProposals": 4000
+   },
+   "allowance": 40,
+   "minClues": 0,
+   "minPerUnit": 2,
+   "base": {
+    "clues": 31,
+    "centre": true,
+    "minUnit": 1,
+    "unitsBelow": 1,
+    "digest": "8ae509e4ed07cf7e"
+   },
+   "exact": false,
+   "search": {
+    "ratings": 40,
+    "proposals": 369,
+    "firstShallowAt": 0,
+    "shallowRatings": 40,
+    "shallowLimit": 40,
+    "capHit": "shallow"
+   },
+   "ratedCount": 40,
+   "tally": {
+    "swap:31:unitLow": 18,
+    "addition:33:unitLow": 16,
+    "swap:31": 2,
+    "removal:29:unitLow": 1,
+    "addition:33": 3
+   },
+   "swapsRated": 20,
+   "crossingSwapsRated": 0,
+   "crossingSwapsUnitLow": 0,
+   "ratedBelowFloor": 0,
+   "checkedBelowFloor": 0,
+   "additionsRated": 19,
+   "nonCrossingMovesRated": 21,
+   "centreForPair": 0,
+   "pairForCentre": 0
+  }
+ ],
+ "determinism": {
+  "direct": {
+   "exact": false,
+   "attempts": 8,
+   "score": 214,
+   "digest": "0a1c43a659e1f5b6",
+   "work": "[{\"ratings\":38,\"proposals\":32768,\"maxRatings\":1024,\"maxProposals\":32768,\"localSearches\":[{\"ratings\":26,\"proposals\":32768,\"firstShallowAt\":0,\"shallowRatings\":26,\"shallowLimit\":256,\"capHit\":\"proposals\"}]},{\"ratings\":38,\"proposals\":32768,\"maxRatings\":1024,\"maxProposals\":32768,\"localSearches\":[{\"ratings\":26,\"proposals\":32768,\"firstShallowAt\":null,\"shallowRatings\":0,\"shallowLimit\":256,\"capHit\":\"proposals\"}]},{\"ratings\":38,\"proposals\":32768,\"maxRatings\":1024,\"maxProposals\":32768,\"localSearches\":[{\"ratings\":26,\"proposals\":32768,\"firstShallowAt\":null,\"shallowRatings\":0,\"shallowLimit\":256,\"capHit\":\"proposals\"}]},{\"ratings\":38,\"proposals\":32768,\"maxRatings\":1024,\"maxProposals\":32768,\"localSearches\":[{\"ratings\":26,\"proposals\":32768,\"firstShallowAt\":null,\"shallowRatings\":0,\"shallowLimit\":256,\"capHit\":\"proposals\"}]},{\"ratings\":38,\"proposals\":32768,\"maxRatings\":1024,\"maxProposals\":32768,\"localSearches\":[{\"ratings\":26,\"proposals\":32768,\"firstShallowAt\":null,\"shallowRatings\":0,\"shallowLimit\":256,\"capHit\":\"proposals\"}]},{\"ratings\":38,\"proposals\":32768,\"maxRatings\":1024,\"maxProposals\":32768,\"localSearches\":[{\"ratings\":26,\"proposals\":32768,\"firstShallowAt\":null,\"shallowRatings\":0,\"shallowLimit\":256,\"capHit\":\"proposals\"}]},{\"ratings\":38,\"proposals\":32768,\"maxRatings\":1024,\"maxProposals\":32768,\"localSearches\":[{\"ratings\":26,\"proposals\":32768,\"firstShallowAt\":null,\"shallowRatings\":0,\"shallowLimit\":256,\"capHit\":\"proposals\"}]},{\"ratings\":38,\"proposals\":32768,\"maxRatings\":1024,\"maxProposals\":32768,\"localSearches\":[{\"ratings\":26,\"proposals\":32768,\"firstShallowAt\":0,\"shallowRatings\":26,\"shallowLimit\":256,\"capHit\":\"proposals\"}]}]"
+  },
+  "steppedSame": true,
+  "pipelineSame": true,
+  "pipeline": {
+   "exact": false,
+   "attempts": 8,
+   "score": 214,
+   "digest": "0a1c43a659e1f5b6"
+  }
+ }
+}

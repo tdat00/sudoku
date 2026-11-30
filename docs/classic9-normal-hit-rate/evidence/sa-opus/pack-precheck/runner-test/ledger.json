@@ -1,0 +1,71 @@
+{
+  "families": {
+    "T-LOCK": {
+      "used": 0.135,
+      "runs": [
+        {
+          "exit": 0,
+          "at": "2026-11-29T16:16:18+07:00",
+          "n": 1,
+          "seconds": 0.072,
+          "label": "S-AV14-opus-runner-a"
+        },
+        {
+          "exit": 1,
+          "at": "2026-11-29T16:16:18+07:00",
+          "n": 2,
+          "seconds": 0.063,
+          "label": "S-AV14-opus-runner-b"
+        }
+      ]
+    },
+    "T-FILE": {
+      "runs": [
+        {
+          "exit": 0,
+          "at": "2026-11-29T16:16:20+07:00",
+          "label": "S-AV14-opus-runner-f",
+          "seconds": 0.073,
+          "n": 1
+        }
+      ],
+      "used": 0.073
+    },
+    "T-POOL": {
+      "runs": [
+        {
+          "exit": 0,
+          "at": "2026-11-29T16:16:34+07:00",
+          "label": "S-AV14-opus-runner-p",
+          "seconds": 0.066,
+          "n": 1
+        }
+      ],
+      "used": 0.066
+    },
+    "T-POOL-merge": {
+      "runs": [
+        {
+          "n": 1,
+          "exit": 0,
+          "label": "S-AV14-opus-runner-pm",
+          "at": "2026-11-29T16:16:35+07:00",
+          "seconds": 0.065
+        }
+      ],
+      "used": 0.065
+    },
+    "T-BAD": {
+      "runs": [
+        {
+          "label": "S-AV14-opus-runner-bad",
+          "exit": 3,
+          "at": "2026-11-29T16:16:35+07:00",
+          "seconds": 0.067,
+          "n": 1
+        }
+      ],
+      "used": 0.067
+    }
+  }
+}

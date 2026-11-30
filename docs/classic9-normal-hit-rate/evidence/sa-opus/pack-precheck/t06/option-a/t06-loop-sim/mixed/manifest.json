@@ -1,0 +1,136 @@
+{
+  "schema": "c9n-manifest-1",
+  "commandCeilingSeconds": 540,
+  "pools": {},
+  "approval": {
+    "status": "approved",
+    "owner": "tdat00",
+    "messageId": "sim",
+    "approvedAt": "2026-11-30T03:00:00.000Z"
+  },
+  "families": [
+    {
+      "id": "MANUAL-T06",
+      "task": "sim",
+      "what": "sim",
+      "locked": true,
+      "cwd": ".",
+      "pool": null,
+      "invocations": [
+        {
+          "label": "C9N-T06-extra-regions-diagonalX-easy",
+          "exitCodes": [
+            0,
+            1
+          ],
+          "referenceSeconds": 1,
+          "reference": "sim",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/markers/C9N-T06-extra-regions-diagonalX-easy.txt",
+            "--copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/fixtures/C9N-T06-extra-regions-diagonalX-easy.json",
+            "--results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/res/C9N-T06-extra-regions-diagonalX-easy.json"
+          ]
+        },
+        {
+          "label": "C9N-T06-jigsaw-expert",
+          "exitCodes": [
+            0,
+            1
+          ],
+          "referenceSeconds": 1,
+          "reference": "sim",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/markers/C9N-T06-jigsaw-expert.txt",
+            "--copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/fixtures/C9N-T06-jigsaw-expert.json",
+            "--results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/res/C9N-T06-jigsaw-expert.json"
+          ]
+        },
+        {
+          "label": "C9N-T06-wordoku-normal",
+          "exitCodes": [
+            0,
+            1
+          ],
+          "referenceSeconds": 1,
+          "reference": "sim",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/markers/C9N-T06-wordoku-normal.txt",
+            "--copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/fixtures/C9N-T06-wordoku-normal.json",
+            "--results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/res/C9N-T06-wordoku-normal.json"
+          ]
+        },
+        {
+          "label": "C9N-T06-variants-diagonalX-easy",
+          "exitCodes": [
+            0,
+            1
+          ],
+          "referenceSeconds": 1,
+          "reference": "sim",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/markers/C9N-T06-variants-diagonalX-easy.txt",
+            "--copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/fixtures/C9N-T06-variants-diagonalX-easy.json",
+            "--results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/res/C9N-T06-variants-diagonalX-easy.json"
+          ]
+        },
+        {
+          "label": "C9N-T06-variants-jigsaw9-expert",
+          "exitCodes": [
+            0,
+            1
+          ],
+          "referenceSeconds": 1,
+          "reference": "sim",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/markers/C9N-T06-variants-jigsaw9-expert.txt",
+            "--copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/fixtures/C9N-T06-variants-jigsaw9-expert.json",
+            "--results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/res/C9N-T06-variants-jigsaw9-expert.json"
+          ]
+        },
+        {
+          "label": "C9N-T06-variants-wordoku-normal",
+          "exitCodes": [
+            0,
+            1
+          ],
+          "referenceSeconds": 1,
+          "reference": "sim",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/markers/C9N-T06-variants-wordoku-normal.txt",
+            "--copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/fixtures/C9N-T06-variants-wordoku-normal.json",
+            "--results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/res/C9N-T06-variants-wordoku-normal.json"
+          ]
+        },
+        {
+          "label": "C9N-T06-wordoku-refusal",
+          "exitCodes": [
+            0,
+            1
+          ],
+          "referenceSeconds": 1,
+          "reference": "sim",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/markers/C9N-T06-wordoku-refusal.txt",
+            "--copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/fixtures/C9N-T06-wordoku-refusal.json",
+            "--results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/mixed/res/C9N-T06-wordoku-refusal.json"
+          ]
+        }
+      ],
+      "aggregateBoundSeconds": 210
+    }
+  ]
+}

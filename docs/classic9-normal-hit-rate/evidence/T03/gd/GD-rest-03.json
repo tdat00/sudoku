@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "app": "generator",
+  "node": "v26.13.0",
+  "sourceHash": "f75704a5bbabc468a040213b287a955f8b162d51fdd66bd7581a14dda1405514",
+  "timeFactor": 2,
+  "selection": {"set":"suites","suites":["difficulty"],"filter":"difficulty > difficulty: spec on other boards, and difficultySupport >","exact":null,"count":4},
+  "complete": true,
+  "sourceStable": true,
+  "wallMs": 220.9,
+  "results": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "bailed": false,
+    "ms": 11.6,
+    "tests": [
+      {"suite":"difficulty","name":"keeps the bands on every board and scales only the clue range by cellCount / 81","fullName":"difficulty > difficulty: spec on other boards, and difficultySupport > keeps the bands on every board and scales only the clue range by cellCount / 81","status":"pass","ms":3.033,"reason":"","error":null,"ordinal":12},
+      {"suite":"difficulty","name":"throws for a level the variant does not support","fullName":"difficulty > difficulty: spec on other boards, and difficultySupport > throws for a level the variant does not support","status":"pass","ms":0.76,"reason":"","error":null,"ordinal":13},
+      {"suite":"difficulty","name":"isSupported follows the variant definition; unknown variants support every level","fullName":"difficulty > difficulty: spec on other boards, and difficultySupport > isSupported follows the variant definition; unknown variants support every level","status":"pass","ms":5.587,"reason":"","error":null,"ordinal":14},
+      {"suite":"difficulty","name":"offers in every variant exactly the levels the qualification published (docs/difficulty-rating/qualification.md)","fullName":"difficulty > difficulty: spec on other boards, and difficultySupport > offers in every variant exactly the levels the qualification published (docs/difficulty-rating/qualification.md)","status":"pass","ms":1.622,"reason":"","error":null,"ordinal":15}
+    ],
+    "suites": [
+      {"name":"difficulty","total":4,"passed":4,"failed":0,"skipped":0,"ms":11.462}
+    ],
+    "benches": []
+  },
+  "registrationErrors": [],
+  "argv": ["--suite=difficulty","--filter=difficulty > difficulty: spec on other boards, and difficultySupport >","--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-03.json"],
+  "machine": {"platform":"win32","arch":"x64","cpu":"AMD EPYC 7763 64-Core Processor","cores":16,"memoryGiB":64}
+}

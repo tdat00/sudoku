@@ -1,0 +1,7 @@
+SIM-GD-1: pass (8 tests)
+SIM-GD-2: numerical (8 tests)
+  timing difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal > is generated well inside the budget of design.md section 9.1 (median time) :: expected 326 to be < 300
+SIM-MAN-1: pass (8 tests)
+SIM-MAN-2: pass (8 tests)
+SIM-VAR-1: pass (8 tests)
+not passed: 1

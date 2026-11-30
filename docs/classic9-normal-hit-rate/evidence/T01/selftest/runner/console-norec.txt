@@ -1,0 +1,3 @@
+=== NR 1/1 norec-1 (bound 30 s; remainder 30.0 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/norec-1.txt --sleep=300 --exit=0 --tag=norec-1
+fake-child norec-1: sleeping 300 ms, then exit 0
+STOP norec-1 is unknown (no receipt line from the helper); charged 0.429 s

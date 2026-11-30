@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "fileOnly": true,
+    "command": [
+      "node",
+      "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\draft-check.cjs"
+    ],
+    "head": "ff78fc07177577cac2e91f27c0ca0f585b61cbfa",
+    "reportHash": "1bc4b93b1e805722a40132b5422cf7e50e8467e02363bbc3bd025f9ecf3cf14a",
+    "planHash": "bb7443775fc168041c7b58a150f3ccecff45dbfd45330513a390416833eaee7e"
+  },
+  "gp": {
+    "changedOfferedKeys": [
+      "butterfly/normal",
+      "classic6/hard",
+      "classic9/easy",
+      "classic9/expert",
+      "classic9/normal",
+      "flower/normal"
+    ],
+    "selectedCount": 7,
+    "cells": [
+      {
+        "key": "butterfly/normal",
+        "targetMs": 3000
+      },
+      {
+        "key": "classic6/hard",
+        "targetMs": 350
+      },
+      {
+        "key": "classic9/easy",
+        "targetMs": 2342
+      },
+      {
+        "key": "classic9/expert",
+        "targetMs": 1323
+      },
+      {
+        "key": "classic9/normal",
+        "targetMs": 2627
+      },
+      {
+        "key": "diagonalX/normal",
+        "targetMs": 200
+      },
+      {
+        "key": "flower/normal",
+        "targetMs": 8000
+      }
+    ],
+    "indicativeSerial40": [
+      {
+        "cell": "diagonalX-normal",
+        "n": 40,
+        "baselineP95Ms": 166,
+        "candidateP95Ms": 178
+      },
+      {
+        "cell": "classic9-normal",
+        "n": 40,
+        "baselineP95Ms": 865,
+        "candidateP95Ms": 986
+      },
+      {
+        "cell": "classic6-hard",
+        "n": 40,
+        "baselineP95Ms": 268,
+        "candidateP95Ms": 268
+      }
+    ],
+    "note": "The six offered changed hash cells plus diagonalX Normal form a targeted subset, not all GP coverage"
+  },
+  "wires": {
+    "budgetMs": 120000,
+    "baseline": [
+      {
+        "id": "G09",
+        "differences": 0
+      },
+      {
+        "id": "G10",
+        "differences": 0
+      },
+      {
+        "id": "G11",
+        "differences": 0
+      },
+      {
+        "id": "G12",
+        "differences": 0
+      },
+      {
+        "id": "G13",
+        "differences": 0
+      }
+    ],
+    "candidate": [
+      {
+        "id": "G09",
+        "differences": 9
+      },
+      {
+        "id": "G10",
+        "differences": 0
+      },
+      {
+        "id": "G11",
+        "differences": 0
+      },
+      {
+        "id": "G12",
+        "differences": 0
+      },
+      {
+        "id": "G13",
+        "differences": 0
+      }
+    ],
+    "g09PathsMatchIndependentRun": true
+  },
+  "qualificationReferenceShape": {
+    "opusN": 40,
+    "astraN": 40,
+    "opusHasGivens": false,
+    "opusHasWork": false,
+    "astraHasGivens": true,
+    "astraHasWork": true
+  },
+  "testInventory": {
+    "manualSuites": [
+      "difficulty.test.js",
+      "extra-regions.test.js",
+      "greater-than.test.js",
+      "jigsaw.test.js",
+      "killer.test.js",
+      "perf.test.js",
+      "variants.test.js",
+      "wordoku.test.js"
+    ],
+    "multigridQuickExists": true,
+    "multiGridManualExists": false
+  },
+  "draftFlags": {
+    "reportPromisesBothQuickSets": true,
+    "planMakesPlayerQuickConditional": true,
+    "reportPermitsImplementationAfterOnlyScopeAnswer": true,
+    "planRequiresBothAnswersBeforeImplementation": true,
+    "newDecisionRowsCiteBaseCommit": 10
+  }
+}

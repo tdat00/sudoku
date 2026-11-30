@@ -1,0 +1,5 @@
+GD-T03 1 SIM-GD-1 runner=0 gate=0 HEAVY SIM-GD-1: pass (8 tests)
+GD-T03 2 SIM-GD-2 runner=0 gate=10 HEAVY SIM-GD-2: numerical failures only (timing 1)
+MANUAL-T03 1 SIM-MAN-1 runner=0 gate=0 HEAVY SIM-MAN-1: pass (8 tests)
+MANUAL-T03 2 SIM-MAN-2 runner=0 gate=0 HEAVY SIM-MAN-2: pass (8 tests)
+VARIANTS-T03 1 SIM-VAR-1 runner=0 gate=0 HEAVY SIM-VAR-1: pass (8 tests)

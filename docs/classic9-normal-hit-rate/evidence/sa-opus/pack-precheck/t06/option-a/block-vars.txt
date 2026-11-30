@@ -1,0 +1,4 @@
+ok   T06-option-a.md:133 (step 10)
+ok   T06-option-a.md:168 (step 11)
+ok   T06-option-a.md:213 (step 12)
+BLOCKS 3 parsed; 0 problem(s) (INIT: no error setting and location at the start; FREE: a variable read but not assigned)

@@ -1,0 +1,110 @@
+== the tree as it is (1d32d05c), the tree's page
+support: classic4 1, classic6 2, classic9 7, mega12 8, mega16 7, diagonalX 6, hyper 6, jigsaw9 7, killer 3, greaterThan 7, samurai 6, sohei 7, butterfly 7, flower 5, wordoku 6; cells 85
+ok   difficulty:114 classic4 support known and in ladder order
+ok   difficulty:114 classic6 support known and in ladder order
+ok   difficulty:114 classic9 support known and in ladder order
+ok   difficulty:114 mega12 support known and in ladder order
+ok   difficulty:114 mega16 support known and in ladder order
+ok   difficulty:114 diagonalX support known and in ladder order
+ok   difficulty:114 hyper support known and in ladder order
+ok   difficulty:114 jigsaw9 support known and in ladder order
+ok   difficulty:114 killer support known and in ladder order
+ok   difficulty:114 greaterThan support known and in ladder order
+ok   difficulty:114 samurai support known and in ladder order
+ok   difficulty:114 sohei support known and in ladder order
+ok   difficulty:114 butterfly support known and in ladder order
+ok   difficulty:114 flower support known and in ladder order
+ok   difficulty:114 wordoku support known and in ladder order
+ok   difficulty:300 the page has one row per variant and level: 135 rows, 15 x 9 expected (docs/difficulty-rating/qualification.md)
+ok   difficulty:300 every variant offers exactly the levels the page publishes
+ok   difficulty:540 greaterThan floors of its offered levels
+ok   difficulty:540 diagonalX floors of its offered levels
+ok   difficulty:540 hyper floors of its offered levels
+ok   difficulty:540 jigsaw9 floors of its offered levels
+ok   variants CV0 classic4 definition and specs of its offered levels
+ok   variants CV0 classic6 definition and specs of its offered levels
+ok   variants CV0 classic9 definition and specs of its offered levels
+ok   variants CV0 mega12 definition and specs of its offered levels
+ok   variants CV0 mega16 definition and specs of its offered levels
+ok   variants CV0 diagonalX definition and specs of its offered levels
+ok   variants CV0 hyper definition and specs of its offered levels
+ok   variants CV0 jigsaw9 definition and specs of its offered levels
+ok   variants CV0 killer definition and specs of its offered levels
+ok   variants CV0 greaterThan definition and specs of its offered levels
+ok   variants CV0 samurai definition and specs of its offered levels
+ok   variants CV0 sohei definition and specs of its offered levels
+ok   variants CV0 butterfly definition and specs of its offered levels
+ok   variants CV0 flower definition and specs of its offered levels
+ok   variants CV0 wordoku definition and specs of its offered levels
+ok   variants CV7 the level names of every offered level in both locale packs
+ok   perf:51 every cell of the table is offered and every offered column has a cell
+ok   jigsaw:219 support equals PUBLISHED and the other levels are refused: refused ["expert","hell1"]
+ok   wordoku:497/506 support equals PUBLISHED; the refusal test expects the refused levels: refused ["normal","hell1","hell2"], the test expects ["normal","hell1","hell2"]
+     wordoku refusal title: refuses every level that the final qualification does not offer: normal, hell1 and hell2
+ok   extra-regions:273 diagonalX support equals PUBLISHED and the other levels are refused: refused ["easy","expert","hell1"]
+ok   extra-regions:273 hyper support equals PUBLISHED and the other levels are refused: refused ["easy","expert","hell1"]
+ok   extra-regions:273 the test reads the list of its board: one list for both boards
+ok   killer:987 support equals PUBLISHED and the other levels are refused: refused ["hard","expert","master","nightmare","hell1","hell2"]
+ok   greater-than:803/827 support equals PUBLISHED and the other levels are refused: refused ["nightmare","hell1"]
+MANUAL STATIC 45 checks, 0 failed
+exit=0 seconds=0.2
+OVERLAY 14 files in docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\ov-static
+== the T06 edits in memory (55 edits, G2 included), the expected page qualification-expected.md
+support: classic4 1, classic6 2, classic9 7, mega12 8, mega16 7, diagonalX 7, hyper 6, jigsaw9 8, killer 3, greaterThan 7, samurai 6, sohei 7, butterfly 7, flower 5, wordoku 7; cells 88
+ok   difficulty:114 classic4 support known and in ladder order
+ok   difficulty:114 classic6 support known and in ladder order
+ok   difficulty:114 classic9 support known and in ladder order
+ok   difficulty:114 mega12 support known and in ladder order
+ok   difficulty:114 mega16 support known and in ladder order
+ok   difficulty:114 diagonalX support known and in ladder order
+ok   difficulty:114 hyper support known and in ladder order
+ok   difficulty:114 jigsaw9 support known and in ladder order
+ok   difficulty:114 killer support known and in ladder order
+ok   difficulty:114 greaterThan support known and in ladder order
+ok   difficulty:114 samurai support known and in ladder order
+ok   difficulty:114 sohei support known and in ladder order
+ok   difficulty:114 butterfly support known and in ladder order
+ok   difficulty:114 flower support known and in ladder order
+ok   difficulty:114 wordoku support known and in ladder order
+ok   difficulty:300 the page has one row per variant and level: 135 rows, 15 x 9 expected (docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\qualification-expected.md)
+ok   difficulty:300 every variant offers exactly the levels the page publishes
+ok   difficulty:540 greaterThan floors of its offered levels
+ok   difficulty:540 diagonalX floors of its offered levels
+ok   difficulty:540 hyper floors of its offered levels
+ok   difficulty:540 jigsaw9 floors of its offered levels
+ok   variants CV0 classic4 definition and specs of its offered levels
+ok   variants CV0 classic6 definition and specs of its offered levels
+ok   variants CV0 classic9 definition and specs of its offered levels
+ok   variants CV0 mega12 definition and specs of its offered levels
+ok   variants CV0 mega16 definition and specs of its offered levels
+ok   variants CV0 diagonalX definition and specs of its offered levels
+ok   variants CV0 hyper definition and specs of its offered levels
+ok   variants CV0 jigsaw9 definition and specs of its offered levels
+ok   variants CV0 killer definition and specs of its offered levels
+ok   variants CV0 greaterThan definition and specs of its offered levels
+ok   variants CV0 samurai definition and specs of its offered levels
+ok   variants CV0 sohei definition and specs of its offered levels
+ok   variants CV0 butterfly definition and specs of its offered levels
+ok   variants CV0 flower definition and specs of its offered levels
+ok   variants CV0 wordoku definition and specs of its offered levels
+ok   variants CV7 the level names of every offered level in both locale packs
+ok   perf:51 every cell of the table is offered and every offered column has a cell
+ok   jigsaw:219 support equals PUBLISHED and the other levels are refused: refused ["hell1"]
+ok   wordoku:497/506 support equals PUBLISHED; the refusal test expects the refused levels: refused ["hell1","hell2"], the test expects ["hell1","hell2"]
+     wordoku refusal title: refuses every level that the final qualification does not offer: hell1 and hell2
+ok   extra-regions:273 diagonalX support equals PUBLISHED[id] and the other levels are refused: refused ["expert","hell1"]
+ok   extra-regions:273 hyper support equals PUBLISHED[id] and the other levels are refused: refused ["easy","expert","hell1"]
+ok   extra-regions:273 the test reads the list of its board
+ok   killer:987 support equals PUBLISHED and the other levels are refused: refused ["hard","expert","master","nightmare","hell1","hell2"]
+ok   greater-than:803/827 support equals PUBLISHED and the other levels are refused: refused ["nightmare","hell1"]
+MANUAL STATIC 45 checks, 0 failed
+exit=0 seconds=0.2
+== red check: the T06 edits without G2 (54 edits), the expected page
+OVERLAY 14 files in docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\ov-static-nog2
+support: classic4 1, classic6 2, classic9 7, mega12 8, mega16 7, diagonalX 7, hyper 6, jigsaw9 8, killer 3, greaterThan 7, samurai 6, sohei 7, butterfly 7, flower 5, wordoku 7; cells 88
+ok   difficulty:114 wordoku support known and in ladder order
+ok   variants CV0 wordoku definition and specs of its offered levels
+FAIL wordoku:497/506 support equals PUBLISHED; the refusal test expects the refused levels: refused ["hell1","hell2"], the test expects ["normal","hell1","hell2"]
+     wordoku refusal title: refuses every level that the final qualification does not offer: normal, hell1 and hell2
+MANUAL STATIC 45 checks, 1 failed
+exit=1

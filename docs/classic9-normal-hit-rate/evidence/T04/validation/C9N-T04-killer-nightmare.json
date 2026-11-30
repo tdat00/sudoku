@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 79,
+ "label": "C9N-T04-killer-nightmare",
+ "cell": "killer/nightmare",
+ "shard": "docs/classic9-normal-hit-rate/evidence/T04/cells/killer-nightmare.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "6ecac0da89dfd593",
+ "summary": {
+  "n": 21,
+  "hits": 17,
+  "rate": 0.8095238095238095,
+  "p50": 5816.4676,
+  "p95": 26643.9363,
+  "max": 57943.7735,
+  "verdict": "hidden",
+  "stopped": "time",
+  "errors": 0,
+  "approximate": 4,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

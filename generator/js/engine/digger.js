@@ -408,6 +408,37 @@
     return ok;
   }
 
+  // Would the candidate of a swap (the cells of `removed` cleared, those of `added` shown) keep at least
+  // `minClues` clues and at least `minPerUnit` clues in every unit of the model? Every unit is checked, not
+  // only the ones the swap touches: a state may hold a unit below the minimum already (Killer digs without
+  // one), and such a swap is not made. No group to show (`added` null) is a no. `unitClues` (the clues per
+  // unit of the state the swap starts from) is left unchanged.
+  function swapKeepsFloors(model, unitClues, clues, removed, added, minClues, minPerUnit) {
+    if (added === null || clues - removed.length + added.length < minClues) return false;
+    if (minPerUnit <= 0) return true;
+    let i;
+    let j;
+    for (i = 0; i < removed.length; i++) {
+      const us = model.cellUnits[removed[i]];
+      for (j = 0; j < us.length; j++) unitClues[us[j]]--;
+    }
+    for (i = 0; i < added.length; i++) {
+      const us = model.cellUnits[added[i]];
+      for (j = 0; j < us.length; j++) unitClues[us[j]]++;
+    }
+    let ok = true;
+    for (i = 0; i < unitClues.length && ok; i++) if (unitClues[i] < minPerUnit) ok = false;
+    for (i = 0; i < removed.length; i++) {
+      const us = model.cellUnits[removed[i]];
+      for (j = 0; j < us.length; j++) unitClues[us[j]]++;
+    }
+    for (i = 0; i < added.length; i++) {
+      const us = model.cellUnits[added[i]];
+      for (j = 0; j < us.length; j++) unitClues[us[j]]--;
+    }
+    return ok;
+  }
+
   // Instrumentation of the dig loops. `NO_TRACE` is what a quiet emitter gets: every method does nothing, so
   // the loops call it unconditionally and pay one empty call per group.
   const NO_TRACE = {
@@ -1651,7 +1682,11 @@
   // better than the state the search is in: a lower `qualityOf` (0 exact, 0.5 shallow, else the distance of
   // the level), then the nearer score to the finite target of the search, or the higher score without one; an
   // equal pair is not followed. The target is the one of the candidate the search continues (`ctx.target`),
-  // never a draw of the search stream. The clue floor and the unit minimum of the level are kept. Where the
+  // never a draw of the search stream. A removal that alone would leave fewer clues than the floor of the
+  // level (`minClues`) or a unit below its minimum (`minCluesPerUnit`) is not made; drawn as part of a swap,
+  // it still shows its group, and the swap is made only when the candidate it gives keeps the floor and the
+  // minimum in every unit of the model (generator version 3, S-AV14; a state may hold a unit below the
+  // minimum already, as Killer's do, and then no such swap is made). Other moves keep their checks. Where the
   // signs were dug to a minimal set (Greater-Than) no clue is added, so the signs stay minimal. A candidate
   // that comes up again is judged from a memo, not checked or rated twice (it still counts as a proposal).
   // Every unique, completely rated candidate is offered to the keeper before the search decides whether it
@@ -1799,12 +1834,19 @@
       } else {
         const kind = rng.next();
         const full = groups.filter(function (g) { return isFull(g, cand); });
+        // A removal that alone would leave fewer clues than the floor, or a unit below its minimum, is
+        // not made; drawn as a swap, it still shows its group and the swap is judged on the candidate it
+        // gives, before the memo, the uniqueness check and the rating.
+        let netCheck = false;
         if (kind < 0.9 && full.length > 0) {
           removed = full[rng.int(full.length)];
           if (clues - removed.length < ctx.minClues ||
               (ctx.minCluesPerUnit > 0 && !unitsStayFilled(model, unitClues, removed, ctx.minCluesPerUnit))) {
-            stats.skipped++;
-            continue;
+            if (!(additions && kind >= 0.45)) {
+              stats.skipped++;
+              continue;
+            }
+            netCheck = true;
           }
           for (let i = 0; i < removed.length; i++) cand[removed[i]] = 0;
         }
@@ -1814,6 +1856,11 @@
             added = empty[rng.int(empty.length)];
             for (let i = 0; i < added.length; i++) cand[added[i]] = solution[added[i]];
           }
+        }
+        if (netCheck &&
+            !swapKeepsFloors(model, unitClues, clues, removed, added, ctx.minClues, ctx.minCluesPerUnit)) {
+          stats.skipped++;
+          continue;
         }
         if (removed === null && added === null) {
           stats.skipped++;

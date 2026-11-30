@@ -1,0 +1,62 @@
+{
+ "schema": 1,
+ "app": "generator",
+ "timeFactor": 2,
+ "selection": {
+  "set": "suites",
+  "suites": [
+   "extra-regions"
+  ],
+  "filter": "> diagonalX easy: 20 puzzles >",
+  "exact": null,
+  "count": 3
+ },
+ "complete": true,
+ "sourceStable": true,
+ "registrationErrors": [],
+ "results": {
+  "total": 3,
+  "passed": 2,
+  "failed": 1,
+  "skipped": 0,
+  "bailed": false,
+  "ms": 1,
+  "tests": [
+   {
+    "suite": "extra-regions",
+    "name": "I1: exactly one solution; I2: givens are part of the solution; I3: it obeys every rule",
+    "fullName": "extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > diagonalX easy: 20 puzzles > I1: exactly one solution; I2: givens are part of the solution; I3: it obeys every rule",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 55
+   },
+   {
+    "suite": "extra-regions",
+    "name": "I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: the clue count respects the spec",
+    "fullName": "extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > diagonalX easy: 20 puzzles > I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: the clue count respects the spec",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 56
+   },
+   {
+    "suite": "extra-regions",
+    "name": "CV6: p95 of the generation time is within the design.md 9.1 budget of 200 ms",
+    "fullName": "extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > diagonalX easy: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 200 ms",
+    "status": "fail",
+    "ms": 1,
+    "reason": "",
+    "error": {
+     "name": "AssertionError",
+     "message": "expected 812.4 to be < 400"
+    },
+    "ordinal": 57
+   }
+  ],
+  "suites": [],
+  "benches": []
+ }
+}

@@ -218,13 +218,17 @@ dưới). Các mức cao nhất
 về kèm thông báo thay vì báo lỗi (chỉ đề có lời giải logic trọn vẹn mới được trả về). `SG.pipeline.runSteps` là
 cùng thuật toán đó dưới dạng generator, nhường quyền ở những ranh giới tự nhiên (là cái worker và chế độ luồng
 chính chạy), còn `SG.pipeline.toWire` / `fromWire` chuyển kết quả qua `postMessage`. Mọi kết quả đều mang `generatorVersion`, phiên bản
-của thuật toán tìm kiếm đã tạo ra nó (`SG.pipeline.GENERATOR_VERSION`, là 2 kể từ improve-generating-v5 T18a; đó là giá trị
-duy nhất của `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`), và `timed`, là false trừ khi kết quả được trả về khi hết thời gian. Phiên bản 2
+của thuật toán tìm kiếm đã tạo ra nó (`SG.pipeline.GENERATOR_VERSION`, là 3 kể từ classic9-normal-hit-rate T02b, trước đó
+là 2 kể từ improve-generating-v5 T18a; đó là giá trị duy nhất của `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`), và
+`timed`, là false trừ khi kết quả được trả về khi hết thời gian. Từ phiên bản 2, bộ đào đề
 từ chối một lần bỏ ô có giới hạn là quá khó ngay khi điểm của nó chắc chắn chạm cận
 trên của dải (B1). Nó cũng giới hạn việc tìm lưới đầy đủ sau 50 lần khởi động lại (lịch Luby dưới một trần tổng;
 kết quả `fullGrid.workLimit` nghĩa là chưa biết): khi đó bộ đào đề thử thêm hai lưới nữa (`fullGrid.retry`) và bỏ
 qua lần thử (`fullGrid.skipped`) khi cả ba đều kết thúc như vậy; một yêu cầu mà mọi lần thử đều bị bỏ qua sẽ thất
-bại với `fullGrid.workLimit`. `result.exact` là một giá trị
+bại với `fullGrid.workLimit`. Phiên bản 3 còn đánh giá một lần đổi chỗ của tìm kiếm cục bộ mà riêng phần bỏ số đã làm
+số cho sẵn ít hơn sàn của mức, hay làm một đơn vị thấp hơn mức tối thiểu của nó, trên chính đề mà lần đổi chỗ tạo ra:
+lần đổi chỗ được thực hiện khi đề đó giữ được sàn và mức tối thiểu của mọi đơn vị (trước đây nó bị bỏ qua, nên một đề
+đã đào tới sàn chỉ có thể thêm số cho sẵn; S-AV14). `result.exact` là một giá trị
 boolean, kết luận của bộ đào cho đề được trả về và cũng là `exact` của sự kiện `done`: đề có lời giải logic trọn
 vẹn, mức độ đúng bằng mức yêu cầu **và** cần một kỹ thuật thuộc tầng của mức đó (`SG.difficulty.requiredOf`; mức
 rất dễ không đòi gì). Nó đi qua wire như một cờ
@@ -354,8 +358,8 @@ Các con số của ví dụ là những con số của các bài kiểm thử. 
 có 28 vị trí và 29 bước khi hiện từng thay đổi; chế độ xem gọn của nó có 7 bước với điểm 0, 23, 44, 47, 593, 925 và
 925, và bước 47 → 593 (×12,6) là một bước tăng vọt do số cho sẵn ở R2C4 gây ra (bỏ riêng nó cho 593 điểm; lần bỏ còn
 lại của nước đi, R8C6, bỏ riêng cho 47), được đánh khung. Một đề Sudoku Cổ điển 9×9 mức *dễ* với seed 3 phát lại
-trong 7 bước (26 bước khi hiện từng thay đổi): lời giải đầy đủ, ba bước xóa ngẫu nhiên (điểm 15, 26 và 44), hai
-bước đào có định hướng (46 và 100) và đề hoàn chỉnh với 34 số cho sẵn.
+trong 8 bước (28 bước khi hiện từng thay đổi): lời giải đầy đủ, ba bước xóa ngẫu nhiên (điểm 17, 28 và 44), một
+bước đào có định hướng (46), hai bước tìm kiếm cục bộ điều chỉnh đề (47 và 104) và đề hoàn chỉnh với 34 số cho sẵn.
 
 **Chuẩn bị.** Trang yêu cầu bản phân tích sau khi đề đã hiện trên màn hình, qua `SG.player.createPreparation()` (một
 bộ điều khiển không có DOM: `start(result)`, `press()`, `unavailable(result)`, `cancel()`, `state()`; các trạng thái
@@ -1050,7 +1054,7 @@ chúng cho các lần từ chối có giới hạn; Trình chơi không truyền
 Mọi thứ chạy trong Node 18+ mà không cần cài đặt gì (không dùng gói npm nào):
 
 ```bash
-node tests/node-runner.js                          # bộ nhanh (55 suite, 4.948 bài), chạy nguyên bộ hoặc theo các đợt rời nhau
+node tests/node-runner.js                          # bộ nhanh (55 suite, 4.953 bài), chạy nguyên bộ hoặc theo các đợt rời nhau
 node tests/node-runner.js --manual                 # chỉ các suite nặng ở tests/manual (8 suite)
 node tests/node-runner.js --all                    # nhanh + thủ công (63 suite)
 node tests/node-runner.js --suite=killer,variants  # chỉ các suite này, nhanh hay thủ công (tên tệp bỏ .test.js)
@@ -1061,7 +1065,7 @@ node tests/node-runner.js --suite=help --results=<tệp.json>    # chạy, và g
 node tests/node-runner.js --bail                   # dừng ở lỗi đầu tiên
 ```
 
-**Hai nhóm suite, để việc phát triển luôn nhanh.** **Bộ nhanh** là thứ chạy mặc định: 55 suite, 4.948 bài —
+**Hai nhóm suite, để việc phát triển luôn nhanh.** **Bộ nhanh** là thứ chạy mặc định: 55 suite, 4.953 bài —
 37 suite ở `tests/suites/` và 18 suite ở `../core/tests/suites/` mà trình chơi cũng chạy (bộ máy giải,
 bậc thang kỹ thuật, định dạng trao đổi, hiển thị bàn cờ, bản thân harness). Trong đó có `smoke.test.js`: tạo một đề cho mỗi biến thể, kiểm tra
 tính duy nhất, mức độ, tính tất định và một mẫu các mã băm hồi quy. `tests/manual/` chứa 8 suite **nặng** —
@@ -1117,7 +1121,7 @@ giải, pipeline cùng các sự kiện của nó, worker và client của nó, 
 (chạy không cần DOM). `tests/suites/help.test.js` còn đối chiếu các hướng dẫn với mã nguồn: bảng biến thể và tham
 số URL của hướng dẫn sử dụng; tên các script, lệnh và cờ, các tên `SG.…` và hai ví dụ chạy được của bản tiếng Anh
 của hướng dẫn này; và liên kết của cả bốn hướng dẫn. Ở đầu nhánh hiện tại của kho
-mã này, bộ chạy đếm 63 suite, trong đó 55 suite nhanh (4.948 bài), tất cả đều xanh; số liệu của dự án gộp ở lần rà soát cuối (trước
+mã này, bộ chạy đếm 63 suite, trong đó 55 suite nhanh (4.953 bài), tất cả đều xanh; số liệu của dự án gộp ở lần rà soát cuối (trước
 khi tách) nằm trong [docs/qa/final-review-v1.md](docs/qa/final-review-v1.md).
 
 **Chọn chính xác, bản kiểm kê và kết quả.** `--filter` giữ nguyên nghĩa (một đoạn của tên đầy đủ
@@ -1214,8 +1218,12 @@ trên `main`), bảy kiểm tra p95 CV6 thủ công đã thất bại so với g
 chúng được lấy mục tiêu đó làm ngân sách (giữ lại → mục tiêu, ms): Killer Normal 700 → 5.425; Jigsaw 9 Easy 350 →
 1.905 và Nightmare 5.000 → 10.000; Greater-Than Normal 700 → 10.000; Wordoku Easy 250 → 2.921; `extra-regions`, một
 bảng chung cho hai bàn (lấy giá trị lớn hơn của hàng Diagonal X và Hyper), Normal 200 → 1.573 và Nightmare 3.000 →
-10.000. Còn bảy giá trị gốc giữ lại (ms, trước khi nhân hệ số) khác mục tiêu §9.1 của một mức được cung cấp: Jigsaw 9
-Hell 2 5.000 → 10.000 (CV6 thủ công); trung vị (không phải p95) classic9 của `difficulty.test.js` Easy 150 → 2.342,
+10.000. Ngày 2026-11-30 (quyết định Q-c9n-pub-3 của chủ dự án, sau lần chạy thủ công `MANUAL-T06` của
+classic9-normal-hit-rate), hai kiểm tra p95 CV6 thủ công của các mức mà classic9-normal-hit-rate cung cấp, đã thất bại
+so với giá trị giữ lại nhưng vẫn nằm trong mục tiêu §9.1, cũng được lấy mục tiêu đó làm ngân sách: Diagonal X Easy
+200 → 2.185 (`extra-regions`, một bảng chung cho hai bàn; Hyper không có mức Easy) và Wordoku Normal 250 → 2.921.
+Còn bảy giá trị gốc giữ lại (ms, trước khi nhân hệ số) khác mục tiêu §9.1 của một mức được cung cấp: Jigsaw 9 Hell 2
+5.000 → 10.000 (CV6 thủ công); trung vị (không phải p95) classic9 của `difficulty.test.js` Easy 150 → 2.342,
 Normal 150 → 2.627, Expert 600 → 1.323 và Nightmare 2.500 → 8.377; chỉ ở lần chạy sâu, không phải suite thủ công, p95
 của 20 seed trong nhánh `SG_DEEP` của `mega.test.js`, mega12 Nightmare 3.000 → 18.842 và mega16 Nightmare 10.000 →
 30.000 (bộ kiểm thử nhanh và CI không chạy chúng). Một kiểm tra thất bại là một kết quả số thất bại phải báo cáo (một
@@ -1460,7 +1468,8 @@ bài kiểm tra, hay coi là đã đạt. Bản thân các ngân sách do
   [docs/difficulty-v3/performance-v3.md](docs/difficulty-v3/performance-v3.md); các ví dụ `perf.js` có sẵn ở trên vẫn
   là lệnh hợp lệ, nhưng stdout của chúng không phải nguồn của chiến dịch đó. Sáu ô mà improve-generating-v5 cung cấp
   lại (So sánh trung bình và chuyên gia, Ghép hình ác mộng, Quái vật 16×16 ác mộng, Samurai địa ngục 2, Sohei ác
-  mộng) lấy mục tiêu theo quy tắc của `generator/design.md` §9.1 và chưa có số đo GP.
+  mộng) lấy mục tiêu theo quy tắc của `generator/design.md` §9.1 và chưa có số đo GP. Hai ô mà
+  classic9-normal-hit-rate cung cấp (Đường chéo (X) dễ, Chữ (Wordoku) trung bình) cũng vậy.
 - **Các lần chạy thống kê sâu** trong các suite mega, multigrid và variants mặc định tắt; bật bằng biến môi
   trường `SG_DEEP=1` (`SG_DEEP=1 node tests/node-runner.js --suite=mega,multigrid,variants`; trong PowerShell dùng
   `$env:SG_DEEP = 1`). Các bài kiểm thử sâu theo từng mức của suite mega và multigrid chỉ được đăng ký cho những mức

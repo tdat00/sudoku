@@ -1,0 +1,4 @@
+DIFFERS diagonalX: registry ["veryEasy","normal","hard","master","nightmare","hell2"] record ["veryEasy","easy","normal","hard","master","nightmare","hell2"] (+easy)
+DIFFERS jigsaw9: registry ["veryEasy","easy","normal","hard","master","nightmare","hell2"] record ["veryEasy","easy","normal","hard","expert","master","nightmare","hell2"] (+expert)
+DIFFERS wordoku: registry ["veryEasy","easy","hard","expert","master","nightmare"] record ["veryEasy","easy","normal","hard","expert","master","nightmare"] (+normal)
+SUPPORT DIFFERS 3 of 15 variants: diagonalX +easy; jigsaw9 +expert; wordoku +normal

@@ -1,0 +1,2 @@
+source identity: git --no-pager diff --stat 28b4b8dd6caa96036d368624e4d2fda22cadf999 33dd934b10e8afcfb90c0197757ef922420a50a4 -- core generator/js generator/tests/qualify.js generator/tests/fixtures/qualification-records.js
+diff lines: 0

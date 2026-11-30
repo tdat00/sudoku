@@ -1248,18 +1248,18 @@
     }
 
     it('the configuration carries the current generator version by default', function () {
-      expect(P.normalizeConfig(base()).generatorVersion).toBe(2);
-      expect(P.GENERATOR_VERSION).toBe(2);
-      expect(P.SUPPORTED_GENERATOR_VERSIONS).toEqual([2]);
+      expect(P.normalizeConfig(base()).generatorVersion).toBe(3);
+      expect(P.GENERATOR_VERSION).toBe(3);
+      expect(P.SUPPORTED_GENERATOR_VERSIONS).toEqual([3]);
       expect(P.WIRE_VERSION).toBe(2);
     });
 
-    it('tests may ask for version 2', function () {
-      expect(P.normalizeConfig(base({ generatorVersion: 2 })).generatorVersion).toBe(2);
+    it('tests may ask for version 3', function () {
+      expect(P.normalizeConfig(base({ generatorVersion: 3 })).generatorVersion).toBe(3);
     });
 
     it('an unsupported version is refused', function () {
-      [0, 1, 3, '1', 1.5, null].forEach(function (value) {
+      [0, 1, 2, 4, '3', 1.5, null].forEach(function (value) {
         var err = expectCode(function () {
           P.normalizeConfig(base({ generatorVersion: value }));
         }, 'pipeline.invalidOption');
@@ -1268,19 +1268,19 @@
     });
 
     it('a result carries its generator version and is not timed', function () {
-      expect(result().generatorVersion).toBe(2);
+      expect(result().generatorVersion).toBe(3);
       expect(result().timed).toBe(false);
-      expect(result().config.generatorVersion).toBe(2);
+      expect(result().config.generatorVersion).toBe(3);
     });
 
     it('wire v2 carries the provenance and reads it back', function () {
       var wire = wireV2();
       expect(wire.v).toBe(2);
-      expect(wire.generatorVersion).toBe(2);
+      expect(wire.generatorVersion).toBe(3);
       expect(wire.timed).toBe(false);
       expect(typeof wire.exact).toBe('boolean');
       var back = P.fromWire(wire);
-      expect(back.generatorVersion).toBe(2);
+      expect(back.generatorVersion).toBe(3);
       expect(back.timed).toBe(false);
       expect(back.exact).toBe(wire.exact);
     });
@@ -3063,6 +3063,198 @@
         expect(bound.work[0].ratings).toBeLessThan(free.work[0].ratings);
         expect(SG.dfs.countSolutions(bound.model, bound.givens, 2)).toBe(1);
       }, 60000);
+    });
+
+    // S-AV14 (classic9-normal-hit-rate T02a): the floor rule of a local-search swap of generator version 3. The
+    // search starts from a real dug puzzle with the scripted shallow rating SHALLOW of the seam above, so its state
+    // never moves and every rated candidate is one move from that puzzle; SG.difficulty.rate and
+    // SG.dfs.countSolutions record the candidates that reach the rating and the uniqueness check.
+    describe('recovery: swaps at the clue floor (S-AV14)', function () {
+      var V3 = { generatorVersion: 3, maxProposals: 4000 };
+
+      function cluesOf(givens) {
+        var n = 0;
+        for (var i = 0; i < givens.length; i++) if (givens[i] !== 0) n++;
+        return n;
+      }
+
+      function unitsOf(givens) {
+        return model9.units.map(function (unit) {
+          return Array.from(unit).filter(function (c) { return givens[c] !== 0; }).length;
+        });
+      }
+
+      /** The move from `base` to `cand`, and whether its clearing alone would break a floor of the search. */
+      function moveOf(base, cand, minClues, minPerUnit) {
+        var removed = [];
+        var added = [];
+        for (var c = 0; c < base.length; c++) {
+          if (base[c] !== 0 && cand[c] === 0) removed.push(c);
+          if (base[c] === 0 && cand[c] !== 0) added.push(c);
+        }
+        var cleared = unitsOf(base);
+        removed.forEach(function (c) { model9.cellUnits[c].forEach(function (u) { cleared[u]--; }); });
+        var crossing = removed.length > 0 && (cluesOf(base) - removed.length < minClues ||
+          removed.some(function (c) {
+            return model9.cellUnits[c].some(function (u) { return cleared[u] < minPerUnit; });
+          }));
+        return {
+          removed: removed.length, added: added.length, clues: cluesOf(cand), centre: cand[40] !== 0,
+          swap: removed.length > 0 && added.length > 0, crossing: crossing,
+          unitsOk: unitsOf(cand).every(function (k) { return k >= minPerUnit; })
+        };
+      }
+
+      /**
+       * One attempt with one sample on the grid of `seed`: the puzzle SG.digger.dig makes with the clue floor
+       * `digFloor`, rated SHALLOW, then the local search with the shallow allowance `allowance` and the options V3
+       * and `extra`. Returns the dug puzzle, the record of the search and the moves of every rated candidate and of
+       * every uniqueness check of a candidate other than the dug puzzle.
+       */
+      function searchFrom(seed, digFloor, allowance, extra) {
+        var base = null;
+        var checked = [];
+        var realCount = SG.dfs.countSolutions;
+        var out = null;
+        var rated = null;
+        SG.dfs.countSolutions = function (model, givens, limit, slice) {
+          if (slice !== undefined) checked.push(Int32Array.from(givens));
+          return realCount.apply(this, arguments);
+        };
+        try {
+          withAllowance(allowance, function () {
+            withRater(function () { return SHALLOW; }, function (calls) {
+              out = Z.generate(model9, 'normal', SG.rng.create(seed), Object.assign({
+                strategy: function (model, solution, level, rng, o) {
+                  liveCaps = o.caps;
+                  var dug = Z.dig(model, solution, rng.fork('base'), { minClues: digFloor });
+                  base = dug.givens;
+                  return { givens: dug.givens, clues: dug.clues, stats: dug.stats, rating: SHALLOW };
+                },
+                maxAttempts: 1, digTries: 1
+              }, V3, extra));
+              rated = calls.map(function (call) { return call.givens; });
+            });
+          });
+        } finally {
+          SG.dfs.countSolutions = realCount;
+        }
+        var spec = D.spec('normal', model9);
+        var minClues = extra.minClues !== undefined ? extra.minClues : spec.minClues;
+        var minPerUnit = extra.minCluesPerUnit !== undefined ? extra.minCluesPerUnit : spec.minCluesPerUnit;
+        var key = Array.from(base).join(',');
+        return {
+          base: base,
+          search: out.work[0].localSearches[0],
+          rated: rated.map(function (g) { return moveOf(base, g, minClues, minPerUnit); }),
+          checked: checked.filter(function (g) { return Array.from(g).join(',') !== key; })
+            .map(function (g) { return moveOf(base, g, minClues, minPerUnit); })
+        };
+      }
+
+      function recordOf(search) {
+        return [search.ratings, search.proposals, search.firstShallowAt, search.shallowRatings,
+          search.shallowLimit, search.capHit];
+      }
+
+      function count(moves, pick) {
+        return moves.filter(pick).length;
+      }
+
+      it('S-AV14-T01: at the clue floor the search rates swaps, and every rated candidate keeps the floor and ' +
+        'the unit minimum', function () {
+        // the puzzle of seed 11 dug to the floor 29 of Normal has 29 clues, the centre among them: every removal
+        // alone breaks the floor, so before generator version 3 only its 26 additions were ever rated
+        var r = searchFrom(SEED, 29, 40, {});
+        expect(cluesOf(r.base)).toBe(29);
+        expect(r.base[40]).not.toBe(0);
+        expect(recordOf(r.search)).toEqual([40, 406, 0, 40, 40, 'shallow']);
+        expect(count(r.rated, function (m) { return m.swap; })).toBe(17);
+        expect(count(r.rated, function (m) { return m.swap && m.crossing; })).toBe(17);
+        expect(count(r.rated, function (m) { return m.removed === 0; })).toBe(23);
+        r.rated.forEach(function (m) {
+          expect(m.clues).toBeGreaterThanOrEqual(29);
+          expect(m.unitsOk).toBe(true);
+        });
+      });
+
+      it('S-AV14-T02: a swap whose candidate breaks the clue floor is skipped before the uniqueness check and ' +
+        'the rating; the centre for a pair raises the count by one', function () {
+        // the same puzzle with the search's floor at 30: a pair for a pair gives 29 clues and is skipped, the
+        // centre for a pair gives 30 and is made; every addition gives 31
+        var r = searchFrom(SEED, 29, 40, { minClues: 30 });
+        expect(cluesOf(r.base)).toBe(29);
+        expect(recordOf(r.search)).toEqual([27, 4000, 0, 27, 40, 'proposals']);
+        expect(count(r.rated, function (m) { return m.clues < 30; })).toBe(0);
+        expect(count(r.checked, function (m) { return m.clues < 30; })).toBe(0);
+        var swaps = r.rated.filter(function (m) { return m.swap; });
+        expect(swaps.length).toBe(1);
+        expect([swaps[0].removed, swaps[0].added, swaps[0].clues, swaps[0].centre]).toEqual([1, 2, 30, false]);
+        expect(count(r.rated, function (m) { return m.removed === 0; })).toBe(26);
+      });
+
+      it('S-AV14-T03: a pair for the empty centre lowers the count by one: checked at a floor it keeps, skipped ' +
+        'before the check at a floor it breaks', function () {
+        // seed 1 dug to 29 gives 30 clues without the centre; its pair-for-centre swaps give 29 clues
+        var keeps = searchFrom(1, 29, 40, { minClues: 29 });
+        var breaks = searchFrom(1, 29, 40, { minClues: 30 });
+        expect(cluesOf(keeps.base)).toBe(30);
+        expect(keeps.base[40]).toBe(0);
+        function pairForCentre(m) { return m.removed === 2 && m.added === 1 && m.clues === 29 && m.centre; }
+        expect(count(keeps.checked, pairForCentre)).toBe(7);
+        expect(count(breaks.checked, pairForCentre)).toBe(0);
+        // those seven are not unique, so both searches rate the same 40 candidates on the same draws
+        expect(recordOf(keeps.search)).toEqual([40, 285, 0, 40, 40, 'shallow']);
+        expect(recordOf(breaks.search)).toEqual(recordOf(keeps.search));
+        expect(count(keeps.rated, function (m) { return m.swap; })).toBe(18);
+      });
+
+      it('S-AV14-T04: a swap that alone breaks the unit minimum is made only when every unit of its candidate ' +
+        'keeps it; additions and other moves keep their checks', function () {
+        // no clue floor (minClues 0): only the unit minimum decides. With 1 every unit of the puzzle meets it, and
+        // one swap whose clearing would empty a unit refills it
+        var one = searchFrom(SEED, 29, 400, { minClues: 0, minCluesPerUnit: 1, maxProposals: 20000 });
+        expect(recordOf(one.search)).toEqual([68, 20000, 0, 68, 400, 'proposals']);
+        expect(count(one.rated, function (m) { return m.swap && m.crossing; })).toBe(1);
+        one.rated.forEach(function (m) { expect(m.unitsOk).toBe(true); });
+        expect(count(one.checked, function (m) {
+          return m.swap && m.crossing && !m.unitsOk;
+        })).toBe(0);
+        // with 2 one unit of the puzzle is below the minimum already (as on a Killer board): a crossing swap is
+        // made only when its candidate repairs that unit too; additions and other moves are rated as before
+        var two = searchFrom(SEED, 29, 400, { minClues: 0, minCluesPerUnit: 2, maxProposals: 20000 });
+        expect(unitsOf(two.base).filter(function (k) { return k < 2; }).length).toBe(1);
+        expect(recordOf(two.search)).toEqual([61, 20000, 0, 61, 400, 'proposals']);
+        var crossing = two.rated.filter(function (m) { return m.swap && m.crossing; });
+        expect(crossing.length).toBe(2);
+        crossing.forEach(function (m) { expect(m.unitsOk).toBe(true); });
+        expect(count(two.checked, function (m) {
+          return m.swap && m.crossing && !m.unitsOk;
+        })).toBe(0);
+        expect(count(two.rated, function (m) { return !(m.swap && m.crossing) && !m.unitsOk; })).toBe(48);
+      });
+
+      it('S-AV14-T05: the same seed gives the same puzzle through the direct call, the pipeline and the ' +
+        'cooperative stepper', function () {
+        // seed 7010 of the S-AV14 batch: a shallow miss after 8 attempts before generator version 3
+        var direct = Z.generate(model9, 'normal', SG.rng.create(7010), { generatorVersion: 3 });
+        var stepped = SG.budget.drive(Z.generateSteps(model9, 'normal', SG.rng.create(7010),
+          { generatorVersion: 3, cooperative: true }));
+        var piped = P.run({ variantId: 'classic9', difficulty: 'normal', seed: 7010, trace: 'off' }, null);
+        expect(direct.exact).toBe(true);
+        expect(direct.attempts).toBe(2);
+        expect(direct.rating.score).toBe(277);
+        expect(Array.from(stepped.givens)).toEqual(Array.from(direct.givens));
+        expect(stepped.attempts).toBe(direct.attempts);
+        expect(stepped.work).toEqual(direct.work);
+        expect(stepped.rating).toEqual(direct.rating);
+        expect(piped.generatorVersion).toBe(3);
+        expect(piped.exact).toBe(true);
+        expect(Array.from(piped.givens)).toEqual(Array.from(direct.givens));
+        expect(piped.attempts).toBe(direct.attempts);
+        expect(piped.work).toEqual(direct.work);
+        expect(piped.rating).toEqual(direct.rating);
+      });
     });
   });
 

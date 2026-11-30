@@ -1,0 +1,25 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "SELF",
+ "index": 18,
+ "label": "C9N-T03-variants-samurai",
+ "results": "docs/classic9-normal-hit-rate/evidence/T01/selftest/heavy/res/case-18.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/T01/selftest/heavy/lists/C9N-T03-variants-samurai.json",
+ "timeFactor": 2,
+ "tests": 14,
+ "integrity": [],
+ "failures": [
+  {
+   "cls": "contract",
+   "blocking": true,
+   "sav14": false,
+   "fullName": "variants > variants: samurai > CV4 invariants I1-I7 hold (I6 with the variant's clue floor)",
+   "error": "Error",
+   "message": "samurai hard seed 12: not unique (I1)",
+   "numbers": null
+  }
+ ],
+ "status": "blocking",
+ "exit": 1
+}

@@ -1,0 +1,1182 @@
+{
+ "schema": 1,
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/hashes.cjs",
+ "argv": [
+  "--out=docs/classic9-normal-hit-rate/evidence/sa-opus/hashes/baseline-sample.json",
+  "--keys=classic9/normal,classic9/easy,classic9/expert,jigsaw9/normal,wordoku/normal"
+ ],
+ "sourceHash": "7f7cfcacf4af2749982883e5217c73e24d0d7b3abab6b3ce976908c147404c6e",
+ "patches": [],
+ "startedAt": "2026-11-29T06:17:27.801Z",
+ "combos": [
+  {
+   "key": "classic9/easy",
+   "seeds": [
+    {
+     "seed": 1,
+     "hash": "f13dafc7eb9b47c3",
+     "same": true,
+     "exact": true,
+     "attempts": 3,
+     "warnings": [],
+     "score": 100,
+     "level": "easy",
+     "ms": 446
+    },
+    {
+     "seed": 2,
+     "hash": "c48cdb30a2a694ac",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 100,
+     "level": "easy",
+     "ms": 8
+    },
+    {
+     "seed": 3,
+     "hash": "c1f0fd63fe3f73c7",
+     "same": true,
+     "exact": true,
+     "attempts": 5,
+     "warnings": [],
+     "score": 100,
+     "level": "easy",
+     "ms": 782
+    },
+    {
+     "seed": 5,
+     "hash": "2c0b5c6c3a821bf0",
+     "same": true,
+     "exact": true,
+     "attempts": 3,
+     "warnings": [],
+     "score": 116,
+     "level": "easy",
+     "ms": 396
+    },
+    {
+     "seed": 8,
+     "hash": "2f596729e6d3a325",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 104,
+     "level": "easy",
+     "ms": 17
+    },
+    {
+     "seed": 13,
+     "hash": "fc0995d0d9374fec",
+     "same": true,
+     "exact": true,
+     "attempts": 2,
+     "warnings": [],
+     "score": 100,
+     "level": "easy",
+     "ms": 189
+    },
+    {
+     "seed": 21,
+     "hash": "bbacee62d5a81fce",
+     "same": true,
+     "exact": true,
+     "attempts": 6,
+     "warnings": [],
+     "score": 104,
+     "level": "easy",
+     "ms": 929
+    },
+    {
+     "seed": 34,
+     "hash": "bf89a2b6caf77e1a",
+     "same": true,
+     "exact": true,
+     "attempts": 3,
+     "warnings": [],
+     "score": 100,
+     "level": "easy",
+     "ms": 386
+    },
+    {
+     "seed": 55,
+     "hash": "5fdcad385fc3ac04",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 100,
+     "level": "easy",
+     "ms": 18
+    },
+    {
+     "seed": 89,
+     "hash": "a8ed11845212cc68",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 104,
+     "level": "easy",
+     "ms": 6
+    },
+    {
+     "seed": 144,
+     "hash": "c8e2457ecd3602a2",
+     "same": true,
+     "exact": true,
+     "attempts": 2,
+     "warnings": [],
+     "score": 100,
+     "level": "easy",
+     "ms": 217
+    },
+    {
+     "seed": 233,
+     "hash": "c5a71fae38bc99d2",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 121,
+     "level": "easy",
+     "ms": 16
+    },
+    {
+     "seed": 377,
+     "hash": "b7802c520e72e3fe",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 104,
+     "level": "easy",
+     "ms": 14
+    },
+    {
+     "seed": 610,
+     "hash": "c439920c7e01d2d0",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 104,
+     "level": "easy",
+     "ms": 8
+    },
+    {
+     "seed": 987,
+     "hash": "3865e7e9a3e498d5",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 46,
+     "level": "easy",
+     "ms": 1355
+    },
+    {
+     "seed": 1597,
+     "hash": "2c65f22aeb883086",
+     "same": true,
+     "exact": true,
+     "attempts": 6,
+     "warnings": [],
+     "score": 103,
+     "level": "easy",
+     "ms": 952
+    },
+    {
+     "seed": 2584,
+     "hash": "89b52757515f80a3",
+     "same": true,
+     "exact": true,
+     "attempts": 8,
+     "warnings": [],
+     "score": 104,
+     "level": "easy",
+     "ms": 1259
+    },
+    {
+     "seed": 4181,
+     "hash": "cdafa4e21cb63f1e",
+     "same": true,
+     "exact": true,
+     "attempts": 3,
+     "warnings": [],
+     "score": 100,
+     "level": "easy",
+     "ms": 374
+    },
+    {
+     "seed": 6765,
+     "hash": "a6084cccb0ead5d0",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 100,
+     "level": "easy",
+     "ms": 16
+    },
+    {
+     "seed": 10946,
+     "hash": "38c28c06ab4590ea",
+     "same": true,
+     "exact": true,
+     "attempts": 3,
+     "warnings": [],
+     "score": 104,
+     "level": "easy",
+     "ms": 387
+    }
+   ],
+   "changed": [],
+   "exact": 19,
+   "ms": 7775
+  },
+  {
+   "key": "classic9/normal",
+   "seeds": [
+    {
+     "seed": 1,
+     "hash": "643c9fdcc775c3a0",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 209,
+     "level": "normal",
+     "ms": 922
+    },
+    {
+     "seed": 2,
+     "hash": "e0d7048ab913bf86",
+     "same": true,
+     "exact": true,
+     "attempts": 5,
+     "warnings": [],
+     "score": 290,
+     "level": "normal",
+     "ms": 323
+    },
+    {
+     "seed": 3,
+     "hash": "eeef3f6077a69a4c",
+     "same": true,
+     "exact": true,
+     "attempts": 3,
+     "warnings": [],
+     "score": 251,
+     "level": "normal",
+     "ms": 283
+    },
+    {
+     "seed": 5,
+     "hash": "d33e53a7f63629a3",
+     "same": true,
+     "exact": true,
+     "attempts": 3,
+     "warnings": [],
+     "score": 264,
+     "level": "normal",
+     "ms": 135
+    },
+    {
+     "seed": 8,
+     "hash": "5a7ac7a01edc6bec",
+     "same": true,
+     "exact": true,
+     "attempts": 5,
+     "warnings": [],
+     "score": 261,
+     "level": "normal",
+     "ms": 518
+    },
+    {
+     "seed": 13,
+     "hash": "02274b8f8570a9db",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 214,
+     "level": "normal",
+     "ms": 894
+    },
+    {
+     "seed": 21,
+     "hash": "ef28fdca396a4496",
+     "same": true,
+     "exact": true,
+     "attempts": 5,
+     "warnings": [],
+     "score": 241,
+     "level": "normal",
+     "ms": 406
+    },
+    {
+     "seed": 34,
+     "hash": "fec22b176a036943",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 229,
+     "level": "normal",
+     "ms": 946
+    },
+    {
+     "seed": 55,
+     "hash": "344f5121108da81d",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 210,
+     "level": "normal",
+     "ms": 1142
+    },
+    {
+     "seed": 89,
+     "hash": "36d8675075c3c7fc",
+     "same": true,
+     "exact": true,
+     "attempts": 3,
+     "warnings": [],
+     "score": 245,
+     "level": "normal",
+     "ms": 286
+    },
+    {
+     "seed": 144,
+     "hash": "fc2a91bd85977a61",
+     "same": true,
+     "exact": true,
+     "attempts": 5,
+     "warnings": [],
+     "score": 259,
+     "level": "normal",
+     "ms": 397
+    },
+    {
+     "seed": 233,
+     "hash": "76c1a22ec8217a02",
+     "same": true,
+     "exact": true,
+     "attempts": 7,
+     "warnings": [],
+     "score": 261,
+     "level": "normal",
+     "ms": 1046
+    },
+    {
+     "seed": 377,
+     "hash": "2179010bc7bb4d1f",
+     "same": true,
+     "exact": true,
+     "attempts": 2,
+     "warnings": [],
+     "score": 281,
+     "level": "normal",
+     "ms": 69
+    },
+    {
+     "seed": 610,
+     "hash": "e3d6a5dd7b803ac1",
+     "same": true,
+     "exact": true,
+     "attempts": 4,
+     "warnings": [],
+     "score": 235,
+     "level": "normal",
+     "ms": 476
+    },
+    {
+     "seed": 987,
+     "hash": "2eece18b3a87671f",
+     "same": true,
+     "exact": true,
+     "attempts": 5,
+     "warnings": [],
+     "score": 351,
+     "level": "normal",
+     "ms": 392
+    },
+    {
+     "seed": 1597,
+     "hash": "62032a6281b0860e",
+     "same": true,
+     "exact": true,
+     "attempts": 6,
+     "warnings": [],
+     "score": 263,
+     "level": "normal",
+     "ms": 714
+    },
+    {
+     "seed": 2584,
+     "hash": "2c954e8784927b33",
+     "same": true,
+     "exact": true,
+     "attempts": 7,
+     "warnings": [],
+     "score": 265,
+     "level": "normal",
+     "ms": 539
+    },
+    {
+     "seed": 4181,
+     "hash": "e1f6061474401c98",
+     "same": true,
+     "exact": true,
+     "attempts": 2,
+     "warnings": [],
+     "score": 266,
+     "level": "normal",
+     "ms": 95
+    },
+    {
+     "seed": 6765,
+     "hash": "1f9b7aa5ee1db7b9",
+     "same": true,
+     "exact": true,
+     "attempts": 3,
+     "warnings": [],
+     "score": 261,
+     "level": "normal",
+     "ms": 145
+    },
+    {
+     "seed": 10946,
+     "hash": "a451447f751e433b",
+     "same": true,
+     "exact": true,
+     "attempts": 5,
+     "warnings": [],
+     "score": 236,
+     "level": "normal",
+     "ms": 545
+    }
+   ],
+   "changed": [],
+   "exact": 16,
+   "ms": 10274
+  },
+  {
+   "key": "classic9/expert",
+   "seeds": [
+    {
+     "seed": 1,
+     "hash": "ae1ff214cc133948",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 927,
+     "level": "expert",
+     "ms": 121
+    },
+    {
+     "seed": 2,
+     "hash": "63335b832060f687",
+     "same": true,
+     "exact": true,
+     "attempts": 2,
+     "warnings": [],
+     "score": 954,
+     "level": "expert",
+     "ms": 337
+    },
+    {
+     "seed": 3,
+     "hash": "c9d05e1ca3693320",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 866,
+     "level": "expert",
+     "ms": 28
+    },
+    {
+     "seed": 5,
+     "hash": "bd4993516e41b57d",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 919,
+     "level": "expert",
+     "ms": 60
+    },
+    {
+     "seed": 8,
+     "hash": "dbbfb715c1d1ee99",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 976,
+     "level": "expert",
+     "ms": 112
+    },
+    {
+     "seed": 13,
+     "hash": "5eebd5fa52f7bcd6",
+     "same": true,
+     "exact": true,
+     "attempts": 2,
+     "warnings": [],
+     "score": 954,
+     "level": "expert",
+     "ms": 458
+    },
+    {
+     "seed": 21,
+     "hash": "5644f604055dd378",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 934,
+     "level": "expert",
+     "ms": 11
+    },
+    {
+     "seed": 34,
+     "hash": "6efce395604475b9",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 997,
+     "level": "expert",
+     "ms": 54
+    },
+    {
+     "seed": 55,
+     "hash": "2b6a04f781a72363",
+     "same": true,
+     "exact": true,
+     "attempts": 2,
+     "warnings": [],
+     "score": 968,
+     "level": "expert",
+     "ms": 330
+    },
+    {
+     "seed": 89,
+     "hash": "2b24125181b5be0d",
+     "same": true,
+     "exact": true,
+     "attempts": 2,
+     "warnings": [],
+     "score": 948,
+     "level": "expert",
+     "ms": 214
+    },
+    {
+     "seed": 144,
+     "hash": "8d70a6b459b91bc8",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 930,
+     "level": "expert",
+     "ms": 26
+    },
+    {
+     "seed": 233,
+     "hash": "e834db009b444f2c",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 984,
+     "level": "expert",
+     "ms": 233
+    },
+    {
+     "seed": 377,
+     "hash": "d7c4eb94aa5c8c78",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 978,
+     "level": "expert",
+     "ms": 123
+    },
+    {
+     "seed": 610,
+     "hash": "f25baa1de162d051",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 964,
+     "level": "expert",
+     "ms": 125
+    },
+    {
+     "seed": 987,
+     "hash": "44cd56a81d024b74",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 946,
+     "level": "expert",
+     "ms": 71
+    },
+    {
+     "seed": 1597,
+     "hash": "89b4883b5e3d9eaf",
+     "same": true,
+     "exact": true,
+     "attempts": 2,
+     "warnings": [],
+     "score": 977,
+     "level": "expert",
+     "ms": 417
+    },
+    {
+     "seed": 2584,
+     "hash": "73ddf9b6eb5a8c3a",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 864,
+     "level": "expert",
+     "ms": 34
+    },
+    {
+     "seed": 4181,
+     "hash": "18983241bdd625ed",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 894,
+     "level": "expert",
+     "ms": 31
+    },
+    {
+     "seed": 6765,
+     "hash": "d230944fcb0b146b",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 868,
+     "level": "expert",
+     "ms": 51
+    },
+    {
+     "seed": 10946,
+     "hash": "df8b639b69bd474f",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 973,
+     "level": "expert",
+     "ms": 429
+    }
+   ],
+   "changed": [],
+   "exact": 20,
+   "ms": 3263
+  },
+  {
+   "key": "jigsaw9/normal",
+   "seeds": [
+    {
+     "seed": 1,
+     "hash": "229595a6594b523a",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 355,
+     "level": "normal",
+     "ms": 24
+    },
+    {
+     "seed": 2,
+     "hash": "bfdd28db6b1108ef",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 289,
+     "level": "normal",
+     "ms": 14
+    },
+    {
+     "seed": 3,
+     "hash": "6e3f276349ae5557",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 305,
+     "level": "normal",
+     "ms": 11
+    },
+    {
+     "seed": 5,
+     "hash": "9b8fa6394851bca5",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 325,
+     "level": "normal",
+     "ms": 40
+    },
+    {
+     "seed": 8,
+     "hash": "81539fad9a231461",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 336,
+     "level": "normal",
+     "ms": 67
+    },
+    {
+     "seed": 13,
+     "hash": "5191bc2b20f4459f",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 379,
+     "level": "normal",
+     "ms": 85
+    },
+    {
+     "seed": 21,
+     "hash": "0c21b74b77706e2f",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 353,
+     "level": "normal",
+     "ms": 34
+    },
+    {
+     "seed": 34,
+     "hash": "379c679d77e25c21",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 298,
+     "level": "normal",
+     "ms": 31
+    },
+    {
+     "seed": 55,
+     "hash": "545e182b73ef3b1f",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 368,
+     "level": "normal",
+     "ms": 35
+    },
+    {
+     "seed": 89,
+     "hash": "8387fc84b42859c8",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 343,
+     "level": "normal",
+     "ms": 15
+    },
+    {
+     "seed": 144,
+     "hash": "c3c1aaf3b1a0bf37",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 395,
+     "level": "normal",
+     "ms": 32
+    },
+    {
+     "seed": 233,
+     "hash": "455e1f77c8cdb9d3",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 326,
+     "level": "normal",
+     "ms": 34
+    },
+    {
+     "seed": 377,
+     "hash": "918bb9bf712d4c2b",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 397,
+     "level": "normal",
+     "ms": 21
+    },
+    {
+     "seed": 610,
+     "hash": "f3f89aa7588760b3",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 381,
+     "level": "normal",
+     "ms": 11
+    },
+    {
+     "seed": 987,
+     "hash": "d199cd3a37aae596",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 370,
+     "level": "normal",
+     "ms": 61
+    },
+    {
+     "seed": 1597,
+     "hash": "72b1875ce209a3e0",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 349,
+     "level": "normal",
+     "ms": 22
+    },
+    {
+     "seed": 2584,
+     "hash": "75897d415d35867d",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 310,
+     "level": "normal",
+     "ms": 26
+    },
+    {
+     "seed": 4181,
+     "hash": "fed3eb4be007b90f",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 373,
+     "level": "normal",
+     "ms": 56
+    },
+    {
+     "seed": 6765,
+     "hash": "58758a2c4fce9f80",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 294,
+     "level": "normal",
+     "ms": 71
+    },
+    {
+     "seed": 10946,
+     "hash": "02f85726a9844efa",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 322,
+     "level": "normal",
+     "ms": 40
+    }
+   ],
+   "changed": [],
+   "exact": 20,
+   "ms": 732
+  },
+  {
+   "key": "wordoku/normal",
+   "seeds": [
+    {
+     "seed": 1,
+     "hash": "106d019f85ac4e3b",
+     "same": true,
+     "exact": true,
+     "attempts": 4,
+     "warnings": [],
+     "score": 251,
+     "level": "normal",
+     "ms": 494
+    },
+    {
+     "seed": 2,
+     "hash": "84c18ad36aa77cf7",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 269,
+     "level": "normal",
+     "ms": 9
+    },
+    {
+     "seed": 3,
+     "hash": "b759edc0722cbfe4",
+     "same": true,
+     "exact": true,
+     "attempts": 4,
+     "warnings": [],
+     "score": 237,
+     "level": "normal",
+     "ms": 495
+    },
+    {
+     "seed": 5,
+     "hash": "cdb6125093a657cc",
+     "same": true,
+     "exact": true,
+     "attempts": 6,
+     "warnings": [],
+     "score": 279,
+     "level": "normal",
+     "ms": 478
+    },
+    {
+     "seed": 8,
+     "hash": "3749ae2311557287",
+     "same": true,
+     "exact": true,
+     "attempts": 4,
+     "warnings": [],
+     "score": 288,
+     "level": "normal",
+     "ms": 358
+    },
+    {
+     "seed": 13,
+     "hash": "e5e9ffb1f77da01d",
+     "same": true,
+     "exact": true,
+     "attempts": 4,
+     "warnings": [],
+     "score": 252,
+     "level": "normal",
+     "ms": 468
+    },
+    {
+     "seed": 21,
+     "hash": "13c404cb2d2927c7",
+     "same": true,
+     "exact": true,
+     "attempts": 4,
+     "warnings": [],
+     "score": 270,
+     "level": "normal",
+     "ms": 205
+    },
+    {
+     "seed": 34,
+     "hash": "fece246665d97f82",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 295,
+     "level": "normal",
+     "ms": 21
+    },
+    {
+     "seed": 55,
+     "hash": "ae8755effe00e4ab",
+     "same": true,
+     "exact": true,
+     "attempts": 2,
+     "warnings": [],
+     "score": 241,
+     "level": "normal",
+     "ms": 80
+    },
+    {
+     "seed": 89,
+     "hash": "e8bd112ddf6387e1",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 276,
+     "level": "normal",
+     "ms": 37
+    },
+    {
+     "seed": 144,
+     "hash": "c5bc5f5b181d99bf",
+     "same": true,
+     "exact": true,
+     "attempts": 4,
+     "warnings": [],
+     "score": 260,
+     "level": "normal",
+     "ms": 251
+    },
+    {
+     "seed": 233,
+     "hash": "796cb18ce3db12e0",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 209,
+     "level": "normal",
+     "ms": 758
+    },
+    {
+     "seed": 377,
+     "hash": "53105a2fdb847f13",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 270,
+     "level": "normal",
+     "ms": 10
+    },
+    {
+     "seed": 610,
+     "hash": "9af316182f69aa0c",
+     "same": true,
+     "exact": true,
+     "attempts": 7,
+     "warnings": [],
+     "score": 265,
+     "level": "normal",
+     "ms": 784
+    },
+    {
+     "seed": 987,
+     "hash": "0a64915ebe8dac5a",
+     "same": true,
+     "exact": true,
+     "attempts": 1,
+     "warnings": [],
+     "score": 266,
+     "level": "normal",
+     "ms": 22
+    },
+    {
+     "seed": 1597,
+     "hash": "48d651654af67b51",
+     "same": true,
+     "exact": true,
+     "attempts": 5,
+     "warnings": [],
+     "score": 303,
+     "level": "normal",
+     "ms": 570
+    },
+    {
+     "seed": 2584,
+     "hash": "9bd86cc4381884b0",
+     "same": true,
+     "exact": true,
+     "attempts": 3,
+     "warnings": [],
+     "score": 262,
+     "level": "normal",
+     "ms": 137
+    },
+    {
+     "seed": 4181,
+     "hash": "9acdf3ec4b782cb0",
+     "same": true,
+     "exact": true,
+     "attempts": 4,
+     "warnings": [],
+     "score": 263,
+     "level": "normal",
+     "ms": 227
+    },
+    {
+     "seed": 6765,
+     "hash": "9881e4742566e8b8",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 204,
+     "level": "normal",
+     "ms": 495
+    },
+    {
+     "seed": 10946,
+     "hash": "a779152d916fb241",
+     "same": true,
+     "exact": false,
+     "attempts": 8,
+     "warnings": [
+      "difficulty.approximate",
+      "difficulty.shallow"
+     ],
+     "score": 226,
+     "level": "normal",
+     "ms": 893
+    }
+   ],
+   "changed": [],
+   "exact": 17,
+   "ms": 6791
+  }
+ ],
+ "summary": {
+  "records": 100,
+  "changed": 0
+ },
+ "endedAt": "2026-11-29T06:17:56.644Z"
+}

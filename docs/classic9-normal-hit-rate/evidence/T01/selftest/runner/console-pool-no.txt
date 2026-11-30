@@ -1,0 +1,2 @@
+=== Q 1/1 pool2-1 (bound 30 s; remainder 580.0 s, needs 590.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/pool2-1.txt --sleep=0 --exit=0 --tag=pool2-1
+STOP pool2-1 is not admitted: remainder 580 s < 590 s

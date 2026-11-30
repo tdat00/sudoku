@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "app": "generator",
+  "node": "v26.13.0",
+  "sourceHash": "53ea1fcdcbe3fad40b38ffa98fafa4387cc4fc382756a62905c32260f01ed153",
+  "timeFactor": 2,
+  "selection": {"set":"suites","suites":["jigsaw"],"filter":"> expert: 20 puzzles >","exact":null,"count":4},
+  "complete": true,
+  "sourceStable": true,
+  "wallMs": 73701.7,
+  "results": {
+    "total": 4,
+    "passed": 2,
+    "failed": 2,
+    "skipped": 0,
+    "bailed": false,
+    "ms": 73502.5,
+    "tests": [
+      {"suite":"jigsaw","name":"I1: exactly one solution; I2: givens are part of the solution; I3: the solution is valid","fullName":"jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > I1: exactly one solution; I2: givens are part of the solution; I3: the solution is valid","status":"pass","ms":73473.558,"reason":"","error":null,"ordinal":67},
+      {"suite":"jigsaw","name":"I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: at least minClues givens","fullName":"jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: at least minClues givens","status":"fail","ms":14.034,"reason":"","error":{"name":"AssertionError","message":"expected 0.8 to be >= 0.9","stack":"AssertionError: expected 0.8 to be >= 0.9\n    at api.<computed> [as toBeGreaterThanOrEqual] (<repo>\\core\\tests\\harness.js:286:17)\n    at Object.<anonymous> (<repo>\\generator\\tests\\manual\\jigsaw.test.js:878:42)\n    at invoke (<repo>\\core\\tests\\harness.js:416:18)\n    at runTest (<repo>\\core\\tests\\harness.js:457:18)\n    at Object.run (<repo>\\core\\tests\\harness.js:621:27)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async main (<repo>\\generator\\tests\\node-runner.js:357:19)"},"ordinal":68},
+      {"suite":"jigsaw","name":"I7: every deduction of the technique ladder on the way to the solution is sound","fullName":"jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > I7: every deduction of the technique ladder on the way to the solution is sound","status":"pass","ms":14.071,"reason":"","error":null,"ordinal":69},
+      {"suite":"jigsaw","name":"CV6: p95 of the generation time is within the design.md 9.1 budget of 900 ms","fullName":"jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 900 ms","status":"fail","ms":0.146,"reason":"","error":{"name":"AssertionError","message":"expected 10636.0743 to be < 1800","stack":"AssertionError: expected 10636.0743 to be < 1800\n    at api.<computed> [as toBeLessThan] (<repo>\\core\\tests\\harness.js:286:17)\n    at Object.<anonymous> (<repo>\\generator\\tests\\manual\\jigsaw.test.js:904:45)\n    at invoke (<repo>\\core\\tests\\harness.js:416:18)\n    at runTest (<repo>\\core\\tests\\harness.js:457:18)\n    at Object.run (<repo>\\core\\tests\\harness.js:621:27)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async main (<repo>\\generator\\tests\\node-runner.js:357:19)"},"ordinal":70}
+    ],
+    "suites": [
+      {"name":"jigsaw","total":4,"passed":2,"failed":2,"skipped":0,"ms":73502.274}
+    ],
+    "benches": []
+  },
+  "registrationErrors": [],
+  "argv": ["--suite=jigsaw","--filter=> expert: 20 puzzles >","--results=../docs/classic9-normal-hit-rate/evidence/T06/manual/jigsaw-expert.json"],
+  "machine": {"platform":"win32","arch":"x64","cpu":"AMD EPYC 7763 64-Core Processor","cores":16,"memoryGiB":64}
+}

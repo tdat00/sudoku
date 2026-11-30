@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "app": "generator",
+ "node": "v26.13.0",
+ "sourceHash": "selftest",
+ "timeFactor": 2,
+ "selection": {
+  "set": "suites",
+  "suites": [
+   "difficulty"
+  ],
+  "filter": "difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal >",
+  "exact": null,
+  "count": 0
+ },
+ "complete": true,
+ "sourceStable": true,
+ "wallMs": 1,
+ "results": {
+  "total": 0,
+  "passed": 0,
+  "failed": 0,
+  "skipped": 0,
+  "bailed": false,
+  "ms": 1,
+  "tests": [],
+  "suites": [],
+  "benches": []
+ },
+ "registrationErrors": [],
+ "argv": [],
+ "machine": {}
+}

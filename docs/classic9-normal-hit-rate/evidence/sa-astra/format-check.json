@@ -1,0 +1,166 @@
+{
+  "fileOnly": true,
+  "ok": true,
+  "files": [
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\attempts16-original-misses.json",
+      "bytes": 146999,
+      "lines": 7112,
+      "sha256": "fe1e05dc1add03706cc9b6a45e07bec41b11855c7778d5dac51c5eeb3c741288",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\baseline-7000-7099.json",
+      "bytes": 501768,
+      "lines": 28293,
+      "sha256": "22129a79a629050bada6db00592bf1b7599571e0c3a8cfe7ab29f9b61fb08e89",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\baseline-8000-8099.json",
+      "bytes": 476991,
+      "lines": 27416,
+      "sha256": "9a2ef3cbd446edac0648bdbb9ce8c3616d23c4c5e18d5d648567895bdafcbb4c",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\history-compare.cjs",
+      "bytes": 4075,
+      "lines": 80,
+      "sha256": "5bd13916bda01ea87370232aff0832e4464e96800e6ae5f4b81270e02877b040",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\history-compare.json",
+      "bytes": 735223,
+      "lines": 40207,
+      "sha256": "b4380d3c1ab7aebd67fb47c4970beffc2dd10f4059bb5aa0d353a86a6b60944f",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\history-sources.txt",
+      "bytes": 3701,
+      "lines": 74,
+      "sha256": "61f1ed2314f3cfa780cb6392d13bef05a7848e540b9fc9d7774aa0d82b976d58",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\measure-v1.cjs",
+      "bytes": 7191,
+      "lines": 141,
+      "sha256": "0cf3cd807ab2fe34eb3d3e18b03634b5a256978e224d71b480ce070230cc0911",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\measure-v2.cjs",
+      "bytes": 9980,
+      "lines": 191,
+      "sha256": "c02f942f55bbffd80281744e69b68ea1727fe5c55d48dde5825ce1c9c88c0bdf",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\measure-v3.cjs",
+      "bytes": 11773,
+      "lines": 223,
+      "sha256": "11ab166dd16fb43040571addb4047ca1103da44f8494ddb771a462f9e4a9ced2",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\measure.cjs",
+      "bytes": 13066,
+      "lines": 247,
+      "sha256": "a7220942955e49f934e6b71abac1906587e719ba646564c12c1125530c1e1d3b",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\net-swap-7000-7009.json",
+      "bytes": 44277,
+      "lines": 2609,
+      "sha256": "ae43848bb6c34d5b85d30a70216aca0f4339d86400e5f24e791eaefbc9ddbeb1",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\net-swap-7010-7099.json",
+      "bytes": 373913,
+      "lines": 22559,
+      "sha256": "ec3820b797e423840ba1546c59d77778df4ccf10085d196d675e9aa21546cb62",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\net-swap-8000-8099.json",
+      "bytes": 417396,
+      "lines": 25187,
+      "sha256": "b7a744c67871f7155541ec9ed6679624c0a3fbe1ebb9b13a4ed9d4c2baefba33",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\net-swap-qualification40.json",
+      "bytes": 179007,
+      "lines": 10499,
+      "sha256": "c01aa751d9175521fa86c13553bf466746b79647da76a185ef4dfe996d50a082",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\net-swap-regression20.json",
+      "bytes": 89842,
+      "lines": 5260,
+      "sha256": "415cffd4b30a73d416fe227bfb09c933fd16cac24a761c11d83fdf3c52b8b0ff",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\runs.txt",
+      "bytes": 575,
+      "lines": 10,
+      "sha256": "40a105f35fdd75ab58eca5886a4d6e1529bedccb33a432180e491eca73692901",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\summarize.cjs",
+      "bytes": 9458,
+      "lines": 172,
+      "sha256": "2a6633d5b69d083122861e9551583cb81370155b5044379de5a7b1f64de85f5c",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\summary.json",
+      "bytes": 21711,
+      "lines": 941,
+      "sha256": "8504c5a340808d68b44774a0a36b48121a4a8cb6ff7fffd4342525c13acd1e23",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\swap-witness.cjs",
+      "bytes": 3807,
+      "lines": 75,
+      "sha256": "cb1703ba85d153f9fa1fb5bd0b835fd6ed985ce2308843365052c3359105aee9",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\evidence\\sa-astra\\swap-witness.json",
+      "bytes": 752,
+      "lines": 30,
+      "sha256": "2231912a3a5c1d982578ae173cca72ac8cc72b8ea6af66b0dda632342abc4232",
+      "problems": []
+    },
+    {
+      "path": "docs\\classic9-normal-hit-rate\\sa-astra\\round-1-analysis.md",
+      "bytes": 52037,
+      "lines": 626,
+      "sha256": "3b439a3ab12a08a793038a97c01d7bf81fb0b5d6af54ee7d161c947ca52fe4cb",
+      "problems": []
+    }
+  ],
+  "errors": [],
+  "analysisSections": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+  ]
+}

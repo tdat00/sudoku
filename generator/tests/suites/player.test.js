@@ -689,15 +689,15 @@
       expect(steps.map(function (s) { return s.table.change; })).toEqual([null, 23, 21, 3, 546, 332, 0]);
     }, 60000);
 
-    it('the example of the guides: Classic 9x9 easy, seed 3, replays in 7 steps (26 with every move shown)',
+    it('the example of the guides: Classic 9x9 easy, seed 3, replays in 8 steps (28 with every move shown)',
       function () {
         var views = viewsOf(realResult('classic9', 'easy', 3));
         expect(views.compact.steps.map(function (s) { return s.table.score; })).toEqual(
-          [0, 15, 26, 44, 46, 100, 100]);
+          [0, 17, 28, 44, 46, 47, 104, 104]);
         expect(kinds(views.compact.steps)).toEqual(
-          ['solution', 'random', 'random', 'random', 'guided', 'guided', 'final']);
-        expect(views.details.steps.length).toBe(26);
-        expect(views.compact.steps[6].args.clues).toBe(34);
+          ['solution', 'random', 'random', 'random', 'guided', 'search', 'search', 'final']);
+        expect(views.details.steps.length).toBe(28);
+        expect(views.compact.steps[7].args.clues).toBe(34);
       });
 
     it('tells what a compact step folds: the inner peak (above the level with clues restored, or plain) ' +

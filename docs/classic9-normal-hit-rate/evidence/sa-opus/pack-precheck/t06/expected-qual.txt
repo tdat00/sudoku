@@ -1,0 +1,11 @@
+P1 docs/difficulty-rating/qualification.md x1
+P2 docs/difficulty-rating/qualification.md x1
+P3 docs/difficulty-rating/qualification.md x1
+P4 docs/difficulty-rating/qualification.md x1
+P5 docs/difficulty-rating/qualification.md x1
+OVERLAY 1 files in docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\ov-qual
+block exit 0
+table rows replaced: 135; lines: 352
+expected lines: 352; its last 135 lines equal the T04 rows: True
+sha256: 0D78186F1C728D75ABFA7802FF796ADFEF7B7A87901303C26E0C9396D3DC2873
+format of the expected page: no problem

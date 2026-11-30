@@ -1,0 +1,11 @@
+S-AV14-astra-baseline-7000-7099 exit=0 seconds=88.322
+S-AV14-astra-net-swap-pilot exit=0 seconds=6.91
+S-AV14-astra-net-swap-7010-7099 exit=0 seconds=28.497
+S-AV14-astra-swap-witness exit=1 seconds=0.316
+S-AV14-astra-baseline-holdout8000 exit=0 seconds=31.832
+S-AV14-astra-net-swap-holdout8000 exit=0 seconds=23.085
+S-AV14-astra-historical-target-isolation exit=0 seconds=199.328
+S-AV14-astra-net-swap-qualification-inputs exit=0 seconds=13.02
+S-AV14-astra-attempts16-original-misses exit=0 seconds=23.13
+S-AV14-astra-net-swap-regression-inputs exit=0 seconds=6.166
+S-AV14-astra-cross-killer-G09 exit=0 seconds=55.373

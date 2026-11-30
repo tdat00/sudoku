@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 86,
+ "label": "C9N-T04-greaterThan-expert",
+ "cell": "greaterThan/expert",
+ "shard": "docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-expert.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "6ecac0da89dfd593",
+ "summary": {
+  "n": 40,
+  "hits": 38,
+  "rate": 0.95,
+  "p50": 1650.7137,
+  "p95": 5953.6482,
+  "max": 8930.2529,
+  "verdict": "offered",
+  "stopped": null,
+  "errors": 0,
+  "approximate": 2,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

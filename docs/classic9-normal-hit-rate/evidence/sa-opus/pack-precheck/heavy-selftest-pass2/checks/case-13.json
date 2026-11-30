@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "SELF",
+ "index": 13,
+ "label": "C9N-T03-killer-cv6",
+ "results": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-13.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/lists/C9N-T03-killer-cv6.json",
+ "timeFactor": 2,
+ "tests": 1,
+ "integrity": [],
+ "failures": [
+  {
+   "cls": "timing",
+   "blocking": false,
+   "sav14": false,
+   "fullName": "killer > killer: generated puzzles (20 per level, 8 from expert on), CV3 - CV6 and invariants I1 - I7 > CV6: the 95th percentile of the generation time stays inside the killer row of design.md 9.1",
+   "error": "Error",
+   "message": "normal: p95 12000 ms >= 10850 (x2)",
+   "numbers": {
+    "level": "normal",
+    "measured": 12000,
+    "limit": 10850,
+    "factor": 2
+   }
+  }
+ ],
+ "status": "numerical",
+ "exit": 10
+}

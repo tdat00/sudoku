@@ -1,0 +1,29 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "MANUAL-T06",
+ "index": 3,
+ "label": "C9N-T06-wordoku-normal",
+ "results": "docs/classic9-normal-hit-rate/evidence/T06/manual/wordoku-normal.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/T06/lists/C9N-T06-wordoku-normal.json",
+ "timeFactor": 2,
+ "tests": 6,
+ "integrity": [],
+ "failures": [
+  {
+   "cls": "timing",
+   "blocking": false,
+   "sav14": false,
+   "fullName": "wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 250 ms",
+   "error": "AssertionError",
+   "message": "expected 600.8294999999998 to be < 500",
+   "numbers": {
+    "measured": 600.8294999999998,
+    "limit": 500,
+    "relation": "<"
+   }
+  }
+ ],
+ "status": "numerical",
+ "exit": 10
+}

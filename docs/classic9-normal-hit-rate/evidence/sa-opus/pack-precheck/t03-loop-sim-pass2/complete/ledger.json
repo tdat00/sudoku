@@ -1,0 +1,95 @@
+{
+  "schema": "c9n-allowance-2",
+  "families": {
+    "GD-T03": {
+      "runs": [
+        {
+          "admission": {
+            "remainder": 60.0,
+            "need": 30.0
+          },
+          "endedAt": "2026-11-29T19:19:15.287+07:00",
+          "n": 1,
+          "state": "done",
+          "label": "SIM-GD-1",
+          "startedAt": "2026-11-29T19:19:15.068+07:00",
+          "overrun": false,
+          "exit": 0,
+          "note": null,
+          "seconds": 0.08
+        },
+        {
+          "n": 2,
+          "label": "SIM-GD-2",
+          "seconds": 0.08,
+          "overrun": false,
+          "endedAt": "2026-11-29T19:19:16.328+07:00",
+          "state": "done",
+          "startedAt": "2026-11-29T19:19:16.158+07:00",
+          "note": null,
+          "admission": {
+            "remainder": 59.92,
+            "need": 30.0
+          },
+          "exit": 0
+        }
+      ],
+      "used": 0.16
+    },
+    "MANUAL-T03": {
+      "runs": [
+        {
+          "note": null,
+          "endedAt": "2026-11-29T19:19:17.299+07:00",
+          "seconds": 0.079,
+          "overrun": false,
+          "state": "done",
+          "startedAt": "2026-11-29T19:19:17.130+07:00",
+          "exit": 0,
+          "admission": {
+            "remainder": 60.0,
+            "need": 30.0
+          },
+          "label": "SIM-MAN-1",
+          "n": 1
+        },
+        {
+          "seconds": 0.077,
+          "admission": {
+            "remainder": 59.921,
+            "need": 30.0
+          },
+          "exit": 0,
+          "overrun": false,
+          "endedAt": "2026-11-29T19:19:18.256+07:00",
+          "label": "SIM-MAN-2",
+          "n": 2,
+          "startedAt": "2026-11-29T19:19:18.089+07:00",
+          "state": "done",
+          "note": null
+        }
+      ],
+      "used": 0.156
+    },
+    "VARIANTS-T03": {
+      "used": 0.082,
+      "runs": [
+        {
+          "note": null,
+          "exit": 0,
+          "seconds": 0.082,
+          "state": "done",
+          "startedAt": "2026-11-29T19:19:19.047+07:00",
+          "admission": {
+            "need": 30.0,
+            "remainder": 30.0
+          },
+          "n": 1,
+          "overrun": false,
+          "endedAt": "2026-11-29T19:19:19.222+07:00",
+          "label": "SIM-VAR-1"
+        }
+      ]
+    }
+  }
+}

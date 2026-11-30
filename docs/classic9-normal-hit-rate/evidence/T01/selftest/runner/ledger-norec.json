@@ -1,0 +1,25 @@
+{
+  "families": {
+    "NR": {
+      "used": 0.429,
+      "runs": [
+        {
+          "note": "no receipt line from the helper",
+          "state": "unknown",
+          "n": 1,
+          "seconds": 0.429,
+          "admission": {
+            "remainder": 30.0,
+            "need": 30.0
+          },
+          "label": "norec-1",
+          "overrun": false,
+          "exit": null,
+          "startedAt": "2026-11-29T19:39:00.035+07:00",
+          "endedAt": "2026-11-29T19:39:00.491+07:00"
+        }
+      ]
+    }
+  },
+  "schema": "c9n-allowance-2"
+}

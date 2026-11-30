@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "app": "generator",
+  "node": "v26.13.0",
+  "sourceHash": "f75704a5bbabc468a040213b287a955f8b162d51fdd66bd7581a14dda1405514",
+  "timeFactor": 2,
+  "selection": {"set":"suites","suites":["jigsaw"],"filter":"> master: 20 puzzles >","exact":null,"count":4},
+  "complete": true,
+  "sourceStable": true,
+  "wallMs": 3827.7,
+  "results": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "bailed": false,
+    "ms": 3603.8,
+    "tests": [
+      {"suite":"jigsaw","name":"I1: exactly one solution; I2: givens are part of the solution; I3: the solution is valid","fullName":"jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > master: 20 puzzles > I1: exactly one solution; I2: givens are part of the solution; I3: the solution is valid","status":"pass","ms":3521.5,"reason":"","error":null,"ordinal":67},
+      {"suite":"jigsaw","name":"I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: at least minClues givens","fullName":"jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > master: 20 puzzles > I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: at least minClues givens","status":"pass","ms":41.111,"reason":"","error":null,"ordinal":68},
+      {"suite":"jigsaw","name":"I7: every deduction of the technique ladder on the way to the solution is sound","fullName":"jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > master: 20 puzzles > I7: every deduction of the technique ladder on the way to the solution is sound","status":"pass","ms":40.389,"reason":"","error":null,"ordinal":69},
+      {"suite":"jigsaw","name":"CV6: p95 of the generation time is within the design.md 9.1 budget of 2000 ms","fullName":"jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > master: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 2000 ms","status":"pass","ms":0.228,"reason":"","error":null,"ordinal":70}
+    ],
+    "suites": [
+      {"name":"jigsaw","total":4,"passed":4,"failed":0,"skipped":0,"ms":3603.479}
+    ],
+    "benches": []
+  },
+  "registrationErrors": [],
+  "argv": ["--suite=jigsaw","--filter=> master: 20 puzzles >","--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-master.json"],
+  "machine": {"platform":"win32","arch":"x64","cpu":"AMD EPYC 7763 64-Core Processor","cores":16,"memoryGiB":64}
+}

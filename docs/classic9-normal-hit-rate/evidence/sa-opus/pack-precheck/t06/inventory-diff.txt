@@ -1,0 +1,23 @@
+manual inventory (node tests/node-runner.js --manual --list-tests): base 1051 tests (the tree at 1d32d05c), with the 55 T06 edits in memory 1067
+selection: {"set":"manual","suites":["difficulty","extra-regions","greater-than","jigsaw","killer","perf","variants","wordoku"],"filter":null,"exact":null,"count":1051} / {"set":"manual","suites":["difficulty","extra-regions","greater-than","jigsaw","killer","perf","variants","wordoku"],"filter":null,"exact":null,"count":1067}; time factor 2 / 2
+added 17:
+  + extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > diagonalX easy: 20 puzzles > I1: exactly one solution; I2: givens are part of the solution; I3: it obeys every rule
+  + extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > diagonalX easy: 20 puzzles > I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: the clue count respects the spec
+  + extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > diagonalX easy: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 200 ms
+  + jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > I1: exactly one solution; I2: givens are part of the solution; I3: the solution is valid
+  + jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: at least minClues givens
+  + jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > I7: every deduction of the technique ladder on the way to the solution is sound
+  + jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 900 ms
+  + variants > variants: diagonalX > CV3 easy: puzzles at the supported level
+  + variants > variants: jigsaw9 > CV3 expert: puzzles at the supported level
+  + variants > variants: wordoku > CV3 normal: puzzles at the supported level
+  + wordoku > wordoku: variant definition and model (CV1, CV2) > refuses every level that the final qualification does not offer: hell1 and hell2
+  + wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > I1: exactly one solution (from the givens alone); I2: givens are part of the solution; I3: it satisfies every unit
+  + wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > the word appears on the chosen line of the solution, letter by letter
+  + wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > solving it reveals the word: the solver, from the givens alone, ends with the word on its line
+  + wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: at least minClues givens, every unit its minimum
+  + wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > the clues follow the symmetry of the configuration (rotational180), the word line included
+  + wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 250 ms
+removed 1:
+  - wordoku > wordoku: variant definition and model (CV1, CV2) > refuses every level that the final qualification does not offer: normal, hell1 and hell2
+added by suite: extra-regions 3, jigsaw 4, variants 3, wordoku 7

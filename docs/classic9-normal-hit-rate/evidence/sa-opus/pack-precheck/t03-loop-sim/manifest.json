@@ -1,0 +1,126 @@
+{
+  "schema": "c9n-manifest-1",
+  "commandCeilingSeconds": 540,
+  "pools": null,
+  "approval": {
+    "status": "approved",
+    "owner": "tdat00",
+    "messageId": "sim",
+    "approvedAt": "2026-11-29T19:00:00+07:00"
+  },
+  "families": [
+    {
+      "id": "GD-T03",
+      "task": "sim",
+      "what": "sim",
+      "locked": true,
+      "cwd": ".",
+      "pool": null,
+      "invocations": [
+        {
+          "label": "SIM-GD-1",
+          "exitCodes": [
+            0,
+            1
+          ],
+          "referenceSeconds": 1,
+          "reference": "sim",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/markers/SIM-GD-1.txt",
+            "--copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/fixtures/pass.json",
+            "--results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/res/SIM-GD-1.json"
+          ]
+        },
+        {
+          "label": "SIM-GD-2",
+          "exitCodes": [
+            0,
+            1
+          ],
+          "referenceSeconds": 1,
+          "reference": "sim",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/markers/SIM-GD-2.txt",
+            "--copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/fixtures/numerical.json",
+            "--results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/res/SIM-GD-2.json"
+          ]
+        }
+      ],
+      "aggregateBoundSeconds": 60
+    },
+    {
+      "id": "MANUAL-T03",
+      "task": "sim",
+      "what": "sim",
+      "locked": true,
+      "cwd": ".",
+      "pool": null,
+      "invocations": [
+        {
+          "label": "SIM-MAN-1",
+          "exitCodes": [
+            0,
+            1
+          ],
+          "referenceSeconds": 1,
+          "reference": "sim",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/markers/SIM-MAN-1.txt",
+            "--copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/fixtures/contract.json",
+            "--results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/res/SIM-MAN-1.json"
+          ]
+        },
+        {
+          "label": "SIM-MAN-2",
+          "exitCodes": [
+            0,
+            1
+          ],
+          "referenceSeconds": 1,
+          "reference": "sim",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/markers/SIM-MAN-2.txt",
+            "--copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/fixtures/pass.json",
+            "--results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/res/SIM-MAN-2.json"
+          ]
+        }
+      ],
+      "aggregateBoundSeconds": 60
+    },
+    {
+      "id": "VARIANTS-T03",
+      "task": "sim",
+      "what": "sim",
+      "locked": true,
+      "cwd": ".",
+      "pool": null,
+      "invocations": [
+        {
+          "label": "SIM-VAR-1",
+          "exitCodes": [
+            0,
+            1
+          ],
+          "referenceSeconds": 1,
+          "reference": "sim",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/markers/SIM-VAR-1.txt",
+            "--copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/fixtures/pass.json",
+            "--results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t03-loop-sim/res/SIM-VAR-1.json"
+          ]
+        }
+      ],
+      "aggregateBoundSeconds": 30
+    }
+  ]
+}

@@ -234,13 +234,16 @@ every machine. If every attempt is used, the best puzzle is returned with a noti
 a puzzle with a complete logical proof is ever returned). `SG.pipeline.runSteps` is the same algorithm as a
 generator that yields at natural boundaries (what the worker and the main-thread mode run), and
 `SG.pipeline.toWire` / `fromWire` carry a result across `postMessage`. Every result carries `generatorVersion`, the
-version of the search that made it (`SG.pipeline.GENERATOR_VERSION`, 2 since improve-generating-v5 T18a; it is the only
-value of `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`), and `timed`, false unless
-the result was returned at the time limit. Version 2 refuses a bounded
+version of the search that made it (`SG.pipeline.GENERATOR_VERSION`, 3 since classic9-normal-hit-rate T02b, 2 before
+it since improve-generating-v5 T18a; it is the only value of `SG.pipeline.SUPPORTED_GENERATOR_VERSIONS`), and `timed`,
+false unless the result was returned at the time limit. Since version 2 the digger refuses a bounded
 removal as too hard as soon as its score is bound to reach the band's upper edge (B1). It also bounds the full-grid
 search after its 50 restarts (a Luby schedule under a total ceiling; the outcome `fullGrid.workLimit` means
 unknown): the digger then tries two more grids (`fullGrid.retry`) and skips the attempt (`fullGrid.skipped`) when
-all three end so; a request whose every attempt is skipped fails with `fullGrid.workLimit`. `result.exact` is a
+all three end so; a request whose every attempt is skipped fails with `fullGrid.workLimit`. Version 3 also judges a
+swap of the local search whose removal alone would leave fewer clues than the level's floor, or a unit below its
+minimum, on the puzzle the swap gives: it is made when that puzzle keeps the floor and the minimum of every unit
+(before, it was skipped, so a puzzle dug to its floor could only gain clues; S-AV14). `result.exact` is a
 boolean, the digger's
 verdict for the returned puzzle and the `exact` of the `done` event: a complete proof whose level is the requested
 one **and** that needs a technique of that level's tier (`SG.difficulty.requiredOf`; nothing is required of Very
@@ -366,9 +369,10 @@ never shown.
 The numbers of the examples are the ones of the tests. Classic 9×9 *expert* with seed 3275974478 has 28 positions
 and 29 steps with every move shown; its compact view has 7 steps with the scores 0, 23, 44, 47, 593, 925 and
 925, and the step 47 → 593 (×12.6) is a jump caused by the clue at R2C4 (alone it gives 593; the other removal
-of the move, R8C6, alone gives 47), which is framed. A Classic 9×9 *easy* puzzle with seed 3 replays in 7 steps
-(26 with every move shown): the full solution, three steps of random removals (scores 15, 26 and 44), two
-steps of the guided dig (46 and 100) and the finished puzzle with 34 clues.
+of the move, R8C6, alone gives 47), which is framed. A Classic 9×9 *easy* puzzle with seed 3 replays in 8 steps
+(28 with every move shown): the full solution, three steps of random removals (scores 17, 28 and 44), one
+step of the guided dig (46), two steps of the local search that adjusts the puzzle (47 and 104) and the finished
+puzzle with 34 clues.
 
 **Preparation.** The page asks for the analysis after the puzzle is on screen, through
 `SG.player.createPreparation()` (a controller without DOM: `start(result)`, `press()`, `unavailable(result)`,
@@ -1292,7 +1296,7 @@ refusals; the Player passes neither.
 Everything runs in Node 18+ with no installation (no npm packages are used):
 
 ```bash
-node tests/node-runner.js # the quick set (55 suites, 4,948 tests), whole or in disjoint shards
+node tests/node-runner.js # the quick set (55 suites, 4,953 tests), whole or in disjoint shards
 node tests/node-runner.js --manual                 # only the heavy suites of tests/manual (8 suites)
 node tests/node-runner.js --all                    # quick + manual (63 suites)
 node tests/node-runner.js --suite=killer,variants  # only these suites, quick or manual (file name without .test.js)
@@ -1304,7 +1308,7 @@ node tests/node-runner.js --bail                   # stop at the first failure
 ```
 
 **Two sets of suites, so that development stays fast.** The **quick set** is what runs by default: 55 suites,
-4,948 tests — the 37 suites of `tests/suites/` and the 18 of `../core/tests/suites/` that the
+4,953 tests — the 37 suites of `tests/suites/` and the 18 of `../core/tests/suites/` that the
 player runs too (the engine, the technique ladder, the exchange format, the board view, the harness itself). It includes `smoke.test.js`, which generates one puzzle
 per variant and checks its uniqueness, level and determinism and a sample of the regression hashes.
 `tests/manual/` holds the 8 **heavy** suites — `variants`, `killer`, `greater-than`, `perf`, `difficulty`,
@@ -1361,7 +1365,7 @@ engine, every variant, the solving techniques, the pipeline and its events, the 
 pure parts of every UI module (they run without a DOM). `tests/suites/help.test.js` also checks the guides
 against the code: the variants table and the URL parameters of the user guide; the script names, commands and
 flags, the `SG.…` names and the two worked examples of this guide; and the links of all four guides. At the tip
-of this repository the runner counts 63 suites, 55 of them quick (4,948 tests), all green; the counts of the combined project at its final review (before the split) are in
+of this repository the runner counts 63 suites, 55 of them quick (4,953 tests), all green; the counts of the combined project at its final review (before the split) are in
 [docs/qa/final-review-v1.md](docs/qa/final-review-v1.md).
 
 **Exact selection, inventory and results.** `--filter` keeps its meaning (a case-insensitive part of the full name,
@@ -1459,8 +1463,12 @@ heavy-tier run on `main`) the seven manual CV6 p95 checks that failed against th
 their §9.1 target took that target as their budget (retained → target, ms): Killer Normal 700 → 5,425; Jigsaw 9
 Easy 350 → 1,905 and Nightmare 5,000 → 10,000; Greater-Than Normal 700 → 10,000; Wordoku Easy 250 → 2,921;
 `extra-regions`, one table for both boards (the larger of the Diagonal X and Hyper rows), Normal 200 → 1,573 and
-Nightmare 3,000 → 10,000. Seven retained base values (ms, before the factor) still differ from the §9.1 target of an
-offered level: Jigsaw 9 Hell 2 5,000 → 10,000 (manual CV6); `difficulty.test.js` classic9 medians (not a p95) Easy
+Nightmare 3,000 → 10,000. On 2026-11-30 (owner decision Q-c9n-pub-3, after the manual run `MANUAL-T06` of
+classic9-normal-hit-rate) the two manual CV6 p95 checks of the levels that it publishes, which failed against their
+retained value while inside their §9.1 target, took that target in the same way: Diagonal X Easy 200 → 2,185
+(`extra-regions`, one table for both boards; Hyper does not offer Easy) and Wordoku Normal 250 → 2,921. Seven
+retained base values (ms, before the factor) still differ from the §9.1 target of an offered level: Jigsaw 9 Hell 2
+5,000 → 10,000 (manual CV6); `difficulty.test.js` classic9 medians (not a p95) Easy
 150 → 2,342, Normal 150 → 2,627, Expert 600 → 1,323 and Nightmare 2,500 → 8,377; deep only, not a manual suite, the
 p95 of 20 seeds in the `SG_DEEP` branch of `mega.test.js`, mega12 Nightmare 3,000 → 18,842 and mega16 Nightmare
 10,000 → 30,000 (neither the quick set nor CI runs them). A failure of one of these checks is a failed numerical
@@ -1713,7 +1721,8 @@ enforced by `node tests/qualify.js` on the reference machine and measured by `no
   stay valid commands, but their stdout is not the source of that campaign. The six cells that
   improve-generating-v5 offers again (Greater-Than normal and expert, Jigsaw nightmare, Monster 16×16 nightmare,
   Samurai hell 2, Sohei nightmare) take their targets from the rule of `generator/design.md` §9.1 and have no GP
-  measurement.
+  measurement. The same holds for the two cells that classic9-normal-hit-rate offers (Diagonal X easy, Wordoku
+  normal).
 - **Deep statistical runs** in the mega, multigrid and variants suites are off by default; enable them with the
   environment variable `SG_DEEP=1` (`SG_DEEP=1 node tests/node-runner.js --suite=mega,multigrid,variants`; in
   PowerShell `$env:SG_DEEP = 1`). The per-level deep tests of the mega and multigrid suites are registered only for

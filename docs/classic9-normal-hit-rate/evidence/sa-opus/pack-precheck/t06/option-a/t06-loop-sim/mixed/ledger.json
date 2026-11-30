@@ -1,0 +1,115 @@
+{
+  "schema": "c9n-allowance-2",
+  "families": {
+    "MANUAL-T06": {
+      "runs": [
+        {
+          "overrun": false,
+          "n": 1,
+          "admission": {
+            "need": 30.0,
+            "remainder": 210.0
+          },
+          "startedAt": "2026-11-30T10:30:14.502+07:00",
+          "seconds": 0.095,
+          "endedAt": "2026-11-30T10:30:14.706+07:00",
+          "state": "done",
+          "label": "C9N-T06-extra-regions-diagonalX-easy",
+          "note": null,
+          "exit": 0
+        },
+        {
+          "note": null,
+          "label": "C9N-T06-jigsaw-expert",
+          "endedAt": "2026-11-30T10:30:15.761+07:00",
+          "state": "done",
+          "exit": 0,
+          "seconds": 0.089,
+          "n": 2,
+          "startedAt": "2026-11-30T10:30:15.584+07:00",
+          "overrun": false,
+          "admission": {
+            "need": 30.0,
+            "remainder": 209.905
+          }
+        },
+        {
+          "n": 3,
+          "admission": {
+            "remainder": 209.816,
+            "need": 30.0
+          },
+          "label": "C9N-T06-wordoku-normal",
+          "overrun": false,
+          "startedAt": "2026-11-30T10:30:16.579+07:00",
+          "endedAt": "2026-11-30T10:30:16.762+07:00",
+          "exit": 0,
+          "seconds": 0.092,
+          "state": "done",
+          "note": null
+        },
+        {
+          "overrun": false,
+          "n": 4,
+          "state": "done",
+          "endedAt": "2026-11-30T10:30:17.745+07:00",
+          "startedAt": "2026-11-30T10:30:17.567+07:00",
+          "label": "C9N-T06-variants-diagonalX-easy",
+          "note": null,
+          "seconds": 0.089,
+          "exit": 0,
+          "admission": {
+            "remainder": 209.724,
+            "need": 30.0
+          }
+        },
+        {
+          "n": 5,
+          "endedAt": "2026-11-30T10:30:18.730+07:00",
+          "note": null,
+          "state": "done",
+          "admission": {
+            "remainder": 209.635,
+            "need": 30.0
+          },
+          "exit": 0,
+          "seconds": 0.09,
+          "label": "C9N-T06-variants-jigsaw9-expert",
+          "startedAt": "2026-11-30T10:30:18.552+07:00",
+          "overrun": false
+        },
+        {
+          "startedAt": "2026-11-30T10:30:19.537+07:00",
+          "seconds": 0.088,
+          "note": null,
+          "exit": 0,
+          "n": 6,
+          "endedAt": "2026-11-30T10:30:19.712+07:00",
+          "state": "done",
+          "admission": {
+            "remainder": 209.545,
+            "need": 30.0
+          },
+          "label": "C9N-T06-variants-wordoku-normal",
+          "overrun": false
+        },
+        {
+          "label": "C9N-T06-wordoku-refusal",
+          "n": 7,
+          "note": null,
+          "endedAt": "2026-11-30T10:30:20.696+07:00",
+          "startedAt": "2026-11-30T10:30:20.521+07:00",
+          "seconds": 0.089,
+          "admission": {
+            "need": 30.0,
+            "remainder": 209.457
+          },
+          "overrun": false,
+          "exit": 0,
+          "state": "done"
+        }
+      ],
+      "used": 0.6319999999999999
+    }
+  }
+}

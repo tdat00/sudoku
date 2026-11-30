@@ -1,0 +1,59 @@
+task blocks: loop 25 lines, GP 5 lines, outcomes 18 lines
+=== scenario complete
+--- the loop block's output
+HEAVY LOOP COMPLETE
+--- loop.txt
+GD-T03 1 SIM-GD-1 runner=0 gate=0 HEAVY SIM-GD-1: pass (8 tests)
+GD-T03 2 SIM-GD-2 runner=0 gate=10 HEAVY SIM-GD-2: numerical failures only (timing 1)
+MANUAL-T03 1 SIM-MAN-1 runner=0 gate=0 HEAVY SIM-MAN-1: pass (8 tests)
+MANUAL-T03 2 SIM-MAN-2 runner=0 gate=0 HEAVY SIM-MAN-2: pass (8 tests)
+VARIANTS-T03 1 SIM-VAR-1 runner=0 gate=0 HEAVY SIM-VAR-1: pass (8 tests)
+--- the GP block's output (none expected)
+--- gp.txt
+classic9    easy         120 ms     40.1     70.2     90.3     45.0   ok
+            normal       300 ms     98.0    180.5    250.0    110.2   ok
+            expert       2 s         400      900     1500      500   ok
+3 of 3 cells meet their p95 target (100 %, acceptance: at least 90 %)
+classic6    hard          60 ms     20.0     35.0     40.0     22.0   ok
+1 of 1 cells meet their p95 target (100 %, acceptance: at least 90 %)
+butterfly   normal       1 s         200      400      600      250   ok
+1 of 1 cells meet their p95 target (100 %, acceptance: at least 90 %)
+flower      normal       1 s         600     1250     1400      700   MISS
+0 of 1 cells meet their p95 target (0 %, acceptance: at least 90 %)
+  flower/normal: p95 1250 ms against 1 s (x1.25), max 1400 ms
+diagonalX   normal       300 ms     50.0     90.0    120.0     60.0   ok
+1 of 1 cells meet their p95 target (100 %, acceptance: at least 90 %)
+--- the outcomes block's output
+not passed: 1
+--- outcomes.txt
+SIM-GD-1: pass (8 tests)
+SIM-GD-2: numerical (8 tests)
+  timing difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal > is generated well inside the budget of design.md section 9.1 (median time) :: expected 326 to be < 300
+SIM-MAN-1: pass (8 tests)
+SIM-MAN-2: pass (8 tests)
+SIM-VAR-1: pass (8 tests)
+not passed: 1
+commands started: SIM-GD-1.txt, SIM-GD-2.txt, SIM-MAN-1.txt, SIM-MAN-2.txt, SIM-VAR-1.txt
+=== scenario stop
+--- the loop block's output
+STOP gate exit 1 at MANUAL-T03 1 (SIM-MAN-1): HEAVY SIM-MAN-1: BLOCKING (contract 1)
+--- loop.txt
+GD-T03 1 SIM-GD-1 runner=0 gate=0 HEAVY SIM-GD-1: pass (8 tests)
+GD-T03 2 SIM-GD-2 runner=0 gate=10 HEAVY SIM-GD-2: numerical failures only (timing 1)
+MANUAL-T03 1 SIM-MAN-1 runner=0 gate=1 HEAVY SIM-MAN-1: BLOCKING (contract 1)
+STOP gate exit 1 at MANUAL-T03 1 (SIM-MAN-1): HEAVY SIM-MAN-1: BLOCKING (contract 1)
+--- the outcomes block's output
+not passed: 2
+--- outcomes.txt
+SIM-GD-1: pass (8 tests)
+SIM-GD-2: numerical (8 tests)
+  timing difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal > is generated well inside the budget of design.md section 9.1 (median time) :: expected 326 to be < 300
+SIM-MAN-1: blocking (8 tests)
+  contract BLOCKING difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal > is generated well inside the budget of design.md section 9.1 (median time) :: x is undefined
+not passed: 2
+commands started: SIM-GD-1.txt, SIM-GD-2.txt, SIM-MAN-1.txt
+--- observations
+files outside the simulation folder: none
+complete: True (HEAVY LOOP COMPLETE; 5 commands; gp.txt 13 lines = 7 cell, 5 summary, 1 miss: 7, 5, 1; persisted not passed: 1)
+stop: True (STOP at MANUAL-T03 1; 3 commands, SIM-MAN-2 and SIM-VAR-1 never started; persisted not passed: 2)
+LOOP SIMULATION PASS

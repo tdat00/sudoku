@@ -1,0 +1,13 @@
+C9N-T06-extra-regions-diagonalX-easy: numerical (3 tests)
+  timing extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > diagonalX easy: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 200 ms :: expected 812.4 to be < 400
+C9N-T06-jigsaw-expert: blocking (4 tests)
+  contract BLOCKING jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: at least minClues givens :: expected 0.85 to be >= 0.9
+  timing jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 900 ms :: expected 9411.2 to be < 1800
+C9N-T06-wordoku-normal: numerical (6 tests)
+  timing wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 250 ms :: expected 1003.7 to be < 500
+C9N-T06-variants-diagonalX-easy: pass (1 tests)
+C9N-T06-variants-jigsaw9-expert: numerical (1 tests)
+  availability variants > variants: jigsaw9 > CV3 expert: puzzles at the supported level :: jigsaw9 expert: none of 3 puzzles hit it
+C9N-T06-variants-wordoku-normal: pass (1 tests)
+C9N-T06-wordoku-refusal: pass (1 tests)
+not passed: 5

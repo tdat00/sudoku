@@ -1,0 +1,222 @@
+{
+ "families": [
+  {
+   "id": "Q-T04",
+   "cwd": "generator",
+   "locked": true,
+   "pool": "qualification",
+   "invocations": [
+    {
+     "label": "C9N-T04-classic9-normal",
+     "exitCodes": [
+      0
+     ],
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/qual-selftest-pass2/cells/case-1.json"
+     ],
+     "boundSeconds": 100
+    },
+    {
+     "label": "C9N-T04-mega16-hell1",
+     "exitCodes": [
+      0
+     ],
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/qual-selftest-pass2/cells/case-2.json"
+     ],
+     "boundSeconds": 100
+    },
+    {
+     "label": "C9N-T04-classic9-normal",
+     "exitCodes": [
+      0
+     ],
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/qual-selftest-pass2/cells/case-3.json"
+     ],
+     "boundSeconds": 100
+    },
+    {
+     "label": "C9N-T04-classic9-normal",
+     "exitCodes": [
+      0
+     ],
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/qual-selftest-pass2/cells/case-4.json"
+     ],
+     "boundSeconds": 100
+    },
+    {
+     "label": "C9N-T04-classic9-normal",
+     "exitCodes": [
+      0
+     ],
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/qual-selftest-pass2/cells/case-5.json"
+     ],
+     "boundSeconds": 100
+    },
+    {
+     "label": "C9N-T04-classic9-normal",
+     "exitCodes": [
+      0
+     ],
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/qual-selftest-pass2/cells/case-6.json"
+     ],
+     "boundSeconds": 100
+    },
+    {
+     "label": "C9N-T04-classic9-normal",
+     "exitCodes": [
+      0
+     ],
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/qual-selftest-pass2/cells/case-7.json"
+     ],
+     "boundSeconds": 100
+    },
+    {
+     "label": "C9N-T04-classic9-normal",
+     "exitCodes": [
+      0
+     ],
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/qual-selftest-pass2/cells/case-8.json"
+     ],
+     "boundSeconds": 100
+    },
+    {
+     "label": "C9N-T04-classic9-normal",
+     "exitCodes": [
+      0
+     ],
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/qual-selftest-pass2/cells/case-9.json"
+     ],
+     "boundSeconds": 100
+    },
+    {
+     "label": "C9N-T04-classic9-normal",
+     "exitCodes": [
+      0
+     ],
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/qual-selftest-pass2/cells/case-10.json"
+     ],
+     "boundSeconds": 100
+    },
+    {
+     "label": "C9N-T04-classic9-normal",
+     "exitCodes": [
+      0
+     ],
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/qual-selftest-pass2/cells/case-11.json"
+     ],
+     "boundSeconds": 100
+    },
+    {
+     "label": "C9N-T04-classic9-normal",
+     "exitCodes": [
+      0
+     ],
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/qual-selftest-pass2/cells/case-12.json"
+     ],
+     "boundSeconds": 100
+    },
+    {
+     "label": "C9N-T04-classic9-normal",
+     "exitCodes": [
+      0
+     ],
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/qual-selftest-pass2/cells/case-13.json"
+     ],
+     "boundSeconds": 100
+    },
+    {
+     "label": "C9N-T04-classic9-normal",
+     "exitCodes": [
+      0
+     ],
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/qual-selftest-pass2/cells/case-14.json"
+     ],
+     "boundSeconds": 100
+    }
+   ]
+  }
+ ]
+}

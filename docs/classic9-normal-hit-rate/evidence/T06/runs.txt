@@ -1,0 +1,7 @@
+C9N-T06-extra-regions-diagonalX-easy exit=1 seconds=5.005
+C9N-T06-jigsaw-expert exit=1 seconds=73.908
+C9N-T06-wordoku-normal exit=1 seconds=5.549
+C9N-T06-variants-diagonalX-easy exit=0 seconds=1.187
+C9N-T06-variants-jigsaw9-expert exit=0 seconds=8.289
+C9N-T06-variants-wordoku-normal exit=0 seconds=1.419
+C9N-T06-wordoku-refusal exit=0 seconds=0.385

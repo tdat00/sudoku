@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 124,
+ "label": "C9N-T04-flower-nightmare",
+ "cell": "flower/nightmare",
+ "shard": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/flower-nightmare.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "4400c6feff29f8f7",
+ "summary": {
+  "n": 65,
+  "hits": 54,
+  "rate": 0.8307692307692308,
+  "p50": 6792.1218,
+  "p95": 23382.3895,
+  "max": 26476.2356,
+  "verdict": "hidden",
+  "stopped": "misses",
+  "errors": 0,
+  "approximate": 11,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

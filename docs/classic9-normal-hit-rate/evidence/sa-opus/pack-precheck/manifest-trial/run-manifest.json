@@ -1,0 +1,4811 @@
+{
+ "schema": "c9n-manifest-1",
+ "feature": "classic9-normal-hit-rate",
+ "plan": "docs/classic9-normal-hit-rate/plan.md (Final at 009920c3), P0 to P3",
+ "builtBy": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/build-manifest.cjs",
+ "inputs": {
+  "R1": {
+   "file": "docs/classic9-normal-hit-rate/evidence/sa-opus/runs.txt",
+   "sha256": "c1b962cf2cae16bf2021dab2d9898e817f8deccb0fcaf7b4f7df7d971f7e38a1"
+  },
+  "R2": {
+   "file": "docs/difficulty-v3/evidence/MS18e/lock-log.jsonl",
+   "sha256": "cba315d5f6b00a6df1824defe11913392c16c9f19bbb0125658a1e7cf4066554"
+  },
+  "R3": {
+   "file": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+   "sha256": "7b5852f2b204510b9d7a4292a1348d0f9a22a97b577df77c8999f774b8124bb2"
+  }
+ },
+ "commandCeilingSeconds": 540,
+ "boundRule": "locked: ceil(1.5 x referenceSeconds + 30), refused when it is not below 540 (no clamping); the four multi-grid sweep descriptions fixed at 300; file-only: the fixed bound of the family; every bound finite, positive and below 540",
+ "admission": "family: before a locked invocation the remainder of its family (aggregateBoundSeconds minus the seconds already used) must cover its bound; pool qualification: before a cell the remainder of the pool must cover 540 plus the bounds of its file-only invocations still to run; every actual second is charged",
+ "pools": {
+  "qualification": {
+   "families": [
+    "Q-T04",
+    "Q-T04-merge"
+   ],
+   "totalBoundSeconds": 9819
+  }
+ },
+ "families": [
+  {
+   "id": "H520-T02a",
+   "task": "T02a",
+   "what": "the 520 regression records, one ledger per combination (check-only)",
+   "locked": true,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T02a-h520-classic4-veryEasy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic4/veryEasy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic4-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.671,
+     "reference": "R1 S-AV14-opus-pack-h520-classic4-veryEasy",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T02a-h520-classic6-veryEasy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic6/veryEasy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic6-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.616,
+     "reference": "R1 S-AV14-opus-pack-h520-classic6-veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T02a-h520-classic6-hard",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic6/hard",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic6-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 3.253,
+     "reference": "R1 S-AV14-opus-pack-h520-classic6-hard",
+     "boundSeconds": 35
+    },
+    {
+     "label": "C9N-T02a-h520-classic9-veryEasy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic9/veryEasy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.664,
+     "reference": "R1 S-AV14-opus-pack-h520-classic9-veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T02a-h520-classic9-easy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic9/easy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 6.338,
+     "reference": "R1 S-AV14-opus-pack-h520-classic9-easy",
+     "boundSeconds": 40
+    },
+    {
+     "label": "C9N-T02a-h520-classic9-normal",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic9/normal",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 6.194,
+     "reference": "R1 S-AV14-opus-pack-h520-classic9-normal",
+     "boundSeconds": 40
+    },
+    {
+     "label": "C9N-T02a-h520-classic9-hard",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic9/hard",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.36,
+     "reference": "R1 S-AV14-opus-pack-h520-classic9-hard",
+     "boundSeconds": 33
+    },
+    {
+     "label": "C9N-T02a-h520-classic9-expert",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic9/expert",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-expert.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 3.557,
+     "reference": "R1 S-AV14-opus-pack-h520-classic9-expert",
+     "boundSeconds": 36
+    },
+    {
+     "label": "C9N-T02a-h520-classic9-master",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic9/master",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 2.675,
+     "reference": "R1 S-AV14-opus-pack-h520-classic9-master",
+     "boundSeconds": 35
+    },
+    {
+     "label": "C9N-T02a-h520-classic9-nightmare",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic9/nightmare",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 10.437,
+     "reference": "R1 S-AV14-opus-pack-h520-classic9-nightmare",
+     "boundSeconds": 46
+    },
+    {
+     "label": "C9N-T02a-h520-mega12-normal",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=mega12/normal",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/mega12-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.024,
+     "reference": "R1 S-AV14-opus-pack-h520-mega12-normal",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T02a-h520-mega16-easy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=mega16/easy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/mega16-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.957,
+     "reference": "R1 S-AV14-opus-pack-h520-mega16-easy",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T02a-h520-diagonalX-easy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=diagonalX/easy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/diagonalX-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 5.151,
+     "reference": "R1 S-AV14-opus-pack-h520-diagonalX-easy",
+     "boundSeconds": 38
+    },
+    {
+     "label": "C9N-T02a-h520-diagonalX-nightmare",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=diagonalX/nightmare",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/diagonalX-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 20.194,
+     "reference": "R1 S-AV14-opus-pack-h520-diagonalX-nightmare",
+     "boundSeconds": 61
+    },
+    {
+     "label": "C9N-T02a-h520-hyper-hard",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=hyper/hard",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/hyper-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.101,
+     "reference": "R1 S-AV14-opus-pack-h520-hyper-hard",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T02a-h520-jigsaw9-normal",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=jigsaw9/normal",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/jigsaw9-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.401,
+     "reference": "R1 S-AV14-opus-pack-h520-jigsaw9-normal",
+     "boundSeconds": 33
+    },
+    {
+     "label": "C9N-T02a-h520-jigsaw9-master",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=jigsaw9/master",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/jigsaw9-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 4.817,
+     "reference": "R1 S-AV14-opus-pack-h520-jigsaw9-master",
+     "boundSeconds": 38
+    },
+    {
+     "label": "C9N-T02a-h520-killer-easy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=killer/easy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/killer-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.848,
+     "reference": "R1 S-AV14-opus-pack-h520-killer-easy",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T02a-h520-killer-hard",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=killer/hard",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/killer-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 136.966,
+     "reference": "R1 S-AV14-opus-pack-h520-killer-hard",
+     "boundSeconds": 236
+    },
+    {
+     "label": "C9N-T02a-h520-greaterThan-normal",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=greaterThan/normal",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/greaterThan-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 16.403,
+     "reference": "R1 S-AV14-opus-pack-h520-greaterThan-normal",
+     "boundSeconds": 55
+    },
+    {
+     "label": "C9N-T02a-h520-greaterThan-hard",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=greaterThan/hard",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/greaterThan-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 16.18,
+     "reference": "R1 S-AV14-opus-pack-h520-greaterThan-hard",
+     "boundSeconds": 55
+    },
+    {
+     "label": "C9N-T02a-h520-samurai-easy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=samurai/easy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/samurai-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 9.042,
+     "reference": "R1 S-AV14-opus-pack-h520-samurai-easy",
+     "boundSeconds": 44
+    },
+    {
+     "label": "C9N-T02a-h520-sohei-veryEasy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=sohei/veryEasy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/sohei-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.734,
+     "reference": "R1 S-AV14-opus-pack-h520-sohei-veryEasy",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T02a-h520-butterfly-normal",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=butterfly/normal",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/butterfly-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 5.552,
+     "reference": "R1 S-AV14-opus-pack-h520-butterfly-normal",
+     "boundSeconds": 39
+    },
+    {
+     "label": "C9N-T02a-h520-flower-normal",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=flower/normal",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/flower-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 8.618,
+     "reference": "R1 S-AV14-opus-pack-h520-flower-normal",
+     "boundSeconds": 43
+    },
+    {
+     "label": "C9N-T02a-h520-wordoku-normal",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=wordoku/normal",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/wordoku-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 5.743,
+     "reference": "R1 S-AV14-opus-pack-h520-wordoku-normal",
+     "boundSeconds": 39
+    }
+   ],
+   "aggregateBoundSeconds": 1200
+  },
+  {
+   "id": "H520-T02a-merge",
+   "task": "T02a",
+   "what": "merge-check of the 26 ledgers against regression.js (no generation)",
+   "locked": false,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T02a-h520-merge",
+     "argv": [
+      "tests/perf.js",
+      "--hash-merge=../docs/classic9-normal-hit-rate/evidence/T02a/h520",
+      "--check-hashes"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": null,
+     "reference": null,
+     "boundSeconds": 60
+    }
+   ],
+   "aggregateBoundSeconds": 60
+  },
+  {
+   "id": "IDENT-T02a",
+   "task": "T02a",
+   "what": "record identity of the direct populations, generatorVersion 3 (D3)",
+   "locked": true,
+   "cwd": ".",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T02a-ident-batch",
+     "argv": [
+      "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/identity.cjs",
+      "--reference=docs/classic9-normal-hit-rate/evidence/sa-opus/netswap-check-7000-7099.json",
+      "--out=docs/classic9-normal-hit-rate/evidence/T02a/identity-7000-7099.json",
+      "--options={\"generatorVersion\":3}",
+      "--check"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 23.166,
+     "reference": "R1 S-AV14-opus-pack-ident-batch",
+     "boundSeconds": 65
+    },
+    {
+     "label": "C9N-T02a-ident-7100",
+     "argv": [
+      "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/identity.cjs",
+      "--reference=docs/classic9-normal-hit-rate/evidence/sa-opus/pop-netswap-7100-7499.json",
+      "--out=docs/classic9-normal-hit-rate/evidence/T02a/identity-7100-7499.json",
+      "--options={\"generatorVersion\":3}"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 100.872,
+     "reference": "R1 S-AV14-opus-pack-ident-pop",
+     "boundSeconds": 182
+    },
+    {
+     "label": "C9N-T02a-ident-8000",
+     "argv": [
+      "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/identity.cjs",
+      "--reference=docs/classic9-normal-hit-rate/evidence/sa-astra/net-swap-8000-8099.json",
+      "--out=docs/classic9-normal-hit-rate/evidence/T02a/identity-8000-8099.json",
+      "--options={\"generatorVersion\":3}"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 22.06,
+     "reference": "R1 S-AV14-opus-pack-ident-8000",
+     "boundSeconds": 64
+    }
+   ],
+   "aggregateBoundSeconds": 311
+  },
+  {
+   "id": "IDENT-T02b",
+   "task": "T02b",
+   "what": "record identity after the activation: the 40 qualification inputs (pipeline) and the batch (default options)",
+   "locked": true,
+   "cwd": ".",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T02b-ident-qual40",
+     "argv": [
+      "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/identity.cjs",
+      "--reference=docs/classic9-normal-hit-rate/evidence/sa-astra/net-swap-qualification40.json",
+      "--out=docs/classic9-normal-hit-rate/evidence/T02b/identity-qualification40.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 12.103,
+     "reference": "R1 S-AV14-opus-pack-ident-qual40",
+     "boundSeconds": 49
+    },
+    {
+     "label": "C9N-T02b-ident-batch",
+     "argv": [
+      "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/identity.cjs",
+      "--reference=docs/classic9-normal-hit-rate/evidence/sa-opus/netswap-check-7000-7099.json",
+      "--out=docs/classic9-normal-hit-rate/evidence/T02b/identity-7000-7099.json",
+      "--check"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 23.166,
+     "reference": "R1 S-AV14-opus-pack-ident-batch",
+     "boundSeconds": 65
+    }
+   ],
+   "aggregateBoundSeconds": 114
+  },
+  {
+   "id": "H520-T02b",
+   "task": "T02b",
+   "what": "the 520 regression records on the version-3 tree",
+   "locked": true,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T02b-h520-classic4-veryEasy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic4/veryEasy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/classic4-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.671,
+     "reference": "R1 S-AV14-opus-pack-h520-classic4-veryEasy",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T02b-h520-classic6-veryEasy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic6/veryEasy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/classic6-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.616,
+     "reference": "R1 S-AV14-opus-pack-h520-classic6-veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T02b-h520-classic6-hard",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic6/hard",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/classic6-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 3.253,
+     "reference": "R1 S-AV14-opus-pack-h520-classic6-hard",
+     "boundSeconds": 35
+    },
+    {
+     "label": "C9N-T02b-h520-classic9-veryEasy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic9/veryEasy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/classic9-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.664,
+     "reference": "R1 S-AV14-opus-pack-h520-classic9-veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T02b-h520-classic9-easy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic9/easy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/classic9-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 6.338,
+     "reference": "R1 S-AV14-opus-pack-h520-classic9-easy",
+     "boundSeconds": 40
+    },
+    {
+     "label": "C9N-T02b-h520-classic9-normal",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic9/normal",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/classic9-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 6.194,
+     "reference": "R1 S-AV14-opus-pack-h520-classic9-normal",
+     "boundSeconds": 40
+    },
+    {
+     "label": "C9N-T02b-h520-classic9-hard",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic9/hard",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/classic9-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.36,
+     "reference": "R1 S-AV14-opus-pack-h520-classic9-hard",
+     "boundSeconds": 33
+    },
+    {
+     "label": "C9N-T02b-h520-classic9-expert",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic9/expert",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/classic9-expert.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 3.557,
+     "reference": "R1 S-AV14-opus-pack-h520-classic9-expert",
+     "boundSeconds": 36
+    },
+    {
+     "label": "C9N-T02b-h520-classic9-master",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic9/master",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/classic9-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 2.675,
+     "reference": "R1 S-AV14-opus-pack-h520-classic9-master",
+     "boundSeconds": 35
+    },
+    {
+     "label": "C9N-T02b-h520-classic9-nightmare",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=classic9/nightmare",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/classic9-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 10.437,
+     "reference": "R1 S-AV14-opus-pack-h520-classic9-nightmare",
+     "boundSeconds": 46
+    },
+    {
+     "label": "C9N-T02b-h520-mega12-normal",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=mega12/normal",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/mega12-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.024,
+     "reference": "R1 S-AV14-opus-pack-h520-mega12-normal",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T02b-h520-mega16-easy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=mega16/easy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/mega16-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.957,
+     "reference": "R1 S-AV14-opus-pack-h520-mega16-easy",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T02b-h520-diagonalX-easy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=diagonalX/easy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/diagonalX-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 5.151,
+     "reference": "R1 S-AV14-opus-pack-h520-diagonalX-easy",
+     "boundSeconds": 38
+    },
+    {
+     "label": "C9N-T02b-h520-diagonalX-nightmare",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=diagonalX/nightmare",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/diagonalX-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 20.194,
+     "reference": "R1 S-AV14-opus-pack-h520-diagonalX-nightmare",
+     "boundSeconds": 61
+    },
+    {
+     "label": "C9N-T02b-h520-hyper-hard",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=hyper/hard",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/hyper-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.101,
+     "reference": "R1 S-AV14-opus-pack-h520-hyper-hard",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T02b-h520-jigsaw9-normal",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=jigsaw9/normal",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/jigsaw9-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.401,
+     "reference": "R1 S-AV14-opus-pack-h520-jigsaw9-normal",
+     "boundSeconds": 33
+    },
+    {
+     "label": "C9N-T02b-h520-jigsaw9-master",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=jigsaw9/master",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/jigsaw9-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 4.817,
+     "reference": "R1 S-AV14-opus-pack-h520-jigsaw9-master",
+     "boundSeconds": 38
+    },
+    {
+     "label": "C9N-T02b-h520-killer-easy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=killer/easy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/killer-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.848,
+     "reference": "R1 S-AV14-opus-pack-h520-killer-easy",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T02b-h520-killer-hard",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=killer/hard",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/killer-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 136.966,
+     "reference": "R1 S-AV14-opus-pack-h520-killer-hard",
+     "boundSeconds": 236
+    },
+    {
+     "label": "C9N-T02b-h520-greaterThan-normal",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=greaterThan/normal",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/greaterThan-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 16.403,
+     "reference": "R1 S-AV14-opus-pack-h520-greaterThan-normal",
+     "boundSeconds": 55
+    },
+    {
+     "label": "C9N-T02b-h520-greaterThan-hard",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=greaterThan/hard",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/greaterThan-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 16.18,
+     "reference": "R1 S-AV14-opus-pack-h520-greaterThan-hard",
+     "boundSeconds": 55
+    },
+    {
+     "label": "C9N-T02b-h520-samurai-easy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=samurai/easy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/samurai-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 9.042,
+     "reference": "R1 S-AV14-opus-pack-h520-samurai-easy",
+     "boundSeconds": 44
+    },
+    {
+     "label": "C9N-T02b-h520-sohei-veryEasy",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=sohei/veryEasy",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/sohei-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.734,
+     "reference": "R1 S-AV14-opus-pack-h520-sohei-veryEasy",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T02b-h520-butterfly-normal",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=butterfly/normal",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/butterfly-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 5.552,
+     "reference": "R1 S-AV14-opus-pack-h520-butterfly-normal",
+     "boundSeconds": 39
+    },
+    {
+     "label": "C9N-T02b-h520-flower-normal",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=flower/normal",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/flower-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 8.618,
+     "reference": "R1 S-AV14-opus-pack-h520-flower-normal",
+     "boundSeconds": 43
+    },
+    {
+     "label": "C9N-T02b-h520-wordoku-normal",
+     "argv": [
+      "tests/perf.js",
+      "--hash-key=wordoku/normal",
+      "--hash-record=../docs/classic9-normal-hit-rate/evidence/T02b/h520/wordoku-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 5.743,
+     "reference": "R1 S-AV14-opus-pack-h520-wordoku-normal",
+     "boundSeconds": 39
+    }
+   ],
+   "aggregateBoundSeconds": 1200
+  },
+  {
+   "id": "H520-T02b-check",
+   "task": "T02b",
+   "what": "merge-check before the refresh (expected: 62 of 520 changed, exit 1)",
+   "locked": false,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T02b-h520-check",
+     "argv": [
+      "tests/perf.js",
+      "--hash-merge=../docs/classic9-normal-hit-rate/evidence/T02b/h520",
+      "--check-hashes"
+     ],
+     "exitCodes": [
+      1
+     ],
+     "referenceSeconds": null,
+     "reference": null,
+     "boundSeconds": 60
+    }
+   ],
+   "aggregateBoundSeconds": 60
+  },
+  {
+   "id": "H520-T02b-update",
+   "task": "T02b",
+   "what": "the refresh of tests/fixtures/regression.js from the merged ledgers",
+   "locked": false,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T02b-h520-update",
+     "argv": [
+      "tests/perf.js",
+      "--hash-merge=../docs/classic9-normal-hit-rate/evidence/T02b/h520",
+      "--update-hashes"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": null,
+     "reference": null,
+     "boundSeconds": 60
+    }
+   ],
+   "aggregateBoundSeconds": 60
+  },
+  {
+   "id": "H520-T02b-recheck",
+   "task": "T02b",
+   "what": "merge-check after the refresh (expected: all 520 unchanged)",
+   "locked": false,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T02b-h520-recheck",
+     "argv": [
+      "tests/perf.js",
+      "--hash-merge=../docs/classic9-normal-hit-rate/evidence/T02b/h520",
+      "--check-hashes"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": null,
+     "reference": null,
+     "boundSeconds": 60
+    }
+   ],
+   "aggregateBoundSeconds": 60
+  },
+  {
+   "id": "WIRE-T02b",
+   "task": "T02b",
+   "what": "the five replay-wire records, one ledger each",
+   "locked": true,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T02b-wire-G09",
+     "argv": [
+      "tests/replay-fixtures.js",
+      "--ids=G09",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/wire/G09.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 28.246,
+     "reference": "R1 S-AV14-opus-pack-wire-G09",
+     "boundSeconds": 73
+    },
+    {
+     "label": "C9N-T02b-wire-G10",
+     "argv": [
+      "tests/replay-fixtures.js",
+      "--ids=G10",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/wire/G10.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 10.478,
+     "reference": "R1 S-AV14-opus-pack-wire-G10",
+     "boundSeconds": 46
+    },
+    {
+     "label": "C9N-T02b-wire-G11",
+     "argv": [
+      "tests/replay-fixtures.js",
+      "--ids=G11",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/wire/G11.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 7.84,
+     "reference": "R1 S-AV14-opus-pack-wire-G11",
+     "boundSeconds": 42
+    },
+    {
+     "label": "C9N-T02b-wire-G12",
+     "argv": [
+      "tests/replay-fixtures.js",
+      "--ids=G12",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/wire/G12.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.914,
+     "reference": "R1 S-AV14-opus-pack-wire-G12",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T02b-wire-G13",
+     "argv": [
+      "tests/replay-fixtures.js",
+      "--ids=G13",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/wire/G13.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 12.37,
+     "reference": "R1 S-AV14-opus-pack-wire-G13",
+     "boundSeconds": 49
+    }
+   ],
+   "aggregateBoundSeconds": 242
+  },
+  {
+   "id": "WIRE-T02b-check",
+   "task": "T02b",
+   "what": "merge-check before the write (expected: the listed fields, exit 1)",
+   "locked": false,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T02b-wire-check",
+     "argv": [
+      "tests/replay-fixtures.js",
+      "--merge=../docs/classic9-normal-hit-rate/evidence/T02b/wire",
+      "--check"
+     ],
+     "exitCodes": [
+      1
+     ],
+     "referenceSeconds": null,
+     "reference": null,
+     "boundSeconds": 60
+    }
+   ],
+   "aggregateBoundSeconds": 60
+  },
+  {
+   "id": "WIRE-T02b-write",
+   "task": "T02b",
+   "what": "the refresh of tests/fixtures/replay-wire.js from the merged ledgers",
+   "locked": false,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T02b-wire-write",
+     "argv": [
+      "tests/replay-fixtures.js",
+      "--merge=../docs/classic9-normal-hit-rate/evidence/T02b/wire",
+      "--write"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": null,
+     "reference": null,
+     "boundSeconds": 60
+    }
+   ],
+   "aggregateBoundSeconds": 60
+  },
+  {
+   "id": "WIRE-T02b-recheck",
+   "task": "T02b",
+   "what": "merge-check after the write (expected: up to date)",
+   "locked": false,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T02b-wire-recheck",
+     "argv": [
+      "tests/replay-fixtures.js",
+      "--merge=../docs/classic9-normal-hit-rate/evidence/T02b/wire",
+      "--check"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": null,
+     "reference": null,
+     "boundSeconds": 60
+    }
+   ],
+   "aggregateBoundSeconds": 60
+  },
+  {
+   "id": "GOLD-T02b",
+   "task": "T02b",
+   "what": "the 14 replay goldens, one ledger each",
+   "locked": true,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T02b-golden-G01",
+     "argv": [
+      "tests/replay-goldens.js",
+      "--ids=G01",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/golden/G01.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.039,
+     "reference": "R1 S-AV14-opus-pack-golden-G01",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T02b-golden-G02",
+     "argv": [
+      "tests/replay-goldens.js",
+      "--ids=G02",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/golden/G02.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.602,
+     "reference": "R1 S-AV14-opus-pack-golden-G02",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T02b-golden-G03",
+     "argv": [
+      "tests/replay-goldens.js",
+      "--ids=G03",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/golden/G03.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.501,
+     "reference": "R1 S-AV14-opus-pack-golden-G03",
+     "boundSeconds": 33
+    },
+    {
+     "label": "C9N-T02b-golden-G04",
+     "argv": [
+      "tests/replay-goldens.js",
+      "--ids=G04",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/golden/G04.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 10.425,
+     "reference": "R1 S-AV14-opus-pack-golden-G04",
+     "boundSeconds": 46
+    },
+    {
+     "label": "C9N-T02b-golden-G05",
+     "argv": [
+      "tests/replay-goldens.js",
+      "--ids=G05",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/golden/G05.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 11.284,
+     "reference": "R1 S-AV14-opus-pack-golden-G05",
+     "boundSeconds": 47
+    },
+    {
+     "label": "C9N-T02b-golden-G06",
+     "argv": [
+      "tests/replay-goldens.js",
+      "--ids=G06",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/golden/G06.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.311,
+     "reference": "R1 S-AV14-opus-pack-golden-G06",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T02b-golden-G07",
+     "argv": [
+      "tests/replay-goldens.js",
+      "--ids=G07",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/golden/G07.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.251,
+     "reference": "R1 S-AV14-opus-pack-golden-G07",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T02b-golden-G08",
+     "argv": [
+      "tests/replay-goldens.js",
+      "--ids=G08",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/golden/G08.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.628,
+     "reference": "R1 S-AV14-opus-pack-golden-G08",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T02b-golden-G09",
+     "argv": [
+      "tests/replay-goldens.js",
+      "--ids=G09",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/golden/G09.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 28.267,
+     "reference": "R1 S-AV14-opus-pack-golden-G09",
+     "boundSeconds": 73
+    },
+    {
+     "label": "C9N-T02b-golden-G10",
+     "argv": [
+      "tests/replay-goldens.js",
+      "--ids=G10",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/golden/G10.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 10.562,
+     "reference": "R1 S-AV14-opus-pack-golden-G10",
+     "boundSeconds": 46
+    },
+    {
+     "label": "C9N-T02b-golden-G11",
+     "argv": [
+      "tests/replay-goldens.js",
+      "--ids=G11",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/golden/G11.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 7.796,
+     "reference": "R1 S-AV14-opus-pack-golden-G11",
+     "boundSeconds": 42
+    },
+    {
+     "label": "C9N-T02b-golden-G12",
+     "argv": [
+      "tests/replay-goldens.js",
+      "--ids=G12",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/golden/G12.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.188,
+     "reference": "R1 S-AV14-opus-pack-golden-G12",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T02b-golden-G13",
+     "argv": [
+      "tests/replay-goldens.js",
+      "--ids=G13",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/golden/G13.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 15.199,
+     "reference": "R1 S-AV14-opus-pack-golden-G13",
+     "boundSeconds": 53
+    },
+    {
+     "label": "C9N-T02b-golden-G14",
+     "argv": [
+      "tests/replay-goldens.js",
+      "--ids=G14",
+      "--record=../docs/classic9-normal-hit-rate/evidence/T02b/golden/G14.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 6.021,
+     "reference": "R1 S-AV14-opus-pack-golden-G14",
+     "boundSeconds": 40
+    }
+   ],
+   "aggregateBoundSeconds": 570
+  },
+  {
+   "id": "GOLD-T02b-check",
+   "task": "T02b",
+   "what": "merge-check of the goldens (expected: all 14 match)",
+   "locked": false,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T02b-golden-check",
+     "argv": [
+      "tests/replay-goldens.js",
+      "--merge=../docs/classic9-normal-hit-rate/evidence/T02b/golden",
+      "--check"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": null,
+     "reference": null,
+     "boundSeconds": 60
+    }
+   ],
+   "aggregateBoundSeconds": 60
+  },
+  {
+   "id": "GD-T03",
+   "task": "T03",
+   "what": "the manual difficulty suite in the 22 rows of MS18e",
+   "locked": true,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T03-GD-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-normal.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 37.218,
+     "reference": "R2 GD-normal",
+     "boundSeconds": 86
+    },
+    {
+     "label": "C9N-T03-GD-veryEasy",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > veryEasy >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-veryEasy.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.71,
+     "reference": "R2 GD-veryEasy",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T03-GD-easy",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > easy >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-easy.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 31.852,
+     "reference": "R2 GD-easy",
+     "boundSeconds": 78
+    },
+    {
+     "label": "C9N-T03-GD-hard",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > hard >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-hard.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 3.707,
+     "reference": "R2 GD-hard",
+     "boundSeconds": 36
+    },
+    {
+     "label": "C9N-T03-GD-expert",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > expert >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-expert.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 10.188,
+     "reference": "R2 GD-expert",
+     "boundSeconds": 46
+    },
+    {
+     "label": "C9N-T03-GD-master",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > master >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-master.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 13.169,
+     "reference": "R2 GD-master",
+     "boundSeconds": 50
+    },
+    {
+     "label": "C9N-T03-GD-nightmare",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > nightmare >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-nightmare.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 95.428,
+     "reference": "R2 GD-nightmare",
+     "boundSeconds": 174
+    },
+    {
+     "label": "C9N-T03-GD-confusion",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--exact=difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > is a confusion matrix with its diagonal as the most common cell of every row",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-confusion.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 181.866,
+     "reference": "R2 GD-confusion",
+     "boundSeconds": 303
+    },
+    {
+     "label": "C9N-T03-GD-rest-01",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > difficulty: levels >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-01.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.545,
+     "reference": "R2 GD-rest-01",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T03-GD-rest-02",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > difficulty: spec(level, model) on a 9x9 board >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-02.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.569,
+     "reference": "R2 GD-rest-02",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T03-GD-rest-03",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > difficulty: spec on other boards, and difficultySupport >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-03.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.588,
+     "reference": "R2 GD-rest-03",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T03-GD-rest-04",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > qualification: tests/qualify.js counts every request (Node only, fake workers) >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-04.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 3.866,
+     "reference": "R2 GD-rest-04",
+     "boundSeconds": 36
+    },
+    {
+     "label": "C9N-T03-GD-rest-05",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > difficulty: the clue floor of a variant (clueFloor) >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-05.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.578,
+     "reference": "R2 GD-rest-05",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T03-GD-rest-06",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > difficulty: the score of rating v3 >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-06.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 1.187,
+     "reference": "R2 GD-rest-06",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T03-GD-rest-07",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > difficulty: the Difficulty Score table (section 5.6) >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-07.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.583,
+     "reference": "R2 GD-rest-07",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T03-GD-rest-08",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > difficulty: labelled puzzles (fixtures/rated.js) >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-08.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 3.67,
+     "reference": "R2 GD-rest-08",
+     "boundSeconds": 36
+    },
+    {
+     "label": "C9N-T03-GD-rest-09",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > difficulty: removing a clue (the score is not monotone under clue removal, section 5.1) >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-09.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 1.079,
+     "reference": "R2 GD-rest-09",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T03-GD-rest-10",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > digger: technique-bounded oracle >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-10.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 2.234,
+     "reference": "R2 GD-rest-10",
+     "boundSeconds": 34
+    },
+    {
+     "label": "C9N-T03-GD-rest-11",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > digger.generate: guarantees >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-11.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 53.203,
+     "reference": "R2 GD-rest-11",
+     "boundSeconds": 110
+    },
+    {
+     "label": "C9N-T03-GD-rest-12",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > digger.generate: the full-rating cap of an attempt (section 5.7 (9)) >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-12.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 6.254,
+     "reference": "R2 GD-rest-12",
+     "boundSeconds": 40
+    },
+    {
+     "label": "C9N-T03-GD-rest-13",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > digger.generate: when the level cannot be reached >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-13.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.834,
+     "reference": "R2 GD-rest-13",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T03-GD-rest-14",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=difficulty",
+      "--filter=difficulty > digger.generate: safety net against a technique bug (risk R3) >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-14.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 5.738,
+     "reference": "R2 GD-rest-14",
+     "boundSeconds": 39
+    }
+   ],
+   "aggregateBoundSeconds": 1351
+  },
+  {
+   "id": "MANUAL-T03",
+   "task": "T03",
+   "what": "the per-level selections of the manual killer, jigsaw, wordoku and extra-regions suites (every offered level; I5 and CV6 of the level, killer CV6 once)",
+   "locked": true,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T03-killer-veryEasy",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=killer",
+      "--filter=> veryEasy: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/killer-veryEasy.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.655,
+     "reference": "R2 I5-killer-veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T03-killer-easy",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=killer",
+      "--filter=> easy: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/killer-easy.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.748,
+     "reference": "R2 I5-killer-easy",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T03-killer-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=killer",
+      "--filter=> normal: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/killer-normal.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 10.237,
+     "reference": "R2 I5-killer-normal",
+     "boundSeconds": 46
+    },
+    {
+     "label": "C9N-T03-killer-cv6",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=killer",
+      "--filter=killer: generated puzzles (20 per level, 8 from expert on), CV3 - CV6 and invariants I1 - I7 > CV6:",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/killer-cv6.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 11.64,
+     "reference": "R2 I5-killer-veryEasy + I5-killer-easy + I5-killer-normal (0.655 + 0.748 + 10.237)",
+     "boundSeconds": 48
+    },
+    {
+     "label": "C9N-T03-jigsaw-veryEasy",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=jigsaw",
+      "--filter=> veryEasy: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-veryEasy.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.83,
+     "reference": "R2 I5-jigsaw-veryEasy",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T03-jigsaw-easy",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=jigsaw",
+      "--filter=> easy: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-easy.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 6.274,
+     "reference": "R2 I5-jigsaw-easy",
+     "boundSeconds": 40
+    },
+    {
+     "label": "C9N-T03-jigsaw-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=jigsaw",
+      "--filter=> normal: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-normal.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 2.395,
+     "reference": "R2 I5-jigsaw-normal",
+     "boundSeconds": 34
+    },
+    {
+     "label": "C9N-T03-jigsaw-hard",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=jigsaw",
+      "--filter=> hard: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-hard.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 2.184,
+     "reference": "R2 I5-jigsaw-hard",
+     "boundSeconds": 34
+    },
+    {
+     "label": "C9N-T03-jigsaw-master",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=jigsaw",
+      "--filter=> master: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-master.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 14.864,
+     "reference": "R2 I5-jigsaw-master",
+     "boundSeconds": 53
+    },
+    {
+     "label": "C9N-T03-jigsaw-nightmare",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=jigsaw",
+      "--filter=> nightmare: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-nightmare.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 54.3,
+     "reference": "R4 estimate: 20 x the mean request time of jigsaw9/nightmare in R3 (2,715 ms)",
+     "boundSeconds": 112
+    },
+    {
+     "label": "C9N-T03-jigsaw-hell2",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=jigsaw",
+      "--filter=> hell2: 8 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/jigsaw-hell2.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 19.894,
+     "reference": "R2 I5-jigsaw-hell2",
+     "boundSeconds": 60
+    },
+    {
+     "label": "C9N-T03-wordoku-veryEasy",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=wordoku",
+      "--filter=> veryEasy: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-veryEasy.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.579,
+     "reference": "R2 I5-wordoku-veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T03-wordoku-easy",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=wordoku",
+      "--filter=> easy: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-easy.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 9.106,
+     "reference": "R2 I5-wordoku-easy",
+     "boundSeconds": 44
+    },
+    {
+     "label": "C9N-T03-wordoku-hard",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=wordoku",
+      "--filter=> hard: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-hard.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 1.326,
+     "reference": "R2 I5-wordoku-hard",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T03-wordoku-expert",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=wordoku",
+      "--filter=> expert: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-expert.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 2.809,
+     "reference": "R2 I5-wordoku-expert",
+     "boundSeconds": 35
+    },
+    {
+     "label": "C9N-T03-wordoku-master",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=wordoku",
+      "--filter=> master: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-master.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 3.696,
+     "reference": "R2 I5-wordoku-master",
+     "boundSeconds": 36
+    },
+    {
+     "label": "C9N-T03-wordoku-nightmare",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=wordoku",
+      "--filter=> nightmare: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/wordoku-nightmare.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 15.227,
+     "reference": "R2 I5-wordoku-nightmare",
+     "boundSeconds": 53
+    },
+    {
+     "label": "C9N-T03-extra-regions-diagonalX-veryEasy",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=extra-regions",
+      "--filter=> diagonalX veryEasy: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-veryEasy.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.59,
+     "reference": "R2 I5-extra-regions-veryEasy-diagonalX",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T03-extra-regions-diagonalX-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=extra-regions",
+      "--filter=> diagonalX normal: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-normal.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.953,
+     "reference": "R2 I5-extra-regions-normal-diagonalX",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T03-extra-regions-diagonalX-hard",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=extra-regions",
+      "--filter=> diagonalX hard: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-hard.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.859,
+     "reference": "R2 I5-extra-regions-hard-diagonalX",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T03-extra-regions-diagonalX-master",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=extra-regions",
+      "--filter=> diagonalX master: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-master.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 4.264,
+     "reference": "R2 I5-extra-regions-master-diagonalX",
+     "boundSeconds": 37
+    },
+    {
+     "label": "C9N-T03-extra-regions-diagonalX-nightmare",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=extra-regions",
+      "--filter=> diagonalX nightmare: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-nightmare.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 26.741,
+     "reference": "R2 I5-extra-regions-nightmare-diagonalX",
+     "boundSeconds": 71
+    },
+    {
+     "label": "C9N-T03-extra-regions-diagonalX-hell2",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=extra-regions",
+      "--filter=> diagonalX hell2: 8 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-diagonalX-hell2.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 3.93,
+     "reference": "R2 I5-extra-regions-hell2-diagonalX",
+     "boundSeconds": 36
+    },
+    {
+     "label": "C9N-T03-extra-regions-hyper-veryEasy",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=extra-regions",
+      "--filter=> hyper veryEasy: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-veryEasy.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.685,
+     "reference": "R2 I5-extra-regions-veryEasy-hyper",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T03-extra-regions-hyper-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=extra-regions",
+      "--filter=> hyper normal: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-normal.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 2.894,
+     "reference": "R2 I5-extra-regions-normal-hyper",
+     "boundSeconds": 35
+    },
+    {
+     "label": "C9N-T03-extra-regions-hyper-hard",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=extra-regions",
+      "--filter=> hyper hard: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-hard.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.988,
+     "reference": "R2 I5-extra-regions-hard-hyper",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T03-extra-regions-hyper-master",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=extra-regions",
+      "--filter=> hyper master: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-master.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 4.677,
+     "reference": "R2 I5-extra-regions-master-hyper",
+     "boundSeconds": 38
+    },
+    {
+     "label": "C9N-T03-extra-regions-hyper-nightmare",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=extra-regions",
+      "--filter=> hyper nightmare: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-nightmare.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 73.453,
+     "reference": "R2 I5-extra-regions-nightmare-hyper",
+     "boundSeconds": 141
+    },
+    {
+     "label": "C9N-T03-extra-regions-hyper-hell2",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=extra-regions",
+      "--filter=> hyper hell2: 8 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-hell2.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 11.334,
+     "reference": "R2 I5-extra-regions-hell2-hyper",
+     "boundSeconds": 48
+    }
+   ],
+   "aggregateBoundSeconds": 1318
+  },
+  {
+   "id": "VARIANTS-T03",
+   "task": "T03",
+   "what": "the manual variants sweep (CV0 to CV7) of classic6 and the four multi-grid variants, one description each",
+   "locked": true,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T03-variants-classic6",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=variants",
+      "--filter=> variants: classic6 >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/variants/classic6.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.74,
+     "reference": "R4 estimate: 2 x 3 puzzles x (3 + 121 ms), the R3 means of classic6 veryEasy and hard",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T03-variants-samurai",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=variants",
+      "--filter=> variants: samurai >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/variants/samurai.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 50.6,
+     "reference": "R4 estimate: 2 x 2 puzzles x the sum of the R3 means of the six offered levels (12,645 ms)",
+     "boundSeconds": 300
+    },
+    {
+     "label": "C9N-T03-variants-sohei",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=variants",
+      "--filter=> variants: sohei >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/variants/sohei.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 74,
+     "reference": "R4 estimate: 2 x 2 puzzles x the sum of the R3 means of the seven offered levels (18,488 ms)",
+     "boundSeconds": 300
+    },
+    {
+     "label": "C9N-T03-variants-butterfly",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=variants",
+      "--filter=> variants: butterfly >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/variants/butterfly.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 42.8,
+     "reference": "R4 estimate: 2 x 2 puzzles x the sum of the R3 means of the seven offered levels (10,712 ms)",
+     "boundSeconds": 300
+    },
+    {
+     "label": "C9N-T03-variants-flower",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=variants",
+      "--filter=> variants: flower >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T03/variants/flower.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 18.4,
+     "reference": "R4 estimate: 2 x 2 puzzles x the sum of the R3 means of the five offered levels (4,590 ms)",
+     "boundSeconds": 300
+    }
+   ],
+   "aggregateBoundSeconds": 1232
+  },
+  {
+   "id": "GP-T03",
+   "task": "T03",
+   "what": "the targeted GP check: 50 runs per cell against PERF_TARGETS (plan 4.5)",
+   "locked": true,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T03-gp-classic9",
+     "argv": [
+      "tests/perf.js",
+      "--variant=classic9",
+      "--level=easy,normal,expert",
+      "--runs=50",
+      "--ascii"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 30.1,
+     "reference": "R4 estimate: 50 x the serial means of the netSwap screens (217, 229 and 99 ms: O/levels/easy-netswap, O/netswap-check, O/levels/expert-netswap) + 3 s of loading",
+     "boundSeconds": 76
+    },
+    {
+     "label": "C9N-T03-gp-classic6",
+     "argv": [
+      "tests/perf.js",
+      "--variant=classic6",
+      "--level=hard",
+      "--runs=50",
+      "--ascii"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 7.4,
+     "reference": "R4 estimate: 50 x 87 ms (O/qualification/classic6-hard-netswap) + 3 s",
+     "boundSeconds": 42
+    },
+    {
+     "label": "C9N-T03-gp-butterfly",
+     "argv": [
+      "tests/perf.js",
+      "--variant=butterfly",
+      "--level=normal",
+      "--runs=50",
+      "--ascii"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 12.7,
+     "reference": "R4 estimate: 50 x 194 ms (O/qualification/butterfly-normal-netswap) + 3 s",
+     "boundSeconds": 50
+    },
+    {
+     "label": "C9N-T03-gp-flower",
+     "argv": [
+      "tests/perf.js",
+      "--variant=flower",
+      "--level=normal",
+      "--runs=50",
+      "--ascii"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 20.6,
+     "reference": "R4 estimate: 50 x 351 ms (O/qualification/flower-normal-netswap) + 3 s",
+     "boundSeconds": 61
+    },
+    {
+     "label": "C9N-T03-gp-diagonalX",
+     "argv": [
+      "tests/perf.js",
+      "--variant=diagonalX",
+      "--level=normal",
+      "--runs=50",
+      "--ascii"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 5.3,
+     "reference": "R4 estimate: 50 x 46 ms (O/qualification/diagonalX-normal-netswap) + 3 s",
+     "boundSeconds": 38
+    }
+   ],
+   "aggregateBoundSeconds": 267
+  },
+  {
+   "id": "Q-T04",
+   "task": "T04",
+   "what": "the 135 cells of the unchanged qualification protocol, one invocation each",
+   "locked": true,
+   "cwd": "generator",
+   "pool": "qualification",
+   "invocations": [
+    {
+     "label": "C9N-T04-classic4-veryEasy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.02,
+     "reference": "R3 classic4/veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-classic4-easy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.552,
+     "reference": "R3 classic4/easy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-classic4-normal",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.629,
+     "reference": "R3 classic4/normal",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-classic4-hard",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.688,
+     "reference": "R3 classic4/hard",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T04-classic4-expert",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-expert.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.786,
+     "reference": "R3 classic4/expert",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T04-classic4-master",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.775,
+     "reference": "R3 classic4/master",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T04-classic4-nightmare",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.959,
+     "reference": "R3 classic4/nightmare",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T04-classic4-hell1",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-hell1.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.844,
+     "reference": "R3 classic4/hell1",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T04-classic4-hell2",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic4",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic4-hell2.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.843,
+     "reference": "R3 classic4/hell2",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T04-classic6-veryEasy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.032,
+     "reference": "R3 classic6/veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-classic6-easy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.06,
+     "reference": "R3 classic6/easy",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T04-classic6-normal",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.275,
+     "reference": "R3 classic6/normal",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T04-classic6-hard",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.206,
+     "reference": "R3 classic6/hard",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T04-classic6-expert",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-expert.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 2.178,
+     "reference": "R3 classic6/expert",
+     "boundSeconds": 34
+    },
+    {
+     "label": "C9N-T04-classic6-master",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 2.614,
+     "reference": "R3 classic6/master",
+     "boundSeconds": 34
+    },
+    {
+     "label": "C9N-T04-classic6-nightmare",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 2.778,
+     "reference": "R3 classic6/nightmare",
+     "boundSeconds": 35
+    },
+    {
+     "label": "C9N-T04-classic6-hell1",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-hell1.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 3.122,
+     "reference": "R3 classic6/hell1",
+     "boundSeconds": 35
+    },
+    {
+     "label": "C9N-T04-classic6-hell2",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic6",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic6-hell2.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 2.967,
+     "reference": "R3 classic6/hell2",
+     "boundSeconds": 35
+    },
+    {
+     "label": "C9N-T04-classic9-veryEasy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.037,
+     "reference": "R3 classic9/veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-classic9-easy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 3.711,
+     "reference": "R3 classic9/easy",
+     "boundSeconds": 36
+    },
+    {
+     "label": "C9N-T04-classic9-normal",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 4.498,
+     "reference": "R3 classic9/normal",
+     "boundSeconds": 37
+    },
+    {
+     "label": "C9N-T04-classic9-hard",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.664,
+     "reference": "R3 classic9/hard",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-classic9-expert",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-expert.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.3,
+     "reference": "R3 classic9/expert",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T04-classic9-master",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.208,
+     "reference": "R3 classic9/master",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T04-classic9-nightmare",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 7.741,
+     "reference": "R3 classic9/nightmare",
+     "boundSeconds": 42
+    },
+    {
+     "label": "C9N-T04-classic9-hell1",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-hell1.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 27.438,
+     "reference": "R3 classic9/hell1",
+     "boundSeconds": 72
+    },
+    {
+     "label": "C9N-T04-classic9-hell2",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=classic9",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/classic9-hell2.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 40.586,
+     "reference": "R3 classic9/hell2",
+     "boundSeconds": 91
+    },
+    {
+     "label": "C9N-T04-mega12-veryEasy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.08,
+     "reference": "R3 mega12/veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-mega12-easy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.199,
+     "reference": "R3 mega12/easy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-mega12-normal",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.404,
+     "reference": "R3 mega12/normal",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-mega12-hard",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.725,
+     "reference": "R3 mega12/hard",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T04-mega12-expert",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-expert.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 5.864,
+     "reference": "R3 mega12/expert",
+     "boundSeconds": 39
+    },
+    {
+     "label": "C9N-T04-mega12-master",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.843,
+     "reference": "R3 mega12/master",
+     "boundSeconds": 33
+    },
+    {
+     "label": "C9N-T04-mega12-nightmare",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 14.542,
+     "reference": "R3 mega12/nightmare",
+     "boundSeconds": 52
+    },
+    {
+     "label": "C9N-T04-mega12-hell1",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-hell1.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 149.571,
+     "reference": "R3 mega12/hell1",
+     "boundSeconds": 255
+    },
+    {
+     "label": "C9N-T04-mega12-hell2",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega12",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega12-hell2.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 43.466,
+     "reference": "R3 mega12/hell2",
+     "boundSeconds": 96
+    },
+    {
+     "label": "C9N-T04-mega16-veryEasy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.107,
+     "reference": "R3 mega16/veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-mega16-easy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.242,
+     "reference": "R3 mega16/easy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-mega16-normal",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.442,
+     "reference": "R3 mega16/normal",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-mega16-hard",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.591,
+     "reference": "R3 mega16/hard",
+     "boundSeconds": 33
+    },
+    {
+     "label": "C9N-T04-mega16-expert",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-expert.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 155.848,
+     "reference": "R3 mega16/expert",
+     "boundSeconds": 264
+    },
+    {
+     "label": "C9N-T04-mega16-master",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 6.333,
+     "reference": "R3 mega16/master",
+     "boundSeconds": 40
+    },
+    {
+     "label": "C9N-T04-mega16-nightmare",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 58.117,
+     "reference": "R3 mega16/nightmare",
+     "boundSeconds": 118
+    },
+    {
+     "label": "C9N-T04-mega16-hell1",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-hell1.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 270.011,
+     "reference": "R3 mega16/hell1",
+     "boundSeconds": 436
+    },
+    {
+     "label": "C9N-T04-mega16-hell2",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=mega16",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/mega16-hell2.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 30.469,
+     "reference": "R3 mega16/hell2",
+     "boundSeconds": 76
+    },
+    {
+     "label": "C9N-T04-diagonalX-veryEasy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.045,
+     "reference": "R3 diagonalX/veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-diagonalX-easy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 8.484,
+     "reference": "R3 diagonalX/easy",
+     "boundSeconds": 43
+    },
+    {
+     "label": "C9N-T04-diagonalX-normal",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.6,
+     "reference": "R3 diagonalX/normal",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-diagonalX-hard",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.253,
+     "reference": "R3 diagonalX/hard",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-diagonalX-expert",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-expert.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 41.574,
+     "reference": "R3 diagonalX/expert",
+     "boundSeconds": 93
+    },
+    {
+     "label": "C9N-T04-diagonalX-master",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.305,
+     "reference": "R3 diagonalX/master",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T04-diagonalX-nightmare",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 12.337,
+     "reference": "R3 diagonalX/nightmare",
+     "boundSeconds": 49
+    },
+    {
+     "label": "C9N-T04-diagonalX-hell1",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-hell1.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 148.65,
+     "reference": "R3 diagonalX/hell1",
+     "boundSeconds": 253
+    },
+    {
+     "label": "C9N-T04-diagonalX-hell2",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=diagonalX",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/diagonalX-hell2.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 10.166,
+     "reference": "R3 diagonalX/hell2",
+     "boundSeconds": 46
+    },
+    {
+     "label": "C9N-T04-hyper-veryEasy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.043,
+     "reference": "R3 hyper/veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-hyper-easy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 8.846,
+     "reference": "R3 hyper/easy",
+     "boundSeconds": 44
+    },
+    {
+     "label": "C9N-T04-hyper-normal",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 2.444,
+     "reference": "R3 hyper/normal",
+     "boundSeconds": 34
+    },
+    {
+     "label": "C9N-T04-hyper-hard",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.382,
+     "reference": "R3 hyper/hard",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-hyper-expert",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-expert.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 26.106,
+     "reference": "R3 hyper/expert",
+     "boundSeconds": 70
+    },
+    {
+     "label": "C9N-T04-hyper-master",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.424,
+     "reference": "R3 hyper/master",
+     "boundSeconds": 33
+    },
+    {
+     "label": "C9N-T04-hyper-nightmare",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 15.544,
+     "reference": "R3 hyper/nightmare",
+     "boundSeconds": 54
+    },
+    {
+     "label": "C9N-T04-hyper-hell1",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-hell1.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 71.832,
+     "reference": "R3 hyper/hell1",
+     "boundSeconds": 138
+    },
+    {
+     "label": "C9N-T04-hyper-hell2",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=hyper",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/hyper-hell2.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 17.814,
+     "reference": "R3 hyper/hell2",
+     "boundSeconds": 57
+    },
+    {
+     "label": "C9N-T04-jigsaw9-veryEasy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.223,
+     "reference": "R3 jigsaw9/veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-jigsaw9-easy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 2.111,
+     "reference": "R3 jigsaw9/easy",
+     "boundSeconds": 34
+    },
+    {
+     "label": "C9N-T04-jigsaw9-normal",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.59,
+     "reference": "R3 jigsaw9/normal",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-jigsaw9-hard",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.483,
+     "reference": "R3 jigsaw9/hard",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-jigsaw9-expert",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-expert.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 42.416,
+     "reference": "R3 jigsaw9/expert",
+     "boundSeconds": 94
+    },
+    {
+     "label": "C9N-T04-jigsaw9-master",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 2.29,
+     "reference": "R3 jigsaw9/master",
+     "boundSeconds": 34
+    },
+    {
+     "label": "C9N-T04-jigsaw9-nightmare",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 27.15,
+     "reference": "R3 jigsaw9/nightmare",
+     "boundSeconds": 71
+    },
+    {
+     "label": "C9N-T04-jigsaw9-hell1",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-hell1.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 74.082,
+     "reference": "R3 jigsaw9/hell1",
+     "boundSeconds": 142
+    },
+    {
+     "label": "C9N-T04-jigsaw9-hell2",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=jigsaw9",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/jigsaw9-hell2.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 21.975,
+     "reference": "R3 jigsaw9/hell2",
+     "boundSeconds": 63
+    },
+    {
+     "label": "C9N-T04-killer-veryEasy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.057,
+     "reference": "R3 killer/veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-killer-easy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.191,
+     "reference": "R3 killer/easy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-killer-normal",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 7.337,
+     "reference": "R3 killer/normal",
+     "boundSeconds": 42
+    },
+    {
+     "label": "C9N-T04-killer-hard",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 24.296,
+     "reference": "R3 killer/hard",
+     "boundSeconds": 67
+    },
+    {
+     "label": "C9N-T04-killer-expert",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-expert.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 43.582,
+     "reference": "R3 killer/expert",
+     "boundSeconds": 96
+    },
+    {
+     "label": "C9N-T04-killer-master",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 54.273,
+     "reference": "R3 killer/master",
+     "boundSeconds": 112
+    },
+    {
+     "label": "C9N-T04-killer-nightmare",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 59.492,
+     "reference": "R3 killer/nightmare",
+     "boundSeconds": 120
+    },
+    {
+     "label": "C9N-T04-killer-hell1",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-hell1.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 100.558,
+     "reference": "R3 killer/hell1",
+     "boundSeconds": 181
+    },
+    {
+     "label": "C9N-T04-killer-hell2",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=killer",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/killer-hell2.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 56.125,
+     "reference": "R3 killer/hell2",
+     "boundSeconds": 115
+    },
+    {
+     "label": "C9N-T04-greaterThan-veryEasy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.137,
+     "reference": "R3 greaterThan/veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-greaterThan-easy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.215,
+     "reference": "R3 greaterThan/easy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-greaterThan-normal",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 10.514,
+     "reference": "R3 greaterThan/normal",
+     "boundSeconds": 46
+    },
+    {
+     "label": "C9N-T04-greaterThan-hard",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 3.49,
+     "reference": "R3 greaterThan/hard",
+     "boundSeconds": 36
+    },
+    {
+     "label": "C9N-T04-greaterThan-expert",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-expert.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 23.02,
+     "reference": "R3 greaterThan/expert",
+     "boundSeconds": 65
+    },
+    {
+     "label": "C9N-T04-greaterThan-master",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 13.529,
+     "reference": "R3 greaterThan/master",
+     "boundSeconds": 51
+    },
+    {
+     "label": "C9N-T04-greaterThan-nightmare",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 54.021,
+     "reference": "R3 greaterThan/nightmare",
+     "boundSeconds": 112
+    },
+    {
+     "label": "C9N-T04-greaterThan-hell1",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-hell1.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 214.433,
+     "reference": "R3 greaterThan/hell1",
+     "boundSeconds": 352
+    },
+    {
+     "label": "C9N-T04-greaterThan-hell2",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=greaterThan",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/greaterThan-hell2.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 40.276,
+     "reference": "R3 greaterThan/hell2",
+     "boundSeconds": 91
+    },
+    {
+     "label": "C9N-T04-samurai-veryEasy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.14,
+     "reference": "R3 samurai/veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-samurai-easy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 4.487,
+     "reference": "R3 samurai/easy",
+     "boundSeconds": 37
+    },
+    {
+     "label": "C9N-T04-samurai-normal",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 4.978,
+     "reference": "R3 samurai/normal",
+     "boundSeconds": 38
+    },
+    {
+     "label": "C9N-T04-samurai-hard",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 3.037,
+     "reference": "R3 samurai/hard",
+     "boundSeconds": 35
+    },
+    {
+     "label": "C9N-T04-samurai-expert",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-expert.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 9.619,
+     "reference": "R3 samurai/expert",
+     "boundSeconds": 45
+    },
+    {
+     "label": "C9N-T04-samurai-master",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 15.802,
+     "reference": "R3 samurai/master",
+     "boundSeconds": 54
+    },
+    {
+     "label": "C9N-T04-samurai-nightmare",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 134.412,
+     "reference": "R3 samurai/nightmare",
+     "boundSeconds": 232
+    },
+    {
+     "label": "C9N-T04-samurai-hell1",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-hell1.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 202.255,
+     "reference": "R3 samurai/hell1",
+     "boundSeconds": 334
+    },
+    {
+     "label": "C9N-T04-samurai-hell2",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=samurai",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/samurai-hell2.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 92.87,
+     "reference": "R3 samurai/hell2",
+     "boundSeconds": 170
+    },
+    {
+     "label": "C9N-T04-sohei-veryEasy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.104,
+     "reference": "R3 sohei/veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-sohei-easy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 3.503,
+     "reference": "R3 sohei/easy",
+     "boundSeconds": 36
+    },
+    {
+     "label": "C9N-T04-sohei-normal",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 6.945,
+     "reference": "R3 sohei/normal",
+     "boundSeconds": 41
+    },
+    {
+     "label": "C9N-T04-sohei-hard",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 2.561,
+     "reference": "R3 sohei/hard",
+     "boundSeconds": 34
+    },
+    {
+     "label": "C9N-T04-sohei-expert",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-expert.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 8.597,
+     "reference": "R3 sohei/expert",
+     "boundSeconds": 43
+    },
+    {
+     "label": "C9N-T04-sohei-master",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 7.115,
+     "reference": "R3 sohei/master",
+     "boundSeconds": 41
+    },
+    {
+     "label": "C9N-T04-sohei-nightmare",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 105.958,
+     "reference": "R3 sohei/nightmare",
+     "boundSeconds": 189
+    },
+    {
+     "label": "C9N-T04-sohei-hell1",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-hell1.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 150.811,
+     "reference": "R3 sohei/hell1",
+     "boundSeconds": 257
+    },
+    {
+     "label": "C9N-T04-sohei-hell2",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=sohei",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/sohei-hell2.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 53.6,
+     "reference": "R3 sohei/hell2",
+     "boundSeconds": 111
+    },
+    {
+     "label": "C9N-T04-butterfly-veryEasy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.071,
+     "reference": "R3 butterfly/veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-butterfly-easy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 3.982,
+     "reference": "R3 butterfly/easy",
+     "boundSeconds": 36
+    },
+    {
+     "label": "C9N-T04-butterfly-normal",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 2.58,
+     "reference": "R3 butterfly/normal",
+     "boundSeconds": 34
+    },
+    {
+     "label": "C9N-T04-butterfly-hard",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.296,
+     "reference": "R3 butterfly/hard",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T04-butterfly-expert",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-expert.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 15.115,
+     "reference": "R3 butterfly/expert",
+     "boundSeconds": 53
+    },
+    {
+     "label": "C9N-T04-butterfly-master",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 3.478,
+     "reference": "R3 butterfly/master",
+     "boundSeconds": 36
+    },
+    {
+     "label": "C9N-T04-butterfly-nightmare",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 39.527,
+     "reference": "R3 butterfly/nightmare",
+     "boundSeconds": 90
+    },
+    {
+     "label": "C9N-T04-butterfly-hell1",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-hell1.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 148.959,
+     "reference": "R3 butterfly/hell1",
+     "boundSeconds": 254
+    },
+    {
+     "label": "C9N-T04-butterfly-hell2",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=butterfly",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/butterfly-hell2.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 45.054,
+     "reference": "R3 butterfly/hell2",
+     "boundSeconds": 98
+    },
+    {
+     "label": "C9N-T04-flower-veryEasy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.08,
+     "reference": "R3 flower/veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-flower-easy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 3.148,
+     "reference": "R3 flower/easy",
+     "boundSeconds": 35
+    },
+    {
+     "label": "C9N-T04-flower-normal",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 3.795,
+     "reference": "R3 flower/normal",
+     "boundSeconds": 36
+    },
+    {
+     "label": "C9N-T04-flower-hard",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 4.163,
+     "reference": "R3 flower/hard",
+     "boundSeconds": 37
+    },
+    {
+     "label": "C9N-T04-flower-expert",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-expert.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 25.812,
+     "reference": "R3 flower/expert",
+     "boundSeconds": 69
+    },
+    {
+     "label": "C9N-T04-flower-master",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 7.022,
+     "reference": "R3 flower/master",
+     "boundSeconds": 41
+    },
+    {
+     "label": "C9N-T04-flower-nightmare",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 153.023,
+     "reference": "R3 flower/nightmare",
+     "boundSeconds": 260
+    },
+    {
+     "label": "C9N-T04-flower-hell1",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-hell1.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 119.808,
+     "reference": "R3 flower/hell1",
+     "boundSeconds": 210
+    },
+    {
+     "label": "C9N-T04-flower-hell2",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=flower",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/flower-hell2.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 30.845,
+     "reference": "R3 flower/hell2",
+     "boundSeconds": 77
+    },
+    {
+     "label": "C9N-T04-wordoku-veryEasy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=veryEasy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-veryEasy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.058,
+     "reference": "R3 wordoku/veryEasy",
+     "boundSeconds": 31
+    },
+    {
+     "label": "C9N-T04-wordoku-easy",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=easy",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-easy.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 3.536,
+     "reference": "R3 wordoku/easy",
+     "boundSeconds": 36
+    },
+    {
+     "label": "C9N-T04-wordoku-normal",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=normal",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-normal.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 4.688,
+     "reference": "R3 wordoku/normal",
+     "boundSeconds": 38
+    },
+    {
+     "label": "C9N-T04-wordoku-hard",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=hard",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-hard.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 0.83,
+     "reference": "R3 wordoku/hard",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T04-wordoku-expert",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=expert",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-expert.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.559,
+     "reference": "R3 wordoku/expert",
+     "boundSeconds": 33
+    },
+    {
+     "label": "C9N-T04-wordoku-master",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=master",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-master.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 1.315,
+     "reference": "R3 wordoku/master",
+     "boundSeconds": 32
+    },
+    {
+     "label": "C9N-T04-wordoku-nightmare",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=nightmare",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-nightmare.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 4.921,
+     "reference": "R3 wordoku/nightmare",
+     "boundSeconds": 38
+    },
+    {
+     "label": "C9N-T04-wordoku-hell1",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=hell1",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-hell1.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 35.456,
+     "reference": "R3 wordoku/hell1",
+     "boundSeconds": 84
+    },
+    {
+     "label": "C9N-T04-wordoku-hell2",
+     "argv": [
+      "tests/qualify.js",
+      "--variant=wordoku",
+      "--level=hell2",
+      "--jobs=4",
+      "--quiet",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/cells/wordoku-hell2.json"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": 36.064,
+     "reference": "R3 wordoku/hell2",
+     "boundSeconds": 85
+    }
+   ],
+   "aggregateBoundSeconds": 9519
+  },
+  {
+   "id": "Q-T04-merge",
+   "task": "T04",
+   "what": "the merge of the 135 cells into one record (no generation)",
+   "locked": false,
+   "cwd": "generator",
+   "pool": "qualification",
+   "invocations": [
+    {
+     "label": "C9N-T04-merge",
+     "argv": [
+      "tests/qualify.js",
+      "--merge=../docs/classic9-normal-hit-rate/evidence/T04/cells",
+      "--jobs=4",
+      "--json=../docs/classic9-normal-hit-rate/evidence/T04/qualification.json",
+      "--markdown=../docs/classic9-normal-hit-rate/evidence/T04/qualification.md"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": null,
+     "reference": null,
+     "boundSeconds": 300
+    }
+   ],
+   "aggregateBoundSeconds": 300
+  },
+  {
+   "id": "VERIFY-T02a",
+   "task": "orchestrator",
+   "what": "hash merge-check of T02a",
+   "locked": false,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-VERIFY-T02a-h520",
+     "argv": [
+      "tests/perf.js",
+      "--hash-merge=../docs/classic9-normal-hit-rate/evidence/T02a/h520",
+      "--check-hashes"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": null,
+     "reference": null,
+     "boundSeconds": 60
+    }
+   ],
+   "aggregateBoundSeconds": 60
+  },
+  {
+   "id": "VERIFY-T02b",
+   "task": "orchestrator",
+   "what": "hash, wire and golden merge-checks of T02b",
+   "locked": false,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-VERIFY-T02b-h520",
+     "argv": [
+      "tests/perf.js",
+      "--hash-merge=../docs/classic9-normal-hit-rate/evidence/T02b/h520",
+      "--check-hashes"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": null,
+     "reference": null,
+     "boundSeconds": 60
+    },
+    {
+     "label": "C9N-VERIFY-T02b-wire",
+     "argv": [
+      "tests/replay-fixtures.js",
+      "--merge=../docs/classic9-normal-hit-rate/evidence/T02b/wire",
+      "--check"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": null,
+     "reference": null,
+     "boundSeconds": 60
+    },
+    {
+     "label": "C9N-VERIFY-T02b-golden",
+     "argv": [
+      "tests/replay-goldens.js",
+      "--merge=../docs/classic9-normal-hit-rate/evidence/T02b/golden",
+      "--check"
+     ],
+     "exitCodes": [
+      0
+     ],
+     "referenceSeconds": null,
+     "reference": null,
+     "boundSeconds": 60
+    }
+   ],
+   "aggregateBoundSeconds": 180
+  }
+ ],
+ "totals": {
+  "families": 22,
+  "invocations": 285,
+  "lockedBoundSeconds": 17324,
+  "fileOnlyBoundSeconds": 1020,
+  "totalBoundSeconds": 18344,
+  "lockedReferenceSeconds": 5483,
+  "expectedSeconds": 6653,
+  "expectedRule": "the locked references, with the 135 qualification cells at the seconds they used in improve-generating-v5 T22b (4,768.1 s, its execution log) instead of their unit sum"
+ },
+ "approval": null
+}

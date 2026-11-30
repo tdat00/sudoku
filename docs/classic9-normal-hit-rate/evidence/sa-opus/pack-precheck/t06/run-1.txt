@@ -1,0 +1,235 @@
+== overlay of docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/draft-1.md
+A1 generator/js/variants/extra-regions.js x1
+A2 generator/js/variants/extra-regions.js x1
+B1 generator/js/variants/jigsaw.js x1
+C1 generator/js/variants/wordoku.js x1
+D1 generator/tests/fixtures/perf-helper.js x1
+D2 generator/tests/fixtures/perf-helper.js x1
+D3 generator/tests/fixtures/perf-helper.js x1
+OVERLAY 4 files in docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\ov-run-1
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   bits: 32 passed  (69 ms)
+ok   board-view: 37 passed  (52 ms)
+ok   constraints: 43 passed  (82 ms)
+ok   exchange: 20 passed  (215 ms)
+ok   harness: 25 passed  (2.03 s)
+ok   logical-solver: 105 passed  (364 ms)
+ok   model: 55 passed  (40 ms)
+ok   solver: 53 passed  (2.72 s)
+ok   symbols: 12 passed  (2 ms)
+ok   tech-als: 174 passed  (16.33 s)
+ok   tech-basic: 167 passed  (1.84 s)
+ok   tech-cage: 33 passed  (28 ms)
+ok   tech-chain: 239 passed  (25.89 s)
+ok   tech-fish: 488 passed  (21.66 s)
+ok   tech-subset: 172 passed  (8.78 s)
+ok   tech-wing: 496 passed  (11.42 s)
+ok   techniques: 286 passed  (6.66 s)
+ok   wordbook: 7 passed  (10 ms)
+
+Suites: 18
+Tests:  2444 total, 2444 passed, 0 failed, 0 skipped
+Time:   98.20 s running tests, 98.58 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-1/qs-g/core-shared.json
+S-AV14-opus-t06-run-1-qs-core-shared exit=0 seconds=98.854
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   steps: 59 passed  (31.67 s)
+
+Suites: 1
+Tests:  59 total, 59 passed, 0 failed, 0 skipped
+Time:   31.67 s running tests, 31.86 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-1/qs-g/steps.json
+S-AV14-opus-t06-run-1-qs-steps exit=0 seconds=32.048
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   replay: 159 passed  (31.25 s)
+
+Suites: 1
+Tests:  159 total, 159 passed, 0 failed, 0 skipped
+Time:   31.25 s running tests, 31.44 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-1/qs-g/replay.json
+S-AV14-opus-t06-run-1-qs-replay exit=0 seconds=31.633
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   mega: 108 passed  (21.11 s)
+
+Suites: 1
+Tests:  108 total, 108 passed, 0 failed, 0 skipped
+Time:   21.11 s running tests, 21.30 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-1/qs-g/mega.json
+S-AV14-opus-t06-run-1-qs-mega exit=0 seconds=21.504
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   a11y: 31 passed  (79 ms)
+ok   cache: 129 passed  (13.53 s)
+(node:17540) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok   controls: 52 passed  (174 ms)
+ok   difficulty-diagnostics: 94 passed  (13.38 s)
+ok   difficulty-floor: 48 passed  (19.70 s)
+ok   digger: 80 passed  (1.06 s)
+ok   events: 68 passed  (614 ms)
+ok   export: 87 passed  (4.97 s)
+ok   format: 18 passed  (164 ms)
+ok   full-grid: 51 passed  (2.62 s)
+FAIL help: 29 passed, 1 failed  (4.31 s)
+ok   history: 59 passed  (1.66 s)
+ok   i18n: 97 passed  (1.65 s)
+FAIL manual-corpus: 48 passed, 5 failed  (5.20 s)
+ok   mega-contract: 44 passed  (3.01 s)
+ok   multigrid: 184 passed  (24.08 s)
+ok   pattern-cost-tools: 44 passed  (4.73 s)
+ok   perf-tooling: 31 passed  (13.05 s)
+ok   purity: 42 passed  (23 ms)
+ok   qualification-records: 46 passed  (2.02 s)
+ok   recovery-profile: 28 passed  (962 ms)
+ok   replay-recorders: 39 passed  (12.41 s)
+ok   result-view: 23 passed  (1.16 s)
+ok   rng: 28 passed  (29 ms)
+ok   smoke: 44 passed  (2.73 s)
+ok   store: 91 passed  (110 ms)
+ok   technique-weights: 20 passed  (7 ms)
+ok   theme: 57 passed  (31 ms)
+ok   ui-contract: 68 passed  (321 ms)
+ok   variants-registry: 12 passed  (10 ms)
+ok   worker: 166 passed  (46.46 s)
+
+Failures:
+  FAIL help > help: the user guide > mentions every registered variant id, with its digits, cell count and levels right
+       AssertionError: expected "veryEasy, normal–hard, master–nightmare, hell2" to be "veryEasy–hard, master–nightmare, hell2"
+       at Q:\git\sudoku\generator\tests\suites\help.test.js:538:30
+       at Array.forEach (<anonymous>)
+       at Q:\git\sudoku\generator\tests\suites\help.test.js:531:28
+       at Array.forEach (<anonymous>)
+  FAIL manual-corpus > manual corpora: the adapters of the manual suites, read in memory (Node only) > the selectors of the early gates pick exactly one test > jigsaw: "> <level>: <count> puzzles > I5:" selects one test per published level, none for a hidden one
+       AssertionError: expected Array(8)["veryEasy", "easy", "normal", "hard", "expert", "master", "nightmare", "hell2"] to equal Array(7)["veryEasy", "easy", "normal", "hard", "master", "nightmare", "hell2"]
+       at Object.<anonymous> (Q:\git\sudoku\generator\tests\suites\manual-corpus.test.js:515:41)
+       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+       at async main (Q:\git\sudoku\generator\tests\node-runner.js:357:19)
+  FAIL manual-corpus > manual corpora: the adapters of the manual suites, read in memory (Node only) > the selectors of the early gates pick exactly one test > wordoku: "> <level>: <count> puzzles > I5:" selects one test per published level, none for a hidden one
+       AssertionError: expected Array(7)["veryEasy", "easy", "normal", "hard", "expert", "master", "nightmare"] to equal Array(6)["veryEasy", "easy", "hard", "expert", "master", "nightmare"]
+       at Object.<anonymous> (Q:\git\sudoku\generator\tests\suites\manual-corpus.test.js:515:41)
+       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+       at async main (Q:\git\sudoku\generator\tests\node-runner.js:357:19)
+  FAIL manual-corpus > manual corpora: the adapters of the manual suites, read in memory (Node only) > the selectors of the early gates pick exactly one test > extra-regions: "> <variant> <level>: <count> puzzles > I5:" selects one test per variant and published level, none for a hidden one
+       AssertionError: expected Array(7)["veryEasy", "easy", "normal", "hard", "master", "nightmare", "hell2"] to equal Array(6)["veryEasy", "normal", "hard", "master", "nightmare", "hell2"]
+       at Q:\git\sudoku\generator\tests\suites\manual-corpus.test.js:531:35
+       at Array.forEach (<anonymous>)
+       at Object.<anonymous> (Q:\git\sudoku\generator\tests\suites\manual-corpus.test.js:530:32)
+       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  FAIL manual-corpus > manual corpora: the adapters of the manual suites, read in memory (Node only) > the fixed diagnostic corpora keep their ladder, seeds and guard (MS18c) > lists the fixed ladder and the published levels of every suite: killer and extra-regions nine, wordoku eight, and no corpus is built by reading the lazy keys
+       AssertionError: expected Array(8)["veryEasy", "easy", "normal", "hard", "expert", "master", "nightmare", "hell2"] to equal Array(7)["veryEasy", "easy", "normal", "hard", "master", "nightmare", "hell2"]
+       at Q:\git\sudoku\generator\tests\suites\manual-corpus.test.js:611:50
+       at Array.forEach (<anonymous>)
+       at Object.<anonymous> (Q:\git\sudoku\generator\tests\suites\manual-corpus.test.js:607:14)
+       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  FAIL manual-corpus > manual corpora: the adapters of the manual suites, read in memory (Node only) > the performance table and its smoke cells follow the published offers (MS18c) > has one positive target for each of the 85 offered cells of the registry, 62 unchanged, 17 recalibrated (MS18d) and 6 added (improve-generating-v5), and none for the 50 others (33 removed, 17 never offered)
+       AssertionError: expected Array(2)["diagonalX/easy", 2185] to equal Array(2)["diagonalX/easy", 200]
+       at Q:\git\sudoku\generator\tests\suites\manual-corpus.test.js:825:37
+       at Array.forEach (<anonymous>)
+       at Q:\git\sudoku\generator\tests\suites\manual-corpus.test.js:816:32
+       at Array.forEach (<anonymous>)
+
+Suites: 31
+Tests:  1864 total, 1858 passed, 6 failed, 0 skipped
+Time:   180.27 s running tests, 180.67 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-1/qs-g/own-fast.json
+S-AV14-opus-t06-run-1-qs-own-fast exit=1 seconds=180.924
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   digger-target: 75 passed  (1.98 s)
+
+Suites: 1
+Tests:  75 total, 75 passed, 0 failed, 0 skipped
+Time:   1.98 s running tests, 2.18 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-1/qs-g/digger-target.json
+S-AV14-opus-t06-run-1-qs-digger-target exit=0 seconds=2.38
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   pipeline: 174 passed  (38.34 s)
+
+Suites: 1
+Tests:  174 total, 174 passed, 0 failed, 0 skipped
+Time:   38.34 s running tests, 38.57 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-1/qs-g/pipeline.json
+S-AV14-opus-t06-run-1-qs-pipeline exit=0 seconds=38.768
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   player: 70 passed  (43.43 s)
+
+Suites: 1
+Tests:  70 total, 70 passed, 0 failed, 0 skipped
+Time:   43.43 s running tests, 43.62 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-1/qs-g/player.json
+S-AV14-opus-t06-run-1-qs-player exit=0 seconds=43.817
+Sudoku Player tests  (node v26.13.0)
+Sources: 40 loaded, 0 listed but not present (--verbose lists them)
+
+ok   bits: 32 passed  (66 ms)
+ok   board-view: 37 passed  (60 ms)
+ok   constraints: 43 passed  (79 ms)
+ok   exchange: 20 passed  (220 ms)
+ok   harness: 25 passed  (1.83 s)
+ok   logical-solver: 105 passed  (334 ms)
+ok   model: 55 passed  (41 ms)
+ok   solver: 53 passed  (2.73 s)
+ok   symbols: 12 passed  (2 ms)
+ok   tech-als: 174 passed  (16.33 s)
+ok   tech-basic: 167 passed  (1.85 s)
+ok   tech-cage: 33 passed  (27 ms)
+ok   tech-chain: 239 passed  (25.85 s)
+ok   tech-fish: 488 passed  (21.35 s)
+ok   tech-subset: 172 passed  (8.73 s)
+ok   tech-wing: 496 passed  (11.34 s)
+ok   techniques: 286 passed  (7.00 s)
+ok   wordbook: 7 passed  (8 ms)
+ok   a11y: 24 passed  (19 ms)
+ok   app: 15 passed  (12 ms)
+ok   fixtures: 21 passed  (14 ms)
+ok   help-example-tools: 51 passed  (4.87 s)
+ok   help: 28 passed  (6.43 s)
+ok   i18n: 77 passed  (211 ms)
+ok   importer: 97 passed  (336 ms)
+ok   model-aids: 7 passed  (2 ms)
+ok   play: 75 passed  (541 ms)
+ok   progress: 27 passed  (52 ms)
+ok   store: 17 passed  (3 ms)
+ok   text-boards: 14 passed  (14 ms)
+ok   theme: 54 passed  (36 ms)
+ok   ui-contract: 63 passed  (157 ms)
+
+Suites: 32
+Tests:  3014 total, 3014 passed, 0 failed, 0 skipped
+Time:   110.54 s running tests, 110.89 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-1/qs-p.json
+(node:12432) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+S-AV14-opus-t06-run-1-qs-p exit=0 seconds=111.333
+== overlay removed: True
+== summary
+core-shared.json: total 2444, passed 2444, failed 0, skipped 0, complete true, sourceStable true
+digger-target.json: total 75, passed 75, failed 0, skipped 0, complete true, sourceStable true
+mega.json: total 108, passed 108, failed 0, skipped 0, complete true, sourceStable true
+own-fast.json: total 1864, passed 1858, failed 6, skipped 0, complete true, sourceStable true
+pipeline.json: total 174, passed 174, failed 0, skipped 0, complete true, sourceStable true
+player.json: total 70, passed 70, failed 0, skipped 0, complete true, sourceStable true
+replay.json: total 159, passed 159, failed 0, skipped 0, complete true, sourceStable true
+steps.json: total 59, passed 59, failed 0, skipped 0, complete true, sourceStable true
+qs-p.json: total 3014, passed 3014, failed 0, skipped 0, complete true, sourceStable true
+records 9; generator total 4953; all 7967; not passed 6
+NOT PASSED own-fast.json | fail | help > help: the user guide > mentions every registered variant id, with its digits, cell count and levels right :: expected "veryEasy, normal–hard, master–nightmare, hell2" to be "veryEasy–hard, master–nightmare, hell2"
+NOT PASSED own-fast.json | fail | manual-corpus > manual corpora: the adapters of the manual suites, read in memory (Node only) > the selectors of the early gates pick exactly one test > jigsaw: "> <level>: <count> puzzles > I5:" selects one test per published level, none for a hidden one :: expected Array(8)["veryEasy", "easy", "normal", "hard", "expert", "master", "nightmare", "hell2"] to equal Array(7)["veryEasy", "easy", "normal", "hard", "master", "nightmare", "hell2"]
+NOT PASSED own-fast.json | fail | manual-corpus > manual corpora: the adapters of the manual suites, read in memory (Node only) > the selectors of the early gates pick exactly one test > wordoku: "> <level>: <count> puzzles > I5:" selects one test per published level, none for a hidden one :: expected Array(7)["veryEasy", "easy", "normal", "hard", "expert", "master", "nightmare"] to equal Array(6)["veryEasy", "easy", "hard", "expert", "master", "nightmare"]
+NOT PASSED own-fast.json | fail | manual-corpus > manual corpora: the adapters of the manual suites, read in memory (Node only) > the selectors of the early gates pick exactly one test > extra-regions: "> <variant> <level>: <count> puzzles > I5:" selects one test per variant and published level, none for a hidden one :: expected Array(7)["veryEasy", "easy", "normal", "hard", "master", "nightmare", "hell2"] to equal Array(6)["veryEasy", "normal", "hard", "master", "nightmare", "hell2"]
+NOT PASSED own-fast.json | fail | manual-corpus > manual corpora: the adapters of the manual suites, read in memory (Node only) > the fixed diagnostic corpora keep their ladder, seeds and guard (MS18c) > lists the fixed ladder and the published levels of every suite: killer and extra-regions nine, wordoku eight, and no corpus is built by reading the lazy keys :: expected Array(8)["veryEasy", "easy", "normal", "hard", "expert", "master", "nightmare", "hell2"] to equal Array(7)["veryEasy", "easy", "normal", "hard", "master", "nightmare", "hell2"]
+NOT PASSED own-fast.json | fail | manual-corpus > manual corpora: the adapters of the manual suites, read in memory (Node only) > the performance table and its smoke cells follow the published offers (MS18c) > has one positive target for each of the 85 offered cells of the registry, 62 unchanged, 17 recalibrated (MS18d) and 6 added (improve-generating-v5), and none for the 50 others (33 removed, 17 never offered) :: expected Array(2)["diagonalX/easy", 2185] to equal Array(2)["diagonalX/easy", 200]

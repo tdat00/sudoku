@@ -1,0 +1,30 @@
+{
+ "schema": "c9n-qualification-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-qualification-cell.cjs",
+ "family": "Q-T04",
+ "index": 110,
+ "label": "C9N-T04-butterfly-easy",
+ "cell": "butterfly/easy",
+ "shard": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/cells/butterfly-easy.json",
+ "reference": "generator/tests/artifacts/improve-generating-v5/evidence/T22b/qualification.json",
+ "sources": "4400c6feff29f8f7",
+ "summary": {
+  "n": 15,
+  "hits": 1,
+  "rate": 0.06666666666666667,
+  "p50": 1058.8783,
+  "p95": 1236.5025,
+  "max": 1236.5025,
+  "verdict": "hidden",
+  "stopped": "misses",
+  "errors": 0,
+  "approximate": 14,
+  "invalid": 0
+ },
+ "errors": {},
+ "integrity": [],
+ "contract": [],
+ "unexpectedErrors": [],
+ "status": "ok",
+ "exit": 0
+}

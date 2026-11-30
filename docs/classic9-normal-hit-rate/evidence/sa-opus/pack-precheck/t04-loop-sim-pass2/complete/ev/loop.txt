@@ -1,0 +1,3 @@
+Q-T04 1 C9N-T04-classic9-normal-classic9-normal runner=0 gate=0 QUALIFICATION classic9/normal: ok (offered, 36/40)
+Q-T04 2 C9N-T04-mega16-hell1-mega16-hell1 runner=0 gate=0 QUALIFICATION mega16/hell1: ok (hidden, 0/9, stopped time; bounded misses: budget.exceeded 9)
+Q-T04 3 C9N-T04-classic9-easy-classic9-easy runner=0 gate=0 QUALIFICATION classic9/easy: ok (offered, 40/40)

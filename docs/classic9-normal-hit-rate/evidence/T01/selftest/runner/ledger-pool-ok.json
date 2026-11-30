@@ -1,0 +1,25 @@
+{
+  "families": {
+    "Q": {
+      "runs": [
+        {
+          "n": 1,
+          "label": "pool-1",
+          "state": "done",
+          "admission": {
+            "need": 590.0,
+            "remainder": 600.0
+          },
+          "overrun": false,
+          "startedAt": "2026-11-29T19:39:10.115+07:00",
+          "endedAt": "2026-11-29T19:39:10.299+07:00",
+          "exit": 0,
+          "note": null,
+          "seconds": 0.088
+        }
+      ],
+      "used": 0.088
+    }
+  },
+  "schema": "c9n-allowance-2"
+}

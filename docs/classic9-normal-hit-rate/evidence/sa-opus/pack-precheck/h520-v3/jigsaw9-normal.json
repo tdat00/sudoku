@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "regression-hashes",
+  "sourceHash": "8478da8cead3a04b0924db074de1d7e8c45e177a6f6563187b0e35c6fe85cab9",
+  "manifestHash": "b022818aa3fb6736595d5280e80e9e3320e0fca83c1658e18ea8fcacef094304",
+  "node": "v26.13.0",
+  "commit": "009920c32770909d40086fde1a0dd1fa5dff288a",
+  "dirty": true,
+  "generatedAt": "2026-11-29T08:56:59.859Z",
+  "argv": ["--hash-key=jigsaw9/normal","--hash-record=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/h520-v3/jigsaw9-normal.json"],
+  "records": [
+    {"key":"jigsaw9/normal#1","variant":"jigsaw9","level":"normal","seed":1,"hash":"229595a6594b523a","ms":48,"overrides":[]},
+    {"key":"jigsaw9/normal#2","variant":"jigsaw9","level":"normal","seed":2,"hash":"bfdd28db6b1108ef","ms":21,"overrides":[]},
+    {"key":"jigsaw9/normal#3","variant":"jigsaw9","level":"normal","seed":3,"hash":"6e3f276349ae5557","ms":15,"overrides":[]},
+    {"key":"jigsaw9/normal#5","variant":"jigsaw9","level":"normal","seed":5,"hash":"9b8fa6394851bca5","ms":49,"overrides":[]},
+    {"key":"jigsaw9/normal#8","variant":"jigsaw9","level":"normal","seed":8,"hash":"81539fad9a231461","ms":59,"overrides":[]},
+    {"key":"jigsaw9/normal#13","variant":"jigsaw9","level":"normal","seed":13,"hash":"5191bc2b20f4459f","ms":85,"overrides":[]},
+    {"key":"jigsaw9/normal#21","variant":"jigsaw9","level":"normal","seed":21,"hash":"0c21b74b77706e2f","ms":28,"overrides":[]},
+    {"key":"jigsaw9/normal#34","variant":"jigsaw9","level":"normal","seed":34,"hash":"379c679d77e25c21","ms":25,"overrides":[]},
+    {"key":"jigsaw9/normal#55","variant":"jigsaw9","level":"normal","seed":55,"hash":"545e182b73ef3b1f","ms":37,"overrides":[]},
+    {"key":"jigsaw9/normal#89","variant":"jigsaw9","level":"normal","seed":89,"hash":"8387fc84b42859c8","ms":14,"overrides":[]},
+    {"key":"jigsaw9/normal#144","variant":"jigsaw9","level":"normal","seed":144,"hash":"c3c1aaf3b1a0bf37","ms":35,"overrides":[]},
+    {"key":"jigsaw9/normal#233","variant":"jigsaw9","level":"normal","seed":233,"hash":"455e1f77c8cdb9d3","ms":36,"overrides":[]},
+    {"key":"jigsaw9/normal#377","variant":"jigsaw9","level":"normal","seed":377,"hash":"918bb9bf712d4c2b","ms":23,"overrides":[]},
+    {"key":"jigsaw9/normal#610","variant":"jigsaw9","level":"normal","seed":610,"hash":"f3f89aa7588760b3","ms":23,"overrides":[]},
+    {"key":"jigsaw9/normal#987","variant":"jigsaw9","level":"normal","seed":987,"hash":"d199cd3a37aae596","ms":64,"overrides":[]},
+    {"key":"jigsaw9/normal#1597","variant":"jigsaw9","level":"normal","seed":1597,"hash":"72b1875ce209a3e0","ms":24,"overrides":[]},
+    {"key":"jigsaw9/normal#2584","variant":"jigsaw9","level":"normal","seed":2584,"hash":"75897d415d35867d","ms":28,"overrides":[]},
+    {"key":"jigsaw9/normal#4181","variant":"jigsaw9","level":"normal","seed":4181,"hash":"fed3eb4be007b90f","ms":67,"overrides":[]},
+    {"key":"jigsaw9/normal#6765","variant":"jigsaw9","level":"normal","seed":6765,"hash":"58758a2c4fce9f80","ms":74,"overrides":[]},
+    {"key":"jigsaw9/normal#10946","variant":"jigsaw9","level":"normal","seed":10946,"hash":"02f85726a9844efa","ms":43,"overrides":[]}
+  ]
+}

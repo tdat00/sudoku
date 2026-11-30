@@ -12,8 +12,14 @@
   var X = SG.extraRegions;
 
   var LEVELS = ['veryEasy', 'easy', 'normal', 'hard', 'expert', 'master', 'nightmare', 'hell1', 'hell2'];
-  /** The levels of the final qualification (docs/difficulty-rating/qualification.md), the same for both variants. */
-  var PUBLISHED = ['veryEasy', 'normal', 'hard', 'master', 'nightmare', 'hell2'];
+  /**
+   * The levels of the final qualification (docs/difficulty-rating/qualification.md), per variant: diagonalX also
+   * offers easy since the requalification of generator version 3 (classic9-normal-hit-rate).
+   */
+  var PUBLISHED = {
+    diagonalX: ['veryEasy', 'easy', 'normal', 'hard', 'master', 'nightmare', 'hell2'],
+    hyper: ['veryEasy', 'normal', 'hard', 'master', 'nightmare', 'hell2']
+  };
   /**
    * The levels with a public per-level registration below: the offered ones, with their global index in LEVELS.
    * The fixed diagnostic corpus (`puzzleRun`, `allPuzzles`, `hybridRun`) keeps every level of LEVELS, the hidden
@@ -25,7 +31,7 @@
   }
   /** design.md 9.1, the diagonalX / hyper rows (the larger of the two), p95 in ms. */
   var BUDGET_MS = {
-    veryEasy: 80, easy: 200, normal: 1573, hard: 500, expert: 500, master: 1200, nightmare: 10000, hell1: 3000,
+    veryEasy: 80, easy: 2185, normal: 1573, hard: 500, expert: 500, master: 1200, nightmare: 10000, hell1: 3000,
     hell2: 5000
   };
   var PUZZLES_PER_LEVEL = 20;
@@ -270,8 +276,8 @@
     it('offers the levels of the final qualification and refuses the others (measured by tests/qualify.js)',
       function () {
         VARIANT_IDS.forEach(function (id) {
-          expect(SG.variants.get(id).difficultySupport).toEqual(PUBLISHED);
-          SG.difficulty.LEVELS.filter(function (level) { return PUBLISHED.indexOf(level) === -1; })
+          expect(SG.variants.get(id).difficultySupport).toEqual(PUBLISHED[id]);
+          SG.difficulty.LEVELS.filter(function (level) { return PUBLISHED[id].indexOf(level) === -1; })
             .forEach(function (level) {
               expectCode(function () {
                 SG.pipeline.run({ variantId: id, difficulty: level, seed: 1, trace: 'off' }, null);

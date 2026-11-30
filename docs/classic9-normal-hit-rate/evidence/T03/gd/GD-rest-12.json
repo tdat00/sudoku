@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "app": "generator",
+  "node": "v26.13.0",
+  "sourceHash": "f75704a5bbabc468a040213b287a955f8b162d51fdd66bd7581a14dda1405514",
+  "timeFactor": 2,
+  "selection": {"set":"suites","suites":["difficulty"],"filter":"difficulty > digger.generate: the full-rating cap of an attempt (section 5.7 (9)) >","exact":null,"count":5},
+  "complete": true,
+  "sourceStable": true,
+  "wallMs": 4541.4,
+  "results": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "bailed": false,
+    "ms": 4342.8,
+    "tests": [
+      {"suite":"difficulty","name":"counts every full rating at the default cap: classic9 top tier, Greater-Than, Killer","fullName":"difficulty > digger.generate: the full-rating cap of an attempt (section 5.7 (9)) > counts every full rating at the default cap: classic9 top tier, Greater-Than, Killer","status":"pass","ms":3844.459,"reason":"","error":null,"ordinal":133},
+      {"suite":"difficulty","name":"runs out inside the downward refinement without passing the cap","fullName":"difficulty > digger.generate: the full-rating cap of an attempt (section 5.7 (9)) > runs out inside the downward refinement without passing the cap","status":"pass","ms":298.736,"reason":"","error":null,"ordinal":134},
+      {"suite":"difficulty","name":"runs out inside the local search, and hands on the rating it has instead of rating again","fullName":"difficulty > digger.generate: the full-rating cap of an attempt (section 5.7 (9)) > runs out inside the local search, and hands on the rating it has instead of rating again","status":"pass","ms":8.585,"reason":"","error":null,"ordinal":135},
+      {"suite":"difficulty","name":"runs out inside a variant strategy: Greater-Than tuning and the Killer layout search","fullName":"difficulty > digger.generate: the full-rating cap of an attempt (section 5.7 (9)) > runs out inside a variant strategy: Greater-Than tuning and the Killer layout search","status":"pass","ms":182.721,"reason":"","error":null,"ordinal":136},
+      {"suite":"difficulty","name":"a cap of nothing at all ends with the error path, never with an unrated puzzle","fullName":"difficulty > digger.generate: the full-rating cap of an attempt (section 5.7 (9)) > a cap of nothing at all ends with the error path, never with an unrated puzzle","status":"pass","ms":7.712,"reason":"","error":null,"ordinal":137}
+    ],
+    "suites": [
+      {"name":"difficulty","total":5,"passed":5,"failed":0,"skipped":0,"ms":4342.553}
+    ],
+    "benches": []
+  },
+  "registrationErrors": [],
+  "argv": ["--suite=difficulty","--filter=difficulty > digger.generate: the full-rating cap of an attempt (section 5.7 (9)) >","--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-12.json"],
+  "machine": {"platform":"win32","arch":"x64","cpu":"AMD EPYC 7763 64-Core Processor","cores":16,"memoryGiB":64}
+}

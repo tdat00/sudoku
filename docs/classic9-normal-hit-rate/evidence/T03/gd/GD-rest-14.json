@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "app": "generator",
+  "node": "v26.13.0",
+  "sourceHash": "f75704a5bbabc468a040213b287a955f8b162d51fdd66bd7581a14dda1405514",
+  "timeFactor": 2,
+  "selection": {"set":"suites","suites":["difficulty"],"filter":"difficulty > digger.generate: safety net against a technique bug (risk R3) >","exact":null,"count":3},
+  "complete": true,
+  "sourceStable": true,
+  "wallMs": 5340.6,
+  "results": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "bailed": false,
+    "ms": 5114.2,
+    "tests": [
+      {"suite":"difficulty","name":"never returns an ambiguous puzzle, reports the bug and still delivers a unique puzzle","fullName":"difficulty > digger.generate: safety net against a technique bug (risk R3) > never returns an ambiguous puzzle, reports the bug and still delivers a unique puzzle","status":"pass","ms":109.097,"reason":"","error":null,"ordinal":143},
+      {"suite":"difficulty","name":"digLevel marks the puzzle it had to replace","fullName":"difficulty > digger.generate: safety net against a technique bug (risk R3) > digLevel marks the puzzle it had to replace","status":"pass","ms":75.971,"reason":"","error":null,"ordinal":144},
+      {"suite":"difficulty","name":"never returns an ambiguous candidate of a search either: the keeper counts before it keeps","fullName":"difficulty > digger.generate: safety net against a technique bug (risk R3) > never returns an ambiguous candidate of a search either: the keeper counts before it keeps","status":"pass","ms":4928.592,"reason":"","error":null,"ordinal":145}
+    ],
+    "suites": [
+      {"name":"difficulty","total":3,"passed":3,"failed":0,"skipped":0,"ms":5113.953}
+    ],
+    "benches": []
+  },
+  "registrationErrors": [],
+  "argv": ["--suite=difficulty","--filter=difficulty > digger.generate: safety net against a technique bug (risk R3) >","--results=../docs/classic9-normal-hit-rate/evidence/T03/gd/GD-rest-14.json"],
+  "machine": {"platform":"win32","arch":"x64","cpu":"AMD EPYC 7763 64-Core Processor","cores":16,"memoryGiB":64}
+}

@@ -1,0 +1,17 @@
+STOP gate exit 1 at MANUAL-T03 1 (SIM-MAN-1): HEAVY SIM-MAN-1: BLOCKING (contract 1)
+not passed: 2
+--- loop.txt
+GD-T03 1 SIM-GD-1 runner=0 gate=0 HEAVY SIM-GD-1: pass (8 tests)
+GD-T03 2 SIM-GD-2 runner=0 gate=10 HEAVY SIM-GD-2: numerical failures only (timing 1)
+MANUAL-T03 1 SIM-MAN-1 runner=0 gate=1 HEAVY SIM-MAN-1: BLOCKING (contract 1)
+STOP gate exit 1 at MANUAL-T03 1 (SIM-MAN-1): HEAVY SIM-MAN-1: BLOCKING (contract 1)
+--- outcomes.txt
+SIM-GD-1: pass (8 tests)
+SIM-GD-2: numerical (8 tests)
+  timing difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal > is generated well inside the budget of design.md section 9.1 (median time) :: expected 326 to be < 300
+SIM-MAN-1: blocking (8 tests)
+  contract BLOCKING difficulty > digger.generate: classic9 puzzles per level (hit rate, invariants I1-I7, time) > normal > is generated well inside the budget of design.md section 9.1 (median time) :: x is undefined
+not passed: 2
+--- observations
+commands started: SIM-GD-1.txt, SIM-GD-2.txt, SIM-MAN-1.txt
+LOOP SIMULATION PASS (stops after the contract result: True; STOP line: True; not passed 2: True)

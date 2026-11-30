@@ -1,0 +1,120 @@
+{
+ "schema": 1,
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/wires.cjs",
+ "argv": [
+  "--out=docs/classic9-normal-hit-rate/evidence/sa-opus/wires/netswap.json",
+  "--patch=netSwap"
+ ],
+ "patches": [
+  {
+   "name": "netSwap",
+   "value": null
+  }
+ ],
+ "budgetMs": 120000,
+ "startedAt": "2026-11-29T07:21:45.800Z",
+ "wires": [
+  {
+   "id": "G09",
+   "request": {
+    "variantId": "killer",
+    "difficulty": "expert",
+    "seed": "3514204290"
+   },
+   "ms": 27730,
+   "differences": 9,
+   "paths": [
+    {
+     "path": "work.4.ratings",
+     "saved": 337,
+     "fresh": 341
+    },
+    {
+     "path": "work.4.localSearches.0.ratings",
+     "saved": 69,
+     "fresh": 73
+    },
+    {
+     "path": "work.4.localSearches.0.shallowRatings",
+     "saved": 69,
+     "fresh": 73
+    },
+    {
+     "path": "work.6.ratings",
+     "saved": 253,
+     "fresh": 257
+    },
+    {
+     "path": "work.6.localSearches.0.ratings",
+     "saved": 41,
+     "fresh": 45
+    },
+    {
+     "path": "work.6.localSearches.0.shallowRatings",
+     "saved": 41,
+     "fresh": 45
+    },
+    {
+     "path": "work.7.ratings",
+     "saved": 466,
+     "fresh": 454
+    },
+    {
+     "path": "work.7.localSearches.0.ratings",
+     "saved": 198,
+     "fresh": 186
+    },
+    {
+     "path": "work.7.localSearches.0.shallowRatings",
+     "saved": 198,
+     "fresh": 186
+    }
+   ]
+  },
+  {
+   "id": "G10",
+   "request": {
+    "variantId": "killer",
+    "difficulty": "nightmare",
+    "seed": "42"
+   },
+   "ms": 9373,
+   "differences": 0,
+   "paths": []
+  },
+  {
+   "id": "G11",
+   "request": {
+    "variantId": "greaterThan",
+    "difficulty": "expert",
+    "seed": "42"
+   },
+   "ms": 7215,
+   "differences": 0,
+   "paths": []
+  },
+  {
+   "id": "G12",
+   "request": {
+    "variantId": "greaterThan",
+    "difficulty": "hard",
+    "seed": "3115968914"
+   },
+   "ms": 241,
+   "differences": 0,
+   "paths": []
+  },
+  {
+   "id": "G13",
+   "request": {
+    "variantId": "samurai",
+    "difficulty": "nightmare",
+    "seed": "42"
+   },
+   "ms": 11284,
+   "differences": 0,
+   "paths": []
+  }
+ ],
+ "endedAt": "2026-11-29T07:22:41.655Z"
+}

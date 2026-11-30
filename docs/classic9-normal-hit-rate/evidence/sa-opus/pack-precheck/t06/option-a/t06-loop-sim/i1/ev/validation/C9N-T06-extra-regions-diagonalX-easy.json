@@ -1,0 +1,15 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "MANUAL-T06",
+ "index": 1,
+ "label": "C9N-T06-extra-regions-diagonalX-easy",
+ "results": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/i1/res/C9N-T06-extra-regions-diagonalX-easy.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/i1/ev/lists/C9N-T06-extra-regions-diagonalX-easy.json",
+ "timeFactor": 2,
+ "tests": 3,
+ "integrity": [],
+ "failures": [],
+ "status": "pass",
+ "exit": 0
+}

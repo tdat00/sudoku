@@ -1,0 +1,8 @@
+C9N-T06-extra-regions-diagonalX-easy: pass (3 tests)
+C9N-T06-jigsaw-expert: pass (4 tests)
+C9N-T06-wordoku-normal: pass (6 tests)
+C9N-T06-variants-diagonalX-easy: pass (1 tests)
+C9N-T06-variants-jigsaw9-expert: pass (1 tests)
+C9N-T06-variants-wordoku-normal: pass (1 tests)
+C9N-T06-wordoku-refusal: pass (1 tests)
+not passed: 0

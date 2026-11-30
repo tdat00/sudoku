@@ -1,0 +1,10 @@
+=== IDENT-T02a 1/3 C9N-T02a-ident-batch (bound 65 s; remainder 311.0 s, needs 65.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/identity.cjs --reference=docs/classic9-normal-hit-rate/evidence/sa-opus/netswap-check-7000-7099.json --out=docs/classic9-normal-hit-rate/evidence/T02a/identity-7000-7099.json --options={"generatorVersion":3} --check
+IDENTITY EQUAL 100 rows (O digger), exact 100 of 100
+C9N-T02a-ident-batch exit=0 seconds=22.337
+=== IDENT-T02a 2/3 C9N-T02a-ident-7100 (bound 182 s; remainder 288.7 s, needs 182.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/identity.cjs --reference=docs/classic9-normal-hit-rate/evidence/sa-opus/pop-netswap-7100-7499.json --out=docs/classic9-normal-hit-rate/evidence/T02a/identity-7100-7499.json --options={"generatorVersion":3}
+IDENTITY EQUAL 400 rows (O digger), exact 399 of 400
+C9N-T02a-ident-7100 exit=0 seconds=95.667
+=== IDENT-T02a 3/3 C9N-T02a-ident-8000 (bound 64 s; remainder 193.0 s, needs 64.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/identity.cjs --reference=docs/classic9-normal-hit-rate/evidence/sa-astra/net-swap-8000-8099.json --out=docs/classic9-normal-hit-rate/evidence/T02a/identity-8000-8099.json --options={"generatorVersion":3}
+IDENTITY EQUAL 100 rows (E digger), exact 100 of 100
+C9N-T02a-ident-8000 exit=0 seconds=20.55
+FAMILY IDENT-T02a: 3 invocation(s) ran; used 138.6 s of 311 s; command exits: 0 x 3

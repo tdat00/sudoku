@@ -1,0 +1,128 @@
+{
+  "schema": "c9n-manifest-1",
+  "commandCeilingSeconds": 540,
+  "approval": "runner self-test",
+  "pools": {
+    "q": {
+      "families": [
+        "T-POOL",
+        "T-POOL-merge"
+      ],
+      "totalBoundSeconds": 600
+    }
+  },
+  "families": [
+    {
+      "id": "T-LOCK",
+      "locked": true,
+      "cwd": ".",
+      "pool": null,
+      "aggregateBoundSeconds": 62,
+      "invocations": [
+        {
+          "label": "S-AV14-opus-runner-a",
+          "argv": [
+            "-e",
+            "console.log('child a')"
+          ],
+          "exitCodes": [
+            0
+          ],
+          "boundSeconds": 31
+        },
+        {
+          "label": "S-AV14-opus-runner-b",
+          "argv": [
+            "-e",
+            "process.exit(1)"
+          ],
+          "exitCodes": [
+            0,
+            1
+          ],
+          "boundSeconds": 31
+        }
+      ]
+    },
+    {
+      "id": "T-FILE",
+      "locked": false,
+      "cwd": "generator",
+      "pool": null,
+      "aggregateBoundSeconds": 10,
+      "invocations": [
+        {
+          "label": "S-AV14-opus-runner-f",
+          "argv": [
+            "-e",
+            "console.log(process.cwd())"
+          ],
+          "exitCodes": [
+            0
+          ],
+          "boundSeconds": 10
+        }
+      ]
+    },
+    {
+      "id": "T-POOL",
+      "locked": true,
+      "cwd": ".",
+      "pool": "q",
+      "aggregateBoundSeconds": 31,
+      "invocations": [
+        {
+          "label": "S-AV14-opus-runner-p",
+          "argv": [
+            "-e",
+            "1"
+          ],
+          "exitCodes": [
+            0
+          ],
+          "boundSeconds": 31
+        }
+      ]
+    },
+    {
+      "id": "T-POOL-merge",
+      "locked": false,
+      "cwd": ".",
+      "pool": "q",
+      "aggregateBoundSeconds": 10,
+      "invocations": [
+        {
+          "label": "S-AV14-opus-runner-pm",
+          "argv": [
+            "-e",
+            "1"
+          ],
+          "exitCodes": [
+            0
+          ],
+          "boundSeconds": 10
+        }
+      ]
+    },
+    {
+      "id": "T-BAD",
+      "locked": true,
+      "cwd": ".",
+      "pool": null,
+      "aggregateBoundSeconds": 31,
+      "invocations": [
+        {
+          "label": "S-AV14-opus-runner-bad",
+          "argv": [
+            "-e",
+            "process.exit(3)"
+          ],
+          "exitCodes": [
+            0
+          ],
+          "boundSeconds": 31
+        }
+      ]
+    }
+  ]
+}

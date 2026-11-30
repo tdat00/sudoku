@@ -1,0 +1,55 @@
+{
+  "families": {
+    "Q-T04": {
+      "used": 0.249,
+      "runs": [
+        {
+          "exit": 0,
+          "note": null,
+          "n": 1,
+          "startedAt": "2026-11-29T19:22:41.358+07:00",
+          "admission": {
+            "need": 540.0,
+            "remainder": 5000.0
+          },
+          "state": "done",
+          "overrun": false,
+          "endedAt": "2026-11-29T19:22:41.552+07:00",
+          "label": "C9N-T04-classic9-normal-classic9-normal",
+          "seconds": 0.082
+        },
+        {
+          "endedAt": "2026-11-29T19:22:42.598+07:00",
+          "exit": 0,
+          "startedAt": "2026-11-29T19:22:42.421+07:00",
+          "overrun": false,
+          "label": "C9N-T04-mega16-hell1-mega16-hell1",
+          "state": "done",
+          "admission": {
+            "need": 540.0,
+            "remainder": 4999.918
+          },
+          "seconds": 0.084,
+          "note": null,
+          "n": 2
+        },
+        {
+          "overrun": false,
+          "startedAt": "2026-11-29T19:22:43.442+07:00",
+          "seconds": 0.083,
+          "label": "C9N-T04-classic9-normal-classic9-normal-invalid",
+          "note": null,
+          "state": "done",
+          "exit": 0,
+          "admission": {
+            "remainder": 4999.834,
+            "need": 540.0
+          },
+          "endedAt": "2026-11-29T19:22:43.616+07:00",
+          "n": 3
+        }
+      ]
+    }
+  },
+  "schema": "c9n-allowance-2"
+}

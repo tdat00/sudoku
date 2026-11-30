@@ -1,0 +1,31 @@
+C9N-T02a-h520-classic4-veryEasy exit=0 seconds=0.675
+C9N-T02a-h520-classic6-veryEasy exit=0 seconds=0.606
+C9N-T02a-h520-classic6-hard exit=0 seconds=3.395
+C9N-T02a-h520-classic9-veryEasy exit=0 seconds=0.649
+C9N-T02a-h520-classic9-easy exit=0 seconds=8.412
+C9N-T02a-h520-classic9-normal exit=0 seconds=11.252
+C9N-T02a-h520-classic9-hard exit=0 seconds=1.356
+C9N-T02a-h520-classic9-expert exit=0 seconds=4.124
+C9N-T02a-h520-classic9-master exit=0 seconds=2.679
+C9N-T02a-h520-classic9-nightmare exit=0 seconds=10.42
+C9N-T02a-h520-mega12-normal exit=0 seconds=0.99
+C9N-T02a-h520-mega16-easy exit=0 seconds=0.938
+C9N-T02a-h520-diagonalX-easy exit=0 seconds=15.387
+C9N-T02a-h520-diagonalX-nightmare exit=0 seconds=20.34
+C9N-T02a-h520-hyper-hard exit=0 seconds=1.11
+C9N-T02a-h520-jigsaw9-normal exit=0 seconds=1.385
+C9N-T02a-h520-jigsaw9-master exit=0 seconds=4.708
+C9N-T02a-h520-killer-easy exit=0 seconds=0.87
+C9N-T02a-h520-killer-hard exit=0 seconds=135.863
+C9N-T02a-h520-greaterThan-normal exit=0 seconds=16.398
+C9N-T02a-h520-greaterThan-hard exit=0 seconds=16.336
+C9N-T02a-h520-samurai-easy exit=0 seconds=13.496
+C9N-T02a-h520-sohei-veryEasy exit=0 seconds=0.716
+C9N-T02a-h520-butterfly-normal exit=0 seconds=6.883
+C9N-T02a-h520-flower-normal exit=0 seconds=8.562
+C9N-T02a-h520-wordoku-normal exit=0 seconds=7.75
+C9N-T02a-h520-merge exit=0 seconds=0.631 (file-only)
+C9N-T02a-ident-batch exit=0 seconds=22.337
+C9N-T02a-ident-7100 exit=0 seconds=95.667
+C9N-T02a-ident-8000 exit=0 seconds=20.55
+C9N-VERIFY-T02a-h520 exit=0 seconds=0.652 (file-only)

@@ -1,0 +1,335 @@
+{
+ "families": [
+  {
+   "id": "SELF",
+   "cwd": "generator",
+   "locked": true,
+   "invocations": [
+    {
+     "label": "C9N-T03-GD-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-1.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "C9N-T03-GD-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-2.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "C9N-T03-GD-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-3.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "C9N-T03-GD-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-4.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "C9N-T03-GD-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-5.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "C9N-T03-GD-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-6.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "C9N-T03-GD-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-7.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "C9N-T03-GD-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-8.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "C9N-T03-GD-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-9.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "C9N-T03-GD-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-10.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "C9N-T03-GD-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-11.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "C9N-T03-GD-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-12.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "C9N-T03-killer-cv6",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-13.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "C9N-T03-killer-cv6",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-14.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "C9N-T03-variants-samurai",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-15.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "C9N-T03-variants-samurai",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-16.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "C9N-T03-variants-samurai",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-17.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "C9N-T03-variants-samurai",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-18.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "ROOT-RESULT-0",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-19.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "ROOT-LIST-0",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-20.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "ROOT-RESULT-1",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-21.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "ROOT-LIST-1",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-22.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "ROOT-RESULT-2",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-23.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "ROOT-LIST-2",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-24.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "ROOT-RESULT-3",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-25.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "ROOT-LIST-3",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-26.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    },
+    {
+     "label": "EMPTY-LIST",
+     "argv": [
+      "tests/node-runner.js",
+      "--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-selftest-pass2/res/case-27.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "boundSeconds": 30
+    }
+   ]
+  }
+ ]
+}

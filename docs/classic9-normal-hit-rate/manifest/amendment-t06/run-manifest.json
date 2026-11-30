@@ -1,0 +1,174 @@
+{
+ "schema": "c9n-manifest-1",
+ "feature": "classic9-normal-hit-rate",
+ "plan": "docs/classic9-normal-hit-rate/plan.md (amendment of 2026-11-30), T06 option (a) of Q-c9n-pub-1",
+ "builtBy": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/build-amendment-t06.cjs",
+ "amends": {
+  "file": "docs/classic9-normal-hit-rate/manifest/run-manifest.json",
+  "sha256": "0aa650885584fc17f7b0a2a261a2acdb4d7fd6200d5e809b86c3b4f5133bd841"
+ },
+ "inputs": {
+  "R5": {
+   "file": "docs/classic9-normal-hit-rate/evidence/T04/qualification.json",
+   "sha256": "62b956db31e67f9ab84498e9b7aaa3459d66aa16688c54d7b9b858c28c082e41"
+  },
+  "R6": {
+   "file": "docs/classic9-normal-hit-rate/evidence/T03/runs.txt",
+   "sha256": "94408675df55e7e4658068c91c6e3a430aea14271efab4e25b728e9a1d5ec6dc"
+  }
+ },
+ "calibration": {
+  "C": 1.252,
+  "rule": "the largest ratio, among the MANUAL-T03 selections whose estimate count x R5 mean is at least 5 s (9), of their R6 seconds to that estimate"
+ },
+ "commandCeilingSeconds": 540,
+ "boundRule": "locked: ceil(1.5 x referenceSeconds + 30), refused when it is not below 540 (no clamping)",
+ "admission": "family: before a locked invocation the remainder of its family (aggregateBoundSeconds minus the seconds already used) must cover its bound; every actual second is charged",
+ "pools": {},
+ "families": [
+  {
+   "id": "MANUAL-T06",
+   "task": "T06",
+   "what": "the manual tests that the publication newly registers for the three gained cells, once: their per-level groups (I1 to I7 and CV6), their CV3 tests of the variants sweep and the renamed Wordoku refusal",
+   "locked": true,
+   "cwd": "generator",
+   "pool": null,
+   "invocations": [
+    {
+     "label": "C9N-T06-extra-regions-diagonalX-easy",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=extra-regions",
+      "--filter=> diagonalX easy: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T06/manual/extra-regions-diagonalX-easy.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 6.201,
+     "reference": "R5/R6 estimate: 1.252 x 20 x the R5 mean request time of diagonalX/easy (247.6 ms)",
+     "boundSeconds": 40,
+     "expectedTests": 3
+    },
+    {
+     "label": "C9N-T06-jigsaw-expert",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=jigsaw",
+      "--filter=> expert: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T06/manual/jigsaw-expert.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 73.157,
+     "reference": "R5/R6 estimate: 1.252 x 20 x the R5 mean request time of jigsaw9/expert (2921.6 ms)",
+     "boundSeconds": 140,
+     "expectedTests": 4
+    },
+    {
+     "label": "C9N-T06-wordoku-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=wordoku",
+      "--filter=> normal: 20 puzzles >",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T06/manual/wordoku-normal.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 7.9,
+     "reference": "R5/R6 estimate: 1.252 x 20 x the R5 mean request time of wordoku/normal (315.5 ms)",
+     "boundSeconds": 42,
+     "expectedTests": 6
+    },
+    {
+     "label": "C9N-T06-variants-diagonalX-easy",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=variants",
+      "--filter=> variants: diagonalX > CV3 easy:",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T06/manual/variants-diagonalX-easy.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 0.93,
+     "reference": "R5/R6 estimate: 1.252 x 3 x the R5 mean request time of diagonalX/easy (247.6 ms)",
+     "boundSeconds": 32,
+     "expectedTests": 1
+    },
+    {
+     "label": "C9N-T06-variants-jigsaw9-expert",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=variants",
+      "--filter=> variants: jigsaw9 > CV3 expert:",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T06/manual/variants-jigsaw9-expert.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 10.973,
+     "reference": "R5/R6 estimate: 1.252 x 3 x the R5 mean request time of jigsaw9/expert (2921.6 ms)",
+     "boundSeconds": 47,
+     "expectedTests": 1
+    },
+    {
+     "label": "C9N-T06-variants-wordoku-normal",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=variants",
+      "--filter=> variants: wordoku > CV3 normal:",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T06/manual/variants-wordoku-normal.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 1.185,
+     "reference": "R5/R6 estimate: 1.252 x 3 x the R5 mean request time of wordoku/normal (315.5 ms)",
+     "boundSeconds": 32,
+     "expectedTests": 1
+    },
+    {
+     "label": "C9N-T06-wordoku-refusal",
+     "argv": [
+      "tests/node-runner.js",
+      "--suite=wordoku",
+      "--exact=wordoku > wordoku: variant definition and model (CV1, CV2) > refuses every level that the final qualification does not offer: hell1 and hell2",
+      "--results=../docs/classic9-normal-hit-rate/evidence/T06/manual/wordoku-refusal.json"
+     ],
+     "exitCodes": [
+      0,
+      1
+     ],
+     "referenceSeconds": 1,
+     "reference": "R4 estimate: 1 s, no puzzle (the pipeline refuses up front; the smallest MANUAL-T03 invocation took 0.437 s)",
+     "boundSeconds": 32,
+     "expectedTests": 1
+    }
+   ],
+   "aggregateBoundSeconds": 365
+  }
+ ],
+ "totals": {
+  "families": 1,
+  "invocations": 7,
+  "lockedBoundSeconds": 365,
+  "fileOnlyBoundSeconds": 0,
+  "totalBoundSeconds": 365,
+  "lockedReferenceSeconds": 101.3
+ },
+ "approval": {
+  "status": "approved",
+  "owner": "tdat00",
+  "messageId": "1576794152044208269",
+  "approvedAt": "2026-11-30T02:57:01.266Z"
+ }
+}

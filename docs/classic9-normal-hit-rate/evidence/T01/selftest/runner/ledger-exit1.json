@@ -1,0 +1,25 @@
+{
+  "schema": "c9n-allowance-2",
+  "families": {
+    "E1": {
+      "runs": [
+        {
+          "note": null,
+          "endedAt": "2026-11-29T19:38:58.360+07:00",
+          "n": 1,
+          "seconds": 0.09,
+          "state": "done",
+          "startedAt": "2026-11-29T19:38:58.158+07:00",
+          "label": "exit1-1",
+          "admission": {
+            "remainder": 30.0,
+            "need": 30.0
+          },
+          "overrun": false,
+          "exit": 1
+        }
+      ],
+      "used": 0.09
+    }
+  }
+}

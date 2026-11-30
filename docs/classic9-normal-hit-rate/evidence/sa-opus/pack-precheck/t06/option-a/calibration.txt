@@ -1,0 +1,37 @@
+(1) MANUAL-T03 seconds against count x the T04 mean request time
+  C9N-T03-killer-veryEasy                    killer/veryEasy      n 20  seconds    0.447  estimate    0.120  ratio 3.710
+  C9N-T03-killer-easy                        killer/easy          n 20  seconds    0.696  estimate    0.430  ratio 1.618
+  C9N-T03-killer-normal                      killer/normal        n 20  seconds   13.403  estimate   16.110  ratio 0.832
+  C9N-T03-jigsaw-veryEasy                    jigsaw9/veryEasy     n 20  seconds    0.714  estimate    0.468  ratio 1.524
+  C9N-T03-jigsaw-easy                        jigsaw9/easy         n 20  seconds    3.366  estimate    2.078  ratio 1.620
+  C9N-T03-jigsaw-normal                      jigsaw9/normal       n 20  seconds    1.583  estimate    1.181  ratio 1.341
+  C9N-T03-jigsaw-hard                        jigsaw9/hard         n 20  seconds    1.264  estimate    0.938  ratio 1.347
+  C9N-T03-jigsaw-master                      jigsaw9/master       n 20  seconds    4.029  estimate    4.696  ratio 0.858
+  C9N-T03-jigsaw-nightmare                   jigsaw9/nightmare    n 20  seconds   55.644  estimate   55.595  ratio 1.001
+  C9N-T03-jigsaw-hell2                       jigsaw9/hell2        n  8  seconds   14.330  estimate   17.018  ratio 0.842
+  C9N-T03-wordoku-veryEasy                   wordoku/veryEasy     n 20  seconds    0.448  estimate    0.115  ratio 3.911
+  C9N-T03-wordoku-easy                       wordoku/easy         n 20  seconds    5.644  estimate    5.058  ratio 1.116
+  C9N-T03-wordoku-hard                       wordoku/hard         n 20  seconds    1.264  estimate    1.563  ratio 0.809
+  C9N-T03-wordoku-expert                     wordoku/expert       n 20  seconds    3.207  estimate    3.314  ratio 0.968
+  C9N-T03-wordoku-master                     wordoku/master       n 20  seconds    2.932  estimate    2.641  ratio 1.110
+  C9N-T03-wordoku-nightmare                  wordoku/nightmare    n 20  seconds   10.771  estimate    9.985  ratio 1.079
+  C9N-T03-extra-regions-diagonalX-veryEasy   diagonalX/veryEasy   n 20  seconds    0.437  estimate    0.092  ratio 4.773
+  C9N-T03-extra-regions-diagonalX-normal     diagonalX/normal     n 20  seconds    1.123  estimate    1.342  ratio 0.837
+  C9N-T03-extra-regions-diagonalX-hard       diagonalX/hard       n 20  seconds    0.726  estimate    0.546  ratio 1.329
+  C9N-T03-extra-regions-diagonalX-master     diagonalX/master     n 20  seconds    2.331  estimate    2.345  ratio 0.994
+  C9N-T03-extra-regions-diagonalX-nightmare  diagonalX/nightmare  n 20  seconds   15.107  estimate   23.690  ratio 0.638
+  C9N-T03-extra-regions-diagonalX-hell2      diagonalX/hell2      n  8  seconds    3.563  estimate    8.302  ratio 0.429
+  C9N-T03-extra-regions-hyper-veryEasy       hyper/veryEasy       n 20  seconds    0.480  estimate    0.100  ratio 4.795
+  C9N-T03-extra-regions-hyper-normal         hyper/normal         n 20  seconds    1.840  estimate    4.263  ratio 0.432
+  C9N-T03-extra-regions-hyper-hard           hyper/hard           n 20  seconds    0.885  estimate    0.835  ratio 1.060
+  C9N-T03-extra-regions-hyper-master         hyper/master         n 20  seconds    2.456  estimate    3.078  ratio 0.798
+  C9N-T03-extra-regions-hyper-nightmare      hyper/nightmare      n 20  seconds   41.547  estimate   33.180  ratio 1.252
+  C9N-T03-extra-regions-hyper-hell2          hyper/hell2          n  8  seconds   10.018  estimate   14.512  ratio 0.690
+  selections with an estimate of at least 5 s: 9; ratios 0.429 to 1.252; C = 1.252
+(2) the gained cells: bootstrap of the sum of n request times of the T04 record (100,000 draws)
+  diagonalX/easy   n 20  mean   247.6 ms  sum: p99.9    8.5 s, max   10.4 s  ref 6.201 s  bound 40 s  C x p99.9 10.6 s  covered: true
+  jigsaw9/expert   n 20  mean  2921.6 ms  sum: p99.9   98.3 s, max  117.9 s  ref 73.168 s  bound 140 s  C x p99.9 123.1 s  covered: true
+  wordoku/normal   n 20  mean   315.5 ms  sum: p99.9   11.6 s, max   14.1 s  ref 7.901 s  bound 42 s  C x p99.9 14.5 s  covered: true
+  diagonalX/easy   n  3  mean   247.6 ms  sum: p99.9    2.2 s, max    2.8 s  ref 0.930 s  bound 32 s  C x p99.9 2.8 s  covered: true
+  jigsaw9/expert   n  3  mean  2921.6 ms  sum: p99.9   25.4 s, max   28.7 s  ref 10.975 s  bound 47 s  C x p99.9 31.8 s  covered: true
+  wordoku/normal   n  3  mean   315.5 ms  sum: p99.9    3.1 s, max    3.7 s  ref 1.185 s  bound 32 s  C x p99.9 3.9 s  covered: true

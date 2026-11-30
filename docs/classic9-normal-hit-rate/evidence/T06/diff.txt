@@ -1,0 +1,30 @@
+git --no-pager diff --stat HEAD
+ DEVELOPERGUIDE.md                                  |  11 +-
+ DEVELOPERGUIDE.vn.md                               |  11 +-
+ USERGUIDE.md                                       |  19 +-
+ USERGUIDE.vn.md                                    |  21 +-
+ .../evidence/allowance.json                        | 110 ++++++++
+ docs/difficulty-rating/qualification.md            | 301 +++++++++++----------
+ generator/design.md                                |  24 +-
+ generator/js/variants/extra-regions.js             |  12 +-
+ generator/js/variants/wordoku.js                   |   2 +-
+ generator/tests/fixtures/perf-helper.js            |   9 +-
+ generator/tests/manual/extra-regions.test.js       |  16 +-
+ generator/tests/manual/wordoku.test.js             |   8 +-
+ generator/tests/suites/manual-corpus.test.js       |  63 +++--
+ 13 files changed, 397 insertions(+), 210 deletions(-)
+git --no-pager status --porcelain
+ M DEVELOPERGUIDE.md
+ M DEVELOPERGUIDE.vn.md
+ M USERGUIDE.md
+ M USERGUIDE.vn.md
+ M docs/classic9-normal-hit-rate/evidence/allowance.json
+ M docs/difficulty-rating/qualification.md
+ M generator/design.md
+ M generator/js/variants/extra-regions.js
+ M generator/js/variants/wordoku.js
+ M generator/tests/fixtures/perf-helper.js
+ M generator/tests/manual/extra-regions.test.js
+ M generator/tests/manual/wordoku.test.js
+ M generator/tests/suites/manual-corpus.test.js
+?? docs/classic9-normal-hit-rate/evidence/T06/

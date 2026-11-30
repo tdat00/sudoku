@@ -1,0 +1,57 @@
+C9N-T02b-ident-qual40 exit=0 seconds=11.473
+C9N-T02b-ident-batch exit=0 seconds=22.344
+C9N-T02b-h520-classic4-veryEasy exit=0 seconds=0.638
+C9N-T02b-h520-classic6-veryEasy exit=0 seconds=0.619
+C9N-T02b-h520-classic6-hard exit=0 seconds=3.156
+C9N-T02b-h520-classic9-veryEasy exit=0 seconds=0.631
+C9N-T02b-h520-classic9-easy exit=0 seconds=6.056
+C9N-T02b-h520-classic9-normal exit=0 seconds=5.857
+C9N-T02b-h520-classic9-hard exit=0 seconds=1.295
+C9N-T02b-h520-classic9-expert exit=0 seconds=3.575
+C9N-T02b-h520-classic9-master exit=0 seconds=2.636
+C9N-T02b-h520-classic9-nightmare exit=0 seconds=10.458
+C9N-T02b-h520-mega12-normal exit=0 seconds=1.031
+C9N-T02b-h520-mega16-easy exit=0 seconds=1.002
+C9N-T02b-h520-diagonalX-easy exit=0 seconds=4.996
+C9N-T02b-h520-diagonalX-nightmare exit=0 seconds=20.432
+C9N-T02b-h520-hyper-hard exit=0 seconds=1.095
+C9N-T02b-h520-jigsaw9-normal exit=0 seconds=1.437
+C9N-T02b-h520-jigsaw9-master exit=0 seconds=4.691
+C9N-T02b-h520-killer-easy exit=0 seconds=0.852
+C9N-T02b-h520-killer-hard exit=0 seconds=136.822
+C9N-T02b-h520-greaterThan-normal exit=0 seconds=16.343
+C9N-T02b-h520-greaterThan-hard exit=0 seconds=16.166
+C9N-T02b-h520-samurai-easy exit=0 seconds=9.035
+C9N-T02b-h520-sohei-veryEasy exit=0 seconds=0.746
+C9N-T02b-h520-butterfly-normal exit=0 seconds=5.534
+C9N-T02b-h520-flower-normal exit=0 seconds=8.483
+C9N-T02b-h520-wordoku-normal exit=0 seconds=5.477
+C9N-T02b-h520-check exit=1 seconds=0.588 (file-only)
+C9N-T02b-h520-update exit=0 seconds=0.948 (file-only)
+C9N-T02b-h520-recheck exit=0 seconds=0.575 (file-only)
+C9N-T02b-wire-G09 exit=0 seconds=28.65
+C9N-T02b-wire-G10 exit=0 seconds=10.424
+C9N-T02b-wire-G11 exit=0 seconds=7.863
+C9N-T02b-wire-G12 exit=0 seconds=0.886
+C9N-T02b-wire-G13 exit=0 seconds=12.175
+C9N-T02b-wire-check exit=1 seconds=0.547 (file-only)
+C9N-T02b-wire-write exit=0 seconds=0.558 (file-only)
+C9N-T02b-wire-recheck exit=0 seconds=0.536 (file-only)
+C9N-T02b-golden-G01 exit=0 seconds=1.043
+C9N-T02b-golden-G02 exit=0 seconds=0.623
+C9N-T02b-golden-G03 exit=0 seconds=1.488
+C9N-T02b-golden-G04 exit=0 seconds=10.206
+C9N-T02b-golden-G05 exit=0 seconds=11.623
+C9N-T02b-golden-G06 exit=0 seconds=1.321
+C9N-T02b-golden-G07 exit=0 seconds=1.293
+C9N-T02b-golden-G08 exit=0 seconds=0.626
+C9N-T02b-golden-G09 exit=0 seconds=28.25
+C9N-T02b-golden-G10 exit=0 seconds=10.512
+C9N-T02b-golden-G11 exit=0 seconds=7.873
+C9N-T02b-golden-G12 exit=0 seconds=1.209
+C9N-T02b-golden-G13 exit=0 seconds=15.152
+C9N-T02b-golden-G14 exit=0 seconds=6.019
+C9N-T02b-golden-check exit=0 seconds=0.525 (file-only)
+C9N-VERIFY-T02b-h520 exit=0 seconds=0.665 (file-only)
+C9N-VERIFY-T02b-wire exit=0 seconds=0.517 (file-only)
+C9N-VERIFY-T02b-golden exit=0 seconds=0.537 (file-only)

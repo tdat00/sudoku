@@ -1,0 +1,15 @@
+EQUAL  DEVELOPERGUIDE.md
+EQUAL  DEVELOPERGUIDE.vn.md
+EQUAL  docs/difficulty-rating/qualification.md
+EQUAL  generator/design.md
+EQUAL  generator/js/variants/extra-regions.js
+EQUAL  generator/js/variants/jigsaw.js
+EQUAL  generator/js/variants/wordoku.js
+EQUAL  generator/tests/fixtures/perf-helper.js
+EQUAL  generator/tests/manual/extra-regions.test.js
+EQUAL  generator/tests/manual/jigsaw.test.js
+EQUAL  generator/tests/manual/wordoku.test.js
+EQUAL  generator/tests/suites/manual-corpus.test.js
+EQUAL  USERGUIDE.md
+EQUAL  USERGUIDE.vn.md
+files equal to the expected bytes: 14 of 14

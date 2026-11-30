@@ -1,0 +1,8 @@
+=== MANUAL-T06 1/7 C9N-T06-extra-regions-diagonalX-easy (bound 30 s; remainder 210.0 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/usage2/markers/C9N-T06-extra-regions-diagonalX-easy.txt --copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/usage2/fixtures/C9N-T06-extra-regions-diagonalX-easy.json --results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/usage2/res/C9N-T06-extra-regions-diagonalX-easy.json
+fake-child : sleeping 0 ms, then exit 0
+C9N-T06-extra-regions-diagonalX-easy exit=0 seconds=0.083
+FAMILY MANUAL-T06: 1 invocation(s) ran; used 0.1 s of 210 s; command exits: 0 x 1
+=== MANUAL-T06 2/7 C9N-T06-jigsaw-expert (bound 30 s; remainder 209.9 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/usage2/markers/C9N-T06-jigsaw-expert.txt --copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/usage2/fixtures/C9N-T06-jigsaw-expert.json --results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/usage2/res/C9N-T06-jigsaw-expert.json
+fake-child : sleeping 0 ms, then exit 0
+C9N-T06-jigsaw-expert exit=0 seconds=0.085
+FAMILY MANUAL-T06: 1 invocation(s) ran; used 0.2 s of 210 s; command exits: 0 x 1

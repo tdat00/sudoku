@@ -1,0 +1,51 @@
+{
+  "schema": "c9n-manifest-1",
+  "commandCeilingSeconds": 540,
+  "pools": null,
+  "families": [
+    {
+      "id": "D",
+      "task": "selftest",
+      "what": "selftest",
+      "locked": true,
+      "cwd": ".",
+      "pool": null,
+      "invocations": [
+        {
+          "label": "dry-1",
+          "exitCodes": [
+            0
+          ],
+          "referenceSeconds": 1,
+          "reference": "selftest",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/dry-1.txt",
+            "--sleep=0",
+            "--exit=0",
+            "--tag=dry-1"
+          ]
+        },
+        {
+          "label": "dry-2",
+          "exitCodes": [
+            0
+          ],
+          "referenceSeconds": 1,
+          "reference": "selftest",
+          "boundSeconds": 30,
+          "argv": [
+            "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs",
+            "--marker=docs/classic9-normal-hit-rate/evidence/T01/selftest/runner/markers/dry-2.txt",
+            "--sleep=0",
+            "--exit=0",
+            "--tag=dry-2"
+          ]
+        }
+      ],
+      "aggregateBoundSeconds": 60
+    }
+  ],
+  "approval": null
+}

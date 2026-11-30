@@ -1,0 +1,60 @@
+{
+  "families": {
+    "GD-T03": {
+      "runs": [
+        {
+          "n": 1,
+          "label": "SIM-GD-1",
+          "endedAt": "2026-11-29T18:28:34.504+07:00",
+          "admission": {
+            "remainder": 60.0,
+            "need": 30.0
+          },
+          "overrun": false,
+          "startedAt": "2026-11-29T18:28:34.316+07:00",
+          "state": "done",
+          "seconds": 0.08,
+          "exit": 0,
+          "note": null
+        },
+        {
+          "admission": {
+            "need": 30.0,
+            "remainder": 59.92
+          },
+          "seconds": 0.093,
+          "n": 2,
+          "exit": 0,
+          "note": null,
+          "endedAt": "2026-11-29T18:28:35.529+07:00",
+          "label": "SIM-GD-2",
+          "startedAt": "2026-11-29T18:28:35.345+07:00",
+          "state": "done",
+          "overrun": false
+        }
+      ],
+      "used": 0.173
+    },
+    "MANUAL-T03": {
+      "used": 0.084,
+      "runs": [
+        {
+          "label": "SIM-MAN-1",
+          "exit": 0,
+          "endedAt": "2026-11-29T18:28:36.544+07:00",
+          "overrun": false,
+          "startedAt": "2026-11-29T18:28:36.370+07:00",
+          "n": 1,
+          "state": "done",
+          "note": null,
+          "admission": {
+            "remainder": 60.0,
+            "need": 30.0
+          },
+          "seconds": 0.084
+        }
+      ]
+    }
+  },
+  "schema": "c9n-allowance-2"
+}

@@ -1,0 +1,6 @@
+generator quick tests: 4953
+player quick tests: 3014
+GD rows: 22
+regression hashes: 62 of 520 puzzles changed (merged ledgers, nothing generated)
+replay-goldens.js is up to date
+cells 135; offered 85 -> 88; lost 0; gained 3

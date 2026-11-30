@@ -1,0 +1,25 @@
+{
+  "families": {
+    "IA": {
+      "runs": [
+        {
+          "state": "started",
+          "endedAt": null,
+          "n": 1,
+          "overrun": false,
+          "label": "int-a",
+          "exit": null,
+          "seconds": null,
+          "note": null,
+          "startedAt": "2026-11-29T19:39:18.750+07:00",
+          "admission": {
+            "remainder": 60.0,
+            "need": 60.0
+          }
+        }
+      ],
+      "used": 0.0
+    }
+  },
+  "schema": "c9n-allowance-2"
+}

@@ -1,0 +1,5 @@
+=== WIRE-T02b-write 1/1 C9N-T02b-wire-write (bound 60 s; remainder 60.0 s, needs 60.0 s): node tests/replay-fixtures.js --merge=../docs/classic9-normal-hit-rate/evidence/T02b/wire --write
+merged 5 ledgers: all 5 keys exactly once, recorded from the current sources
+wrote generator/tests/fixtures/replay-wire.js (21 lines) from the merged ledgers
+C9N-T02b-wire-write exit=0 seconds=0.558 (file-only)
+FAMILY WIRE-T02b-write: 1 invocation(s) ran; used 0.6 s of 60 s; command exits: 0 x 1

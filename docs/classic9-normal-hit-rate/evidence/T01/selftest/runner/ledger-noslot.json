@@ -1,0 +1,25 @@
+{
+  "schema": "c9n-allowance-2",
+  "families": {
+    "NS": {
+      "runs": [
+        {
+          "startedAt": "2026-11-29T19:39:02.834+07:00",
+          "admission": {
+            "remainder": 30.0,
+            "need": 30.0
+          },
+          "state": "not-started",
+          "note": "helper: No timing slot; report to the orchestrator",
+          "exit": null,
+          "seconds": 0.0,
+          "n": 1,
+          "label": "noslot-1",
+          "overrun": false,
+          "endedAt": "2026-11-29T19:39:02.899+07:00"
+        }
+      ],
+      "used": 0.0
+    }
+  }
+}

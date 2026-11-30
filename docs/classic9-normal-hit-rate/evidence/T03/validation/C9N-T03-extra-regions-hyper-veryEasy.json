@@ -1,0 +1,15 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "MANUAL-T03",
+ "index": 24,
+ "label": "C9N-T03-extra-regions-hyper-veryEasy",
+ "results": "docs/classic9-normal-hit-rate/evidence/T03/manual/extra-regions-hyper-veryEasy.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/T01/lists/C9N-T03-extra-regions-hyper-veryEasy.json",
+ "timeFactor": 2,
+ "tests": 3,
+ "integrity": [],
+ "failures": [],
+ "status": "pass",
+ "exit": 0
+}

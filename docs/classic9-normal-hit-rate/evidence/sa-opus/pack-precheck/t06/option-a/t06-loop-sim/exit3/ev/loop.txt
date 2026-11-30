@@ -1,0 +1,3 @@
+MANUAL-T06 1 C9N-T06-extra-regions-diagonalX-easy runner=0 gate=0 HEAVY C9N-T06-extra-regions-diagonalX-easy: pass (3 tests)
+MANUAL-T06 2 C9N-T06-jigsaw-expert runner=0 gate=3 HEAVY C9N-T06-jigsaw-expert: pass (4 tests)
+STOP gate exit 3 at MANUAL-T06 2 (C9N-T06-jigsaw-expert): HEAVY C9N-T06-jigsaw-expert: pass (4 tests)

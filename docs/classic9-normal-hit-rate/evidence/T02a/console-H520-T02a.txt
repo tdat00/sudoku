@@ -1,0 +1,105 @@
+=== H520-T02a 1/26 C9N-T02a-h520-classic4-veryEasy (bound 32 s; remainder 1,200.0 s, needs 32.0 s): node tests/perf.js --hash-key=classic4/veryEasy --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic4-veryEasy.json
+  classic4/veryEasy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.0 s)
+recorded 20 of 520 keys (classic4/veryEasy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/classic4-veryEasy.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-classic4-veryEasy exit=0 seconds=0.675
+=== H520-T02a 2/26 C9N-T02a-h520-classic6-veryEasy (bound 31 s; remainder 1,199.3 s, needs 31.0 s): node tests/perf.js --hash-key=classic6/veryEasy --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic6-veryEasy.json
+  classic6/veryEasy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.0 s)
+recorded 20 of 520 keys (classic6/veryEasy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/classic6-veryEasy.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-classic6-veryEasy exit=0 seconds=0.606
+=== H520-T02a 3/26 C9N-T02a-h520-classic6-hard (bound 35 s; remainder 1,198.7 s, needs 35.0 s): node tests/perf.js --hash-key=classic6/hard --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic6-hard.json
+  classic6/hard: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (2.8 s)
+recorded 20 of 520 keys (classic6/hard, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/classic6-hard.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-classic6-hard exit=0 seconds=3.395
+=== H520-T02a 4/26 C9N-T02a-h520-classic9-veryEasy (bound 31 s; remainder 1,195.3 s, needs 31.0 s): node tests/perf.js --hash-key=classic9/veryEasy --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-veryEasy.json
+  classic9/veryEasy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.1 s)
+recorded 20 of 520 keys (classic9/veryEasy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-veryEasy.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-classic9-veryEasy exit=0 seconds=0.649
+=== H520-T02a 5/26 C9N-T02a-h520-classic9-easy (bound 40 s; remainder 1,194.7 s, needs 40.0 s): node tests/perf.js --hash-key=classic9/easy --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-easy.json
+  classic9/easy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (7.8 s)
+recorded 20 of 520 keys (classic9/easy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-easy.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-classic9-easy exit=0 seconds=8.412
+=== H520-T02a 6/26 C9N-T02a-h520-classic9-normal (bound 40 s; remainder 1,186.3 s, needs 40.0 s): node tests/perf.js --hash-key=classic9/normal --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-normal.json
+  classic9/normal: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (10.6 s)
+recorded 20 of 520 keys (classic9/normal, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-normal.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-classic9-normal exit=0 seconds=11.252
+=== H520-T02a 7/26 C9N-T02a-h520-classic9-hard (bound 33 s; remainder 1,175.0 s, needs 33.0 s): node tests/perf.js --hash-key=classic9/hard --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-hard.json
+  classic9/hard: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.7 s)
+recorded 20 of 520 keys (classic9/hard, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-hard.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-classic9-hard exit=0 seconds=1.356
+=== H520-T02a 8/26 C9N-T02a-h520-classic9-expert (bound 36 s; remainder 1,173.7 s, needs 36.0 s): node tests/perf.js --hash-key=classic9/expert --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-expert.json
+  classic9/expert: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (3.5 s)
+recorded 20 of 520 keys (classic9/expert, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-expert.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-classic9-expert exit=0 seconds=4.124
+=== H520-T02a 9/26 C9N-T02a-h520-classic9-master (bound 35 s; remainder 1,169.5 s, needs 35.0 s): node tests/perf.js --hash-key=classic9/master --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-master.json
+  classic9/master: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (2.1 s)
+recorded 20 of 520 keys (classic9/master, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-master.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-classic9-master exit=0 seconds=2.679
+=== H520-T02a 10/26 C9N-T02a-h520-classic9-nightmare (bound 46 s; remainder 1,166.9 s, needs 46.0 s): node tests/perf.js --hash-key=classic9/nightmare --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-nightmare.json
+  classic9/nightmare: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (9.8 s)
+recorded 20 of 520 keys (classic9/nightmare, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/classic9-nightmare.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-classic9-nightmare exit=0 seconds=10.42
+=== H520-T02a 11/26 C9N-T02a-h520-mega12-normal (bound 32 s; remainder 1,156.4 s, needs 32.0 s): node tests/perf.js --hash-key=mega12/normal --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/mega12-normal.json
+  mega12/normal: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.4 s)
+recorded 20 of 520 keys (mega12/normal, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/mega12-normal.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-mega12-normal exit=0 seconds=0.99
+=== H520-T02a 12/26 C9N-T02a-h520-mega16-easy (bound 32 s; remainder 1,155.4 s, needs 32.0 s): node tests/perf.js --hash-key=mega16/easy --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/mega16-easy.json
+  mega16/easy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.4 s)
+recorded 20 of 520 keys (mega16/easy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/mega16-easy.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-mega16-easy exit=0 seconds=0.938
+=== H520-T02a 13/26 C9N-T02a-h520-diagonalX-easy (bound 38 s; remainder 1,154.5 s, needs 38.0 s): node tests/perf.js --hash-key=diagonalX/easy --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/diagonalX-easy.json
+  diagonalX/easy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (14.8 s) (level offered for these records only)
+recorded 20 of 520 keys (diagonalX/easy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/diagonalX-easy.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-diagonalX-easy exit=0 seconds=15.387
+=== H520-T02a 14/26 C9N-T02a-h520-diagonalX-nightmare (bound 61 s; remainder 1,139.1 s, needs 61.0 s): node tests/perf.js --hash-key=diagonalX/nightmare --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/diagonalX-nightmare.json
+  diagonalX/nightmare: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (19.7 s)
+recorded 20 of 520 keys (diagonalX/nightmare, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/diagonalX-nightmare.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-diagonalX-nightmare exit=0 seconds=20.34
+=== H520-T02a 15/26 C9N-T02a-h520-hyper-hard (bound 32 s; remainder 1,118.8 s, needs 32.0 s): node tests/perf.js --hash-key=hyper/hard --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/hyper-hard.json
+  hyper/hard: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.5 s)
+recorded 20 of 520 keys (hyper/hard, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/hyper-hard.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-hyper-hard exit=0 seconds=1.11
+=== H520-T02a 16/26 C9N-T02a-h520-jigsaw9-normal (bound 33 s; remainder 1,117.7 s, needs 33.0 s): node tests/perf.js --hash-key=jigsaw9/normal --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/jigsaw9-normal.json
+  jigsaw9/normal: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.8 s)
+recorded 20 of 520 keys (jigsaw9/normal, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/jigsaw9-normal.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-jigsaw9-normal exit=0 seconds=1.385
+=== H520-T02a 17/26 C9N-T02a-h520-jigsaw9-master (bound 38 s; remainder 1,116.3 s, needs 38.0 s): node tests/perf.js --hash-key=jigsaw9/master --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/jigsaw9-master.json
+  jigsaw9/master: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (4.1 s)
+recorded 20 of 520 keys (jigsaw9/master, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/jigsaw9-master.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-jigsaw9-master exit=0 seconds=4.708
+=== H520-T02a 18/26 C9N-T02a-h520-killer-easy (bound 32 s; remainder 1,111.6 s, needs 32.0 s): node tests/perf.js --hash-key=killer/easy --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/killer-easy.json
+  killer/easy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.3 s)
+recorded 20 of 520 keys (killer/easy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/killer-easy.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-killer-easy exit=0 seconds=0.87
+=== H520-T02a 19/26 C9N-T02a-h520-killer-hard (bound 236 s; remainder 1,110.7 s, needs 236.0 s): node tests/perf.js --hash-key=killer/hard --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/killer-hard.json
+  killer/hard: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (135.3 s) (level offered for these records only)
+recorded 20 of 520 keys (killer/hard, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/killer-hard.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-killer-hard exit=0 seconds=135.863
+=== H520-T02a 20/26 C9N-T02a-h520-greaterThan-normal (bound 55 s; remainder 974.8 s, needs 55.0 s): node tests/perf.js --hash-key=greaterThan/normal --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/greaterThan-normal.json
+  greaterThan/normal: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (15.7 s)
+recorded 20 of 520 keys (greaterThan/normal, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/greaterThan-normal.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-greaterThan-normal exit=0 seconds=16.398
+=== H520-T02a 21/26 C9N-T02a-h520-greaterThan-hard (bound 55 s; remainder 958.4 s, needs 55.0 s): node tests/perf.js --hash-key=greaterThan/hard --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/greaterThan-hard.json
+  greaterThan/hard: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (15.7 s)
+recorded 20 of 520 keys (greaterThan/hard, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/greaterThan-hard.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-greaterThan-hard exit=0 seconds=16.336
+=== H520-T02a 22/26 C9N-T02a-h520-samurai-easy (bound 44 s; remainder 942.1 s, needs 44.0 s): node tests/perf.js --hash-key=samurai/easy --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/samurai-easy.json
+  samurai/easy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (12.9 s) (level offered for these records only)
+recorded 20 of 520 keys (samurai/easy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/samurai-easy.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-samurai-easy exit=0 seconds=13.496
+=== H520-T02a 23/26 C9N-T02a-h520-sohei-veryEasy (bound 32 s; remainder 928.6 s, needs 32.0 s): node tests/perf.js --hash-key=sohei/veryEasy --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/sohei-veryEasy.json
+  sohei/veryEasy: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (0.1 s)
+recorded 20 of 520 keys (sohei/veryEasy, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/sohei-veryEasy.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-sohei-veryEasy exit=0 seconds=0.716
+=== H520-T02a 24/26 C9N-T02a-h520-butterfly-normal (bound 39 s; remainder 927.9 s, needs 39.0 s): node tests/perf.js --hash-key=butterfly/normal --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/butterfly-normal.json
+  butterfly/normal: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (6.3 s)
+recorded 20 of 520 keys (butterfly/normal, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/butterfly-normal.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-butterfly-normal exit=0 seconds=6.883
+=== H520-T02a 25/26 C9N-T02a-h520-flower-normal (bound 43 s; remainder 921.0 s, needs 43.0 s): node tests/perf.js --hash-key=flower/normal --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/flower-normal.json
+  flower/normal: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (8.0 s)
+recorded 20 of 520 keys (flower/normal, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/flower-normal.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-flower-normal exit=0 seconds=8.562
+=== H520-T02a 26/26 C9N-T02a-h520-wordoku-normal (bound 39 s; remainder 912.5 s, needs 39.0 s): node tests/perf.js --hash-key=wordoku/normal --hash-record=../docs/classic9-normal-hit-rate/evidence/T02a/h520/wordoku-normal.json
+  wordoku/normal: seeds 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946 (7.1 s) (level offered for these records only)
+recorded 20 of 520 keys (wordoku/normal, all 20 seeds) in docs/classic9-normal-hit-rate/evidence/T02a/h520/wordoku-normal.json; a ledger is one shard, merge them all with --hash-merge
+C9N-T02a-h520-wordoku-normal exit=0 seconds=7.75
+FAMILY H520-T02a: 26 invocation(s) ran; used 295.3 s of 1200 s; command exits: 0 x 26

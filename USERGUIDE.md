@@ -104,7 +104,11 @@ version may regenerate a different puzzle, the puzzles an older version cached a
 stored in the history are not re-rated (what
 changed in the stored data is in the [developer guide](DEVELOPERGUIDE.md#cache-and-pre-generation)). This version
 also changes how the generator searches (generator version 2), so a link to a seed made before it may give another
-puzzle; puzzles saved in the history since the previous version keep opening as they were saved. The history
+puzzle; puzzles saved in the history since the previous version keep opening as they were saved. Generator version 3
+changes the search once more: when a puzzle has as few clues as its level allows, the generator may now exchange
+clues (clear some and show others) as long as the puzzle keeps that minimum, so Classic 9×9 at the normal level
+reaches its level far more often. A link to a seed, or a history entry that keeps only its recipe, may therefore give
+another puzzle in some variants and levels; puzzles saved in the history keep opening as they were saved. The history
 now keeps the puzzles themselves: an entry saved since this version opens exactly the puzzle it saved, without
 generating it again; its replay shows the solution, the structure and the finished puzzle, but not the original
 step-by-step generation record. An entry saved by an older version keeps only its recipe (seed and settings): it
@@ -184,7 +188,7 @@ The variants (`id` is the value of the URL parameter `v`):
 | `classic9` | Classic Sudoku 9×9 | 9 | 81 | veryEasy–nightmare |
 | `mega12` | Mega Sudoku 12×12 | 12 | 144 | veryEasy–nightmare, hell2 |
 | `mega16` | Monster Sudoku 16×16 | 16 | 256 | veryEasy–hard, master–nightmare, hell2 |
-| `diagonalX` | Diagonal Sudoku (X) | 9 | 81 | veryEasy, normal–hard, master–nightmare, hell2 |
+| `diagonalX` | Diagonal Sudoku (X) | 9 | 81 | veryEasy–hard, master–nightmare, hell2 |
 | `hyper` | Hyper Sudoku (Windoku) | 9 | 81 | veryEasy, normal–hard, master–nightmare, hell2 |
 | `jigsaw9` | Jigsaw Sudoku | 9 | 81 | veryEasy–hard, master–nightmare, hell2 |
 | `killer` | Killer Sudoku | 9 | 81 | veryEasy–normal |
@@ -193,7 +197,7 @@ The variants (`id` is the value of the URL parameter `v`):
 | `sohei` | Sohei Sudoku | 9 | 288 | veryEasy, normal–nightmare, hell2 |
 | `butterfly` | Butterfly Sudoku | 9 | 144 | veryEasy, normal–nightmare, hell2 |
 | `flower` | Flower Sudoku | 9 | 189 | veryEasy, normal–hard, master, hell2 |
-| `wordoku` | Wordoku | 9 | 81 | veryEasy–easy, hard–nightmare |
+| `wordoku` | Wordoku | 9 | 81 | veryEasy–nightmare |
 
 ## Screenshots
 
@@ -303,18 +307,19 @@ The format of the link, and how to point the button at another copy of the playe
   valid and has one solution, but its level can differ, most often on the hardest levels. Which levels a large board
   offers is decided by the qualification, not by this default; you can raise the number in the advanced options at
   the price of longer waits.
-- **Not every level is offered everywhere**: only the levels in the table above, 85 of the 135 combinations of
+- **Not every level is offered everywhere**: only the levels in the table above, 87 of the 135 combinations of
   variant and level. Classic 4×4 offers only very easy and Classic 6×6 very easy and hard; Killer offers very easy
   to normal, and no variant offers all nine levels. A level is offered only when it passed the qualification
   ([docs/difficulty-rating/qualification.md](docs/difficulty-rating/qualification.md)); Killer hard and expert are
-  also withheld on purpose (decision S-OD7) until a later calibration, whatever a new qualification says. A stored
+  also withheld on purpose (decision S-OD7) until a later calibration, whatever a new qualification says, and so is
+  Jigsaw expert (decision Q-c9n-pub-2), which passed the latest qualification only at its threshold. A stored
   setting or a link that names a level its variant no longer offers is moved to the nearest one it offers (the
   easier on a tie), and the page says so.
-- **The hardest levels are the slowest**: of the 85 offered levels, 49 have a 95th percentile under one second.
-  The slowest are the hell levels and nightmare of the large boards: Sohei nightmare (95th percentile 29.5 s),
-  Samurai hell 2 (22.0 s), Monster 16×16 hell 2 (21.6 s) and nightmare (16.5 s), Sohei hell 2 (15.1 s), Butterfly
-  nightmare (11.5 s) and hell 2 (11.0 s), then Mega 12×12 hell 2, Flower hell 2 and Greater-Than hell 2 (8.1 to
-  8.7 s). Single requests took up to 36.5 s (Sohei nightmare); the page stops a generation after 120 seconds (see
+- **The hardest levels are the slowest**: of the 87 offered levels, 52 have a 95th percentile under one second.
+  The slowest are the hell levels and nightmare of the large boards: Sohei nightmare (95th percentile 29.3 s),
+  Samurai hell 2 (22.1 s), Monster 16×16 hell 2 (21.2 s) and nightmare (16.7 s), Sohei hell 2 (15.3 s), Butterfly
+  nightmare (11.5 s) and hell 2 (11.0 s), then Flower hell 2, Mega 12×12 hell 2 and Greater-Than hell 2 (8.3 to
+  9.4 s). Single requests took up to 36.6 s (Sohei nightmare); the page stops a generation after 120 seconds (see
   **Time limit** above). These times come from the latest qualification, and qualification.md lists all of them.
   No host-load screen was recorded for this qualification; these are not strict-quiet timing evidence or
   guarantees for another run or device.

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "app": "generator",
+  "node": "v26.13.0",
+  "sourceHash": "643ee8ed974e28c704a54c271db4353d09188aca7d458fb315c95b1b387ac010",
+  "timeFactor": 2,
+  "selection": {"set":"suites","suites":["killer"],"filter":"> veryEasy: 20 puzzles >","exact":null,"count":1},
+  "complete": true,
+  "sourceStable": true,
+  "wallMs": 263.6,
+  "results": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "bailed": false,
+    "ms": 59.3,
+    "tests": [
+      {"suite":"killer","name":"I5: every puzzle has a complete proof; one rated as requested has its score in the band","fullName":"killer > killer: generated puzzles (20 per level, 8 from expert on), CV3 - CV6 and invariants I1 - I7 > veryEasy: 20 puzzles > I5: every puzzle has a complete proof; one rated as requested has its score in the band","status":"pass","ms":58.859,"reason":"","error":null,"ordinal":53}
+    ],
+    "suites": [
+      {"name":"killer","total":1,"passed":1,"failed":0,"skipped":0,"ms":59.102}
+    ],
+    "benches": []
+  },
+  "registrationErrors": [],
+  "argv": ["--suite=killer","--filter=> veryEasy: 20 puzzles >","--results=../docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/heavy-real/killer-veryEasy.json"],
+  "machine": {"platform":"win32","arch":"x64","cpu":"AMD EPYC 7763 64-Core Processor","cores":16,"memoryGiB":64}
+}

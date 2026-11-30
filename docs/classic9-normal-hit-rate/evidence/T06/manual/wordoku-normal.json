@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "app": "generator",
+  "node": "v26.13.0",
+  "sourceHash": "53ea1fcdcbe3fad40b38ffa98fafa4387cc4fc382756a62905c32260f01ed153",
+  "timeFactor": 2,
+  "selection": {"set":"suites","suites":["wordoku"],"filter":"> normal: 20 puzzles >","exact":null,"count":6},
+  "complete": true,
+  "sourceStable": true,
+  "wallMs": 5350.7,
+  "results": {
+    "total": 6,
+    "passed": 5,
+    "failed": 1,
+    "skipped": 0,
+    "bailed": false,
+    "ms": 5145.2,
+    "tests": [
+      {"suite":"wordoku","name":"I1: exactly one solution (from the givens alone); I2: givens are part of the solution; I3: it satisfies every unit","fullName":"wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > I1: exactly one solution (from the givens alone); I2: givens are part of the solution; I3: it satisfies every unit","status":"pass","ms":5138.606,"reason":"","error":null,"ordinal":70},
+      {"suite":"wordoku","name":"the word appears on the chosen line of the solution, letter by letter","fullName":"wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > the word appears on the chosen line of the solution, letter by letter","status":"pass","ms":0.711,"reason":"","error":null,"ordinal":71},
+      {"suite":"wordoku","name":"solving it reveals the word: the solver, from the givens alone, ends with the word on its line","fullName":"wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > solving it reveals the word: the solver, from the givens alone, ends with the word on its line","status":"pass","ms":1.338,"reason":"","error":null,"ordinal":72},
+      {"suite":"wordoku","name":"I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: at least minClues givens, every unit its minimum","fullName":"wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: at least minClues givens, every unit its minimum","status":"pass","ms":3.48,"reason":"","error":null,"ordinal":73},
+      {"suite":"wordoku","name":"the clues follow the symmetry of the configuration (rotational180), the word line included","fullName":"wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > the clues follow the symmetry of the configuration (rotational180), the word line included","status":"pass","ms":0.157,"reason":"","error":null,"ordinal":74},
+      {"suite":"wordoku","name":"CV6: p95 of the generation time is within the design.md 9.1 budget of 250 ms","fullName":"wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 250 ms","status":"fail","ms":0.187,"reason":"","error":{"name":"AssertionError","message":"expected 600.8294999999998 to be < 500","stack":"AssertionError: expected 600.8294999999998 to be < 500\n    at api.<computed> [as toBeLessThan] (<repo>\\core\\tests\\harness.js:286:17)\n    at Object.<anonymous> (<repo>\\generator\\tests\\manual\\wordoku.test.js:824:45)\n    at invoke (<repo>\\core\\tests\\harness.js:416:18)\n    at runTest (<repo>\\core\\tests\\harness.js:457:18)\n    at Object.run (<repo>\\core\\tests\\harness.js:621:27)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async main (<repo>\\generator\\tests\\node-runner.js:357:19)"},"ordinal":75}
+    ],
+    "suites": [
+      {"name":"wordoku","total":6,"passed":5,"failed":1,"skipped":0,"ms":5145.048}
+    ],
+    "benches": []
+  },
+  "registrationErrors": [],
+  "argv": ["--suite=wordoku","--filter=> normal: 20 puzzles >","--results=../docs/classic9-normal-hit-rate/evidence/T06/manual/wordoku-normal.json"],
+  "machine": {"platform":"win32","arch":"x64","cpu":"AMD EPYC 7763 64-Core Processor","cores":16,"memoryGiB":64}
+}

@@ -1,0 +1,3 @@
+node identity.cjs --reference=docs/classic9-normal-hit-rate/evidence/sa-astra/net-swap-8000-8099.json --out=<new> --options={"generatorVersion":3} --check
+--check applies to an O reference on the digger route only (an E row carries no invariant checks)
+exit=2 (refused before the engine is loaded; 0.08 s)
