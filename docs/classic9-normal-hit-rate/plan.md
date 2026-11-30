@@ -3,17 +3,22 @@
 - **Status:** Final (2026-11-29, base `78153fcb`)
 - **Amendment (2026-11-30):** the owner's publication decision on N4 (Discord message 1576762537700106342,
   2026-11-30 07:51 +07:00): the three cells that the requalification gained (diagonalX easy, jigsaw9 expert, wordoku
-  normal) are published by task T06, then the branch is pushed and a pull request is opened without merging. Base of
-  the amendment `1d32d05c` (T05). Amended: §2, 5.1 (N4, Q-c9n-pub-1), 5.2 (D11-D14), §6 (B6, T11, T12), §8 (P5), §9
-  (N4, N13, N14), §10. Drafted by SA-Opus (pack author); SA-Astra reviews it with T06.
+  normal) are published by task T06 (jigsaw9 expert later withheld by Q-c9n-pub-2 (a)), then the branch is pushed and
+  a pull request is opened without merging. Base of the amendment `1d32d05c` (T05). Amended: §2, 5.1 (N4, Q-c9n-pub-1,
+  Q-c9n-pub-2, Q-c9n-pub-3), 5.2 (D11-D14), §6 (B6, T11, T12), §8 (P5), §9 (N4, N13 to N16), §10. Drafted by SA-Opus
+  (pack author); SA-Astra reviews it with T06.
 - **Amendment status:** Q-c9n-pub-1 was answered (a) on 2026-11-30 (Discord message 1576794152044208269), and the
   answer also approved the manifest amendment of `MANUAL-T06` (7 invocations, bound 365 s). T06 is the task of that
   answer, with edit G2 for T06-R1 (`tasks/classic9-normal-hit-rate/response-2.md`). SA-Astra accepted the re-reviewed
   package, the approval is recorded in `manifest/amendment-t06/run-manifest.json`, and T06 was dispatched at
   `ae34db83`. On 2026-11-30 T06 stopped at SP-2: `MANUAL-T06` ran (13 of 17 tests passed, 95.7 s of 365 s), and its
   four failures are numerical, one availability and three timing (ruling T06-SP2,
-  `tasks/classic9-normal-hit-rate/ruling-T06-1.md`). Their disposition is the open owner questions Q-c9n-pub-2 and
-  Q-c9n-pub-3. The completed T01-T05 plan remains Final.
+  `tasks/classic9-normal-hit-rate/ruling-T06-1.md`). The owner disposed of them on 2026-11-30 (Discord message
+  1576826681115676864, 12:06 +07:00): Q-c9n-pub-2 (a), Jigsaw 9 Expert is withheld, so T06 publishes two cells (87
+  offered); Q-c9n-pub-3 (a), the CV6 budgets of the two published cells take their §9.1 targets, without a re-run.
+  T06 is amended for these answers (step 7a, the amendment edits S1 to S39) and resumes by the resume ruling T06-SP2-R
+  (`tasks/classic9-normal-hit-rate/ruling-T06-2.md`) once SA-Astra accepts the amendment and it is committed. The
+  completed T01-T05 plan remains Final.
 - **Sign-offs:** SA-Opus accept, SA-Astra accept (2026-11-29, on the revision with the owner's answers)
 - **Revision:** SA-Astra's draft review ([round-1-draft-review](sa-astra/round-1-draft-review.md), R1-R6) applied;
   response in [round-1-draft-response](sa-opus/round-1-draft-response.md); the owner's answers applied (2026-11-29,
@@ -29,8 +34,10 @@
   cells run once, in the family `MANUAL-T06`, before T06 is accepted. The answer also approved the manifest
   amendment: 7 invocations, bound 365 s (Discord message 1576794152044208269, 2026-11-30 09:57 +07:00). The question
   is in `tasks/classic9-normal-hit-rate/review-2.md` §3; the priced package was posted in the orchestrator's addendum,
-  message 1576791177578029100; see 5.1. Open: Q-c9n-pub-2 (Jigsaw 9 Expert, publish or withhold) and Q-c9n-pub-3
-  (the CV6 budgets of Diagonal X Easy and Wordoku Normal), asked on 2026-11-30 after `MANUAL-T06` (ruling T06-SP2).
+  message 1576791177578029100; see 5.1. Q-c9n-pub-2 (a), Jigsaw 9 Expert withheld like Killer Hard and Expert, and
+  Q-c9n-pub-3 (a), the CV6 budgets of Diagonal X Easy and Wordoku Normal aligned to their §9.1 targets without a
+  re-run (Discord message 1576826681115676864, 2026-11-30 12:06 +07:00; questions in ruling T06-SP2,
+  `tasks/classic9-normal-hit-rate/ruling-T06-1.md` §3; 5.1). No owner question is open.
 
 ## 1. Goal
 
@@ -54,14 +61,18 @@ clue floor.
   two CI workflow comments that cite 83 of 100.
 - The validation of Q-c9n-2 (a), under an owner-approved priced manifest: the common checks (acceptance T1-T10), the
   full 135-cell requalification under the unchanged protocol and the targeted 7-cell GP check (4.5).
-- **Publication (amendment of 2026-11-30, owner decision N4):** the three cells that the requalification gained are
-  offered: their `difficultySupport` (equal to the `support` of the T04 record for all 15 variants), their §9.1
-  targets by the existing rule (D11), the quick assertions, the published lists of the manual suites that pin the
-  offers and the directly coupled Wordoku refusal assertion and title (G2; D14), the published qualification page,
-  both guides in both languages and `generator/design.md` (task T06). No recorder refresh (D13). The 17 newly
-  registered manual tests run once in `MANUAL-T06` before T06 acceptance (Q-c9n-pub-1 (a)). Correctness, soundness,
-  uniqueness, skipped-case and integrity problems block acceptance; a verified numerical (availability or timing)
-  failure gets the owner's disposition. Budgets change only on the owner's authorization.
+- **Publication (amendment of 2026-11-30, owner decisions N4, Q-c9n-pub-2 and Q-c9n-pub-3):** two of the three cells
+  that the requalification gained are offered, diagonalX easy and wordoku normal; jigsaw9 expert is withheld by owner
+  decision Q-c9n-pub-2 (a), like Killer Hard and Expert (S-OD7). In scope: their `difficultySupport` (the `support` of
+  the T04 record for all 15 variants, minus jigsaw9 expert: 87 cells), their §9.1 targets by the existing rule (D11),
+  the quick assertions, the published lists of the manual suites that pin the offers and the directly coupled Wordoku
+  refusal assertion and title (G2; D14), the published qualification page (with the withheld verdict and its
+  section), both guides in both languages and `generator/design.md` (task T06). No recorder refresh (D13). The 17
+  newly registered manual tests ran once in `MANUAL-T06` before T06 acceptance (Q-c9n-pub-1 (a)): 13 passed and 4
+  failed numerically (ruling T06-SP2). Correctness, soundness, uniqueness, skipped-case and integrity problems block
+  acceptance; a verified numerical (availability or timing) failure gets the owner's disposition. Budgets change only
+  on the owner's authorization, given by Q-c9n-pub-3 (a) for two: the CV6 budgets of the two published cells take
+  their §9.1 targets (the `extra-regions` Easy row 200 → 2185 ms, Wordoku Normal 250 → 2921 ms), without a re-run.
 
 **Out of scope**
 
@@ -71,11 +82,11 @@ clue floor.
 - Killer's local search resolving the unit minimum from the spec instead of its dig's 0 (named open item N1).
 - Converting pure removals at the floor into swaps (measured slower; N5).
 - `core/js` and the Player: no file changes. `difficultySupport` lists: changed only by a separate owner publication
-  decision after the requalification (taken on 2026-11-30 for the three gained cells: N4, T06; no other list
-  changes).
-- Aligning the retained budgets of the manual suites with the new targets (N13, D12: only on the owner's authorization
-  on evidence), the smoke cells of the manual `perf` suite (N14) and a GP measurement of the three published cells
-  (N2, D10).
+  decision after the requalification (taken on 2026-11-30 for the gained cells: N4, T06; jigsaw9 expert withheld by
+  Q-c9n-pub-2 (a); no other list changes).
+- Aligning other retained budgets of the manual suites with their targets (D12: only on the owner's authorization on
+  evidence; given for the two of Q-c9n-pub-3 (a)), the smoke cells of the manual `perf` suite (N14), a GP measurement
+  of the two published cells (N2, D10) and publishing jigsaw9 expert (N16: a later owner decision).
 - A full §9.1 GP campaign (N2), and dedicated fixes or extra exploratory campaigns for hidden large-board levels.
   Hidden large-board cells remain in the unchanged 135-cell qualification (N9); they are not left out of its
   manifest.
@@ -242,13 +253,16 @@ The existing work-conservation, cap, allowance and checkpoint tests stay as they
 | Q-c9n-2 | (a): the common checks, the full requalification of the 135 cells under the unchanged protocol (one merged record on version 3) and the targeted 50-run GP check of the seven cells of 4.5 | owner (Discord) | 2026-11-29 | question `bdbcd553` (`clarifications.md`); answer Discord message 1576511196423655525, 2026-11-29 15:12 +07:00 |
 | N4 | Publish the three cells that the requalification gained (diagonalX easy, jigsaw9 expert, wordoku normal); then push the branch and open a pull request, not merged, whose description describes the changes with screenshots | owner (Discord) | 2026-11-30 | the item N4 of `closure.md` and the `GAINED` lines of T04's `verdicts.txt` (`490d00cb`, `1d32d05c`); answer Discord message 1576762537700106342, 2026-11-30 07:51 +07:00 |
 | Q-c9n-pub-1 | (a): the 17 manual tests that the publication registers for the three cells (13 per-level tests, 3 `CV3` tests of the `variants` sweep, the renamed Wordoku refusal) run once, in the family `MANUAL-T06`, after the publication edits and before T06 is accepted. Every failure returns for its required disposition: correctness, soundness, uniqueness, skipped-case and integrity problems block acceptance, and a verified numerical (availability or timing) failure gets the owner's disposition; no budget changes without the owner's authorization. The same answer approved the manifest amendment `manifest/amendment-t06/` (7 invocations, bound 365 s) | owner (Discord) | 2026-11-30 | question `tasks/classic9-normal-hit-rate/review-2.md` §3 (SA-Astra), relayed with the priced package in the orchestrator's addendum, Discord message 1576791177578029100; answer Discord message 1576794152044208269, 2026-11-30 09:57 +07:00 ("Q-c9n-pub-1 a") |
+| Q-c9n-pub-2 | (a): Jigsaw 9 Expert is not published in this release; it stays hidden like Killer Hard and Expert (S-OD7), and the published page and both user guides say so. Its two numerical failures of `MANUAL-T06` (I5 16 of 20 exact; CV6 10,636 ms) lapse with the level. This changes N4 for that one cell: T06 publishes two cells (87 offered) | owner (Discord) | 2026-11-30 | question `a5f9c446` (`tasks/classic9-normal-hit-rate/ruling-T06-1.md` §3, ruling T06-SP2), posted by the orchestrator; answer Discord message 1576826681115676864, 2026-11-30 12:06 +07:00 ("Q-c9n-pub-2 a q-c9n-pub-3 a") |
+| Q-c9n-pub-3 | (a): the retained CV6 budgets of Diagonal X Easy (`extra-regions.test.js`, one table for both boards, Easy 200 → 2,185 ms) and Wordoku Normal (250 → 2,921 ms) take their §9.1 targets, as the owner decided on 2026-11-29 for seven checks that failed against their retained value inside their target; no re-run (the recorded statistics, 559.0 and 600.8 ms, are below the aligned limits of 4,370 and 5,842 ms) | owner (Discord) | 2026-11-30 | question `a5f9c446` (`ruling-T06-1.md` §3, ruling T06-SP2); answer Discord message 1576826681115676864, 2026-11-30 12:06 +07:00 |
 
 Owner approvals still to come, by the existing rules and not open questions: the priced run manifest before any
 timed, heavy or recording run (P0; given as Q-c9n-M1 (a), `1acfff39`), any publication change after the
-requalification (P3; given on 2026-11-30 for the three gained cells, N4 above), and the manifest amendment of the
-family `MANUAL-T06` (given with the answer to Q-c9n-pub-1 above; recorded in its `approval`). The disposition of a
-verified numerical failure of `MANUAL-T06` is an owner decision; a correctness failure blocks acceptance. The merge of
-the pull request stays an owner decision.
+requalification (P3; given on 2026-11-30 for the gained cells, N4 above, with jigsaw9 expert withheld by
+Q-c9n-pub-2 (a)), and the manifest amendment of the family `MANUAL-T06` (given with the answer to Q-c9n-pub-1 above;
+recorded in its `approval`). The disposition of a verified numerical failure of `MANUAL-T06` is an owner decision
+(given for the four failures by Q-c9n-pub-2 (a) and Q-c9n-pub-3 (a)); a correctness failure blocks acceptance. The
+merge of the pull request stays an owner decision.
 
 ### 5.2 SA technical decisions
 
@@ -268,10 +282,10 @@ and is activated by Q-c9n-1 (a).
 | D8 | The acceptance gate is the existing 90 % batch plus the record identity of D3; the measured 99.7 % and the score mix are characterisation, not a new service level or a definition | SA-Opus, SA-Astra | 2026-11-29 | `bdbcd553` |
 | D9 | No new shown text; the guides change only for generator version 3 and the documented local-search rule | SA-Opus, SA-Astra | 2026-11-29 | `bdbcd553` |
 | D10 | The qualification is not a GP measurement; GP is a separate, priced item (CR-ASTRA-3) | SA-Opus, SA-Astra | 2026-11-29 | `bdbcd553` |
-| D11 | The publication follows the repository's mechanism (improve-generating-v5 T23, `b16d4276`): the support lists equal the `support` of the T04 record; each new §9.1 target is `min(board budget, max(the target of the level before, 0 when it has none, ceil(3 q)))` from the record's raw p95 q (diagonalX easy 2,185 ms, jigsaw9 expert 10,000 ms, wordoku normal 2,921 ms); the other 85 targets are kept: no refit, no cascade, no GP measurement (D10) | SA-Opus (pack author; SA-Astra reviews T06) | 2026-11-30 | this amendment |
-| D12 | Retained manual budgets stay unchanged unless the owner later authorizes a change on evidence (Jigsaw Expert 900 ms, Wordoku Normal 250 ms, the extra-regions Easy row 200 ms, documented as contrasts). N13 is an unverified CV6 risk, not a measured failure. Whether to validate it before T06 acceptance or defer it is the owner's Q-c9n-pub-1 decision; the 2026-11-29 decision is a precedent, not an advance waiver | SA-Opus (pack author); text of SA-Astra's review 2 | 2026-11-30 | this amendment; `tasks/classic9-normal-hit-rate/review-2.md` §3 |
+| D11 | The publication follows the repository's mechanism (improve-generating-v5 T23, `b16d4276`): the support lists equal the `support` of the T04 record; each new §9.1 target is `min(board budget, max(the target of the level before, 0 when it has none, ceil(3 q)))` from the record's raw p95 q (diagonalX easy 2,185 ms, wordoku normal 2,921 ms); jigsaw9 expert, withheld by Q-c9n-pub-2 (a), keeps no target and the support lists equal the record's `support` minus that cell; the other 85 targets are kept: no refit, no cascade, no GP measurement (D10) | SA-Opus (pack author; SA-Astra reviews T06) | 2026-11-30 | this amendment; ruling T06-SP2 |
+| D12 | Retained manual budgets stay unchanged unless the owner later authorizes a change on evidence (Jigsaw Expert 900 ms, Wordoku Normal 250 ms, the extra-regions Easy row 200 ms, documented as contrasts). N13 is an unverified CV6 risk, not a measured failure. Whether to validate it before T06 acceptance or defer it is the owner's Q-c9n-pub-1 decision; the 2026-11-29 decision is a precedent, not an advance waiver. On the evidence of `MANUAL-T06` the owner authorized the two budgets of the published cells (Q-c9n-pub-3 (a): the extra-regions Easy row 200 → 2,185 ms, Wordoku Normal 250 → 2,921 ms); Jigsaw Expert's 900 ms stays with its withheld level | SA-Opus (pack author); text of SA-Astra's review 2 | 2026-11-30 | this amendment; `tasks/classic9-normal-hit-rate/review-2.md` §3; ruling T06-SP2 |
 | D13 | No recorder refresh is required by the support-only production diff (the support lists are not part of the regression records, the replay wires or the goldens). The validation package of T06 is the family `MANUAL-T06` of the approved amendment `manifest/amendment-t06/` (Q-c9n-pub-1 (a)), built by `O/pack-tools/build-amendment-t06.cjs` with the bound rule of the approved manifest | SA-Opus (pack author); text of SA-Astra's review 2 | 2026-11-30 | this amendment; `review-2.md` §3; answer Q-c9n-pub-1 (a) |
-| D14 | The published lists of the manual suites `jigsaw`, `wordoku` and `extra-regions` (one list per board from now on) and the directly coupled Wordoku refusal assertion and title (G2) follow the offers: the owner's N4 decision is the request that AGENTS.md requires for changing the qualification lists and the heavy suites. The 17 newly registered manual tests run once in `MANUAL-T06` before T06 acceptance (Q-c9n-pub-1 (a)). Correctness failures block acceptance; a verified numerical failure gets the owner's disposition; budgets change only on the owner's authorization. The manual `perf` suite's smoke substitution `wordoku/normal` → `wordoku/easy` stays (N14), as `greaterThan/normal`'s did in T23 | SA-Opus (pack author; SA-Astra reviews T06) | 2026-11-30 | this amendment; `review-2.md` §2 and §3; answer Q-c9n-pub-1 (a) |
+| D14 | The published lists of the manual suites `jigsaw`, `wordoku` and `extra-regions` (one list per board from now on) and the directly coupled Wordoku refusal assertion and title (G2) follow the offers: the owner's N4 decision is the request that AGENTS.md requires for changing the qualification lists and the heavy suites. The 17 newly registered manual tests run once in `MANUAL-T06` before T06 acceptance (Q-c9n-pub-1 (a)). Correctness failures block acceptance; a verified numerical failure gets the owner's disposition; budgets change only on the owner's authorization. The manual `perf` suite's smoke substitution `wordoku/normal` → `wordoku/easy` stays (N14), as `greaterThan/normal`'s did in T23. With jigsaw9 expert withheld (Q-c9n-pub-2 (a)), Jigsaw's published list stays as it was | SA-Opus (pack author; SA-Astra reviews T06) | 2026-11-30 | this amendment; `review-2.md` §2 and §3; answer Q-c9n-pub-1 (a); ruling T06-SP2 |
 
 ## 6. Acceptance criteria
 
@@ -284,7 +298,7 @@ and is activated by Q-c9n-1 (a).
 | B3 | Every currently offered cell keeps its offer in the full 135-cell requalification under the unchanged protocol; a lost verdict blocks acceptance until the owner decides; a hidden cell that now qualifies is reported, its publication a separate owner decision | the merged 135-cell qualification record on the version-3 source; no stale-cell retagging |
 | B4 | Every returned puzzle is valid and unique with a complete sound proof; a miss keeps its honest warnings | the invariant checks of the batch and of the probes |
 | B5 | Each of the seven GP cells of 4.5 has a complete 50-run record against the strict `p95 < target`. A miss stays a failed measurement and needs a pack-author ruling; the owner decides any acceptance waiver or changed risk; targets stay unchanged | the seven GP records and their dispositions; no all-offer GP claim |
-| B6 | (amendment 2026-11-30) Users are offered exactly the 88 cells of the requalification record: the three gained cells can be chosen in the Generator, its help dialog and both guides list them, and no other offer changes | `check-support.cjs` against the T04 record (`SUPPORT EQUAL 15 variants, 88 cells`); both apps' `help` suites; the screenshots of the pull request (shots and expected states: `O/pr-screenshots.md`) |
+| B6 | (amendment 2026-11-30, Q-c9n-pub-2 (a)) Users are offered exactly the 88 cells of the requalification record minus Jigsaw 9 Expert, withheld: 87 cells. Diagonal X Easy and Wordoku Normal can be chosen in the Generator, its help dialog and both guides list them, the published page and both user guides say that Jigsaw expert is withheld, and no other offer changes | `check-support.cjs` against the T04 record with `--withhold=jigsaw9/expert` (`SUPPORT EQUAL 15 variants, 87 cells`); both apps' `help` suites; the screenshots of the pull request (shots and expected states: `O/pr-screenshots.md`) |
 
 **Technical**
 
@@ -300,8 +314,8 @@ and is activated by Q-c9n-1 (a).
 | T8 | The classic9 GD batches of the 7 offered levels and the confusion matrix pass, the Normal median-time check included | the per-level heavy shards |
 | T9 | Every selected manual case has a complete retained outcome. Correctness and contract failures block; numerical availability or timing failures stay failed with their cause and need a pack-author ruling, the owner deciding any waiver or changed risk | bounded selections of the manual `wordoku`, `extra-regions`, `jigsaw` and `killer` suites and of the manual `variants` descriptions for classic6 and the four multi-grid variants (there is no manual multi-grid suite; the quick `multigrid` suite is part of T10; no `SG_DEEP=1` run; the manual `greater-than` suite is not selected: its sign path is unchanged, `digger.js:1765`, and its pinned records do not change). Exact selectors, counts and bounds are frozen in the manifest |
 | T10 | Both complete quick sets (Generator and Player) are green after the authorized artefact refresh; both apps' `help.test.js` guide checks pass | the existing disjoint quick shards of `docs/difficulty-v3/recovery-quick-cost.md`; no skipped smoke test and no omitted guide check |
-| T11 | (amendment 2026-11-30) The publication changes only the three support lists, the three §9.1 targets, the named quick assertions, the manual suites' published lists and the directly coupled Wordoku refusal assertion and title (G2), and the documents; `regression.js`, `replay-wire.js` and `replay-goldens.js` are unchanged; both complete quick sets are green with unchanged counts (4,953 and 3,014); the measured and the publication identity are recorded separately | `SCOPE` and `GUARD-HEAD` of T06; its quick-set records; its `identity.txt` |
-| T12 | (amendment 2026-11-30, Q-c9n-pub-1 (a)) The 17 manual tests that the publication registers for the three cells ran once in `MANUAL-T06` under the approved amendment, each with a complete retained outcome. Correctness, soundness, uniqueness, skipped-case and integrity problems block acceptance; an ambiguous I5 failure first has the pack author's classification ruling; a verified numerical failure has the owner's disposition. No budget, threshold, test or published list was changed to obtain a pass | T06 steps 10 to 12 (`lists.txt`, `loop.txt`, `validation/`, `outcomes.txt`) and the recorded rulings and dispositions |
+| T11 | (amendment 2026-11-30) The publication changes only the two support lists, the two §9.1 targets, the named quick assertions, the manual suites' published lists and the directly coupled Wordoku refusal assertion and title (G2), the two CV6 budgets of Q-c9n-pub-3 (a), and the documents (12 files; `jigsaw.js` and `jigsaw.test.js` unchanged); `regression.js`, `replay-wire.js` and `replay-goldens.js` are unchanged; both complete quick sets are green with unchanged counts (4,953 and 3,014); the measured and the publication identity are recorded separately | `SCOPE` and `GUARD-HEAD` of T06; its quick-set records; its `identity.txt` |
+| T12 | (amendment 2026-11-30, Q-c9n-pub-1 (a)) The 17 manual tests that the publication registers for the three cells ran once in `MANUAL-T06` under the approved amendment, each with a complete retained outcome. Correctness, soundness, uniqueness, skipped-case and integrity problems block acceptance; an ambiguous I5 failure first has the pack author's classification ruling; a verified numerical failure has the owner's disposition. No budget, threshold, test or published list was changed to obtain a pass, except by the owner's dispositions. Result: 13 passed, 4 numerical failures (ruling T06-SP2), disposed of by Q-c9n-pub-2 (a) and Q-c9n-pub-3 (a) | T06 steps 10 to 12 (`lists.txt`, `loop.txt`, `validation/`, `outcomes.txt`), ruling T06-SP2, the owner's answers and T06 step 7a |
 
 ## 7. Risks
 
@@ -325,7 +339,7 @@ and is activated by Q-c9n-1 (a).
 | P2 Heavy validation | GD classic9 (7 levels) and the confusion matrix; the selected manual cases of acceptance T9; the targeted 7-cell GP check | B1, B4, B5, T8, T9 |
 | P3 Requalification | the full requalification of the 135 cells under the unchanged protocol, one merged record on the version-3 source; a current-source report and any publication proposal to the owner | B3 |
 | P4 Closure | the dated S-AV14 closure record, the workflow comments, the evidence index and every disposition | all criteria met, or each failure ruled on by the pack author with any waiver decided by the owner; no unresolved blocking failure |
-| P5 Publication (amendment of 2026-11-30) | the three gained cells (N4): support lists, §9.1 targets, quick assertions, the manual suites' published lists and the Wordoku refusal assertion (G2), the published qualification page and the documents; the 17 newly registered manual tests once in `MANUAL-T06` (Q-c9n-pub-1 (a)) (task T06); then the orchestrator pushes the branch and opens the pull request, not merged, with screenshots | B6, T11, T12; both complete quick sets green; no unresolved blocking failure of `MANUAL-T06`, and each verified numerical failure with the owner's disposition |
+| P5 Publication (amendment of 2026-11-30) | two of the three gained cells (N4; jigsaw9 expert withheld by Q-c9n-pub-2 (a)): support lists, §9.1 targets, quick assertions, the manual suites' published lists and the Wordoku refusal assertion (G2), the two CV6 budgets of Q-c9n-pub-3 (a), the published qualification page and the documents; the 17 newly registered manual tests once in `MANUAL-T06` (Q-c9n-pub-1 (a)) (task T06, with its amendment of ruling T06-SP2); then the orchestrator pushes the branch and opens the pull request, not merged, with screenshots | B6, T11, T12; both complete quick sets green; no unresolved blocking failure of `MANUAL-T06`, and each verified numerical failure with the owner's disposition |
 
 Order: P0 -> P1 -> P2 -> P3 -> P4 -> P5. The code and the fixtures it changes stay in one implementation task: the complete
 quick sets run after the approved fixture refresh, never against the known stale smoke hash of classic9/normal
@@ -340,16 +354,17 @@ the technical criteria T1-T10.)
 | N1 | Killer's local search uses the spec's unit minimum (1 or 2) while its dig uses 0 (`killer.js:1003-1018`, `digger.js:1515, 2297-2302`) | pre-existing; not changed here; a later Killer task |
 | N2 | A full §9.1 GP campaign after version 3 | not planned; only the targeted cells of 4.5 |
 | N3 | Residual Normal misses (2 of 640 measured: 7130, qualification index 13) | honest fallbacks; no new service level |
-| N4 | Hidden levels that may now qualify (wordoku/normal is a candidate) | decided 2026-11-30 (5.1): the three gained cells (diagonalX easy, jigsaw9 expert, wordoku normal) are published by T06 (P5) |
+| N4 | Hidden levels that may now qualify (wordoku/normal is a candidate) | decided 2026-11-30 (5.1): of the three gained cells, diagonalX easy and wordoku normal are published by T06 (P5); jigsaw9 expert is withheld (Q-c9n-pub-2 (a), N16) |
 | N5 | Pure removals at the floor are still skipped; 77 of 154 searches still end at the proposal cap on the batch | a later efficiency topic; `netSwapAll` measured slower |
 | N6 | classic9 Normal's shallow region (naked-pair puzzles score at least 180 when E >= 24) | a calibration observation for a later rating review |
 | N7 | The manual Normal median check is machine-dependent (326 ms on the base source) | expected to pass (126-139 ms measured); results kept raw |
 | N8 | Independence: SA-Opus saw SA-Astra's file names and three report lines before its round-1 analysis was written | disclosed in both analyses and the report |
 | N9 | Hidden large-board levels were not measured with the fix | not offered; the 135-cell requalification (Q-c9n-2 (a)) covers their verdicts |
 | N10 | The classic9-Normal-only opt-in and the scoped validation package (d) | closed 2026-11-29: the owner chose Q-c9n-1 (a) and Q-c9n-2 (a) (5.1); out of scope (section 2) |
-| N13 | The manual tests that the publication newly registers for the three cells (inventory: 13 per-level tests, 3 `CV3` tests of the `variants` sweep and the renamed Wordoku refusal; `O/pack-precheck/t06/inventory-diff.txt`) have not run yet. Among them the CV6 checks keep their retained budgets (Jigsaw Expert 900 ms, Wordoku Normal 250 ms, the extra-regions Easy row 200 ms), below their new §9.1 targets (10,000, 2,921 and 2,185 ms) and below the record's p95 (9,088, 946 and 728 ms): an unverified risk of failure, not a measured one; the per-level hit-rate assertions of Jigsaw and Wordoku (at least 18 of 20 exact) are unverified too | Q-c9n-pub-1 (a): they run once in `MANUAL-T06` (T06 steps 10 to 12, T12); a correctness failure blocks acceptance, a verified numerical failure gets the owner's disposition; budgets change only on the owner's authorization (D12, D14). Ran on 2026-11-30: 13 of 17 passed, no correctness failure; four numerical failures (Jigsaw Expert I5 16 of 20 and CV6 10,636 ms; Diagonal X Easy CV6 559 ms; Wordoku Normal CV6 601 ms), classified by ruling T06-SP2; their disposition: Q-c9n-pub-2 and Q-c9n-pub-3 (open) |
+| N13 | The manual tests that the publication newly registers for the three cells (inventory: 13 per-level tests, 3 `CV3` tests of the `variants` sweep and the renamed Wordoku refusal; `O/pack-precheck/t06/inventory-diff.txt`) have not run yet. Among them the CV6 checks keep their retained budgets (Jigsaw Expert 900 ms, Wordoku Normal 250 ms, the extra-regions Easy row 200 ms), below their new §9.1 targets (10,000, 2,921 and 2,185 ms) and below the record's p95 (9,088, 946 and 728 ms): an unverified risk of failure, not a measured one; the per-level hit-rate assertions of Jigsaw and Wordoku (at least 18 of 20 exact) are unverified too | Q-c9n-pub-1 (a): they run once in `MANUAL-T06` (T06 steps 10 to 12, T12); a correctness failure blocks acceptance, a verified numerical failure gets the owner's disposition; budgets change only on the owner's authorization (D12, D14). Ran on 2026-11-30: 13 of 17 passed, no correctness failure; four numerical failures (Jigsaw Expert I5 16 of 20 and CV6 10,636 ms; Diagonal X Easy CV6 559 ms; Wordoku Normal CV6 601 ms), classified by ruling T06-SP2; disposed of on 2026-11-30 by Q-c9n-pub-2 (a) (Jigsaw Expert withheld; its two failures lapse) and Q-c9n-pub-3 (a) (the two other CV6 budgets aligned to their targets; not run again) |
 | N14 | The manual `perf` suite keeps its smoke substitution `wordoku/normal` → `wordoku/easy` (pinned by the quick `manual-corpus` test) although `wordoku/normal` is offered now | kept (D14), as `greaterThan/normal` in improve-generating-v5; a later review of the smoke cells |
-| N15 | Existing manual tests whose input the publication widens (their names are unchanged, so they are not among the 17 of N13): the `variants` tests CV0, CV4, CV5, CV6 (sanity) and CV7 of diagonalX, jigsaw9 and wordoku; the `extra-regions` test "diagonalX: most puzzles reach the level that was asked for"; the `difficulty` tests of the published offers, the support order and the derived floors | not run by `MANUAL-T06` (outside Q-c9n-pub-1 (a)). The pack author's replay of their assertions on the published cells passed 13 of 13 (`evidence/sa-opus/t06-sp2/`: 9 of 9 without generation, 4 of 4 through the lock in 36.6 s; the `extra-regions` share is 126 of 128). The tests themselves run at the next heavy-tier run (ruling T06-SP2) |
+| N15 | Existing manual tests whose input the publication widens (their names are unchanged, so they are not among the 17 of N13): the `variants` tests CV0, CV4, CV5, CV6 (sanity) and CV7 of diagonalX, jigsaw9 and wordoku; the `extra-regions` test "diagonalX: most puzzles reach the level that was asked for"; the `difficulty` tests of the published offers, the support order and the derived floors | not run by `MANUAL-T06` (outside Q-c9n-pub-1 (a)). The pack author's replay of their assertions on the published cells passed 13 of 13 (`evidence/sa-opus/t06-sp2/`: 9 of 9 without generation, 4 of 4 through the lock in 36.6 s; the `extra-regions` share is 126 of 128). The tests themselves run at the next heavy-tier run (ruling T06-SP2). With jigsaw9 expert withheld (Q-c9n-pub-2 (a)), its part lapses |
+| N16 | Jigsaw 9 Expert, which the requalification offers (36 of 40, p95 9,088 ms), is withheld by owner decision Q-c9n-pub-2 (a) after `MANUAL-T06` (16 of 20 exact, slowest 10,636 ms; pooled 52 of 60), like Killer Hard and Expert (S-OD7) | hidden until a later calibration; publishing it is a later owner decision |
 
 (N11 and N12 are items of the task pack, `tasks/classic9-normal-hit-rate/check-list.md` §6.)
 
@@ -378,4 +393,7 @@ the technical criteria T1-T10.)
   `manifest/amendment-t06/run-manifest.json` (built by `evidence/sa-opus/pack-tools/build-amendment-t06.cjs`; its
   draft, calibration, preflight, gate and loop simulations in `evidence/sa-opus/pack-precheck/t06/option-a/`); the
   outcomes of `MANUAL-T06` (`evidence/T06/`), the ruling T06-SP2 with Q-c9n-pub-2 and Q-c9n-pub-3
-  (`tasks/classic9-normal-hit-rate/ruling-T06-1.md`) and its replay of N15 (`evidence/sa-opus/t06-sp2/`).
+  (`tasks/classic9-normal-hit-rate/ruling-T06-1.md`) and its replay of N15 (`evidence/sa-opus/t06-sp2/`); after the
+  owner's answers, the amendment of T06 (step 7a, the amendment edits S1 to S39, its pre-check
+  `evidence/sa-opus/pack-precheck/t06/sp2/`) and the resume ruling T06-SP2-R
+  (`tasks/classic9-normal-hit-rate/ruling-T06-2.md`).

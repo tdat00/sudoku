@@ -4,6 +4,18 @@ SA-Opus, 2026-11-30, for the orchestrator. The orchestrator pushes the branch an
 (plan P5); it is not merged. Every code fact below was checked in the code at `1d32d05c` and in the T06 edits
 (**verified**). Where the Generator is expected to show a recorded result, that is marked **assumed**.
 
+**After ruling T06-SP2 (owner's answers Q-c9n-pub-2 (a) and Q-c9n-pub-3 (a), 2026-11-30).** T06 publishes two
+levels, Diagonal X Easy and Wordoku Normal (87 offered). Jigsaw 9 Expert stays withheld, like Killer Hard and Expert.
+For the shots this means:
+- S4 has the same "before" and "after" state (Hard selected, with the note). Leave it out of the pull request, or
+  show it once, captioned "Jigsaw Expert stays withheld (Q-c9n-pub-2)".
+- In S5, only the Wordoku and Diagonal X facts lines change; Jigsaw's stays as it was.
+- The description gives the offers as 85 → 87. The record gained 3 (`evidence/T04/verdicts.txt`), and the owner
+  withholds Jigsaw 9 Expert.
+- The description also names the two aligned CV6 budgets of the manual suites: Diagonal X Easy 200 → 2,185 ms and
+  Wordoku Normal 250 → 2,921 ms (Q-c9n-pub-3).
+- It also names the run of `MANUAL-T06`: 17 tests, 13 passed, 4 numerical failures, ruling T06-SP2.
+
 ## 1. Serving and opening the pages
 
 - **After.** Run `cd Q:\git\sudoku; python -m http.server 8080` after T06 is committed, then open
@@ -69,8 +81,8 @@ SA-Opus, 2026-11-30, for the orchestrator. The orchestrator pushes the branch an
 | S1 (generates: lock) | The fix itself: classic9 Normal | `?v=classic9&d=normal&seed=1046395910` | A Normal puzzle with the yellow "approximate" alert and a Retry button. Its texts: "The generator could not hit the requested level exactly, so this is the closest puzzle it found." and "The puzzle is in the requested score band but does not need a technique from the Normal tier." (score 214, 8 attempts) | An exact Normal puzzle, no alert (score 283, 30 clues, 1 attempt) |
 | S2 | Wordoku Normal is offered | `?v=wordoku&d=normal` (no puzzle); optionally `&seed=778389444` (generates: lock) | Easy selected, the note "Wordoku does not offer “Normal”, so the difficulty was changed to “Easy”." List box: Very easy, Easy, Hard, Expert, Master, Nightmare | Normal selected, no note. List box: Very easy, Easy, Normal, Hard, Expert, Master, Nightmare. With the seed, a Normal puzzle (record: exact, score 300) |
 | S3 | Diagonal X Easy is offered | `?v=diagonalX&d=easy`; optionally `&seed=1953569238` (lock) | Very easy selected and the note "Diagonal Sudoku (X) does not offer “Easy”, so the difficulty was changed to “Very easy”." List box: Very easy, Normal, Hard, Master, Nightmare, Hell 2 | Easy selected, no note. List box: Very easy, Easy, Normal, Hard, Master, Nightmare, Hell 2. With the seed, record: exact, score 127 |
-| S4 | Jigsaw Expert is offered | `?v=jigsaw9&d=expert`; optionally `&seed=1563855065` (lock) | Hard selected and the note "Jigsaw Sudoku does not offer “Expert”, so the difficulty was changed to “Hard”." List box: Very easy, Easy, Normal, Hard, Master, Nightmare, Hell 2 | Expert selected, no note. List box: Very easy, Easy, Normal, Hard, Expert, Master, Nightmare, Hell 2. With the seed, record: exact, score 919 |
-| S5 | The help dialog lists the levels | `?v=wordoku` (no puzzle); then `page.evaluate(() => SG.help.open({ tab: 'variants', variantId: 'wordoku' }))`, and the same with `diagonalX` and `jigsaw9`; capture `#help-variant-<id>` | The facts line "· Levels: …" without the gained level | The facts line with it: Wordoku "Very easy, Easy, Normal, Hard, Expert, Master, Nightmare"; the other two as in the S3 and S4 list boxes |
+| S4 (after ruling T06-SP2: unchanged) | Jigsaw Expert stays withheld | `?v=jigsaw9&d=expert` (no puzzle) | Hard selected and the note "Jigsaw Sudoku does not offer “Expert”, so the difficulty was changed to “Hard”." List box: Very easy, Easy, Normal, Hard, Master, Nightmare, Hell 2 | The same (owner decision Q-c9n-pub-2) |
+| S5 | The help dialog lists the levels | `?v=wordoku` (no puzzle); then `page.evaluate(() => SG.help.open({ tab: 'variants', variantId: 'wordoku' }))`, and the same with `diagonalX`; capture `#help-variant-<id>` | The facts line "· Levels: …" without the gained level | The facts line with it: Wordoku "Very easy, Easy, Normal, Hard, Expert, Master, Nightmare"; Diagonal X as in the S3 list box (Jigsaw's line does not change) |
 | S6 | Vietnamese | S2 and S5 with `&lang=vi` (no puzzle) | The note "Sudoku Chữ không có mức “Trung bình”, nên độ khó đã chuyển sang “Dễ”." | Trung bình selected; the facts line "Mức độ khó: Rất dễ, Dễ, Trung bình, Khó, Chuyên gia, Bậc thầy, Ác mộng" |
 | S7 (optional) | No other offer changed | `?v=hyper&d=easy` (no puzzle) | Very easy selected and the note "Hyper Sudoku (Windoku) does not offer “Easy”, …" | The same: Hyper Sudoku keeps its list (T06 edits A1/A2 split the shared list by board) |
 
@@ -115,5 +127,6 @@ feature.
 The pull request's description can take its facts from:
 - `docs/classic9-normal-hit-rate/report.md` (summary);
 - `closure.md`;
-- `evidence/T04/verdicts.txt` (offered 85 → 88, lost 0, gained 3; classic9/normal 36/40 → 39/40);
+- `evidence/T04/verdicts.txt` (offered 85 → 88 in the record, lost 0, gained 3; classic9/normal 36/40 → 39/40; the
+  published offers are 87 after Q-c9n-pub-2 (a));
 - the T06 report, after T06.

@@ -212,3 +212,12 @@ S-AV14-opus-t06-run-2-qs-player exit=0 seconds=43.18
 S-AV14-opus-t06-run-2-qs-p exit=0 seconds=111.725
 S-AV14-opus-t06-g2-manual-corpus exit=0 seconds=5.203
 S-AV14-opus-t06-sp2-widened-b exit=0 seconds=36.634
+S-AV14-opus-t06-sp2-run-3-qs-core-shared exit=0 seconds=98.558
+S-AV14-opus-t06-sp2-run-3-qs-steps exit=0 seconds=31.898
+S-AV14-opus-t06-sp2-run-3-qs-replay exit=0 seconds=31.336
+S-AV14-opus-t06-sp2-run-3-qs-mega exit=0 seconds=21.55
+S-AV14-opus-t06-sp2-run-3-qs-own-fast exit=0 seconds=180.434
+S-AV14-opus-t06-sp2-run-3-qs-digger-target exit=0 seconds=2.372
+S-AV14-opus-t06-sp2-run-3-qs-pipeline exit=0 seconds=38.753
+S-AV14-opus-t06-sp2-run-3-qs-player exit=0 seconds=43.044
+S-AV14-opus-t06-sp2-run-3-qs-p exit=0 seconds=111.051

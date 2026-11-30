@@ -9,9 +9,12 @@
  *
  *   node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/apply-edits.cjs --out=<new dir>
  *        --task=<task .md> [--task=<task .md> ...] [--only=<ID>,<ID>] [--file=<repo path>=<source file>]
+ *        [--prefix=<heading word>] [--base=<dir>]
  *
  * An edit without `(<n> occurrences)` must find its text exactly once; with it, exactly n times. Every problem
  * stops the script (exit 1). --file serves the bytes of <source file> for <repo path> (an expected fixture).
+ * --prefix reads the headings `#### <heading word> <ID> — \`<path>\`` instead of `#### Edit ...` (ruling T06-SP2:
+ * `Amendment`). --base reads the text to edit from <dir>/<path> instead of the tree (a copy of other bytes).
  */
 const fs = require('fs');
 const path = require('path');
@@ -19,23 +22,25 @@ const path = require('path');
 const REPO = path.resolve(__dirname, '..', '..', '..', '..', '..');
 
 function parseArgs(argv) {
-  const opts = { out: null, tasks: [], only: null, files: [] };
+  const opts = { out: null, tasks: [], only: null, files: [], prefix: 'Edit', base: null };
   argv.forEach((a) => {
     let m;
     if ((m = /^--out=(.+)$/.exec(a))) opts.out = m[1];
     else if ((m = /^--task=(.+)$/.exec(a))) opts.tasks.push(m[1]);
     else if ((m = /^--only=(.+)$/.exec(a))) opts.only = m[1].split(',');
     else if ((m = /^--file=([^=]+)=(.+)$/.exec(a))) opts.files.push({ rel: m[1], src: m[2] });
+    else if ((m = /^--prefix=([A-Za-z]+)$/.exec(a))) opts.prefix = m[1];
+    else if ((m = /^--base=(.+)$/.exec(a))) opts.base = m[1];
     else throw new Error('unknown argument ' + a);
   });
   if (!opts.out || opts.tasks.length === 0) throw new Error('usage: --out=<dir> --task=<md>');
   return opts;
 }
 
-function editsOf(md) {
+function editsOf(md, prefix) {
   const text = md.replace(/\r\n/g, '\n');
   const heads = [];
-  const re = /^#### Edit (\S+) — `([^`]+)`(?: \((\d+) occurrences\))?\s*$/gm;
+  const re = new RegExp('^#### ' + (prefix || 'Edit') + ' (\\S+) — `([^`]+)`(?: \\((\\d+) occurrences\\))?\\s*$', 'gm');
   let m;
   while ((m = re.exec(text)) !== null) heads.push({ id: m[1], file: m[2], count: m[3] ? Number(m[3]) : 1, at: re.lastIndex });
   return heads.map((h, i) => {
@@ -56,11 +61,12 @@ function main(argv) {
   if (fs.existsSync(out)) throw new Error(opts.out + ': exists already');
   const texts = {};
   const applied = [];
+  const from = opts.base ? path.resolve(REPO, opts.base) : REPO;
   opts.tasks.forEach((t) => {
-    editsOf(fs.readFileSync(path.resolve(REPO, t), 'utf8')).forEach((e) => {
+    editsOf(fs.readFileSync(path.resolve(REPO, t), 'utf8'), opts.prefix).forEach((e) => {
       if (opts.only && opts.only.indexOf(e.id) === -1) return;
       if (!(e.file in texts)) {
-        texts[e.file] = fs.readFileSync(path.join(REPO, e.file), 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+        texts[e.file] = fs.readFileSync(path.join(from, e.file), 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
       }
       const n = texts[e.file].split(e.from).length - 1;
       if (n !== e.count) throw new Error('edit ' + e.id + ' (' + e.file + '): found ' + n + ' times, expected ' + e.count);

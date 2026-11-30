@@ -1,0 +1,193 @@
+== the final bytes: ae34db83 + A1 to P5 + step 7 + S1 to S39
+EXPORTED 14 files of ae34db83 to docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\sp2\qs-entry
+OVERLAY 14 files in docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\sp2\qs-ov-a
+step 7: table rows replaced: 135; lines: 352
+OVERLAY 12 files in docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\sp2\qs-ov-s
+normalized 14 files
+final bytes equal to out\expected-hashes.txt: 14 of 14
+OVERLAY 14 files in docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\sp2\qs-ov-final
+== the quick sets, through the lock
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   bits: 32 passed  (61 ms)
+ok   board-view: 37 passed  (54 ms)
+ok   constraints: 43 passed  (81 ms)
+ok   exchange: 20 passed  (217 ms)
+ok   harness: 25 passed  (2.15 s)
+ok   logical-solver: 105 passed  (337 ms)
+ok   model: 55 passed  (37 ms)
+ok   solver: 53 passed  (2.69 s)
+ok   symbols: 12 passed  (2 ms)
+ok   tech-als: 174 passed  (16.31 s)
+ok   tech-basic: 167 passed  (1.83 s)
+ok   tech-cage: 33 passed  (27 ms)
+ok   tech-chain: 239 passed  (25.55 s)
+ok   tech-fish: 488 passed  (21.59 s)
+ok   tech-subset: 172 passed  (8.79 s)
+ok   tech-wing: 496 passed  (11.42 s)
+ok   techniques: 286 passed  (6.74 s)
+ok   wordbook: 7 passed  (8 ms)
+
+Suites: 18
+Tests:  2444 total, 2444 passed, 0 failed, 0 skipped
+Time:   97.89 s running tests, 98.26 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/sp2/run-3/qs-g/core-shared.json
+S-AV14-opus-t06-sp2-run-3-qs-core-shared exit=0 seconds=98.558
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   steps: 59 passed  (31.49 s)
+
+Suites: 1
+Tests:  59 total, 59 passed, 0 failed, 0 skipped
+Time:   31.49 s running tests, 31.70 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/sp2/run-3/qs-g/steps.json
+S-AV14-opus-t06-sp2-run-3-qs-steps exit=0 seconds=31.898
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   replay: 159 passed  (30.92 s)
+
+Suites: 1
+Tests:  159 total, 159 passed, 0 failed, 0 skipped
+Time:   30.92 s running tests, 31.14 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/sp2/run-3/qs-g/replay.json
+S-AV14-opus-t06-sp2-run-3-qs-replay exit=0 seconds=31.336
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   mega: 108 passed  (21.15 s)
+
+Suites: 1
+Tests:  108 total, 108 passed, 0 failed, 0 skipped
+Time:   21.15 s running tests, 21.35 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/sp2/run-3/qs-g/mega.json
+S-AV14-opus-t06-sp2-run-3-qs-mega exit=0 seconds=21.55
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   a11y: 31 passed  (72 ms)
+ok   cache: 129 passed  (13.48 s)
+(node:16500) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok   controls: 52 passed  (181 ms)
+ok   difficulty-diagnostics: 94 passed  (13.52 s)
+ok   difficulty-floor: 48 passed  (19.59 s)
+ok   digger: 80 passed  (1.07 s)
+ok   events: 68 passed  (608 ms)
+ok   export: 87 passed  (5.64 s)
+ok   format: 18 passed  (154 ms)
+ok   full-grid: 51 passed  (2.62 s)
+ok   help: 30 passed  (4.29 s)
+ok   history: 59 passed  (1.61 s)
+ok   i18n: 97 passed  (1.37 s)
+ok   manual-corpus: 53 passed  (4.88 s)
+ok   mega-contract: 44 passed  (2.96 s)
+ok   multigrid: 184 passed  (23.87 s)
+ok   pattern-cost-tools: 44 passed  (5.00 s)
+ok   perf-tooling: 31 passed  (13.45 s)
+ok   purity: 42 passed  (26 ms)
+ok   qualification-records: 46 passed  (2.04 s)
+ok   recovery-profile: 28 passed  (937 ms)
+ok   replay-recorders: 39 passed  (12.61 s)
+ok   result-view: 23 passed  (1.13 s)
+ok   rng: 28 passed  (27 ms)
+ok   smoke: 44 passed  (2.66 s)
+ok   store: 91 passed  (100 ms)
+ok   technique-weights: 20 passed  (6 ms)
+ok   theme: 57 passed  (30 ms)
+ok   ui-contract: 68 passed  (331 ms)
+ok   variants-registry: 12 passed  (9 ms)
+ok   worker: 166 passed  (45.51 s)
+
+Suites: 31
+Tests:  1864 total, 1864 passed, 0 failed, 0 skipped
+Time:   179.78 s running tests, 180.17 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/sp2/run-3/qs-g/own-fast.json
+S-AV14-opus-t06-sp2-run-3-qs-own-fast exit=0 seconds=180.434
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   digger-target: 75 passed  (1.95 s)
+
+Suites: 1
+Tests:  75 total, 75 passed, 0 failed, 0 skipped
+Time:   1.95 s running tests, 2.16 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/sp2/run-3/qs-g/digger-target.json
+S-AV14-opus-t06-sp2-run-3-qs-digger-target exit=0 seconds=2.372
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   pipeline: 174 passed  (38.27 s)
+
+Suites: 1
+Tests:  174 total, 174 passed, 0 failed, 0 skipped
+Time:   38.27 s running tests, 38.48 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/sp2/run-3/qs-g/pipeline.json
+S-AV14-opus-t06-sp2-run-3-qs-pipeline exit=0 seconds=38.753
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   player: 70 passed  (42.65 s)
+
+Suites: 1
+Tests:  70 total, 70 passed, 0 failed, 0 skipped
+Time:   42.65 s running tests, 42.85 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/sp2/run-3/qs-g/player.json
+S-AV14-opus-t06-sp2-run-3-qs-player exit=0 seconds=43.044
+Sudoku Player tests  (node v26.13.0)
+Sources: 40 loaded, 0 listed but not present (--verbose lists them)
+
+ok   bits: 32 passed  (64 ms)
+ok   board-view: 37 passed  (61 ms)
+ok   constraints: 43 passed  (73 ms)
+ok   exchange: 20 passed  (207 ms)
+ok   harness: 25 passed  (1.77 s)
+ok   logical-solver: 105 passed  (319 ms)
+ok   model: 55 passed  (39 ms)
+ok   solver: 53 passed  (2.72 s)
+ok   symbols: 12 passed  (2 ms)
+ok   tech-als: 174 passed  (16.12 s)
+ok   tech-basic: 167 passed  (1.83 s)
+ok   tech-cage: 33 passed  (26 ms)
+ok   tech-chain: 239 passed  (25.85 s)
+ok   tech-fish: 488 passed  (21.50 s)
+ok   tech-subset: 172 passed  (8.68 s)
+ok   tech-wing: 496 passed  (11.33 s)
+ok   techniques: 286 passed  (6.94 s)
+ok   wordbook: 7 passed  (8 ms)
+ok   a11y: 24 passed  (19 ms)
+ok   app: 15 passed  (13 ms)
+ok   fixtures: 21 passed  (12 ms)
+ok   help-example-tools: 51 passed  (4.94 s)
+ok   help: 28 passed  (6.64 s)
+ok   i18n: 77 passed  (210 ms)
+ok   importer: 97 passed  (342 ms)
+ok   model-aids: 7 passed  (2 ms)
+ok   play: 75 passed  (538 ms)
+ok   progress: 27 passed  (50 ms)
+ok   store: 17 passed  (3 ms)
+ok   text-boards: 14 passed  (14 ms)
+ok   theme: 54 passed  (36 ms)
+ok   ui-contract: 63 passed  (156 ms)
+
+Suites: 32
+Tests:  3014 total, 3014 passed, 0 failed, 0 skipped
+Time:   110.51 s running tests, 110.83 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/sp2/run-3/qs-p.json
+(node:23348) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+S-AV14-opus-t06-sp2-run-3-qs-p exit=0 seconds=111.051
+== scratch removed: True
+== summary
+core-shared.json: total 2444, passed 2444, failed 0, skipped 0, complete true, sourceStable true
+digger-target.json: total 75, passed 75, failed 0, skipped 0, complete true, sourceStable true
+mega.json: total 108, passed 108, failed 0, skipped 0, complete true, sourceStable true
+own-fast.json: total 1864, passed 1864, failed 0, skipped 0, complete true, sourceStable true
+pipeline.json: total 174, passed 174, failed 0, skipped 0, complete true, sourceStable true
+player.json: total 70, passed 70, failed 0, skipped 0, complete true, sourceStable true
+replay.json: total 159, passed 159, failed 0, skipped 0, complete true, sourceStable true
+steps.json: total 59, passed 59, failed 0, skipped 0, complete true, sourceStable true
+qs-p.json: total 3014, passed 3014, failed 0, skipped 0, complete true, sourceStable true
+records 9; generator total 4953; all 7967; not passed 0
