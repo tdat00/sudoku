@@ -1,0 +1,40 @@
+{
+  "families": {
+    "MANUAL-T06": {
+      "used": 0.148,
+      "runs": [
+        {
+          "seconds": 0.074,
+          "n": 1,
+          "admission": {
+            "remainder": 210.0,
+            "need": 30.0
+          },
+          "startedAt": "2026-11-30T10:30:29.361+07:00",
+          "endedAt": "2026-11-30T10:30:29.534+07:00",
+          "note": null,
+          "exit": 0,
+          "overrun": false,
+          "state": "done",
+          "label": "C9N-T06-extra-regions-diagonalX-easy"
+        },
+        {
+          "exit": 0,
+          "seconds": 0.074,
+          "n": 2,
+          "note": null,
+          "state": "done",
+          "admission": {
+            "remainder": 209.926,
+            "need": 30.0
+          },
+          "endedAt": "2026-11-30T10:30:30.580+07:00",
+          "overrun": false,
+          "startedAt": "2026-11-30T10:30:30.419+07:00",
+          "label": "C9N-T06-jigsaw-expert"
+        }
+      ]
+    }
+  },
+  "schema": "c9n-allowance-2"
+}

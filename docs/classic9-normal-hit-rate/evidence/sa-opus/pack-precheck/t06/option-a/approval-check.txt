@@ -1,0 +1,3 @@
+== record-approval.ps1 on a copy of the built amendment (a scratch copy, removed afterwards)
+first run, exit 0: approval accepted by the runner's rule: True ({"status":"approved","owner":"tdat00","messageId":"1576794152044208269","approvedAt":"2026-11-30T02:57:01.266Z"})
+second run, exit 1 (the line is gone): [31;1m[0m[36;1m[36;1m  19 | [0m … .Count -ne 1) { [36;1mthrow 'the approval line is not there exactly once'[0m }[0m

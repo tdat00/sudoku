@@ -1,0 +1,72 @@
+{
+ "schema": 1,
+ "app": "generator",
+ "timeFactor": 2,
+ "selection": {
+  "set": "suites",
+  "suites": [
+   "jigsaw"
+  ],
+  "filter": "> expert: 20 puzzles >",
+  "exact": null,
+  "count": 4
+ },
+ "complete": true,
+ "sourceStable": true,
+ "registrationErrors": [],
+ "results": {
+  "total": 4,
+  "passed": 3,
+  "failed": 1,
+  "skipped": 0,
+  "bailed": false,
+  "ms": 1,
+  "tests": [
+   {
+    "suite": "jigsaw",
+    "name": "I1: exactly one solution; I2: givens are part of the solution; I3: the solution is valid",
+    "fullName": "jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > I1: exactly one solution; I2: givens are part of the solution; I3: the solution is valid",
+    "status": "fail",
+    "ms": 1,
+    "reason": "",
+    "error": {
+     "name": "Error",
+     "message": "puzzle 0 is not unique"
+    },
+    "ordinal": 67
+   },
+   {
+    "suite": "jigsaw",
+    "name": "I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: at least minClues givens",
+    "fullName": "jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: at least minClues givens",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 68
+   },
+   {
+    "suite": "jigsaw",
+    "name": "I7: every deduction of the technique ladder on the way to the solution is sound",
+    "fullName": "jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > I7: every deduction of the technique ladder on the way to the solution is sound",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 69
+   },
+   {
+    "suite": "jigsaw",
+    "name": "CV6: p95 of the generation time is within the design.md 9.1 budget of 900 ms",
+    "fullName": "jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 900 ms",
+    "status": "pass",
+    "ms": 1,
+    "reason": "",
+    "error": null,
+    "ordinal": 70
+   }
+  ],
+  "suites": [],
+  "benches": []
+ }
+}

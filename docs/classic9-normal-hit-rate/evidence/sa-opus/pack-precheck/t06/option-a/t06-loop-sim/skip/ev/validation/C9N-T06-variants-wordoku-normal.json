@@ -1,0 +1,15 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "MANUAL-T06",
+ "index": 6,
+ "label": "C9N-T06-variants-wordoku-normal",
+ "results": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/res/C9N-T06-variants-wordoku-normal.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/ev/lists/C9N-T06-variants-wordoku-normal.json",
+ "timeFactor": 2,
+ "tests": 1,
+ "integrity": [],
+ "failures": [],
+ "status": "pass",
+ "exit": 0
+}

@@ -1,0 +1,4 @@
+MANUAL-T06 1 C9N-T06-extra-regions-diagonalX-easy runner=0 gate=0 HEAVY C9N-T06-extra-regions-diagonalX-easy: pass (3 tests)
+MANUAL-T06 2 C9N-T06-jigsaw-expert runner=0 gate=0 HEAVY C9N-T06-jigsaw-expert: pass (4 tests)
+MANUAL-T06 3 C9N-T06-wordoku-normal runner=0 gate=1 HEAVY C9N-T06-wordoku-normal: BLOCKING (1 integrity problem(s): complete is false)
+STOP integrity at MANUAL-T06 3 (C9N-T06-wordoku-normal): HEAVY C9N-T06-wordoku-normal: BLOCKING (1 integrity problem(s): complete is false)

@@ -1,0 +1,13 @@
+OVERLAY 14 files in docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\ov-g2
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   manual-corpus: 53 passed  (4.82 s)
+
+Suites: 1
+Tests:  53 total, 53 passed, 0 failed, 0 skipped
+Time:   4.82 s running tests, 5.01 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/g2-check/manual-corpus.json
+S-AV14-opus-t06-g2-manual-corpus exit=0 seconds=5.203
+manual-corpus: 53 tests, 53 passed, 0 failed, 0 skipped; complete True, sourceStable True
+scratch removed: True

@@ -1,0 +1,9 @@
+OVERLAY 14 files in docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\option-a\ov-preflight
+C9N-T06-extra-regions-diagonalX-easy 3 (expected 3; exit 0)
+C9N-T06-jigsaw-expert 4 (expected 4; exit 0)
+C9N-T06-wordoku-normal 6 (expected 6; exit 0)
+C9N-T06-variants-diagonalX-easy 1 (expected 1; exit 0)
+C9N-T06-variants-jigsaw9-expert 1 (expected 1; exit 0)
+C9N-T06-variants-wordoku-normal 1 (expected 1; exit 0)
+C9N-T06-wordoku-refusal 1 (expected 1; exit 0)
+overlay: True; scratch removed: True

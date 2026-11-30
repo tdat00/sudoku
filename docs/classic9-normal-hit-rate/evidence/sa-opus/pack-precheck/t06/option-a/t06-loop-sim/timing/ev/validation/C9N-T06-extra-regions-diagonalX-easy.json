@@ -1,0 +1,29 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "MANUAL-T06",
+ "index": 1,
+ "label": "C9N-T06-extra-regions-diagonalX-easy",
+ "results": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/timing/res/C9N-T06-extra-regions-diagonalX-easy.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/timing/ev/lists/C9N-T06-extra-regions-diagonalX-easy.json",
+ "timeFactor": 2,
+ "tests": 3,
+ "integrity": [],
+ "failures": [
+  {
+   "cls": "timing",
+   "blocking": false,
+   "sav14": false,
+   "fullName": "extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > diagonalX easy: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 200 ms",
+   "error": "AssertionError",
+   "message": "expected 812.4 to be < 400",
+   "numbers": {
+    "measured": 812.4,
+    "limit": 400,
+    "relation": "<"
+   }
+  }
+ ],
+ "status": "numerical",
+ "exit": 10
+}

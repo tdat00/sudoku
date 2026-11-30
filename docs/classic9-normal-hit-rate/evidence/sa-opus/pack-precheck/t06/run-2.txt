@@ -1,0 +1,236 @@
+== overlay of docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/draft-2.md
+A1 generator/js/variants/extra-regions.js x1
+A2 generator/js/variants/extra-regions.js x1
+B1 generator/js/variants/jigsaw.js x1
+C1 generator/js/variants/wordoku.js x1
+D1 generator/tests/fixtures/perf-helper.js x1
+D2 generator/tests/fixtures/perf-helper.js x1
+D3 generator/tests/fixtures/perf-helper.js x1
+D4 generator/tests/fixtures/perf-helper.js x1
+E1 generator/tests/suites/manual-corpus.test.js x1
+E2 generator/tests/suites/manual-corpus.test.js x1
+E3 generator/tests/suites/manual-corpus.test.js x1
+E4 generator/tests/suites/manual-corpus.test.js x1
+E5 generator/tests/suites/manual-corpus.test.js x1
+E6 generator/tests/suites/manual-corpus.test.js x1
+E7 generator/tests/suites/manual-corpus.test.js x1
+E8 generator/tests/suites/manual-corpus.test.js x1
+E9 generator/tests/suites/manual-corpus.test.js x1
+E10 generator/tests/suites/manual-corpus.test.js x1
+E11 generator/tests/suites/manual-corpus.test.js x1
+E12 generator/tests/suites/manual-corpus.test.js x1
+E13 generator/tests/suites/manual-corpus.test.js x1
+F1 generator/tests/manual/jigsaw.test.js x1
+G1 generator/tests/manual/wordoku.test.js x1
+H1 generator/tests/manual/extra-regions.test.js x1
+H2 generator/tests/manual/extra-regions.test.js x1
+J1 generator/design.md x1
+J2 generator/design.md x1
+J3 generator/design.md x1
+J4 generator/design.md x1
+J5 generator/design.md x1
+J6 generator/design.md x1
+J7 generator/design.md x1
+J8 generator/design.md x1
+J9 generator/design.md x1
+J10 generator/design.md x1
+K1 DEVELOPERGUIDE.md x1
+K2 DEVELOPERGUIDE.md x1
+L1 DEVELOPERGUIDE.vn.md x1
+L2 DEVELOPERGUIDE.vn.md x1
+M1 USERGUIDE.md x1
+M2 USERGUIDE.md x1
+M3 USERGUIDE.md x1
+M4 USERGUIDE.md x1
+M5 USERGUIDE.md x1
+N1 USERGUIDE.vn.md x1
+N2 USERGUIDE.vn.md x1
+N3 USERGUIDE.vn.md x1
+N4 USERGUIDE.vn.md x1
+N5 USERGUIDE.vn.md x1
+file docs/difficulty-rating/qualification.md <- docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/qualification-expected.md
+OVERLAY 14 files in docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\ov-run-2
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   bits: 32 passed  (63 ms)
+ok   board-view: 37 passed  (54 ms)
+ok   constraints: 43 passed  (82 ms)
+ok   exchange: 20 passed  (215 ms)
+ok   harness: 25 passed  (2.07 s)
+ok   logical-solver: 105 passed  (377 ms)
+ok   model: 55 passed  (41 ms)
+ok   solver: 53 passed  (2.74 s)
+ok   symbols: 12 passed  (2 ms)
+ok   tech-als: 174 passed  (16.28 s)
+ok   tech-basic: 167 passed  (1.84 s)
+ok   tech-cage: 33 passed  (27 ms)
+ok   tech-chain: 239 passed  (25.79 s)
+ok   tech-fish: 488 passed  (21.65 s)
+ok   tech-subset: 172 passed  (8.83 s)
+ok   tech-wing: 496 passed  (11.55 s)
+ok   techniques: 286 passed  (6.66 s)
+ok   wordbook: 7 passed  (8 ms)
+
+Suites: 18
+Tests:  2444 total, 2444 passed, 0 failed, 0 skipped
+Time:   98.29 s running tests, 98.64 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-2/qs-g/core-shared.json
+S-AV14-opus-t06-run-2-qs-core-shared exit=0 seconds=98.915
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   steps: 59 passed  (31.71 s)
+
+Suites: 1
+Tests:  59 total, 59 passed, 0 failed, 0 skipped
+Time:   31.71 s running tests, 31.90 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-2/qs-g/steps.json
+S-AV14-opus-t06-run-2-qs-steps exit=0 seconds=32.092
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   replay: 159 passed  (31.30 s)
+
+Suites: 1
+Tests:  159 total, 159 passed, 0 failed, 0 skipped
+Time:   31.30 s running tests, 31.49 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-2/qs-g/replay.json
+S-AV14-opus-t06-run-2-qs-replay exit=0 seconds=31.691
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   mega: 108 passed  (21.24 s)
+
+Suites: 1
+Tests:  108 total, 108 passed, 0 failed, 0 skipped
+Time:   21.24 s running tests, 21.46 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-2/qs-g/mega.json
+S-AV14-opus-t06-run-2-qs-mega exit=0 seconds=21.66
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   a11y: 31 passed  (70 ms)
+ok   cache: 129 passed  (13.52 s)
+(node:3892) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ok   controls: 52 passed  (128 ms)
+ok   difficulty-diagnostics: 94 passed  (14.48 s)
+ok   difficulty-floor: 48 passed  (20.91 s)
+ok   digger: 80 passed  (1.06 s)
+ok   events: 68 passed  (579 ms)
+ok   export: 87 passed  (4.89 s)
+ok   format: 18 passed  (148 ms)
+ok   full-grid: 51 passed  (2.62 s)
+ok   help: 30 passed  (4.42 s)
+ok   history: 59 passed  (1.61 s)
+ok   i18n: 97 passed  (1.42 s)
+ok   manual-corpus: 53 passed  (4.96 s)
+ok   mega-contract: 44 passed  (2.97 s)
+ok   multigrid: 184 passed  (23.95 s)
+ok   pattern-cost-tools: 44 passed  (4.77 s)
+ok   perf-tooling: 31 passed  (13.48 s)
+ok   purity: 42 passed  (25 ms)
+ok   qualification-records: 46 passed  (2.03 s)
+ok   recovery-profile: 28 passed  (953 ms)
+ok   replay-recorders: 39 passed  (12.74 s)
+ok   result-view: 23 passed  (1.16 s)
+ok   rng: 28 passed  (35 ms)
+ok   smoke: 44 passed  (2.70 s)
+ok   store: 91 passed  (103 ms)
+ok   technique-weights: 20 passed  (8 ms)
+ok   theme: 57 passed  (31 ms)
+ok   ui-contract: 68 passed  (355 ms)
+ok   variants-registry: 12 passed  (10 ms)
+ok   worker: 166 passed  (46.16 s)
+
+Suites: 31
+Tests:  1864 total, 1864 passed, 0 failed, 0 skipped
+Time:   182.29 s running tests, 182.69 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-2/qs-g/own-fast.json
+S-AV14-opus-t06-run-2-qs-own-fast exit=0 seconds=182.961
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   digger-target: 75 passed  (1.95 s)
+
+Suites: 1
+Tests:  75 total, 75 passed, 0 failed, 0 skipped
+Time:   1.95 s running tests, 2.16 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-2/qs-g/digger-target.json
+S-AV14-opus-t06-run-2-qs-digger-target exit=0 seconds=2.361
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   pipeline: 174 passed  (38.44 s)
+
+Suites: 1
+Tests:  174 total, 174 passed, 0 failed, 0 skipped
+Time:   38.44 s running tests, 38.65 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-2/qs-g/pipeline.json
+S-AV14-opus-t06-run-2-qs-pipeline exit=0 seconds=38.882
+Sudoku Generator tests  (node v26.13.0)
+Sources: 64 loaded, 0 missing (--verbose lists them)
+
+ok   player: 70 passed  (42.80 s)
+
+Suites: 1
+Tests:  70 total, 70 passed, 0 failed, 0 skipped
+Time:   42.80 s running tests, 42.99 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-2/qs-g/player.json
+S-AV14-opus-t06-run-2-qs-player exit=0 seconds=43.18
+Sudoku Player tests  (node v26.13.0)
+Sources: 40 loaded, 0 listed but not present (--verbose lists them)
+
+ok   bits: 32 passed  (63 ms)
+ok   board-view: 37 passed  (62 ms)
+ok   constraints: 43 passed  (77 ms)
+ok   exchange: 20 passed  (225 ms)
+ok   harness: 25 passed  (1.82 s)
+ok   logical-solver: 105 passed  (310 ms)
+ok   model: 55 passed  (41 ms)
+ok   solver: 53 passed  (2.73 s)
+ok   symbols: 12 passed  (2 ms)
+ok   tech-als: 174 passed  (16.37 s)
+ok   tech-basic: 167 passed  (1.84 s)
+ok   tech-cage: 33 passed  (28 ms)
+ok   tech-chain: 239 passed  (26.00 s)
+ok   tech-fish: 488 passed  (21.48 s)
+ok   tech-subset: 172 passed  (8.69 s)
+ok   tech-wing: 496 passed  (11.41 s)
+ok   techniques: 286 passed  (7.00 s)
+ok   wordbook: 7 passed  (9 ms)
+ok   a11y: 24 passed  (19 ms)
+ok   app: 15 passed  (14 ms)
+ok   fixtures: 21 passed  (13 ms)
+ok   help-example-tools: 51 passed  (4.94 s)
+ok   help: 28 passed  (6.66 s)
+ok   i18n: 77 passed  (214 ms)
+ok   importer: 97 passed  (346 ms)
+ok   model-aids: 7 passed  (2 ms)
+ok   play: 75 passed  (549 ms)
+ok   progress: 27 passed  (51 ms)
+ok   store: 17 passed  (3 ms)
+ok   text-boards: 14 passed  (14 ms)
+ok   theme: 54 passed  (37 ms)
+ok   ui-contract: 63 passed  (155 ms)
+
+Suites: 32
+Tests:  3014 total, 3014 passed, 0 failed, 0 skipped
+Time:   111.16 s running tests, 111.50 s total
+Results: docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/run-2/qs-p.json
+(node:18948) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+S-AV14-opus-t06-run-2-qs-p exit=0 seconds=111.725
+== overlay removed: True
+== summary
+core-shared.json: total 2444, passed 2444, failed 0, skipped 0, complete true, sourceStable true
+digger-target.json: total 75, passed 75, failed 0, skipped 0, complete true, sourceStable true
+mega.json: total 108, passed 108, failed 0, skipped 0, complete true, sourceStable true
+own-fast.json: total 1864, passed 1864, failed 0, skipped 0, complete true, sourceStable true
+pipeline.json: total 174, passed 174, failed 0, skipped 0, complete true, sourceStable true
+player.json: total 70, passed 70, failed 0, skipped 0, complete true, sourceStable true
+replay.json: total 159, passed 159, failed 0, skipped 0, complete true, sourceStable true
+steps.json: total 59, passed 59, failed 0, skipped 0, complete true, sourceStable true
+qs-p.json: total 3014, passed 3014, failed 0, skipped 0, complete true, sourceStable true
+records 9; generator total 4953; all 7967; not passed 0

@@ -351,4 +351,5 @@ if (require.main === module) {
   }
 }
 
-module.exports = { manifest: manifest };
+module.exports = { manifest: manifest, rules: { CEILING: CEILING, checked: checked, bound: bound, locked: locked,
+  fileOnly: fileOnly, family: family } };

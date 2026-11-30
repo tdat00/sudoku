@@ -1,0 +1,5 @@
+families equal to the approved manifest: true
+totals equal: true
+other keys equal: schema true, feature true, plan true, builtBy true, commandCeilingSeconds true, boundRule true, admission true, pools true
+inputs: R1 differs (runs.txt has the t06 pre-check lines since; no -pack- label changed), R2 true, R3 true
+approval: built null, approved file approved

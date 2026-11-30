@@ -1,0 +1,30 @@
+== (1) the literal edits
+edits in the task: 55
+OVERLAY 14 files in docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\ov-validate
+edited files: 14
+== (2) the block of step 7 on the scratch page
+exit 0: table rows replaced: 135; lines: 352
+== (3) NORM and the hashes of step 8
+normalized 14 files
+listed 14, edited 14, the same paths: True
+files equal to the expected bytes: 14 of 14
+== (4) the blocks of steps 1, 9 (offers) and 14 (the identities) in fresh processes
+step 1 (the tree as it is), exit 0:
+  exit=1
+  DIFFERS diagonalX: registry ["veryEasy","normal","hard","master","nightmare","hell2"] record ["veryEasy","easy","normal","hard","master","nightmare","hell2"] (+easy)
+  DIFFERS jigsaw9: registry ["veryEasy","easy","normal","hard","master","nightmare","hell2"] record ["veryEasy","easy","normal","hard","expert","master","nightmare","hell2"] (+expert)
+  DIFFERS wordoku: registry ["veryEasy","easy","hard","expert","master","nightmare"] record ["veryEasy","easy","normal","hard","expert","master","nightmare"] (+normal)
+  SUPPORT DIFFERS 3 of 15 variants: diagonalX +easy; jigsaw9 +expert; wordoku +normal
+step 9, the offers (the edits in memory), exit 0:
+  exit=0
+  SUPPORT EQUAL 15 variants, 88 cells (docs/classic9-normal-hit-rate/evidence/T04/qualification.json)
+step 14 (the edits in memory), exit 0:
+  measured (T04 record): engine.sources 6ecac0da89dfd593 at 33dd934b, qualifierHash c0ef0d25f28518692bdccbde547814daf74f5834d35f9e117108d6321876fd77, ra
+  publication (check-identity.cjs --print): {"sourceBaseCommit":"1d32d05cddddf0e591ea44a9bc957a06d7f081ab","engine":{"sources":"468efabe824e9728","commi
+  engine.sources: measured 6ecac0da89dfd593, publication 468efabe824e9728
+  qualifierHash equal: True
+  attemptPolicy equal: True
+  ratingVersion: 3
+== (5) the focused count of step 9 from run-2
+manual-corpus 53, help 30, variants-registry 12, perf-tooling 31, controls 52, store 91; total 269, not passed 0
+scratch removed: True

@@ -1,0 +1,191 @@
+task blocks: step 10 14 lines, step 11 31 lines, step 12 18 lines
+OVERLAY 14 files in docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\t06\option-a\ov-loop-sim
+=== step 10 (real --list-tests, the 55 edits in memory)
+exit 0
+C9N-T06-extra-regions-diagonalX-easy 3
+C9N-T06-jigsaw-expert 4
+C9N-T06-wordoku-normal 6
+C9N-T06-variants-diagonalX-easy 1
+C9N-T06-variants-jigsaw9-expert 1
+C9N-T06-variants-wordoku-normal 1
+C9N-T06-wordoku-refusal 1
+=== scenario pass
+--- the loop block (step 11)
+MANUAL LOOP COMPLETE
+--- loop.txt
+MANUAL-T06 1 C9N-T06-extra-regions-diagonalX-easy runner=0 gate=0 HEAVY C9N-T06-extra-regions-diagonalX-easy: pass (3 tests)
+MANUAL-T06 2 C9N-T06-jigsaw-expert runner=0 gate=0 HEAVY C9N-T06-jigsaw-expert: pass (4 tests)
+MANUAL-T06 3 C9N-T06-wordoku-normal runner=0 gate=0 HEAVY C9N-T06-wordoku-normal: pass (6 tests)
+MANUAL-T06 4 C9N-T06-variants-diagonalX-easy runner=0 gate=0 HEAVY C9N-T06-variants-diagonalX-easy: pass (1 tests)
+MANUAL-T06 5 C9N-T06-variants-jigsaw9-expert runner=0 gate=0 HEAVY C9N-T06-variants-jigsaw9-expert: pass (1 tests)
+MANUAL-T06 6 C9N-T06-variants-wordoku-normal runner=0 gate=0 HEAVY C9N-T06-variants-wordoku-normal: pass (1 tests)
+MANUAL-T06 7 C9N-T06-wordoku-refusal runner=0 gate=0 HEAVY C9N-T06-wordoku-refusal: pass (1 tests)
+commands started: 7
+--- the outcomes block (step 12)
+not passed: 0
+--- outcomes.txt
+C9N-T06-extra-regions-diagonalX-easy: pass (3 tests)
+C9N-T06-jigsaw-expert: pass (4 tests)
+C9N-T06-wordoku-normal: pass (6 tests)
+C9N-T06-variants-diagonalX-easy: pass (1 tests)
+C9N-T06-variants-jigsaw9-expert: pass (1 tests)
+C9N-T06-variants-wordoku-normal: pass (1 tests)
+C9N-T06-wordoku-refusal: pass (1 tests)
+not passed: 0
+=== scenario timing
+--- the loop block (step 11)
+MANUAL LOOP COMPLETE
+--- loop.txt
+MANUAL-T06 1 C9N-T06-extra-regions-diagonalX-easy runner=0 gate=10 HEAVY C9N-T06-extra-regions-diagonalX-easy: numerical failures only (timing 1)
+MANUAL-T06 2 C9N-T06-jigsaw-expert runner=0 gate=10 HEAVY C9N-T06-jigsaw-expert: numerical failures only (timing 1)
+MANUAL-T06 3 C9N-T06-wordoku-normal runner=0 gate=10 HEAVY C9N-T06-wordoku-normal: numerical failures only (timing 1)
+MANUAL-T06 4 C9N-T06-variants-diagonalX-easy runner=0 gate=0 HEAVY C9N-T06-variants-diagonalX-easy: pass (1 tests)
+MANUAL-T06 5 C9N-T06-variants-jigsaw9-expert runner=0 gate=0 HEAVY C9N-T06-variants-jigsaw9-expert: pass (1 tests)
+MANUAL-T06 6 C9N-T06-variants-wordoku-normal runner=0 gate=0 HEAVY C9N-T06-variants-wordoku-normal: pass (1 tests)
+MANUAL-T06 7 C9N-T06-wordoku-refusal runner=0 gate=0 HEAVY C9N-T06-wordoku-refusal: pass (1 tests)
+commands started: 7
+--- the outcomes block (step 12)
+not passed: 3
+--- outcomes.txt
+C9N-T06-extra-regions-diagonalX-easy: numerical (3 tests)
+  timing extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > diagonalX easy: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 200 ms :: expected 812.4 to be < 400
+C9N-T06-jigsaw-expert: numerical (4 tests)
+  timing jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 900 ms :: expected 9411.2 to be < 1800
+C9N-T06-wordoku-normal: numerical (6 tests)
+  timing wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 250 ms :: expected 1003.7 to be < 500
+C9N-T06-variants-diagonalX-easy: pass (1 tests)
+C9N-T06-variants-jigsaw9-expert: pass (1 tests)
+C9N-T06-variants-wordoku-normal: pass (1 tests)
+C9N-T06-wordoku-refusal: pass (1 tests)
+not passed: 3
+=== scenario i1
+--- the loop block (step 11)
+MANUAL LOOP COMPLETE
+--- loop.txt
+MANUAL-T06 1 C9N-T06-extra-regions-diagonalX-easy runner=0 gate=0 HEAVY C9N-T06-extra-regions-diagonalX-easy: pass (3 tests)
+MANUAL-T06 2 C9N-T06-jigsaw-expert runner=0 gate=1 HEAVY C9N-T06-jigsaw-expert: BLOCKING (contract 1)
+MANUAL-T06 3 C9N-T06-wordoku-normal runner=0 gate=0 HEAVY C9N-T06-wordoku-normal: pass (6 tests)
+MANUAL-T06 4 C9N-T06-variants-diagonalX-easy runner=0 gate=0 HEAVY C9N-T06-variants-diagonalX-easy: pass (1 tests)
+MANUAL-T06 5 C9N-T06-variants-jigsaw9-expert runner=0 gate=0 HEAVY C9N-T06-variants-jigsaw9-expert: pass (1 tests)
+MANUAL-T06 6 C9N-T06-variants-wordoku-normal runner=0 gate=0 HEAVY C9N-T06-variants-wordoku-normal: pass (1 tests)
+MANUAL-T06 7 C9N-T06-wordoku-refusal runner=0 gate=0 HEAVY C9N-T06-wordoku-refusal: pass (1 tests)
+commands started: 7
+--- the outcomes block (step 12)
+not passed: 1
+--- outcomes.txt
+C9N-T06-extra-regions-diagonalX-easy: pass (3 tests)
+C9N-T06-jigsaw-expert: blocking (4 tests)
+  contract BLOCKING jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > I1: exactly one solution; I2: givens are part of the solution; I3: the solution is valid :: puzzle 0 is not unique
+C9N-T06-wordoku-normal: pass (6 tests)
+C9N-T06-variants-diagonalX-easy: pass (1 tests)
+C9N-T06-variants-jigsaw9-expert: pass (1 tests)
+C9N-T06-variants-wordoku-normal: pass (1 tests)
+C9N-T06-wordoku-refusal: pass (1 tests)
+not passed: 1
+=== scenario skip
+--- the loop block (step 11)
+MANUAL LOOP COMPLETE
+--- loop.txt
+MANUAL-T06 1 C9N-T06-extra-regions-diagonalX-easy runner=0 gate=0 HEAVY C9N-T06-extra-regions-diagonalX-easy: pass (3 tests)
+MANUAL-T06 2 C9N-T06-jigsaw-expert runner=0 gate=0 HEAVY C9N-T06-jigsaw-expert: pass (4 tests)
+MANUAL-T06 3 C9N-T06-wordoku-normal runner=0 gate=1 HEAVY C9N-T06-wordoku-normal: BLOCKING (skipped 1)
+MANUAL-T06 4 C9N-T06-variants-diagonalX-easy runner=0 gate=0 HEAVY C9N-T06-variants-diagonalX-easy: pass (1 tests)
+MANUAL-T06 5 C9N-T06-variants-jigsaw9-expert runner=0 gate=0 HEAVY C9N-T06-variants-jigsaw9-expert: pass (1 tests)
+MANUAL-T06 6 C9N-T06-variants-wordoku-normal runner=0 gate=0 HEAVY C9N-T06-variants-wordoku-normal: pass (1 tests)
+MANUAL-T06 7 C9N-T06-wordoku-refusal runner=0 gate=0 HEAVY C9N-T06-wordoku-refusal: pass (1 tests)
+commands started: 7
+--- the outcomes block (step 12)
+not passed: 1
+--- outcomes.txt
+C9N-T06-extra-regions-diagonalX-easy: pass (3 tests)
+C9N-T06-jigsaw-expert: pass (4 tests)
+C9N-T06-wordoku-normal: blocking (6 tests)
+  skipped BLOCKING wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > the word appears on the chosen line of the solution, letter by letter :: skipped (simulated)
+C9N-T06-variants-diagonalX-easy: pass (1 tests)
+C9N-T06-variants-jigsaw9-expert: pass (1 tests)
+C9N-T06-variants-wordoku-normal: pass (1 tests)
+C9N-T06-wordoku-refusal: pass (1 tests)
+not passed: 1
+=== scenario mixed
+--- the loop block (step 11)
+MANUAL LOOP COMPLETE
+--- loop.txt
+MANUAL-T06 1 C9N-T06-extra-regions-diagonalX-easy runner=0 gate=10 HEAVY C9N-T06-extra-regions-diagonalX-easy: numerical failures only (timing 1)
+MANUAL-T06 2 C9N-T06-jigsaw-expert runner=0 gate=1 HEAVY C9N-T06-jigsaw-expert: BLOCKING (contract 1, timing 1)
+MANUAL-T06 3 C9N-T06-wordoku-normal runner=0 gate=10 HEAVY C9N-T06-wordoku-normal: numerical failures only (timing 1)
+MANUAL-T06 4 C9N-T06-variants-diagonalX-easy runner=0 gate=0 HEAVY C9N-T06-variants-diagonalX-easy: pass (1 tests)
+MANUAL-T06 5 C9N-T06-variants-jigsaw9-expert runner=0 gate=10 HEAVY C9N-T06-variants-jigsaw9-expert: numerical failures only (availability 1)
+MANUAL-T06 6 C9N-T06-variants-wordoku-normal runner=0 gate=0 HEAVY C9N-T06-variants-wordoku-normal: pass (1 tests)
+MANUAL-T06 7 C9N-T06-wordoku-refusal runner=0 gate=0 HEAVY C9N-T06-wordoku-refusal: pass (1 tests)
+commands started: 7
+--- the outcomes block (step 12)
+not passed: 5
+--- outcomes.txt
+C9N-T06-extra-regions-diagonalX-easy: numerical (3 tests)
+  timing extra-regions > extraRegions: puzzles at every level (CV3, CV4, CV6) > diagonalX easy: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 200 ms :: expected 812.4 to be < 400
+C9N-T06-jigsaw-expert: blocking (4 tests)
+  contract BLOCKING jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > I5: every puzzle has a complete proof, and one that reached the level has its score in the band; I6: at least minClues givens :: expected 0.85 to be >= 0.9
+  timing jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 900 ms :: expected 9411.2 to be < 1800
+C9N-T06-wordoku-normal: numerical (6 tests)
+  timing wordoku > wordoku: puzzles at every level (CV3, CV4: invariants I1-I7) > normal: 20 puzzles > CV6: p95 of the generation time is within the design.md 9.1 budget of 250 ms :: expected 1003.7 to be < 500
+C9N-T06-variants-diagonalX-easy: pass (1 tests)
+C9N-T06-variants-jigsaw9-expert: numerical (1 tests)
+  availability variants > variants: jigsaw9 > CV3 expert: puzzles at the supported level :: jigsaw9 expert: none of 3 puzzles hit it
+C9N-T06-variants-wordoku-normal: pass (1 tests)
+C9N-T06-wordoku-refusal: pass (1 tests)
+not passed: 5
+=== scenario incomplete
+--- the loop block (step 11)
+STOP integrity at MANUAL-T06 3 (C9N-T06-wordoku-normal): HEAVY C9N-T06-wordoku-normal: BLOCKING (1 integrity problem(s): complete is false)
+--- loop.txt
+MANUAL-T06 1 C9N-T06-extra-regions-diagonalX-easy runner=0 gate=0 HEAVY C9N-T06-extra-regions-diagonalX-easy: pass (3 tests)
+MANUAL-T06 2 C9N-T06-jigsaw-expert runner=0 gate=0 HEAVY C9N-T06-jigsaw-expert: pass (4 tests)
+MANUAL-T06 3 C9N-T06-wordoku-normal runner=0 gate=1 HEAVY C9N-T06-wordoku-normal: BLOCKING (1 integrity problem(s): complete is false)
+STOP integrity at MANUAL-T06 3 (C9N-T06-wordoku-normal): HEAVY C9N-T06-wordoku-normal: BLOCKING (1 integrity problem(s): complete is false)
+commands started: 3
+=== scenario mismatch (fake gate: mismatch@2)
+--- the loop block (step 11)
+STOP gate receipt mismatch at MANUAL-T06 2 (C9N-T06-jigsaw-expert)
+--- loop.txt
+MANUAL-T06 1 C9N-T06-extra-regions-diagonalX-easy runner=0 gate=0 HEAVY C9N-T06-extra-regions-diagonalX-easy: pass (3 tests)
+MANUAL-T06 2 C9N-T06-jigsaw-expert runner=0 gate=0 HEAVY C9N-T06-jigsaw-expert: pass (4 tests)
+STOP gate receipt mismatch at MANUAL-T06 2 (C9N-T06-jigsaw-expert)
+commands started: 2
+=== scenario exit3 (fake gate: exit3@2)
+--- the loop block (step 11)
+STOP gate exit 3 at MANUAL-T06 2 (C9N-T06-jigsaw-expert): HEAVY C9N-T06-jigsaw-expert: pass (4 tests)
+--- loop.txt
+MANUAL-T06 1 C9N-T06-extra-regions-diagonalX-easy runner=0 gate=0 HEAVY C9N-T06-extra-regions-diagonalX-easy: pass (3 tests)
+MANUAL-T06 2 C9N-T06-jigsaw-expert runner=0 gate=3 HEAVY C9N-T06-jigsaw-expert: pass (4 tests)
+STOP gate exit 3 at MANUAL-T06 2 (C9N-T06-jigsaw-expert): HEAVY C9N-T06-jigsaw-expert: pass (4 tests)
+commands started: 2
+=== scenario unreadable (fake gate: unreadable@2)
+--- the loop block (step 11)
+STOP unreadable validation at MANUAL-T06 2 (C9N-T06-jigsaw-expert): Conversion from JSON failed with error: Invalid character after parsing property name. Expected ':' but got: j. Path '', line 1, position 6.
+--- loop.txt
+MANUAL-T06 1 C9N-T06-extra-regions-diagonalX-easy runner=0 gate=0 HEAVY C9N-T06-extra-regions-diagonalX-easy: pass (3 tests)
+MANUAL-T06 2 C9N-T06-jigsaw-expert runner=0 gate=0 HEAVY fake: an unreadable validation record (simulated)
+STOP unreadable validation at MANUAL-T06 2 (C9N-T06-jigsaw-expert): Conversion from JSON failed with error: Invalid character after parsing property name. Expected ':' but got: j. Path '', line 1, position 6.
+commands started: 2
+=== scenario usage2 (fake gate: usage2@2)
+--- the loop block (step 11)
+STOP gate exit 2 at MANUAL-T06 2 (C9N-T06-jigsaw-expert): fake gate: a usage error (simulated)
+--- loop.txt
+MANUAL-T06 1 C9N-T06-extra-regions-diagonalX-easy runner=0 gate=0 HEAVY C9N-T06-extra-regions-diagonalX-easy: pass (3 tests)
+MANUAL-T06 2 C9N-T06-jigsaw-expert runner=0 gate=2 fake gate: a usage error (simulated)
+STOP gate exit 2 at MANUAL-T06 2 (C9N-T06-jigsaw-expert): fake gate: a usage error (simulated)
+commands started: 2
+--- observations
+files outside the simulation folder: none
+step 10: True (lists.txt is the seven expected lines)
+pass: True (MANUAL LOOP COMPLETE; 7 commands; gates 0,0,0,0,0,0,0; not passed: 0)
+timing: True (MANUAL LOOP COMPLETE; 7 commands; gates 10,10,10,0,0,0,0; not passed: 3, SP-2)
+i1: True (MANUAL LOOP COMPLETE; 7 commands; gates 0,1,0,0,0,0,0; not passed: 1, SP-2)
+skip: True (MANUAL LOOP COMPLETE; 7 commands; gates 0,0,1,0,0,0,0; not passed: 1, SP-2)
+mixed: True (MANUAL LOOP COMPLETE; 7 commands; gates 10,1,10,0,10,0,0; not passed: 5, SP-2)
+incomplete: True (STOP integrity at MANUAL-T06 3 (C9N-T06-wordoku-normal): HEAVY C9N-T06-wordoku-normal: BLO; 3 commands, C9N-T06-variants-diagonalX-easy never started; SP-1)
+mismatch: True (STOP gate receipt mismatch at MANUAL-T06 2 (C9N-T06-jigsaw-expert); 2 commands, C9N-T06-wordoku-normal never started; SP-1)
+exit3: True (STOP gate exit 3 at MANUAL-T06 2 (C9N-T06-jigsaw-expert): HEAVY C9N-T06-jigsaw-expert: pas; 2 commands, C9N-T06-wordoku-normal never started; SP-1)
+unreadable: True (STOP unreadable validation at MANUAL-T06 2 (C9N-T06-jigsaw-expert): Conversion from JSON f; 2 commands, C9N-T06-wordoku-normal never started; SP-1)
+usage2: True (STOP gate exit 2 at MANUAL-T06 2 (C9N-T06-jigsaw-expert): fake gate: a usage error (simula; 2 commands, C9N-T06-wordoku-normal never started; SP-1)
+LOOP SIMULATION PASS

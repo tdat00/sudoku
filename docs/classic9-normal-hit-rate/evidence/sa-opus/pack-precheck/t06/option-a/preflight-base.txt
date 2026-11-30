@@ -1,0 +1,8 @@
+C9N-T06-extra-regions-diagonalX-easy none (expected 3; exit 1)
+C9N-T06-jigsaw-expert none (expected 4; exit 1)
+C9N-T06-wordoku-normal none (expected 6; exit 1)
+C9N-T06-variants-diagonalX-easy none (expected 1; exit 1)
+C9N-T06-variants-jigsaw9-expert none (expected 1; exit 1)
+C9N-T06-variants-wordoku-normal none (expected 1; exit 1)
+C9N-T06-wordoku-refusal none (expected 1; exit 1)
+overlay: False; scratch removed: True

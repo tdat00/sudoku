@@ -1,0 +1,7 @@
+MANUAL-T06 1 C9N-T06-extra-regions-diagonalX-easy runner=0 gate=10 HEAVY C9N-T06-extra-regions-diagonalX-easy: numerical failures only (timing 1)
+MANUAL-T06 2 C9N-T06-jigsaw-expert runner=0 gate=1 HEAVY C9N-T06-jigsaw-expert: BLOCKING (contract 1, timing 1)
+MANUAL-T06 3 C9N-T06-wordoku-normal runner=0 gate=10 HEAVY C9N-T06-wordoku-normal: numerical failures only (timing 1)
+MANUAL-T06 4 C9N-T06-variants-diagonalX-easy runner=0 gate=0 HEAVY C9N-T06-variants-diagonalX-easy: pass (1 tests)
+MANUAL-T06 5 C9N-T06-variants-jigsaw9-expert runner=0 gate=10 HEAVY C9N-T06-variants-jigsaw9-expert: numerical failures only (availability 1)
+MANUAL-T06 6 C9N-T06-variants-wordoku-normal runner=0 gate=0 HEAVY C9N-T06-variants-wordoku-normal: pass (1 tests)
+MANUAL-T06 7 C9N-T06-wordoku-refusal runner=0 gate=0 HEAVY C9N-T06-wordoku-refusal: pass (1 tests)

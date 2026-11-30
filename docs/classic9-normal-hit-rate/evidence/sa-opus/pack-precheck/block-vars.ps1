@@ -7,12 +7,16 @@
 #
 #   pwsh -NoProfile -File docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\block-vars.ps1 `
 #     *> docs\classic9-normal-hit-rate\evidence\sa-opus\pack-precheck\block-vars.txt
+#
+# -Scan <path>, ... scans those Markdown files instead of the pack (review 2: the prepared blocks of option (a)).
+param([string[]]$Scan = @())
 $ErrorActionPreference = 'Stop'
 Set-Location Q:\git\sudoku
 $automatic = @('_', 'PSItem', 'true', 'false', 'null', 'LASTEXITCODE', 'Matches', 'args', 'input', 'this', 'PWD', 'HOME',
   'ErrorActionPreference', 'PSScriptRoot', 'PSCommandPath', 'Host')
-$files = @(Get-ChildItem tasks\classic9-normal-hit-rate\*.md | Where-Object { $_.Name -notmatch '^(review|response)-' } |
-  Sort-Object Name)
+$files = if ($Scan.Count -gt 0) { @($Scan | ForEach-Object { Get-Item $_ }) } else {
+  @(Get-ChildItem tasks\classic9-normal-hit-rate\*.md | Where-Object { $_.Name -notmatch '^(review|response)-' } |
+    Sort-Object Name) }
 $blocks = 0
 $open = 0
 foreach ($file in $files) {

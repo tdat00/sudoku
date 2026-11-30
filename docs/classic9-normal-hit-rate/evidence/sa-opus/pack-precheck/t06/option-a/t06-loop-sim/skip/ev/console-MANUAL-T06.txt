@@ -1,0 +1,28 @@
+=== MANUAL-T06 1/7 C9N-T06-extra-regions-diagonalX-easy (bound 30 s; remainder 210.0 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/markers/C9N-T06-extra-regions-diagonalX-easy.txt --copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/fixtures/C9N-T06-extra-regions-diagonalX-easy.json --results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/res/C9N-T06-extra-regions-diagonalX-easy.json
+fake-child : sleeping 0 ms, then exit 0
+C9N-T06-extra-regions-diagonalX-easy exit=0 seconds=0.076
+FAMILY MANUAL-T06: 1 invocation(s) ran; used 0.1 s of 210 s; command exits: 0 x 1
+=== MANUAL-T06 2/7 C9N-T06-jigsaw-expert (bound 30 s; remainder 209.9 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/markers/C9N-T06-jigsaw-expert.txt --copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/fixtures/C9N-T06-jigsaw-expert.json --results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/res/C9N-T06-jigsaw-expert.json
+fake-child : sleeping 0 ms, then exit 0
+C9N-T06-jigsaw-expert exit=0 seconds=0.092
+FAMILY MANUAL-T06: 1 invocation(s) ran; used 0.2 s of 210 s; command exits: 0 x 1
+=== MANUAL-T06 3/7 C9N-T06-wordoku-normal (bound 30 s; remainder 209.8 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/markers/C9N-T06-wordoku-normal.txt --copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/fixtures/C9N-T06-wordoku-normal.json --results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/res/C9N-T06-wordoku-normal.json
+fake-child : sleeping 0 ms, then exit 0
+C9N-T06-wordoku-normal exit=0 seconds=0.088
+FAMILY MANUAL-T06: 1 invocation(s) ran; used 0.3 s of 210 s; command exits: 0 x 1
+=== MANUAL-T06 4/7 C9N-T06-variants-diagonalX-easy (bound 30 s; remainder 209.7 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/markers/C9N-T06-variants-diagonalX-easy.txt --copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/fixtures/C9N-T06-variants-diagonalX-easy.json --results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/res/C9N-T06-variants-diagonalX-easy.json
+fake-child : sleeping 0 ms, then exit 0
+C9N-T06-variants-diagonalX-easy exit=0 seconds=0.091
+FAMILY MANUAL-T06: 1 invocation(s) ran; used 0.3 s of 210 s; command exits: 0 x 1
+=== MANUAL-T06 5/7 C9N-T06-variants-jigsaw9-expert (bound 30 s; remainder 209.7 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/markers/C9N-T06-variants-jigsaw9-expert.txt --copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/fixtures/C9N-T06-variants-jigsaw9-expert.json --results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/res/C9N-T06-variants-jigsaw9-expert.json
+fake-child : sleeping 0 ms, then exit 0
+C9N-T06-variants-jigsaw9-expert exit=0 seconds=0.08
+FAMILY MANUAL-T06: 1 invocation(s) ran; used 0.4 s of 210 s; command exits: 0 x 1
+=== MANUAL-T06 6/7 C9N-T06-variants-wordoku-normal (bound 30 s; remainder 209.6 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/markers/C9N-T06-variants-wordoku-normal.txt --copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/fixtures/C9N-T06-variants-wordoku-normal.json --results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/res/C9N-T06-variants-wordoku-normal.json
+fake-child : sleeping 0 ms, then exit 0
+C9N-T06-variants-wordoku-normal exit=0 seconds=0.092
+FAMILY MANUAL-T06: 1 invocation(s) ran; used 0.5 s of 210 s; command exits: 0 x 1
+=== MANUAL-T06 7/7 C9N-T06-wordoku-refusal (bound 30 s; remainder 209.5 s, needs 30.0 s): node docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/selftest/fake-child.cjs --marker=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/markers/C9N-T06-wordoku-refusal.txt --copy=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/fixtures/C9N-T06-wordoku-refusal.json --results=docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/skip/res/C9N-T06-wordoku-refusal.json
+fake-child : sleeping 0 ms, then exit 0
+C9N-T06-wordoku-refusal exit=0 seconds=0.097
+FAMILY MANUAL-T06: 1 invocation(s) ran; used 0.6 s of 210 s; command exits: 0 x 1

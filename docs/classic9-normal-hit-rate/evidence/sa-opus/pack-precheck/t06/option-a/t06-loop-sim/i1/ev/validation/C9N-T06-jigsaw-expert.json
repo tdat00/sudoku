@@ -1,0 +1,25 @@
+{
+ "schema": "c9n-heavy-check-1",
+ "tool": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-tools/check-heavy-result.cjs",
+ "family": "MANUAL-T06",
+ "index": 2,
+ "label": "C9N-T06-jigsaw-expert",
+ "results": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/i1/res/C9N-T06-jigsaw-expert.json",
+ "inventory": "docs/classic9-normal-hit-rate/evidence/sa-opus/pack-precheck/t06/option-a/t06-loop-sim/i1/ev/lists/C9N-T06-jigsaw-expert.json",
+ "timeFactor": 2,
+ "tests": 4,
+ "integrity": [],
+ "failures": [
+  {
+   "cls": "contract",
+   "blocking": true,
+   "sav14": false,
+   "fullName": "jigsaw > jigsaw9: puzzles at every level (CV3, CV4: invariants I1-I7) > expert: 20 puzzles > I1: exactly one solution; I2: givens are part of the solution; I3: the solution is valid",
+   "error": "Error",
+   "message": "puzzle 0 is not unique",
+   "numbers": null
+  }
+ ],
+ "status": "blocking",
+ "exit": 1
+}

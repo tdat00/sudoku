@@ -1,0 +1,7 @@
+C9N-T06-extra-regions-diagonalX-easy 3
+C9N-T06-jigsaw-expert 4
+C9N-T06-wordoku-normal 6
+C9N-T06-variants-diagonalX-easy 1
+C9N-T06-variants-jigsaw9-expert 1
+C9N-T06-variants-wordoku-normal 1
+C9N-T06-wordoku-refusal 1
